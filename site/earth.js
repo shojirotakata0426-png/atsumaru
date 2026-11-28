@@ -586,15 +586,19 @@ function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKe
   const perProv={};groups.forEach(gr=>{if(gr.mv)return;(perProv[gr.prov]=perProv[gr.prov]||[]).push(gr)});
   Object.values(perProv).forEach(arr=>{arr.sort((a,b)=>(a.k===mk?-1:0)-(b.k===mk?-1:0));arr.forEach((gr,i)=>gr.off=(i-(arr.length-1)/2)*40)});
   const GL=[];groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);gr._x=wrapX(wx)+(gr.off||0)+(inB?36:0);gr._y=sy(wy)-(mv?0:inB?30:20);if(gr._x>-60&&gr._x<V.w+60&&gr._y>-60&&gr._y<V.h+60)GL.push(gr)});
-  if(GL.length>1&&GL.length<260){const MW=38,MH=50;for(let it=0;it<6;it++){let moved=false;for(let i=0;i<GL.length;i++)for(let j=i+1;j<GL.length;j++){const A=GL[i],B=GL[j];let dx=B._x-A._x,dy=B._y-A._y;const ox=MW-Math.abs(dx),oy=MH-Math.abs(dy);if(ox<=0||oy<=0)continue;if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5){dx=(j%2?1:-1);dy=0}
-    if(ox/MW<oy/MH){const p=ox/2*(dx<0?-1:1);A._x-=p;B._x+=p}else{const p=oy/2*(dy<0?-1:1);A._y-=p;B._y+=p}moved=true}if(!moved)break}}
-  groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);let x=gr._x,y=gr._y;if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
+  {const MW=34,MH=46;const mk=myKey();GL.forEach(g=>{g._hide=false;g._more=0;g._x0=g._x;g._y0=g._y});
+   if(GL.length>1&&GL.length<=24){for(let it=0;it<4;it++){let moved=false;for(let i=0;i<GL.length;i++)for(let j=i+1;j<GL.length;j++){const A=GL[i],B=GL[j];let dx=B._x-A._x,dy=B._y-A._y;const ox=MW-Math.abs(dx),oy=MH-Math.abs(dy);if(ox<=0||oy<=0)continue;if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5){dx=(j%2?1:-1);dy=0}
+    if(ox/MW<oy/MH){const p=ox/2*(dx<0?-1:1);A._x-=p;B._x+=p}else{const p=oy/2*(dy<0?-1:1);A._y-=p;B._y+=p}moved=true}if(!moved)break}
+    GL.forEach(g=>{const ddx=g._x-g._x0,ddy=g._y-g._y0,d=Math.hypot(ddx,ddy);if(d>26){g._x=g._x0+ddx/d*26;g._y=g._y0+ddy/d*26}})}
+   const pr=g=>(g.k===mk?1000:0)+(EA.army&&g.list.some(a=>a.id===EA.army)?5000:0)+g.list.reduce((s,a)=>s+Object.values(a.units||{}).reduce((x,y)=>x+(+y||0),0),0);
+   const ord=GL.slice().sort((a,b)=>pr(b)-pr(a));const placed=[];for(const g of ord){const hit=placed.find(p=>Math.abs(p._x-g._x)<MW&&Math.abs(p._y-g._y)<MH);if(hit){g._hide=true;hit._more+=1}else placed.push(g)}}
+  groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);if(gr._hide)return;let x=gr._x,y=gr._y;if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
     const tot={};let n=0,hp=0;gr.list.forEach(a=>{for(const k in a.units){tot[k]=(tot[k]||0)+a.units[k];n+=a.units[k]}hp+=a.hp});hp/=gr.list.length;
     const main=Object.keys(tot).sort((p,q)=>tot[q]-tot[p])[0]||'inf';const col=keyColor(gr.k),mine=gr.k===mk,sel=gr.list.some(a=>a.id===EA.army);
     const train=gr.list.every(a=>a.status==='train');
     if(mv&&a0.path){g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();g.moveTo(x,y);for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];g.lineTo(wrapX(r.lx),sy(r.ly))}g.stroke();g.setLineDash([])}
     let dir=-1,seaLeg=false;if(mv&&a0.path){const nx=a0.path[a0.step-1],np=P[nx];if(np){let dx=np.lx-wx;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;dir=dx>0?1:-1;seaLeg=(tot.nav|0)>0&&(P[a0.prov].sea||[]).includes(nx)}}else if(main==='nav')seaLeg=true;
-    let hh=24;if(true){drawArmyToken(g,{x,y,t:now,main,n,col,mine,sel,train,inB,hp,ck:gr.list.some(a=>a.ck),na:gr.list.length})}else{
+    let hh=24;if(true){drawArmyToken(g,{x,y,t:now,main,n,col,mine,sel,train,inB,hp,ck:gr.list.some(a=>a.ck),na:gr.list.length,more:gr._more||0})}else{
     const w=44,h=21;g.save();if(sel){g.shadowColor='#ffd23f';g.shadowBlur=12}
     g.fillStyle='rgba(8,12,28,.94)';rr(g,x-w/2,y-h/2,w,h,7);g.fill();g.restore();
     g.fillStyle=col;rr(g,x-w/2,y-h/2,8,h,4);g.fill();
@@ -1123,7 +1127,7 @@ async function sendMany(dest,list,rows){let ok=0,ng=0;const atk=EA.mil.get(dest)
 function bpWhyH(bp){const g={};bp.forEach(x=>{if(!x.why)return;const w=String(x.why).replace(/。市場で買えるよ$/,'（市場で買えます）');(g[w]=g[w]||[]).push(P[x.prov]?P[x.prov].name+'・'+FACN[x.k]:FACN[x.k])});const ks=Object.keys(g);if(!ks.length)return '';return '<div class="ea-bpwhy">'+ks.slice(0,4).map(w=>'<div>⏳ <b>'+esc2(w)+'</b><small>'+esc2(g[w].slice(0,4).join('、')+(g[w].length>4?' ほか'+(g[w].length-4)+'件':''))+'</small></div>').join('')+(ks.some(w=>w.includes('この州で工事中'))?'<small class="ea-bpnote">※ 同じ州では1つずつしか工事できません。ほかの州の予約は並行して進みます</small>':'')+'</div>'}
 function bplanTimer(m){clearTimeout(EA.bpT);if(!m||!(m.bplan||[]).length)return;const now=Date.now()+srvOff;const ds=(m.bq||[]).map(q=>new Date(q.done).getTime());const free=(m.bq||[]).length<bslots();
   if(free&&Date.now()-(EA.bpLast||0)<45000)return;const wait=free?1500:ds.length?Math.max(800,Math.min(...ds)-now+900):0;if(!wait)return;EA.bpT=setTimeout(async()=>{EA.bpLast=Date.now();const r=await rpc('geo_bplan_kick',{},true);if(r&&r.ok)refreshMe()},Math.min(wait,10*60e3))}
-function drawArmyToken(g,o){const {x,y,t,main,n,col,mine,sel,train,inB,hp,ck,na}=o;const R0=15;
+function drawArmyToken(g,o){const {x,y,t,main,n,col,mine,sel,train,inB,hp,ck,na,more}=o;const R0=15;
   g.fillStyle='rgba(8,12,28,.95)';g.beginPath();g.arc(x,y,R0,0,7);g.fill();g.lineWidth=3;g.strokeStyle=col;g.stroke();
   if(mine){g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,R0+2.2,0,7);g.stroke()}
   if(sel){g.lineWidth=2.6;g.strokeStyle='#ffd23f';g.beginPath();g.arc(x,y,R0+5,0,7);g.stroke()}
@@ -1132,6 +1136,7 @@ function drawArmyToken(g,o){const {x,y,t,main,n,col,mine,sel,train,inB,hp,ck,na}
   const py=y+R0+7;g.font='900 10px sans-serif';const txt=String(n);const pw=Math.max(22,g.measureText(txt).width+12);
   g.fillStyle=col;rr(g,x-pw/2,py-6,pw,12,6);g.fill();g.fillStyle='#fff';g.fillText(txt,x,py+.5);
   if(ck){g.fillStyle='#ffcf4a';g.beginPath();g.arc(x+R0-2,y-R0+2,4.5,0,7);g.fill();g.fillStyle='#2a1600';g.font='900 7px sans-serif';g.fillText('★',x+R0-2,y-R0+2.5)}
+  if(more>0){const tx='+'+more;g.font='900 8px sans-serif';const w=Math.max(14,g.measureText(tx).width+7);g.fillStyle='rgba(255,255,255,.92)';rr(g,x+R0-6,y+R0-10,w,11,5.5);g.fill();g.fillStyle='#14204a';g.fillText(tx,x+R0-6+w/2,y+R0-4.2)}
   if(na>1){g.fillStyle='#fff';g.beginPath();g.arc(x-R0+2,y-R0+2,6,0,7);g.fill();g.fillStyle='#14204a';g.font='900 8px sans-serif';g.fillText('×'+na,x-R0+2,y-R0+2.5)}
   if(hp<0.99){g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x-pw/2,py+7,pw,3);g.fillStyle=hp>.5?'#3ddc97':hp>.25?'#ffd23f':'#ff5a4e';g.fillRect(x-pw/2,py+7,pw*hp,3)}
   return 30}
