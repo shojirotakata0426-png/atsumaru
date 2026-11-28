@@ -787,7 +787,7 @@ function trainDlg(id,u){const U=(EA.me.units||[]).find(x=>x.k===u);if(!U)return;
       '<div class="ea-grid"><div><small>費用</small><b>'+fm(U.cost*n*gm)+'</b></div><div><small>時間</small><b>'+ftime(secs)+'</b></div><div><small>人的資源</small><b>'+U.mp*n+'千人 <span style="opacity:.6;font-size:11px">（いま'+Math.floor(N.mp)+'）</span></b></div><div><small>資源</small><b style="font-size:12px">'+(res||'なし')+'</b></div></div>'+
       '<div class="ea-row"><button class="ea-b pri big shine" id="eaGo">'+ico('camp')+n+'つくる</button></div><p style="font-size:11px;opacity:.65;margin:0">できた部隊はこの州の軍に加わります。人的資源は時間で回復します。</p>');
     $('eaM').onclick=()=>{n=Math.max(1,n-1);draw()};$('eaP').onclick=()=>{n=Math.min(vmax,n+1);draw()};$('eaMax').onclick=()=>{n=Math.max(1,Math.min(vmax,capM,capP,capR));draw()};
-    $('eaGo').onclick=async()=>{$('eaGo').disabled=true;const r=await rpc('geo_train',{p_prov:id,p_unit:u,p_n:n});if(r&&r.ok){SFX('open');H([8,30,8]);floatProv(id,UNIT[u]+'×'+n+' 生産開始','#9fd0ff');advSay(UNITF[u]+'×'+n+'の生産を始めました。'+ftime(r.secs)+'で完成します');await refreshMe();selectProv(id,'make',true)}else $('eaGo').disabled=false}};draw()}
+    const gb=$('eaGo');gb.onclick=async()=>{gb.disabled=true;const r=await rpc('geo_train',{p_prov:id,p_unit:u,p_n:n});if(r&&r.ok){SFX('open');H([8,30,8]);floatProv(id,UNIT[u]+'×'+n+' 生産開始','#9fd0ff');advSay(UNITF[u]+'×'+n+'の生産を始めました。'+ftime(r.secs)+'で完成します');await refreshMe();selectProv(id,'make',true)}else gb.disabled=false}};draw()}
 
 /* ---------- 軍 ---------- */
 function selectArmy(id,quiet){const a=(EA.world.armies||[]).find(x=>x.id===id);if(!a)return;EA.army=id;EA.sel=a.prov;EA.dirty=true;if(!quiet)H(6);const mine=a.k===myKey();
