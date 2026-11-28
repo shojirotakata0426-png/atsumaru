@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v182',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v183',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -589,7 +589,7 @@ body{background:var(--bg);font-feature-settings:"palt";letter-spacing:.01em}
 .bub time{display:block;font-size:9.5px;opacity:.6;margin-top:2px;text-align:right}
 #chatList{display:flex;flex-direction:column}
 .ta{position:fixed;left:12px;right:12px;top:calc(12px + var(--safe-t));z-index:80;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:#1c1f38;border:1px solid rgba(255,207,90,.4);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translateY(-130%);transition:transform .5s cubic-bezier(.2,1.3,.4,1);font-size:13px}
-.ta.on{transform:none}.ta span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ta button{flex:0 0 auto;padding:8px 12px;border-radius:12px;border:none;background:var(--acc);color:#1a0d06;font-weight:700;font-size:12px}
+.ta.on{transform:none}.ta span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ta button{flex:0 0 auto;padding:8px 12px;border-radius:12px;border:none;background:var(--acc);color:#1a0d06;font-weight:700;font-size:12px}.ta .ta-x{background:transparent;color:#fff;opacity:.7;font-size:16px;padding:4px 8px}
 .nt{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:8px;background:var(--surf);border:1px solid var(--line)}
 .nt.new{border-color:rgba(255,207,90,.45);background:linear-gradient(90deg,rgba(255,207,90,.07),transparent)}
 .nt-t{flex:1;min-width:0;font-size:13px;line-height:1.55}.nt-t time{font-size:10.5px;color:var(--mute)}
@@ -2894,7 +2894,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=182';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=183';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7121,8 +7121,9 @@ async function rtFetch(k){if(!me||RT.busy[k])return;RT.busy[k]=1;try{
 // 合図を出せない通知（サーバーが作るもの）のために、ときどき見に行く
 let rtPollN=0;setInterval(()=>{if(!me||!sb||document.hidden||!RT.onNt)return;rtPollN++;rtFetch('nt');if(rtPollN%2===0)rtFetch('dm')},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&RT.onNt){rtFetch('nt');rtFetch('dm')}});
-function toastAct(text,label,fn){const d=document.createElement('div');d.className='ta';d.innerHTML='<span>'+esc(text)+'</span>'+(label?'<button>'+esc(label)+'</button>':'');document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
-  if(label)d.querySelector('button').onclick=()=>{d.remove();fn&&fn()};setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},5200)}
+function toastAct(text,label,fn){const d=document.createElement('div');d.className='ta';const x=label==='見る';d.innerHTML='<span>'+esc(text)+'</span>'+(x?'<button class="ta-x" aria-label="とじる">✕</button>':label?'<button>'+esc(label)+'</button>':'');document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+  if(x){d.querySelector('button').onclick=e=>{e.stopPropagation();d.remove()};if(fn){d.style.cursor='pointer';d.querySelector('span').onclick=()=>{d.remove();fn()}}}
+  else if(label)d.querySelector('button').onclick=()=>{d.remove();fn&&fn()};setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},5200)}
 
 /* ================= お知らせ ================= */
 let NT=[];const actors={};
@@ -9489,6 +9490,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=182" defer></script>
+<script src="v140.js?v=183" defer></script>
 </body>
 </html>
