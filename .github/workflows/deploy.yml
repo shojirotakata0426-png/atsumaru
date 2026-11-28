@@ -2,12 +2,12 @@ name: Cloudflare Pagesに公開
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
     paths: ["site/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -23,4 +23,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
-          command: pages deploy site --project-name=atsumaru --branch=main --commit-dirty=true
+          command: pages deploy site --project-name=atsumaru --branch=${{ github.ref_name }} --commit-dirty=true
