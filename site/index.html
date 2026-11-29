@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v185',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v186',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2894,7 +2894,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=185';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=186';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7138,6 +7138,12 @@ function amSeen(){if(!me||!sb||document.hidden)return;try{sb.rpc('am_seen').then
 addEventListener('visibilitychange',()=>{if(!me||!sb)return;if(document.hidden){try{sb.rpc('am_leave').then(()=>{},()=>{})}catch(e){}}else amSeen()});addEventListener('pagehide',()=>{try{me&&sb&&sb.rpc('am_leave').then(()=>{},()=>{})}catch(e){}});
 /* オンライン人数は「サーバーの最終アクセス」＋「いまつながった人」で数える（ゴースト・取りこぼし対策） */
 var ONL=null;async function onlineFetch(){if(!me||!sb||document.hidden)return;try{const{data,error}=await sb.rpc('am_online');if(error||!data||!Array.isArray(data.ids))return;ONL={set:new Set(data.ids),at:Date.now()};if(plaza){try{syncPlayers()}catch(e){onlineShow()}}else onlineShow()}catch(e){}}function onlineShow(){if(!ONL)return;const u=new Set(ONL.set);if(me&&!document.hidden)u.add(me.id);const n=u.size;try{$('onlineN').textContent=n;$('wdOn').textContent=n;galLabel.querySelector('span').textContent=n+'人がオンライン'}catch(e){}}setInterval(onlineFetch,45000);
+/* メンテナンス告知バー */
+async function maintPoll(){try{const{data}=await sb.rpc('sys_maint');let b=document.getElementById('maintBar');const on=data&&data.on;
+  if(on){if(!b){b=document.createElement('div');b.id='maintBar';b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483646;background:linear-gradient(90deg,#b26a00,#e08a00);color:#fff;font-weight:800;font-size:12.5px;text-align:center;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;box-shadow:0 2px 10px rgba(0,0,0,.4)';document.body.appendChild(b)}
+    b.textContent='🛠 '+((data&&data.msg)||'メンテナンス中です。エラーが出ることがあります')}
+  else if(b){b.remove()}}catch(e){}}
+setTimeout(maintPoll,1500);setInterval(maintPoll,30000);
 function partyAllShow(p){if(settings.invite===false)return;if(!p||!p.code||paSeen[p.code]||(typeof stageGame!=='undefined'&&0))return;paSeen[p.code]=1;document.querySelectorAll('#paOv').forEach(e=>e.remove());
   const el=document.createElement('div');el.id='paOv';let left=45;
   el.innerHTML='<div class="pa-box"><div class="pa-siren">🎮</div><div class="pa-t">パーティーのおさそい</div><div class="pa-av">'+avH(p.avatar||'')+'</div><p class="pa-m"><b>'+esc(p.name||'だれか')+'</b> さんが<br><b class="pa-g">'+gameName(p.game)+'</b> の仲間をさがしています</p><p class="pa-c">部屋 '+esc(p.code)+' ・ のこり <span id="paLeft">45</span>秒</p><button class="pa-go" id="paGo">参加する</button><button class="pa-no" id="paNo">今回はやめておく</button></div>';
@@ -9490,6 +9496,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=185" defer></script>
+<script src="v140.js?v=186" defer></script>
 </body>
 </html>
