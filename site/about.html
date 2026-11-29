@@ -198,7 +198,9 @@ body.go .hero .shock{animation:wave 1.1s cubic-bezier(.16,1,.3,1) 1.03s}
   background:repeating-conic-gradient(from 0deg at var(--fx) var(--fy),rgba(255,255,255,.55) 0 1.4deg,transparent 1.4deg 7deg);
   -webkit-mask:radial-gradient(circle at var(--fx) var(--fy),transparent 40px,#000 var(--fr,220px));mask:radial-gradient(circle at var(--fx) var(--fy),transparent 40px,#000 var(--fr,220px))}
 .kp::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.32;background:radial-gradient(rgba(0,0,0,.55) 1.1px,transparent 1.5px) 0 0/7px 7px}
-.kc{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 18px 24px}
+.ka{position:absolute;object-fit:cover;pointer-events:none;transform:scale(1.18);transition:transform 1.4s cubic-bezier(.16,1,.3,1) .15s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.kp.in .ka{transform:none}
+.kc::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(18deg,rgba(4,6,24,.55) 0%,rgba(4,6,24,.18) 32%,transparent 52%);pointer-events:none}
+.kc{z-index:1;position:absolute;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 18px 24px}
 .kp .no{position:absolute;left:14px;top:12px;font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.12em;color:#111;background:#fff;border:2px solid #111;padding:1px 6px;border-radius:4px}
 .kp .en{position:absolute;right:6px;top:2px;font-family:var(--en);font-weight:700;line-height:1;color:rgba(255,255,255,.14);letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
 .kp .on{position:absolute;right:14px;top:30px;font-family:var(--disp);font-weight:900;color:var(--yellow);white-space:nowrap;transform:rotate(-10deg);
@@ -348,6 +350,7 @@ const TREE={h:1,at:.26,k:1,a:{v:1,at:.6,k:-1,a:0,b:{h:1,at:.5,k:-1,a:1,b:2}},
   b:{h:1,at:.19,k:-1,a:{v:1,at:.5,k:1,a:3,b:4},
   b:{h:1,at:.34,k:1,a:{v:1,at:.42,k:1,a:5,b:{h:1,at:.5,k:1,a:6,b:7}},
   b:{h:1,at:.3,k:-1,a:8,b:{h:1,at:.54,k:1,a:{v:1,at:.5,k:-1,a:9,b:10},b:11}}}}};
+const KP=['center 40%','center 25%','center 20%','center','center','center 45%','center','center 35%','center 28%','center 30%','70% center','center 62%'];
 const GAP=8,MARGIN=9;
 function clipHalf(poly,P,Q,keep){ // 直線PQからkeep(px)以上離れた側だけ残す（keep>0で左側、<0で右側）
   const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy),sgn=Math.sign(keep),off=Math.abs(keep);
@@ -370,7 +373,7 @@ function buildKoma(){const box=document.getElementById('cards');const W=box.clie
     const cp='polygon('+poly.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
     const small=bw<150||bh<150;
     return '<div class="kp reveal'+(keep?' in':'')+'" style="--a:'+g[4]+';--b:'+g[5]+';--cp:'+cp+';--fx:'+(x0+bw*.7).toFixed(0)+'px;--fy:'+(y0+bh*.35).toFixed(0)+'px;--fr:'+Math.max(bw,bh).toFixed(0)+'px">'+
-      '<div class="kc" style="left:'+x0+'px;top:'+y0+'px;width:'+bw+'px;height:'+bh+'px">'+
+      '<img class="ka" src="lp/k'+i+'.webp" alt="" loading="lazy" style="left:'+x0+'px;top:'+y0+'px;width:'+bw+'px;height:'+bh+'px;object-position:'+(KP[i]||'center')+'">'+'<div class="kc" style="left:'+x0+'px;top:'+y0+'px;width:'+bw+'px;height:'+bh+'px">'+
       '<span class="en" style="font-size:'+es+'px">'+g[2]+'</span><span class="no">No.'+String(i+1).padStart(2,'0')+'</span>'+
       (small?'':'<span class="on" style="font-size:'+os+'px">'+g[3]+'</span>')+
       '<div class="t" style="font-size:'+fs+'px">'+g[0]+'</div><div class="s" style="font-size:'+ss+'px">'+g[1]+'</div></div></div>'}).join('');
