@@ -591,7 +591,7 @@ function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKe
     if(ox/MW<oy/MH){const p=ox/2*(dx<0?-1:1);A._x-=p;B._x+=p}else{const p=oy/2*(dy<0?-1:1);A._y-=p;B._y+=p}moved=true}if(!moved)break}
     GL.forEach(g=>{const ddx=g._x-g._x0,ddy=g._y-g._y0,d=Math.hypot(ddx,ddy);if(d>26){g._x=g._x0+ddx/d*26;g._y=g._y0+ddy/d*26}})}
    const pr=g=>(g.k===mk?1000:0)+(EA.army&&g.list.some(a=>a.id===EA.army)?5000:0)+g.list.reduce((s,a)=>s+Object.values(a.units||{}).reduce((x,y)=>x+(+y||0),0),0);
-   const ord=GL.slice().sort((a,b)=>pr(b)-pr(a));const placed=[];for(const g of ord){const hit=placed.find(p=>Math.abs(p._x-g._x)<MW&&Math.abs(p._y-g._y)<MH);if(hit){g._hide=true;hit._more+=1}else placed.push(g)}}
+   const ord=GL.slice().sort((a,b)=>pr(b)-pr(a));const placed=[];for(const g of ord){const hit=g.k===mk?null:placed.find(p=>Math.abs(p._x-g._x)<MW&&Math.abs(p._y-g._y)<MH);if(hit){g._hide=true;hit._more+=1}else placed.push(g)}}
   groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);if(gr._hide)return;let x=gr._x,y=gr._y;if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
     const tot={};let n=0,hp=0;gr.list.forEach(a=>{for(const k in a.units){tot[k]=(tot[k]||0)+a.units[k];n+=a.units[k]}hp+=a.hp});hp/=gr.list.length;
     const main=Object.keys(tot).sort((p,q)=>tot[q]-tot[p])[0]||'inf';const col=keyColor(gr.k),mine=gr.k===mk,sel=gr.list.some(a=>a.id===EA.army);
