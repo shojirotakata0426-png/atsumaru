@@ -1,5 +1,5 @@
 // アツマル service worker：アプリ本体とライブラリを保存して、起動を速くする
-const CACHE='atsumaru-v198';      // 本体（index.html など）。版ごとに入れかえ
+const CACHE='atsumaru-v199';      // 本体（index.html など）。版ごとに入れかえ
 const LIB='atsumaru-lib1';        // 外部ライブラリ・フォント。版が変わっても消さない
 const ST='atsumaru-st1';          // 画像・地図データ・?v=つきのJS。版が変わっても消さない
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
