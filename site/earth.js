@@ -713,9 +713,9 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b>'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?Math.round(defEst(id,pi)||0):'…')+'</b></div></div>'+resChips(p.res,id);
   if(!alive()&&k==='x'&&!ml&&!cl){h+='<div class="ea-row"><button class="ea-b pri big shine" id="eaFoundHere">'+ico('flag')+'ここで建国する</button></div>';panel('prov:'+id,h);$('eaFoundHere').onclick=()=>foundPick(id);return}
   if(mine){const tb=EA.provTab||'fac';
-    h+='<div class="ea-tabs">'+[['fac','施設','gov'],['make','生産','camp'],['army','部隊','sword']].map(t=>'<button data-pt="'+t[0]+'" class="'+(tb===t[0]?'on':'')+'">'+ico(t[2],15)+t[1]+'</button>').join('')+(EA.me.n.capital===id?'<span class="ea-chip gold" style="margin-left:auto">'+ico('home',12)+'首都</span>':'')+'</div>';
+    h+='<div class="ea-tabs">'+[['fac','施設','gov'],['make','生産','camp'],['army','部隊','sword']].map(t=>'<button data-pt="'+t[0]+'" class="'+(tb===t[0]?'on':'')+'">'+ico(t[2],15)+t[1]+'</button>').join('')+((EA.me.n||{}).capital===id?'<span class="ea-chip gold" style="margin-left:auto">'+ico('home',12)+'首都</span>':'')+'</div>';
     if(tb==='fac')h+=facGrid(id);else if(tb==='make')h+=makeList(id);else h+=armiesHere(id,pi);
-    if(EA.me.n.capital!==id&&tb==='fac')h+='<div class="ea-row"><button class="ea-b" id="eaCap">'+ico('home')+'ここを首都にする</button></div>';
+    if((EA.me.n||{}).capital!==id&&tb==='fac')h+='<div class="ea-row"><button class="ea-b" id="eaCap">'+ico('home')+'ここを首都にする</button></div>';
     panel('prov:'+id,h,true);bindProv(id);return}
   if(k==='x'){
     if(cl){const by=cl[1];h+='<div class="ea-sec">'+ico('flag',14)+(by===mk?'開拓中':'ほかの国が開拓中')+'</div><div class="ea-li"><span class="ea-ui">'+ico('clock')+'</span><div class="t"><b>'+esc2(keyName(by))+'</b><small>のこり <span data-cd="'+cl[3]+'">…</span></small></div></div>'+(by===mk?'<div class="ea-row"><button class="ea-b" id="eaClSp">'+ico('bolt')+'短縮する</button></div>':'')}
@@ -752,11 +752,11 @@ function bindProv(id){const pn=$('eaPanel');
 
 /* ---------- 施設 ---------- */
 function facState(id,k){const p=P[id];const lv=facLv(id,k);const gl=govLv();const fd=(EA.me.fdef||{})[k]||{};const busy=(EA.me.bq||[]).find(q=>q.prov===id);
-  let lock='';if(k==='gov'&&EA.me.n.capital!==id)lock='首都だけ';else if(k!=='gov'&&gl<(fd.g|0))lock='政府庁舎Lv'+fd.g;else if(k!=='gov'&&lv+1>Math.max(1,gl)&&lv<10)lock='政府庁舎Lv'+(lv+1);else if(k==='yard'&&!p.coast)lock='海ぞいだけ';else if(k==='mine'&&!(p.res||[]).slice(1).some(v=>v>0)&&lv===0)lock='資源なし';
+  let lock='';if(k==='gov'&&(EA.me.n||{}).capital!==id)lock='首都だけ';else if(k!=='gov'&&gl<(fd.g|0))lock='政府庁舎Lv'+fd.g;else if(k!=='gov'&&lv+1>Math.max(1,gl)&&lv<10)lock='政府庁舎Lv'+(lv+1);else if(k==='yard'&&!p.coast)lock='海ぞいだけ';else if(k==='mine'&&!(p.res||[]).slice(1).some(v=>v>0)&&lv===0)lock='資源なし';
   return {lv,lock,busy:busy&&busy.k===k?busy:null,other:busy&&busy.k!==k?busy:null,fd}}
 function facCost(id,k,lv){const fd=(EA.me.fdef||{})[k]||{};const N=EA.me.n;const inf=((N.tech||{}).infra)|0;const gm=N.gov==='fed'?.85:1;return {m:Math.round(((fd.c||0)+(k==='ind'?P[id].gdp*.002:0))*Math.pow(lv,1.7)*gm*(1-.05*inf)),s:Math.round((fd.t||30)*Math.pow(1.6,lv-1)*gm*(1-.05*inf)),r:fd.r||null}}
 function facGrid(id){const hl=EA.hlFac;let h='<div class="ea-fgrid">';
-  FAC.forEach(k=>{if(k==='gov'&&EA.me.n.capital!==id&&!facLv(id,'gov'))return;const st=facState(id,k);
+  FAC.forEach(k=>{if(k==='gov'&&(EA.me.n||{}).capital!==id&&!facLv(id,'gov'))return;const st=facState(id,k);
     h+='<button class="ea-fc'+(st.lock&&!st.lv?' lock':'')+(st.busy?' busy':'')+(hl===k?' hl':'')+'" data-fk="'+k+'">'+(st.lv?'<span class="lv">Lv'+st.lv+'</span>':'')+facIcon(k)+'<b>'+FACN[k]+'</b><small>'+(st.busy?'<span data-cd="'+st.busy.done+'">…</span>':st.lock&&!st.lv?ico('lock',10)+' '+st.lock:st.lv?(st.lv>=10?'最大':'強化できる'):'未建設')+'</small></button>'});
   return h+'</div><div class="ea-row" style="margin-top:8px"><button class="ea-b gold" data-pplan="1">🏗 この州の施設をまとめて整備（建てる・上げる）</button></div><p style="font-size:11px;opacity:.65;margin:8px 0 0">工事は国全体で同時に'+(2+(((EA.me.n.tech||{}).admin|0)>=3?1:0)+(((EA.me.n.tech||{}).admin|0)>=7?1:0))+'つまで。施設のレベルは政府庁舎のレベルまで上げられます。</p>'}
 function facDetail(id,k){const st=facState(id,k);const nx=st.lv+1;const c=facCost(id,k,nx);const N=EA.me.n;const res=c.r?Object.keys(c.r).map(x=>RESN[x]+' '+(c.r[x]*nx)).join('・'):'';
