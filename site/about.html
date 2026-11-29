@@ -516,7 +516,7 @@ document.querySelectorAll('.stat').forEach(el=>sio.observe(el));
   if(skip){it.remove();b.classList.add('go');return}
   it.addEventListener('click',go);setTimeout(go,2400)})();
 {const hd=document.getElementById('hd');let sc=false;addEventListener('scroll',()=>{const v=scrollY>30;if(v!==sc){sc=v;hd.classList.toggle('scrolled',v)}},{passive:true})}
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.cine').forEach(el=>cio.observe(el));
+{let cs=[...document.querySelectorAll('.cine')];const chk=()=>{const h=innerHeight;cs=cs.filter(el=>{const r=el.getBoundingClientRect();if(r.top<h*.8&&r.bottom>0){el.classList.add('in');return false}return true});if(!cs.length)removeEventListener('scroll',chk)};addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setTimeout(chk,300);setInterval(()=>cs.length&&chk(),1000)}
 
 </script>
 </body>
