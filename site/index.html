@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v188',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v196',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2894,7 +2894,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=188';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=196';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7346,7 +7346,7 @@ async function openAdmin(){openSheet('admin',{icon:'mail',title:'運営パネル
   const{data,error}=await sb.rpc('admin_feedback');if(sheetKind!=='admin')return;if(error||!data){b.innerHTML='<div class="empty">'+ICON.info+'<b>読み込めませんでした</b><span>setup_v4.sql の最後の1行で、自分を運営に登録してね</span></div>';return}
   let filter='new';const cm=Object.fromEntries(FB_CAT.map(c=>[c[0],c]));
   const draw=()=>{const list=data.filter(f=>filter==='all'||f.status!=='done');const rated=data.filter(f=>f.rating);const avg=rated.length?(rated.reduce((a,f)=>a+f.rating,0)/rated.length).toFixed(1):'–';
-    b.innerHTML='<div class="ad-sum"><div><b>'+data.length+'</b><span>ぜんぶ</span></div><div><b>'+data.filter(f=>f.status!=='done').length+'</b><span>未対応</span></div><div><b>'+avg+'</b><span>平均満足度</span></div></div>'+
+    b.innerHTML='<a class="upd-btn" href="admin.html" style="display:block;text-align:center;text-decoration:none">📊 くわしい運営ダッシュボードを開く</a><div class="ad-sum"><div><b>'+data.length+'</b><span>ぜんぶ</span></div><div><b>'+data.filter(f=>f.status!=='done').length+'</b><span>未対応</span></div><div><b>'+avg+'</b><span>平均満足度</span></div></div>'+
       '<div class="vote" style="grid-template-columns:1fr 1fr;margin:10px 0"><button data-f="new" class="'+(filter==='new'?'sel':'')+'">未対応</button><button data-f="all" class="'+(filter==='all'?'sel':'')+'">すべて</button></div>'+
       (list.length?'<div class="stg">'+list.map(f=>{const c=cm[f.category]||cm.other;return '<div class="ad-card'+(f.status==='done'?' done':'')+'"><div class="ad-h"><em style="--fc:'+c[4]+'">'+c[1]+'</em><span class="ad-st">'+(f.rating?'★'.repeat(f.rating)+'<i>'+'★'.repeat(5-f.rating)+'</i>':'')+'</span><time>'+ago(f.created_at)+'</time></div><div class="ad-b">'+esc(f.body)+'</div><div class="ad-f">'+avH(f.avatar)+' <b>'+esc(f.name||'退会したユーザー')+'</b>'+(f.handle?' <span class="mono">@'+esc(f.handle)+'</span>':'')+(f.status==='done'?'<span class="ad-ok">対応済み</span>':'<button class="mini ok" data-done="'+f.id+'">対応済みにする</button>')+'</div></div>'}).join('')+'</div>':'<div class="empty">'+ICON.check+'<b>未対応のご意見はありません</b></div>');
     b.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{filter=x.dataset.f;draw()});
@@ -9503,6 +9503,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=188" defer></script>
+<script src="v140.js?v=196" defer></script>
 </body>
 </html>
