@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#06081c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg0:#06081c; --bg1:#0f1448; --bg2:#241275;
@@ -233,6 +233,59 @@ body.go .hero .shock{animation-delay:1.28s!important}
 body.go .hero .sub{animation-delay:1.45s!important}
 body.go .hero .hero-cta{animation-delay:2.3s!important}
 body.go .hero .scroll-cue{animation-delay:2.8s!important}
+
+/* ===== ヒーロー v3（あそびば風：ガラスカード＋極太見出し） ===== */
+.hero{justify-content:flex-start;align-items:stretch;text-align:left;padding:calc(84px + env(safe-area-inset-top,0)) 16px 70px;max-width:620px;margin:0 auto}
+.hero::before{display:none}
+@keyframes bgIn{from{opacity:0;transform:scale(1.4)}to{opacity:.35;transform:scale(1)}}
+.hcard{position:relative;border-radius:34px;padding:30px 24px 26px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 60%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);overflow:hidden;opacity:0}
+.hcard .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.16em;color:#ffcf6a;background:rgba(255,207,106,.12);border-radius:999px;padding:8px 16px}
+.hcard .pill b{font-weight:400;opacity:.7}
+.hero h1{font-family:'Dela Gothic One',var(--disp)!important;font-weight:400!important;font-size:clamp(46px,14vw,78px)!important;line-height:1.08!important;letter-spacing:0!important;color:#f5efe6!important;margin-top:20px;
+  text-shadow:none!important;text-align:left}
+.hero h1 .acc{background:linear-gradient(90deg,#ffb02e,#ff7a45 45%,#ff5e8e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.hero .sub{font-size:15px!important;font-weight:500!important;line-height:1.85!important;color:#cdd3ee!important;max-width:none!important;margin:20px 0 0!important;text-shadow:none!important;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chips span{font-size:13px;font-weight:800;color:#e8ebff;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 14px;opacity:0}
+/* CSSの惑星 */
+.hplanet{position:absolute;right:-40px;top:-10px;width:190px;height:150px;pointer-events:none;opacity:0}
+.hplanet .sp{position:absolute;left:46px;top:6px;width:132px;height:132px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ffd08a 0%,#ff8a3d 30%,#e8456f 62%,#7b2a7a 100%);box-shadow:0 0 50px rgba(255,120,80,.35),inset -14px -18px 30px rgba(60,10,60,.45)}
+.hplanet .rg{position:absolute;left:0;top:54px;width:230px;height:46px;border-radius:50%;border:5px solid rgba(214,170,110,.75);transform:rotate(-16deg);
+  -webkit-mask:linear-gradient(180deg,#000 48%,transparent 48%,transparent 52%,#000 52%);animation:rgSpin 16s linear infinite}
+.hplanet .mn{position:absolute;left:30px;top:118px;width:12px;height:12px;border-radius:50%;background:#c9ccdf;box-shadow:0 0 8px rgba(255,255,255,.4);animation:moon 9s ease-in-out infinite}
+@keyframes rgSpin{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-12deg) scaleY(1.08)}}
+@keyframes moon{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-6px)}}
+/* 大きなボタンカード */
+.bigcta{display:flex;align-items:center;gap:14px;margin-top:18px;padding:20px 20px 20px 18px;border-radius:30px;text-decoration:none;color:#fff;
+  background:linear-gradient(100deg,#ff8a3d,#ff5e7e 70%,#ff4f9a);box-shadow:0 18px 40px rgba(255,94,126,.35),inset 0 1px 0 rgba(255,255,255,.35);opacity:0}
+.bigcta:active{transform:scale(.97)}
+.bigcta .bi{flex:none;width:58px;height:58px;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.bigcta .bi img{width:100%;height:100%;display:block}
+.bigcta .bt{flex:1;min-width:0}
+.bigcta .bt b{display:flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:900;font-size:21px;line-height:1.2}
+.bigcta .bt em{font-style:normal;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.14em;opacity:.85}
+.bigcta .bt small{display:block;margin-top:4px;font-size:12.5px;font-weight:700;opacity:.92}
+.bigcta .ba{flex:none;font-size:34px;font-weight:300;line-height:1;margin-top:-4px}
+.hero .scroll-cue{position:relative;left:auto;bottom:auto;transform:none;margin:34px auto 0;text-align:center}
+/* 登場（オープニング後） */
+body.go .hcard{animation:cardIn 1.1s cubic-bezier(.16,1,.3,1) .05s forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(50px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+body.go .hplanet{animation:planetIn 1.6s cubic-bezier(.16,1,.3,1) .35s forwards}
+@keyframes planetIn{from{opacity:0;transform:translate(80px,-60px) scale(.5) rotate(25deg)}to{opacity:1;transform:none}}
+body.go .hero h1 .l1{animation:heavyL .95s cubic-bezier(.16,1,.3,1) .45s forwards!important}
+body.go .hero h1 .l2{animation:slam .75s cubic-bezier(.3,1.5,.5,1) .85s forwards!important}
+body.go .hero h1 .l3{animation:heavyL .95s cubic-bezier(.16,1,.3,1) 1.15s forwards!important}
+.hero h1 .l3{display:inline-block;opacity:0}
+body.go .hero{animation:shake .5s ease 1.28s!important}
+body.go .flash{animation-delay:1.27s!important}
+body.go .hero .shock{animation-delay:1.28s!important;top:40%!important}
+body.go .hero .sub{animation:fadeUp .9s ease 1.5s forwards!important}
+body.go .chips span{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
+body.go .chips span:nth-child(1){animation-delay:1.75s}body.go .chips span:nth-child(2){animation-delay:1.87s}body.go .chips span:nth-child(3){animation-delay:1.99s}
+body.go .hero .bigcta{animation:cardIn 1s cubic-bezier(.16,1,.3,1) 2.15s forwards!important}
+body.go .hero .scroll-cue{animation:fadeUp .8s ease 2.7s forwards!important}
 /* ===== マンガのコマ割り（隙間一定の計算レイアウト） ===== */
 .koma{clear:both;position:relative;margin:30px -6px 0;background:#f3efe6;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);transform:rotate(-.5deg)}
 .kp{position:absolute;clip-path:var(--cp);background:linear-gradient(135deg,var(--a),var(--b));isolation:isolate}
@@ -310,14 +363,14 @@ footer a{color:var(--ink2);text-decoration:none}
 
 <div class="hero">
   <div class="hero-bg"></div><div class="shock"></div>
-  <div class="brand"><img class="bic" src="lp/icon.webp" alt=""><div><div class="bname">アツマル</div><div class="btag">友だちと集まって遊ぶ星</div></div></div>
-  <h1><span class="l1">友だちと、</span><br><span class="acc l2">すぐ遊べる！</span></h1>
-  <p class="sub">競馬・会社経営・バトル・ポーカー・パチンコ・育成・クイズ…<b>ぜんぶ無料</b>。ブラウザですぐ。</p>
-  <div class="worlds" id="worlds"><svg class="orb" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="54" rx="47" ry="34"/><ellipse class="o2" cx="50" cy="50" rx="38" ry="44"/></svg><span class="shoot"></span></div>
-  <div class="hero-cta">
-    <button class="btn primary" onclick="go()">いますぐ遊ぶ 🚀</button>
-    <button class="btn ghost" onclick="document.getElementById('games').scrollIntoView()">ゲームを見る</button>
+  <div class="hcard">
+    <div class="hplanet"><i class="sp"></i><i class="rg"></i><i class="mn"></i></div>
+    <span class="pill">FREE<b>・</b>NO SIGN UP</span>
+    <h1><span class="l1">友だちと</span><br><span class="acc l2">集まって</span><br><span class="l3">遊ぼう。</span></h1>
+    <p class="sub">国を取り合う世界大戦、株と会社経営、競馬、早押しクイズ、お絵かき。リンクを送るだけで、みんなで集まって遊べるゲームを集めました。</p>
+    <div class="chips"><span>✦ 15以上のゲーム</span><span>✦ ぜんぶ無料</span><span>✦ 登録なし</span></div>
   </div>
+  <a class="bigcta hero-cta" href="javascript:go()"><span class="bi"><img src="lp/icon.webp" alt=""></span><span class="bt"><b>いますぐ遊ぶ<em>START</em></b><small>インストール不要・10秒でスタート</small></span><span class="ba">›</span></a>
   <div class="scroll-cue">SCROLL</div>
 </div>
 
