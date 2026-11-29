@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v184',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v185',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2894,7 +2894,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=184';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=185';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5005,7 +5005,7 @@ async function boot(tries){tries=tries||0;if(!tries)loadPop();
     else if(hasSbTok()){ // ログインの記録はあるのに確認できない＝サーバーが混んでいる。新規登録画面は出さない（別アカウントになってしまうため）
       if(tries>=1)bootErr(true);if(tries<6)setTimeout(()=>boot(tries+1),[1500,3000,5000,8000,12000,15000][tries]);return}
   }catch(e){console.warn('boot',e);
-    if(tries<3){setTimeout(()=>boot(tries+1),[1500,3000,6000][tries]);if(tries>=1)bootErr(true);return}
+    if(tries<3||(me&&tries<30)){setTimeout(()=>boot(tries+1),[1500,3000,6000][tries]||10000);if(tries>=1)bootErr(true);return}
     bootErr(true);return}
   bootErr(false);showOnb(false)}
 function bootErr(on){let b=$('bootErr');if(!on){if(b)b.remove();return}if(me)return;if(!b){b=document.createElement('div');b.id='bootErr';b.className='boot-err';b.innerHTML='<b>つながりにくいみたい…</b><small>電波のいいところで、もう一度ためしてね</small><button id="bootRe">もう一度つなぐ</button>';document.body.appendChild(b);b.querySelector('#bootRe').onclick=()=>{try{hap(8)}catch(e){}b.querySelector('#bootRe').textContent='つないでいます…';boot(3)}}else{const r=b.querySelector('#bootRe');if(r)r.textContent='もう一度つなぐ'}}
@@ -5023,7 +5023,7 @@ function goOnline(){
 addEventListener('visibilitychange',()=>{if(!plaza||!me)return;if(document.hidden){try{plaza.untrack()}catch(e){}}else presenceRefresh()});
 function presenceRefresh(){if(!plaza||!me||document.hidden)return;const st=plaza.state;if(st&&st!=='joined'&&st!=='joining'){try{sb.removeChannel(plaza)}catch(e){}plaza=null;plaza=sb.channel('presence:galaxy',{config:{presence:{key:me.id}}});plaza.on('presence',{event:'sync'},syncPlayers).on('broadcast',{event:'chat'},({payload})=>chatPing(payload)).on('broadcast',{event:'partyall'},({payload})=>{if(payload&&payload.from!==me.id)partyAllShow(payload)}).subscribe(s2=>{if(s2==='SUBSCRIBED')track()})}else{track();setTimeout(()=>{try{syncPlayers()}catch(e){}},600)}}
 setInterval(presenceRefresh,45000);addEventListener('online',()=>setTimeout(presenceRefresh,800));addEventListener('pageshow',()=>setTimeout(presenceRefresh,500));
-function track(){if(plaza&&me)plaza.track({t:Date.now(),name:me.name,avatar:me.avatar,planet:view==='galaxy'?'plaza':(focus==='home'?'plaza':focus)}).catch(()=>{})}
+let trAt=0,trT=0;function track(){const w=2500-(Date.now()-trAt);if(w>0){clearTimeout(trT);trT=setTimeout(track,w);return}trAt=Date.now();if(plaza&&me)plaza.track({t:Date.now(),name:me.name,avatar:me.avatar,planet:view==='galaxy'?'plaza':(focus==='home'?'plaza':focus)}).catch(()=>{})}
 function syncPlayers(){const st=plaza.presenceState();const seen=new Set();const counts={plaza:0,sync:0,quiz:0,mystery:0,ippo:0,chain:0,draw:0,jump:0};
   const onF=ONL&&Date.now()-ONL.at<90000;
   Object.entries(st).forEach(([id,arr])=>{const m=arr[arr.length-1];if(!m)return;if(onF&&id!==(me&&me.id)&&!ONL.set.has(id)&&!(m.t&&Date.now()-m.t<60000))return;seen.add(id);const pl=m.planet||'plaza';counts[pl]=(counts[pl]||0)+1;
@@ -7137,7 +7137,7 @@ let paSeen={},paTitle=0;
 function amSeen(){if(!me||!sb||document.hidden)return;try{sb.rpc('am_seen').then(()=>setTimeout(onlineFetch,400),()=>{})}catch(e){}}setInterval(amSeen,30000);setTimeout(amSeen,2500);
 addEventListener('visibilitychange',()=>{if(!me||!sb)return;if(document.hidden){try{sb.rpc('am_leave').then(()=>{},()=>{})}catch(e){}}else amSeen()});addEventListener('pagehide',()=>{try{me&&sb&&sb.rpc('am_leave').then(()=>{},()=>{})}catch(e){}});
 /* オンライン人数は「サーバーの最終アクセス」＋「いまつながった人」で数える（ゴースト・取りこぼし対策） */
-var ONL=null;async function onlineFetch(){if(!me||!sb||document.hidden)return;try{const{data,error}=await sb.rpc('am_online');if(error||!data||!Array.isArray(data.ids))return;ONL={set:new Set(data.ids),at:Date.now()};if(plaza)syncPlayers()}catch(e){}}setInterval(onlineFetch,45000);
+var ONL=null;async function onlineFetch(){if(!me||!sb||document.hidden)return;try{const{data,error}=await sb.rpc('am_online');if(error||!data||!Array.isArray(data.ids))return;ONL={set:new Set(data.ids),at:Date.now()};if(plaza){try{syncPlayers()}catch(e){onlineShow()}}else onlineShow()}catch(e){}}function onlineShow(){if(!ONL)return;const u=new Set(ONL.set);if(me&&!document.hidden)u.add(me.id);const n=u.size;try{$('onlineN').textContent=n;$('wdOn').textContent=n;galLabel.querySelector('span').textContent=n+'人がオンライン'}catch(e){}}setInterval(onlineFetch,45000);
 function partyAllShow(p){if(settings.invite===false)return;if(!p||!p.code||paSeen[p.code]||(typeof stageGame!=='undefined'&&0))return;paSeen[p.code]=1;document.querySelectorAll('#paOv').forEach(e=>e.remove());
   const el=document.createElement('div');el.id='paOv';let left=45;
   el.innerHTML='<div class="pa-box"><div class="pa-siren">🎮</div><div class="pa-t">パーティーのおさそい</div><div class="pa-av">'+avH(p.avatar||'')+'</div><p class="pa-m"><b>'+esc(p.name||'だれか')+'</b> さんが<br><b class="pa-g">'+gameName(p.game)+'</b> の仲間をさがしています</p><p class="pa-c">部屋 '+esc(p.code)+' ・ のこり <span id="paLeft">45</span>秒</p><button class="pa-go" id="paGo">参加する</button><button class="pa-no" id="paNo">今回はやめておく</button></div>';
@@ -9490,6 +9490,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=184" defer></script>
+<script src="v140.js?v=185" defer></script>
 </body>
 </html>
