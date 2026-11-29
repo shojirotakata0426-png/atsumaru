@@ -133,26 +133,22 @@ section{position:relative;padding:76px 18px;max-width:1060px;margin:0 auto}
 .feature .em2{position:absolute;right:14px;top:8px;font-size:84px;opacity:.92;filter:drop-shadow(0 12px 28px rgba(0,0,0,.5));animation:bob 5.5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14px) rotate(7deg)}}
 
-/* ===== マンガのコマ割り ===== */
-.koma{clear:both;margin-top:30px;background:#f3efe6;padding:9px;border-radius:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:116px;gap:8px;grid-auto-flow:dense;
-  box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);transform:rotate(-.6deg)}
-.kp{min-width:0;position:relative;overflow:hidden;clip-path:var(--cp);background:linear-gradient(135deg,var(--a),var(--b));display:flex;flex-direction:column;justify-content:flex-end;padding:12px 12px 11px;isolation:isolate}
-.kp::before{content:'';position:absolute;inset:-40%;z-index:-1;opacity:.5;
-  background:repeating-conic-gradient(from 0deg at var(--fx,70%) var(--fy,35%),rgba(255,255,255,.55) 0 1.4deg,transparent 1.4deg 7deg);
-  -webkit-mask:radial-gradient(circle at var(--fx,70%) var(--fy,35%),transparent 14%,#000 60%);mask:radial-gradient(circle at var(--fx,70%) var(--fy,35%),transparent 14%,#000 60%)}
-.kp::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.35;background:radial-gradient(rgba(0,0,0,.55) 1.1px,transparent 1.5px) 0 0/7px 7px;
-  -webkit-mask:linear-gradient(200deg,transparent 35%,#000);mask:linear-gradient(200deg,transparent 35%,#000)}
-.kp .no{position:absolute;left:10px;top:9px;font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.12em;color:#111;background:#fff;border:2px solid #111;padding:1px 6px;border-radius:4px}
-.kp .en{position:absolute;right:-6px;top:-10px;font-family:var(--en);font-weight:700;font-size:64px;line-height:1;color:rgba(255,255,255,.13);letter-spacing:-.04em;pointer-events:none}
-.kp .on{position:absolute;right:8px;top:26px;font-family:var(--disp);font-weight:900;font-size:clamp(13px,3.8vw,19px);white-space:nowrap;color:var(--yellow);transform:rotate(-10deg);
+/* ===== マンガのコマ割り（隙間一定の計算レイアウト） ===== */
+.koma{clear:both;position:relative;margin:30px -6px 0;background:#f3efe6;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);transform:rotate(-.5deg)}
+.kp{position:absolute;inset:0;clip-path:var(--cp);background:linear-gradient(135deg,var(--a),var(--b));isolation:isolate}
+.kp::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:repeating-conic-gradient(from 0deg at var(--fx) var(--fy),rgba(255,255,255,.55) 0 1.4deg,transparent 1.4deg 7deg);
+  -webkit-mask:radial-gradient(circle at var(--fx) var(--fy),transparent 40px,#000 var(--fr,220px));mask:radial-gradient(circle at var(--fx) var(--fy),transparent 40px,#000 var(--fr,220px))}
+.kp::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.32;background:radial-gradient(rgba(0,0,0,.55) 1.1px,transparent 1.5px) 0 0/7px 7px}
+.kc{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 18px 24px}
+.kp .no{position:absolute;left:14px;top:12px;font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.12em;color:#111;background:#fff;border:2px solid #111;padding:1px 6px;border-radius:4px}
+.kp .en{position:absolute;right:6px;top:2px;font-family:var(--en);font-weight:700;line-height:1;color:rgba(255,255,255,.14);letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
+.kp .on{position:absolute;right:14px;top:30px;font-family:var(--disp);font-weight:900;color:var(--yellow);white-space:nowrap;transform:rotate(-10deg);
   text-shadow:2px 2px 0 #111,-2px 2px 0 #111,2px -2px 0 #111,-2px -2px 0 #111,0 3px 0 #111,3px 0 0 #111,0 -3px 0 #111,-3px 0 0 #111;animation:boing 2.6s ease-in-out infinite}
 @keyframes boing{0%,100%{transform:rotate(-10deg) scale(1)}12%{transform:rotate(-14deg) scale(1.18)}24%{transform:rotate(-8deg) scale(1)}}
-.kp .t{font-family:var(--disp);font-weight:900;font-size:clamp(15px,4.6vw,21px);word-break:keep-all;overflow-wrap:anywhere;line-height:1.1;color:#fff;letter-spacing:.01em;
+.kp .t{font-family:var(--disp);font-weight:900;line-height:1.1;color:#fff;word-break:keep-all;overflow-wrap:anywhere;
   text-shadow:2.5px 2.5px 0 #111,-2.5px 2.5px 0 #111,2.5px -2.5px 0 #111,-2.5px -2.5px 0 #111,0 3px 0 #111,3px 0 0 #111,0 -3px 0 #111,-3px 0 0 #111,4px 5px 0 rgba(0,0,0,.35)}
-.kp .s{align-self:flex-start;margin-top:7px;font-size:11px;font-weight:800;color:#111;background:#fff;border:2px solid #111;border-radius:999px;padding:3px 10px;line-height:1.25}
-.kp.big .t{font-size:30px}.kp.big .on{font-size:26px;top:34px;right:20px}.kp.big .en{font-size:96px}
-.kp.wide .t{font-size:26px}
-.kp.c2:not(.big) .on{display:none}.kp.c2 .s{font-size:9.5px;white-space:nowrap;padding:2px 7px}.kp.c2:not(.big) .t{font-size:clamp(14px,4.2vw,18px)}.kp.big.c2 .t{font-size:clamp(17px,5.2vw,23px)}.kp.big.c2 .on{font-size:clamp(14px,4vw,18px);right:6px}.kp.big.c2 .en{font-size:64px}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.r2{grid-row:span 2}
+.kp .s{align-self:flex-start;margin-top:7px;font-weight:800;color:#111;background:#fff;border:2px solid #111;border-radius:999px;padding:3px 10px;line-height:1.25;white-space:nowrap}
 .kp.reveal{transform:translate(-30vw,70px) rotate(-9deg) scale(.85)}.kp.reveal.r{transform:translate(30vw,70px) rotate(9deg) scale(.85)}.kp.reveal.in{transform:none}
 /* 特集：画像上・文字下 */
 .feature{display:flex;flex-direction:column;justify-content:flex-start;padding:0 0 24px;min-height:0!important}
@@ -161,6 +157,23 @@ section{position:relative;padding:76px 18px;max-width:1060px;margin:0 auto}
 .feature.earth .bg{background:linear-gradient(180deg,transparent 65%,#0b1036),url('lp/earth.webp') center/cover!important}
 .feature.biz .bg{background:linear-gradient(180deg,transparent 65%,#1c1006),url('lp/biz.webp') center/cover!important}
 .feature .tag{margin:16px 20px 0!important}.feature h3,.feature p{margin-left:20px;margin-right:20px}
+/* 特集：壮大な登場 */
+.spot{margin-left:-18px;margin-right:-18px;gap:22px}
+.feature{border-radius:0;border-left:0;border-right:0}
+.feature .bg{aspect-ratio:4/3.1}
+.feature.cine{clip-path:inset(46% 0 46% 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+.feature.cine.in{clip-path:inset(0 0 0 0)}
+.feature.cine .bg{transform:scale(1.45);filter:brightness(.55) saturate(1.3) blur(3px);transition:transform 3.2s cubic-bezier(.16,1,.3,1) .2s,filter 2.2s ease .2s}
+.feature.cine.in .bg{transform:scale(1.04);filter:none}
+.feature.cine .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);mix-blend-mode:overlay}
+.feature.cine.in .bg::after{animation:sweep 1.6s ease 1.1s forwards}
+@keyframes sweep{to{transform:translateX(120%)}}
+.feature.cine .tag,.feature.cine h3,.feature.cine p{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .9s ease}
+.feature.cine.in .tag{opacity:1;transform:none;filter:none;transition-delay:1.1s}
+.feature.cine.in h3{opacity:1;transform:none;filter:none;transition-delay:1.3s;letter-spacing:.02em}
+.feature.cine.in p{opacity:1;transform:none;filter:none;transition-delay:1.55s}
+.feature.cine h3{font-size:clamp(28px,8vw,40px)!important;letter-spacing:.3em;transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .9s ease,letter-spacing 1.4s cubic-bezier(.16,1,.3,1)}
+.feature.cine .bg{will-change:transform}
 /* 手順 */
 .steps{clear:both;display:grid;gap:14px;margin-top:30px}
 .step{display:flex;gap:17px;align-items:flex-start;border-radius:20px;padding:20px;backdrop-filter:blur(8px);
@@ -220,10 +233,10 @@ footer a{color:var(--ink2);text-decoration:none}
 <section>
   <div class="reveal"><div class="ey">Big Worlds</div><div class="h2">本気で遊ぶ、2つの星。</div></div>
   <div class="spot">
-    <div class="feature earth reveal"><div class="bg"></div><span class="em2">🌍</span>
+    <div class="feature earth cine"><div class="bg"></div><span class="em2">🌍</span>
       <span class="tag">地球戦争</span><h3>世界を、取り合え。</h3>
       <p>本物の地図で国を建て、軍を動かし、同盟を組む。資源・外交・連合軍。あなたの留守中も世界は動き続ける。</p></div>
-    <div class="feature biz reveal"><div class="bg"></div><span class="em2">📈</span>
+    <div class="feature biz cine"><div class="bg"></div><span class="em2">📈</span>
       <span class="tag">ビジネスの星</span><h3>お金で、頂点へ。</h3>
       <p>株を売買し、会社を育て、国営化でGDPを跳ね上げる。競馬にパチンコ、いろんな稼ぎ方で資産を競う。</p></div>
   </div>
@@ -257,24 +270,59 @@ const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W,H;
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=[];const n=Math.min(160,innerWidth/6.5);for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.02+.004})}
 rs();addEventListener('resize',rs);
 (function tw(){cx.clearRect(0,0,W,H);for(const s of st){s.a+=s.s;const o=.3+Math.abs(Math.sin(s.a))*.7;cx.globalAlpha=o;cx.fillStyle=o>.85?'#bfe6ff':'#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.globalAlpha=1;requestAnimationFrame(tw)})();
-const P1='polygon(0 0,100% 0,100% 92%,0 100%)',P2='polygon(0 0,100% 10%,100% 100%,0 100%)',P3='polygon(5% 0,100% 0,95% 100%,0 100%)',P4='polygon(0 0,95% 0,100% 100%,0 100%)',P5='polygon(0 8%,100% 0,100% 100%,0 92%)',P6='polygon(0 0,100% 0,100% 100%,4% 100%)';
+/* ---- コマ割り：斜めの線で順に切り分け、線の両側を同じ幅(GAP)だけ離す ---- */
 const G=[
- ['アワセロ！','毎日のお題で、みんなとシンクロ','SYNC','せーの！','#2b6cff','#7a3cff','big c4 r2',P1,'72%','30%'],
- ['ハヤオセ！','早押しクイズ','QUIZ','ピンポン！','#ff9a1f','#ff4d4d','c2',P2],
- ['ミヤブレ！','ワードウルフ','WOLF','ジーッ…','#3a2a7a','#8a4cff','c2',P3],
- ['ツナゲ！','絵しりとり','CHAIN','スラスラ','#0fa6a0','#2bd47a','c3',P4],
- ['アテロ！','お絵かきクイズ','DRAW','わかった！','#ff4fa3','#ff8a3d','c3',P5],
- ['ガッタイ！','星の合体パズル','MERGE','ドッカーン','#ff6a2b','#ffc23a','big c2 r2',P6,'50%','30%'],
- ['ヨケロ！','いん石よけ','DODGE','ヒュンッ','#1a2b6b','#ff3d7f','c4',P2],
- ['ナガアタマ遠征隊','放置RPG','QUEST','ザッザッ','#2d6a3a','#9bd13a','c4',P1],
- ['カットバセ！','ホームランダービー','HOMERUN','カキーン！','#0b5bd3','#26c6ff','wide c6',P5,'85%','40%'],
- ['トベ！イッポ','ひとりでアクション','JUMP','ぴょーん','#ff5fa8','#b45cff','c3',P3],
- ['ツミアゲ！','タワーづくり','STACK','グラグラ','#c2412b','#ff9b3a','c3',P4],
- ['イッポ','育成ゲーム','RAISE','すくすく','#ff8fb8','#ffc7a1','wide c6',P1,'15%','40%']];
-document.getElementById('cards').innerHTML=G.map((g,i)=>'<div class="kp reveal '+g[6]+'" style="--a:'+g[4]+';--b:'+g[5]+';--cp:'+g[7]+(g[8]?';--fx:'+g[8]+';--fy:'+g[9]:'')+'"><span class="en">'+g[2]+'</span><span class="no">No.'+String(i+1).padStart(2,'0')+'</span><span class="on">'+g[3]+'</span><div class="t">'+g[0]+'</div><div class="s">'+g[1]+'</div></div>').join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ ['アワセロ！','毎日のお題で、みんなとシンクロ','SYNC','せーの！','#2b6cff','#7a3cff'],
+ ['ハヤオセ！','早押しクイズ','QUIZ','ピンポン！','#ff9a1f','#ff4d4d'],
+ ['ミヤブレ！','ワードウルフ','WOLF','ジーッ…','#3a2a7a','#8a4cff'],
+ ['ツナゲ！','絵しりとり','CHAIN','スラスラ','#0fa6a0','#2bd47a'],
+ ['アテロ！','お絵かきクイズ','DRAW','わかった！','#ff4fa3','#ff8a3d'],
+ ['ガッタイ！','星の合体パズル','MERGE','ドッカーン','#ff6a2b','#ffc23a'],
+ ['ヨケロ！','いん石よけ','DODGE','ヒュンッ','#1a2b6b','#ff3d7f'],
+ ['ナガアタマ遠征隊','放置RPG','QUEST','ザッザッ','#2d6a3a','#9bd13a'],
+ ['カットバセ！','ホームランダービー','HOMERUN','カキーン！','#0b5bd3','#26c6ff'],
+ ['トベ！イッポ','ひとりでアクション','JUMP','ぴょーん','#ff5fa8','#b45cff'],
+ ['ツミアゲ！','タワーづくり','STACK','グラグラ','#c2412b','#ff9b3a'],
+ ['イッポ','育成ゲーム','RAISE','すくすく','#ff8fb8','#ffc7a1']];
+// 分割の木：h=横に切る / v=縦に切る、at=位置(0〜1)、k=傾き(1=標準)、数字=コマ番号
+const TREE={h:1,at:.26,k:1,a:{v:1,at:.6,k:-1,a:0,b:{h:1,at:.5,k:-1,a:1,b:2}},
+  b:{h:1,at:.19,k:-1,a:{v:1,at:.5,k:1,a:3,b:4},
+  b:{h:1,at:.34,k:1,a:{v:1,at:.42,k:1,a:5,b:{h:1,at:.5,k:1,a:6,b:7}},
+  b:{h:1,at:.3,k:-1,a:8,b:{h:1,at:.54,k:1,a:{v:1,at:.5,k:-1,a:9,b:10},b:11}}}}};
+const GAP=8,MARGIN=9;
+function clipHalf(poly,P,Q,keep){ // 直線PQからkeep(px)以上離れた側だけ残す（keep>0で左側、<0で右側）
+  const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy),sgn=Math.sign(keep),off=Math.abs(keep);
+  const d=X=>sgn*((dx*(X[1]-P[1])-dy*(X[0]-P[0]))/L)-off;const out=[];
+  for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length],da=d(A),db=d(B);
+    if(da>=0)out.push(A);if((da>=0)!==(db>=0)){const t=da/(da-db);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}}
+  return out}
+function bbox(poly){const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
+function layout(node,poly,res){
+  if(typeof node==='number'){res[node]=poly;return}
+  const[x0,y0,x1,y1]=bbox(poly),w=x1-x0,h=y1-y0;let P,Q;
+  if(node.h){const y=y0+h*node.at,t=Math.min(18,w*.05)*node.k;P=[x0-10,y-t];Q=[x1+10,y+t]}
+  else{const x=x0+w*node.at,t=Math.min(22,h*.09)*node.k;P=[x-t,y1+10];Q=[x+t,y0-10]}
+  layout(node.a,clipHalf(poly,P,Q,-GAP/2),res);layout(node.b,clipHalf(poly,P,Q, GAP/2),res)}
+function buildKoma(){const box=document.getElementById('cards');const W=box.clientWidth;const H=Math.round(W*2.6);box.style.height=H+'px';
+  const res=[];layout(TREE,[[MARGIN,MARGIN],[W-MARGIN,MARGIN],[W-MARGIN,H-MARGIN],[MARGIN,H-MARGIN]],res);
+  const keep=box.querySelectorAll('.kp.in').length>0;
+  box.innerHTML=G.map((g,i)=>{const poly=res[i];const[x0,y0,x1,y1]=bbox(poly),bw=x1-x0,bh=y1-y0;
+    const fs=Math.max(13,Math.min(34,bw/7.4,bh/4.4,(bw-64)/g[0].length)),ss=Math.max(9.5,Math.min(12,bw/18)),os=Math.max(13,Math.min(26,bw/9)),es=Math.min(110,bh*.8);
+    const cp='polygon('+poly.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+    const small=bw<150||bh<150;
+    return '<div class="kp reveal'+(keep?' in':'')+'" style="--a:'+g[4]+';--b:'+g[5]+';--cp:'+cp+';--fx:'+(x0+bw*.7).toFixed(0)+'px;--fy:'+(y0+bh*.35).toFixed(0)+'px;--fr:'+Math.max(bw,bh).toFixed(0)+'px">'+
+      '<div class="kc" style="left:'+x0+'px;top:'+y0+'px;width:'+bw+'px;height:'+bh+'px">'+
+      '<span class="en" style="font-size:'+es+'px">'+g[2]+'</span><span class="no">No.'+String(i+1).padStart(2,'0')+'</span>'+
+      (small?'':'<span class="on" style="font-size:'+os+'px">'+g[3]+'</span>')+
+      '<div class="t" style="font-size:'+fs+'px">'+g[0]+'</div><div class="s" style="font-size:'+ss+'px">'+g[1]+'</div></div></div>'}).join('');
+  if(window.io)box.querySelectorAll('.kp.reveal:not(.in)').forEach((el,i)=>{if(i%2)el.classList.add('r');el.style.transitionDelay=(i%4*90)+'ms';io.observe(el)})}
+buildKoma();let kmT;addEventListener('resize',()=>{clearTimeout(kmT);kmT=setTimeout(buildKoma,150)});
+window.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});const io=window.io;
 document.querySelectorAll('.reveal').forEach((el,i)=>{if(i%2)el.classList.add('r');el.style.transitionDelay=(i%4*90)+'ms';io.observe(el)});
 addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('scrolled',scrollY>30));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.cine').forEach(el=>cio.observe(el));
+/* 絵がゆっくり奥へ（スクロール連動） */
+addEventListener('scroll',()=>{document.querySelectorAll('.feature.cine.in .bg').forEach(b=>{const r=b.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;b.style.backgroundPosition='center '+(50+k*18).toFixed(1)+'%'})},{passive:true});
 </script>
 </body>
 </html>
