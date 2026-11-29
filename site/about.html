@@ -286,6 +286,20 @@ body.go .chips span{animation:pop .6s cubic-bezier(.2,1.4,.4,1) forwards}
 body.go .chips span:nth-child(1){animation-delay:1.75s}body.go .chips span:nth-child(2){animation-delay:1.87s}body.go .chips span:nth-child(3){animation-delay:1.99s}
 body.go .hero .bigcta{animation:cardIn 1s cubic-bezier(.16,1,.3,1) 2.15s forwards!important}
 body.go .hero .scroll-cue{animation:fadeUp .8s ease 2.7s forwards!important}
+
+/* ===== 軽量化（スマホで重い効果を外す） ===== */
+.aurora,.grain{display:none!important}
+.blob{animation:none!important;filter:none!important;mix-blend-mode:normal!important;opacity:.32!important}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.scrolled{background:rgba(6,8,28,.94)!important}
+.hcard{background:linear-gradient(160deg,rgba(40,44,90,.62),rgba(18,20,52,.6) 60%)!important}
+.reveal{will-change:auto!important}
+.mascot{filter:none!important}
+.kp .on{animation:none!important}
+body.go .hero-bg{animation:bgIn 2.6s cubic-bezier(.16,1,.3,1) forwards!important}
+.feature.cine .bg{will-change:auto!important}
+.lite #stars,.lite .blob{display:none!important}
+.lite .mascot,.lite .hplanet .rg,.lite .hplanet .mn{animation:none!important}
 /* ===== マンガのコマ割り（隙間一定の計算レイアウト） ===== */
 .koma{clear:both;position:relative;margin:30px -6px 0;background:#f3efe6;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.2);transform:rotate(-.5deg)}
 .kp{position:absolute;clip-path:var(--cp);background:linear-gradient(135deg,var(--a),var(--b));isolation:isolate}
@@ -417,10 +431,13 @@ footer a{color:var(--ink2);text-decoration:none}
 
 <script>
 function go(){location.href='./'}
-const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W,H;
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=[];const n=Math.min(160,innerWidth/6.5);for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.02+.004})}
-rs();addEventListener('resize',rs);
-(function tw(){cx.clearRect(0,0,W,H);for(const s of st){s.a+=s.s;const o=.3+Math.abs(Math.sin(s.a))*.7;cx.globalAlpha=o;cx.fillStyle=o>.85?'#bfe6ff':'#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.globalAlpha=1;requestAnimationFrame(tw)})();
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W,H,lastT=0,scrT=0;
+const LITE=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(LITE)document.documentElement.classList.add('lite');
+function rs(){const d=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);st=[];const n=Math.min(90,W/5);for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,a:Math.random()*6,s:Math.random()*.05+.01})}
+rs();let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(Math.abs(innerWidth-W)>2)rs()},250)});
+addEventListener('scroll',()=>{scrT=performance.now()},{passive:true});
+function tw(t){requestAnimationFrame(tw);if(LITE||document.hidden||t-lastT<42||t-scrT<150)return;lastT=t;cx.clearRect(0,0,W,H);for(const q of st){q.a+=q.s;const o=.3+Math.abs(Math.sin(q.a))*.7;cx.globalAlpha=o;cx.fillStyle=o>.85?'#bfe6ff':'#fff';cx.fillRect(q.x,q.y,q.r*1.6,q.r*1.6)}cx.globalAlpha=1}
+if(!LITE)requestAnimationFrame(tw);else{cx.fillStyle='#fff';for(const q of st){cx.globalAlpha=.6;cx.fillRect(q.x,q.y,q.r*1.4,q.r*1.4)}}
 /* ---- コマ割り：斜めの線で順に切り分け、線の両側を同じ幅(GAP)だけ離す ---- */
 const G=[
  ['アワセロ！','毎日のお題で、みんなとシンクロ','SYNC','せーの！','#2b6cff','#7a3cff'],
@@ -498,10 +515,9 @@ document.querySelectorAll('.stat').forEach(el=>sio.observe(el));
   function go(){if(b.classList.contains('go'))return;b.classList.add('go');it.classList.add('out');setTimeout(()=>it.remove(),1200);try{sessionStorage.setItem('lp_intro','1')}catch(e){}}
   if(skip){it.remove();b.classList.add('go');return}
   it.addEventListener('click',go);setTimeout(go,2400)})();
-addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('scrolled',scrollY>30));
+{const hd=document.getElementById('hd');let sc=false;addEventListener('scroll',()=>{const v=scrollY>30;if(v!==sc){sc=v;hd.classList.toggle('scrolled',v)}},{passive:true})}
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.cine').forEach(el=>cio.observe(el));
-/* 絵がゆっくり奥へ（スクロール連動） */
-addEventListener('scroll',()=>{document.querySelectorAll('.feature.cine.in .bg').forEach(b=>{const r=b.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;b.style.backgroundPosition='center '+(50+k*18).toFixed(1)+'%'})},{passive:true});
+
 </script>
 </body>
 </html>
