@@ -51,7 +51,7 @@ const CPUPAL=['#b9ad8c','#9fb59a','#ad9fbf','#bc9f98','#97adbf','#bcb594','#9fbc
 const NATPAL=['#ff5a4e','#ff9f1c','#ffd23f','#3ddc97','#2ec4ff','#4361ee','#9b5de5','#f15bb5','#00bbf9','#e63946','#06d6a0','#ffffff'];
 const XCOL='#d8cbb0';
 const EA=window.EA={on:false,mode:'globe',pol:true,sel:null,army:null,moveMode:false,plan:null,world:null,me:null,found:null,loaded:false,fx:[],wv:-1,cpu:{},cpuCap:new Map(),mil:new Map(),claims:new Map(),ownMap:new Map()};
-const $=id=>document.getElementById(id);const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);const _dis=(id,v)=>{const e=document.getElementById(id);if(e)e.disabled=v};const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm=m=>{m=+m||0;const a=Math.abs(m);return (m<0?'−':'')+(a>=1e6?(a/1e6).toFixed(2)+'兆ドル':a>=100?(a>=1e4?Math.round(a/100).toLocaleString():(a/100).toFixed(a>=1000?0:1))+'億ドル':Math.round(a)+'百万ドル')};
 const fms=m=>{m=+m||0;const a=Math.abs(m);return (m<0?'−':'')+(a>=1e6?(a/1e6).toFixed(1)+'兆':a>=100?Math.round(a/100).toLocaleString()+'億':Math.round(a)+'百万')};
 const fy=y=>{y=+y||0;return y>=1e8?(y/1e8).toLocaleString(undefined,{maximumFractionDigits:1})+'億円':Math.round(y/1e4).toLocaleString()+'万円'};
@@ -782,12 +782,12 @@ function makeList(id){const L=Object.keys(UFAC).filter(u=>facLv(id,UFAC[u])>0);c
 function trainDlg(id,u){const U=(EA.me.units||[]).find(x=>x.k===u);if(!U)return;const flv=facLv(id,UFAC[u]);const N=EA.me.n;const vmax=5+5*flv;const gm={soc:.85,mil:.9,rep:.95}[N.gov]||1;
   const capM=Math.floor(N.money/(U.cost*gm)),capP=Math.floor(N.mp/U.mp);let capR=99;for(const r in U.res)capR=Math.min(capR,Math.floor(((N.res||{})[r]||0)/U.res[r]));
   let n=Math.max(1,Math.min(vmax,capM,capP,capR,5));
-  const draw=()=>{const secs=Math.max(5,Math.round(U.train*n*(1-.07*(flv-1))));const res=Object.keys(U.res).map(r=>RESN[r]+' '+(U.res[r]*n)).join('・');
+  const draw=()=>{const secs=Math.max(5,Math.round(U.train*n*(1-.07*(flv-1))));const res=Object.keys(U.res).map(r=>RESN[r]+' '+(U.res[r]*n)).join('・');const capA=Math.max(0,Math.min(capM,capP,capR)),lack=[];if(capM<n)lack.push('お金');if(capP<n)lack.push('人的資源');if(capR<n)lack.push('資源');
     panel('mk:'+id+':'+u,'<div class="ea-ph">'+unitIcon(u,22)+'<h3>'+UNITF[u]+'をつくる<small>'+esc2(P[id].name)+' の'+FACN[UFAC[u]]+' Lv'+flv+'（1回に'+vmax+'まで）</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
       '<div class="ea-grid g3"><div><small>攻撃</small><b>'+U.atk+'</b></div><div><small>防御</small><b>'+U.def+'</b></div><div><small>速さ</small><b>'+U.spd+'</b></div></div>'+
       '<div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0"><div class="ea-stepper"><button id="eaM">−</button><b id="eaN">'+n+'</b><button id="eaP">＋</button></div><button class="ea-b" id="eaMax">最大</button></div>'+
       '<div class="ea-grid"><div><small>費用</small><b>'+fm(U.cost*n*gm)+'</b></div><div><small>時間</small><b>'+ftime(secs)+'</b></div><div><small>人的資源</small><b>'+U.mp*n+'千人 <span style="opacity:.6;font-size:11px">（いま'+Math.floor(N.mp)+'）</span></b></div><div><small>資源</small><b style="font-size:12px">'+(res||'なし')+'</b></div></div>'+
-      '<div class="ea-row"><button class="ea-b pri big shine" id="eaGo">'+ico('camp')+n+'つくる</button></div><p style="font-size:11px;opacity:.65;margin:0">できた部隊はこの州の軍に加わります。人的資源は時間で回復します。</p>');
+      (lack.length?'<p style="font-size:12px;color:#ffb3a8;margin:4px 0 0;line-height:1.6">'+ico('lock',13)+' '+lack.join('・')+'が足りません'+(capA>0?'（いまは最大'+capA+'まで）':'（いまはつくれません）')+'</p>':'')+'<div class="ea-row"><button class="ea-b '+(lack.length?'':'pri shine ')+'big" id="eaGo"'+(lack.length?' disabled':'')+'>'+ico('camp')+n+'つくる</button></div><p style="font-size:11px;opacity:.65;margin:0">できた部隊はこの州の軍に加わります。人的資源は時間で回復します。</p>');
     $('eaM').onclick=()=>{n=Math.max(1,n-1);draw()};$('eaP').onclick=()=>{n=Math.min(vmax,n+1);draw()};$('eaMax').onclick=()=>{n=Math.max(1,Math.min(vmax,capM,capP,capR));draw()};
     const gb=$('eaGo');gb.onclick=async()=>{gb.disabled=true;const r=await rpc('geo_train',{p_prov:id,p_unit:u,p_n:n});if(r&&r.ok){SFX('open');H([8,30,8]);floatProv(id,UNIT[u]+'×'+n+' 生産開始','#9fd0ff');advSay(UNITF[u]+'×'+n+'の生産を始めました。'+ftime(r.secs)+'で完成します');await refreshMe();selectProv(id,'make',true)}else gb.disabled=false}};draw()}
 
@@ -964,7 +964,7 @@ function bulkSheet(kind,key){const m=EA.me,N=m.n,bq=new Set((m.bq||[]).map(q=>q.
     else{const fr=Math.max(0,bslots()-(EA.me.bq||[]).length);if(kind==='n'&&sel.length){const fd=(EA.me.fdef||{})[key]||{};txt+=' ・ 1か所 約'+fm(fd.c||0)+'〜'}txt+=sel.length>fr?' ・ すぐ始まるのは'+fr+'か所、残りは予約（工事枠があくと自動で開始）':''}$('bkSum').textContent=txt};
   pm.querySelectorAll('input').forEach(i=>i.oninput=i.onchange=sum);$('bkAll').onclick=()=>{boxes().forEach(b=>b.checked=true);sum()};$('bkNone').onclick=()=>{boxes().forEach(b=>b.checked=false);sum()};
   const mx=$('bkMax');if(mx)mx.onclick=()=>{$('bkN').value='';pm.querySelectorAll('[data-bn]').forEach(i=>i.value='');sum()};sum();
-  $('bkGo').onclick=async()=>{const sel=boxes().filter(b=>b.checked).map(b=>+b.dataset.bk);if(!sel.length){advSay('場所をえらんでください');return}$('bkGo').disabled=true;let r;
+  $('bkGo').onclick=async()=>{const sel=boxes().filter(b=>b.checked).map(b=>+b.dataset.bk);if(!sel.length){advSay('場所をえらんでください');return}_dis('bkGo',true);let r;
     if(kind==='n'){r=await rpc('geo_bulk_build3',{p_kind:key,p_provs:sel},true);closeModal();
       if(r&&r.ok){SFX('open');H([8,30,8]);popNote(FACEMO[key]||'🏗',FACN[key]+'を'+r.n+'か所に建設','工事枠があくと順番に始まります','#9fffb0');advSay(FACN[key]+'：'+r.n+'か所の建設を予約しました'+(r.skipped?'（'+r.skipped+'か所は条件が合わず対象外）':'')+'。工事枠があくたびに自動で始まります')}else advSay((r&&r.msg)||'建てられませんでした')}
     else if(kind==='b'){r=await rpc('geo_bulk_build2',{p_kind:key,p_provs:sel},true);closeModal();
@@ -1114,7 +1114,7 @@ function provPlanSheet(id){const kinds=FAC.slice();let lvl=2;let sel=new Set(kin
     m.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{lvl=+b.dataset.pl;render()});
     m.querySelectorAll('[data-pk]').forEach(b=>b.onchange=()=>{b.checked?sel.add(b.dataset.pk):sel.delete(b.dataset.pk);clearTimeout(EA.ppT);EA.ppT=setTimeout(render,250)});
     $('ppAll').onclick=()=>{kinds.forEach(k=>sel.add(k));render()};$('ppNone').onclick=()=>{sel.clear();render()};
-    $('ppGo').onclick=async()=>{$('ppGo').disabled=true;const r=await rpc('geo_prov_plan',{p_prov:id,p_level:lvl,p_kinds:[...sel]},true);closeModal();
+    $('ppGo').onclick=async()=>{_dis('ppGo',true);const r=await rpc('geo_prov_plan',{p_prov:id,p_level:lvl,p_kinds:[...sel]},true);closeModal();
       if(r&&r.ok){SFX('open');H([8,30,8]);popNote('🏗',P[id].name+'の整備を予約','工事'+r.ups+'回・約'+fm(r.est),'#ffd36a');advSay(P[id].name+'の整備を始めました。工事枠があくたびに自動で進みます');await refreshMe();selectProv(id,'fac',true)}else advSay((r&&r.msg)||'できませんでした')}};
   render()}
 function multiPickStart(){closePanel();EA.multiPick=true;let c=$('eaPickHint');if(!c){c=document.createElement('div');c.id='eaPickHint';($('eaUI')||document.body).appendChild(c)}
@@ -1649,7 +1649,7 @@ async function openChat(tab,peer){if(!alive())return startFound();cmBind();if(ta
   $('eaChMini').onchange=e=>{if(e.target.checked){$('eaCM').classList.add('on');try{localStorage.setItem('ea_cm','1')}catch(x){}}else cmClose()};
   const box=$('eaChatBox');box.scrollTop=box.scrollHeight;
   box.onclick=e=>{const f=e.target.closest('[data-cu]');if(f)chatWho(f.dataset.cu,f.dataset.cn,+f.closest('[data-cid]').dataset.cid)};
-  const go=async()=>{const i=$('eaChIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch)return;$('eaChGo').disabled=true;const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);$('eaChGo').disabled=false;if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
+  const go=async()=>{const i=$('eaChIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch)return;_dis('eaChGo',true);const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);_dis('eaChGo',false);if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
   $('eaChGo').onclick=go;$('eaChIn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()};
   await chatPull(true);chatTimer()}
 function chatTimer(){clearInterval(EA.chatT);const big0=(EA.panelKey||'').startsWith('chat:');EA.chatT=setInterval(()=>{const big=(EA.panelKey||'').startsWith('chat:')&&EA.panelKey!=='chat:dm';const mini=$('eaCM')&&$('eaCM').classList.contains('on');if(!big&&!mini){clearInterval(EA.chatT);return}const ui=$('eaUI');if(!document.hidden&&ui&&ui.classList.contains('on'))chatPull()},big0?4000:12000)}
@@ -1670,7 +1670,7 @@ function cmPos(){const el=$('eaCM'),t=$('eaTim'),ms=$('eaMis');if(!el)return;con
 function cmBind(){const el=$('eaCM');if(!el||el.dataset.b)return;el.dataset.b=1;cmPos();try{if(window.ResizeObserver){const ro=new ResizeObserver(cmPos);['eaTim','eaMis'].forEach(id=>{const x=$(id);if(x)ro.observe(x)})}}catch(e){}setInterval(cmPos,3000);
   el.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>{H(4);const t=b.dataset.cmt;if(t==='x')return cmClose();if(t==='dm'&&EA.chat.tab==='dm'&&EA.chat.peer){EA.chat.peer=null}EA.chat.tab=t;cmOpen()});
   $('eaCMLog').onclick=e=>{H(4);const u=e.target.closest('[data-pu]');if(u){openChat('dm',{uid:u.dataset.pu,nm:u.dataset.pn});return}if(e.target.closest('[data-pick]')){EA.chat.peer=null;openChat('dm');return}openChat(EA.chat.tab)};
-  const go=async()=>{const i=$('eaCMIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch){advSay(EA.chat.tab==='dm'?'相手をえらんでください':'連合軍に入ると書きこめます');return}$('eaCMGo').disabled=true;const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);$('eaCMGo').disabled=false;if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
+  const go=async()=>{const i=$('eaCMIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch){advSay(EA.chat.tab==='dm'?'相手をえらんでください':'連合軍に入ると書きこめます');return}_dis('eaCMGo',true);const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);_dis('eaCMGo',false);if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
   $('eaCMGo').onclick=go;$('eaCMIn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()}}
 function chatWho(uid,nm,cid){const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(nm||'')+'</h4><div class="ea-list">'+
     '<button class="ea-li" data-ww="dm"><span class="ea-ui">'+ico('chat')+'</span><div class="t"><b>個人チャットで話す</b></div></button>'+
@@ -1853,10 +1853,10 @@ function foundForm(){const F=EA.found;const N=F.edit&&EA.me&&EA.me.n;
   pnl.querySelectorAll('[data-gv]').forEach(b=>b.onclick=()=>{F.gov=b.dataset.gv;re()});pnl.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{F.title=b.dataset.ti;re()});
   pnl.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{F.color=b.dataset.col;re()});pnl.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{fl.p=b.dataset.fp;re()});
   pnl.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{const [i,c]=b.dataset.fc.split('|');fl.c[+i]=c;re()});pnl.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{fl.e=b.dataset.fe;re()});
-  $('eaDoFound').onclick=async()=>{const nm=(F.name||'').trim();if(!nm){toast('国名を入れてね');return}const fu=full().trim();$('eaDoFound').disabled=true;
-    if(F.edit){const r=await rpc('geo_set',{p:{name:nm,full:fu,flag:fl,color:F.color,title:F.title,motto:F.motto}});$('eaDoFound').disabled=false;if(r&&r.ok){advSay('保存しました');EA.found=null;await refreshAll();openLand('home')}return}
+  $('eaDoFound').onclick=async()=>{const nm=(F.name||'').trim();if(!nm){toast('国名を入れてね');return}const fu=full().trim();_dis('eaDoFound',true);
+    if(F.edit){const r=await rpc('geo_set',{p:{name:nm,full:fu,flag:fl,color:F.color,title:F.title,motto:F.motto}});_dis('eaDoFound',false);if(r&&r.ok){advSay('保存しました');EA.found=null;await refreshAll();openLand('home')}return}
     const r=await rpc('geo_found',{p_prov:F.prov,p_name:nm,p_full:fu,p_flag:fl,p_color:F.color,p_gov:F.gov,p_title:F.title});
-    if(r&&r.ok){if(F.motto)await rpc('geo_set',{p:{motto:F.motto}},true);const id=F.prov;EA.found=null;closePanel();await refreshAll();foundFx(fu,id)}else $('eaDoFound').disabled=false}}
+    if(r&&r.ok){if(F.motto)await rpc('geo_set',{p:{motto:F.motto}},true);const id=F.prov;EA.found=null;closePanel();await refreshAll();foundFx(fu,id)}else _dis('eaDoFound',false)}}
 function foundFx(name,id){const p=P[id];setMode('map');flyTo(p.lon,p.lat,4);try{bzFanfare&&bzFanfare(true)}catch(e){}confettiS(160);H([20,40,20]);fxClaim(id);
   $('eaFx').innerHTML='<div class="ea-found"><small>建国</small><b>'+esc2(name)+'</b><small>'+esc2(p.name)+'に新しい国が生まれた</small></div>';setTimeout(()=>{$('eaFx').innerHTML='';hud();missionCard();timersDock();intro()},2900)}
 

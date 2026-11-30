@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v202',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v203',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2861,7 +2861,8 @@ const PLANETS=[
   {id:'merge',name:'ガッタイ！',sub:'星の合体パズル',icon:'🪐',orbit:61,size:2.0,speed:.0072,c1:'#6a3bd6',c2:'#ffc8f0',glow:'rgba(210,160,255,.9)',glow2:'rgba(170,110,255,.22)',ready:true,seed:149,ring:true},
   {id:'dodge',name:'ヨケロ！',sub:'いん石よけ',icon:'☄️',orbit:67,size:1.6,speed:.0062,c1:'#c9362e',c2:'#ffc0a0',glow:'rgba(255,140,120,.9)',glow2:'rgba(255,90,70,.22)',ready:true,seed:167},
   {id:'rogue',name:'ナガアタマ遠征隊',sub:'放置RPG',icon:'🪖',orbit:73,size:2.0,speed:.0055,c1:'#b8742a',c2:'#ffe0a0',glow:'rgba(255,200,120,.9)',glow2:'rgba(255,160,60,.22)',ready:true,seed:181,ring:true},
-  {id:'hr',name:'カットバセ！',sub:'ホームランダービー',icon:'⚾',orbit:79,size:1.7,speed:.0048,c1:'#d9d2c4',c2:'#ffffff',glow:'rgba(255,240,230,.9)',glow2:'rgba(255,90,90,.22)',ready:true,seed:197}
+  {id:'hr',name:'カットバセ！',sub:'ホームランダービー',icon:'⚾',orbit:79,size:1.7,speed:.0048,c1:'#d9d2c4',c2:'#ffffff',glow:'rgba(255,240,230,.9)',glow2:'rgba(255,90,90,.22)',ready:true,seed:197},
+  {id:'fit',name:'ハメロ！',sub:'ブロックパズル',icon:'🧩',orbit:85,size:1.7,speed:.0042,c1:'#1f9a72',c2:'#b8ffe0',glow:'rgba(120,240,190,.9)',glow2:'rgba(60,200,150,.22)',ready:true,seed:211}
 ];
 const pickables=[{id:'plaza',obj:sunCore,group:sunG,size:3.2}];
 PLANETS.forEach((p,i)=>{
@@ -2937,7 +2938,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=202';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=203';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5130,7 +5131,7 @@ async function renderSyncResult(t,s){const body=$('shBody');
 
 /* ================= アプリの画面（タブ） ================= */
 let tab='home',deferredPrompt=null,lastCounts={};
-const GAME_META={rogue:{tags:['ひとりでOK','放置RPG'],desc:'兵士を強化して1000km先の魔王城へ。強いほど頭が長い！'},stack:{tags:['ひとりでOK','タップだけ'],desc:'動くブロックをタイミングよく落として、高いタワーをつもう'},merge:{tags:['ひとりでOK','パズル'],desc:'同じ星どうしを合体させて、ちりから銀河まで育てよう'},dodge:{tags:['ひとりでOK','アクション'],desc:'降ってくるいん石を、指でロケットを動かしてよけつづけよう'},sync:{tags:['毎日1問','ひとりでOK'],desc:'1日1問のお題に答えて、世界中の何%とシンクロできるか'},quiz:{tags:['4人対戦','ボット参戦あり'],desc:'4択の早押しクイズ。速く正解するほどボーナス'},
+const GAME_META={rogue:{tags:['ひとりでOK','放置RPG'],desc:'兵士を強化して1000km先の魔王城へ。強いほど頭が長い！'},stack:{tags:['ひとりでOK','タップだけ'],desc:'動くブロックをタイミングよく落として、高いタワーをつもう'},merge:{tags:['ひとりでOK','パズル'],desc:'同じ星どうしを合体させて、ちりから銀河まで育てよう'},fit:{tags:['ひとりでOK','パズル'],desc:'ブロックを盤面にはめて、たて・よこの列を消していこう'},dodge:{tags:['ひとりでOK','アクション'],desc:'降ってくるいん石を、指でロケットを動かしてよけつづけよう'},sync:{tags:['毎日1問','ひとりでOK'],desc:'1日1問のお題に答えて、世界中の何%とシンクロできるか'},quiz:{tags:['4人対戦','ボット参戦あり'],desc:'4択の早押しクイズ。速く正解するほどボーナス'},
   mystery:{tags:['3〜8人','友だちと'],desc:'1人だけちがうお題の「ウルフ」を、会話から見やぶれ'},ippo:{tags:['育成','ひとりでコツコツ'],desc:'赤ちゃんイッポの髪をふやして、きせかえガチャを回そう'},chain:{tags:['3〜8人','友だちと'],desc:'お題→絵→答え→絵…と回していく伝言お絵かき。どこで変わる？'},draw:{tags:['2〜8人','友だちと'],desc:'描いて当てるお絵かきクイズ。早く当てるほど高得点'},jump:{tags:['ひとりでOK','ランキング'],desc:'イッポが空へジャンプ！足場をのりついで記録をめざせ'}};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 function hap(ms){if(settings.vib&&navigator.vibrate)try{navigator.vibrate(ms||8)}catch(e){}}
@@ -5145,7 +5146,7 @@ function planetArt(p){setTimeout(miniLoop,30);return '<div class="pa pa-w" style
 let PLAYV='games';
 function playSeg(){return '<div class="pv-seg"><button data-pv="games" class="'+(PLAYV==='games'?'on':'')+'">ゲーム</button><button data-pv="live" class="'+(PLAYV==='live'?'on':'')+'">みんなの様子</button></div>'}
 function playSegBind(){document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{hap(5);PLAYV=b.dataset.pv;renderPlay()})}
-function renderLive(){pubInit();const n=+($('onlineN').textContent||0);const names={plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！'};
+function renderLive(){pubInit();const n=+($('onlineN').textContent||0);const names={plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！'};
   const cs=Object.entries(lastCounts||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cs.map(x=>x[1]));
   const rooms=PUBS.filter(r=>r.phase==='lobby'&&r.n<r.max).sort((a,b)=>b.n-a.n||a.t-b.t);
   $('playList').className=$('playList').childElementCount?'stg ran':'stg';$('playList').innerHTML=playSeg()+'<div class="lv-on"><i></i><b>'+n+'</b>人がオンライン</div>'+
@@ -8338,6 +8339,46 @@ ARC.merge={name:'ガッタイ！',sub:'星を合体させるパズル',icon:'�
       c.fillStyle='#fff';c.font='900 '+Math.max(10,cell*.15)+'px "Zen Maru Gothic"';c.textAlign='center';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=4;c.fillText(GT_N[Math.min(v-1,GT_N.length-1)],x,y+R+cell*.11);c.shadowBlur=0}
     c.textBaseline='alphabetic'}};
 
+/* ---- ハメロ！（ブロックパズル） ---- */
+ARC.fit={name:'ハメロ！',sub:'ブロックをはめて列を消すパズル',icon:'🧩',col:'rgba(110,227,170,.15)',kick:'HAMERO!',unit:'点',hint:'ブロックを盤面へドラッグしよう',
+  rules:['下の <b>3つのブロック</b> を指でつかんで、盤面へ <b>ドラッグ</b>','たて・よこの列が <b>ぜんぶ埋まると消える</b>。いっぺんにたくさん消すほど高得点','続けて消すと <b>コンボ</b>。どのブロックも置けなくなったらおしまい（回転はできないよ）'],
+  SH:[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]],
+    [[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],[[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],
+    [[0,0],[0,1],[0,2],[1,2]],[[1,0],[1,1],[1,2],[0,2]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[1,0],[2,0],[0,1],[0,2]]],
+  COL:['#ff6b8a','#ffb84a','#ffe25a','#6be3a0','#5ac8ff','#9a8cff','#ff8ad8'],
+  init(S){S.g=new Array(64).fill(0);S.tray=[];S.drag=null;S.fx=[];S.combo=0;S.pop=null;this.deal(S)},
+  mk(){const sh=this.SH[Math.floor(Math.random()*this.SH.length)];return{c:sh,col:1+Math.floor(Math.random()*this.COL.length),w:Math.max(...sh.map(a=>a[0]))+1,h:Math.max(...sh.map(a=>a[1]))+1}},
+  deal(S){for(let t=0;t<12;t++){S.tray=[this.mk(),this.mk(),this.mk()];if(S.tray.some(pc=>this.anyFit(S,pc)))break}},
+  fits(S,pc,gx,gy){return pc.c.every(([x,y])=>{const X=gx+x,Y=gy+y;return X>=0&&X<8&&Y>=0&&Y<8&&!S.g[Y*8+X]})},
+  anyFit(S,pc){for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(this.fits(S,pc,x,y))return true;return false},
+  lay(S){const W=S.W,H=S.H,sz=Math.max(160,Math.min(W-28,H-250,520)),cell=sz/8,x0=(W-sz)/2,y0=Math.max(84,(H-sz-140)/2+30);return{sz,cell,x0,y0,ty:y0+sz+70}},
+  dpos(d,L){const lift=Math.max(70,L.cell*1.6),px=d.x-d.pc.w*L.cell/2,py=d.y-lift-d.pc.h*L.cell/2;return{px,py,gx:Math.round((px-L.x0)/L.cell),gy:Math.round((py-L.y0)/L.cell)}},
+  down(S,p){const L=this.lay(S);if(p.y<L.ty-70)return;const i=Math.max(0,Math.min(2,Math.floor(p.x/(S.W/3)))),pc=S.tray[i];if(!pc)return;S.drag={i,pc,x:p.x,y:p.y};hap(6)},
+  move(S,p){if(S.drag){S.drag.x=p.x;S.drag.y=p.y}},
+  up(S,p){const d=S.drag;if(!d)return;S.drag=null;d.x=p.x;d.y=p.y;const q=this.dpos(d,this.lay(S));if(!this.fits(S,d.pc,q.gx,q.gy)){hap(4);return}this.place(S,d.i,q.gx,q.gy)},
+  full(g){const rs=[],cs=[];for(let k=0;k<8;k++){let r=1,c=1;for(let j=0;j<8;j++){if(!g[k*8+j])r=0;if(!g[j*8+k])c=0}if(r)rs.push(k);if(c)cs.push(k)}return{rs,cs}},
+  place(S,i,gx,gy){const pc=S.tray[i];pc.c.forEach(([x,y])=>S.g[(gy+y)*8+gx+x]=pc.col);S.tray[i]=null;S.score+=pc.c.length;
+    const{rs,cs}=this.full(S.g),n=rs.length+cs.length;
+    if(n){const clr=new Set();rs.forEach(r=>{for(let j=0;j<8;j++)clr.add(r*8+j)});cs.forEach(c=>{for(let j=0;j<8;j++)clr.add(j*8+c)});clr.forEach(k=>{S.fx.push({k,col:S.g[k],t:0});S.g[k]=0});
+      S.combo++;const gain=10*n*n+(S.combo>1?(S.combo-1)*10:0);S.score+=gain;S.pop={t:0,txt:'+'+gain+(n>1?'  '+n+'列！':'')+(S.combo>1?'  COMBO×'+S.combo:'')};
+      blip(520+n*80,.08,.05,'triangle');hap(n>1?[10,30,10]:14);if(n>=3)confetti(30);if(S.g.every(v=>!v)){S.score+=100;S.pop.txt+='  まっさら+100';confetti(50)}}
+    else{S.combo=0;blip(330,.04,.03,'sine');hap(6)}
+    if(S.tray.every(t=>!t))this.deal(S);
+    if(!S.tray.some(t=>t&&this.anyFit(S,t)))setTimeout(arcOver,700)},
+  step(S,dt){S.t+=dt;S.fx=S.fx.filter(f=>(f.t+=dt*3)<1);if(S.pop){S.pop.t+=dt;if(S.pop.t>1.3)S.pop=null}},
+  blk(c,x,y,s,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;rr(c,x+2,y+2,s-4,s-4,Math.max(3,s*.18));c.fill();c.fillStyle='rgba(255,255,255,.28)';rr(c,x+4,y+4,s-8,(s-8)*.35,Math.max(2,s*.12));c.fill();c.globalAlpha=1},
+  draw(c,S,W,H,run){arcBg(c,W,H,'#0f2a2a','#0a0f1c');arcStars(c,W,H,S.t||0);if(!run||!S.g)return;const L=this.lay(S),cl=L.cell,C=this.COL;
+    c.fillStyle='rgba(255,255,255,.06)';rr(c,L.x0-6,L.y0-6,L.sz+12,L.sz+12,16);c.fill();
+    let q=null,hl=null;if(S.drag){q=this.dpos(S.drag,L);if(this.fits(S,S.drag.pc,q.gx,q.gy)){const g=S.g.slice();S.drag.pc.c.forEach(([x,y])=>g[(q.gy+y)*8+q.gx+x]=9);const f=this.full(g);hl=new Set();f.rs.forEach(r=>{for(let j=0;j<8;j++)hl.add(r*8+j)});f.cs.forEach(cc=>{for(let j=0;j<8;j++)hl.add(j*8+cc)})}else q.bad=1}
+    for(let k=0;k<64;k++){const x=L.x0+(k%8)*cl,y=L.y0+(k>>3)*cl,v=S.g[k];if(v)this.blk(c,x,y,cl,C[v-1]);else{c.fillStyle='rgba(255,255,255,.05)';rr(c,x+2,y+2,cl-4,cl-4,Math.max(3,cl*.18));c.fill()}
+      if(hl&&hl.has(k)){c.fillStyle='rgba(255,255,255,.22)';rr(c,x+2,y+2,cl-4,cl-4,Math.max(3,cl*.18));c.fill()}}
+    S.fx.forEach(f=>{const s=cl*(1-f.t),x=L.x0+(f.k%8)*cl+(cl-s)/2,y=L.y0+(f.k>>3)*cl+(cl-s)/2;if(s>4)this.blk(c,x,y,s,C[f.col-1],1-f.t)});
+    if(q&&!q.bad)S.drag.pc.c.forEach(([x,y])=>this.blk(c,L.x0+(q.gx+x)*cl,L.y0+(q.gy+y)*cl,cl,C[S.drag.pc.col-1],.35));
+    const ts=Math.min(cl*.55,W/3/6);
+    S.tray.forEach((pc,i)=>{if(!pc||(S.drag&&S.drag.i===i))return;const cx=W*(i+.5)/3,a=this.anyFit(S,pc)?1:.3;pc.c.forEach(([x,y])=>this.blk(c,cx-pc.w*ts/2+x*ts,L.ty-pc.h*ts/2+y*ts,ts,C[pc.col-1],a))});
+    if(q)S.drag.pc.c.forEach(([x,y])=>this.blk(c,q.px+x*cl,q.py+y*cl,cl,C[S.drag.pc.col-1],q.bad?.75:.95));
+    if(S.pop){c.globalAlpha=Math.max(0,1-S.pop.t/1.3);c.fillStyle='#fff';c.font='900 '+Math.max(16,cl*.42)+'px "Zen Maru Gothic"';c.textAlign='center';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.fillText(S.pop.txt,W/2,L.y0-14-S.pop.t*14);c.shadowBlur=0;c.globalAlpha=1}}};
+
 /* ---- ヨケロ！ ---- */
 ARC.dodge={name:'ヨケロ！',sub:'いん石・レーザー・ミサイルをよけつづけろ',icon:'☄️',col:'rgba(255,120,120,.15)',kick:'YOKERO!',hint:'指でなぞってロケットを動かそう',
   rules:['画面を <b>なぞる</b> とロケットが指についてくる。当たったらおしまい','<b>追尾ミサイル</b>は画面のはしに「！」が出てから飛んでくる。<b>いん石にぶつけると爆発</b>してボーナス+30','いん石のほかに、<b>横からの すい星</b>、<b>分裂いん石</b>、予告のあと撃たれる<b>レーザー</b>、追いかけてくる<b>ミサイル</b>','いん石の<b>すれすれ</b>をよけると「ニアミス」でボーナス。連続するほど高い','アイテム：⭐+50点／🛡️シールド／⏳スロー／🧲星を吸いよせる／💣画面の敵を全部こわす／🔹ミニ化','14秒ごとにレベルアップしてどんどん速くなる。レベル3でミサイル、レベル4からはボスUFOも。シールドなしでスタート'],
@@ -9129,6 +9170,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：新パズル「ハメロ！」',items:[
+ ['🧩','新しいパズル「ハメロ！」','8×8の盤面にブロックをはめて、たて・よこの列をそろえて消すパズル。いっぺんに何列も消したり、続けて消してコンボにすると高得点。盤面をまっさらにするとボーナス。ランキングつき'],
+ ['🪖','部隊をつくる画面がわかりやすく','地球戦争で部隊をつくるとき、お金・人的資源・資源のどれが足りないか、いまいくつまでつくれるかを表示。足りないときはボタンが押せないように'],
+ ['🔧','小さなバグを修正','地球戦争のチャットを送った直後に画面を閉じると、まれにエラーが出ることがあったのを修正'],
+ ]},
  {date:'12月1日のアップデート：地球戦争を軽く',items:[
  ['⚡','「かるい」画質で地球戦争も軽く','設定の「画質」を「かるい」にすると、地球戦争の地図も解像度をおさえて描くように（高画質のスマホほど軽くなります）。「自動」のときは、地球戦争が重そうなら自動で「かるい」に切りかえます'],
  ['🪖','部隊は自分の国の中でも動かせます','軍をタップ →「行き先をえらぶ」→ 自分の州をタップで、自国の中を移動できます。歩兵だけ別の州へ送りたいときは、軍の「編成」で分けてから動かし、着いた先で合流できます'],
@@ -9511,7 +9557,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'202',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'203',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9579,6 +9625,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=202" defer></script>
+<script src="v140.js?v=203" defer></script>
 </body>
 </html>
