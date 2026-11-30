@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v201',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v202',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2937,7 +2937,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=201';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=202';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -4171,7 +4171,7 @@ async function bzJobEnd(st){if(st.done)return;st.done=true;const box=$('bjBox');
   box.innerHTML='<div class="bz-jend"><b>おつかれさま！</b><div class="bz-jstat"><span>せいこう <em>'+st.ok+'</em></span><span>ミス <em>'+st.ng+'</em></span><span>点数 <em>'+st.score+'</em></span></div><p>お給料を計算中…</p></div>';
   const r=await bzRpc('biz_work',{p_score:st.score});if(!r)return;if(!r.ok){toast(r.msg);return}mis('bizwork');
   box.querySelector('p').innerHTML='お給料 <strong class="bz-pay">🪙 '+yen(r.amount)+'</strong>';bzCoinBurst(box.querySelector('.bz-pay'),Math.min(14,4+Math.floor(r.amount/400)));
-  await bizLoad();box.insertAdjacentHTML('beforeend','<div class="bz-btns"><button class="cta" id="bjAgain">'+((BZ.me||{}).work_left>0?'ほかのバイトも見る':'もどる')+'</button></div>');$('bjAgain').onclick=()=>bzWork()}
+  await bizLoad();box.insertAdjacentHTML('beforeend','<div class="bz-btns"><button class="cta" id="bjAgain">'+((BZ.me||{}).work_left>0?'ほかのバイトも見る':'もどる')+'</button></div>');const bjA=$('bjAgain');if(bjA)bjA.onclick=()=>bzWork()}
 /* レジ */
 const BZ_GOODS=[['🍙','おにぎり',130],['🥤','ジュース',150],['🍞','パン',180],['🍫','チョコ',120],['🍦','アイス',160],['🍱','おべんとう',550],['☕','コーヒー',110],['🧃','お茶',140],['🍪','クッキー',230],['📓','ノート',200],['🍜','カップめん',210],['🧻','ティッシュ',290]];
 function bzCashier(st){const box=$('bjBox');let cur=null,given=0;
@@ -5511,7 +5511,7 @@ const rkLabel=rk=>RK_T[Math.floor(rk/5)]+(rk%5+1),rkCol=rk=>RAR[RK_K[Math.floor(
 function ipGr(id){IP.gr=IP.gr||{};if(!IP.gr[id])IP.gr[id]=Array(20).fill(0);return IP.gr[id]}
 function ipBest(id){const g=IP.gr&&IP.gr[id];if(!g)return -1;for(let i=19;i>=0;i--)if(g[i]>0)return i;return -1}
 function ipSync(id){const b=ipBest(id);if(b>=0)IP.owned[id]=b+1;else delete IP.owned[id]}
-function ipMigrate(){if(IP.gr)return;IP.gr={};Object.entries(IP.owned||{}).forEach(([id,lv])=>{const it=Object.values(IP_GEAR).flat().find(x=>x.id===id);if(!it)return;if(it.r==='-'){IP.owned[id]=1;return}const g=ipGr(id);g[Math.min(19,(RK_START[it.r]||0)+Math.max(0,(lv||1)-1))]++;ipSync(id)})}
+function ipMigrate(){if(!IP||IP.gr)return;IP.gr={};Object.entries(IP.owned||{}).forEach(([id,lv])=>{const it=Object.values(IP_GEAR).flat().find(x=>x.id===id);if(!it)return;if(it.r==='-'){IP.owned[id]=1;return}const g=ipGr(id);g[Math.min(19,(RK_START[it.r]||0)+Math.max(0,(lv||1)-1))]++;ipSync(id)})}
 function ipFuseCost(rk){return Math.ceil(ipGachaCost()*.08*Math.pow(1.45,rk))}
 function ipFusable(id){const g=IP.gr&&IP.gr[id];if(!g)return false;for(let i=0;i<19;i++)if(g[i]>=2)return true;return false}
 function ipFuse(id,rk,quiet){const g=ipGr(id);if(rk>=19||g[rk]<2)return false;const c=ipFuseCost(rk);if(IP.money<c){if(!quiet)toast('おかねが足りないよ（'+ipFmt(c)+'円）');return false}IP.money-=c;g[rk]-=2;g[rk+1]++;ipSync(id);return true}
@@ -8211,8 +8211,16 @@ function showInsCard(force){if(!force&&(view!=='system'||document.querySelector(
 
 /* ================= v8：画質の自動調整 ================= */
 var PERF={n:0,t:0,done:false,mode:'auto'};try{PERF.mode=localStorage.getItem('atsumaru_gfx')||'auto'}catch(e){}
-function applyGfx(low){renderer.setPixelRatio(low?Math.min(1,devicePixelRatio):Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);dustNear.visible=!low;document.body.classList.toggle('lowfx',!!low)}
-function perfTick(dt){if(!PERF||PERF.done||PERF.mode!=='auto'||document.hidden)return;if(view==='warp')return;PERF.n++;PERF.t+=dt;if(PERF.t<4)return;const fps=PERF.n/PERF.t;PERF.done=true;
+/* v202：画質「かるい」のときは、地球戦争の地図（2Dキャンバス）も解像度をおさえる。高解像度スマホで描く点の数が約1/4になって軽くなる */
+var DPR0=window.devicePixelRatio||1;try{if(DPR0>1)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return document.body&&document.body.classList.contains('lowfx')?1:DPR0}})}catch(e){}
+function applyGfx(low){document.body.classList.toggle('lowfx',!!low);renderer.setPixelRatio(low?1:Math.min(DPR0,2));renderer.setSize(innerWidth,innerHeight);dustNear.visible=!low;
+  try{if(window.EA&&EA.on&&EA.mode==='map'&&EA._t&&EA._t.setMode)EA._t.setMode('map')}catch(e){}}
+/* 地球戦争は宇宙の画面より重いので、「自動」のときは地球戦争に入ってからもう一度なめらかさを測る */
+var PERF_E={n:0,t:0,w:0,done:false};
+function perfEarth(dt){if(PERF_E.done||PERF.mode!=='auto'||document.hidden||view!=='earth')return;if(document.body.classList.contains('lowfx')){PERF_E.done=true;return}
+  if(!window.EA||!EA.loaded||dt>.5){PERF_E.n=0;PERF_E.t=0;return}PERF_E.w+=dt;if(PERF_E.w<3)return;PERF_E.n++;PERF_E.t+=dt;if(PERF_E.t<6)return;const fps=PERF_E.n/PERF_E.t;PERF_E.done=true;
+  if(fps<30){applyGfx(true);PERF.done=true;try{localStorage.setItem('atsumaru_gfx_auto','low')}catch(e){}toast('地球戦争が重そうだったので、画質を「かるい」にしました（設定の「画質」で戻せます）')}}
+function perfTick(dt){try{perfEarth(dt)}catch(e){}if(!PERF||PERF.done||PERF.mode!=='auto'||document.hidden)return;if(view==='warp')return;PERF.n++;PERF.t+=dt;if(PERF.t<4)return;const fps=PERF.n/PERF.t;PERF.done=true;
   if(fps<38){applyGfx(true);try{localStorage.setItem('atsumaru_gfx_auto','low')}catch(e){}toast('なめらかに動くように、画質を自動で調整しました')}}
 (function(){let a='';try{a=localStorage.getItem('atsumaru_gfx_auto')}catch(e){}if(PERF.mode==='low'||(PERF.mode==='auto'&&a==='low')){applyGfx(true);PERF.done=true}})();
 
@@ -9121,6 +9129,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月1日のアップデート：地球戦争を軽く',items:[
+ ['⚡','「かるい」画質で地球戦争も軽く','設定の「画質」を「かるい」にすると、地球戦争の地図も解像度をおさえて描くように（高画質のスマホほど軽くなります）。「自動」のときは、地球戦争が重そうなら自動で「かるい」に切りかえます'],
+ ['🪖','部隊は自分の国の中でも動かせます','軍をタップ →「行き先をえらぶ」→ 自分の州をタップで、自国の中を移動できます。歩兵だけ別の州へ送りたいときは、軍の「編成」で分けてから動かし、着いた先で合流できます'],
+ ['🔧','小さなバグを修正','バイトの結果画面や、一部のゲームのデータ読みこみで、まれにエラーが出ることがあったのを修正'],
+ ]},
  {date:'11月30日のアップデート：貸し借りが自由に',items:[
  ['💰','お金を貸す条件を自由に','ビジネス星の「みんなにお金を貸す」で、金額（1万〜1億）・利子（1日0〜10%、0.1%きざみ）・期限（1〜14日）を自由に入力できるように。フレンドへの「お金を借りる」申しこみも金額（1,000〜1,000万）と利子を自由に決められる'],
  ['📉','会社の株を細かく売れる','株を売るとき、10株・100株・1,000株・10,000株・半分・全部から選べるように'],
@@ -9498,7 +9511,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'198',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'202',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9566,6 +9579,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=201" defer></script>
+<script src="v140.js?v=202" defer></script>
 </body>
 </html>
