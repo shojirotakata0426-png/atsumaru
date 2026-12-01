@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v203',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v204',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2938,7 +2938,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=203';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=204';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -3039,10 +3039,10 @@ let BZR={t:9,n:0};function bizStep(dt){/* ビジネスの星のうしろの宇�
 function bizHelp(){bzModal('<h4>ようこそ、ビジネスの星へ！</h4><p class="bz-p">はじめに <b>10万コイン</b> をプレゼント。ふやして、つかって、友だちと競争しよう。</p><p class="bz-note">ここのお金は <b>ゲームの中だけ</b> のもの。本物のお金にかえたり、本物のお金で買ったりはできません。</p><div class="bz-btns"><button class="cta" onclick="bzClose()">はじめる</button></div>')}
 
 /* ---------- ホーム ---------- */
-function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(()=>growMount('bz'),30);const m=BZ.me,b=$('bzBody');if(!m){b.innerHTML='<div class="bz-card"><p class="bz-p">読みこみ中…</p></div>';return}
+function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(bzBankLoad,0);setTimeout(()=>growMount('bz'),30);const m=BZ.me,b=$('bzBody');if(!m){b.innerHTML='<div class="bz-card"><p class="bz-p">読みこみ中…</p></div>';return}
   const stock=m.net-m.cash,of=BZ_OFFICE[m.office]||BZ_OFFICE[0],cr=m.credit;
-  b.innerHTML='<div class="bz-card bz-hero"><small>総資産</small><div class="bz-big" id="bzNet" data-v="'+m.net+'">🪙 0</div><div class="bz-split"><span>現金 <b>'+yen(m.cash)+'</b></span><span>株 <b>'+yen(stock)+'</b></span></div>'+(m.title&&BZ_TITLES[m.title]?'<div class="bz-title">👑 '+BZ_TITLES[m.title][0]+'</div>':'')+'</div>'+
-    '<div id="bzEvt">'+(BZ.evtHTML||'')+'</div>'+'<div class="bz-grid2"><button class="bz-card bz-act'+(m.salary_ok?' hot':'')+'" id="bzSal"><i>💴</i><b>'+(m.salary_ok?'今日の日給をもらう':'日給はもらったよ')+'</b><span>'+yen(5000+m.office*3000+Math.max(0,cr-100)*50)+' / 日</span></button>'+
+  b.innerHTML='<div class="bz-card bz-hero"><small>総資産</small><div class="bz-big" id="bzNet" data-v="'+m.net+'">🪙 0</div><div class="bz-split"><span>現金 <b>'+yen(m.cash)+'</b></span><span>株 <b id="bzStk">'+yen(stock)+'</b></span></div>'+(m.title&&BZ_TITLES[m.title]?'<div class="bz-title">👑 '+BZ_TITLES[m.title][0]+'</div>':'')+'</div>'+
+    '<div id="bzBank"></div>'+'<div id="bzEvt">'+(BZ.evtHTML||'')+'</div>'+'<div class="bz-grid2"><button class="bz-card bz-act'+(m.salary_ok?' hot':'')+'" id="bzSal"><i>💴</i><b>'+(m.salary_ok?'今日の日給をもらう':'日給はもらったよ')+'</b><span>'+yen(5000+m.office*3000+Math.max(0,cr-100)*50)+' / 日</span></button>'+
     '<button class="bz-card bz-act" onclick="bizTab(\'work\')"><i>💼</i><b>バイトする</b><span>のこり '+m.work_left+' 回</span></button></div>'+
     '<button class="bz-card bz-act bz-wide" onclick="bizTab(\'rank\')"><i>🏆</i><b>ランキングを見る</b><span>みんなの総資産をくらべよう</span></button>'+
     '<div class="bz-card"><h5>オフィス</h5><div class="bz-office"><i>'+of[1]+'</i><div><b>Lv.'+m.office+' '+of[0]+'</b><span>大きくするほど日給アップ</span></div><button class="mini" onclick="bizTab(\'shop\')">大きくする</button></div></div>'+
@@ -3055,6 +3055,17 @@ function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(()=>growMount('bz'),30);con
   {const e=$('bzNet'),to=+e.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-k,4));if(!$('bzNet'))return;e.textContent='🪙 '+yen(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
   $('bzSal').onclick=async()=>{if(!m.salary_ok){toast('また明日もらえるよ');return}const r=await bzRpc('biz_salary');if(r&&r.ok){bzCoinBurst($('bzSal'),10);toast('💴 日給 '+yen(r.amount)+' コインをもらった！');sfx.win&&sfx.win();confetti&&confetti(30);await bizLoad();bzHome()}else if(r)toast(r.msg||'もらえなかった')}}
 
+/* ---------- 貯金 ---------- */
+async function bzBankLoad(){if(!$('bzBank'))return;const r=await bzSoftRpc('biz_bank_me');const e=$('bzBank');if(!e||BZ.tab!=='home')return;if(!r||!r.ok){e.innerHTML='';return}BZ.bank=r;const m=BZ.me,st=$('bzStk');if(m&&st)st.textContent=yen(Math.max(0,m.net-m.cash-r.bal));
+  const cap=r.cap||10000000,pct=Math.min(100,r.bal/cap*100);
+  e.innerHTML='<div class="bz-card"><h5>🐷 貯金 <small>1日 '+(r.rate||0.2)+'% の利子・'+yen(cap)+'まで</small></h5><div class="bz-split"><span>貯金 <b>'+yen(r.bal)+'</b></span><span>もらった利子 <b class="up">+'+yen(r.earned||0)+'</b></span></div><div class="bz-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div style="display:flex;gap:6px;margin-top:10px;align-items:center"><input class="bz-in" id="bzBkAmt" type="number" inputmode="numeric" min="1" placeholder="金額"><button class="mini" id="bzBkIn">入れる</button><button class="mini" id="bzBkOut">出す</button></div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><button class="mini" data-bk="in">入れられるだけ</button><button class="mini" data-bk="out">全部出す</button></div>'+
+    '<p class="bz-note">ギャンブルに使わないお金をよけておけます。いつでも出せて、総資産にもふくまれます（資産税はかかりません）。利子は次の日からつき、まとめて最大7日分入ります。</p></div>';
+  if(r.got>0)toast('🐷 貯金の利子 +'+yen(r.got)+' 入ったよ');
+  const go=async(sg,v)=>{v=Math.floor(+v||0);if(v<=0){toast('金額を入れてね');return}const x=await bzRpc('biz_bank_move',{p_amt:sg*v});if(x&&x.ok){sfx.tap&&sfx.tap();toast(sg>0?'🐷 '+yen(v)+' 貯金したよ':'💴 '+yen(v)+' 出したよ');await bizLoad();bzHome()}else if(x)toast(x.msg||'できなかった')};
+  $('bzBkIn').onclick=()=>go(1,$('bzBkAmt').value);$('bzBkOut').onclick=()=>go(-1,$('bzBkAmt').value);
+  e.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const cash=(BZ.me&&BZ.me.cash)||0;if(b.dataset.bk==='in')go(1,Math.min(cash,cap-r.bal));else go(-1,r.bal)})}
 /* ---------- 株 ---------- */
 async function bzPrices(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),8000);const r=await fetch(SB_URL+'/functions/v1/biz-prices',{signal:ac.signal,headers:{apikey:SB_KEY}});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.prices)&&j.prices.length){BZ.prices=j.prices;return}}}catch(e){}
   try{const{data}=await sb.from('biz_prices').select('sym,name,price,prev,cur,real,updated_at').order('sym');if(Array.isArray(data))BZ.prices=data}catch(e){}}
@@ -9170,6 +9181,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：ビジネス星に貯金',items:[
+ ['🐷','ビジネス星に「貯金」','ホームに貯金箱ができました。1000万円まで入れておけて、1日0.2%の利子がつきます。いつでも出せて、総資産にもふくまれます（資産税はかかりません）。ギャンブルに使いたくないお金をよけておこう'],
+ ['💰','国のお金の増え方がひと目で','地球戦争の上のお金の表示を、税収から軍の維持費を引いた「差し引き」にしました。赤字のときは「−」になり、国庫が少ないと赤く光ります。タップすると、あと何時間で国庫が0になるかも出ます'],
+ ['⛏️','資源がなくなる前に気づける','資源の表示は「1日もたずになくなりそう」なときに赤く光るように。資源をタップすると、使う量のほうが多いとき、あと何日（何時間）でなくなるかを表示'],
+ ]},
  {date:'12月のアップデート：新パズル「ハメロ！」',items:[
  ['🧩','新しいパズル「ハメロ！」','8×8の盤面にブロックをはめて、たて・よこの列をそろえて消すパズル。いっぺんに何列も消したり、続けて消してコンボにすると高得点。盤面をまっさらにするとボーナス。ランキングつき'],
  ['🪖','部隊をつくる画面がわかりやすく','地球戦争で部隊をつくるとき、お金・人的資源・資源のどれが足りないか、いまいくつまでつくれるかを表示。足りないときはボタンが押せないように'],
@@ -9557,7 +9573,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'203',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'204',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9625,6 +9641,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=203" defer></script>
+<script src="v140.js?v=204" defer></script>
 </body>
 </html>

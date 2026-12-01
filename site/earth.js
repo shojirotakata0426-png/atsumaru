@@ -399,12 +399,12 @@ function hud(){const n=$('eaNat');if(!n)return;const m=EA.me;
 let legT=0;function legend(){const l=$('eaLegend');if(!l)return;l.classList.toggle('on',EA.pol);clearTimeout(legT);legT=setTimeout(()=>l.classList.remove('on'),6000)}
 function resBar(){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};const pr=st.prod||{},nd=st.need||{};
   const chip=(k,icon,val,sub,low,col)=>'<button class="ea-rc'+(low?' low':'')+'" data-rk="'+k+'"><span style="color:'+(col||'#fff')+'">'+ico(icon,14,2)+'</span>'+val+(sub?'<em>'+sub+'</em>':'')+'</button>';
-  let h=chip('money','coin',fms(shownMoney),'+'+fms(st.inc_h||0)+'/時',N.money<0,'#ffd36a')+chip('mp','people',Math.floor(N.mp),'/'+Math.round(st.mpmax||0)+'千人',N.mp<10,'#9fd0ff');
-  RES.forEach(k=>{const v=+(N.res||{})[k]||0;const net=(pr[k]||0)-(nd[k]||0);h+=chip(k,k,Math.floor(v),(net>=0?'+':'')+net.toFixed(net%1&&Math.abs(net)<10?1:0)+'/日',v<3&&net<0,RESC[k])});
+  const netH=(st.inc_h||0)-(st.up_h||0);let h=chip('money','coin',fms(shownMoney),(netH>=0?'+':'−')+fms(Math.abs(netH))+'/時',N.money<0||(netH<0&&N.money<-netH*6),'#ffd36a')+chip('mp','people',Math.floor(N.mp),'/'+Math.round(st.mpmax||0)+'千人',N.mp<10,'#9fd0ff');
+  RES.forEach(k=>{const v=+(N.res||{})[k]||0;const net=(pr[k]||0)-(nd[k]||0);h+=chip(k,k,Math.floor(v),(net>=0?'+':'')+net.toFixed(net%1&&Math.abs(net)<10?1:0)+'/日',net<0&&(v<3||v/(-net)<1),RESC[k])});
   h+=chip('items','ticket',(N.medals|0),'勲章',false,'#ffcf4a');
   $('eaRes').innerHTML=h}
 function resInfo(k){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};
-  if(k==='money')return advSay('国庫 '+fm(N.money)+'。税収は1時間に約'+fm(st.inc_h)+'、軍の維持費は'+fm(st.up_h)+'。商業地区や領土を増やすとGDPが上がります');
+  if(k==='money'){const net=(st.inc_h||0)-(st.up_h||0);return advSay('国庫 '+fm(N.money)+'。税収は1時間に約'+fm(st.inc_h||0)+'、軍の維持費は'+fm(st.up_h||0)+'、差し引き '+(net>=0?'+':'−')+fm(Math.abs(net))+'/時。'+(net<0?(N.money>0?'このままだと約'+Math.max(1,Math.floor(N.money/-net))+'時間で国庫が0になります。':'国庫がマイナスです。')+'部隊を減らすか、税収を増やそう。':'')+'商業地区や領土を増やすとGDPが上がります')}
   if(k==='mp')return advSay('人的資源（兵士になれる人）は '+Math.floor(N.mp)+'千人／上限'+Math.round(st.mpmax)+'千人。1時間に上限の12%回復します。州を増やすか、法律を変えると上限が上がります');
   if(k==='items'){const it=N.items||{};return advSay('勲章 '+(N.medals|0)+'個（10個で指揮官スカウト）。短縮5分×'+(it.sp5|0)+'・30分×'+(it.sp30|0)+'・1時間×'+(it.sp60|0)+'・スカウト券×'+(it.scout|0))}
   if(RESN[k])return resDetail(k);const pr=(st.prod||{})[k]||0,nd=(st.need||{})[k]||0;advSay(RESN[k]+'：1日に +'+pr.toFixed(1)+' つくって −'+nd.toFixed(1)+' 使います。'+(k==='food'?'農場で増やせます':k==='energy'?'発電所や鉱山で増やせます':'資源のある州に鉱山を建てるか、市場で買えます'))}
@@ -1722,7 +1722,7 @@ function resDetail(k,prov){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};co
       '<div class="ea-resp-n"><div><small>'+(mine?'いま':'自分の州なら')+'</small><b>1日 +'+d.now.toFixed(1)+'</b></div><div><small>'+FACN[d.fac]+'Lv'+(d.lv+1)+'にすると</small><b>1日 +'+d.next.toFixed(1)+'</b></div></div>'+
       (mine?'<div class="ea-row"><button class="ea-b ok" data-rdo="build|'+prov+'|'+d.fac+'">'+FACN[d.fac]+'を'+(d.lv?'強化':'建てる')+'</button></div>':ok==='x'&&!EA.mil.get(prov)?'<div class="ea-row"><button class="ea-b ok" data-rdo="claim|'+prov+'">この州を開拓する</button></div>':'<small style="opacity:.75">いまは '+esc2(keyName(ok))+' の土地です</small>')+'</div>'}
   const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4><i class="ea-resdot" style="background:'+RESC[k]+'"></i>'+RESN[k]+'</h4>'+
-    '<div class="ea-grid"><div><small>持っている</small><b>'+have.toFixed(1)+'</b></div><div><small>1日にとれる</small><b>+'+pr.toFixed(1)+'</b></div><div><small>1日に使う</small><b>−'+nd.toFixed(1)+'</b></div></div>'+ph+
+    '<div class="ea-grid"><div><small>持っている</small><b>'+have.toFixed(1)+'</b></div><div><small>1日にとれる</small><b>+'+pr.toFixed(1)+'</b></div><div><small>1日に使う</small><b>−'+nd.toFixed(1)+'</b></div></div>'+(nd>pr?'<p style="margin:8px 0 0;font-size:12.5px;color:#ffb3a8">⚠ 使う量のほうが多いです。'+(have>0?'このままだと約'+(have/(nd-pr)<1?Math.max(1,Math.round(have/(nd-pr)*24))+'時間':(have/(nd-pr)).toFixed(1)+'日')+'でなくなります':'いま足りていません')+'</p>':'')+ph+
     '<div class="ea-sec">何に使う？</div><ul class="ea-resl">'+RESUSE[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'</ul>'+
     '<div class="ea-sec">どうやって手に入れる？</div><ul class="ea-resl">'+RESGET[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'<li>市場で買う</li><li>戦闘に勝ったときの戦利品</li><li>同盟国から贈ってもらう</li></ul>'+
     '<div class="ea-row"><button class="ea-b pri" data-rdo="find|'+k+'">🔎 '+RESN[k]+'がある州をさがす</button></div><div class="ea-row"><button class="ea-b" data-rdo="mkt">市場で買う</button><button class="ea-b" id="eaNo">とじる</button></div></div></div>';
