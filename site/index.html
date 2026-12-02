@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v206',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v207',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2938,7 +2938,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=206';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=207';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -9181,6 +9181,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：州の軍が見やすく',items:[
+ ['🪖','州にいる軍の体力がひと目で','地球戦争で州をタップしたときの「この州の軍」に、体力が減っている軍は「体力○%」を表示（40%未満は赤）。自分の軍が上に並ぶようにしました'],
+ ['🏳️','どの国の軍かわかる','ほかの国の軍には国の名前を表示。CPUの国の軍には「（CPU）」がつきます'],
+ ['🔧','小さなバグを修正','地球戦争で州を開いたとき、まれにエラーで画面が出ないことがあったのを修正'],
+ ]},
  {date:'12月のアップデート：部隊の到着と回復の目安',items:[
  ['🏁','移動中の部隊がいつ着くか','地球戦争で移動中の自分の部隊をタップすると、行き先・残りの州の数・到着までの時間と「（明日 7:30ごろ）」のような到着時刻が出るようにしました'],
  ['🩹','全回復までの時間がわかる','待機中の部隊の体力が減っているとき、あと何分で全回復するかを表示。自分の土地でないため回復しない場所にいるときは、そう教えてくれます'],
@@ -9582,7 +9587,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'206',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'207',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9650,6 +9655,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=206" defer></script>
+<script src="v140.js?v=207" defer></script>
 </body>
 </html>
