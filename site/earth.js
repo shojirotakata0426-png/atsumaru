@@ -705,7 +705,7 @@ function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);r
 
 /* ---------- 州 ---------- */
 const PI={};
-async function fetchPI(id){const r=await rpc('geo_pinfo',{p_id:id},true);if(r){PI[id]={...r,at:Date.now()};if(EA.panelKey==='prov:'+id)selectProv(id,EA.provTab,true)}}
+async function fetchPI(id){const r=await rpc('geo_pinfo',{p_id:id},true);if(r){PI[id]={...r,at:Date.now()};if(EA.panelKey==='prov:'+id)selectProv(id,EA.provTab,true);else if(EA.panelKey==='send:'+id&&$('eaPanel').classList.contains('on')){const ck=[...$('eaPanel').querySelectorAll('[data-sa]')].filter(x=>x.checked).map(x=>+x.dataset.sa);sendArmyList(id,ck)}}}
 function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty=true;if(!quiet){H(5);if(!PI[id]||Date.now()-PI[id].at>4000)fetchPI(id)}
   if(tab)EA.provTab=tab;else if(!quiet)EA.provTab=null;
   const p=P[id];const k=ownerOf(id);const mk=myKey();const mine=k===mk;const pi=PI[id];const ml=EA.mil.get(id)||0;const cl=EA.claims.get(id);
@@ -1216,14 +1216,14 @@ function etaClock(sec){try{const d=new Date(Date.now()+sec*1000),n=new Date(),hm
 async function doMove(aid,path,atk){const r=await rpc('geo_move',{p_army:aid,p_path:path});if(r&&r.ok){cancelMove();closePanel();EA.target=null;SFX('open');H([10,40,10]);if(atk)BL(180,.25,.05,'sawtooth');advSay((atk?'進撃開始！':'出発しました。')+'最初の州まで約'+ftime(r.first_sec));await refreshWorld()}}
 // その州に軍を送る（近い順に一覧）
 function sendArmyList(dest,pre){const mk=myKey();const L=(EA.world.armies||[]).filter(a=>a.k===mk&&a.status==='idle');
-  if(!PI[dest])fetchPI(dest);const de=defEst(dest,PI[dest]);const atk=EA.mil.get(dest)||isWar(mk,ownerOf(dest))||!!bossAt(dest);
+  if(!PI[dest]||(!pre&&Date.now()-PI[dest].at>8000))fetchPI(dest);const de=PI[dest]?defEst(dest,PI[dest]):null;const atk=EA.mil.get(dest)||isWar(mk,ownerOf(dest))||!!bossAt(dest);
   const rows=L.map(a=>({a,r:findPath(a,dest)})).filter(x=>x.r).sort((x,y)=>x.r.sec-y.r.sec);const sel=new Set((pre||[]).filter(id=>rows.some(x=>x.a.id===id)));if(rows.length===1)sel.add(rows[0].a.id);
   panel('send:'+dest,'<div class="ea-ph"><span class="ea-ui" style="color:#ff7a6a">'+ico('target')+'</span><h3>'+esc2(P[dest].name)+'へ軍を送る<small>'+(atk?'相手の守り '+(de!=null?de.toFixed(1):'…')+' ・ ':'集合場所 ・ ')+'地形 '+TERN[P[dest].terr]+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
     (rows.length?'<p style="font-size:11.5px;opacity:.75;margin:0 0 6px">送る軍にチェックを入れてください（いくつでも）。</p><div class="ea-list">'+rows.map(({a,r})=>{const at=armyAtk(a,P[dest].terr);return '<label class="ea-li bk"><input type="checkbox" data-sa="'+a.id+'" '+(sel.has(a.id)?'checked':'')+'>'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name)+(a.ck?' ★':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ 攻撃力'+at.toFixed(1)+' ・ 約'+ftime(r.sec)+'</small></div>'+(atk?oddsChip(at,de):'')+'</label>'}).join('')+'</div>'+
       '<div class="ea-sendbar"><p id="eaSendSum"></p><div class="ea-row"><button class="ea-b pri big" id="eaSendSel">えらんだ軍を送る</button><button class="ea-b big" id="eaSendAll">全部（'+rows.length+'軍）</button></div></div>'
       :'<p style="font-size:12.5px;opacity:.85;line-height:1.7">送れる軍がありません。'+(L.length?'武装勢力の州や、ほかのプレイヤーの国を通らないと行けないようです。':'まず施設で部隊をつくりましょう。')+'</p>')+
     '<p style="font-size:11px;opacity:.65;margin:8px 0 0">攻撃力が相手の守りより高いほど、早く勝てて被害も少なくなります。2軍以上で攻めるときは、近い軍が出発を待って全軍が同時に到着し、まとめて一緒に戦います。</p>');
-  const pn=$('eaPanel');const sum=()=>{const ids=[...pn.querySelectorAll('[data-sa]')].filter(b=>b.checked).map(b=>+b.dataset.sa);let at=0,mx=0;ids.forEach(id=>{const x=rows.find(z=>z.a.id===id);at+=armyAtk(x.a,P[dest].terr);mx=Math.max(mx,x.r.sec)});const s=$('eaSendSum');if(s)s.innerHTML=ids.length?ids.length+'軍 ・ 合計の攻撃力 <b>'+at.toFixed(1)+'</b>'+(atk&&de!=null?'（相手の守り '+de.toFixed(1)+'）':'')+(atk&&ids.length>1?' ・ 全軍そろって約'+ftime(mx)+'後に攻撃':' ・ 最後の軍は約'+ftime(mx)):'軍をえらんでください';const b=$('eaSendSel');if(b){b.disabled=!ids.length;b.textContent=ids.length?ids.length+'軍を送る':'えらんだ軍を送る'}return ids};
+  const pn=$('eaPanel');const sum=()=>{const ids=[...pn.querySelectorAll('[data-sa]')].filter(b=>b.checked).map(b=>+b.dataset.sa);let at=0,mx=0;ids.forEach(id=>{const x=rows.find(z=>z.a.id===id);at+=armyAtk(x.a,P[dest].terr);mx=Math.max(mx,x.r.sec)});const s=$('eaSendSum');if(s)s.innerHTML=ids.length?ids.length+'軍 ・ 合計の攻撃力 <b>'+at.toFixed(1)+'</b>'+(atk&&de!=null?'（相手の守り '+de.toFixed(1)+'） '+oddsChip(at,de):'')+(atk&&ids.length>1?' ・ 全軍そろって約'+ftime(mx)+'後に攻撃':' ・ 最後の軍は約'+ftime(mx)):'軍をえらんでください';const b=$('eaSendSel');if(b){b.disabled=!ids.length;b.textContent=ids.length?ids.length+'軍を送る':'えらんだ軍を送る'}return ids};
   pn.querySelectorAll('[data-sa]').forEach(b=>b.onchange=sum);sum();
   const s1=$('eaSendSel');if(s1)s1.onclick=()=>{const ids=sum();if(ids.length){s1.disabled=true;sendMany(dest,ids,rows)}};
   const s2=$('eaSendAll');if(s2)s2.onclick=()=>{s2.disabled=true;sendMany(dest,rows.map(x=>x.a.id),rows)}}
