@@ -80,6 +80,10 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.pathname === '/api/ping') return new Response('{"ok":true}', { headers: { 'content-type': 'application/json', 'x-edge': 'ping' } });
+        if (u.pathname === '/api/img-requests') {
+      const r = await fetch('https://raw.githubusercontent.com/shojirotakata0426-png/atsumaru/dev/site/img-requests.md');
+      return new Response(r.ok ? await r.text() : 'まだリストがありません', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex' } });
+        }
     if (u.pathname.startsWith('/api/rpc/')) return edge(req, u.pathname.slice(9), ctx);
     return env.ASSETS.fetch(req);
   },
