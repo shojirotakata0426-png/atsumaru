@@ -710,7 +710,8 @@ const UST={inf:[2,3,4],art:[4,1.5,3.5],arm:[6,4,6],air:[7,2,15],nav:[5,6,7]};
 function armyAtk(a,terr){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
 const TM={mount:1.6,jungle:1.4,wet:1.3,high:1.25,forest:1.25,tundra:1.15,ice:1.3};
 function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);return pi.gar*2*(1+.25*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
-function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
+function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return oddsChip0(r,att,def)+'<small class="ea-odn" style="display:inline-block;font-size:10px;opacity:.6;margin-left:4px" title="体力・守りの施設・地形・援軍で結果は変わります">攻撃力だけの目安</small>'}
+function oddsChip0(r,att,def){return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
 
 /* ---------- 州 ---------- */
 const PI={};
