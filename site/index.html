@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v212',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v213',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2939,7 +2939,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=212';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=213';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -9183,6 +9183,10 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：銀河の下のボタンを修正',items:[
+ ['🔧','銀河の下のボタンがはみ出さない','銀河の画面の下にある「バトル・ビジネス・あそびば・地球」のボタンが、せまいスマホで左右に飛び出していたのを直しました。アイコンの下に名前がならぶ形になり、4つともきれいに収まります'],
+ ['🔧','右上のアイコンが入りきるように','せまいスマホで、右上の自分のアイコンが画面の外に切れていたのを直しました（ロゴの文字を省いて、ボタンがすべて入るように）'],
+ ]},
  {date:'12月のアップデート：ハメロ！に新しいアイコン',items:[
  ['🧩','ハメロ！のアイコンが新しく','パズル「ハメロ！」に、オレンジと水色のブロックがぴったりはまった新しいアイコンがつきました。「あそぶ」のゲームカード、ホームの惑星の名前、下のショートカットで表示されます'],
  ['⚖️','優勢・互角・劣勢は「目安」','地球戦争で軍を送るときの「優勢・互角・劣勢」の横に「攻撃力だけの目安」と出るように。体力・守りの施設・地形・援軍で結果が変わることがあります'],
@@ -9613,7 +9617,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'212',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'213',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9700,7 +9704,18 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 .me-stats b,.mis-ring span{font-variant-numeric:tabular-nums}
 .row em{white-space:nowrap;flex:none;margin-left:10px}
 #todayCard:empty{display:none!important}
-@media (max-width:460px){#top:has(#acChip) .logo-t{display:none}#top:has(#acChip){gap:8px}}
+@media (max-width:460px){#top .logo-t{display:none}#top{gap:8px}#top>*:not(.grow){flex-shrink:0}}
+/* v213：銀河の下の「バトル・ビジネス・あそびば・地球」が画面からはみ出さないように。せまい画面ではアイコンの下に名前をならべる */
+.wd-alts{box-sizing:border-box}
+.wd-alts .wd-alt.earth{border-color:transparent;background:transparent;box-shadow:none;color:#f4efe6}
+.wd-alts .wd-alt.earth b{color:#f4efe6}
+@media (max-width:520px){
+ .wd-alts{width:auto;max-width:none;margin-left:12px;margin-right:12px}
+ .wd-alts .wd-alt{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:4px;padding:6px 4px 5px;font-size:0;line-height:1}
+ .wd-alts .wd-alt b{font-size:11.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .wd-alts .wd-alt i{width:26px;height:26px}
+ .wd-alts .wd-alt+.wd-alt::before{top:18%;bottom:18%}
+}
 .mo-load{display:flex;flex-direction:column;gap:10px;margin-top:6px}.mo-load i{display:block;height:58px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.05) 100%);background-size:200% 100%;animation:skel 1.2s linear infinite}.mo-load i:nth-child(2){opacity:.7}.mo-load i:nth-child(3){opacity:.45}
 body.lowfx .mo-up,body.lowfx .mo-r{animation-duration:.22s;animation-delay:0s}
 body.lowfx .mo-bar .mis-bar i{animation-duration:.35s;animation-delay:0s}
@@ -9747,6 +9762,6 @@ body.no-motion .mo-coin,body.no-motion .mo-ring{display:none}
   hook();
 })();
 </script>
-<script src="v140.js?v=212" defer></script>
+<script src="v140.js?v=213" defer></script>
 </body>
 </html>
