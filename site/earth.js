@@ -172,7 +172,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 #eaTim{position:absolute;right:10px;bottom:calc(var(--nav) + 10px);width:118px;z-index:3;display:flex;flex-direction:column;gap:5px}
 .ea-tm{position:relative;display:flex;align-items:center;gap:6px;padding:6px 8px 8px;border-radius:12px;background:rgba(10,15,34,.9);border:1px solid rgba(255,255,255,.12);font-size:11px;overflow:hidden;color:inherit;font-family:inherit;text-align:left;animation:eaUp .3s}
 .ea-tm .ea-i{flex:none;color:#9fd0ff}.ea-tm b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px}.ea-tm small{font-size:11px;font-variant-numeric:tabular-nums;color:#cfe0ff}
-.ea-tm i.pg{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#3d8bff,#3ddc97)}.ea-tm.free{border-color:#ffcf4a;background:rgba(60,44,10,.92)}.ea-tm.free small{color:#ffcf4a;font-weight:900}
+.ea-tm i.pg{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#3d8bff,#3ddc97)}.ea-tm.free{border-color:#ffcf4a;background:rgba(60,44,10,.92)}.ea-tm.free small{color:#ffcf4a;font-weight:900}.ea-tm.idle{border:1px dashed rgba(159,208,255,.55);background:rgba(10,15,34,.7);animation:none}.ea-tm.idle small{color:#9fd0ff}
 #eaNav{position:absolute;left:0;right:0;bottom:0;height:var(--nav);padding:0 6px var(--safe-b,0px);display:flex;align-items:stretch;background:linear-gradient(180deg,rgba(8,12,28,.9),rgba(6,9,22,.98));border-top:1px solid rgba(255,255,255,.08);z-index:5}
 #eaNav button{flex:1;border:0;background:none;color:#aab8dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800;position:relative;font-family:inherit;-webkit-tap-highlight-color:transparent}#eaNav button:not(.cmd){justify-content:flex-start;padding-top:10px;overflow:visible}#eaNav button:not(.cmd)>svg{flex:none;display:block;width:21px;height:21px}
 #eaNav button.on{color:#fff}#eaNav button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
@@ -433,9 +433,15 @@ function timerList(){const m=EA.me;if(!m||!alive())return[];const out=[];
   (m.claims||[]).forEach(c=>out.push({kind:'cl',id:c.prov,ic:'flag',t:(c.arr&&srvNow()<new Date(c.arr).getTime()?'開拓団 移動中 ':'開拓 ')+P[c.prov].name,s:c.at,d:c.done,prov:c.prov}));
   return out.sort((a,b)=>new Date(a.d)-new Date(b.d))}
 function timersDock(){const box=$('eaTim');if(!box)return;const L=timerList();if(EA.found){box.innerHTML='';return}
-  box.innerHTML=L.slice(0,4).map((t,i)=>'<button class="ea-tm" data-ti="'+i+'">'+ico(t.ic,15)+'<div><b>'+esc2(t.t)+'</b><small data-tl="'+i+'"></small></div><i class="pg" data-tp="'+i+'"></i></button>').join('')+(L.length>4?'<button class="ea-tm" data-more>'+ico('clock',15)+'<div><b>ほか '+(L.length-4)+'件</b></div></button>':'');
+  box.innerHTML=L.slice(0,4).map((t,i)=>'<button class="ea-tm" data-ti="'+i+'">'+ico(t.ic,15)+'<div><b>'+esc2(t.t)+'</b><small data-tl="'+i+'"></small></div><i class="pg" data-tp="'+i+'"></i></button>').join('')+(L.length>4?'<button class="ea-tm" data-more>'+ico('clock',15)+'<div><b>ほか '+(L.length-4)+'件</b></div></button>':'')+idleH();
   box.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{H(6);timerAct(L[+b.dataset.ti])});const mo=box.querySelector('[data-more]');if(mo)mo.onclick=()=>openLand('build');
+  box.querySelectorAll('[data-idle]').forEach(b=>b.onclick=()=>{H(6);openLand(b.dataset.idle)});
   EA.timers=L;tickUI()}
+// 空いている工事枠・研究をお知らせ（放置で時間をむだにしないように）
+function idleH(){try{const m=EA.me;if(!m||!m.n||!alive())return'';let h='';
+  const free=bslots()-(m.bq||[]).length;if(free>0&&!(m.bplan&&m.bplan.length))h+='<button class="ea-tm idle" data-idle="build">'+ico('gov',15)+'<div><b>工事枠 あき'+free+'</b><small>タップで建てる</small></div></button>';
+  if(!m.n.research&&maxFac('lab')>0)h+='<button class="ea-tm idle" data-idle="tech">'+ico('tech',15)+'<div><b>研究 お休み中</b><small>タップで研究</small></div></button>';
+  return h}catch(e){return''}}
 let pokeAt=0;
 function tickUI(){const L=EA.timers||[];let due=false;
   L.forEach((t,i)=>{const left=secLeft(t.d),tot=Math.max(1,(new Date(t.d)-new Date(t.s))/1000);const el=document.querySelector('[data-tl="'+i+'"]'),pg=document.querySelector('[data-tp="'+i+'"]');
