@@ -258,8 +258,8 @@ if(typeof _gm==='function'){window.growMount=async function(where){await _gm(whe
 // 設定：申請なしでフレンドOK
 document.addEventListener('click',()=>{},true);
 setInterval(()=>{const mb=$('meBody');if(!mb||mb.querySelector('#v14Auto')||!me)return;const anchor=mb.querySelector('#rowPush');if(!anchor)return;const row=document.createElement('button');row.className='row';row.id='v14Auto';
-  const on=!!(me.auto_friend);row.innerHTML='<span class="ri">申請なしでフレンドOK<small class="rs">オンにすると、申請がきたらすぐフレンドになる</small></span><em id="v14AutoV">'+(on?'オン':'オフ')+'</em>';anchor.after(row);
-  row.onclick=async()=>{const v=!(me.auto_friend);const r=await R('set_auto_friend',{p:v});if(r&&r.ok){me.auto_friend=v;$('v14AutoV').textContent=v?'オン':'オフ';toast(v?'申請なしでフレンドになれるようにした':'申請制にもどした')}else toast('いまは設定できないよ')}},1500);
+  const on=!!(me.auto_friend);row.innerHTML='<span class="ri">申請なしでフレンドOK<small class="rs">オンにすると、申請がきたらすぐフレンドになる</small></span><span class="sw'+(on?' on':'')+'" id="v14AutoV" role="switch" aria-checked="'+on+'" style="flex:none;margin-left:10px"><i></i></span>';anchor.after(row);
+  row.onclick=async()=>{const v=!(me.auto_friend);const r=await R('set_auto_friend',{p:v});if(r&&r.ok){me.auto_friend=v;{const sv=$('v14AutoV');if(sv){sv.classList.toggle('on',v);sv.setAttribute('aria-checked',v)}}toast(v?'申請なしでフレンドになれるようにした':'申請制にもどした')}else toast('いまは設定できないよ')}},1500);
 // 起動時：開幕演出／?live=1
 setTimeout(()=>{try{if(/[?&]live=1/.test(location.search)&&me)liveOpen();else intro(false)}catch(e){}},4500);
 })();

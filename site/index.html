@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v210',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v211',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2938,7 +2938,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=210';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=211';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5176,7 +5176,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
   const CH='<svg class="pn-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   const live=c=>c?'<span class="pn-live"><i></i>'+c+'人</span>':'';
   const big=(g,img,en,name,desc,sh,cls)=>'<button class="pn-big'+(cls||'')+'" data-g="'+g+'" style="--sh:'+sh+'"><img src="'+img+'" alt="" loading="lazy">'+live(C[g])+'<span class="en">'+en+'</span><b>'+name+'</b><span class="d">'+desc+'</span></button>';
-  $('playList').className='pn '+($('playList').childElementCount?'stg ran':'stg');
+  $('playList').className='pn';
   $('playList').innerHTML=playSeg()+
     '<button class="pn-today" data-g="sync"><img src="lp/k0.webp" alt=""><span class="lb">TODAY</span><h2>今日のアワセロ！</h2><p>'+esc(syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう')+'</p><span class="ans">'+(syncDone?'結果を見る':'答える')+'<u>'+CH+'</u></span></button>'+
     misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
@@ -5240,7 +5240,8 @@ const QUIZ=[
 ['気圧の単位は？','ヘクトパスカル','マグニチュード','ルクス','ワット'],['陸上で一番速く走る動物は？','チーター','ライオン','ウマ','ダチョウ'],['世界で一番大きい動物は？','シロナガスクジラ','アフリカゾウ','キリン','ジンベエザメ'],
 ['ハチミツをつくる虫は？','ミツバチ','カブトムシ','チョウ','アリ'],['「いろはにほへと」の次は？','ちりぬるを','わかよたれそ','つねならむ','うゐのおくやま'],
 ['1時間は何秒？','3600秒','600秒','6000秒','1200秒'],['日本の首都は？','東京','大阪','京都','名古屋'],['南極にすむ鳥といえば？','ペンギン','フラミンゴ','ダチョウ','ハト'],
-['虹は日本でふつう何色といわれる？','7色','5色','6色','8色'],['1年は何か月？','12か月','10か月','13か月','11か月'],['コアラがよく食べる葉っぱは？','ユーカリ','竹','クローバー','バナナ']
+['虹は日本でふつう何色といわれる？','7色','5色','6色','8色'],['1年は何か月？','12か月','10か月','13か月','11か月'],['コアラがよく食べる葉っぱは？','ユーカリ','竹','クローバー','バナナ'],
+['太陽に最も近い惑星は？','水星','金星','地球','火星'],['太陽は何の仲間？','恒星','惑星','衛星','彗星'],['目立つ環で有名な惑星は？','土星','水星','地球','火星'],['地球が属する銀河は？','天の川銀河','アンドロメダ銀河','大マゼラン雲','小マゼラン雲'],['太陽系の惑星は全部で何個？','8個','6個','7個','10個'],['月の重力は地球の表面の約何分の1？','6分の1','2分の1','3分の1','10分の1'],['太陽の光が地球に届くまで約何分？','約8分','約1分','約30分','約60分'],['太陽系で表面温度が最も高い惑星は？','金星','水星','火星','地球'],['冥王星は現在どの分類？','準惑星','恒星','衛星','銀河'],['日食のとき太陽と地球の間に入るのは？','月','火星','木星','土星'],['光年は何を表す単位？','距離','時間','温度','重さ'],['太陽が光るエネルギーのもとは？','核融合','石炭の燃焼','摩擦','核分裂'],['太陽系で一番外側を回る惑星は？','海王星','天王星','土星','木星'],['太陽系で一番大きい衛星は？','ガニメデ','タイタン','月','エウロパ'],['火星にある巨大な火山は？','オリンポス山','エベレスト','マウナロア','キリマンジャロ'],['太陽の次に地球に近い恒星は？','プロキシマ・ケンタウリ','シリウス','ベガ','北極星'],['ブラックホールで光も出られなくなる境界は？','事象の地平面','光球','対流圏','磁気圏'],['豆腐の主な原料は？','大豆','小麦','米','ジャガイモ'],['三角形の内角の和は？','180度','90度','270度','360度'],['タコの心臓は何個？','3個','1個','2個','4個'],['オーストラリアの首都は？','キャンベラ','シドニー','メルボルン','パース'],['バドミントンで打ち合うものは？','シャトル','パック','ボール','ディスク'],['「早起きは三文の徳」の「三文」は何？','お金','時間','距離','重さ'],['元素記号Wの元素は？','タングステン','チタン','亜鉛','白金'],['世界で面積が一番大きい湖は？','カスピ海','スペリオル湖','バイカル湖','ビクトリア湖']
 ];
 const BOTS=[['ルナ','av:3'],['ソラ','av:2'],['ミケ','av:16'],['ポチ','av:13']];
 let mm=null,Q=null;
@@ -5365,10 +5366,10 @@ const isMysHost=()=>M&&M.host===me.id;
 const pl=id=>(M.g&&M.g.players.find(x=>x.id===id))||M.members.find(x=>x.id===id)||{name:'？',avatar:''};
 const pname=id=>{const p=pl(id);return avH(p.avatar)+' '+esc(p.name)};
 const MYS_G={
- food:[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['ハンバーグ','ステーキ'],['ポテトチップス','ポップコーン'],['おにぎり','サンドイッチ'],['チョコ','キャラメル'],['焼肉','しゃぶしゃぶ'],['パンケーキ','クレープ'],['ピザ','グラタン'],['からあげ','とんかつ'],['みそ汁','スープ']],
+ food:[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['ハンバーグ','ステーキ'],['ポテトチップス','ポップコーン'],['おにぎり','サンドイッチ'],['チョコ','キャラメル'],['焼肉','しゃぶしゃぶ'],['パンケーキ','クレープ'],['ピザ','グラタン'],['からあげ','とんかつ'],['みそ汁','スープ'],['ホットケーキ','ワッフル']],
  animal:[['犬','ねこ'],['ライオン','トラ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['イルカ','クジラ'],['カブトムシ','クワガタ'],['パンダ','コアラ'],['キリン','ゾウ'],['カラス','ハト'],['金魚','メダカ'],['サル','ゴリラ'],['ヘビ','トカゲ'],['フクロウ','ワシ'],['羊','ヤギ']],
- school:[['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['体育祭','文化祭'],['給食','お弁当'],['数学','理科'],['宿題','テスト'],['修学旅行','遠足'],['部活','委員会'],['黒板','ホワイトボード'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','バレー'],['水泳','ダイビング'],['マラソン','ジョギング']],
- place:[['海','プール'],['山','キャンプ場'],['遊園地','水族館'],['コンビニ','スーパー'],['温泉','銭湯'],['映画館','カラオケ'],['夏祭り','花火大会'],['図書館','本屋'],['空港','駅'],['動物園','牧場'],['クリスマス','お正月'],['誕生日','結婚式'],['病院','歯医者'],['ゲームセンター','ボウリング場']]};
+ school:[['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['体育祭','文化祭'],['給食','お弁当'],['数学','理科'],['宿題','テスト'],['修学旅行','遠足'],['部活','委員会'],['黒板','ホワイトボード'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','バレー'],['水泳','ダイビング'],['マラソン','ジョギング'],['消しゴム','修正テープ']],
+ place:[['海','プール'],['山','キャンプ場'],['遊園地','水族館'],['コンビニ','スーパー'],['温泉','銭湯'],['映画館','カラオケ'],['夏祭り','花火大会'],['図書館','本屋'],['空港','駅'],['動物園','牧場'],['クリスマス','お正月'],['誕生日','結婚式'],['病院','歯医者'],['ゲームセンター','ボウリング場'],['水族館','動物園']]};
 const MYS_GN={all:'なんでも',food:'食べもの',animal:'生きもの',school:'学校・スポーツ',place:'場所・イベント'};
 const VOTE_MS=25000,HINT_MS=20000,GUESS_MS=20000;
 function mysPool(g){return g==='all'?PAIRS.concat(...Object.values(MYS_G)):MYS_G[g]||PAIRS}
@@ -7147,7 +7148,7 @@ const isOnline=id=>!!(plaza&&plaza.presenceState()[id]);
 // フレンドは「オンライン → 最近ログインした順」
 const frRecent=(a,b)=>(isOnline(b.id)-isOnline(a.id))||((b.last_seen?Date.parse(b.last_seen):0)-(a.last_seen?Date.parse(a.last_seen):0));
 function agoTxt(t){if(!t)return '';const d=(Date.now()-Date.parse(t))/1000;if(d<3600)return Math.max(1,Math.floor(d/60))+'分前';if(d<86400)return Math.floor(d/3600)+'時間前';if(d<86400*30)return Math.floor(d/86400)+'日前';return '30日以上前'}
-async function loadFriends(){try{const{data,error}=await sb.rpc('my_friends');if(error)throw error;FR=Array.isArray(data)?data:[];frLoaded=true;bump('friends',FR.filter(f=>f.status==='accepted').length,'max');updateSocialBadges();if(tab==='friends')renderFriends()}catch(e){frLoaded=true;FR=[]}}
+async function loadFriends(){try{const{data,error}=await sb.rpc('my_friends');if(error)throw error;FR=Array.isArray(data)?data:[];frLoaded=true;bump('friends',FR.filter(f=>f.status==='accepted').length,'max');updateSocialBadges();if(tab==='friends')renderFriends()}catch(e){frLoaded=true;FR=[];if(tab==='friends')renderFriends()}}
 function updateSocialBadges(){const req=FR.filter(f=>f.incoming).length,dm=Object.values(dmUnread).reduce((a,b)=>a+b,0);const b=$('frBadge');if(b){b.textContent=req+dm;b.style.display=req+dm?'flex':'none'}}
 /* ================= プロフィールカード ================= */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-uid]');if(!t||!me)return;const uid=t.dataset.uid;if(!uid||uid===me.id||uid.startsWith('bot')||uid.length<20)return;e.stopPropagation();openProfile(uid)},true);
@@ -7338,7 +7339,7 @@ function renderFriends(){const el=$('frBody');if(!el)return;const inc=FR.filter(
   morph(el,'<div class="stg"><div class="idcard"><i class="idc-holo"></i><div class="idc-av">'+avH(me.avatar,'xl')+'</div><div class="idc-r"><small class="mono">ATSUMARU ID</small><b class="mono">@'+esc(h||'未設定')+'</b><span>'+esc(me.name)+'</span></div><button class="icb2" id="idShare" aria-label="IDをシェア">'+ICON.send+'</button></div>'+
     campBanner()+'<button class="iv-ban" id="ivBan"><span class="iv-ban-sky"><i></i><i></i><i></i></span><span class="iv-ban-t"><b>友だちを招待しよう</b><small>入った友だちとは自動でフレンドに。月間1位は称号</small></span><em>›</em></button>'+'<div class="hdl srch"><span>@</span><input id="idIn" maxlength="16" placeholder="友だちのIDでさがす" autocapitalize="none" autocomplete="off" spellcheck="false"><button type="button" id="idGo">さがす</button></div><div id="frSug">'+frSugHTML()+'</div>'+
     (inc.length?'<div class="sec-t">フレンド申請がきています <em class="pill-n">'+inc.length+'</em></div><div class="list">'+inc.map(f=>'<div class="frq">'+avH(f.avatar,'l',f.id)+'<div class="fr-t"><b>'+esc(f.name)+ttlB(f.id)+'</b><span>'+(f.handle?'@'+esc(f.handle):esc(f.bio||''))+'</span></div><button class="mini ok" data-acc="'+f.id+'">'+ICON.check+' 承認</button><button class="mini" data-dec="'+f.id+'">'+ICON.x+'</button></div>').join('')+'</div>':'')+
-    '<div class="sec-t">フレンド <em class="pill-n">'+acc.length+'</em>'+(acc.filter(f=>isOnline(f.id)).length?' <em class="pill-on">● '+acc.filter(f=>isOnline(f.id)).length+'人オンライン</em>':'')+'</div>'+(acc.length?'<div class="list">'+acc.map(friendRow).join('')+'</div>':'<div class="empty big"><div class="em-art">'+avH('av:12','xl')+avH('av:4','xl')+'</div><b>まだフレンドがいません</b><span>友だちのIDでさがすか、広場やゲームで会った人のアイコンをタップしてみよう</span></div>')+
+    '<div class="sec-t">フレンド <em class="pill-n">'+acc.length+'</em>'+(acc.filter(f=>isOnline(f.id)).length?' <em class="pill-on">● '+acc.filter(f=>isOnline(f.id)).length+'人オンライン</em>':'')+'</div>'+(acc.length?'<div class="list">'+acc.map(friendRow).join('')+'</div>':!frLoaded?'<div class="mo-load" aria-label="読みこみ中"><i></i><i></i><i></i></div>':'<div class="empty big"><div class="em-art">'+avH('av:12','xl')+avH('av:4','xl')+'</div><b>まだフレンドがいません</b><span>友だちのIDでさがすか、広場やゲームで会った人のアイコンをタップしてみよう</span></div>')+
     (sent.length?'<div class="sec-t">申請中</div><div class="list">'+sent.map(f=>'<div class="frq">'+avH(f.avatar,'l',f.id)+'<div class="fr-t"><b>'+esc(f.name)+ttlB(f.id)+'</b><span>相手の承認を待っています</span></div><span class="wait-dots"><i></i><i></i><i></i></span></div>').join('')+'</div>':'')+'</div>');
   $('ivBan').onclick=openInvite;frSuggest();$('idShare').onclick=()=>shareText('アツマルでフレンドになろう！\nぼくのID：@'+h+'\n'+appLink());
   const go=async()=>{const v=$('idIn').value.trim().toLowerCase().replace(/^@/,'');if(!/^[a-z0-9_]{3,15}$/.test(v)){toast('IDは半角英数字と _ で3〜15文字だよ');return}if(v===h){toast('それは自分のIDだよ');return}
@@ -7529,7 +7530,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
   try{const{count}=await sb.from('sync_answers').select('day',{count:'exact',head:true}).eq('user_id',me.id);countUp($('msSync'),count||0,'日')}catch(e){}}
 
 /* ================= アテロ！（お絵かきクイズ） ================= */
-const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ'];
+const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき'];
 const DQ_DRAW=75000,DQ_PICK=12000;
 const dqNorm=s=>toHira(s).replace(/[\s　ー・ｰ\-]/g,'').toLowerCase();
 let D=null;
@@ -7792,7 +7793,7 @@ function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());r
 function msgBody(t){const id=stParse(t);return id?'<span class="stw">'+stampSVG(id)+'</span>':esc(t)}
 let ACN={coins:0,stamps:[],skins:[],loaded:false};
 async function acLoad(){if(!me||!sb)return;try{const{data}=await sb.rpc('ac_me');if(data){ACN={...ACN,...data,loaded:true};acChip()}}catch(e){}}
-function acChip(){let c=$('acChip');const bell=$('bellBtn');if(!c&&bell){c=document.createElement('button');c.id='acChip';c.className='ac-chip';c.onclick=()=>{if(navGuard()||view==='warp')return;hap(5);acShop()};bell.parentNode.insertBefore(c,bell)}if(c)c.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>';const g=$('bzG');if(g)g.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>'}
+function acChip(){let c=$('acChip');const bell=$('bellBtn');if(!c&&bell){c=document.createElement('button');c.id='acChip';c.className='ac-chip';c.onclick=()=>{if(navGuard()||view==='warp')return;hap(5);acShop()};bell.parentNode.insertBefore(c,bell)}if(c){const to=ACN.coins||0,pb=c.querySelector('b'),from=pb?+(pb.textContent.replace(/\D/g,''))||0:null;c.innerHTML='<i class="ac-ic"></i><b>'+to+'</b>';if(from!=null&&to>from&&window.moCount){c._cu=1;c.classList.remove('gain');void c.offsetWidth;c.classList.add('gain');moCount(c.querySelector('b'),from,to,{done:()=>{c._cu=0}})}}const g=$('bzG');if(g)g.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>'}
 async function acClaim(kind,ref){if(!me)return;if(kind==='win')bump('wins');try{const{data}=await sb.rpc('ac_claim',{p_kind:kind,p_ref:ref||null});if(data&&data.ok){ACN.coins=data.coins;acChip();bump('gTotal',data.amount);toast('🟡 G（ゴールド） +'+data.amount+'（'+({login:'ログインボーナス',mission:'ミッションコンプリート',mission1:'ミッション',win:'勝利',ach:'実績',invite:'招待',invited:'招待ボーナス',title:'新しい称号'}[kind]||'')+'）',3200)}}catch(e){}}
 const AC_THEMES=[['th_night','ミッドナイト',12,'#7f8cff'],['th_sakura','さくら',12,'#ff8fb8'],['th_mint','ミント',12,'#3fd6a8'],['th_gold','ゴールド',20,'#ffc23a'],['th_ocean','オーシャン',12,'#3ab8ff'],['th_ruby','ルビー',15,'#ff3b5a'],['th_lavender','ラベンダー',12,'#b48aff'],['th_sunset','サンセット',15,'#ff8a3a'],['th_lime','ライム',12,'#a8e83a'],['th_rainbow','レインボー',30,'linear-gradient(90deg,#ff5a5a,#ffd34d,#3ad07a,#3ab8ff,#b48aff)']];
 function acTheme(){return localStorage.getItem('ac_theme')||''}
@@ -8140,8 +8141,8 @@ function misCard(){const m=misLoad();const done=m.got.length;
     m.ids.map(id=>{const p=MIS_POOL.find(x=>x[0]===id),n=Math.min(p[2],m.c[id]||0),ok=n>=p[2],got=m.got.includes(id);
       return '<div class="mis-row'+(got?' got':ok?' ok':'')+'"><i class="mis-ic">'+(got?ICON.check:ICON[p[3]])+'</i><div class="mis-t"><b>'+esc(p[1])+'</b><div class="mis-bar"><i style="width:'+(n/p[2]*100)+'%"></i></div></div>'+(got?'<em class="mis-done">受取ずみ</em>':ok?'<button class="mini ok" data-mis="'+id+'">受け取る</button>':'<em>'+n+'/'+p[2]+'</em>')+'</div>'}).join('')+
     '<div class="mis-bonus'+(m.bonus?' got':done===3?' ok':'')+'"><span class="gf-tix sm gold"><span>GOLD</span><b>1G</b><i></i></span><span>ミッション1つで1G。<b>ぜんぶ達成でさらに+3G</b>（称号もあるよ）</span>'+(done===3&&!m.bonus?'<button class="mini ok" data-mis="bonus">受け取る</button>':'')+'</div></div>'}
-function bindMis(){document.querySelectorAll('[data-mis]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=misLoad(),id=b.dataset.mis;if(id==='bonus'){if(m.bonus||m.got.length<3)return;m.bonus=true;misSave(m);bump('misAll');acClaim('mission');giftDialog({title:'ミッション コンプリート！',sub:'明日も新しいミッションが届くよ',n:3})}
-  else{if(m.got.includes(id))return;m.got.push(id);misSave(m);acClaim('mission1');sfx.win();hap(20);const r=b.closest('.mis-row');r&&r.classList.add('pop');0}
+function bindMis(){document.querySelectorAll('[data-mis]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=misLoad(),id=b.dataset.mis;if(id==='bonus'){if(m.bonus||m.got.length<3)return;m.bonus=true;misSave(m);try{window.moCoinFly&&moCoinFly(b,'+3G')}catch(_){}bump('misAll');acClaim('mission');giftDialog({title:'ミッション コンプリート！',sub:'明日も新しいミッションが届くよ',n:3})}
+  else{if(m.got.includes(id))return;m.got.push(id);misSave(m);try{window.moCoinFly&&moCoinFly(b,'+1G')}catch(_){}acClaim('mission1');sfx.win();hap(20);const r=b.closest('.mis-row');r&&r.classList.add('pop');0}
   setTimeout(()=>{const c=$('misCard');if(c){c.outerHTML=misCard();bindMis()}misBadge()},350)})}
 
 /* ================= v8：はじめてガイド ================= */
@@ -9181,6 +9182,15 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：動きが気持ちよく・クイズ大増量',items:[
+ ['✨','あそぶ画面がふわっと出る','「あそぶ」タブを開くと、ゲームのカードが上から順番にふわっと出てきます。「みんなで戦う・稼ぐ」のカードは右からすっと入ります。押したときも少し沈むようにしました'],
+ ['🟡','Gが飛んでくる','ミッションの「受け取る」を押すと、Gのコインが右上のGチップまで飛んでいき、数字がカウントアップします。ミッションのバーもタブを開くたびにすっと伸びます'],
+ ['🚩','地球戦争：州を取ったときの演出','戦いで州を手に入れると、地図の上でその州に色が広がり、お祝い画面で「12 → 13州」のように領土の数がカウントアップします'],
+ ['🧠','ハヤオセ！に新しい問題25問','宇宙・星の問題（準惑星、ガニメデ、オリンポス山など）や、オーストラリアの首都、タコの心臓の数などを追加しました'],
+ ['🐺','ミヤブレ！・アテロ！のお題も追加','ワードウルフに「ホットケーキ／ワッフル」など3組、お絵かきに「かんらんしゃ」「しんごうき」など6つ'],
+ ['🏳️','国のモットーを「おまかせ」で','地球戦争の建国・国の編集で、モットーの横の「おまかせ」を押すと、かっこいいモットーを選んでくれます（30種類）'],
+ ['🔧','こまかい直し','マイページの「申請なしでフレンドOK」をほかの設定と同じスイッチに（「オフ」の字がたてに折れていたのを修正）。なかまタブで読みこみ中に「まだフレンドがいません」と一瞬出ていたのを、読みこみ中の表示に。ホームの左上に空の枠が出ることがあったのを修正。Gを持っていると、せまいスマホで右上の自分のアイコンが画面からはみ出していたのを修正'],
+ ]},
  {date:'12月のアップデート：空いている工事枠のお知らせ',items:[
  ['🏗️','工事枠・研究のあきが分かる','地球戦争の右下のタイマー欄に、工事枠が空いているときは「工事枠 あき」、研究所があるのに研究していないときは「研究 お休み中」が出ます。タップするとそのまま施設・研究の画面が開きます'],
  ]},
@@ -9598,7 +9608,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'210',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'211',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9645,7 +9655,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
   const lg=document.querySelector('.logo');if(lg){let n=0,tm=0;lg.addEventListener('click',()=>{n=Date.now()-tm<600?n+1:1;tm=Date.now();if(n>=7){n=0;const d=document.createElement('div');d.className='egg';d.innerHTML=(typeof stampSVG==='function'?stampSVG('hi'):'')+'<b>みつけたね！ マルルだよ</b>';document.body.appendChild(d);hap&&hap([20,40,20]);confetti&&confetti(40);setTimeout(()=>d.remove(),2600)}})}
   // 5. オンライン数が変わるとぴょこん 6. ベルのバッジが増えるとゆれる 7. Gが増えるとはねる
   const watch=(id,cls,cond)=>{const el=$(id);if(!el)return;let pv=el.textContent;new MutationObserver(()=>{const v=el.textContent;if(v!==pv&&(!cond||cond(pv,v))){const tg=id==='bellBadge'?$('bellBtn'):el;tg.classList.remove(cls);void tg.offsetWidth;tg.classList.add(cls)}pv=v}).observe(el,{childList:true,characterData:true,subtree:true})};
-  setTimeout(()=>{watch('onlineN','tick');watch('bellBadge','ring',(a,b)=>+b>+a);const ac=$('acChip');if(ac){let pv=ac.textContent;new MutationObserver(()=>{const v=ac.textContent;if(+v.replace(/\D/g,'')>+pv.replace(/\D/g,'')){ac.classList.remove('gain');void ac.offsetWidth;ac.classList.add('gain')}pv=v}).observe(ac,{childList:true,subtree:true,characterData:true})}},3000);
+  setTimeout(()=>{watch('onlineN','tick');watch('bellBadge','ring',(a,b)=>+b>+a);const ac=$('acChip');if(ac){let pv=ac.textContent;new MutationObserver(()=>{const v=ac.textContent;if(ac._cu){pv=v;return}if(+v.replace(/\D/g,'')>+pv.replace(/\D/g,'')){ac.classList.remove('gain');void ac.offsetWidth;ac.classList.add('gain')}pv=v}).observe(ac,{childList:true,subtree:true,characterData:true})}},3000);
   // 8. ボタンの波紋
   document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.cta,.ghost,.opt');if(!b||noM())return;const r=b.getBoundingClientRect(),w=document.createElement('span');w.className='rpl';const d=Math.max(r.width,r.height);w.style.width=w.style.height=d+'px';w.style.left=(e.clientX-r.left-d/2)+'px';w.style.top=(e.clientY-r.top-d/2)+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(w);setTimeout(()=>w.remove(),600)},true);
   // 9. 同じタブをもう一度押すと一番上へ 10. タブ切りかえで軽くふるえる
@@ -9666,6 +9676,72 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=210" defer></script>
+<style>
+/* ===== v211：アツマル・モーション（軽い transform/opacity 中心。「かるい」画質・動きをへらす設定では控えめ） ===== */
+@keyframes moUp{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes moRight{from{opacity:0;transform:translate3d(26px,0,0)}}
+@keyframes moBar{from{transform:scaleX(0)}}
+@keyframes moPlus{0%{opacity:0;transform:translate(-50%,4px) scale(.85)}25%{opacity:1;transform:translate(-50%,-4px) scale(1)}100%{opacity:0;transform:translate(-50%,-26px)}}
+@keyframes moRing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.mo-up{animation:moUp .44s cubic-bezier(.2,.85,.3,1) both;animation-delay:calc(var(--mi,0)*45ms)}
+.mo-r{animation:moRight .5s cubic-bezier(.2,.85,.3,1) both;animation-delay:calc(120ms + var(--mi,0)*70ms)}
+.mis-bar i{transform-origin:0 50%}
+.mo-bar .mis-bar i{animation:moBar .75s cubic-bezier(.3,.8,.3,1) both;animation-delay:calc(.2s + var(--mi,0)*80ms)}
+.mo-coin{position:fixed;z-index:90;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd23a 48%,#c98a00);box-shadow:0 0 0 1px rgba(120,70,0,.35),0 2px 6px rgba(0,0,0,.35);pointer-events:none;will-change:transform,opacity}
+.mo-plus{position:fixed;z-index:91;font-weight:900;font-size:15px;color:#ffe27a;pointer-events:none;text-shadow:0 1px 0 rgba(0,0,0,.55);animation:moPlus .9s ease-out both;font-variant-numeric:tabular-nums}
+.mo-ring{position:fixed;z-index:89;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(255,214,90,.8);pointer-events:none;animation:moRing .5s ease-out both}
+.pn-g,.pn-big,.pn-today,.pn-plaza{transition:transform .16s cubic-bezier(.3,.7,.4,1)}
+.pn-g:active,.pn-big:active,.pn-today:active{transform:scale(.975)}
+.me-stats b,.mis-ring span{font-variant-numeric:tabular-nums}
+.row em{white-space:nowrap;flex:none;margin-left:10px}
+#todayCard:empty{display:none!important}
+@media (max-width:460px){#top:has(#acChip) .logo-t{display:none}#top:has(#acChip){gap:8px}}
+.mo-load{display:flex;flex-direction:column;gap:10px;margin-top:6px}.mo-load i{display:block;height:58px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.05) 100%);background-size:200% 100%;animation:skel 1.2s linear infinite}.mo-load i:nth-child(2){opacity:.7}.mo-load i:nth-child(3){opacity:.45}
+body.lowfx .mo-up,body.lowfx .mo-r{animation-duration:.22s;animation-delay:0s}
+body.lowfx .mo-bar .mis-bar i{animation-duration:.35s;animation-delay:0s}
+body.lowfx .mo-coin,body.lowfx .mo-ring{display:none}
+body.no-motion .mo-up,body.no-motion .mo-r,body.no-motion .mo-bar .mis-bar i,body.no-motion .mo-load i{animation:none!important}
+body.no-motion .mo-coin,body.no-motion .mo-ring{display:none}
+@media (prefers-reduced-motion:reduce){.mo-up,.mo-r,.mo-bar .mis-bar i,.mo-plus,.mo-load i{animation:none!important}.mo-coin,.mo-ring{display:none}}
+</style>
+<script>
+/* ===== v211：アツマル・モーション ===== */
+(function(){
+  const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  const off=()=>RM.matches||document.body.classList.contains('no-motion');
+  const low=()=>document.body.classList.contains('lowfx');
+  // 数字のカウントアップ（ease-out）。動きをへらす設定ならすぐ最終値
+  window.moCount=function(el,from,to,o){o=o||{};if(!el)return;const fmt=o.fmt||(v=>String(v));from=+from||0;to=+to||0;
+    if(off()||from===to){el.textContent=fmt(to);o.done&&o.done();return}
+    const du=o.dur||Math.min(low()?350:800,280+Math.abs(to-from)*60),t0=performance.now();el._cuId=(el._cuId||0)+1;const id=el._cuId;
+    const st=now=>{if(el._cuId!==id)return;const k=Math.min(1,(now-t0)/du),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(st);else o.done&&o.done()};requestAnimationFrame(st)};
+  // 順番にふわっと出す
+  function stag(list,cls,base){if(off())return;let i=base||0;const H=innerHeight+40;
+    list.forEach(el=>{if(!el||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect();if(!r.height||r.top>H)return;
+      el.style.setProperty('--mi',Math.min(i++,10));el.classList.remove('mo-up','mo-r');void el.offsetWidth;el.classList.add(cls||'mo-up');
+      const f=e=>{if(e.target!==el)return;el.classList.remove('mo-up','mo-r');el.style.removeProperty('--mi');el.removeEventListener('animationend',f)};el.addEventListener('animationend',f)})}
+  window.moStag=stag;
+  const Q=s=>Array.from(document.querySelectorAll(s));
+  function onTab(t){
+    if(t==='play'){stag(Q('#playList > :not(.pn-list):not(.pn-rail), #playList .pn-list > *'));stag(Q('#playList .pn-rail > *'),'mo-r');
+      const mc=document.getElementById('misCard');if(mc&&!off()){mc.querySelectorAll('.mis-row').forEach((r,i)=>r.style.setProperty('--mi',i));mc.classList.remove('mo-bar');void mc.offsetWidth;mc.classList.add('mo-bar');setTimeout(()=>mc.classList.remove('mo-bar'),1600)}}
+    else if(t==='friends'){stag(Q('#frBody .list > *'),'mo-up',3)}
+    else if(t==='me'){setTimeout(meCount,60)}}
+  // マイページの数字（整数だけ）をカウントアップ
+  function meCount(){Q('#meBody .me-stats b').forEach(b=>{const m=/^(\d[\d,]*)(\D*)$/.exec(b.textContent.trim());if(!m)return;const to=+m[1].replace(/,/g,'');if(!to)return;const suf=m[2],comma=m[1].includes(',');moCount(b,0,to,{fmt:v=>(comma?v.toLocaleString():v)+suf})})}
+  // コインが飛んでいく（ボタン → 右上のGチップ）
+  window.moCoinFly=function(from,label){try{const a=from&&from.getBoundingClientRect?from.getBoundingClientRect():null;if(!a)return;const x0=a.left+a.width/2,y0=a.top+a.height/2;
+    if(label){const p=document.createElement('div');p.className='mo-plus';p.textContent=label;p.style.left=x0+'px';p.style.top=(y0-18)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),950)}
+    if(off()||low())return;const chip=document.getElementById('acChip');if(!chip||!chip.getBoundingClientRect().width)return;const c=chip.getBoundingClientRect(),x1=c.left+14,y1=c.top+c.height/2;
+    for(let i=0;i<5;i++){const d=document.createElement('i');d.className='mo-coin';document.body.appendChild(d);const sx=x0+(Math.random()*30-15),sy=y0+(Math.random()*14-7),mx=(sx+x1)/2+(Math.random()*60-30),my=Math.min(sy,y1)-40-Math.random()*40;
+      const an=d.animate([{transform:'translate('+sx+'px,'+sy+'px) scale(.4)',opacity:0},{transform:'translate('+sx+'px,'+(sy-10)+'px) scale(1)',opacity:1,offset:.15},{transform:'translate('+mx+'px,'+my+'px) scale(1)',opacity:1,offset:.55},{transform:'translate('+x1+'px,'+y1+'px) scale(.6)',opacity:.9}],{duration:620+i*40,delay:i*55,easing:'cubic-bezier(.45,0,.3,1)',fill:'both'});
+      an.onfinish=()=>{d.remove();if(i===4){const r=document.createElement('i');r.className='mo-ring';r.style.left=x1+'px';r.style.top=y1+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520)}}}}catch(e){}};
+  // setTab のあとに演出をかける
+  function hook(){if(typeof setTab!=='function'||setTab._mo)return false;const o=setTab;const w=function(t){const r=o.apply(this,arguments);try{requestAnimationFrame(()=>onTab(t))}catch(e){}return r};w._mo=1;setTab=w;window.setTab=w;
+    document.querySelectorAll('#tabbar button').forEach(b=>{b.onclick=()=>setTab(b.dataset.tab)});return true}
+  hook();
+})();
+</script>
+<script src="v140.js?v=211" defer></script>
 </body>
 </html>
