@@ -260,6 +260,9 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 @keyframes celeFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .ea-cele .cp{position:absolute;left:50%;top:46%}.ea-cele .cp i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--h);box-shadow:0 0 8px var(--h);animation:celeP 1.3s cubic-bezier(.15,.8,.3,1) var(--t) both}
 @keyframes celeP{0%{transform:rotate(var(--a)) translate(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translate(var(--d)) scale(1);opacity:0}}
+.ea-cele .cn{margin-top:8px;font-weight:900;font-size:13px;color:rgba(255,255,255,.75);letter-spacing:.06em}.ea-cele .cn span{display:inline-block;font-size:34px;color:#fff;font-variant-numeric:tabular-nums;min-width:1.6em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.ea-cele .cn i{font-style:normal;margin-left:3px}.ea-cele .cn em{font-style:normal;margin-right:8px}.ea-cele .cn.done span{transform:scale(1.12)}
+.ea-mpop{animation:eaMpop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes eaMpop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ea-mpop{animation:none}.ea-cele .cn span{transition:none}}
 .ea-cele .cb{position:relative;text-align:center;padding:18px 26px;animation:celeSlam .55s cubic-bezier(.2,1.6,.4,1) .08s both}
 @keyframes celeSlam{0%{transform:scale(2.6);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
 .ea-cele .ci{font-size:54px;line-height:1;filter:drop-shadow(0 4px 14px var(--c2));animation:celeBob 1.6s ease-in-out .6s infinite}
@@ -461,7 +464,7 @@ async function timerAct(t){const left=secLeft(t.d);
 function diffMe(a,b){if(!a||!b||!a.n||!b.n||!b.n.alive)return;
   const done=(a.bq||[]).filter(q=>!(b.bq||[]).some(x=>x.id===q.id));done.forEach(q=>{SFX('win');advSay(FACN[q.k]+'がLv'+q.lvl+'になりました！');floatProv(q.prov,FACN[q.k]+' Lv'+q.lvl+'！','#ffe08a');try{popNote(FACEMO[q.k]||'🏗',FACN[q.k]+' Lv'+q.lvl+' 完成！',(P[q.prov]||{}).name||'','#ffd36a');EA.fx.push({k:'cap',id:q.prov,t0:performance.now(),dur:900})}catch(e){}});
   const td=(a.tq||[]).filter(q=>!(b.tq||[]).some(x=>x.id===q.id));td.forEach(q=>{BL(880,.1,.04);floatProv(q.prov,UNIT[q.unit]+'×'+q.n+' 完成！','#9fd0ff');try{popNote('⚔',UNITF[q.unit]+'×'+q.n+' 完成！',(P[q.prov]||{}).name||'','#9fd0ff')}catch(e){}});
-  try{const nl=(b.lands||[]).filter(l=>!(a.lands||[]).some(x=>x.id===l.id));if(nl.length)celebrate(nl.length>1?'capture':'claim',nl.length>1?nl.length+'州を手に入れた！':((P[nl[0].id]||{}).name||'')+' を手に入れた！','領土が広がりました','🚩')}catch(e){}
+  try{const nl=(b.lands||[]).filter(l=>!(a.lands||[]).some(x=>x.id===l.id));if(nl.length){const t0=performance.now();nl.slice(0,12).forEach((l,i)=>{if(P[l.id])EA.fx.push({k:'claim',id:l.id,t0:t0+i*140,dur:1400})});EA.dirty=true;celebrate(nl.length>1?'capture':'claim',nl.length>1?nl.length+'州を手に入れた！':((P[nl[0].id]||{}).name||'')+' を手に入れた！','領土が広がりました','🚩',[(a.lands||[]).length,(b.lands||[]).length,'州','領土'])}}catch(e){}
   if(a.n.research&&!b.n.research){SFX('win');advSay(TECH[a.n.research.k][0]+'の研究が完了しました（Lv'+a.n.research.lv+'）');try{celebrate('research','研究完了！',TECH[a.n.research.k][0]+' Lv'+a.n.research.lv,'🔬')}catch(e){}}
   const ne=(b.events||[]).filter(e=>!(a.events||[]).some(x=>x.id===e.id));if(ne.length){BL(660,.12,.05);setTimeout(()=>BL(990,.14,.05),120);advSay('閣下、新しい出来事です：「'+ne[0].data.t+'」 右上のベルから決断を',null,4200)}
   if(b.mission&&a.mission&&b.mission.i===a.mission.i&&b.mission.prog>=b.mission.n&&a.mission.prog<a.mission.n){BL(784,.12,.05);setTimeout(()=>BL(1046,.16,.05),110);advSay('ミッション達成！ 左下のカードをタップして報酬を受け取りましょう')}}
@@ -622,7 +625,7 @@ function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKe
 function fxClaim(id){EA.fx.push({k:'claim',id,t0:performance.now(),dur:1400});EA.dirty=true;BL(660,.1,.04);setTimeout(()=>BL(990,.16,.05),120);floatProv(id,'+1州 '+P[id].name,'#9ff0c0')}
 function fxEnd(id){EA.fx.push({k:'cap',id,t0:performance.now(),dur:1200});EA.dirty=true}
 function fxDraw(g,s,now){const t=performance.now();EA.fx=EA.fx.filter(f=>t-f.t0<f.dur);
-  EA.fx.forEach(f=>{const k=(t-f.t0)/f.dur;
+  EA.fx.forEach(f=>{const k=(t-f.t0)/f.dur;if(k<0)return;
     if(f.k==='claim'){const p=P[f.id];g.save();g.clip(p.path);g.fillStyle='rgba(255,255,255,'+(.55*(1-k))+')';const r=Math.max(p.bb[2]-p.bb[0],p.bb[3]-p.bb[1])*k;g.beginPath();g.arc(p.lx,p.ly,r,0,7);g.fill();g.restore();g.strokeStyle='rgba(255,236,150,'+(1-k)+')';g.lineWidth=3/s;g.stroke(p.path)}
     else if(f.k==='cap'){const p=P[f.id];g.strokeStyle='rgba(255,220,120,'+(1-k)+')';g.lineWidth=(2+6*(1-k))/s;g.beginPath();g.arc(p.lx,p.ly,(10+60*k)/s,0,7);g.stroke()}
     else if(f.k==='ring'){g.strokeStyle='rgba(255,200,120,'+(.8*(1-k))+')';g.lineWidth=(3*(1-k)+.6)/s;g.beginPath();g.arc(f.x,f.y,(8+38*k)/s,0,7);g.stroke()}
@@ -707,7 +710,8 @@ const UST={inf:[2,3,4],art:[4,1.5,3.5],arm:[6,4,6],air:[7,2,15],nav:[5,6,7]};
 function armyAtk(a,terr){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
 const TM={mount:1.6,jungle:1.4,wet:1.3,high:1.25,forest:1.25,tundra:1.15,ice:1.3};
 function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);return pi.gar*2*(1+.25*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
-function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
+function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return oddsChip0(r,att,def)+'<small class="ea-odn" style="display:inline-block;font-size:10px;opacity:.6;margin-left:4px" title="体力・守りの施設・地形・援軍で結果は変わります">攻撃力だけの目安</small>'}
+function oddsChip0(r,att,def){return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
 
 /* ---------- 州 ---------- */
 const PI={};
@@ -1055,12 +1059,12 @@ async function rallyStart(prov){const A=await alliLoad();if(!A||A.none){advSay('
 /* ===== 演出（お祝い・通知・ガチャの光・戦闘の衝突） ===== */
 const CELEC={build:['#ffd36a','#ff9a3d'],capture:['#ffcf4a','#ff5a3d'],war:['#ff4d4d','#8a0f0f'],alli:['#6ab4ff','#b07cff'],research:['#6affe0','#3d8bff'],unit:['#9fd0ff','#3d6bff'],claim:['#9fffb0','#3dbb6a']};
 let celeQ=[],celeOn=false;
-function celebrate(kind,title,sub,icon){celeQ.push([kind,title,sub,icon]);if(!celeOn)celeNext()}
-function celeNext(){const it=celeQ.shift();if(!it){celeOn=false;return}celeOn=true;const [kind,title,sub,icon]=it;const c=CELEC[kind]||CELEC.build;
+function celebrate(kind,title,sub,icon,cnt){celeQ.push([kind,title,sub,icon,cnt]);if(!celeOn)celeNext()}
+function celeNext(){const it=celeQ.shift();if(!it){celeOn=false;return}celeOn=true;const [kind,title,sub,icon,cnt]=it;const c=CELEC[kind]||CELEC.build;
   const d=document.createElement('div');d.className='ea-cele k-'+kind;d.style.setProperty('--c1',c[0]);d.style.setProperty('--c2',c[1]);
   let parts='';for(let i=0;i<26;i++){const a=Math.random()*360,dist=120+Math.random()*180,sz=4+Math.random()*7;parts+='<i style="--a:'+a+'deg;--d:'+dist+'px;--s:'+sz+'px;--t:'+(0.15+Math.random()*0.35)+'s;--h:'+(Math.random()<.5?c[0]:c[1])+'"></i>'}
-  d.innerHTML='<div class="cr"></div><div class="cg"></div><div class="cp">'+parts+'</div><div class="cb"><div class="ci">'+(icon||'✨')+'</div><b>'+esc2(title)+'</b>'+(sub?'<small>'+esc2(sub)+'</small>':'')+'</div>';
-  ($('eaUI')||document.body).appendChild(d);if(kind==='war'){const u=$('eaUI');u&&u.classList.add('ea-shake');setTimeout(()=>u&&u.classList.remove('ea-shake'),600);BL&&BL(120,.35,.08,'sawtooth')}else{SFX('win')}H(kind==='war'?[40,30,60]:[10,30,10,30,40]);
+  d.innerHTML='<div class="cr"></div><div class="cg"></div><div class="cp">'+parts+'</div><div class="cb"><div class="ci">'+(icon||'✨')+'</div><b>'+esc2(title)+'</b>'+(sub?'<small>'+esc2(sub)+'</small>':'')+(cnt?'<div class="cn">'+(cnt[3]?'<em>'+esc2(cnt[3])+'</em>':'')+'<span>'+cnt[0]+'</span><i>'+esc2(cnt[2]||'')+'</i></div>':'')+'</div>';
+  ($('eaUI')||document.body).appendChild(d);if(cnt){const sp=d.querySelector('.cn span');const f=+cnt[0]||0,t=+cnt[1]||0;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||f===t)sp.textContent=t;else setTimeout(()=>{const t0=performance.now(),du=Math.min(900,300+Math.abs(t-f)*90);const st=now=>{const k=Math.min(1,(now-t0)/du),e=1-Math.pow(1-k,3);sp.textContent=Math.round(f+(t-f)*e);if(k<1)requestAnimationFrame(st);else{sp.parentNode.classList.add('done')}};requestAnimationFrame(st)},420)}if(kind==='war'){const u=$('eaUI');u&&u.classList.add('ea-shake');setTimeout(()=>u&&u.classList.remove('ea-shake'),600);BL&&BL(120,.35,.08,'sawtooth')}else{SFX('win')}H(kind==='war'?[40,30,60]:[10,30,10,30,40]);
   let gone=false;const end=()=>{if(gone)return;gone=true;d.classList.add('out');setTimeout(()=>{d.remove();celeNext()},380)};d.onclick=end;setTimeout(end,kind==='war'?2200:2600)}
 function popNote(icon,title,sub,col){const box=$('eaPops')||(()=>{const b=document.createElement('div');b.id='eaPops';($('eaUI')||document.body).appendChild(b);return b})();
   const d=document.createElement('div');d.className='ea-pop';d.style.setProperty('--pc',col||'#ffd36a');d.innerHTML='<span class="pi">'+icon+'</span><div><b>'+esc2(title)+'</b>'+(sub?'<small>'+esc2(sub)+'</small>':'')+'</div>';box.appendChild(d);
@@ -1855,11 +1859,11 @@ function foundForm(){const F=EA.found;const N=F.edit&&EA.me&&EA.me.n;
     '<div class="ea-sec">国旗：もよう</div><div class="ea-chips">'+[['h3','横3色'],['v3','縦3色'],['h2','横2色'],['cross','十字'],['diag','ななめ'],['tri','三角'],['border','わく']].map(([k,n])=>'<button class="ea-chip'+(fl.p===k?' on':'')+'" data-fp="'+k+'">'+n+'</button>').join('')+'</div>'+
     [0,1,2].map(i=>'<div class="ea-sec">国旗：色'+(i+1)+'</div><div class="ea-sw">'+COLS.map(c=>'<button data-fc="'+i+'|'+c+'" class="'+(fl.c[i]===c?'on':'')+'" style="background:'+c+'"></button>').join('')+'</div>').join('')+
     '<div class="ea-sec">国旗：しるし</div><div class="ea-chips">'+[['none','なし'],['star','星'],['circle','円'],['moon','月'],['sun','太陽'],['dia','ひし形']].map(([k,n])=>'<button class="ea-chip'+(fl.e===k?' on':'')+'" data-fe="'+k+'">'+n+'</button>').join('')+'</div>'+
-    '<div class="ea-sec">国のモットー（なくてもOK）</div><input class="ea-in" id="eaMotto" maxlength="40" value="'+esc2(F.motto)+'" placeholder="例：みんなで集まれば強くなる">'+
+    '<div class="ea-sec">国のモットー（なくてもOK）</div><div style="display:flex;gap:8px;align-items:center"><input class="ea-in" id="eaMotto" maxlength="40" style="flex:1;min-width:0" value="'+esc2(F.motto)+'" placeholder="例：みんなで集まれば強くなる"><button class="ea-chip" id="eaMottoRnd" type="button" style="flex:none">おまかせ</button></div>'+
     '<div class="ea-row" style="margin-top:14px"><button class="ea-b pri big shine" id="eaDoFound">'+(F.edit?'保存する':'建国する！')+'</button></div>',true);
   const pv=$('eaFlagPv').getContext('2d');pv.clearRect(0,0,150,100);flagDraw(pv,fl,150,100);
   const pnl=$('eaPanel');const re=()=>foundForm();
-  $('eaNm').oninput=e=>{F.name=e.target.value;$('eaFullPv').textContent=full()};if($('eaFull'))$('eaFull').oninput=e=>{F.full=e.target.value;$('eaFullPv').textContent=full()};$('eaMotto').oninput=e=>F.motto=e.target.value;
+  $('eaNm').oninput=e=>{F.name=e.target.value;$('eaFullPv').textContent=full()};if($('eaFull'))$('eaFull').oninput=e=>{F.full=e.target.value;$('eaFullPv').textContent=full()};$('eaMotto').oninput=e=>F.motto=e.target.value;const _mr=$('eaMottoRnd');if(_mr)_mr.onclick=()=>{const L='知恵こそ国の礎,守りに明日の光あり,信頼が国を強くする,一歩先に勝機あり,繁栄は協力から,備えが未来を守る,焦らず機を見極めよ,平和こそ最大の宝,民の声は国の力,小さな策が大局を変える,同盟は未来への橋,築く力は守る力,強さとは選べること,豊かさは工夫から,地図の先に夢を描け,一手に未来を託せ,堅実な歩みが国を育てる,技術は明日を開く鍵,国境を越えて知恵を結べ,資源を生かし道を開け,誇りは行動で示せ,勝利より信義を重んじよ,変化を読み好機をつかめ,勇気と知恵で進め,民と共に栄えよ,計画は繁栄の始まり,逆境こそ工夫の時,一国の力は結束に宿る,未来は今日の一手から,静かな決断が道を拓く'.split(',');let v;do{v=L[Math.random()*L.length|0]}while(v===F.motto&&L.length>1);F.motto=v;const mi=$('eaMotto');mi.value=v;mi.classList.remove('ea-mpop');void mi.offsetWidth;mi.classList.add('ea-mpop')};
   pnl.querySelectorAll('[data-suf]').forEach(b=>b.onclick=()=>{if(b.dataset.suf==='__'){F.custom=true;F.full=full()}else{F.custom=false;F.suf=b.dataset.suf}re()});
   pnl.querySelectorAll('[data-gv]').forEach(b=>b.onclick=()=>{F.gov=b.dataset.gv;re()});pnl.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{F.title=b.dataset.ti;re()});
   pnl.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{F.color=b.dataset.col;re()});pnl.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{fl.p=b.dataset.fp;re()});
