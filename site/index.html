@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v211',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v212',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2938,7 +2938,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=211';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=212';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -9602,7 +9602,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'211',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'212',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9670,6 +9670,50 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 })();
 
 </script>
-<script src="v140.js?v=211" defer></script>
+<script src="v140.js?v=212" defer></script>
+<div id="rsOv" aria-live="polite" hidden>
+<div class="rs-in">
+<img class="rs-ic" src="lp/icon.webp" alt="">
+<div class="rs-k">RESTART</div>
+<div class="rs-w"><i style="--k:0">ア</i><i style="--k:1">ツ</i><i style="--k:2">マ</i><i style="--k:3">ル</i></div>
+<div class="rs-t">再始動</div>
+<div class="rs-line"></div>
+<p class="rs-p">お休み中も、毎日アップデートを続けてきました。</p>
+<div class="rs-box"><b>困ったこと・バグ・ほしい機能は</b><span>すべて「要望箱」へ</span><small>毎日2回チェックして、順番に対応・返信します</small></div>
+<div class="rs-btns"><a class="rs-go" href="request.html">要望箱をひらく</a><button class="rs-ok" type="button">はじめる</button></div>
+</div>
+</div>
+<style>
+#rsOv{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 70% at 80% -10%,#2a1c5e 0%,transparent 60%),radial-gradient(90% 60% at -10% 110%,#10295a 0%,transparent 60%),#05060f;color:#f4f1ea;text-align:center;font-family:inherit}
+#rsOv[hidden]{display:none}
+#rsOv.out{animation:rsOut .7s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes rsOut{to{opacity:0;visibility:hidden}}
+#rsOv .rs-in{max-width:380px;width:100%}
+#rsOv .rs-ic{width:68px;height:68px;border-radius:17px;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;animation:rsUp .9s cubic-bezier(.16,1,.3,1) .1s forwards}
+#rsOv .rs-k{margin-top:20px;font-size:10.5px;letter-spacing:.42em;color:#ffb02e;font-weight:800;opacity:0;animation:rsFade .8s ease .35s forwards}
+#rsOv .rs-w{margin-top:8px;display:flex;justify-content:center;overflow:hidden;padding-bottom:.08em;font-size:clamp(44px,14vw,72px);font-weight:900;letter-spacing:.06em;line-height:1.1}
+#rsOv .rs-w i{font-style:normal;display:inline-block;transform:translateY(105%);animation:rsCh .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.45s + var(--k)*.07s)}
+#rsOv .rs-t{font-size:clamp(26px,8vw,38px);font-weight:900;letter-spacing:.2em;background:linear-gradient(90deg,#ffb02e,#ff7a45,#ff5e8e);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:rsWipe .9s cubic-bezier(.65,0,.35,1) .95s forwards}
+#rsOv .rs-line{width:0;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:rsLine 1s cubic-bezier(.65,0,.35,1) 1.2s forwards}
+@keyframes rsLine{to{width:min(260px,70vw)}}
+#rsOv .rs-p{margin-top:16px;font-size:13.5px;color:#aab2d6;font-weight:700;opacity:0;animation:rsUp .8s cubic-bezier(.16,1,.3,1) 1.4s forwards}
+#rsOv .rs-box{margin-top:18px;padding:16px 14px;border-radius:18px;background:rgba(255,176,46,.1);border:1px solid rgba(255,176,46,.35);display:flex;flex-direction:column;gap:3px;opacity:0;animation:rsUp .8s cubic-bezier(.16,1,.3,1) 1.6s forwards}
+#rsOv .rs-box b{font-size:13px;color:#ffd9a8}
+#rsOv .rs-box span{font-size:20px;font-weight:900;color:#fff}
+#rsOv .rs-box small{font-size:11.5px;color:#aab2d6;font-weight:700}
+#rsOv .rs-btns{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:0;animation:rsUp .8s cubic-bezier(.16,1,.3,1) 1.8s forwards}
+#rsOv .rs-btns a,#rsOv .rs-btns button{display:block;padding:13px 0;border-radius:14px;font-size:14.5px;font-weight:900;text-decoration:none;border:0;font-family:inherit;transition:transform .15s}
+#rsOv .rs-go{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)!important}
+#rsOv .rs-ok{background:linear-gradient(135deg,#ffb02e,#ff7a45);color:#1d1a2e}
+#rsOv .rs-btns a:active,#rsOv .rs-btns button:active{transform:scale(.96)}
+@keyframes rsUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rsFade{to{opacity:1}}
+@keyframes rsCh{to{transform:none}}
+@keyframes rsWipe{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#rsOv *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}#rsOv .rs-line{width:min(260px,70vw)}}
+</style>
+<script>
+(function(){try{var K='am_restart1';if(localStorage.getItem(K))return;var o=document.getElementById('rsOv');if(!o)return;o.hidden=false;var done=function(){try{localStorage.setItem(K,'1')}catch(e){}o.classList.add('out');setTimeout(function(){o.remove()},750)};o.querySelector('.rs-ok').onclick=done;o.querySelector('.rs-go').addEventListener('click',function(){try{localStorage.setItem(K,'1')}catch(e){}})}catch(e){}})();
+</script>
 </body>
 </html>
