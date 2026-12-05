@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v217',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v218',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2943,7 +2943,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=217';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=218';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -9229,6 +9229,9 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：星空フェスのカードに絵がつきました',items:[
+ ['🌠','星空フェスのイラスト','「あそぶ」のいちばん上の星空フェスのカードと、フェスの画面に、流れ星を見上げる夜空のイラストが入りました。カードの絵は、ゆっくり近づくように動きます（「動きをへらす」設定と画質「かるい」では止まります）'],
+ ]},
  {date:'12月のアップデート：アカウントの合言葉',items:[
  ['🔑','アカウントの合言葉','マイページで「合言葉」を決めておくと、スマホを変えたり、ブラウザのデータが消えたりしても、IDと合言葉で今のアカウントに戻れます。これまでは端末のデータが消えると戻れなかったので、ぜひ決めておいてください'],
  ['↩️','前のアカウントにもどる','最初の登録画面に「前のアカウントにもどる（IDと合言葉）」を追加しました'],
@@ -9689,7 +9692,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'217',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'218',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10080,6 +10083,14 @@ body.no-motion .sf-shoot{display:none}
 })();
 </script>
 <style>
+/* ===== v218：星空フェスの絵（R-2・ChatGPT作） ===== */
+.sf-card::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(12,14,46,.94) 0%,rgba(12,14,46,.72) 42%,rgba(12,14,46,.12) 78%),url(img/ev_star.webp) 70% 38%/cover;transform-origin:70% 50%;animation:sfKb 26s ease-in-out infinite alternate}
+.sf-card .sf-sky{opacity:.55}.sf-card .sf-tx{z-index:2}
+.sf-hero{background:linear-gradient(180deg,rgba(10,12,40,.2) 0%,rgba(10,12,40,.55) 55%,rgba(10,12,40,.85) 100%),url(img/ev_star2.webp) center 72%/cover,#141a4a}
+.sf-hero .sf-hc{position:relative;z-index:2}
+@keyframes sfKb{from{transform:scale(1)}to{transform:scale(1.07)}}
+body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
+@media (prefers-reduced-motion:reduce){.sf-card::before{animation:none}}
 /* ===== v217：アカウントの合言葉（データが消えても、IDと合言葉で戻れる） ===== */
 .ak-card{position:relative;margin:14px 0 4px;padding:14px 14px 13px;border-radius:18px;border:1px solid rgba(255,190,90,.35);background:linear-gradient(150deg,rgba(255,176,46,.12),rgba(255,122,69,.05));text-align:left;animation:akIn .45s cubic-bezier(.16,1,.3,1) both}
 .ak-card.ok{border-color:rgba(70,230,140,.28);background:rgba(70,230,140,.06)}
@@ -10159,7 +10170,7 @@ body.no-motion .sf-shoot{display:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=217" defer></script>
+<script src="v140.js?v=218" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
