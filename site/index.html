@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v226',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v227',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2976,7 +2976,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=226';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=227';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5110,7 +5110,9 @@ async function boot(tries){tries=tries||0;if(!tries)loadPop();
 function bootErr(on){let b=$('bootErr');if(!on){if(b)b.remove();return}if(me)return;if(!b){b=document.createElement('div');b.id='bootErr';b.className='boot-err';b.innerHTML='<b>つながりにくいみたい…</b><small>電波のいいところで、もう一度ためしてね</small><button id="bootRe">もう一度つなぐ</button>';document.body.appendChild(b);b.querySelector('#bootRe').onclick=()=>{try{hap(8)}catch(e){}b.querySelector('#bootRe').textContent='つないでいます…';boot(3)}}else{const r=b.querySelector('#bootRe');if(r)r.textContent='もう一度つなぐ'}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!me&&$('bootErr'))boot(3)});
 window.addEventListener('online',()=>{if(!me&&$('bootErr'))boot(3)});
-function afterArrive(){const q=new URLSearchParams(location.search);{const bv=q.get('bvs');if(bv){history.replaceState(null,'',location.pathname);setTimeout(()=>vsJoinInvite(+bv),600);return}}const dc=q.get('dq');if(dc){history.replaceState(null,'',location.pathname);focusOn('draw');setTimeout(()=>dqJoin(dc),400);return}const qc=q.get('quiz');if(qc){history.replaceState(null,'',location.pathname);focusOn('quiz');setTimeout(()=>qrJoin(qc),400);return}const ec=q.get('es');if(ec){history.replaceState(null,'',location.pathname);focusOn('chain');setTimeout(()=>esJoin(ec),400);return}const code=q.get('room');if(code){history.replaceState(null,'',location.pathname);focusOn('mystery');setTimeout(()=>mysJoin(code),400)}}
+function afterArrive(){const q=new URLSearchParams(location.search);{const tj=q.get('tgjoin');if(tj){const c=String(q.get('code')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);history.replaceState(null,'',location.pathname);if(['quiz','wolf','chain','draw'].indexOf(tj)>=0&&c.length>=4)tgJoinGo(tj,c,0);return}}{const bv=q.get('bvs');if(bv){history.replaceState(null,'',location.pathname);setTimeout(()=>vsJoinInvite(+bv),600);return}}const dc=q.get('dq');if(dc){history.replaceState(null,'',location.pathname);focusOn('draw');setTimeout(()=>dqJoin(dc),400);return}const qc=q.get('quiz');if(qc){history.replaceState(null,'',location.pathname);focusOn('quiz');setTimeout(()=>qrJoin(qc),400);return}const ec=q.get('es');if(ec){history.replaceState(null,'',location.pathname);focusOn('chain');setTimeout(()=>esJoin(ec),400);return}const code=q.get('room');if(code){history.replaceState(null,'',location.pathname);focusOn('mystery');setTimeout(()=>mysJoin(code),400)}}
+// ツナガル「集合」から来たとき（?tgjoin=ゲーム&code=あいことば）：ログインを待って、集合のあいことばの部屋に入る。同じリンクの人はみんな同じ部屋
+function tgJoinGo(g,c,n){let ok=false;try{ok=!!(me&&me.id&&sb)}catch(e){}if(!ok){if(n<120)setTimeout(()=>tgJoinGo(g,c,n+1),500);return}setTimeout(()=>{joinInvite({game:g,code:c});toast('ツナガルの集合の部屋に入りました')},400)}
 
 /* ================= プレゼンス（いまいる人） ================= */
 let plaza=null;
@@ -9280,6 +9282,9 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'ツナガルの集合からそのまま同じ部屋へ',items:[
+ ['🤝','集合ボタンで同じ部屋に','ツナガルの「集合」で時間になったら「アツマルで集合する」を押すと、参加した人みんなが同じ部屋に入るようになりました（ハヤオセ！・ミヤブレ！・ツナゲ！・アテロ！）']
+ ]},
  {date:'ハメロ！に「きょうのチャレンジ」',items:[
  ['🧩','ハメロ！ きょうのチャレンジ','1日1つ、全員が同じ順番のブロックで遊ぶ60秒のモードができました。友だちと同じ条件で点数をくらべられます。ハメロ！の画面の「挑戦する」から。きょうの順位も見られます（日本時間の0時に新しい順番になります）'],
  ['🪙','ビジネスの星の総資産が動くように','お金が増えたり減ったりしたとき、総資産の数字が前の金額からなめらかに変わり、増えた・減った金額が少しだけ表示されます'],
@@ -9767,7 +9772,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'226',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'227',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10259,7 +10264,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=226" defer></script>
+<script src="v140.js?v=227" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
