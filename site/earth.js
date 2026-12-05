@@ -129,6 +129,23 @@ const cpuName=code=>(EA.cpu[code]||{}).name||'CPUの国';
 const keyName=k=>k==='x'?'未統治地':k.startsWith('u:')?((EA.nat&&EA.nat[k])||{}).full||'国':cpuName(k.slice(2));
 const hashc=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const keyColor=k=>k==='x'?XCOL:k.startsWith('u:')?((EA.nat&&EA.nat[k])||{}).color||'#fff':CPUPAL[hashc(k)%CPUPAL.length];
+/* v227：領土スキン（🪙で買う模様。国の色の上に重ねて描く） */
+const SKINS={stripe:'斜めストライプ',dot:'水玉',check:'市松',wave:'青海波',hex:'亀甲',star:'星くず',aurora:'オーロラ',gold:'金の国境'};
+const skinOf=k=>k&&k.startsWith('u:')?((((EA.nat||{})[k])||{}).skin||''):'';
+const SKC={};
+function skinTile(sk){if(SKC[sk])return SKC[sk];const n={stripe:14,dot:16,check:20,wave:28,hex:24,star:44,aurora:96,gold:12}[sk]||16;const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
+  const W='rgba(255,255,255,.30)',D='rgba(0,0,0,.16)';x.lineCap='round';
+  if(sk==='stripe'){x.strokeStyle=W;x.lineWidth=n*.22;for(let k=-1;k<=1;k++){x.beginPath();x.moveTo(k*n,n);x.lineTo(k*n+n,0);x.stroke()}}
+  else if(sk==='dot'){x.fillStyle=W;x.beginPath();x.arc(n/2,n/2,n*.17,0,7);x.fill();x.fillStyle='rgba(255,255,255,.16)';[[0,0],[n,0],[0,n],[n,n]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,n*.09,0,7);x.fill()})}
+  else if(sk==='check'){x.fillStyle='rgba(255,255,255,.17)';x.fillRect(0,0,n/2,n/2);x.fillRect(n/2,n/2,n/2,n/2);x.fillStyle=D;x.fillRect(n/2,0,n/2,n/2)}
+  else if(sk==='wave'){x.strokeStyle=W;x.lineWidth=1.3;const arcs=(cx,cy)=>{for(let r=n*.5;r>2;r-=n*.125){x.beginPath();x.arc(cx,cy,r,Math.PI,0);x.stroke()}};arcs(n/2,n/2);arcs(0,n);arcs(n,n);arcs(n/2,n*1.5)}
+  else if(sk==='hex'){x.strokeStyle=W;x.lineWidth=1.2;const h=n/2,r=n/2/Math.cos(Math.PI/6)*.98;const hx=(cx,cy)=>{x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;const px=cx+r*Math.cos(a)*.62,py=cy+r*Math.sin(a)*.62;k?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.stroke()};hx(h,h);hx(0,0);hx(n,0);hx(0,n);hx(n,n)}
+  else if(sk==='star'){const st=(cx,cy,r,a)=>{x.fillStyle='rgba(255,255,255,'+a+')';x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.fill()};st(n*.25,n*.3,n*.12,.55);st(n*.72,n*.62,n*.08,.45);st(n*.6,n*.18,n*.05,.4);st(n*.2,n*.8,n*.05,.35);x.fillStyle='rgba(255,255,255,.35)';[[.45,.5],[.85,.9],[.9,.3],[.1,.55]].forEach(([a,b])=>x.fillRect(n*a,n*b,1.2,1.2))}
+  else if(sk==='aurora'){const gr=x.createLinearGradient(0,0,n,0);gr.addColorStop(0,'rgba(120,255,210,.26)');gr.addColorStop(.25,'rgba(255,255,255,.02)');gr.addColorStop(.5,'rgba(190,140,255,.26)');gr.addColorStop(.75,'rgba(255,255,255,.02)');gr.addColorStop(1,'rgba(120,255,210,.26)');x.fillStyle=gr;x.fillRect(0,0,n,n)}
+  else if(sk==='gold'){x.strokeStyle='rgba(255,220,130,.32)';x.lineWidth=1;x.beginPath();x.moveTo(0,n);x.lineTo(n,0);x.stroke()}
+  return SKC[sk]=c}
+function skinFill(g,k,path,sc){const sk=skinOf(k);if(!sk||!SKINS[sk])return;try{const pt=g.createPattern(skinTile(sk),'repeat');if(pt&&pt.setTransform&&sc)pt.setTransform(new DOMMatrix().scale(1/sc));g.fillStyle=pt;path?g.fill(path):g.fill();
+  if(sk==='gold'){g.strokeStyle='rgba(240,200,110,.95)';g.lineWidth=(sc?2.2/sc:2.2);path?g.stroke(path):g.stroke()}}catch(e){}}
 const relOf=(a,b)=>{if(!EA.rel)return{};const k=a<b?a+'|'+b:b+'|'+a;return EA.rel[k]||{}};
 const isWar=(a,b)=>!!relOf(a,b).war;const isAlly=(a,b)=>a===b||!!relOf(a,b).ally;
 const myLands=()=>(EA.me&&EA.me.lands)||[];const landOf=id=>myLands().find(l=>l.id===id);
@@ -516,10 +533,10 @@ function drawMap(){if(!mctx||EA.mode!=='map')return;const g=mctx;const s=V.s;g.s
       g.fillStyle=XCOL;g.fill(EA.landPath);
       EA.cpuCap.forEach((code,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);g.fill(p.path)});
       EA.mil.forEach((lv,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle='rgba(225,80,64,'+(0.18+lv*0.05)+')';g.fill(p.path)});
-      EA.ownMap.forEach((k,id)=>{const p=P[id];if(!vis(p))return;g.fillStyle=keyColor(k);g.globalAlpha=k.startsWith('u:')?.92:1;g.fill(p.path);g.globalAlpha=1})}
+      EA.ownMap.forEach((k,id)=>{const p=P[id];if(!vis(p))return;g.fillStyle=keyColor(k);g.globalAlpha=k.startsWith('u:')?.92:1;g.fill(p.path);g.globalAlpha=1;if(k.startsWith('u:'))skinFill(g,k,p.path,s)})}
     else{TER.forEach(t=>{g.fillStyle=TERC[t];g.fill(EA.terrPath[t])});
       DECO.d.forEach(d=>{g.fillStyle=d.k==='m'?'rgba(80,66,52,.45)':d.k==='d'?'rgba(230,200,140,.4)':'rgba(150,140,110,.3)';g.fill(d.path)});
-      EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path)}})}
+      EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path);g.globalAlpha=.6;skinFill(g,k,P[id].path,s);g.globalAlpha=1}})}
     g.fillStyle='#1b4f86';DECO.l.forEach(d=>g.fill(d.path));
     if(s>0.9){g.strokeStyle='rgba(70,140,200,.7)';g.lineWidth=1/s;DECO.r.forEach(d=>g.stroke(d.path))}
     g.lineJoin='round';
@@ -679,7 +696,7 @@ function drawOverlay(){if(!ovCv||!ovDirty)return;ovDirty=false;const g=ovCv.getC
   const X=lon=>(lon+180)/360*2048,Y=lat=>(90-lat)/180*1024;const poly=p=>{g.beginPath();p.ll.forEach(f=>{for(let i=0;i<f.length;i+=2){const x=X(f[i]),y=Y(f[i+1]);i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()})};
   g.globalAlpha=.32;EA.cpuCap.forEach((code,id)=>{if(EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);poly(P[id]);g.fill()});
   g.globalAlpha=.5;EA.mil.forEach((lv,id)=>{if(EA.ownMap.has(id))return;const p=P[id];g.fillStyle='#ff5a4e';g.beginPath();g.arc(X(p.lon),Y(p.lat),1.6+lv*.4,0,7);g.fill()});
-  g.globalAlpha=1;EA.ownMap.forEach((k,id)=>{const p=P[id];g.fillStyle=keyColor(k);poly(p);g.globalAlpha=k.startsWith('u:')?.9:.32;g.fill();g.globalAlpha=1;if(k.startsWith('u:')){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.4;g.stroke()}});
+  g.globalAlpha=1;EA.ownMap.forEach((k,id)=>{const p=P[id];g.fillStyle=keyColor(k);poly(p);g.globalAlpha=k.startsWith('u:')?.9:.32;g.fill();g.globalAlpha=1;if(k.startsWith('u:')){skinFill(g,k,null,2);g.strokeStyle=skinOf(k)==='gold'?'rgba(240,200,110,.95)':'rgba(255,255,255,.95)';g.lineWidth=1.4;g.stroke()}});
   (EA.world&&EA.world.battles||[]).forEach(b=>{const p=P[b.prov];g.fillStyle='rgba(255,70,50,.95)';g.beginPath();g.arc(X(p.lon),Y(p.lat),5,0,7);g.fill()});
   GL.ov.needsUpdate=true}
 function globeInput(){const el=$('eaGlobeHit');const pts=new Map();let st=null,moved=0,t0=0,pin=null;
@@ -1278,7 +1295,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   else if(tab==='set'){h+='<div class="ea-sec">'+ico('coin',14)+'税率 <b id="eaTaxV" style="margin-left:4px">'+N.tax+'%</b> <small>高いと税収↑・安定度↓（20%をこえると下がりはじめる）</small></div><input type="range" id="eaTax" min="0" max="60" value="'+N.tax+'" style="width:100%"><div class="ea-row"><button class="ea-b pri" id="eaTaxB">税率を決める</button></div>'+
       '<div class="ea-sec">'+ico('people',14)+'兵役の法律</div><div class="ea-sel">'+Object.keys(LAW).map(k=>'<button data-law="'+k+'" class="'+(N.law===k?'on':'')+'"><b>'+LAW[k][0]+'</b><small>'+LAW[k][1]+'</small></button>').join('')+'</div>'+
       '<div class="ea-sec">'+ico('crown',14)+'政治体制 <small>変えると安定度−15</small></div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(N.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>'+
-      '<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button></div>'+
+      '<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
       '<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
   panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();
   const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();await refreshAll();advSay('国をたたみました。好きな場所をえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
@@ -1296,7 +1313,30 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   const tx=$('eaTax');if(tx){tx.oninput=()=>$('eaTaxV').textContent=tx.value+'%';$('eaTaxB').onclick=async()=>{const r=await rpc('geo_set',{p:{tax:+tx.value}});if(r&&r.ok){advSay('税率を'+tx.value+'%にしました');await refreshMe()}}}
   pn.querySelectorAll('[data-law]').forEach(b=>b.onclick=async()=>{if(!await confirmEa(LAW[b.dataset.law][0]+'にする',LAW[b.dataset.law][1]+'（変えると安定度−5）','変える'))return;const r=await rpc('geo_set',{p:{law:b.dataset.law}});if(r&&r.ok){await refreshMe();openLand('set',true)}});
   pn.querySelectorAll('[data-gv]').forEach(b=>b.onclick=async()=>{if(b.dataset.gv===N.gov)return;if(!await confirmEa(GOV[b.dataset.gv][0]+'にする',GOV[b.dataset.gv][1]+'（変えると安定度−15）','変える'))return;const r=await rpc('geo_set',{p:{gov:b.dataset.gv}});if(r&&r.ok){await refreshMe();openLand('set',true)}});
-  const ed=$('eaEdit');if(ed)ed.onclick=()=>{EA.found={step:2,edit:true};foundForm()}}
+  const ed=$('eaEdit');if(ed)ed.onclick=()=>{EA.found={step:2,edit:true};foundForm()};const skb=$('eaSkin');if(skb)skb.onclick=()=>skinShop()}
+function skinCss(){if(document.getElementById('eaSkinCss'))return;const st=document.createElement('style');st.id='eaSkinCss';st.textContent=`
+.ea-skn{font-size:12.5px;line-height:1.7;opacity:.85;margin:2px 0 8px}
+.ea-skw{font-size:12.5px;opacity:.9;margin-bottom:10px}.ea-skw b{font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}
+.ea-skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.ea-skc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit;transition:transform .16s cubic-bezier(.3,.7,.4,1),border-color .2s;animation:eaSkIn .38s cubic-bezier(.2,.85,.3,1) both;animation-delay:calc(var(--mi,0)*40ms)}
+.ea-skc:active{transform:scale(.97)}.ea-skc.on{border-color:#ffcf5a;background:rgba(255,207,90,.08)}
+.ea-skc canvas{width:100%;max-width:120px;height:auto;border-radius:10px}
+.ea-skc b{font-size:13px}.ea-skc small{font-size:11.5px;opacity:.8}.ea-skc.on small{color:#ffcf5a;opacity:1}
+.ea-skl{display:grid;gap:10px}.ea-skl i{display:block;height:64px;border-radius:14px;background:rgba(255,255,255,.06)}
+@keyframes eaSkIn{from{opacity:0;transform:translate3d(0,10px,0)}}
+body.lowfx .ea-skc{animation-duration:.2s;animation-delay:0s}
+@media (prefers-reduced-motion:reduce){.ea-skc{animation:none}}`;document.head.appendChild(st)}
+async function skinShop(){skinCss();panel('skin','<div class="ea-ph"><h3>領土スキン<small>自分の土地の見た目を変える</small></h3><button class="ea-x" data-x>×</button></div><div class="ea-skl"><i></i><i></i><i></i></div>',true);
+  const d=await rpc('geo_skin_list',{},true);if(EA.panelKey!=='skin')return;if(!d||!d.ok){panel('skin','<div class="ea-ph"><h3>領土スキン</h3><button class="ea-x" data-x>×</button></div><p style="opacity:.8">読みこめませんでした。時間をおいてもう一度ためしてね</p>',true);return}
+  const col=(EA.me&&EA.me.n&&EA.me.n.color)||'#4fa3ff',own=new Set(d.owned||[]),cur=d.cur||'';const fmt=n=>{n=+n||0;return n>=1e8?(n/1e8).toFixed(n>=1e9?0:1)+'億':n>=1e4?Math.floor(n/1e4).toLocaleString()+'万':n.toLocaleString()};
+  const card=(id,nm,pr)=>{const on=cur===id,has=id===''||own.has(id);return '<button class="ea-skc'+(on?' on':'')+'" data-sk="'+id+'" style="--mi:'+(card.i=(card.i||0)+1)+'"><canvas width="120" height="76" data-skp="'+id+'"></canvas><b>'+nm+'</b><small>'+(on?'使用中':has?'持っている':'🪙 '+fmt(pr))+'</small></button>'};card.i=0;
+  panel('skin','<div class="ea-ph"><h3>領土スキン<small>自分の土地の見た目を変える</small></h3><button class="ea-x" data-x>×</button></div><p class="ea-skn">アツマルの🪙（ビジネスの星のお金）で買えます。強さは変わらず、地図と地球儀での見た目だけが変わります。一度買えば、いつでも付けかえられます。</p><div class="ea-skw">いまの🪙 <b>'+fmt(d.cash)+'</b></div><div class="ea-skg">'+card('','無地（標準）',0)+(d.items||[]).map(it=>card(it.id,it.name,it.price)).join('')+'</div>',true);
+  document.querySelectorAll('#eaPanel [data-skp]').forEach(cv=>{const g=cv.getContext('2d'),sk=cv.dataset.skp;g.fillStyle='#0b1e3a';g.fillRect(0,0,120,76);g.beginPath();g.moveTo(14,18);g.lineTo(60,8);g.lineTo(104,20);g.lineTo(110,56);g.lineTo(70,68);g.lineTo(18,60);g.closePath();g.fillStyle=col;g.globalAlpha=.92;g.fill();g.globalAlpha=1;if(sk){const k='u:__pv';EA.nat=EA.nat||{};const old=EA.nat[k];EA.nat[k]={skin:sk};skinFill(g,k,null,1);if(old)EA.nat[k]=old;else delete EA.nat[k]}g.strokeStyle=sk==='gold'?'rgba(240,200,110,.95)':'rgba(255,255,255,.9)';g.lineWidth=1.4;g.stroke()});
+  document.querySelectorAll('#eaPanel [data-sk]').forEach(b=>b.onclick=async()=>{const id=b.dataset.sk;if(id===cur)return;
+    if(id===''||own.has(id)){const r=await rpc('geo_skin_set',{p_skin:id});if(r&&r.ok){toast(id?'「'+SKINS[id]+'」に付けかえました':'無地にもどしました');await refreshWorld();EA.baseDirty=true;ovDirty=true;skinShop()}return}
+    const it=(d.items||[]).find(x=>x.id===id);if(!it)return;if((+d.cash||0)<it.price){toast('🪙が足りないよ（あと '+fmt(it.price-(+d.cash||0))+'）');return}
+    if(!await confirmEa('「'+it.name+'」を買う','🪙 '+fmt(it.price)+' を使います。強さは変わらず、見た目だけが変わります。','買う'))return;
+    const r=await rpc('geo_skin_buy',{p_skin:id});if(r&&r.ok){toast('「'+it.name+'」を手に入れました');await refreshWorld();EA.baseDirty=true;ovDirty=true;skinShop()}})}
 function dailyH(){const D=(EA.me&&EA.me.daily)||[];if(!D.length)return '';return '<div class="ea-sec">'+ico('gift',14)+'きょうのデイリー <small>毎日0時に新しくなる</small></div><div class="ea-list">'+D.map(d=>{const ok=d.v>=d.n;return '<div class="ea-li"><span class="ea-ui" style="color:'+(d.got?'#3ddc97':ok?'#ffcf4a':'#9fb4c8')+'">'+ico(d.got?'check':d.k==='all'?'crown':'target')+'</span><div class="t"><b>'+esc2(d.t)+'</b><small>'+Math.min(d.v,d.n)+'/'+d.n+' ・ '+esc2(rwText(d.rw))+'</small></div>'+(d.got?'<span class="ea-chip good">済</span>':ok?'<button class="ea-b gold" data-dl="'+d.k+'">受け取る</button>':'')+'</div>'}).join('')+'</div>'}
 function bindDaily(){$('eaPanel').querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await rpc('geo_daily_claim',{p_k:b.dataset.dl});if(r&&r.ok){SFX('win');confettiS(40);advSay('デイリー報酬：'+rwText(r.rw));await refreshMe();rerenderNow()}else b.disabled=false})}
 function rerenderNow(){const t=lastTouch;lastTouch=0;rerenderPanel();lastTouch=t}
@@ -1899,5 +1939,5 @@ window.earthStep=function(dt){if(!GL.scene)return;
     const v=ll2v(GL.lon,GL.lat).multiplyScalar(GL.dist);GL.cam.position.copy(v);GL.cam.up.set(0,1,0);GL.cam.lookAt(0,0,0);GL.cam.aspect=innerWidth/innerHeight;GL.cam.updateProjectionMatrix();
     GL.mat.uniforms.uSun.value.copy(sunDir());drawOverlay();renderer.render(GL.scene,GL.cam)}
   else{const now=performance.now();const anim=animWorld()||EA.fx.length||EA.plan||EA.target!=null;if(EA.dirty||(anim&&now-lastDraw>60)){EA.dirty=false;lastDraw=now;drawMap()}}};
-EA._t={celebrate,popNote,vInfo:()=>({V:{cx:V.cx,cy:V.cy,s:V.s,w:V.w,h:V.h},L:myLands().map(l=>[l.id,P[l.id].name,Math.round(wrapX(P[l.id].lx)),Math.round(sy(P[l.id].ly)),P[l.id].bb])}),toggleHome,cpuDip,orgArmy,resPick,explain,setMode,selectProv,foundPick,openLand,openArmy,openDip,openWorld,selectArmy,planMove,flyTo,startFound,showEvent,runCmd,guide,intro,openCmd,facDetail,trainDlg,sendArmyList,scout,missionDetail,refreshAll};
+EA._t={celebrate,popNote,skinShop,vInfo:()=>({V:{cx:V.cx,cy:V.cy,s:V.s,w:V.w,h:V.h},L:myLands().map(l=>[l.id,P[l.id].name,Math.round(wrapX(P[l.id].lx)),Math.round(sy(P[l.id].ly)),P[l.id].bb])}),toggleHome,cpuDip,orgArmy,resPick,explain,setMode,selectProv,foundPick,openLand,openArmy,openDip,openWorld,selectArmy,planMove,flyTo,startFound,showEvent,runCmd,guide,intro,openCmd,facDetail,trainDlg,sendArmyList,scout,missionDetail,refreshAll};
 })();
