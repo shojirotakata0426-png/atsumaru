@@ -140,6 +140,7 @@ footer p{font-size:11.5px;line-height:1.7}
 .amshare{margin-top:18px;padding:18px;border-radius:18px;background:#1d1a2e;color:#fff;text-align:center}
 .amshare small{display:block;font-size:11px;letter-spacing:.14em;font-weight:800;color:#ffb02e}
 .amshare h3{font-size:17px;font-weight:900;margin:4px 0 12px}
+.amshare .tg{margin-top:10px;background:#fff;color:#1d1a2e}
 .amshare .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .amshare a{display:block;padding:13px 6px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;transition:transform .15s}
 .amshare a:active{transform:scale(.96)}
@@ -234,6 +235,7 @@ footer p{font-size:11.5px;line-height:1.7}
     <small>ATSUMARU</small>
     <h3>アツマルのみんなに見せる</h3>
     <div class="row"><a class="p" id="amP" href="#">広場に投稿</a><a class="f" id="amF" href="#">フレンドに送る</a></div>
+    <a class="tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
     <p>アツマルが開いて、投稿する前に確認できます</p>
   </div>
   <div class="friend">
@@ -427,7 +429,7 @@ function openResult(id, mine){
   $("sx").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent(TAG+",年末診断");
   $("sl").href = "https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
   var am="https://atsumaru-7sn.pages.dev/?lpshare=1&t="+encodeURIComponent("ことしの一字")+"&r="+encodeURIComponent("「"+r.k+"」"+r.t)+"&u="+encodeURIComponent(resultUrl(id))+"&c=%23c0392b";
-  $("amP").href=am; $("amF").href=am+"&to=friends";
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace("https://atsumaru-7sn.pages.dev/?lpshare=1","https://tsunagaru.pages.dev/?share=1");
   var cm=$("cmp");
   if (mine && VS){ var v=K[VS], msg = VS===id ? "おそろい！ふたりとも同じ一年をすごしたみたい" : (r.c===VS||v.c===id) ? "相性ばつぐん。いい組み合わせのふたり" : "ちがう一年をすごしたふたり。話を聞いてみよう";
     cm.innerHTML='<div class="cmp"><h3>友だちとくらべると</h3><div class="two"><div><i style="background:var(--sumi);color:var(--paper)">'+r.k+'</i>あなた</div><span class="x">×</span><div><i style="border:1.5px solid var(--sumi)">'+v.k+'</i>友だち</div></div><p>'+msg+'</p></div>'; }

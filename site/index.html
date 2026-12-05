@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v220',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v221',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2550,6 +2550,7 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-g b{display:block;font-size:16.5px;font-weight:900;margin-top:5px}
 .pn-g .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5;color:#6a6478;font-weight:700;margin-top:2px}
 .pn-g .ar,.pn-plaza .ar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(255,122,69,.9)}
+.pn-tg{text-decoration:none;background:linear-gradient(135deg,rgba(255,122,89,.14),rgba(79,209,184,.12));border-color:rgba(79,209,184,.3)}
 .pn-plaza{display:flex;align-items:center;gap:13px;width:100%;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(255,176,46,.16),rgba(255,94,142,.12));border:1px solid rgba(255,176,46,.28);color:inherit;text-align:left;font:inherit;margin-bottom:12px}
 .pn-plaza img{width:54px;height:54px;object-fit:contain;flex:none}
 .pn-plaza .tx{flex:1;min-width:0}.pn-plaza b{display:block;font-size:16.5px;font-weight:900}.pn-plaza .tx span{font-size:12.5px;font-weight:700;opacity:.8}
@@ -2971,7 +2972,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=220';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=221';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5221,7 +5222,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
     '<div class="pn-st"><b>ゲーム</b><small>GAMES</small></div><div class="pn-list">'+
     PLANETS.filter(p=>p.id!=='sync').map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
       return '<button class="pn-g" data-g="'+p.id+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span><span class="ar">'+CH+'</span></button>'}).join('')+'</div>'+
-    '<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button>';
+    '<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><rect x="3" y="11" width="22" height="18" rx="9" fill="none" stroke="#ff7a59" stroke-width="4"/><rect x="15" y="11" width="22" height="18" rx="9" fill="none" stroke="#4fd1b8" stroke-width="4"/><path d="M25 13.6a9 9 0 0 1 0 12.8" fill="none" stroke="#ff7a59" stroke-width="4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
   $('playSub').textContent=n?'いま '+n+'人がオンライン':'ゲームをえらぼう';
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>{hap();const g=b.dataset.g;if(g==='earth'){tab='home';updateChrome();goEarth();return}if(g==='biz'){tab='home';updateChrome();goBiz();return}openGame(g)});playSegBind();bindMis();growMount('play')}
 function renderToday(){const el=$('todayCard');if(!el)return;el.innerHTML='<div class="tc-ic">'+ICON.globe+'</div><div class="tc-t"><small>今日のアワセロ！'+(syncDone?' ・ 回答ずみ':'')+'</small><b>'+esc(syncInfo?syncInfo.prompt:'読み込み中…')+'</b></div><div class="tc-go">'+(syncDone?'結果':'答える')+'</div>'}
@@ -7865,7 +7866,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7'];
+const LP_HOSTS=['tsunagaru','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -9260,6 +9261,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'新しいSNS「ツナガル」ができました',items:[
+ ['🔗','ツナガル','写真や診断の結果を投稿して、いいね・コメント・フォロー・メッセージでつながれるSNSです。「あそぶ」の広場の下からひらけます'],
+ ['👤','アツマルと同じアカウント','ツナガルでは、アツマルの名前とアイコンがそのまま使われます。ログインはボタンひとつ'],
+ ['🛡','安心して使うために','いやな投稿やメッセージは通報・ブロックできます。フォローしていない人からのメッセージは「リクエスト」に届きます'],
+ ]},
  {date:'あそびサイトの結果を、広場やフレンドにシェアできるように',items:[
  ['🔗','診断の結果をアツマルでシェア','「ことしの一字」「ココロノイロ」などのあそびサイトで出た結果を、ボタンひとつでアツマルの広場に投稿したり、フレンドに送ったりできるようになりました'],
  ['🃏','広場とDMに結果カード','シェアされた結果はカードで表示され、「自分もやってみる」からすぐに同じ診断を遊べます'],
@@ -9730,7 +9736,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'220',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'221',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10212,7 +10218,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=220" defer></script>
+<script src="v140.js?v=221" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -10256,6 +10262,21 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 </style>
 <script>
 (function(){try{var K='am_restart1';if(localStorage.getItem(K))return;var o=document.getElementById('rsOv');if(!o)return;o.hidden=false;var done=function(){try{localStorage.setItem(K,'1')}catch(e){}o.classList.add('out');setTimeout(function(){o.remove()},750)};o.querySelector('.rs-ok').onclick=done;o.querySelector('.rs-go').addEventListener('click',function(){try{localStorage.setItem(K,'1')}catch(e){}})}catch(e){}})();
+</script>
+<script>
+// ツナガル（SNS）へのログイン：?tglink=1 で開かれたら、1回きりのコードを作ってツナガルにもどす
+(function(){try{
+  var P=new URLSearchParams(location.search);
+  if(P.get('tglink')){try{sessionStorage.setItem('am_tglink',String(Date.now()))}catch(e){}P.delete('tglink');var q=P.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:''))}
+  var t=0;try{t=+sessionStorage.getItem('am_tglink')||0}catch(e){}
+  if(!t||Date.now()-t>15*60*1000)return;
+  var tries=0,ov=null;
+  function ready(){return typeof me!=='undefined'&&me&&me.id&&typeof sb!=='undefined'&&sb}
+  function show(){if(ov)return;ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,8,24,.72);color:#fff;font-weight:800;text-align:center;padding:24px';ov.innerHTML='<div>ツナガルにログインしています…<br><small style="font-weight:500;opacity:.75">アツマルと同じアカウントで入ります</small></div>';document.body.appendChild(ov)}
+  async function go(){show();try{var r=await sb.rpc('tg_link_create');if(r.error)throw r.error;try{sessionStorage.removeItem('am_tglink')}catch(e){}location.href='https://tsunagaru.pages.dev/#tglink='+encodeURIComponent(r.data)}catch(e){if(ov)ov.remove();ov=null;try{sessionStorage.removeItem('am_tglink')}catch(x){}if(typeof toast==='function')toast('ツナガルにログインできませんでした。もう一度ためしてね')}}
+  function wait(){if(ready())return go();if(++tries<1800)setTimeout(wait,500)}
+  wait();
+}catch(e){}})();
 </script>
 <script>
 // 誘導サイトの結果を、広場やフレンドにシェアする（?lpshare=1&t=サイト名&r=結果&u=URL&c=色&to=friends）
