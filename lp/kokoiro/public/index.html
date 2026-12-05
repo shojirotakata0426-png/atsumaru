@@ -150,6 +150,13 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cmp .x{font-size:22px;font-weight:900;opacity:.5}
 .cmp p{margin-top:12px;font-weight:800;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){.vsb{animation:none}}
+
+/* 名前入りの結果画像 */
+.nmrow{margin-top:14px;padding:14px;border-radius:16px;border:1.5px dashed currentColor;text-align:left}
+.nmrow label{display:block;font-size:12.5px;font-weight:800;margin-bottom:8px}
+.nmrow input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.75);color:inherit}
+.nmrow small{display:block;font-size:11px;opacity:.65;margin-top:6px}
+.nmrow .imgbtn{margin-top:10px;width:100%}
 </style>
 </head>
 <body>
@@ -199,6 +206,12 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
   </div>
   <button class="btn btn-ghost copy" id="copy">結果のリンクをコピー</button>
 
+  <div class="nmrow">
+    <label for="nm">名前を入れて、結果を画像にする</label>
+    <input id="nm" maxlength="10" placeholder="例：あだ名でもOK（入れなくてもOK）" autocomplete="off">
+    <small>名前は画像に入るだけで、どこにも送信されません</small>
+    <button class="btn btn-main imgbtn" id="save">名前入りの画像を作る</button>
+  </div>
   <div id="cmp"></div>
   <div class="amshare">
     <small>ATSUMARU</small>
@@ -406,12 +419,14 @@ function pick(e){
   var b=e.currentTarget; b.classList.add("pick"); ans[cur]=+b.getAttribute("data-i");
   setTimeout(function(){ busy=false; cur++; if (cur<Q.length) renderQ(); else finish(); }, reduce?60:240);
 }
+var LAST_TR=null;
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function score(a){
   if (!score.E){ var E={}; Q.forEach(function(q){ q.o.forEach(function(op){ op[1].forEach(function(t,idx){ E[t]=(E[t]||0)+(idx===0?2:1)/q.o.length; }); }); }); score.E=E; }
   var tr = {};
   a.forEach(function(v,qi){ Q[qi].o[v][1].forEach(function(t,idx){ tr[t] = (tr[t]||0) + (idx===0?2:1); }); });
   for (var t in tr) tr[t] = tr[t] / score.E[t];
+  LAST_TR = tr;
   var h = hash(a.join("")), best = null, bs = -1;
   ORDER.forEach(function(k,ki){
     var f = C[k].f, sc = 0, w = 0;
@@ -457,8 +472,78 @@ function copy(s){
   var fb=function(){ var ta=document.createElement("textarea"); ta.value=s; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("コピーしました")}catch(e){} ta.remove(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){toast("コピーしました")},fb); else fb();
 }
+
+function wrapText(x, s, maxW, lh, X, Y, maxLines){
+  var line="", lines=[];
+  for (var i=0;i<s.length;i++){ var t=line+s[i]; if (x.measureText(t).width>maxW && line){ lines.push(line); line=s[i]; } else line=t; }
+  if (line) lines.push(line);
+  if (maxLines && lines.length>maxLines){ lines=lines.slice(0,maxLines); lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…"; }
+  lines.forEach(function(l,i){ x.fillText(l, X, Y+i*lh); });
+  return lines.length;
+}
+function rr(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function nmGet(){ var v=(document.getElementById("nm")||{}).value||""; v=v.replace(/[\r\n]/g,"").trim().slice(0,10); try{localStorage.setItem("lp_nm",v)}catch(e){} return v; }
+function today(){ var d=new Date(); return d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2); }
+function stats(tr, f, labels){
+  var src={};
+  if (tr && Object.keys(tr).length){ for (var t in tr) if (labels[t]) src[t]=tr[t]; }
+  else f.forEach(function(t,i){ src[t]=3-i*0.8; });
+  f.forEach(function(t){ src[t]=(src[t]||0)+0.6; });
+  var arr=Object.keys(src).map(function(k){return [k,src[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);
+  var sum=arr.reduce(function(s,a){return s+a[1]},0)||1, out=arr.map(function(a){return [labels[a[0]], Math.max(4,Math.round(a[1]/sum*100))]});
+  var d=100-out.reduce(function(s,a){return s+a[1]},0); if(out.length) out[0][1]+=d;
+  return out;
+}
+var LBL = {act:"行動力",pop:"社交性",calm:"おだやかさ",idea:"ひらめき",kind:"やさしさ",logic:"論理",free:"自由",art:"感性",steady:"堅実さ",own:"こだわり",bright:"明るさ",deep:"深み"};
+function drawCard(){
+  var r=C[rid], pr=C[pairOf(rid)], W=1080, H=1500, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  var x=cv.getContext("2d"), F='"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif';
+  var nm=nmGet(), st=stats(mine?LAST_TR:null, r.f||[], LBL), no=("000"+(hash((nm||"")+rid)%9999)).slice(-4), dk=lum(r.h)>0.72;
+  x.fillStyle="#f6f3ee"; x.fillRect(0,0,W,H);
+  x.save(); rr(x,60,60,W-120,H-120,40); x.clip();
+  x.fillStyle="#fff"; x.fillRect(60,60,W-120,H-120);
+  var g=x.createLinearGradient(60,60,W-60,700); g.addColorStop(0,r.h); g.addColorStop(1,r.g); x.fillStyle=g; x.fillRect(60,60,W-120,640);
+  x.globalAlpha=.16; x.fillStyle="#fff"; x.beginPath(); x.arc(W-140,620,240,0,7); x.fill(); x.beginPath(); x.arc(230,110,110,0,7); x.fill(); x.globalAlpha=1;
+  x.restore();
+  var ink=dk?"#2b2a33":"#ffffff";
+  x.fillStyle=ink; x.textAlign="left"; x.font="700 30px "+F; x.fillText(nm? nm+" のココロノイロ" : (mine?"わたしのココロノイロ":"ココロノイロ"), 120, 160);
+  x.textAlign="right"; x.font="800 30px "+F; x.fillText(r.h.toUpperCase(), W-120, 160);
+  x.textAlign="left"; x.font="700 34px "+F; x.fillText(r.s, 120, 480);
+  x.font="900 "+(r.n.length>9?84:104)+"px "+F; x.fillText(r.n, 116, 590);
+  x.font="800 28px "+F; x.globalAlpha=.85; x.fillText(r.en.toUpperCase().split("").join(" "), 120, 650); x.globalAlpha=1;
+  // 成分表
+  var y0=770; x.fillStyle="#2b2a33"; x.font="900 34px "+F; x.fillText((nm?nm+"の":"")+"成分表", 120, y0);
+  x.fillStyle="#9a96a3"; x.font="700 22px "+F; x.textAlign="right"; x.fillText("No."+no+"  "+today(), W-120, y0); x.textAlign="left";
+  x.strokeStyle="#2b2a33"; x.lineWidth=4; x.beginPath(); x.moveTo(120,y0+22); x.lineTo(W-120,y0+22); x.stroke();
+  st.forEach(function(a,i){ var y=y0+80+i*66;
+    x.fillStyle="#2b2a33"; x.font="800 32px "+F; x.fillText(a[0], 120, y);
+    x.fillStyle="#efedf2"; rr(x,370,y-24,450,26,13); x.fill();
+    x.fillStyle=r.h; rr(x,370,y-24,Math.max(26,450*a[1]/100),26,13); x.fill();
+    x.fillStyle="#2b2a33"; x.textAlign="right"; x.font="900 32px "+F; x.fillText(a[1]+"%", W-120, y); x.textAlign="left";
+    x.strokeStyle="#e4e1e8"; x.lineWidth=2; x.beginPath(); x.moveTo(120,y+22); x.lineTo(W-120,y+22); x.stroke(); });
+  // キーワード
+  var ky=y0+80+st.length*66+30, kx=120; x.font="800 28px "+F;
+  r.kw.split("・").forEach(function(w){ var tw=x.measureText(w).width+44; x.fillStyle=r.g; rr(x,kx,ky-34,tw,48,24); x.fill(); x.fillStyle="#2b2a33"; x.fillText(w,kx+22,ky); kx+=tw+14; });
+  // 相性・ラッキー
+  var py=ky+80; x.fillStyle="#9a96a3"; x.font="700 24px "+F; x.fillText("相性のいい色", 120, py);
+  x.fillStyle=pr.h; x.beginPath(); x.arc(140,py+46,22,0,7); x.fill(); x.fillStyle="#2b2a33"; x.font="800 30px "+F; x.fillText(pr.n, 176, py+56);
+  x.fillStyle="#9a96a3"; x.font="700 24px "+F; x.fillText("ラッキーアクション", 560, py);
+  x.fillStyle="#2b2a33"; x.font="700 26px "+F; wrapText(x, r.lk, 400, 36, 560, py+52, 2);
+  x.fillStyle="#9a96a3"; x.textAlign="center"; x.font="700 24px "+F; x.fillText("#ココロノイロ　"+location.host, W/2, H-96);
+  return cv;
+}
+function saveImg(){
+  var go=function(){ var cv=drawCard(); cv.toBlob(function(b){
+    var f=new File([b],"kokoro-no-iro.png",{type:"image/png"});
+    if (navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], title:"ココロノイロ"}).catch(function(){}); return; }
+    var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); toast("画像を保存しました");
+  },"image/png"); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+}
 function begin(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname)}catch(e){} show("quiz"); renderQ(); }
 $("start").addEventListener("click",begin);
+$("save").addEventListener("click",saveImg);
+try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 $("again").addEventListener("click",begin);
 $("copy").addEventListener("click",function(){ copy(mine ? text(C[rid],true)+" "+SITE+"?vs="+rid : text(null,false)+" "+SITE); });
 $("invite").addEventListener("click",function(){ var t=text(null,false); if(navigator.share) navigator.share({title:"ココロノイロ",text:t,url:SITE}).catch(function(){}); else copy(t+" "+SITE); });
