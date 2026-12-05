@@ -97,8 +97,8 @@ a{color:inherit}
 .rx{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px 0}
 .rx button{height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:#fffdf8;font-family:var(--min);font-weight:700;font-size:12.5px;color:var(--sub);transition:transform .15s,background .2s}
 .rx button b{font-family:var(--got);margin-left:4px;color:var(--ink)}
-.rx button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.rx button.on b{color:var(--bg)}
+.rx button.on{background:#f8e6de;border-color:var(--shu);box-shadow:inset 0 0 0 .5px var(--shu)}
+.rx button.on b{color:var(--shu)}
 .rx button:active{transform:scale(.94)}
 .rx .add{color:var(--gold);border-style:dashed}
 .cmt-pre{padding:4px 16px 4px;font-size:13px;color:var(--sub)}
@@ -207,7 +207,7 @@ a{color:inherit}
 .menu button.dan{color:var(--shu)}
 .stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
 .stamps button{height:64px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-family:var(--min);font-weight:800;font-size:18px;letter-spacing:.12em;transition:transform .15s}
-.stamps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stamps button.on{background:#f8e6de;border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu);color:var(--shu)}
 .stamps button:active{transform:scale(.95)}
 .cp textarea{width:100%;min-height:120px;border:0;background:transparent;outline:none;resize:none;font-size:16px;line-height:1.8}
 .cp .pics{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
@@ -239,6 +239,19 @@ a{color:inherit}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.94);display:flex;align-items:center;justify-content:center}
 .lb img{max-width:100%;max-height:100%}
+.sti{display:inline-block;vertical-align:middle;object-fit:contain}
+.rx button{display:inline-flex;align-items:center;gap:2px;padding:0 9px 0 3px;height:32px}
+.stamps{grid-template-columns:repeat(4,1fr)!important}
+.stamps button{height:auto!important;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px!important;letter-spacing:.04em!important}
+.stamps button img{transition:transform .2s}
+.stamps button:active img{transform:scale(.9) rotate(-6deg)}
+.st-pop{position:absolute;left:50%;top:42%;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;z-index:5;animation:stp 1.05s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes stp{0%{transform:scale(.3) rotate(-10deg);opacity:0}25%{transform:scale(1.08) rotate(4deg);opacity:1}40%{transform:scale(.96) rotate(0)}80%{opacity:1}100%{transform:translateY(-30px) scale(1);opacity:0}}
+.eimg{display:block;width:150px;height:auto;margin:0 auto 10px;opacity:.95}
+.welcome .hero{margin:-30px -22px 6px;height:150px;overflow:hidden;position:relative}
+.welcome .hero img{width:100%;height:100%;object-fit:cover;display:block;animation:hz 1.4s ease both}
+.welcome .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--card))}
+@keyframes hz{from{transform:scale(1.08);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -334,7 +347,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
       $("hsug").querySelectorAll("[data-f]").forEach(function(b){b.onclick=async function(){hap();b.disabled=true;try{await rpc("tg_follow",{p_uid:b.dataset.f,p_on:true});b.textContent="フォロー中";b.className="btn sub"}catch(e){err(e);b.disabled=false}}})}
   }catch(e){}
 }
-function welcome(){return '<div class="welcome"><div class="mark">'+logoSvg("#fbf8f2",2.6)+'</div><h2>ツナガル</h2><p class="tl">好きなことで、つながる場所。</p><div class="feat"><div><b>投稿</b>写真4枚まで。診断の結果も</div><div><b>きょうのお題</b>毎日ひとつ、みんなで答える</div><div><b>いいね・スタンプ</b>すごい・わかる・かわいい・わらった</div><div><b>メッセージ</b>1対1で、ゆっくり話せる</div></div><button class="btn acc" onclick="login()">アツマルのアカウントではじめる</button><p class="note">アツマルと同じアカウントです。<a href="#/rules">ルール</a>を守って使ってね。</p></div>'}
+function welcome(){return '<div class="welcome"><div class="hero"><img src="img/hero.webp" alt=""></div><h2>ツナガル</h2><p class="tl">好きなことで、つながる場所。</p><div class="feat"><div><b>投稿</b>写真4枚まで。診断の結果も</div><div><b>きょうのお題</b>毎日ひとつ、みんなで答える</div><div><b>いいね・スタンプ</b>むすびの8種類のスタンプで気持ちを伝える</div><div><b>メッセージ</b>1対1で、ゆっくり話せる</div></div><button class="btn acc" onclick="login()">アツマルのアカウントではじめる</button><p class="note">アツマルと同じアカウントです。<a href="#/rules">ルール</a>を守って使ってね。</p></div>'}
 async function loadFeed(box,o,append){
   try{var list=await rpc("tg_feed",{p_mode:o.mode,p_user:o.user||null,p_before:o.before||null,p_lim:20});
     if(!append)box.innerHTML="";var mb=box.querySelector(".more");if(mb)mb.remove();
@@ -342,10 +355,11 @@ async function loadFeed(box,o,append){
     list.forEach(function(p){box.appendChild(postEl(p))});
     if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
   }catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>';err(e)}}
-function emptyFeed(m){return '<div class="empty"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><br>'+(m==="follow"?"フォローした人の投稿がここに出ます。<br>「さがす」で気になる人を見つけよう":m==="user"?"まだ投稿がありません":"まだ投稿がありません。<br>最初の投稿をしてみよう")+'</div>'}
+function emptyFeed(m){return '<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">'+(m==="follow"?"フォローした人の投稿がここに出ます。<br>「さがす」で気になる人を見つけよう":m==="user"?"まだ投稿がありません":"まだ投稿がありません。<br>最初の投稿をしてみよう")+'</div>'}
 /* ---------- 投稿の表示 ---------- */
-var RXK=[["wow","すごい"],["agree","わかる"],["cute","かわいい"],["lol","わらった"]];
-function rxHtml(p){var r=p.reacts||{},my=p.myreacts||[];var on=RXK.filter(function(k){return r[k[0]]});return '<div class="rx">'+on.map(function(k){return '<button data-rx="'+k[0]+'" class="'+(my.indexOf(k[0])>=0?"on":"")+'">'+k[1]+'<b>'+r[k[0]]+'</b></button>'}).join("")+'<button class="add" data-k="rxadd">＋ スタンプ</button></div>'}
+var RXK=[["wow","すごい"],["agree","わかる"],["cute","かわいい"],["lol","わらった"],["thanks","ありがとう"],["congrats","おめでとう"],["cheer","がんばれ"],["aha","なるほど"]];
+function stImg(k,sz){return '<img class="sti" src="img/st_'+k+'.webp" width="'+sz+'" height="'+sz+'" alt="">'}
+function rxHtml(p){var r=p.reacts||{},my=p.myreacts||[];var on=RXK.filter(function(k){return r[k[0]]});return '<div class="rx">'+on.map(function(k){return '<button data-rx="'+k[0]+'" class="'+(my.indexOf(k[0])>=0?"on":"")+'" title="'+k[1]+'">'+stImg(k[0],26)+'<b>'+r[k[0]]+'</b></button>'}).join("")+'<button class="add" data-k="rxadd">＋ スタンプ</button></div>'}
 
 function postEl(p,detail){var d=document.createElement("article");d.className="post";d.dataset.id=p.id;var u=p.user||{};
   var imgs=(p.images||[]).map(pub);
@@ -363,8 +377,8 @@ function postEl(p,detail){var d=document.createElement("article");d.className="p
   bindRx(p,d);
   return d}
 function bindRx(p,d){d.querySelectorAll("[data-rx]").forEach(function(b){b.onclick=function(){if(needLogin())return;hap();toggleRx(p,d,b.dataset.rx)}})}
-async function toggleRx(p,d,k){var on=(p.myreacts||[]).indexOf(k)<0;try{var np=await rpc("tg_react",{p_id:p.id,p_k:k,p_on:on});p.reacts=np.reacts;p.myreacts=np.myreacts;var old=d.querySelector(".rx");var t=document.createElement("div");t.innerHTML=rxHtml(p);old.replaceWith(t.firstChild);d.querySelector("[data-k=rxadd]").onclick=function(){stampPick(p,d)};bindRx(p,d)}catch(e){err(e)}}
-function stampPick(p,d){var my=p.myreacts||[];sheet('<h3>スタンプを送る</h3><div class="stamps">'+RXK.map(function(k){return '<button data-s="'+k[0]+'" class="'+(my.indexOf(k[0])>=0?"on":"")+'">'+k[1]+'</button>'}).join("")+'</div><p class="note">もう一度おすと取り消せます</p>',function(ov,close){ov.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){close();hap(10);toggleRx(p,d,b.dataset.s)}})})}
+async function toggleRx(p,d,k){var on=(p.myreacts||[]).indexOf(k)<0;if(on){var pp=document.createElement('div');pp.className='st-pop';pp.innerHTML=stImg(k,120);d.appendChild(pp);setTimeout(function(){pp.remove()},1100)}try{var np=await rpc("tg_react",{p_id:p.id,p_k:k,p_on:on});p.reacts=np.reacts;p.myreacts=np.myreacts;var old=d.querySelector(".rx");var t=document.createElement("div");t.innerHTML=rxHtml(p);old.replaceWith(t.firstChild);d.querySelector("[data-k=rxadd]").onclick=function(){stampPick(p,d)};bindRx(p,d)}catch(e){err(e)}}
+function stampPick(p,d){var my=p.myreacts||[];sheet('<h3>スタンプを送る</h3><div class="stamps">'+RXK.map(function(k){return '<button data-s="'+k[0]+'" class="'+(my.indexOf(k[0])>=0?"on":"")+'">'+stImg(k[0],64)+'<span>'+k[1]+'</span></button>'}).join("")+'</div><p class="note">もう一度おすと取り消せます</p>',function(ov,close){ov.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){close();hap(10);toggleRx(p,d,b.dataset.s)}})})}
 function cardHtml(c){var host="";try{host=new URL(c.u).host}catch(e){}return '<a class="card" style="--cc:'+esc(c.c||"#b8402e")+'" href="'+esc(c.u)+'" target="_blank" rel="noopener"><div><small>'+esc(c.t)+'</small><b>'+esc(c.r)+'</b><em>あなたも<br>やってみる</em></div></a>'}
 async function like(p,d,on){var b=d.querySelector(".lk");p.liked=on;p.like_n=Math.max(0,(p.like_n||0)+(on?1:-1));b.classList.toggle("on",on);b.querySelector("span").textContent=p.like_n||"";
   try{var r=await rpc("tg_like",{p_id:p.id,p_on:on});p.like_n=r.like_n;b.querySelector("span").textContent=r.like_n||""}catch(e){err(e)}}
@@ -451,7 +465,7 @@ async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="s
 /* ---------- 通知 ---------- */
 async function vNotifs(){setNav("notifs");if(!ME){vHome();return}APP.innerHTML=topbar()+'<div class="sec">通知</div><div id="nl"><div class="spin"></div></div>';
   try{var l=await rpc("tg_notifs_get");$("bN").hidden=true;var T={like:"があなたの投稿にいいねしました",react:"があなたの投稿にスタンプを送りました",comment:"がコメントしました",follow:"があなたをフォローしました",join:"がツナガルに来ました。あいさつしに行こう"};
-    $("nl").innerHTML=l.length?l.map(function(n){var href=(n.kind==="follow"||n.kind==="join")?"#/u/"+n.actor.id:"#/p/"+n.post_id;return '<a class="row'+(n.read?"":" unread")+'" href="'+href+'" style="text-decoration:none">'+avatar(n.actor,44)+'<span class="tx" style="white-space:normal"><span style="font-size:14px"><b style="display:inline">'+esc(n.actor.name)+'</b>さん'+esc(T[n.kind]||"")+(n.body?"：「"+esc(n.body)+"」":"")+'</span><small>'+ago(n.at)+'</small></span>'+(n.thumb?'<span class="th" style="background-image:url(\''+esc(pub(n.thumb))+'\')"></span>':'')+'</a>'}).join(""):'<div class="empty">まだ通知はありません</div>'}catch(e){err(e)}}
+    $("nl").innerHTML=l.length?l.map(function(n){var href=(n.kind==="follow"||n.kind==="join")?"#/u/"+n.actor.id:"#/p/"+n.post_id;return '<a class="row'+(n.read?"":" unread")+'" href="'+href+'" style="text-decoration:none">'+avatar(n.actor,44)+'<span class="tx" style="white-space:normal"><span style="font-size:14px"><b style="display:inline">'+esc(n.actor.name)+'</b>さん'+esc(T[n.kind]||"")+(n.body?"：「"+esc(n.body)+"」":"")+'</span><small>'+ago(n.at)+'</small></span>'+(n.thumb?'<span class="th" style="background-image:url(\''+esc(pub(n.thumb))+'\')"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">まだ通知はありません。<br>投稿したり、お題に答えたりしてみよう</div>'}catch(e){err(e)}}
 /* ---------- メッセージ ---------- */
 var DMTAB="main";
 async function vDms(){setNav("dm");if(!ME){vHome();return}APP.innerHTML=topbar()+'<div class="tabs" id="dtabs"><button data-t="main">メッセージ</button><button data-t="req">リクエスト</button></div><div id="dl"><div class="spin"></div></div>';
@@ -459,7 +473,7 @@ async function vDms(){setNav("dm");if(!ME){vHome();return}APP.innerHTML=topbar()
   try{var l=await rpc("tg_dm_list");var rq=l.filter(function(x){return x.request&&!x.from_me});var mn=l.filter(function(x){return !(x.request&&!x.from_me)});
     var b2=document.querySelector("#dtabs [data-t=req]");if(rq.length)b2.textContent="リクエスト（"+rq.length+"）";
     var list=DMTAB==="req"?rq:mn;
-    $("dl").innerHTML=(DMTAB==="req"?'<p class="note" style="padding:0 14px">フォローしていない人からのメッセージです。返事をするまで、相手には既読がつかず、写真も届きません。</p>':'')+(list.length?list.map(function(x){return '<a class="row'+(x.unread?" unread":"")+'" href="#/dm/'+esc(x.user.id)+'" style="text-decoration:none">'+avatar(x.user,50)+'<span class="tx"><b>'+esc(x.user.name)+'</b><small>'+(x.from_me?"あなた：":"")+(x.img&&!x.last?"写真":esc(x.last))+' ・ '+ago(x.at)+'</small></span>'+(x.unread?'<span class="dot"></span>':'')+'</a>'}).join(""):'<div class="empty">'+(DMTAB==="req"?"リクエストはありません":"まだメッセージはありません。<br>気になる人のページから話しかけてみよう")+'</div>')}catch(e){err(e)}}
+    $("dl").innerHTML=(DMTAB==="req"?'<p class="note" style="padding:0 14px">フォローしていない人からのメッセージです。返事をするまで、相手には既読がつかず、写真も届きません。</p>':'')+(list.length?list.map(function(x){return '<a class="row'+(x.unread?" unread":"")+'" href="#/dm/'+esc(x.user.id)+'" style="text-decoration:none">'+avatar(x.user,50)+'<span class="tx"><b>'+esc(x.user.name)+'</b><small>'+(x.from_me?"あなた：":"")+(x.img&&!x.last?"写真":esc(x.last))+' ・ '+ago(x.at)+'</small></span>'+(x.unread?'<span class="dot"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">'+(DMTAB==="req"?"リクエストはありません":"まだメッセージはありません。<br>気になる人のページから話しかけてみよう")+'</div>')}catch(e){err(e)}}
 async function vThread(uid){setNav("dm");if(!ME){vHome();return}APP.innerHTML='<div class="top"><button class="back" onclick="location.hash=\'#/dm\'">'+I.back+'</button><a id="thU" href="#/u/'+esc(uid)+'" style="display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0"></a></div><div id="rq"></div><div class="thread" id="th"><div class="spin"></div></div>';
   var bar=document.createElement("div");bar.className="cbar";bar.innerHTML='<div class="in"><label class="ib">'+I.img+'<input type="file" id="mF" accept="image/*" hidden></label><textarea id="mIn" rows="1" maxlength="500" placeholder="メッセージ…"></textarea><button class="send" id="mGo" disabled>送信</button></div>';document.body.appendChild(bar);
   var last=0,first=true;
