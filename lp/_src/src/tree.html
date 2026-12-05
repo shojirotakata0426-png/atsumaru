@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://treedeco.pages.dev/">
+<title>ツリデコ — みんなで飾る、じぶんだけのクリスマスツリー</title>
+<meta name="description" content="じぶんのツリーをつくってリンクを送ると、友だちがメッセージつきの飾りをつけてくれる。中身はクリスマスに開封。無料・登録不要。">
+<meta property="og:title" content="ツリデコ">
+<meta property="og:description" content="わたしのツリーに、メッセージつきの飾りをつけてね。">
+<meta property="og:type" content="website"><meta property="og:image" content="https://treedeco.pages.dev/og.png"><meta property="og:url" content="https://treedeco.pages.dev/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1a33'/%3E%3Cpath d='M32 8 48 30H40L52 48H12L24 30H16Z' fill='%232fa86a'/%3E%3Ccircle cx='26' cy='36' r='4' fill='%23ff5a5a'/%3E%3Ccircle cx='38' cy='26' r='3.5' fill='%23ffd34d'/%3E%3Crect x='28' y='48' width='8' height='8' fill='%238a5a3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a33;--card:#17244a;--ink:#f6f1e7;--sub:#a9b4d6;--line:#26355f;--line2:#33457a;--acc:#e8473b;--acc-d:#a82a21;--on-acc:#fff;--soft:#1c2b55;--ring:rgba(232,71,59,.2);--paper:#fffaf0;--gold:#ffd34d;--disp:'Zen Maru Gothic';--font:'Zen Kaku Gothic New'}
+/*KIT_CSS*/
+body{background:radial-gradient(120% 70% at 50% -10%,#24386e,transparent 60%),linear-gradient(180deg,#0f1a33,#0a1226 70%)}
+.card{background:var(--card);border-color:var(--line)}
+.inp{background:#0f1a33;border-color:var(--line2);color:var(--ink)}
+.btn.sub{background:var(--soft);color:var(--ink);box-shadow:0 5px 0 #0a1226}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx,20px),105vh)}}
+.wrap{position:relative;z-index:1}
+.hd-help{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--soft);color:var(--ink);font-weight:800}
+.hero{text-align:center;padding:6px 0 0}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:32px;line-height:1.3;margin:6px 0 8px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--sub);font-size:14px;margin:0 auto;max-width:330px}
+.form{padding:18px;margin-top:16px}
+.lbl{color:var(--sub)}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.styles button{padding:10px 6px 8px;border-radius:16px;border:2px solid var(--line);background:#0f1a33;color:var(--ink);font-size:12px;font-weight:700}
+.styles button svg{width:100%;height:64px;display:block}
+.styles button.on{border-color:var(--gold);background:#1b2a57}
+.seg{display:flex;gap:6px;padding:4px;border-radius:16px;background:#0f1a33;border:1px solid var(--line)}
+.seg button{flex:1;padding:10px 4px;border:none;border-radius:12px;background:none;color:var(--sub);font-weight:700;font-size:13px;line-height:1.3}
+.seg button small{display:block;font-weight:500;font-size:10.5px}
+.seg button.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}
+/* ツリー画面 */
+.th{text-align:center;margin:4px 0 6px}
+.th small{color:var(--sub);font-size:13px}
+.th h2{font-family:var(--disp);font-weight:900;font-size:26px;margin:2px 0 0;line-height:1.3}
+.cnt{display:flex;justify-content:center;gap:8px;margin:8px 0 0;flex-wrap:wrap}
+.cnt span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12.5px;color:var(--sub)}
+.cnt b{color:var(--ink)}
+.stage{position:relative;margin:6px -8px 0;aspect-ratio:300/380}
+.stage svg{width:100%;height:100%;display:block;overflow:visible}
+.orn{cursor:pointer;transition:transform .15s}
+.orn:active{transform:scale(.9)}
+.orn .sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.orn.newp .sw{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both,sway 3s 0.6s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.tw{animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 10px}
+.pager button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--soft);font-size:18px}
+.pager button:disabled{opacity:.3}
+.pager span{font-size:13px;color:var(--sub);min-width:70px;text-align:center}
+.acts{display:grid;gap:10px;margin-top:6px}
+.acts .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lock{margin-top:12px;padding:14px;border-radius:18px;background:rgba(255,211,77,.08);border:1px dashed rgba(255,211,77,.5);text-align:center;font-size:13px;color:#ffe8a3}
+.lock b{display:block;font-family:var(--disp);font-size:20px;color:var(--gold)}
+/* 飾りをつける */
+.mo{position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.mo.on{opacity:1}
+.mo-box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#141f42;border-radius:26px 26px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s cubic-bezier(.2,1,.3,1)}
+.mo.on .mo-box{transform:none}
+.mo-h{display:flex;align-items:center;margin-bottom:10px}.mo-h b{flex:1;font-family:var(--disp);font-size:18px}
+.mo-x{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.08);font-size:18px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kinds button{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:#0f1a33;padding:6px}
+.kinds button svg{width:100%;height:100%}
+.kinds button.on{border-color:var(--gold);background:#1b2a57}
+.cols{display:flex;gap:10px;justify-content:center;margin:12px 0 4px}
+.cols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.cols button.on{border-color:#fff}
+.prev{display:flex;justify-content:center;margin:4px 0 8px}.prev svg{width:90px;height:90px}
+textarea.inp{min-height:110px;resize:none}
+.cc{text-align:right;font-size:11px;color:var(--sub);margin-top:4px}
+/* メッセージを読む */
+.msg{text-align:center;padding:6px 4px 4px}
+.msg svg{width:110px;height:110px}
+.msg .card2{margin-top:6px;padding:18px;border-radius:20px;background:var(--paper);color:#3a2a1a;font-family:'Klee One';font-size:18px;line-height:1.7;text-align:left;white-space:pre-wrap;word-break:break-word;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.msg .from{margin-top:10px;font-size:13px;color:var(--sub)}
+.list{display:grid;gap:10px;margin-top:6px}
+.li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--paper);color:#3a2a1a}
+.li svg{width:44px;height:44px;flex:0 0 auto}
+.li div{flex:1;min-width:0}.li p{margin:0;font-family:'Klee One';font-size:15px;white-space:pre-wrap;word-break:break-word}.li small{color:#8a7a6a;font-size:12px}
+.li button{border:none;background:none;color:#b0a090;font-size:12px}
+.own-cta{padding:18px;text-align:center;margin-top:16px}.own-cta b{font-family:var(--disp);font-size:18px}.own-cta p{color:var(--sub);font-size:13px;margin:4px 0 12px}
+.how{display:grid;gap:8px;margin-top:16px}
+.how div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);font-size:13px}
+.how i{font-style:normal;font-size:24px}
+.how b{display:block;font-size:14px}
+.rst{display:block;margin:10px auto 0;background:none;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700}
+.e-sty{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.e-sty button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.06);color:inherit;font-size:11px;font-weight:700}.e-sty button.on{border-color:#ffd34d}.e-sty i{width:34px;height:34px;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+  <header class="hd"><a class="brand" href="./"><i style="background:#2fa86a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l6 8h-3l5 7H4l5-7H6z"/><rect x="10.5" y="17" width="3" height="4"/></svg></i>ツリデコ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <section class="view" id="vHome"></section>
+  <section class="view" id="vTree"></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*KIT_JS*/
+window.SITE={key:'tree',name:'ツリデコ',
+  terms:['・ツリーと飾り（なまえ・飾りの形）は、リンクを知っている人ならだれでも見られます。メッセージの中身は、ツリーの持ち主だけが読めます。','・ツリーの持ち主は、飾りをはずすことができます。','・悪口や個人情報、他人になりすました内容は書かないでください。'],
+  privacy:['・ツリーのなまえとデザイン、飾りのなまえ・形・色・メッセージ'],
+  tutorial:[{ic:'🎄',t:'ツリーをつくる',d:'なまえとデザインをえらぶだけ。\n登録はいりません'},{ic:'🔗',t:'リンクを送る',d:'LINEやインスタのストーリーで\nリンクをみんなに送ろう'},{ic:'🎁',t:'飾りが増えていく',d:'友だちがメッセージつきの飾りを\nツリーにつけてくれるよ'},{ic:'🔔',t:'クリスマスに開封',d:'メッセージは12月25日に読めるよ。\nすぐ読める設定もできる'}]};
+/* ---------- 絵（リアル版） ---------- */
+const TS=[ // [名前, 葉(明), 葉(暗), 背景, 飾りひも/電球]
+ ['クラシック','#3f9a5c','#174a2c','#0f1a33','#ffd34d'],['ゆき','#e4eef6','#8fa9c0','#1a2a4f','#8fd3ff'],['さくら','#ffb9cc','#c4567a','#2a1a3a','#fff3b0'],
+ ['ゴールド','#e8c35a','#8a5e14','#1a1428','#fff'],['よぞら','#4a66b8','#18265a','#070d22','#ffd34d'],['ミント','#86e3c4','#23806a','#10283a','#ff8aa8']];
+const OC=['#e8473b','#ffd34d','#4aa8ff','#ff8ac2','#7fe08a','#c49bff'];
+const KN=['ボール','しまボール','ほし','ベル','キャンディ','プレゼント','ハート','ゆきだるま','クッキー','くつした','ゆきの結晶','てぶくろ'];
+const mix=(h,k)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.round(k>=1?v+(255-v)*(k-1):v*k);return 'rgb('+f(r)+','+f(g)+','+f(b)+')'};
+const dk=(h,k)=>mix(h,k);
+let _gid=0;const uid=p=>(p||'u')+(++_gid);
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const ORNIMG=[];(async()=>{try{const r=await Promise.all(Array.from({length:12},(_,i)=>fetch('assets/orn/'+i+'.png?v=1').then(x=>x.ok?x.blob():null).then(b=>b?new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}):null)));if(r.every(Boolean)){r.forEach((u,i)=>ORNIMG[i]=u);try{if(T&&document.querySelector('#stg'))render()}catch(e){}}}catch(e){}})();
+function ornSVG(kind,ci,s){if(ORNIMG[kind]){s=s||1;const w=30*s,h=38*s;return '<image href="'+ORNIMG[kind]+'" x="'+(-w/2).toFixed(1)+'" y="'+(-10*s).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" preserveAspectRatio="xMidYMin meet"/>'}return ornSVG0(kind,ci,s)}
+function ornSVG0(kind,ci,s){const c=OC[ci]||OC[0],hi=mix(c,1.55),lo=mix(c,.5),d=mix(c,.72);s=s||1;const g=uid('o');let b='',df='';
+  const ball='<radialGradient id="'+g+'b" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="'+hi+'"/><stop offset=".6" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></radialGradient>';
+  const gold='<linearGradient id="'+g+'g" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1a"/><stop offset=".3" stop-color="#fff2b0"/><stop offset=".55" stop-color="#d4a83a"/><stop offset="1" stop-color="#6a4a10"/></linearGradient>';
+  const cap='<rect x="-4" y="0" width="8" height="5" rx="1" fill="url(#'+g+'g)"/><path d="M-4 2h8M-4 3.6h8" stroke="#6a4a10" stroke-width=".4" opacity=".7"/>';
+  const shine=(x,y,rx,ry)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="#fff" opacity=".75" transform="rotate(-30 '+x+' '+y+')"/>';
+  switch(kind){
+   case 0:df=ball+gold;b='<circle cx="0" cy="15" r="11.5" fill="url(#'+g+'b)"/><path d="M-9 21a11 11 0 0018 0" stroke="#fff" stroke-width="1" fill="none" opacity=".25"/>'+shine(-4,10,3,1.6)+'<circle cx="4" cy="20" r=".8" fill="#fff" opacity=".6"/>'+cap;break;
+   case 1:df=ball+gold+'<clipPath id="'+g+'c"><circle cx="0" cy="15" r="11.5"/></clipPath>';b='<circle cx="0" cy="15" r="11.5" fill="url(#'+g+'b)"/><g clip-path="url(#'+g+'c)"><path d="M-14 13q14 4 28 0v4q-14 4-28 0z" fill="#fff" opacity=".9"/><path d="M-14 8q14 3 28 0v2q-14 3-28 0zM-14 21q14 4 28 0v2q-14 4-28 0z" fill="'+mix(c,1.3)+'" opacity=".9"/>'+Array.from({length:7},(_,i)=>'<circle cx="'+(-9+i*3)+'" cy="'+(15+((i%2)?.6:-.4))+'" r=".7" fill="#ffd34d"/>').join('')+'<circle cx="0" cy="15" r="11.5" fill="url(#'+g+'s)"/></g>'+shine(-4,9.5,3,1.5)+cap;df+='<radialGradient id="'+g+'s" cx="30%" cy="25%" r="80%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>';break;
+   case 2:{df='<linearGradient id="'+g+'g" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1a"/><stop offset=".5" stop-color="#fff2b0"/><stop offset="1" stop-color="#6a4a10"/></linearGradient>';const R=12,r=5,cy=14;let f='';for(let i=0;i<5;i++){const a0=-Math.PI/2+i*2*Math.PI/5,a1=a0+Math.PI/5,a2=a0-Math.PI/5;const P=(a,rr)=>(Math.cos(a)*rr).toFixed(2)+' '+(cy+Math.sin(a)*rr).toFixed(2);
+      f+='<path d="M0 '+cy+'L'+P(a0,R)+'L'+P(a1,r)+'z" fill="'+mix(c,1.35)+'"/><path d="M0 '+cy+'L'+P(a0,R)+'L'+P(a2,r)+'z" fill="'+mix(c,.68)+'"/>'}
+     b='<g style="filter:drop-shadow(0 0 3px '+c+')">'+f+'</g><circle cx="0" cy="'+cy+'" r="1.6" fill="#fff" opacity=".8"/><rect x="-1.5" y="-1" width="3" height="3" rx=".8" fill="url(#'+g+'g)"/>';break}
+   case 3:df='<linearGradient id="'+g+'m" x1="0" x2="1"><stop offset="0" stop-color="'+lo+'"/><stop offset=".3" stop-color="'+hi+'"/><stop offset=".55" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></linearGradient>'+gold;
+     b='<path d="M-10 22c1.5-2.5 1.5-6 1.5-9.5a8.5 8.5 0 0117 0c0 3.5 0 7 1.5 9.5z" fill="url(#'+g+'m)"/><ellipse cx="0" cy="22" rx="11" ry="2.4" fill="'+mix(c,1.2)+'"/><ellipse cx="0" cy="22.4" rx="9" ry="1.4" fill="'+lo+'"/><circle cx="0" cy="25" r="2.6" fill="url(#'+g+'g)"/><path d="M-5 8a6 6 0 013-3.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round"/>'+
+       '<path d="M0 3c-5-4-9-2-7 1 1 1.5 4 1 7-1zM0 3c5-4 9-2 7 1-1 1.5-4 1-7-1z" fill="#c8202e"/><path d="M0 3l-3 6M0 3l3 6" stroke="#a01822" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="3" r="1.6" fill="#e8384a"/>';break;
+   case 4:df='<linearGradient id="'+g+'t" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>';
+     b='<path d="M3 27V9a5.5 5.5 0 00-11 0v2" stroke="#f6f6f6" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M3 27V9a5.5 5.5 0 00-11 0v2" stroke="'+c+'" stroke-width="5.5" fill="none" stroke-linecap="butt" stroke-dasharray="3 3.2"/><path d="M3 27V9a5.5 5.5 0 00-11 0v2" stroke="'+mix(c,1.3)+'" stroke-width="1.6" fill="none" stroke-dasharray="1 5.2" stroke-dashoffset="-3.6"/><path d="M1.5 26V9.5a4 4 0 00-1-2.6" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7" stroke-linecap="round"/>';break;
+   case 5:df='<linearGradient id="'+g+'r" x1="0" x2="1"><stop offset="0" stop-color="#fff9d0"/><stop offset=".5" stop-color="#ffd34d"/><stop offset="1" stop-color="#b8860b"/></linearGradient>';
+     b='<path d="M-11 9l4-3h18l-4 3z" fill="'+mix(c,1.3)+'"/><rect x="-11" y="9" width="18" height="16" fill="'+c+'"/><path d="M7 9l4-3v16l-4 3z" fill="'+lo+'"/><rect x="-3.5" y="9" width="3.5" height="16" fill="url(#'+g+'r)"/><path d="M-11 15h18v3h-18z" fill="url(#'+g+'r)"/><path d="M7 15.5l4-3v3l-4 3z" fill="#b8860b"/><path d="M-1 6l4-3" stroke="#e8c04a" stroke-width="3"/>'+
+       '<path d="M-1.5 6c-6-6-10-1-5 1zM-1.5 6c5-7 10-3 5 0z" fill="url(#'+g+'r)" stroke="#a87a10" stroke-width=".5"/><circle cx="-1.5" cy="6" r="1.5" fill="#e8b830"/><path d="M-10 10h7" stroke="#fff" stroke-width=".8" opacity=".45"/>';break;
+   case 6:df=ball;b='<path d="M0 25.5C-14 16-12.5 4-6 4c3 0 5 2 6 4.2 1-2.2 3-4.2 6-4.2 6.5 0 8 12-6 21.5z" fill="url(#'+g+'b)"/><path d="M-7.5 7.5c-2 1-3 3.5-2.4 6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75" stroke-linecap="round"/><path d="M4 17l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z" fill="#fff" opacity=".85"/>';break;
+   case 7:df='<radialGradient id="'+g+'w" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e6eef6"/><stop offset="1" stop-color="#9fb2c6"/></radialGradient><linearGradient id="'+g+'n" x1="0" x2="1"><stop offset="0" stop-color="#ffb060"/><stop offset="1" stop-color="#d0601a"/></linearGradient>';
+     b='<circle cx="0" cy="19.5" r="8" fill="url(#'+g+'w)"/><circle cx="0" cy="8.5" r="6" fill="url(#'+g+'w)"/><circle cx="-2.1" cy="7.4" r=".95" fill="#222"/><circle cx="2.1" cy="7.4" r=".95" fill="#222"/><path d="M0 9.2l4 1.2-4 .8z" fill="url(#'+g+'n)"/><path d="M-2.4 11.2q2.4 1.4 4.8 0" stroke="#333" stroke-width=".6" fill="none" stroke-dasharray=".6 .8"/>'+
+       '<path d="M-6.2 12.6q6.2 2.4 12.4 0l.4 2.6q-6.6 2.4-13.2 0z" fill="'+c+'"/><path d="M3 14.5l1.5 6h-3z" fill="'+d+'"/><path d="M3.3 19.6l-.2 1.4M4.3 19.5l.1 1.4" stroke="'+hi+'" stroke-width=".5"/><circle cx="0" cy="17.5" r=".8" fill="#333"/><circle cx="0" cy="20.5" r=".8" fill="#333"/><circle cx="0" cy="23.5" r=".8" fill="#333"/>'+
+       '<ellipse cx="0" cy="3.2" rx="6.4" ry="1.4" fill="#1a1a22"/><path d="M-4 3.2V-2.5h8V3.2z" fill="#22222c"/><path d="M-4 1.2h8" stroke="'+c+'" stroke-width="1.4"/><path d="M-3 -2v4.5" stroke="#fff" stroke-width=".7" opacity=".25"/>';break;
+   case 8:df='<radialGradient id="'+g+'k" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#e8a868"/><stop offset=".7" stop-color="#b8743a"/><stop offset="1" stop-color="#8a4e20"/></radialGradient>';
+     b='<path d="M0 3.5a4.6 4.6 0 110 9.2c4.2 0 9.4 1 9.4 3.2s-4.2 1.1-5.2 1.1l2.2 8.2h-4.4l-2-5-2 5h-4.4l2.2-8.2c-1 0-5.2 1.1-5.2-1.1s5.2-3.2 9.4-3.2a4.6 4.6 0 010-9.2z" fill="url(#'+g+'k)" stroke="#7a4218" stroke-width=".6"/>'+
+       '<path d="M-7.6 15.2q1-.8 2 0t2 0M3.6 15.2q1-.8 2 0t2 0M-3.6 24.4q.9-.8 1.8 0M1.8 24.4q.9-.8 1.8 0" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="-1.6" cy="7.6" r=".8" fill="#3a1a08"/><circle cx="1.6" cy="7.6" r=".8" fill="#3a1a08"/><path d="M-1.6 9.8q1.6 1.1 3.2 0" stroke="#fff" stroke-width=".7" fill="none"/><circle cx="0" cy="15.4" r="1" fill="'+c+'"/><circle cx="0" cy="18.4" r="1" fill="'+OC[(ci+2)%6]+'"/>';break;
+   case 9:df='<linearGradient id="'+g+'f" x1="0" x2="1"><stop offset="0" stop-color="'+hi+'"/><stop offset=".5" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></linearGradient>';
+     b='<path d="M-5.5 7h11v10l6 4.2a4.4 4.4 0 01-4.6 7.4L-3 23.6a5.4 5.4 0 01-2.6-4.6z" fill="url(#'+g+'f)"/><path d="M-5.5 10h11M-5.5 13h11M-5.5 16h11" stroke="#fff" stroke-width=".9" opacity=".5"/><path d="M8.4 21.4a4.4 4.4 0 013.4 6.2l-3.2-1.6z" fill="#f2f2f2"/><path d="M-5.5 19l2.5 0" stroke="#fff" stroke-width="0"/>'+
+       '<rect x="-7" y="2.5" width="14" height="6" rx="3" fill="#fbfbfb"/>'+Array.from({length:6},(_,i)=>'<circle cx="'+(-5.6+i*2.25)+'" cy="'+(i%2?3.3:7.6)+'" r="1.5" fill="#fff"/>').join('')+'<path d="M-6 5.5h12" stroke="#d8e2ec" stroke-width=".6"/>';break;
+   case 10:{df='<linearGradient id="'+g+'i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="'+mix(c,1.4)+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';let br='';for(let i=0;i<6;i++){br+='<g transform="rotate('+(i*60)+' 0 14)"><path d="M0 14V2.5M0 6.5l-3-3M0 6.5l3-3M0 10l-2.2-2.2M0 10l2.2-2.2" stroke="url(#'+g+'i)" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>'}
+     b='<g style="filter:drop-shadow(0 0 2px '+c+')">'+br+'</g><path d="M0 9.6l3.8 2.2v4.4L0 18.4l-3.8-2.2v-4.4z" fill="url(#'+g+'i)" opacity=".9"/><circle cx="0" cy="14" r="1.2" fill="#fff"/>';break}
+   case 11:df='<linearGradient id="'+g+'f" x1="0" x2="1"><stop offset="0" stop-color="'+hi+'"/><stop offset=".55" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></linearGradient>';
+     b='<path d="M-6 6h9a4 4 0 014 4v8a6.5 6.5 0 01-6.5 6.5h-2.5A6.5 6.5 0 01-8.5 18v-2l-3-3a2.5 2.5 0 013.5-3.5L-6 11z" fill="url(#'+g+'f)"/><path d="M-5 11l2 2 2-2 2 2 2-2 2 2M-5 15l2 2 2-2 2 2 2-2 2 2" stroke="#fff" stroke-width=".9" fill="none" opacity=".8"/><circle cx="-2" cy="19" r=".8" fill="#fff" opacity=".8"/><circle cx="2" cy="19" r=".8" fill="#fff" opacity=".8"/>'+
+       '<rect x="-8.5" y="20.5" width="15.5" height="5.5" rx="2.6" fill="#fbfbfb"/>'+Array.from({length:6},(_,i)=>'<circle cx="'+(-7+i*2.6)+'" cy="'+(i%2?21.2:25.3)+'" r="1.4" fill="#fff"/>').join('');break}
+  return '<g transform="scale('+s+')"><defs>'+df+'</defs><path d="M0 -7V1" stroke="#e6cf8a" stroke-width=".9"/><circle cx="0" cy="-7.4" r="1.5" fill="none" stroke="#e6cf8a" stroke-width=".8"/><ellipse cx="0" cy="14" rx="10" ry="11" fill="#000" opacity=".18" transform="translate(2 3)"/>'+b+'</g>'}
+function ornIcon(kind,ci){return '<svg viewBox="-16 -10 32 40">'+ornSVG(kind,ci)+'</svg>'}
+// 1ページ12個の場所（ツリーの形に合わせて）
+const SLOTS=[[150,104],[128,146],[174,140],[104,192],[152,184],[198,190],[86,244],[130,234],[176,238],[218,246],[112,290],[190,292]];
+function treeSVG(st,orns,page,opts){opts=opts||{};const g=uid('t');const t=TS[st]||TS[0];const L1=t[1],L2=t[2],G=t[4],snowy=st===1;const R=rng(1234+st*77);
+  let s='<svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg"><defs>'+
+   '<radialGradient id="'+g+'gl" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="'+G+'" stop-opacity=".28"/><stop offset="1" stop-color="'+G+'" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+g+'fl" x1="0" x2="1"><stop offset="0" stop-color="'+mix(L1,1.25)+'"/><stop offset=".55" stop-color="'+L1+'"/><stop offset="1" stop-color="'+mix(L2,1.1)+'"/></linearGradient>'+
+   '<linearGradient id="'+g+'bk" x1="0" x2="1"><stop offset="0" stop-color="'+mix(L2,1.2)+'"/><stop offset="1" stop-color="'+mix(L2,.7)+'"/></linearGradient>'+
+   '<linearGradient id="'+g+'tr" x1="0" x2="1"><stop offset="0" stop-color="#4a2a14"/><stop offset=".35" stop-color="#8a5a32"/><stop offset="1" stop-color="#3a1e0c"/></linearGradient>'+
+   '<radialGradient id="'+g+'fg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+g+'st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8c8"/><stop offset=".5" stop-color="#ffd34d"/><stop offset="1" stop-color="#c88a10"/></linearGradient>'+
+   '<radialGradient id="'+g+'bu"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+g+'sk" x1="0" x2="1"><stop offset="0" stop-color="#7a1a24"/><stop offset=".5" stop-color="#c8303e"/><stop offset="1" stop-color="#6a1420"/></linearGradient>'+
+   '</defs>';
+  s+='<ellipse cx="150" cy="190" rx="150" ry="185" fill="url(#'+g+'gl)"/>';
+  // ぼけた光
+  for(let i=0;i<4;i++){const x=20+R()*260,y=30+R()*260,r=6+R()*14;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+G+'" opacity="'+(.04+R()*.06).toFixed(2)+'"/>'}
+  // 床の雪
+  s+='<ellipse cx="150" cy="352" rx="140" ry="20" fill="url(#'+g+'fg)"/><path d="M20 356q40-10 80-4t70-2 60 2 50 4" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>';
+  // みき
+  s+='<path d="M140 300h20l4 50h-28z" fill="url(#'+g+'tr)"/><path d="M146 306l-1 40M152 308l1 38M157 304l1 42" stroke="#2a1408" stroke-width=".8" opacity=".6"/>';
+  // ツリースカート
+  s+='<path d="M76 338q74-24 148 0l6 10q-80 22-160 0z" fill="url(#'+g+'sk)"/><path d="M70 348q80 22 160 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>'+Array.from({length:9},(_,i)=>'<circle cx="'+(84+i*16)+'" cy="'+(343-Math.sin(i/8*Math.PI)*6).toFixed(1)+'" r="1.6" fill="#ffd34d" opacity=".8"/>').join('');
+  // 枝：ふんわりした段を下から重ねる（細かい葉は描かない）
+  const tiers=[[70,142,50],[104,192,76],[142,242,102],[182,292,124],[222,322,144]]; // [てっぺんy, 下y, 半分の幅]
+  s+='<clipPath id="'+g+'rh"><rect x="150" y="0" width="160" height="380"/></clipPath>';
+  const tierPath=(ya,yb,hw,ti)=>{const L=150-hw,Rr=150+hw,n=3+ti;let d='M150 '+(ya-6)+' Q'+(150-6)+' '+(ya-4)+' '+(150-10)+' '+(ya+4)+' Q'+(150-hw*.55).toFixed(1)+' '+(ya+(yb-ya)*.62).toFixed(1)+' '+L+' '+yb;
+    const w=(Rr-L)/n;for(let k=0;k<n;k++){const x0=L+w*k,x1=x0+w;d+=' Q'+((x0+x1)/2).toFixed(1)+' '+(yb+11).toFixed(1)+' '+x1.toFixed(1)+' '+yb}
+    d+=' Q'+(150+hw*.55).toFixed(1)+' '+(ya+(yb-ya)*.62).toFixed(1)+' '+(150+10)+' '+(ya+4)+' Q'+(150+6)+' '+(ya-4)+' 150 '+(ya-6)+'Z';return d};
+  for(let ti=tiers.length-1;ti>=0;ti--){const[ya,yb,hw]=tiers[ti],d=tierPath(ya,yb,hw,ti);
+    s+='<path d="'+d+'" fill="'+mix(L2,.55)+'" transform="translate(0 4)" opacity=".55"/>'+
+       '<path d="'+d+'" fill="url(#'+g+'fl)"/>'+
+       '<path d="'+d+'" fill="'+L2+'" opacity=".38" clip-path="url(#'+g+'rh)"/>'+
+       '<path d="M'+(150-hw*.18).toFixed(1)+' '+(ya+10)+' Q'+(150-hw*.5).toFixed(1)+' '+(ya+(yb-ya)*.55).toFixed(1)+' '+(150-hw*.72).toFixed(1)+' '+(yb-8)+'" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".18"/>';
+    if(snowy||ti===0){const n=3+ti,L=150-hw,w=2*hw/n;let sd='';for(let k=0;k<n;k++){const x0=L+w*k,x1=x0+w;sd+='M'+(x0+3).toFixed(1)+' '+(yb-1)+' Q'+((x0+x1)/2).toFixed(1)+' '+(yb+8).toFixed(1)+' '+(x1-3).toFixed(1)+' '+(yb-1)}
+      s+='<path d="'+sd+'" stroke="#fff" stroke-width="'+(snowy?5:0)+'" fill="none" stroke-linecap="round" opacity=".9"/>'}}
+  // ビーズのガーランド
+  const gp=['M98 160Q150 184 206 156','M74 214Q150 248 228 208','M52 268Q150 310 250 262'];
+  gp.forEach(d=>{s+='<path d="'+d+'" stroke="'+(st===3?'#fff':'#ffe48a')+'" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>'});
+  // 電球
+  const LC=['#ffd34d','#ff6a5a','#6ac8ff','#9aff8a','#ff9ad8'];
+  for(let i=0;i<12;i++){const ti=Math.floor(R()*5),tr=tiers[ti],y=tr[0]+14+R()*(tr[1]-tr[0]-18),half=tr[2]*((y-tr[0])/(tr[1]-tr[0]))*.78,x=150+(R()*2-1)*half;const col=st===3?'#fff3c0':LC[i%5];
+    s+='<g class="tw" style="animation-delay:'+(i*.17).toFixed(2)+'s"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="'+col+'" opacity=".22"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="'+col+'"/><circle cx="'+(x-.6).toFixed(1)+'" cy="'+(y-.7).toFixed(1)+'" r=".8" fill="#fff"/></g>'}
+  // 足もとのプレゼント
+  const box=(x,y,w,h,col,rib)=>'<path d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z" fill="'+col+'"/><path d="M'+(x+w)+' '+y+'l6 -4v'+h+'l-6 4z" fill="'+mix(col,.6)+'"/><path d="M'+x+' '+y+'l6 -4h'+w+'l-6 4z" fill="'+mix(col,1.3)+'"/><rect x="'+(x+w/2-2)+'" y="'+y+'" width="4" height="'+h+'" fill="'+rib+'"/><path d="M'+(x+w/2)+' '+y+'c-6-7-11-1-5 0M'+(x+w/2)+' '+y+'c6-7 11-1 5 0" stroke="'+rib+'" stroke-width="2.4" fill="none"/>';
+  s+=box(92,334,26,18,'#3a6ac8','#ffd34d')+box(182,330,30,22,'#c83a4a','#fff')+box(118,342,18,12,'#4ac88a','#ff6a8a');
+  // てっぺんの星
+  s+='<g transform="translate(150 66)"><circle r="26" fill="#ffd34d" opacity=".15"/><g class="tw">'+Array.from({length:8},(_,i)=>'<path d="M0 0L'+(Math.cos(i*Math.PI/4)*30).toFixed(1)+' '+(Math.sin(i*Math.PI/4)*30).toFixed(1)+'" stroke="#fff3b0" stroke-width="1" opacity=".5"/>').join('')+'</g>';
+  {let f='';for(let i=0;i<5;i++){const a0=-Math.PI/2+i*2*Math.PI/5,a1=a0+Math.PI/5,a2=a0-Math.PI/5;const P=(a,rr)=>(Math.cos(a)*rr).toFixed(2)+' '+(Math.sin(a)*rr).toFixed(2);f+='<path d="M0 0L'+P(a0,19)+'L'+P(a1,8)+'z" fill="#fff2a0"/><path d="M0 0L'+P(a0,19)+'L'+P(a2,8)+'z" fill="#d89a18"/>'}s+=f}
+  s+='<circle r="2.4" fill="#fff"/></g>';
+  const P=(orns||[]).slice(page*12,page*12+12);
+  P.forEach((o,i)=>{const[x,y]=SLOTS[i];s+='<g class="orn'+(opts.fresh===o.id?' newp':'')+'" data-i="'+(page*12+i)+'" transform="translate('+x+' '+y+')"><g class="sw">'+ornSVG(o.kind,o.color,1.35)+'</g>'+(opts.names?'<text x="0" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".45" stroke-width="2.4" paint-order="stroke">'+esc(o.nick).slice(0,8)+'</text>':'')+'</g>'});
+  return s+'</svg>'}
+/* ---------- 雪 ---------- */
+(function(){const el=$('snow');for(let i=0;i<40;i++){const d=document.createElement('i');const s=2+Math.random()*4;d.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.3+Math.random()*.6)+';animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*18)+'s;--dx:'+((Math.random()-.5)*80)+'px';el.appendChild(d)}})();
+/* ---------- ホーム ---------- */
+let MYCODE=ls.get('td_code','');
+async function home(){show('vHome');let st=ls.get('td_style',0),now=false;const v=$('vHome');
+  v.innerHTML='<div class="hero"><div class="stage" style="max-width:240px;margin:0 auto">'+treeSVG(0,[{id:1,kind:0,color:0},{id:2,kind:2,color:1},{id:3,kind:3,color:1},{id:4,kind:6,color:3},{id:5,kind:5,color:2},{id:6,kind:7,color:0},{id:7,kind:4,color:0},{id:8,kind:9,color:0},{id:9,kind:1,color:5},{id:10,kind:10,color:2},{id:11,kind:8,color:0},{id:12,kind:11,color:4}],0)+'</div>'+
+    '<h1>みんなで飾る<br><em>じぶんのツリー</em></h1><p>リンクを送ると、友だちがメッセージつきの飾りをつけてくれる。中身はクリスマスに開封！</p></div>'+
+    (MYCODE?'<div class="card own-cta"><b>あなたのツリー</b><p>飾りがいくつ増えたか見にいこう</p><a class="btn" href="?t='+esc(MYCODE)+'">じぶんのツリーを見る</a></div>':'')+
+    '<div class="card form"><p class="lbl">なまえ（ツリーに表示されるよ）</p><input class="inp" id="nm" maxlength="16" placeholder="例：しょうじろう" value="'+esc(ls.get('td_name',''))+'">'+
+    '<p class="lbl">デザイン</p><div class="styles">'+TS.map((t,i)=>'<button data-s="'+i+'" class="'+(i===st?'on':'')+'">'+treeSVG(i,[],0).replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ')+t[0]+'</button>').join('')+'</div>'+
+    '<p class="lbl">メッセージを読めるのは</p><div class="seg"><button data-n="0" class="on">クリスマスに開封<small>12月25日まで ひみつ</small></button><button data-n="1">すぐ読める<small>届いたらすぐ</small></button></div>'+
+    '<button class="btn" id="mk" style="margin-top:16px">'+(MYCODE?'ツリーを作りなおす（飾りはのこる）':'ツリーをつくる')+'</button></div>'+
+    '<div class="how"><div><i>🎄</i><span><b>ツリーをつくる</b>なまえとデザインをえらぶだけ・登録なし</span></div><div><i>🔗</i><span><b>リンクやストーリーで送る</b>友だちが飾りとメッセージをつけてくれる</span></div><div><i>🔔</i><span><b>クリスマスに開封</b>12月25日に、ぜんぶのメッセージが読める</span></div></div>'+
+    atsumaruCard('tree_home')+footer();
+  v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{hap();st=+b.dataset.s;v.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{hap();now=b.dataset.n==='1';v.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('mk').onclick=async()=>{const name=$('nm').value.trim();if(!name){toast('なまえを入れてね');$('nm').focus();return}const b=$('mk');b.disabled=true;
+    try{await ensureAuth();const{data,error}=await sb.rpc('td_open',{p_name:name,p_style:st,p_now:now});if(error)throw error;amTrack('create');MYCODE=data;ls.set('td_code',data);ls.set('td_name',name);ls.set('td_style',st);confetti(80);history.pushState(null,'','?t='+data);route()}
+    catch(e){b.disabled=false;toast(friendlyErr?friendlyErr(e):'つくれませんでした')}}}
+/* ---------- ツリー ---------- */
+let T=null,page=0,fresh=null;
+async function tree(code){show('vTree');const v=$('vTree');v.innerHTML='<div class="center" style="padding:60px 0"><div class="spin"></div></div>';
+  try{await ensureAuth()}catch(e){}
+  const{data,error}=await sb.rpc('td_get',{p_code:code});if(error||!data||!data.tree){v.innerHTML='<div class="card" style="padding:24px;text-align:center;margin-top:20px"><b>ツリーが見つかりません</b><p class="muted">リンクがまちがっているかも</p><a class="btn" href="./">じぶんのツリーをつくる</a></div>'+footer();return}
+  T=data;if(T.tree.mine){MYCODE=code;ls.set('td_code',code)}const pages=Math.max(1,Math.ceil(T.orns.length/12));if(page>=pages||fresh)page=fresh?Math.floor((T.orns.length-1)/12):Math.min(page,pages-1);render()}
+function daysLeft(){const d=new Date(T.tree.open_at)-Date.now();return Math.max(0,Math.ceil(d/864e5))}
+function render(){const v=$('vTree'),t=T.tree,n=T.orns.length,pages=Math.max(1,Math.ceil(n/12)),mine=t.mine;
+  v.innerHTML='<div class="th"><small>'+(mine?'あなたのツリー':'クリスマスツリー')+'</small><h2>'+esc(t.name)+' のツリー</h2><div class="cnt"><span>飾り <b>'+n+'</b> こ</span>'+(t.open?'':'<span>開封まで <b>あと'+daysLeft()+'日</b></span>')+'</div></div>'+
+    '<div class="stage" id="stg">'+treeSVG(t.style,T.orns,page,{fresh,names:true})+'</div>'+
+    (pages>1?'<div class="pager"><button id="pp" '+(page?'':'disabled')+'>‹</button><span>'+(page+1)+' / '+pages+'</span><button id="pn" '+(page<pages-1?'':'disabled')+'>›</button></div>':'')+
+    (mine?'<div class="acts"><button class="btn" id="share">リンクを送って飾ってもらう</button><div class="row"><button class="btn sub" id="story">ストーリー画像</button><button class="btn sub" id="read">'+(t.open?'メッセージを読む':'🔒 '+daysLeft()+'日後に開封')+'</button></div></div>'+
+      '<div class="row" style="margin-top:10px"><button class="btn sub" id="edt">✏️ 名前・デザイン</button><button class="btn hub-btn" id="hub">🌏 ひろばに投稿</button></div><button class="rst" id="rst">🗑 リセット・削除</button>'+(t.open?'':'<div class="lock"><b>12月25日に開封</b>それまでは、だれから飾りが届いたかだけ見られるよ。飾りをタップしてみてね</div>')
+     :'<div class="acts"><button class="btn" id="hang">🎁 飾りとメッセージをつける</button></div>'+'<div class="card own-cta"><b>あなたもツリーをつくろう</b><p>リンクを送ると、友だちが飾りをつけてくれるよ</p><a class="btn sub" href="./">じぶんのツリーをつくる</a></div>')+
+    atsumaruCard('tree_view')+footer();
+  fresh=null;
+  const pp=$('pp'),pn=$('pn');if(pp)pp.onclick=()=>{hap();page--;render()};if(pn)pn.onclick=()=>{hap();page++;render()};
+  v.querySelectorAll('.orn').forEach(g=>g.onclick=()=>{hap();tapOrn(T.orns[+g.dataset.i])});
+  if(mine){$('edt').onclick=editSheet;$('hub').onclick=()=>hubPostSheet({site:'tree',code:t.code,title:t.name+' のツリー',nick:t.name});$('rst').onclick=resetSheet;$('share').onclick=shareTree;$('story').onclick=storyTree;$('read').onclick=readAll}else $('hang').onclick=hangSheet}
+function resetSheet(){hap();const n=T.orns.length;const{ov,close}=mo('リセット','<p class="muted" style="margin-top:0">どちらかを選んでね。<b>もとにはもどせません。</b></p>'+
+    '<button class="btn sub" id="r1" style="margin-top:8px;flex-direction:column;gap:2px;height:auto;padding:12px">🧹 飾りをぜんぶはずす（'+n+'こ）<small style="display:block;font-weight:500;opacity:.7;font-size:12px">ツリーとリンクはそのまま。メッセージも消えます</small></button>'+
+    '<button class="btn" id="r2" style="margin-top:10px;background:#c8303e;flex-direction:column;gap:2px;height:auto;padding:12px">🎄 ツリーごと最初から作りなおす<small style="display:block;font-weight:500;opacity:.8;font-size:12px">飾り・メッセージ・リンクがぜんぶ消えます</small></button>');
+  ov.querySelector('#r1').onclick=async()=>{if(!n){toast('まだ飾りがないよ');return}if(!confirm('飾りを'+n+'こ ぜんぶはずします。よろしいですか？'))return;const{data,error}=await sb.rpc('td_clear');if(error){toast('できませんでした');return}close();MSGS=null;toast('🧹 飾りをはずしました');tree(T.tree.code)};
+  ov.querySelector('#r2').onclick=async()=>{if(!confirm('ツリーを消して最初から作りなおします。前のリンクは使えなくなります。よろしいですか？'))return;const{data,error}=await sb.rpc('td_reset');if(error||!data){toast('できませんでした');return}close();MYCODE='';ls.set('td_code','');MSGS=null;T=null;toast('🎄 リセットしました');history.pushState(null,'','./');route()}}
+function treeURL(){return link({t:T.tree.code})}
+function shareTree(){hap();shareSheet({title:'リンクを送ろう',sub:'友だちがメッセージつきの飾りをつけてくれるよ',text:'わたしのツリーに飾りをつけてね🎄 クリスマスに開くメッセージ、待ってる！ #ツリデコ',url:treeURL(),hub:{site:'tree',code:T.tree.code,title:T.tree.name+' のツリー',nick:T.tree.name}})}
+function editSheet(){hap();const t=T.tree;let st=t.style;const{ov,close}=mo('名前・デザインを変える','<label class="lbl">ツリーのなまえ</label><input class="inp" id="eN" maxlength="16" value="'+esc(t.name)+'"><label class="lbl">デザイン</label><div class="e-sty">'+TS.map((x,i)=>'<button data-s="'+i+'" class="'+(i===st?'on':'')+'"><i style="background:linear-gradient(135deg,'+x[1]+','+x[2]+')"></i>'+x[0]+'</button>').join('')+'</div><button class="btn" id="eGo" style="margin-top:14px">保存する</button><p class="muted" style="font-size:11.5px;margin:8px 0 0">飾りとメッセージ、リンクはそのままです</p>');
+  ov.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st=+b.dataset.s;ov.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+  ov.querySelector('#eGo').onclick=async()=>{const n=ov.querySelector('#eN').value.trim();if(!n){toast('名前を入れてね');return}try{const{error}=await sb.rpc('td_open',{p_name:n,p_style:st,p_now:!!t.open});if(error)throw error;t.name=n;t.style=st;ls.set('td_name',n);ls.set('td_style',st);close();render();toast('変えたよ')}catch(e){toast(friendlyErr(e))}}}
+function mo(title,html){const ov=document.createElement('div');ov.className='mo';ov.innerHTML='<div class="mo-box"><div class="mo-h"><b>'+esc(title)+'</b><button class="mo-x" aria-label="とじる">×</button></div>'+html+'</div>';document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+  const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),250)};ov.querySelector('.mo-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};return{ov,close}}
+let MSGS=null;
+async function tapOrn(o){if(!o)return;const t=T.tree;
+  if(t.mine&&t.open){if(!MSGS){const{data}=await sb.rpc('td_read',{p_code:t.code});if(data&&data.ok)MSGS=data.msgs}const m=(MSGS||[]).find(x=>x.id===o.id);
+    if(m){mo(m.nick+' さんから','<div class="msg">'+ornIcon(m.kind,m.color)+'<div class="card2">'+esc(m.body)+'</div><div class="from">'+esc(m.nick)+' さん ・ '+new Date(m.at).toLocaleDateString('ja-JP')+'</div></div>');return}}
+  const{ov}=mo(o.nick+' さんの飾り','<div class="msg">'+ornIcon(o.kind,o.color)+'<p class="from">'+esc(KN[o.kind])+(o.me?' ・ あなたがつけた飾り':'')+'</p>'+(t.mine?'<p class="muted" style="font-size:13px">メッセージは '+(t.open?'':'あと'+daysLeft()+'日で')+' 読めるよ</p><button class="btn sub" id="rm" style="margin-top:10px">この飾りをはずす</button>':'<p class="muted" style="font-size:13px">メッセージは '+esc(t.name)+' さんだけが読めるよ</p>')+'</div>');
+  const rm=ov.querySelector('#rm');if(rm)rm.onclick=async()=>{if(!confirm('この飾りをはずしますか？（もとにもどせません）'))return;const{data}=await sb.rpc('td_hide',{p_id:o.id});if(data){toast('はずしました');ov.remove();tree(t.code)}}}
+async function readAll(){hap();const t=T.tree;if(!t.open){toast('メッセージは12月25日に開封できるよ。あと'+daysLeft()+'日！');return}
+  const{data,error}=await sb.rpc('td_read',{p_code:t.code});if(error||!data||!data.ok){toast('読みこめませんでした');return}MSGS=data.msgs;
+  const{ov}=mo('メッセージ '+MSGS.length+'通',MSGS.length?'<div class="list">'+MSGS.map(m=>'<div class="li">'+ornIcon(m.kind,m.color)+'<div><p>'+esc(m.body)+'</p><small>'+esc(m.nick)+' さん</small></div></div>').join('')+'</div>':'<p class="muted center">まだ飾りがないよ。リンクを送ってみよう</p>');confetti(60)}
+function hangSheet(){hap();let k=Math.floor(Math.random()*12),c=Math.floor(Math.random()*6);
+  const{ov,close}=mo('飾りをつける','<p class="lbl" style="margin-top:0">飾りをえらぶ</p><div class="kinds">'+KN.map((n,i)=>'<button data-k="'+i+'" aria-label="'+n+'">'+ornIcon(i,c)+'</button>').join('')+'</div><div class="cols"'+(ORNIMG.length===12?' style="display:none"':'')+'>'+OC.map((x,i)=>'<button data-c="'+i+'" style="background:'+x+'"></button>').join('')+'</div>'+
+    '<p class="lbl">メッセージ（'+esc(T.tree.name)+' さんだけが読めるよ）</p><textarea class="inp" id="bd" maxlength="150" placeholder="メリークリスマス！ いつもありがとう"></textarea><div class="cc"><span id="cc">0</span>/150</div>'+
+    '<p class="lbl">あなたのなまえ（ツリーに表示されるよ）</p><input class="inp" id="nk" maxlength="12" placeholder="なまえ・ニックネーム" value="'+esc(ls.get('td_nick',''))+'"><button class="btn" id="go" style="margin-top:16px">ツリーに飾る</button>');
+  const mark=()=>{ov.querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('on',+b.dataset.k===k);b.innerHTML=ornIcon(+b.dataset.k,c)});ov.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===c))};mark();
+  ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{hap(5);k=+b.dataset.k;mark()});ov.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{hap(5);c=+b.dataset.c;mark()});
+  const bd=ov.querySelector('#bd');bd.oninput=()=>ov.querySelector('#cc').textContent=[...bd.value].length;
+  ov.querySelector('#go').onclick=async()=>{const body=bd.value.trim(),nick=ov.querySelector('#nk').value.trim();if(!body){toast('メッセージを書いてね');return}if(!nick){toast('なまえを入れてね');return}
+    const g=ov.querySelector('#go');g.disabled=true;g.textContent='飾っています…';
+    try{await ensureAuth();const{data,error}=await sb.rpc('td_hang',{p_code:T.tree.code,p_kind:k,p_color:c,p_nick:nick,p_body:body});if(error)throw error;
+      if(data!=='ok'){g.disabled=false;g.textContent='ツリーに飾る';toast({ng:'使えないことばがふくまれているよ',slow:'ちょっと時間をおいてね',full:'このツリーはいっぱいみたい',empty:'メッセージを書いてね',notfound:'ツリーが見つかりません'}[data]||'飾れませんでした');return}
+      ls.set('td_nick',nick);close();hap(30);confetti(100);toast('🎄 飾ったよ！');amTrack('hang');setTimeout(()=>atsumaruNudge('tree_hang'),2500);const before=T.orns.length;await tree(T.tree.code);const mineO=T.orns.filter(o=>o.me).pop();if(mineO){fresh=mineO.id;render()}}
+    catch(e){g.disabled=false;g.textContent='ツリーに飾る';toast('飾れませんでした')}}}
+/* ---------- ストーリー画像（1080×1920） ---------- */
+function svgImg(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="900" height="1140" '))})}
+async function storyTree(){hap(10);toast('画像をつくっています…');try{await document.fonts.load('900 40px "Zen Maru Gothic"')}catch(e){}
+  const t=T.tree,ts=TS[t.style]||TS[0];const[c,g]=cv(1080,1920);const lg=g.createLinearGradient(0,0,0,1920);lg.addColorStop(0,'#24386e');lg.addColorStop(.5,ts[3]);lg.addColorStop(1,'#060b1c');g.fillStyle=lg;g.fillRect(0,0,1080,1920);
+  const r=rng(7);for(let i=0;i<160;i++){g.globalAlpha=.2+r()*.6;g.fillStyle='#fff';g.beginPath();g.arc(r()*1080,r()*1920,1+r()*4,0,7);g.fill()}g.globalAlpha=1;
+  g.textAlign='center';g.fillStyle='#a9b4d6';g.font='700 46px "Zen Kaku Gothic New"';fitText(g,t.name+' の',540,250,900);g.fillStyle='#fff';g.font='900 120px "Zen Maru Gothic"';fitText(g,'クリスマスツリー',540,390,960);
+  const svg=treeSVG(t.style,T.orns,0,{}).replace(/class="tw"[^>]*?cx/g,'cx');const im=await svgImg(svg);g.drawImage(im,90,440,900,1140);
+  g.fillStyle='#ffd34d';g.font='900 56px "Zen Maru Gothic"';g.fillText('飾りとメッセージをつけてね',540,1640);
+  g.save();g.setLineDash([22,16]);g.lineWidth=6;g.strokeStyle='#fff';g.globalAlpha=.6;rrect(g,200,1690,680,130,65);g.stroke();g.restore();g.fillStyle='rgba(255,255,255,.7)';g.font='700 34px "Zen Kaku Gothic New"';g.fillText('ここにリンクスタンプを貼ってね',540,1768);
+  g.fillStyle='#a9b4d6';g.font='700 28px "Zen Kaku Gothic New"';g.fillText('ツリデコ ・ みんなで飾るクリスマスツリー',540,1880);
+  c.toBlob(b=>{try{navigator.clipboard&&navigator.clipboard.writeText(treeURL()).catch(()=>{})}catch(e){}imgSheet(b,'tree-deco.png','');toast('リンクもコピーしたよ。ストーリーのリンクスタンプに貼ってね')},'image/png')}
+/* ---------- ルーティング ---------- */
+function route(){const t=qp('t');if(t)tree(t);else{home();setTimeout(()=>{if(!qp('t'))tutorial(SITE.tutorial)},700)}}
+addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
+</script>
+</body>
+</html>

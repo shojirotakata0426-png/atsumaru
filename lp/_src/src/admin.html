@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>アツマル 管理画面</title>
+<style>
+:root{--bg:#0d1020;--card:#161a33;--ink:#eef0fa;--sub:#9aa2c8;--line:#262c52;--line2:#333a6a;--acc:#ff7a45;--acc-d:#c4552f;--on-acc:#fff;--soft:#1d2244;--ok:#5fd39a;--warn:#ffcf5a;--bad:#ff6b6b;--disp:system-ui;--font:system-ui}
+/*KIT_CSS*/
+body{background:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:12px;border-radius:18px}
+h1{font-size:22px;margin:4px 0}
+h5{margin:0 0 10px;font-size:13px;color:var(--sub);letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+h5 em{font-style:normal;font-size:11px;color:var(--sub);opacity:.8;margin-left:auto;font-weight:400}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line2);background:var(--soft);color:var(--sub);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;position:relative}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.tabs b{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--bad);color:#fff;font-size:10.5px;line-height:17px;text-align:center}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi small{display:block;font-size:11px;color:var(--sub)}.kpi b{font-size:24px;font-variant-numeric:tabular-nums}.kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--sub);margin-top:2px}
+.kpi .hot b{color:var(--ok)}
+.todo{display:flex;gap:8px;margin-top:12px}.todo button{flex:1;border:1px solid var(--line2);background:var(--soft);color:var(--ink);border-radius:14px;padding:11px;font-size:13px;text-align:left}
+.todo button b{display:block;font-size:20px}.todo button.alert{border-color:var(--bad)}.todo button.alert b{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.bars div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:8.5px;color:var(--sub);overflow:hidden}
+.bars span{font-size:8.5px;line-height:1.2;margin-bottom:1px}
+.bars i{display:block;width:100%;background:linear-gradient(180deg,#ffb36b,#ff7a45);border-radius:4px 4px 0 0;min-height:2px}
+.bars div.now i{background:linear-gradient(180deg,#9bf0c4,#5fd39a)}
+.hb{display:grid;grid-template-columns:128px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;padding:5px 0}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb u{display:block;height:9px;border-radius:5px;background:var(--soft);overflow:hidden;text-decoration:none}.hb u i{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#ffb36b);border-radius:5px}.hb b{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}th{color:var(--sub);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid2 div{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:12.5px}
+.rk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rk:first-of-type{border-top:0}
+.rk .no{width:22px;text-align:center;font-weight:800;color:var(--sub)}.rk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .v{font-variant-numeric:tabular-nums;font-weight:700}
+.av2{width:30px;height:30px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{border:1px solid var(--line2);background:var(--soft);color:var(--sub);border-radius:999px;padding:5px 12px;font-size:12px}.chips button.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.srch{width:100%;box-sizing:border-box;border:1px solid var(--line2);background:var(--soft);color:var(--ink);border-radius:12px;padding:11px 12px;font-size:14px}
+.us{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.us .m{flex:1;min-width:0}.us b{font-size:14px}.us small{display:block;color:var(--sub);font-size:11px;margin-top:2px;line-height:1.5}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--sub);margin-left:4px}.tag.bad{background:#4a1d27;color:var(--bad)}.tag.ok{background:#173a2b;color:var(--ok)}
+.ct{padding:12px 0;border-top:1px solid var(--line);font-size:13px}.ct.done{opacity:.5}.ct small{color:var(--sub);font-size:11px}.ct p{margin:5px 0;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.ct button,.act{border:1px solid var(--line2);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 12px;font-size:12px;margin-right:6px}
+.act.bad{border-color:var(--bad);color:var(--bad)}
+label.lb{display:block;font-size:12px;color:var(--sub);margin:10px 0 4px}
+code{display:block;padding:12px;border-radius:12px;background:#0a0c18;border:1px solid var(--line);font-size:12px;word-break:break-all;white-space:pre-wrap}
+.btn{margin-top:10px}.empty{padding:18px 0;text-align:center;color:var(--sub);font-size:13px}.upd{text-align:center;font-size:11px;color:var(--sub);margin:14px 0 30px}
+</style>
+</head>
+<body>
+<div class="wrap"><header class="hd"><b style="font-size:18px">アツマル 管理画面</b><span class="sp"></span><button class="btn sub" id="rl" style="width:auto;height:38px;padding:0 14px;font-size:13px;margin:0">更新</button></header><div id="tabs"></div><div id="v"><div class="center" style="padding:60px 0"><div class="spin"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*KIT_JS*/
+window.SITE={key:'admin',name:'管理画面'};
+const NAMES={open:'アプリを開いた',warp_biz:'ビジネスの星へ',warp_world:'ハコニワ星へ',warp_system:'星系へ',warp_galaxy:'銀河へ',ippo_open:'育毛日記を開いた',meets:'待ち合わせを開いた',world_quest:'ハコニワ目標クリア',view_top:'トップを見た',view_link:'共有リンクから来た',create:'つくった',hang:'飾りをつけた',finish:'検定をさいごまで',send:'質問を送った',nudge_show:'アツマル案内を表示',nudge_click:'アツマル案内をタップ'};
+const CN={biz_wallets:'ビジネスの星の参加者',ippo_saves:'育毛日記のセーブ',td_trees:'ツリデコのツリー',td_orns:'ツリデコの飾り',wk_quizzes:'トモダチ検定',wk_answers:'検定の回答',hp_boxes:'ひみつポスト',hp_msgs:'ひみつポストの質問',hp_reports:'ポストの通報',party_meets:'待ち合わせ',biz_fx:'FXポジション',yo_boards:'よせがき色紙'};
+const nm=n=>NAMES[n]||(n.startsWith('game_')?'ゲーム：'+n.slice(5):n.startsWith('biz_')?'ビジネス：'+n.slice(4):n.startsWith('ippo_gacha')?'イッポガチャ'+n.slice(10)+'連':n);
+const SITES={app:'アツマル本体',kentei:'トモダチ検定',post:'ひみつポスト',koi:'恋占い',atama:'あたま',mado:'まど',yose:'よせがき',hayami:'はやみ',matome:'まとめ',tree:'ツリデコ',others:'その他',admin:'管理画面'};
+const sn=s=>SITES[s]||s;
+const fmt=n=>{n=+n||0;const a=Math.abs(n);if(a>=1e12)return +(n/1e12).toFixed(1)+'兆';if(a>=1e8)return +(n/1e8).toFixed(1)+'億';if(a>=1e4)return +(n/1e4).toFixed(a>=1e6?0:1)+'万';return n.toLocaleString('ja-JP')};
+const ago=t=>{if(!t)return'—';const s=(Date.now()-new Date(t))/1000;if(s<90)return'いま';if(s<3600)return Math.floor(s/60)+'分前';if(s<86400)return Math.floor(s/3600)+'時間前';if(s<86400*30)return Math.floor(s/86400)+'日前';return new Date(t).toLocaleDateString('ja-JP')};
+const dt=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const av=a=>{a=String(a||'');return '<span class="av2">'+(a&&!a.startsWith('av:')&&!a.startsWith('http')?esc(a):'🙂')+'</span>'};
+const bars=(rows,last)=>{const mx=Math.max(1,...rows.map(x=>+x.n));return '<div class="bars">'+rows.map((x,i)=>'<div'+(i===rows.length-1?' class="now"':'')+'><span>'+(x.n||'')+'</span><i style="height:'+(x.n/mx*78)+'px"></i>'+(rows.length>20&&(rows.length-1-i)%5?'&nbsp;':(+String(x.day).slice(8)))+'</div>').join('')+'</div>'};
+const hbars=rows=>{const mx=Math.max(1,...rows.map(x=>+x.n));return rows.map(x=>'<div class="hb"><span>'+esc(x.l)+'</span><u><i style="width:'+Math.max(2,x.n/mx*100)+'%"></i></u><b>'+fmt(x.n)+'</b></div>').join('')};
+const rank=(rows,val,sub)=>rows.length?rows.map((x,i)=>'<div class="rk"><span class="no">'+(i+1)+'</span>'+av(x.avatar)+'<span class="nm">'+esc(x.name)+(sub?'<span class="tag">'+esc(sub(x))+'</span>':'')+'</span><span class="v">'+val(x)+'</span></div>').join(''):'<div class="empty">まだありません</div>';
+let TAB='home',OV=null,CNT={},CF='open',UQ='',updated=0;
+const TABS=[['home','概要'],['users','ユーザー'],['use','使われ方'],['ct','お問い合わせ'],['rp','通報'],['bc','お知らせ'],['gf','お金を配る']];
+function drawTabs(){const b={ct:OV?OV.open_contacts:0,rp:OV?OV.reports_7d:0};$('tabs').innerHTML='<div class="tabs">'+TABS.map(([k,l])=>'<button data-t="'+k+'" class="'+(TAB===k?'on':'')+'">'+l+(b[k]?'<b>'+b[k]+'</b>':'')+'</button>').join('')+'</div>';
+  $('tabs').querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{hap(6);TAB=x.dataset.t;drawTabs();show()})}
+function loading(){$('v').innerHTML='<div class="center" style="padding:50px 0"><div class="spin"></div></div>'}
+async function show(){if(TAB==='home')return viewHome();if(TAB==='users')return viewUsers();if(TAB==='use')return viewUse();if(TAB==='ct')return viewCt();if(TAB==='rp')return viewRp();if(TAB==='bc')return viewBc();if(TAB==='gf')return viewGf()}
+function viewHome(){const d=OV,v=$('v');if(!d)return;const t=d.daily_new.reduce((a,x)=>a+ +x.n,0);
+  v.innerHTML='<div class="todo"><button data-go="ct" class="'+(d.open_contacts?'alert':'')+'"><small>未対応のお問い合わせ</small><b>'+d.open_contacts+'</b></button><button data-go="rp" class="'+(d.reports_7d?'alert':'')+'"><small>通報（7日）</small><b>'+d.reports_7d+'</b></button></div>'+
+   '<div class="kpi"><div><small>ユーザー</small><b>'+fmt(d.users)+'</b></div><div class="hot"><small>いま（5分）</small><b>'+d.now5+'</b></div><div><small>今日きた人</small><b>'+d.today+'</b></div><div><small>7日できた人</small><b>'+d.active7+'</b></div><div><small>今日ふえた</small><b>'+d.new_today+'</b></div><div><small>7日でふえた</small><b>'+d.new_7d+'</b></div></div>'+
+   '<div class="card"><h5>新しい人（30日）<em>合計 '+t+'人</em></h5>'+bars(d.daily_new)+'</div>'+
+   '<div class="card"><h5>アプリを開いた回数（14日）<em>1人が1日に何回でも数えます</em></h5>'+bars(d.daily_open)+'</div>'+
+   '<div class="card"><h5>どのサイトが使われている？（7日）</h5>'+(d.sites.length?hbars(d.sites.map(s=>({l:sn(s.site),n:s.n}))):'<div class="empty">まだデータがありません</div>')+'</div>'+
+   '<div class="card"><h5>ビジネスの星 おかね TOP5<em>'+d.biz.players+'人参加・合計 '+fmt(d.biz.cash)+'円</em></h5>'+rank(d.top_biz,x=>fmt(x.cash)+'円',x=>x.title||'')+'</div>'+
+   '<div class="card"><h5>育毛日記 髪の本数 TOP5</h5>'+rank(d.top_ippo,x=>fmt(x.hair)+'本',x=>x.rb?'転生'+x.rb+'回':'')+'</div>'+
+   '<div class="card"><h5>友だちをさそった人 TOP5</h5>'+rank(d.top_inviters,x=>x.n+'人')+'</div>'+
+   '<div class="card"><h5>データの数</h5><div class="grid2">'+Object.entries(CNT).map(([k,n])=>'<div><span>'+esc(CN[k]||k)+'</span><b>'+fmt(n)+'</b></div>').join('')+'</div></div>'+
+   '<div class="upd">'+new Date(updated).toLocaleTimeString('ja-JP')+' に更新</div>';
+  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{TAB=b.dataset.go;drawTabs();show()})}
+async function viewUsers(){const v=$('v');v.innerHTML='<input class="srch" id="uq" placeholder="名前・IDでさがす" value="'+esc(UQ)+'"><div id="ul"><div class="center" style="padding:40px 0"><div class="spin"></div></div></div>';
+  const load=async()=>{const{data,error}=await sb.rpc('am_admin_users',{p_q:UQ,p_limit:60});const el=$('ul');if(!el)return;if(error){el.innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
+    el.innerHTML=(data&&data.length)?'<div class="card" style="margin-top:10px;padding:4px 14px">'+data.map(u=>{const on=u.last_seen&&Date.now()-new Date(u.last_seen)<75e3;return '<div class="us">'+av(u.avatar)+'<div class="m"><b>'+esc(u.name)+'</b>'+(u.handle?'<span class="tag">@'+esc(u.handle)+'</span>':'')+(on?'<span class="tag ok">オンライン</span>':'')+(u.reported?'<span class="tag bad">通報'+u.reported+'</span>':'')+
+      '<small>最後に来た：'+ago(u.last_seen)+'　登録：'+new Date(u.created_at).toLocaleDateString('ja-JP')+'<br>'+(u.inviter?'さそった人：'+esc(u.inviter)+'　':'')+(u.invited?'さそった数：'+u.invited+'　':'')+(u.cash!=null?'おかね：'+fmt(u.cash)+'円　':'')+(u.hair!=null?'髪：'+fmt(u.hair)+'本':'')+'</small></div></div>'}).join('')+'</div>':'<div class="empty">見つかりませんでした</div>'};
+  let tm;$('uq').oninput=e=>{UQ=e.target.value.trim();clearTimeout(tm);tm=setTimeout(load,350)};load()}
+function viewUse(){const d=OV,v=$('v');if(!d)return;const sites=[...new Set(d.events.map(e=>e.site))];
+  if(!window.UF||!sites.includes(window.UF))window.UF='all';
+  const rows=d.events.filter(e=>UF==='all'||e.site===UF);
+  v.innerHTML='<div class="chips" style="margin-top:12px"><button data-f="all" class="'+(UF==='all'?'on':'')+'">すべて</button>'+sites.map(s=>'<button data-f="'+s+'" class="'+(UF===s?'on':'')+'">'+esc(sn(s))+'</button>').join('')+'</div>'+
+   '<div class="card"><h5>よく使われているもの（7日）</h5>'+(rows.length?hbars(rows.slice(0,25).map(e=>({l:(UF==='all'?sn(e.site)+'：':'')+nm(e.name),n:e.n}))):'<div class="empty">まだデータがありません</div>')+
+   '<p class="muted" style="font-size:11px;margin-top:10px">同じ人が同じ画面を何回開いても1日1回として数えます。</p></div>'+
+   '<div class="card"><h5>くわしく</h5><table><tr><th>場所</th><th>できごと</th><th>今日</th><th>7日</th></tr>'+rows.map(e=>'<tr><td>'+esc(sn(e.site))+'</td><td>'+esc(nm(e.name))+'</td><td class="n">'+(e.today||0)+'</td><td class="n">'+e.n+'</td></tr>').join('')+'</table></div>';
+  v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{window.UF=b.dataset.f;viewUse()})}
+async function viewCt(){const v=$('v');v.innerHTML='<div class="chips" style="margin-top:12px">'+[['open','未対応'],['done','対応ずみ'],['all','すべて']].map(([k,l])=>'<button data-f="'+k+'" class="'+(CF===k?'on':'')+'">'+l+'</button>').join('')+'</div><div id="cl"><div class="center" style="padding:40px 0"><div class="spin"></div></div></div>';
+  v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{CF=b.dataset.f;viewCt()});
+  const{data,error}=await sb.rpc('am_admin_contacts',{p_filter:CF});const el=$('cl');if(!el)return;if(error){el.innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
+  el.innerHTML='<div class="card" style="margin-top:0">'+(data&&data.length?data.map(c=>'<div class="ct'+(c.done?' done':'')+'"><small>'+esc(sn(c.site))+' ・ '+esc(c.kind)+' ・ '+dt(c.created_at)+'</small><p>'+esc(c.body)+'</p>'+(c.reply?'<small>返信先：'+esc(c.reply)+'</small><br>':'')+'<div style="margin-top:6px">'+(c.done?'<button data-u="'+c.id+'">未対応にもどす</button>':'<button data-d="'+c.id+'">対応ずみにする</button>')+(c.reply?'<button data-c="'+esc(c.reply)+'">返信先コピー</button>':'')+'</div></div>').join(''):'<div class="empty">ありません</div>')+'</div>';
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;await sb.rpc('am_contact_done',{p_id:+b.dataset.d});await refresh(true)});
+  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{b.disabled=true;await sb.rpc('am_contact_reopen',{p_id:+b.dataset.u});await refresh(true)});
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);toast('コピーしました')}catch(e){toast(b.dataset.c)}})}
+async function viewRp(){const v=$('v');loading();const{data,error}=await sb.rpc('am_admin_reports');if(error||!data){v.innerHTML='<div class="card">'+esc(error?error.message:'読みこめません')+'</div>';return}
+  v.innerHTML='<div class="card"><h5>アツマルの通報<em>新しい順・30件</em></h5>'+(data.app.length?data.app.map(r=>'<div class="ct"><small>'+dt(r.created_at)+' ・ 対象：'+esc(r.target||'不明')+(r.target_total>1?' <span class="tag bad">通報'+r.target_total+'回目</span>':'')+' ・ 通報した人：'+esc(r.reporter||'不明')+'</small><p>'+esc(r.reason||'（理由なし）')+'</p></div>').join(''):'<div class="empty">まだありません</div>')+'</div>'+
+   '<div class="card"><h5>ひみつポストの通報<em>非表示にすると、相手に見えなくなります</em></h5>'+(data.post.length?data.post.map(m=>'<div class="ct'+(m.hidden?' done':'')+'"><small>'+dt(m.created_at)+' ・ 通報 '+m.n+'件'+(m.hidden?' ・ 非表示中':'')+'</small><p>'+esc(m.body)+'</p>'+(m.answer?'<small>回答：'+esc(m.answer)+'</small><br>':'')+'<div style="margin-top:6px"><button class="act'+(m.hidden?'':' bad')+'" data-h="'+m.id+'" data-s="'+(m.hidden?0:1)+'">'+(m.hidden?'表示にもどす':'非表示にする')+'</button></div></div>').join(''):'<div class="empty">まだありません</div>')+'</div>';
+  v.querySelectorAll('[data-h]').forEach(b=>b.onclick=async()=>{b.disabled=true;await sb.rpc('am_post_hide',{p_id:+b.dataset.h,p_hide:b.dataset.s==='1'});toast(b.dataset.s==='1'?'非表示にしました':'もどしました');viewRp()})}
+let BCARM=0;
+async function viewBc(){const v=$('v');v.innerHTML='<div class="card"><h5>みんなにお知らせを送る<em>アプリの「お知らせ」と、ベルの通知に届きます</em></h5>'+
+  '<input class="srch" id="bcT" maxlength="40" placeholder="タイトル（例：新しい髪型がふえたよ）"><textarea class="srch" id="bcB" rows="4" maxlength="400" style="margin-top:8px;resize:vertical" placeholder="本文（400文字まで）"></textarea>'+
+  '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" id="bcP"> 広場チャットにも書く</label>'+
+  '<p class="muted" style="font-size:11px;margin:8px 0 0">送るのは、いまアツマルに登録している '+OV.users+' 人ぜんいんです。アプリを開いた人から順に見えます。取り消しはできないので、よく確かめてね。</p>'+
+  '<div class="card" id="bcPv" style="background:var(--soft);margin-top:10px"><small style="color:var(--warn)">プレビュー</small><p style="margin:4px 0 0;font-size:13px;line-height:1.6"><b id="bcPt">—</b><br><span id="bcPb"></span></p></div>'+
+  '<button class="btn" id="bcGo" style="margin-top:12px">送る</button></div><div class="card"><h5>送ったお知らせ</h5><div id="bcL"><div class="empty">よみこみ中…</div></div></div>';
+  const pv=()=>{$('bcPt').textContent=$('bcT').value||'—';$('bcPb').textContent=$('bcB').value};$('bcT').oninput=$('bcB').oninput=()=>{BCARM=0;$('bcGo').textContent='送る';pv()};
+  $('bcGo').onclick=async()=>{const t=$('bcT').value.trim(),b=$('bcB').value.trim();if(!t||!b){toast('タイトルと本文を入れてね');return}
+    if(!BCARM){BCARM=1;$('bcGo').textContent='もう一度押すと '+OV.users+' 人に送ります';return}
+    $('bcGo').disabled=true;const{data,error}=await sb.rpc('am_broadcast',{p_title:t,p_body:b,p_plaza:$('bcP').checked});$('bcGo').disabled=false;BCARM=0;$('bcGo').textContent='送る';
+    if(error||!data||!data.ok){toast((data&&data.msg)||(error&&error.message)||'送れませんでした');return}
+    toast(data.n+'人に送りました');$('bcT').value='';$('bcB').value='';pv();hist()};
+  const hist=async()=>{const{data}=await sb.rpc('am_admin_broadcasts');const el=$('bcL');if(!el)return;el.innerHTML=data&&data.length?data.map(x=>'<div class="ct"><small>'+dt(x.created_at)+' ・ '+x.n+'人'+(x.plaza?' ・ 広場にも':'')+'</small><p><b>'+esc(x.title)+'</b>\n'+esc(x.body)+'</p></div>').join(''):'<div class="empty">まだ送っていません</div>'};hist()}
+let GFK='flat',GFARM=0;
+async function viewGf(){const v=$('v');const K=[['flat','① ふつうに配る'],['lottery','② 抽選で配る'],['entry','③ エントリー抽選']];
+  const f=GFK==='flat'?'<label class="lb">配る金額（1人あたり）</label><input class="srch" id="gA" type="number" min="1" placeholder="例：10000">':
+   '<label class="lb">1等（1人）</label><input class="srch" id="g1" type="number" min="1" placeholder="例：1000000"><label class="lb">2等（3人）</label><input class="srch" id="g2" type="number" min="0" placeholder="例：100000"><label class="lb">3等（のこり全員）</label><input class="srch" id="g3" type="number" min="0" placeholder="例：5000">'+
+   (GFK==='entry'?'<label class="lb">エントリーのしめきり</label><input class="srch" id="gU" type="datetime-local">':'');
+  const help={flat:'ボタンを押すと、登録している全員にお金が配られます。アツマルを開いた時に「プレゼント」が表示されて、受けとれます。',lottery:'ボタンを押した時点で、登録している全員の中から抽選します。アツマルを開くとルーレットが回って結果がわかります。',entry:'しめきりまでにエントリーした人の中から抽選します。アツマルを開いた人にエントリー画面が出ます。しめきり後に開くと、ルーレットで結果がわかります。'}[GFK];
+  v.innerHTML='<div class="chips" style="margin-top:12px">'+K.map(([k,l])=>'<button data-k="'+k+'" class="'+(GFK===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+
+   '<div class="card"><h5>'+K.find(x=>x[0]===GFK)[1]+'</h5><p class="muted" style="font-size:12px;line-height:1.6;margin:0 0 10px">'+help+'</p><label class="lb">名目</label><input class="srch" id="gT" maxlength="40" placeholder="例：100人突破記念">'+f+'<button class="btn" id="gGo" style="margin-top:14px">配る</button></div>'+
+   '<div class="card"><h5>これまでに配ったもの</h5><div id="gL"><div class="empty">よみこみ中…</div></div></div>';
+  v.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{GFK=b.dataset.k;GFARM=0;viewGf()});
+  if($('gU')){const d=new Date(Date.now()+864e5);d.setMinutes(0,0,0);$('gU').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)}
+  v.querySelectorAll('input').forEach(i=>i.oninput=()=>{GFARM=0;$('gGo').textContent='配る'});
+  $('gGo').onclick=async()=>{const n=id=>$(id)?Math.floor(+$(id).value||0):0,t=$('gT').value.trim();if(!t){toast('名目を入れてね');return}
+    const args={p_kind:GFK,p_title:t,p_amount:n('gA'),p_p1:n('g1'),p_p2:n('g2'),p_p3:n('g3'),p_until:$('gU')&&$('gU').value?new Date($('gU').value).toISOString():null};
+    if(GFK==='flat'&&args.p_amount<1){toast('金額を入れてね');return}if(GFK!=='flat'&&args.p_p1<1){toast('1等の金額を入れてね');return}
+    if(!GFARM){GFARM=1;$('gGo').textContent=GFK==='flat'?'もう一度押すと全員に '+args.p_amount.toLocaleString()+' 配ります':'もう一度押すと抽選を始めます';return}
+    $('gGo').disabled=true;const{data,error}=await sb.rpc('am_gift_create',args);$('gGo').disabled=false;GFARM=0;$('gGo').textContent='配る';
+    if(error||!data||!data.ok){toast((data&&data.msg)||(error&&error.message)||'配れませんでした');return}toast(GFK==='entry'?'エントリー抽選を始めました':data.n+'人に配りました');hist()};
+  const KN={flat:'ふつう',lottery:'抽選',entry:'エントリー'};
+  const hist=async()=>{const{data}=await sb.rpc('am_admin_gifts');const el=$('gL');if(!el)return;el.innerHTML=data&&data.length?data.map(g=>'<div class="ct"><small>'+dt(g.created_at)+' ・ '+KN[g.kind]+(g.kind==='entry'?' ・ しめきり '+dt(g.entry_until)+(g.drawn?'（抽選ずみ）':'（受付中 '+g.entries+'人）'):'')+'</small><p><b>'+esc(g.title)+'</b>\n'+(g.kind==='flat'?'1人 '+fmt(g.amount)+'円':'1等 '+fmt(g.p1)+' ／ 2等 '+fmt(g.p2)+' ／ 3等 '+fmt(g.p3))+'\n受けとり '+g.claimed+' / '+g.total+'人'+(g.winner?'　🥇 '+esc(g.winner):'')+'</p></div>').join(''):'<div class="empty">まだ配っていません</div>'};hist()}
+async function refresh(keep){try{await ensureAuth()}catch(e){$('v').innerHTML='<div class="card">ログインできませんでした</div>';return}
+  const{data,error}=await sb.rpc('am_admin_overview');
+  if(error){$('v').innerHTML='<div class="card"><b>読みこめませんでした</b><p class="muted">7_admin2.sql を実行したか確認してください（5_admin.sql のあとに実行します）。<br>'+esc(error.message)+'</p></div>';return}
+  if(!data||!data.ok){const id=(data&&data.me)||ME.id;$('tabs').innerHTML='';$('v').innerHTML='<div class="card"><h1>管理者の登録</h1><p class="muted">このブラウザを管理者として登録します。Supabaseの「SQL Editor」で、次の1行を実行してから「更新」を押してください。</p><code id="sq">insert into public.am_admins(user_id) values (\''+esc(id)+'\');</code><button class="btn" id="cp">コピーする</button><p class="muted" style="font-size:12px;margin-top:10px">このブラウザのデータを消すと、もう一度登録が必要です。</p></div>';$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('sq').textContent);toast('コピーしました')}catch(e){toast('長押しでコピーしてね')}};return}
+  OV=data;updated=Date.now();try{CNT=(await sb.rpc('am_admin_counts')).data||{}}catch(e){CNT={}}drawTabs();show()}
+$('rl').onclick=()=>{hap();refresh()};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-updated>6e4)refresh()});if(sb)refresh();
+</script>
+</body>
+</html>
