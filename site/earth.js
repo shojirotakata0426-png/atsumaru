@@ -947,7 +947,7 @@ function repPlay(R){const D=R.data||{};const A=D.a||{},Df=D.d||{};const T=D.turn
       const d=document.createElement('div');d.className='rp-ev sum';d.innerHTML='第'+t.t+'ターン：味方の攻撃 '+t.as+' → 敵に '+Math.round(t.dl*100)+'% の損害 ／ 敵の反撃 '+t.cs+' → '+Math.round(t.al*100)+'% の損害';log.prepend(d);
       await sleep(900)}
     const rs=$('rpRes');if(!rs)return;const good=won;
-    rs.innerHTML='<div class="'+(good?'win':'lose')+'"><b>'+(good?(mineAtt?(D.kind==='mil'?'制圧成功！':'占領成功！'):'防衛成功！'):(mineAtt?'攻撃失敗…':'奪われた…'))+'</b><small>攻撃側 のこり '+Math.round((A.p1||0)/Math.max(.01,A.p0||1)*100)+'% ・ 守備側 のこり '+Math.round((Df.p1||0)/Math.max(.01,Df.p0||1)*100)+'%'+(mineAtt&&!good?'<br>軍は近くの味方の州に下がりました':'')+'</small>'+(D.loot?'<div class="rp-loot"><b>🎁 戦利品</b>'+lootH(D.loot,true)+'</div>':'')+'</div>';rs.classList.add('on');
+    rs.innerHTML='<div class="'+(good?'win':'lose')+'"><b>'+(D.guard?(mineAtt?'首都は守られている':'首都を守った'):good?(mineAtt?(D.kind==='mil'?'制圧成功！':'占領成功！'):'防衛成功！'):(mineAtt?'攻撃失敗…':'奪われた…'))+'</b><small>'+(D.guard?String(D.guard).replace(/[&<>"']/g,'')+'<br>':'')+'攻撃側 のこり '+Math.round((A.p1||0)/Math.max(.01,A.p0||1)*100)+'% ・ 守備側 のこり '+Math.round((Df.p1||0)/Math.max(.01,Df.p0||1)*100)+'%'+(mineAtt&&!good&&!D.guard?'<br>軍は近くの味方の州に下がりました':'')+'</small>'+(D.loot?'<div class="rp-loot"><b>🎁 戦利品</b>'+lootH(D.loot,true)+'</div>':'')+'</div>';rs.classList.add('on');
     SFX(good?'win':'lose');if(good){H([10,30,10,30,50])}$('rpSkip').style.display='none';$('rpAgain').style.display=''})()}
 function repWatch(before,m){if(!m||m.rep_last==null)return;let seen=+(localStorage.getItem('ea_rep_seen')||0);
   if(!before||!seen){localStorage.setItem('ea_rep_seen',m.rep_last);return}
@@ -1408,7 +1408,7 @@ function guideH(){const G=[['flag','領土を広げる','ベージュの土地�
   ['tech','研究','研究所を建てて、経済・軍事・行政を強化。','tech'],
   ['biz','ビジネスの星と連携','元首報酬で円を受け取る。自分の会社を国営企業にするとGDPアップ。円→ドルの両替も。','biz'],
   ['cmd','命令する','まんなかのボタン。「大阪に攻めこめ」「福井を開拓」「歩兵を10」など文章で命令できる。','cmd']];
-  return '<p style="font-size:12.5px;opacity:.85;margin:0 0 10px;line-height:1.7">アツマル・アースでできることです。カードをタップすると、参謀がやり方を案内します。</p><div class="ea-guide">'+G.map(g=>'<button class="ea-gc" data-gd="'+g[3]+'">'+ico(g[0],22)+'<b>'+g[1]+'</b><small>'+g[2]+'</small></button>').join('')+'</div>'}
+  return '<p style="font-size:12.5px;opacity:.85;margin:0 0 10px;line-height:1.7">アツマル・アースでできることです。カードをタップすると、参謀がやり方を案内します。</p><div class="ea-guide">'+G.map(g=>'<button class="ea-gc" data-gd="'+g[3]+'">'+ico(g[0],22)+'<b>'+g[1]+'</b><small>'+g[2]+'</small></button>').join('')+'</div><button type="button" onclick="window.amBug&&amBug(\'地球戦争\')" style="display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:13px;font-weight:800;text-align:left">バグ・こまったことを相談する ›<small style="display:block;font-weight:500;opacity:.75;margin-top:3px">「勝ったのに占領できない」など。運営が読んで直します</small></button>'}
 /* ---------- 国家の決断（世界の出来事） ---------- */
 const EVBG=['linear-gradient(135deg,#5a2a1a,#1a0a08)','linear-gradient(135deg,#1a4a6a,#0a1a3a)','linear-gradient(135deg,#5a3a1a,#2a1a0a)','linear-gradient(135deg,#2a3a5a,#0a1428)','linear-gradient(135deg,#4a3a10,#141008)','linear-gradient(135deg,#4a1a1a,#140808)','linear-gradient(135deg,#1a3a5a,#081428)','linear-gradient(135deg,#1a4a3a,#08140f)','linear-gradient(135deg,#4a1a4a,#140814)'];
 const EVI=['spark','chart','people','dip','mine','sword','tech','plus','star'];

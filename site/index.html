@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v215',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v216',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2649,6 +2649,10 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 <div id="toast" class="glass"></div>
 <div id="fatal"></div>
 
+<script>/* v216：バグ相談のためにエラーを覚えておく（最新8件・端末の中だけ） */
+(function(){var E=window.__amErrs=[];function add(m,s,l){try{E.push({m:String(m||'').slice(0,200),s:String(s||'').split('/').pop().slice(0,60),l:l||0,t:Date.now()});if(E.length>8)E.shift()}catch(e){}}
+addEventListener('error',function(e){if(e&&e.target&&e.target!==window&&e.target.src){add('load fail',e.target.src,0);return}add(e&&e.message,e&&e.filename,e&&e.lineno)},true);
+addEventListener('unhandledrejection',function(e){var r=e&&e.reason;add('promise: '+(r&&r.message||r),'',0)})})();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -2939,7 +2943,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=215';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=216';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5007,7 +5011,7 @@ const HDL_W=['hoshi','sora','tsuki','kumo','nami','hana','kaze','ame','yuki','ni
 function hdlCheck(){const i=$('onbHandle');let v=i.value.toLowerCase().replace(/[^a-z0-9_]/g,'');if(v!==i.value)i.value=v;const box=$('hdlBox'),note=$('hdlNote');hdlOK=false;box.className='hdl';clearTimeout(hdlT);
   if(me&&me.handle===v){hdlOK=true;box.className='hdl ok';note.textContent='いまのIDです';return}
   if(v.length<3){note.textContent='半角英数字と _ で3〜15文字';return}box.className='hdl wait';note.textContent='たしかめています…';const seq=++hdlSeq;
-  hdlT=setTimeout(async()=>{try{const{data,error}=await sb.rpc('handle_available',{h:v});if(seq!==hdlSeq)return;if(error)throw error;hdlOK=!!data;box.className='hdl '+(data?'ok':'ng');note.textContent=data?'@'+v+' は使えます':'このIDはもう使われています';if(data)blip(980,.06,.03,'triangle')}catch(e){box.className='hdl';note.textContent='確認できませんでした（setup_v4.sql を実行してね）'}},380)}
+  hdlT=setTimeout(async()=>{try{const{data,error}=await sb.rpc('handle_available',{h:v});if(seq!==hdlSeq)return;if(error)throw error;hdlOK=!!data;box.className='hdl '+(data?'ok':'ng');note.textContent=data?'@'+v+' は使えます':'このIDはもう使われています';if(data)blip(980,.06,.03,'triangle')}catch(e){box.className='hdl';note.textContent='確認できませんでした。電波を確認して、もう一度入力してね'}},380)}
 $('onbHandle').addEventListener('input',hdlCheck);
 $('hdlAuto').onclick=()=>{$('onbHandle').value=HDL_W[Math.floor(Math.random()*HDL_W.length)]+'_'+Math.floor(10+Math.random()*990);hdlCheck();sfx.tap()};
 let obStep=0;
@@ -5047,7 +5051,7 @@ $('onbGo').onclick=async()=>{if(!editMode&&obStep===0){obGo(1);return}if((editMo
     const first=!me;me=data;renderMe();
     if(first){await issuePassport();goOnline();updateChrome();afterSignup()}else{$('onb').classList.remove('on');sfx.win();track();toast('プロフィールを更新したよ')}
   }catch(e){console.error(e);const m=String(e.message||e);
-    $('onbErr').innerHTML=m.includes('profiles_handle')||m.includes('duplicate')?'このIDはもう使われています。別のIDにしてね':m.includes('handle')?'setup_v4.sql を実行してね。':m.startsWith('photo:')?'写真をアップロードできませんでした。<br>setup_v3.sql を実行したか確認してね。':m.includes('bio')?'setup_v3.sql を実行してね。':m.startsWith('auth:')?'ログインできませんでした。<br>Supabaseの「Anonymous sign-ins」がONか確認してね。':m.includes('relation')||m.includes('does not exist')?'データベースの準備ができていません。<br>setup.sql を実行してね。':'うまくいきませんでした：'+esc(m)}
+    $('onbErr').innerHTML=m.includes('profiles_handle')||m.includes('duplicate')?'このIDはもう使われています。別のIDにしてね':m.startsWith('photo:')?'写真をアップロードできませんでした。イラストのアイコンにするか、もう一度ためしてね':m.startsWith('auth:')?'登録できませんでした。少し時間をおいて、もう一度押してね':'うまくいきませんでした。もう一度押してね（直らないときは「相談する」へ）<br><small style="opacity:.6">'+esc(m.slice(0,80))+'</small>'}
   btn.disabled=false};
 function issuePassport(){return new Promise(res=>{const pp=$('pp');$('obScroll').scrollTo({top:0,behavior:'smooth'});$('onb').classList.add('issuing');
   setTimeout(()=>pressHanko($('ppSeal'),'入星','許可',w=>{w.remove();const st=document.createElement('div');st.className='pp-stamp';st.innerHTML=hankoSVG('入星','許可');pp.appendChild(st);pp.classList.add('issued');sfx.win();confetti(70);
@@ -7374,7 +7378,7 @@ async function openProfile(uid){hap();const ov=document.createElement('div');ov.
 
 /* ================= お知らせ ================= */
 function openNotifs(){hap();openSheet('notif',{icon:'bell',title:'お知らせ',sub:'フレンド申請・招待など',color:'rgba(255,207,90,.15)'});const b=$('shBody');
-  const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a>';
+  const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a><button class="upd-btn req-row" onclick="window.amBug&&amBug()">🛠 バグ・こまったことの相談</button>';
   if(!NT.length){b.innerHTML=updBtn+'<div class="empty big"><div class="em-bell">'+ICON.bell+'</div><b>お知らせはまだありません</b><span>フレンド申請や部屋への招待が、ここにリアルタイムで届きます</span></div>';return}
   const meta={invite_joined:['heart','#ff8fb5','招待で参加'],invite_chain:['star','#9bd0ff','芋づるボーナス'],friend_request:['users','#ff7a45','フレンド申請'],friend_accepted:['heart','#6fe0a8','フレンド成立'],invite:['door','#ffcf5a','招待'],biz_gift:['heart','#ffd23a','プレゼント'],biz_cheer:['heart','#ff8fb5','応援'],biz_loan:['info','#ffd23a','借金の申しこみ'],biz_loan_ok:['heart','#6fe0a8','お金を借りた'],biz_loan_no:['info','#aaa','申しこみ'],biz_repaid:['star','#6fe0a8','返済'],biz_duel:['star','#ff7a45','投資バトル'],biz_duel_ok:['star','#ff7a45','投資バトル'],meet:['star','#8cc8ff','待ち合わせ'],meet_join:['users','#8cc8ff','待ち合わせ']};
   const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">運営</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b">'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
@@ -9225,6 +9229,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12月のアップデート：バグ・こまったことの相談ができるように',items:[
+ ['🛠','バグ・こまったことの相談','右上の「要望」から「バグ・こまったことの相談」を選ぶと、どこで・どうなったかを送れます。運営が1日2回読んで、直したり返事をしたりします。返事は同じ画面の「これまでの相談」と、お知らせに届きます'],
+ ['🪪','登録の画面からも相談できる','最初のパスポート作りの画面でうまく進めないときも、「うまく進めない？ 相談する」から送れます。登録の途中で出るエラーの文も、わかりやすくしました'],
+ ['🏰','地球戦争：首都が落とせないときの表示','相手がログインしていないあいだ（20分以上）は、首都は占領できないルールです。これまでは勝つと「占領成功！」と出ていたのに土地が変わらず、まぎらわしくなっていました。いまは「首都は守られている」と理由が表示されます（このとき戦利品は出ません）。遊び方ガイド（？）からもバグの相談ができます'],
+ ]},
  {date:'12月のアップデート：いまオンラインの人がすぐわかる',items:[
  ['🟢','「いまオンライン」の画面','右上の緑の点と人数をタップすると、いまアツマルにいる人の一覧が開きます。フレンドが上に出て、それぞれ「いる場所（広場・ハヤオセ！など）」も分かります。名前をタップするとプロフィールが見られます（要望箱の声から作りました）'],
  ['📱','せまいスマホでもオンライン人数が見える','これまで、画面のせまいスマホでは右上のオンライン人数がかくれていました。入りきるときは小さく表示し、入りきらないときはアイコンの右下に緑の数字で出すようにしました'],
@@ -9676,14 +9685,14 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'215',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'216',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
   const cur=UPD_REL[0],past=UPD_REL.slice(1);
   $('shBody').innerHTML='<div class="upd-h"><span>NEW</span><b>'+esc(cur.date)+'のアップデート</b><small>'+cur.items.length+'件</small></div><div class="upd">'+cur.items.map(it).join('')+'</div>'+
     past.map(r=>'<details class="upd-old"><summary>'+esc(r.date)+'のアップデート（'+r.items.length+'件）</summary><div class="upd">'+r.items.map(it).join('')+'</div></details>').join('')+
-    '<a href="request.html" class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,211,77,.14),rgba(255,138,58,.08));border:1px solid rgba(255,211,77,.3)"><span>💡 こうしてほしい！をリクエスト</span><em>›</em></a><button class="cta" style="width:100%;margin-top:10px" onclick="closeSheet()">あそんでみる</button>'}
+    '<a href="request.html" class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,211,77,.14),rgba(255,138,58,.08));border:1px solid rgba(255,211,77,.3)"><span>💡 こうしてほしい！をリクエスト</span><em>›</em></a><button class="row" onclick="window.amBug&&amBug()" style="display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:inherit;font:inherit;text-align:left"><span>🛠 バグ・こまったことの相談</span><em>›</em></button><button class="cta" style="width:100%;margin-top:10px" onclick="closeSheet()">あそんでみる</button>'}
 /* アンケート */
 let POLL=null;
 async function pollLoad(){try{const{data}=await sb.rpc('am_poll_current');POLL=data||null}catch(e){POLL=null}return POLL}
@@ -9974,7 +9983,99 @@ body.no-motion .sf-shoot{display:none}
   setTimeout(()=>{const top=$('top');if(top)new MutationObserver(fitQ).observe(top,{childList:true,subtree:true,characterData:true});fit()},600);
 })();
 </script>
-<script src="v140.js?v=215" defer></script>
+<style>
+/* ===== v216：バグ・こまったことの相談 ===== */
+#bugOv{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,8,20,.6);opacity:0;transition:opacity .25s;font-family:inherit}
+#bugOv.on{opacity:1}
+#bugOv .bg-card{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#141a33;color:#eef1ff;border:1px solid rgba(255,255,255,.1);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.45);transform:translateY(40px);transition:transform .38s cubic-bezier(.16,1,.3,1)}
+#bugOv.on .bg-card{transform:none}
+@media (min-width:600px){#bugOv{align-items:center}#bugOv .bg-card{border-radius:22px}}
+.bg-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.bg-h div{flex:1}.bg-h b{display:block;font-size:18px;font-weight:900;letter-spacing:.02em}.bg-h small{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:#aeb5d6}
+.bg-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.bg-l{font-size:12px;font-weight:800;color:#c9cfee;margin:12px 2px 7px}
+.bg-pl{display:flex;flex-wrap:wrap;gap:6px}
+.bg-pl button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#e6e9ff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.bg-pl button:active{transform:scale(.95)}
+.bg-pl button.on{background:rgba(255,176,46,.16);border-color:rgba(255,176,46,.6);color:#ffd58a}
+#bugTx{display:block;width:100%;box-sizing:border-box;min-height:110px;resize:vertical;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:15px;line-height:1.6;padding:11px 12px}
+#bugTx:focus{outline:none;border-color:rgba(255,176,46,.6)}
+.bg-cnt{text-align:right;font-size:11px;color:#8d94b8;margin-top:4px}
+.bg-ck{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12px;line-height:1.55;color:#b9c0e0}
+.bg-ck input{margin-top:2px;width:16px;height:16px;flex:0 0 auto}
+.bg-go{display:block;width:100%;margin-top:14px;padding:14px 0;border:0;border-radius:14px;background:linear-gradient(135deg,#ffb02e,#ff7a45);color:#1d1a2e;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;transition:transform .15s,opacity .2s}
+.bg-go:active{transform:scale(.97)}.bg-go:disabled{opacity:.55}
+.bg-msg{min-height:18px;margin-top:8px;font-size:12.5px;color:#ff9b8a;text-align:center}
+.bg-done{text-align:center;padding:18px 4px 6px}
+.bg-done svg{width:64px;height:64px}
+.bg-done circle{fill:none;stroke:#46e68c;stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170;animation:bgDraw .55s cubic-bezier(.6,0,.3,1) forwards}
+.bg-done path{fill:none;stroke:#46e68c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:bgDraw .35s ease-out .45s forwards}
+.bg-done b{display:block;margin-top:10px;font-size:17px;font-weight:900}
+.bg-done small{display:block;margin-top:6px;font-size:12.5px;color:#aeb5d6;line-height:1.6}
+@keyframes bgDraw{to{stroke-dashoffset:0}}
+.bg-his{margin-top:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.bg-it{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-top:8px;opacity:0;transform:translateY(8px);animation:bgUp .4s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0)*60ms)}
+.bg-it p{margin:0;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.bg-it em{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-bottom:5px;background:rgba(255,255,255,.07);color:#c9cfee}
+.bg-it em.ok{background:rgba(70,230,140,.12);color:#7ff0b0}
+.bg-it .bg-rp{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,176,46,.08);border-left:3px solid rgba(255,176,46,.6);font-size:12.5px;line-height:1.6}
+@keyframes bgUp{to{opacity:1;transform:none}}
+.ob-help{display:block;margin:0 auto 8px;border:0;background:none;color:#aeb5d6;font:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 8px}
+#bugFab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483639;border:1px solid rgba(255,255,255,.18);background:#1b2142;color:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:13px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;animation:bgUp .4s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){#bugOv,#bugOv .bg-card,.bg-it,#bugFab{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}.bg-done circle,.bg-done path{animation:none;stroke-dashoffset:0}}
+</style>
+<script>
+/* ===== v216：バグ・こまったことの相談（ログイン前・アプリがうまく動かないときでも使える） ===== */
+(function(){
+  const URL0='https://xzofibxlfescszjhrjyd.supabase.co',KEY0='sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl';
+  const PLACES=['最初の登録','ホーム','あそぶ・ミニゲーム','地球戦争','ビジネスの星','バトル星','なかま・チャット','マイページ','その他'];
+  const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function tok(){let t='';try{t=localStorage.getItem('am_bugtok')||''}catch(e){}if(t.length<16){t='bt_'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);try{localStorage.setItem('am_bugtok',t)}catch(e){}}return t}
+  async function jwt(){try{if(typeof sb!=='undefined'&&sb&&sb.auth){const r=await sb.auth.getSession();const s=r&&r.data&&r.data.session;if(s&&s.access_token)return s.access_token}}catch(e){}return null}
+  async function rpc(fn,args){const j=await jwt();const r=await fetch(URL0+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY0,Authorization:'Bearer '+(j||KEY0)},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+  function guess(){try{const onb=document.getElementById('onb');if(onb&&onb.classList.contains('on')&&(typeof me==='undefined'||!me))return '最初の登録';if(document.body.classList.contains('in-earth')||document.querySelector('#eaRoot:not([hidden]),.ea-app'))return '地球戦争';if(document.body.classList.contains('in-biz'))return 'ビジネスの星';if(typeof tab!=='undefined'){if(tab==='play')return 'あそぶ・ミニゲーム';if(tab==='friends')return 'なかま・チャット';if(tab==='me')return 'マイページ'}}catch(e){}return 'ホーム'}
+  function info(){const o={};try{o.v=(typeof UPD!=='undefined'&&UPD.v)||'';o.ua=navigator.userAgent.slice(0,220);o.scr=innerWidth+'x'+innerHeight+'@'+(devicePixelRatio||1);o.pwa=!!(matchMedia&&matchMedia('(display-mode: standalone)').matches)||!!navigator.standalone;o.net=navigator.onLine;o.lib={sb:!!window.supabase,three:!!window.THREE};
+    o.login=typeof me!=='undefined'&&!!me;const onb=document.getElementById('onb');if(onb&&onb.classList.contains('on'))o.onb=typeof obStep!=='undefined'?obStep:'?';try{const er=document.getElementById('onbErr');if(er&&er.textContent)o.onbErr=er.textContent.slice(0,120)}catch(e){}
+    if(typeof tab!=='undefined')o.tab=tab;if(typeof view!=='undefined')o.view=String(view);if(typeof sheetKind!=='undefined'&&sheetKind)o.sheet=sheetKind;o.low=document.body.classList.contains('lowfx');o.errs=(window.__amErrs||[]).slice(-8)}catch(e){o.ie=String(e).slice(0,100)}return o}
+  let ov=null,place='';
+  function close(){if(!ov)return;const o=ov;ov=null;o.classList.remove('on');setTimeout(()=>o.remove(),300)}
+  function his(list){if(!list||!list.length)return '';return '<div class="bg-his"><div class="bg-l" style="margin-top:0">これまでの相談</div>'+list.slice(0,10).map((x,i)=>'<div class="bg-it" style="--i:'+i+'"><em class="'+(x.reply?'ok':'')+'">'+(x.reply?'返事あり':x.status==='new'?'確認待ち':'確認ずみ')+(x.place?'・'+h(x.place):'')+'</em><p>'+h(x.body)+'</p>'+(x.reply?'<div class="bg-rp">'+h(x.reply)+'</div>':'')+'</div>').join('')+'</div>'}
+  async function loadHis(){const box=ov&&ov.querySelector('.bg-hisb');if(!box)return;try{const L=await rpc('bug_mine',{p_tok:tok()});if(!ov)return;box.innerHTML=his(L);seen(L)}catch(e){}}
+  function seen(L){try{const m=Math.max(0,...(L||[]).filter(x=>x.reply).map(x=>x.id));if(m)localStorage.setItem('am_bugseen',String(m))}catch(e){}}
+  window.amBug=function(pl){if(ov)return;place=pl||guess();ov=document.createElement('div');ov.id='bugOv';ov.setAttribute('role','dialog');
+    ov.innerHTML='<div class="bg-card"><div class="bg-h"><div><b>バグ・こまったことの相談</b><small>ここに書くと、運営が1日2回読んで、直したり返事をしたりします。LINEで送らなくても大丈夫です。返事はこの画面の「これまでの相談」に届きます。</small></div><button class="bg-x" aria-label="とじる">×</button></div>'+
+      '<div class="bg-form"><div class="bg-l">どこで起きた？</div><div class="bg-pl">'+PLACES.map(p=>'<button type="button" class="'+(p===place?'on':'')+'">'+p+'</button>').join('')+'</div>'+
+      '<div class="bg-l">どうなった？</div><textarea id="bugTx" maxlength="1000" placeholder="例：「つぎへ」を押しても次に進まない／何回勝っても占領できない"></textarea><div class="bg-cnt"><span id="bugN">0</span>/1000</div>'+
+      '<label class="bg-ck"><input type="checkbox" id="bugInf" checked><span>端末の情報もいっしょに送る（機種・画面の大きさ・アプリのエラーの記録。パスワードや写真は送りません）</span></label>'+
+      '<button class="bg-go" id="bugGo">送る</button><div class="bg-msg" id="bugMsg"></div></div><div class="bg-hisb"></div></div>';
+    document.body.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov&&ov.classList.add('on')));
+    const q=s=>ov.querySelector(s);q('.bg-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+    q('.bg-pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;place=b.textContent;q('.bg-pl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+    const tx=q('#bugTx');tx.addEventListener('input',()=>{q('#bugN').textContent=[...tx.value].length});
+    q('#bugGo').onclick=async()=>{const body=tx.value.trim(),msg=q('#bugMsg'),go=q('#bugGo');if(body.length<2){msg.textContent='どうなったかを書いてね';tx.focus();return}
+      go.disabled=true;go.textContent='送っています…';msg.textContent='';
+      try{const r=await rpc('bug_report',{p_body:body,p_place:place,p_info:q('#bugInf').checked?info():{v:(typeof UPD!=='undefined'&&UPD.v)||''},p_tok:tok()});
+        if(!r||r.ok===false){msg.textContent=(r&&r.msg)||'送れませんでした';go.disabled=false;go.textContent='送る';return}
+        if(!ov)return;q('.bg-form').innerHTML='<div class="bg-done"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M20 33l8 8 16-17"/></svg><b>受け取りました</b><small>ありがとうございます。調べて直したら、ここと「お知らせ」でお返事します。</small><button class="bg-go" style="margin-top:16px" id="bugOk">とじる</button></div>';
+        q('#bugOk').onclick=close;try{typeof hap==='function'&&hap(20)}catch(e){}loadHis()}
+      catch(e){msg.textContent='送れませんでした。電波のよいところで、もう一度ためしてね';go.disabled=false;go.textContent='送る'}};
+    loadHis()};
+  // 返事が届いていたらお知らせ
+  async function replyCheck(){try{const L=await rpc('bug_mine',{p_tok:tok()});const last=+(localStorage.getItem('am_bugseen')||0);const nw=(L||[]).filter(x=>x.reply&&x.id>last);if(!nw.length)return;
+      if(typeof toastAct==='function')toastAct('バグの相談に返事が届きました','見る',()=>amBug());}catch(e){}}
+  function boot(){
+    // 最初の登録画面に「うまく進めない？」
+    try{const f=document.querySelector('#onb .ob-foot');if(f&&!f.querySelector('.ob-help')){const b=document.createElement('button');b.type='button';b.className='ob-help';b.textContent='うまく進めない？ 相談する';b.onclick=()=>amBug('最初の登録');f.insertBefore(b,f.firstChild)}}catch(e){}
+    // 右上の「要望」ボタン：ほしい機能／バグ・こまったことを選べる
+    try{const rb=document.getElementById('reqBtn');if(rb)rb.addEventListener('click',e=>{if(typeof dialog!=='function')return;e.preventDefault();dialog('要望・相談','どちらを送りますか？',[{label:'ほしい機能・アイデア（要望箱）',fn:()=>{location.href='request.html'}},{label:'バグ・こまったことの相談',fn:()=>amBug()}])})}catch(e){}
+    try{if(/[?&]bug=1/.test(location.search))setTimeout(()=>amBug(),600)}catch(e){}
+    // アプリがうまく開かない（エラーが出て、ログインもしていない）ときは右下に相談ボタン
+    setTimeout(()=>{try{const bad=(window.__amErrs||[]).some(x=>x.m!=='load fail'||/supabase|three/i.test(x.s));const onbOn=document.querySelector('#onb.on');if(bad&&(typeof me==='undefined'||!me)&&!onbOn&&!document.getElementById('bugFab')){const b=document.createElement('button');b.id='bugFab';b.textContent='うまく開かない？ 相談する';b.onclick=()=>amBug('その他');document.body.appendChild(b)}}catch(e){}},9000);
+    setTimeout(replyCheck,7000)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<script src="v140.js?v=216" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
