@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v223',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v224',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2550,6 +2550,10 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-g b{display:block;font-size:16.5px;font-weight:900;margin-top:5px}
 .pn-g .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5;color:#6a6478;font-weight:700;margin-top:2px}
 .pn-g .ar,.pn-plaza .ar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(255,122,69,.9)}
+.tg-1tap{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,138,107,.45);background:linear-gradient(135deg,rgba(255,138,107,.16),rgba(143,180,230,.12));color:inherit;font:inherit;text-align:left;cursor:pointer;animation:tgIn .5s .3s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s}
+.tg-1tap:active{transform:scale(.97)}.tg-1tap span{flex:1;min-width:0}.tg-1tap b{display:block;font-size:14.5px;font-weight:900}.tg-1tap small{display:block;font-size:11.5px;opacity:.75}.tg-1tap.done{border-color:rgba(79,209,184,.6);background:rgba(79,209,184,.12)}
+@keyframes tgIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.tg-1tap{animation:none}}
 .pn-tg{text-decoration:none;background:linear-gradient(135deg,rgba(255,122,89,.14),rgba(79,209,184,.12));border-color:rgba(79,209,184,.3)}
 .pn-plaza{display:flex;align-items:center;gap:13px;width:100%;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(255,176,46,.16),rgba(255,94,142,.12));border:1px solid rgba(255,176,46,.28);color:inherit;text-align:left;font:inherit;margin-bottom:12px}
 .pn-plaza img{width:54px;height:54px;object-fit:contain;flex:none}
@@ -2972,7 +2976,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=223';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=224';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5369,7 +5373,7 @@ function quizMsg(p){if(!Q)return;
       arr.map((x,i)=>'<div class="rk'+(i===0?' first':'')+(me&&x.id===me.id?' mine':'')+'" style="animation-delay:'+(i*.12)+'s"><div class="m">'+medal[i]+'</div><div class="a">'+avH(x.avatar)+'</div><div class="n">'+esc(x.name)+(x.bot?' <small class="cpu-t">CPU</small>':'')+(x.id===me.id?' <small style="color:var(--cyan)">きみ</small>':'')+'</div><div class="p">'+x.s+'</div></div>').join('')+
       '<div class="btns"><button class="cta" id="qAgain">もう一度マッチ</button><button class="ghost" id="qShare">結果をシェア</button><button class="ghost" id="qBack">惑星にもどる</button></div>';
     bindQuizEnd();try{SB().querySelectorAll('.rk .p').forEach((e,i)=>{const v=+e.textContent||0;if(!v||typeof moCount!=='function')return;e.textContent='0';setTimeout(()=>moCount(e,0,v,{dur:700}),250+i*120)})}catch(e){}mis('games');sfHit('quiz');if(myRank===1){sfx.win();confetti(90);bump('quizWin'),acClaim('win')}
-    $('qShare').onclick=()=>shareResult({kicker:'HAYAOSE! RESULT',title:'ハヤオセ！の結果',big:(myRank===1?'優勝':myRank+'位'),sub:(p.scores[me.id]||0)+'点 ・ きみも挑戦してみて',av:me.avatar},'アツマル・ハヤオセ！で '+(myRank===1?'優勝':myRank+'位')+'！（'+(p.scores[me.id]||0)+'点）\nきみも挑戦してみて👇\n'+appLink())}}
+    setTimeout(()=>tgNudge('qShare'),0);$('qShare').onclick=()=>shareResult({kicker:'HAYAOSE! RESULT',title:'ハヤオセ！の結果',big:(myRank===1?'優勝':myRank+'位'),sub:(p.scores[me.id]||0)+'点 ・ きみも挑戦してみて',av:me.avatar},'アツマル・ハヤオセ！で '+(myRank===1?'優勝':myRank+'位')+'！（'+(p.scores[me.id]||0)+'点）\nきみも挑戦してみて👇\n'+appLink())}}
 function bindQuizEnd(){$('qAgain').onclick=()=>{quitQuiz();startMatch()};$('qBack').onclick=()=>stageClose()}
 function renderRoster(gains){const r=$('roster');if(!r||!Q)return;r.innerHTML=Q.players.map(p=>'<div class="rp'+(p.id===me.id?' me':'')+(Q.done&&Q.done.has(p.id)&&!gains?' done':'')+'" data-id="'+p.id+'">'+(gains&&gains[p.id]?'<div class="gain">+'+gains[p.id]+'</div>':'')+'<div class="ra">'+avH(p.avatar)+'</div><div class="rn">'+esc(p.name)+'</div><div class="rs">'+(Q.scores[p.id]||0)+'</div></div>').join('')}
 async function shareText(txt){mis('share');try{if(navigator.share){await navigator.share({text:txt});campShareBonus();return}}catch(e){if(e.name==='AbortError')return}
@@ -5490,7 +5494,7 @@ function mysRender(){if(!M)return;const b=SB();const g=M.g;
       '<div class="card"><h5>みんなのお題・ヒント・得票</h5><div class="clues">'+g.players.map(p=>'<div class="clue"><span class="ca">'+avH(p.avatar)+'</span><span class="cn">'+esc(p.name)+'<small style="display:block;font-size:11px;opacity:.7">'+[0,1].map(r=>esc(g.hints[r][p.id]||'')).filter(Boolean).join(' ／ ')+'</small></span><span class="ct">'+(g.words[p.id]?esc(g.words[p.id]):'⬜白')+'</span><b style="color:var(--coral);font-size:13px">'+((g.tally||{})[p.id]||0)+'票</b></div>').join('')+'</div></div>'+
       scoreBoard()+'<div class="btns">'+(isMysHost()?'<button class="cta" id="myAgain">もう一回</button>':'<div class="note">ホストの「もう一回」を待っています</div>')+'<button class="ghost" id="myShare">結果をシェア</button></div>');
     if(isMysHost())$('myAgain').onclick=()=>msend({t:'lobby'});
-    $('myShare').onclick=()=>shareResult({kicker:'MIYABURE! RESULT',title:'ミヤブレ！で',big:(iWin?'勝った！':'負けた…'),sub:'「'+g.maj+'」vs「'+g.min+'」',av:me.avatar},'アツマルのミヤブレ！で'+(iWin?'勝った！':'負けた…')+'\n「'+g.maj+'」vs「'+g.min+'」だった\nいっしょに遊ぼう👇\n'+appLink('room',M.code))}}
+    setTimeout(()=>tgNudge('myShare'),0);$('myShare').onclick=()=>shareResult({kicker:'MIYABURE! RESULT',title:'ミヤブレ！で',big:(iWin?'勝った！':'負けた…'),sub:'「'+g.maj+'」vs「'+g.min+'」',av:me.avatar},'アツマルのミヤブレ！で'+(iWin?'勝った！':'負けた…')+'\n「'+g.maj+'」vs「'+g.min+'」だった\nいっしょに遊ぼう👇\n'+appLink('room',M.code))}}
 
 /* ================= 一歩の育毛日記 ================= */
 const IP_TONICS=[
@@ -5857,7 +5861,7 @@ function ipTap(e){const r=e.currentTarget.getBoundingClientRect();const s=ipStat
   ipFx.squish=1;ipFx.mouth=1;ipFx.floats.push({x:Math.max(90,Math.min(r.width-90,e.clientX-r.left)),y:e.clientY-r.top-10,t:'+'+ipFmt(gain)+(crit?'  クリティカル！':''),life:1,crit});
   for(let i=0;i<(crit?14:5);i++)ipFx.parts.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:(Math.random()-.5)*220,vy:-Math.random()*240-60,life:1,rot:Math.random()*6});
   blip(crit?1046:560+Math.random()*260,.07,crit?.06:.035,crit?'triangle':'sine');if(navigator.vibrate&&crit)try{navigator.vibrate(15)}catch(_){}}
-function ipEvolve(i){bump('ippoStage',i,'max');ipFx.celebrate=2.6;sfx.win();hap([20,40,30]);{const w=document.querySelector('.ip-cvw')||document.querySelector('#ipCv')&&document.querySelector('#ipCv').parentElement;if(w){const b=document.createElement('div');b.className='ip-evob';b.innerHTML='<small>✨ 進化 ✨</small><b>'+IP_STAGES[i][1]+'</b>';w.appendChild(b);setTimeout(()=>b.remove(),2600)}toastAct('✨ イッポが「'+IP_STAGES[i][1]+'」に進化！','シェア',()=>shareResult({kicker:'IPPO EVOLUTION',title:'一歩の育毛日記',big:IP_STAGES[i][1],sub:'イッポが進化した！',av:me.avatar},'アツマルの育毛日記で、イッポが「'+IP_STAGES[i][1]+'」に進化した！\n👇いっしょに育てよう\n'+appLink()))}ipSaveLocal();ipCloudSave();return;{const ov=document.createElement('div');ov.className='ip-evo';ov.innerHTML='<div class="ip-evo-c"><small>EVOLUTION</small><div class="ip-evo-r">'+(i>0?'<img src="'+IP_IMG(i-1)+'" class="old" alt=""><b>▶</b>':'')+'<img src="'+IP_IMG(i)+'" class="new" alt=""></div><h3>'+IP_STAGES[i][1]+'</h3><p>イッポが進化した！</p><button class="cta">やったー！</button><button class="ghost" id="ipEvoSh" style="width:100%;margin-top:6px">📣 シェアする</button></div>';document.body.appendChild(ov);const cl=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),250)};ov.querySelector('button').onclick=cl;ov.querySelector('#ipEvoSh').onclick=()=>shareResult({kicker:'IPPO EVOLUTION',title:'一歩の育毛日記',big:IP_STAGES[i][1],sub:'イッポが進化した！',av:me.avatar},'アツマルの育毛日記で、イッポが「'+IP_STAGES[i][1]+'」に進化した！\n👇いっしょに育てよう\n'+appLink());ov.onclick=e=>{if(e.target===ov)cl()}}ipSaveLocal();ipCloudSave()}
+function ipEvolve(i){bump('ippoStage',i,'max');ipFx.celebrate=2.6;sfx.win();hap([20,40,30]);{const w=document.querySelector('.ip-cvw')||document.querySelector('#ipCv')&&document.querySelector('#ipCv').parentElement;if(w){const b=document.createElement('div');b.className='ip-evob';b.innerHTML='<small>✨ 進化 ✨</small><b>'+IP_STAGES[i][1]+'</b>';w.appendChild(b);setTimeout(()=>b.remove(),2600)}toastAct('✨ イッポが「'+IP_STAGES[i][1]+'」に進化！','シェア',()=>shareResult({kicker:'IPPO EVOLUTION',title:'一歩の育毛日記',big:IP_STAGES[i][1],sub:'イッポが進化した！',av:me.avatar},'アツマルの育毛日記で、イッポが「'+IP_STAGES[i][1]+'」に進化した！\n👇いっしょに育てよう\n'+appLink()))}ipSaveLocal();ipCloudSave();return;{const ov=document.createElement('div');ov.className='ip-evo';ov.innerHTML='<div class="ip-evo-c"><small>EVOLUTION</small><div class="ip-evo-r">'+(i>0?'<img src="'+IP_IMG(i-1)+'" class="old" alt=""><b>▶</b>':'')+'<img src="'+IP_IMG(i)+'" class="new" alt=""></div><h3>'+IP_STAGES[i][1]+'</h3><p>イッポが進化した！</p><button class="cta">やったー！</button><button class="ghost" id="ipEvoSh" style="width:100%;margin-top:6px">📣 シェアする</button></div>';document.body.appendChild(ov);const cl=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),250)};ov.querySelector('button').onclick=cl;setTimeout(()=>{const x=ov.querySelector('#ipEvoSh');if(x&&!x.id.startsWith('_'))tgNudge('ipEvoSh')},0);ov.querySelector('#ipEvoSh').onclick=()=>shareResult({kicker:'IPPO EVOLUTION',title:'一歩の育毛日記',big:IP_STAGES[i][1],sub:'イッポが進化した！',av:me.avatar},'アツマルの育毛日記で、イッポが「'+IP_STAGES[i][1]+'」に進化した！\n👇いっしょに育てよう\n'+appLink());ov.onclick=e=>{if(e.target===ov)cl()}}ipSaveLocal();ipCloudSave()}
 function ipAfford(){document.querySelectorAll('#ipPanel [data-cost]').forEach(b=>b.classList.toggle('cant',IP.money<+b.dataset.cost))}
 function ipBuy(cost){if(IP.money<cost){toast('おかねが足りないよ');blip(200,.15,.04,'sawtooth');return false}IP.money-=cost;blip(880,.08,.05,'triangle');setTimeout(()=>blip(1320,.1,.04,'triangle'),70);return true}
 let ipQty=1,ipLookCur=null;
@@ -7146,7 +7150,7 @@ async function brEnd(win,tie){if(BR.over)return;BR.over=true;if(BR.train){const 
   if(win){bump('brWin');confetti(160);sfx.win&&sfx.win();acClaim('win')}bump('brKill',me_.kills||0);
     try{await subScore('br',+(ST.brWin||0))}catch(e){}
   setTimeout(()=>{if(!BR)return;const b=$('brGame');if(!b)return;b.insertAdjacentHTML('beforeend','<div class="br-end'+(win?' win':'')+'"><div class="br-end-c"><small>'+(BR.team?'チームバトル':BR.mode==='showdown'?'ショーダウン':'ビッグアイランド')+' ・ '+BR.M.th.n+'</small><b>'+(BR.team?(tie?'🤝 引き分け':win?'🏆 チームの勝利！':'😢 チームの負け'):win?'🏆 ビクトリー！':place+' 位')+'</b>'+(BR.team?'<span>'+BR.score[me_.team]+' - '+BR.score[1-me_.team]+'</span>':'')+'<span>撃破 '+(me_.kills||0)+(BR.team?'':' ・ '+(win?'最後のひとり！':'おしい！'))+'</span><div class="br-tr">'+icI('trophy','m')+' '+(AF.d>=0?'+':'')+AF.d+'</div><div class="br-qd" style="background:rgba(90,140,255,.25)">🎫 バトルパス +'+AF.xp+' EXP'+(AF.fw?' ・ 今日の初勝利ボーナス 🪙+'+AF.fw:'')+'</div><div class="br-coin">'+icI('coin','s')+' +'+coin+' コイン</div>'+AF.done.map(D=>'<div class="br-qd">📜 '+D[1]+(D[2]?' ×'+D[2]:'')+' 達成'+(D[3]?' 🪙+'+D[3]:'')+'</div>').join('')+'<div class="bz-btns col"><button class="cta" id="brAgain">もう一回</button><button class="ghost" id="brBack">ロビーへ</button><button class="ghost" id="brShare">📣 結果をシェア</button>'+(!win&&!BR.team?'<button class="ghost" id="brSpec">観戦する</button>':'')+'</div></div></div>');
-    if(BR.p&&BR.p.duel){$('brAgain').textContent='ビジネスの星へもどる';$('brAgain').onclick=()=>{brLeave();stageClose();goBiz()};$('brBack').onclick=()=>{brLeave();stageClose();goBiz()}}else $('brAgain').onclick=()=>{const m=BR.rule?'event':BR.team?'team':BR.mode;const pc=BRP&&BRP.code,ph=BRP&&BRP.isHost;brLeave();if(pc){brPartyOpen(pc,ph)}else brMatch(m)};if(BRP){$('brAgain').textContent='パーティーにもどる'}$('brBack').onclick=()=>{const du=BR&&BR.p&&BR.p.duel;brLeave();if(du){stageClose();goBiz()}else brLobby()};{const bs=$('brShare');if(bs)bs.onclick=()=>shareResult({kicker:'BATTLE STAR',title:'バトル星の結果',big:win?'🏆 優勝！':place+'位',sub:(BR_CH[me_.ch]||{n:''}).n+' ・ 撃破 '+(me_.kills||0),av:me.avatar},'アツマルのバトル星で'+(win?'優勝した！🏆':place+'位だった！')+'（撃破'+(me_.kills||0)+'）\nいっしょに遊ぼう👇\n'+appLink())}const sp=$('brSpec');if(sp)sp.onclick=()=>{document.querySelector('.br-end').remove();BR.spec=true;brMsg('👀 観戦中',1500)}},win?1200:600)}
+    if(BR.p&&BR.p.duel){$('brAgain').textContent='ビジネスの星へもどる';$('brAgain').onclick=()=>{brLeave();stageClose();goBiz()};$('brBack').onclick=()=>{brLeave();stageClose();goBiz()}}else $('brAgain').onclick=()=>{const m=BR.rule?'event':BR.team?'team':BR.mode;const pc=BRP&&BRP.code,ph=BRP&&BRP.isHost;brLeave();if(pc){brPartyOpen(pc,ph)}else brMatch(m)};if(BRP){$('brAgain').textContent='パーティーにもどる'}$('brBack').onclick=()=>{const du=BR&&BR.p&&BR.p.duel;brLeave();if(du){stageClose();goBiz()}else brLobby()};setTimeout(()=>tgNudge('brShare'),0);{const bs=$('brShare');if(bs)bs.onclick=()=>shareResult({kicker:'BATTLE STAR',title:'バトル星の結果',big:win?'🏆 優勝！':place+'位',sub:(BR_CH[me_.ch]||{n:''}).n+' ・ 撃破 '+(me_.kills||0),av:me.avatar},'アツマルのバトル星で'+(win?'優勝した！🏆':place+'位だった！')+'（撃破'+(me_.kills||0)+'）\nいっしょに遊ぼう👇\n'+appLink())}const sp=$('brSpec');if(sp)sp.onclick=()=>{document.querySelector('.br-end').remove();BR.spec=true;brMsg('👀 観戦中',1500)}},win?1200:600)}
 
 /* ================= 実績バッジ ================= */
 const BADGES=[
@@ -7691,7 +7695,7 @@ function dqRender(){if(!D)return;const b=SB(),g=D.g;
   if(D.phase==='end'){const arr=g.players.map(p=>({...p,s:g.scores[p.id]||0})).sort((a,b)=>b.s-a.s);const r=arr.findIndex(x=>x.id===me.id)+1;
     b.innerHTML='<div class="win">'+(r===1?'優勝！':r+'位')+'</div><div class="center subt">おつかれさま！</div>'+arr.map((x,i)=>'<div class="rk'+(i===0?' first':'')+(me&&x.id===me.id?' mine':'')+'" style="animation-delay:'+(i*.1)+'s"><div class="m">'+(i+1)+'</div><div class="a">'+avH(x.avatar,'',x.id)+'</div><div class="n">'+esc(x.name)+(x.id===me.id?' <small style="color:var(--cyan)">きみ</small>':'')+'</div><div class="p">'+x.s+'</div></div>').join('')+
       '<div class="btns">'+(dqHost()?'<button class="cta" id="dqAgain">もう一回</button>':'<div class="note">ホストの「もう一回」を待っています</div>')+'<button class="ghost" id="dqShare">結果をシェア</button></div>';if(r===1){confetti(90);acClaim('win')}
-    if(dqHost())$('dqAgain').onclick=()=>dsend({t:'lobby'});$('dqShare').onclick=()=>shareResult({kicker:'ATERO! RESULT',title:'アテロ！の結果',big:(r===1?'優勝！':r+'位'),sub:'お絵かきクイズ',av:me.avatar},'アツマルのアテロ！で'+(r===1?'優勝！':r+'位')+'\nいっしょに描こう\n'+appLink('dq',D.code))}}
+    if(dqHost())$('dqAgain').onclick=()=>dsend({t:'lobby'});setTimeout(()=>tgNudge('dqShare'),0);$('dqShare').onclick=()=>shareResult({kicker:'ATERO! RESULT',title:'アテロ！の結果',big:(r===1?'優勝！':r+'位'),sub:'お絵かきクイズ',av:me.avatar},'アツマルのアテロ！で'+(r===1?'優勝！':r+'位')+'\nいっしょに描こう\n'+appLink('dq',D.code))}}
 
 /* ================= トベ！イッポ ================= */
 let J=null;
@@ -7768,7 +7772,7 @@ async function jumpOver(){if(!J||J.over)return;J.over=true;J.run=true;blip(220,.
   const ov=$('jpOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">GAME OVER</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">ベスト更新！</div>':'<div class="jp-s">ベスト '+Math.max(prev,score)+'</div>')+'<div class="jp-rank" id="jpRk">…</div><div class="jp-btns"><button class="cta" id="jpAgain">もう一回</button><button class="ghost" id="jpShare" style="margin-top:0">シェア</button></div>';
   if(isBest)confetti(80);$('jpBest').textContent=Math.max(prev,score);
   if(score>=100)bzRpc('biz_jump_reward',{p_score:score}).then(r=>{const el=$('jpRk');if(!r||!el)return;el.insertAdjacentHTML('beforebegin','<div class="jp-s">'+(r.ok?'💰 ビジネスの星のお金 +'+yen(r.amount)+'（今日あと'+r.left+'回）':esc(r.msg))+'</div>')});
-  $('jpAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';jumpStart()};$('jpShare').onclick=e=>{e.stopPropagation();shareResult({kicker:'TOBE! IPPO',title:'トベ！イッポで',big:score+'点',sub:'きみはこえられる？',av:me.avatar},'トベ！イッポで '+score+'点！\nきみはこえられる？\n'+appLink())};
+  $('jpAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';jumpStart()};setTimeout(()=>tgNudge('jpShare'),0);$('jpShare').onclick=e=>{e.stopPropagation();shareResult({kicker:'TOBE! IPPO',title:'トベ！イッポで',big:score+'点',sub:'きみはこえられる？',av:me.avatar},'トベ！イッポで '+score+'点！\nきみはこえられる？\n'+appLink())};
   try{await subScore('jump',score);const{data}=await sb.rpc('game_ranking',{g:'jump'});const el=$('jpRk');if(el&&data)el.textContent='せかい '+(data.rank||'–')+'位 / '+data.total+'人'}catch(e){const el=$('jpRk');if(el)el.textContent=''}}
 
 /* ================= 広場チャット ================= */
@@ -8045,7 +8049,16 @@ function imgSave(blob,name,txt){document.querySelectorAll('.img-ov').forEach(e=>
   const sh=ov.querySelector('.im-sh');if(sh)sh.onclick=async()=>{try{await navigator.share({files:[file],text:txt||''})}catch(e){}};
   const close=()=>{ov.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)};
   ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('.im-top').onclick=close;ov.querySelector('.im-x').onclick=close}
-function shareResult(o,txt){dialog('結果をシェア','画像つきでシェアすると、見た人がそのまま遊びに来られるよ',[{label:'画像でシェア',fn:()=>shareCardImage(o,txt)},{label:'LINEで送る',fn:()=>{mis('share');openURL('https://line.me/R/share?text='+encodeURIComponent(txt))}},{label:'テキストでシェア',fn:()=>shareText(txt)}])}
+/* ツナガル（SNS）にワンタップで投稿 */
+const TG_LOGO='<svg viewBox="0 0 40 40" width="34" height="34" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#1d1830" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg>';
+async function tgPost(o,txt){try{const body=String(txt||'').replace(/https?:\/\/\S+/g,'').replace(/👇/g,'').replace(/\n{2,}/g,'\n').trim().slice(0,400);
+  const card={t:String(o.title||'アツマル').replace(/(の結果|で|に)$/,'').slice(0,24),r:(String(o.big||'')+(o.sub?' ・ '+o.sub:'')).replace(/\n/g,' ').slice(0,90),c:o.color&&/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#b8402e'};
+  const r=await sb.rpc('tg_post_from_app',{p_body:body,p_card:card});if(r.error){toast(String(r.error.message||'').replace(/^.*?:\s*/,'').slice(0,40)||'投稿できなかった');return false}
+  hap&&hap(12);toastAct('ツナガルに投稿しました','見る',()=>{try{window.open(r.data.url,'_blank','noopener')}catch(e){}});try{amTrack('tg_post')}catch(e){}return true}catch(e){toast('投稿できなかった');return false}}
+function tgNudge(id){const b=$(id);if(!b||b.dataset.tg||!b.onclick)return;b.dataset.tg='1';const cap={};window.TG_CAP=cap;try{b.onclick({stopPropagation(){},preventDefault(){}})}catch(e){}window.TG_CAP=null;if(!cap.o)return;
+  const t=document.createElement('button');t.className='tg-1tap';t.innerHTML=TG_LOGO+'<span><b>ツナガルに投稿する</b><small>ボタンひとつで、この結果をみんなに見せよう</small></span>';b.insertAdjacentElement('afterend',t);
+  t.onclick=async e=>{e.stopPropagation();if(t.disabled)return;t.disabled=true;const bb=t.querySelector('b');bb.textContent='投稿しています…';const ok=await tgPost(cap.o,cap.txt);if(ok){bb.textContent='ツナガルに投稿しました';t.classList.add('done')}else{bb.textContent='ツナガルに投稿する';t.disabled=false}}}
+function shareResult(o,txt){if(window.TG_CAP){window.TG_CAP.o=o;window.TG_CAP.txt=txt;return}dialog('結果をシェア','画像つきでシェアすると、見た人がそのまま遊びに来られるよ',[{label:'ツナガルに投稿（ワンタップ）',fn:()=>tgPost(o,txt)},{label:'画像でシェア',fn:()=>shareCardImage(o,txt)},{label:'LINEで送る',fn:()=>{mis('share');openURL('https://line.me/R/share?text='+encodeURIComponent(txt))}},{label:'テキストでシェア',fn:()=>shareText(txt)}])}
 
 
 /* ===== v131：今日のおすすめゲーム・週間ランキング・フレンド/招待ボーナス ===== */
@@ -8356,7 +8369,7 @@ async function arcOver(){if(!AR||AR.over)return;AR.over=true;instNudgeGame();con
   const ov=$('arOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">GAME OVER</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">ベスト更新！</div>':'<div class="jp-s">ベスト '+Math.max(prev,score)+'</div>')+'<div class="jp-rank" id="arRk">…</div><div class="jp-btns"><button class="cta" id="arAgain">もう一回</button><button class="ghost" id="arShare" style="margin-top:0">シェア</button></div>';
   if(isBest)confetti(80);$('arBest').textContent=Math.max(prev,score);
   $('arAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';arcStart()};
-  $('arShare').onclick=e=>{e.stopPropagation();shareResult({kicker:d.kick,title:d.name+'で',big:score+(d.unit||'点'),sub:'きみはこえられる？',av:me.avatar},d.name+'で '+score+(d.unit||'点')+'！\nきみはこえられる？\n'+appLink())};
+  setTimeout(()=>tgNudge('arShare'),0);$('arShare').onclick=e=>{e.stopPropagation();shareResult({kicker:d.kick,title:d.name+'で',big:score+(d.unit||'点'),sub:'きみはこえられる？',av:me.avatar},d.name+'で '+score+(d.unit||'点')+'！\nきみはこえられる？\n'+appLink())};
   try{if(!isStandalone()&&!localStorage.getItem('am_inst_nudge')){localStorage.setItem('am_inst_nudge','1');setTimeout(()=>toastAct('アプリにすると、次からワンタップで遊べるよ','入れる',installApp),1800)}}catch(e){}
   try{await subScore(id,score);const{data}=await sb.rpc('game_ranking',{g:id});const el=$('arRk');if(el&&data)el.textContent='せかい '+(data.rank||'–')+'位 / '+data.total+'人'}catch(e){const el=$('arRk');if(el)el.textContent=''}}
 function arcBg(c,W,H,a,b){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -9261,6 +9274,9 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'ゲームの結果を、ワンタップでツナガルに',items:[
+ ['🔗','ツナガルに投稿する','ハヤオセ！・アテロ！・ミヤブレ！・バトル星・ミニゲームなどの結果画面に「ツナガルに投稿する」ボタンができました。押すだけで結果がツナガルに投稿されます'],
+ ]},
  {date:'ツナガルの通知がアツマルにも届くように',items:[
  ['🔔','ツナガルのお知らせ','ツナガルで、いいね・スタンプ・コメント・フォロー・メッセージがあると、アツマルのお知らせにも届きます。タップでツナガルがひらきます'],
  ]},
@@ -9739,7 +9755,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'223',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'224',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10221,7 +10237,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=223" defer></script>
+<script src="v140.js?v=224" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
