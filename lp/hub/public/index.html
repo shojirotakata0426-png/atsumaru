@@ -103,6 +103,18 @@ h3:after{content:"";flex:1;height:1px;background:var(--line)}
 footer{position:relative;z-index:1;margin-top:56px;padding:30px 0 50px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--sub)}
 footer .go{margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}h1 .ln span{transform:none}.lead,.stats{opacity:1}.card{opacity:1;transform:none}#sky{display:none}}
+
+/* しぼりこみ・タグ */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -2px 16px;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:13px;font-weight:800;color:var(--sub);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.chips button.on{background:#fff;color:#14112a;border-color:#fff}
+.chips button:active{transform:scale(.95)}
+.card .tags{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.card .tags i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:999px;padding:2px 8px}
+.card.hide{display:none}
+.card.flt{animation:fltIn .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes fltIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -138,21 +150,22 @@ footer .go{margin-bottom:16px}
 
 <h3>NEW</h3>
 <div class="grid">
-  <a class="card feat" href="https://kokoiro.pages.dev/" style="--c:#ff7a6b"><span class="glare"></span><span class="ic" style="background:conic-gradient(#FF7A6B,#FFD23F,#5CCFB0,#4FA8F0,#A98BEB,#FF7A6B)"></span><span><b>ココロノイロ<span class="new">NEW</span></b><small>10の質問で、あなたの性格を12色であらわすお遊び診断。友だちと色を見せ合おう。</small></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card feat" href="https://ichiji.pages.dev/" style="--c:#e8dcc4"><span class="glare"></span><span class="ic" style="font-family:serif">字</span><span><b>ことしの一字<span class="new">NEW</span></b><small>8つの質問で、あなたの一年を漢字ひと文字に。年末のお遊び診断。</small></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="shindan" class="card feat" href="https://kokoiro.pages.dev/" style="--c:#ff7a6b"><span class="glare"></span><span class="ic" style="background:conic-gradient(#FF7A6B,#FFD23F,#5CCFB0,#4FA8F0,#A98BEB,#FF7A6B)"></span><span><b>ココロノイロ<span class="new">NEW</span></b><small>10の質問で、あなたの性格を12色であらわすお遊び診断。友だちと色を見せ合おう。</small><span class="tags"><i>診断</i><i>ひとりで</i><i>約2分</i></span></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="shindan season" class="card feat" href="https://ichiji.pages.dev/" style="--c:#e8dcc4"><span class="glare"></span><span class="ic" style="font-family:serif">字</span><span><b>ことしの一字<span class="new">NEW</span></b><small>10の質問で、あなたの一年を61の漢字からひと文字に。年末のお遊び診断。</small><span class="tags"><i>診断</i><i>年末</i><i>約2分</i></span></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
 </div>
 
 <h3>ALL SITES</h3>
-<div class="grid">
-  <a class="card" href="https://koi-e62.pages.dev/" style="--c:var(--p)"><span class="glare"></span><span class="ic">恋</span><b>恋のしるべ</b><small>質問に答えてわかる恋愛タイプ診断。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://zense-7mi.pages.dev/" style="--c:var(--v)"><span class="glare"></span><span class="ic">前</span><b>ウマレカワリ</b><small>あなたの前世はなんだった？ 前世診断。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://kentei.pages.dev/" style="--c:var(--b)"><span class="glare"></span><span class="ic">検</span><b>トモダチ検定</b><small>自分のことをどれだけ知ってる？ 友だちに出題。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://hayami.pages.dev/" style="--c:var(--o)"><span class="glare"></span><span class="ic">速</span><b>はんのうラボ</b><small>反応速度を測って、友だちと勝負。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://post-cwx.pages.dev/" style="--c:var(--y)"><span class="glare"></span><span class="ic">匿</span><b>ひみつポスト</b><small>名前を出さずに質問を受け取れる質問箱。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://yosegaki-epm.pages.dev/" style="--c:var(--m)"><span class="glare"></span><span class="ic">寄</span><b>よせがき色紙</b><small>みんなでメッセージを寄せ書きできる色紙。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://treedeco.pages.dev/" style="--c:#5fd18a"><span class="glare"></span><span class="ic">樹</span><b>ツリデコ</b><small>ツリーをかざって楽しむ、冬のあそびサイト。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://nonai.pages.dev/" style="--c:#ff8fd0"><span class="glare"></span><span class="ic">脳</span><b>アタマノナカ</b><small>頭の中をのぞいてみる、お遊び診断。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
-  <a class="card" href="https://matome-2f7.pages.dev/" style="--c:#8a7dff"><span class="glare"></span><span class="ic">遊</span><b>アツマルのあそびば</b><small>みんなのひろばや、これまでのサイトのまとめ。</small><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+<div class="chips" role="tablist" aria-label="しぼりこみ"><button class="on" data-f="all">すべて</button><button data-f="shindan">診断</button><button data-f="friends">友だちと</button><button data-f="game">ゲーム</button><button data-f="season">季節</button></div>
+<div class="grid" id="all">
+  <a data-cat="shindan" class="card" href="https://koi-e62.pages.dev/" style="--c:var(--p)"><span class="glare"></span><span class="ic">恋</span><b>恋のしるべ</b><small>質問に答えてわかる恋愛タイプ診断。</small><span class="tags"><i>診断</i><i>恋愛</i><i>約2分</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="shindan" class="card" href="https://zense-7mi.pages.dev/" style="--c:var(--v)"><span class="glare"></span><span class="ic">前</span><b>ウマレカワリ</b><small>あなたの前世はなんだった？ 前世診断。</small><span class="tags"><i>診断</i><i>約1分</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="friends" class="card" href="https://kentei.pages.dev/" style="--c:var(--b)"><span class="glare"></span><span class="ic">検</span><b>トモダチ検定</b><small>自分のことをどれだけ知ってる？ 友だちに出題。</small><span class="tags"><i>友だちと</i><i>出題</i><i>約3分</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="game friends" class="card" href="https://hayami.pages.dev/" style="--c:var(--o)"><span class="glare"></span><span class="ic">速</span><b>はんのうラボ</b><small>反応速度を測って、友だちと勝負。</small><span class="tags"><i>ゲーム</i><i>勝負</i><i>約1分</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="friends" class="card" href="https://post-cwx.pages.dev/" style="--c:var(--y)"><span class="glare"></span><span class="ic">匿</span><b>ひみつポスト</b><small>名前を出さずに質問を受け取れる質問箱。</small><span class="tags"><i>友だちと</i><i>質問箱</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="friends" class="card" href="https://yosegaki-epm.pages.dev/" style="--c:var(--m)"><span class="glare"></span><span class="ic">寄</span><b>よせがき色紙</b><small>みんなでメッセージを寄せ書きできる色紙。</small><span class="tags"><i>友だちと</i><i>寄せ書き</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="season game" class="card" href="https://treedeco.pages.dev/" style="--c:#5fd18a"><span class="glare"></span><span class="ic">樹</span><b>ツリデコ</b><small>ツリーをかざって楽しむ、冬のあそびサイト。</small><span class="tags"><i>冬</i><i>かざる</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="shindan" class="card" href="https://nonai.pages.dev/" style="--c:#ff8fd0"><span class="glare"></span><span class="ic">脳</span><b>アタマノナカ</b><small>頭の中をのぞいてみる、お遊び診断。</small><span class="tags"><i>診断</i><i>約1分</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
+  <a data-cat="more" class="card" href="https://matome-2f7.pages.dev/" style="--c:#8a7dff"><span class="glare"></span><span class="ic">遊</span><b>アツマルのあそびば</b><small>みんなのひろばや、これまでのサイトのまとめ。</small><span class="tags"><i>まとめ</i></span><span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>
 </div>
 </div>
 
@@ -205,6 +218,13 @@ footer .go{margin-bottom:16px}
     var t0=null; function step(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/900); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
     setTimeout(function(){requestAnimationFrame(step)},700);
   });
+  // しぼりこみ
+  var chips=document.querySelectorAll(".chips button"), all=document.querySelectorAll("#all .card");
+  chips.forEach(function(b){ b.addEventListener("click",function(){
+    chips.forEach(function(x){x.classList.toggle("on",x===b)});
+    var f=b.dataset.f, n=0;
+    all.forEach(function(c){ var ok=f==="all"||(" "+(c.dataset.cat||"")+" ").indexOf(" "+f+" ")>=0; c.classList.toggle("hide",!ok); c.classList.remove("flt"); if(ok){ c.classList.add("in"); void c.offsetWidth; c.style.animationDelay=(n++*0.05)+"s"; c.classList.add("flt"); } });
+  }); });
 })();
 </script>
 </body>
