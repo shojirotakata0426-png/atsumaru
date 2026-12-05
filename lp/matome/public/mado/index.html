@@ -50,6 +50,10 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:none;line-hei
 .stg>*{animation:vin .55s cubic-bezier(.2,1,.3,1) both}
 .stg>*:nth-child(2){animation-delay:.05s}.stg>*:nth-child(3){animation-delay:.1s}.stg>*:nth-child(4){animation-delay:.15s}.stg>*:nth-child(5){animation-delay:.2s}.stg>*:nth-child(6){animation-delay:.25s}.stg>*:nth-child(n+7){animation-delay:.3s}
 /* シェアシート */
+.svk{margin:16px 0 4px;padding:16px;border-radius:20px;border:1.5px dashed var(--line,rgba(0,0,0,.18));background:var(--card,rgba(255,255,255,.6));text-align:left}
+.svk-t{margin:0 0 6px;font-weight:900;font-size:16px}.svk-l{display:block;font-size:12.5px;font-weight:700;margin:0 0 8px;opacity:.8}
+.svk-s{display:block;font-size:11px;opacity:.6;margin:6px 0 10px}.svk .btn+.btn{margin-top:10px}.svk .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.svk-list{max-height:50vh;overflow:auto;display:grid;gap:8px}.svk-list a{display:block;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.1);color:inherit;text-decoration:none}.svk-list span{display:block;font-size:11px;opacity:.6}.svk-list b{display:block;font-size:14px;margin-top:2px}
 .sh-ov{position:fixed;inset:0;z-index:80;background:rgba(10,10,20,0);transition:background .3s;display:flex;align-items:flex-end;justify-content:center}
 .sh-ov.on{background:rgba(10,10,20,.5)}
 .sh-box{width:100%;max-width:520px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,1,.3,1)}
@@ -291,7 +295,7 @@ function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_
 addEventListener('offline',()=>toast('通信が切れています'));addEventListener('online',()=>toast('通信がもどりました'));
 const IC={line:'<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke-width="2.6"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',more:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'};
 /* シェアシート：text と url、画像を作る関数（任意） */
-function shareSheet({title,sub,text,url,image,hub}){const ov=document.createElement('div');ov.className='sh-ov';
+function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,sub,text,url,image,hub}=o;const ov=document.createElement('div');ov.className='sh-ov';
   ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">'+esc(title||'シェアする')+'</p><p class="sh-s">'+esc(sub||'リンクを送ると、友だちもすぐ参加できるよ')+'</p><div class="sh-grid"><button class="ln" data-k="line"><i>'+IC.line+'</i>LINE</button><button class="xx" data-k="x"><i>'+IC.x+'</i>X</button>'+(image?'<button data-k="img"><i>'+IC.img+'</i>画像</button>':'')+(hub?'<button class="hb" data-k="hub"><i>'+IC.hub+'</i>ひろば</button>':'')+'<button data-k="more"><i>'+IC.more+'</i>そのほか</button></div><div class="sh-url"><span>'+esc(url.replace(/^https?:\/\//,''))+'</span><button data-k="copy">コピー</button></div></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
   ov.onclick=e=>{if(e.target===ov)close()};const full=text+'\n'+url;
@@ -331,6 +335,37 @@ function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0
 function rng(seed){let s=seed>>>0||1;return()=>{s=Math.imul(s^s>>>15,s|1);s^=s+Math.imul(s^s>>>7,s|61);return((s^s>>>14)>>>0)/4294967296}}
 function friendlyErr(e){const m=String(e&&e.message||e);if(m.includes('Anonymous'))return 'Supabaseの「Anonymous sign-ins」をONにしてね';if(m.includes('function')||m.includes('relation'))return 'setup_sites.sql を実行してね';if(m.includes('slow'))return 'ちょっと時間をおいてね';if(m.includes('ng'))return 'つかえない言葉がふくまれています';if(m.includes('Failed to fetch')||m.includes('NetworkError'))return '通信できませんでした。電波のいい場所でもう一度';return 'うまくいきませんでした'}
 
+
+/* ---- 結果の保存：名前入り画像と、これまでの結果 ---- */
+function svkKey(){return 'svk_'+(siteKey()||'site')}
+function svkClean(t){return String(t||'').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').trim().slice(0,80)}
+function svkAttach(id){const b=$(id);if(!b||!b.onclick||b.dataset.svk)return;b.dataset.svk='1';const cap={};window.SVK_CAP=cap;try{b.onclick({preventDefault(){},stopPropagation(){}})}catch(e){}window.SVK_CAP=null;const o=cap.o;if(!o||!o.image)return;
+  const line=svkClean(o.text),u=o.url||location.href,H=ls.get(svkKey(),[]),isNew=!H.some(x=>x.u===u);
+  const H2=[{t:line,u:u,d:Date.now()}].concat(H.filter(x=>x.u!==u)).slice(0,30);ls.set(svkKey(),H2);
+  let cnt=ls.get(svkKey()+'_n',0);if(isNew){cnt++;ls.set(svkKey()+'_n',cnt)}
+  const box=document.createElement('div');box.className='svk';
+  box.innerHTML='<p class="svk-t">結果を保存する</p><label class="svk-l" for="svkN">名前を入れると、画像に入るよ（入れなくてもOK）</label><input class="inp svk-in" id="svkN" maxlength="10" autocomplete="off" placeholder="例：あだ名でもOK"><small class="svk-s">名前は画像に入るだけで、どこにも送信されません</small><button class="btn svk-go">'+IC.img+'名前入りの画像で保存</button><button class="btn sub svk-h">これまでの結果（'+H2.length+'）</button>';
+  try{box.querySelector('#svkN').value=localStorage.getItem('lp_nm')||''}catch(e){}
+  const host=b.parentElement&&b.parentElement!==document.body?b.parentElement:b;host.insertAdjacentElement('afterend',box);
+  box.querySelector('.svk-go').onclick=async()=>{hap();let nm=box.querySelector('#svkN').value.replace(/[\r\n]/g,'').trim().slice(0,10);try{localStorage.setItem('lp_nm',nm)}catch(e){}
+    toast('画像をつくっています…');try{const bl=await svkImg(o,nm,cnt);await imgSheet(bl,null,(o.text||'')+'\n'+u);amTrack('svk_img')}catch(e){console.error(e);toast('画像をつくれませんでした')}};
+  box.querySelector('.svk-h').onclick=()=>{hap();svkHist()}}
+async function svkImg(o,nm,cnt){const blob=await o.image();const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(blob)});
+  const W=im.width,k=W/1080,top=Math.round(190*k),bot=Math.round(130*k),H=im.height+top+bot;const [c,g]=cv(W,H);
+  const cs=getComputedStyle(document.body),acc=(cs.getPropertyValue('--acc')||'').trim()||'#ff6a3d',F=cs.fontFamily||'sans-serif';
+  g.fillStyle='#faf8f4';g.fillRect(0,0,W,H);g.fillStyle=acc;g.fillRect(0,0,W,Math.round(10*k));
+  const no=('000'+(hash((nm||'')+(o.url||''))%9999)).slice(-4),d=new Date(),ds=d.getFullYear()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2);
+  g.fillStyle='#8b8580';g.font='700 '+Math.round(26*k)+'px '+F;g.textAlign='left';g.fillText('No.'+no,Math.round(56*k),Math.round(66*k));g.textAlign='right';g.fillText(ds,W-Math.round(56*k),Math.round(66*k));
+  g.textAlign='left';g.fillStyle='#24211f';g.font='900 '+Math.round(52*k)+'px '+F;fitText(g,(nm?nm+' の ':'わたしの ')+siteName()+' の結果',Math.round(56*k),Math.round(145*k),W-Math.round(112*k));
+  g.drawImage(im,0,top);
+  g.fillStyle='#24211f';g.font='800 '+Math.round(30*k)+'px '+F;g.textAlign='left';fitText(g,(nm||'わたし')+'の '+Math.max(1,cnt)+'回目の結果',Math.round(56*k),top+im.height+Math.round(72*k),W*0.55);
+  g.textAlign='right';g.fillStyle='#8b8580';g.font='700 '+Math.round(24*k)+'px '+F;g.fillText('#'+siteName(),W-Math.round(56*k),top+im.height+Math.round(72*k));
+  return toBlob(c)}
+function svkHist(){const H=ls.get(svkKey(),[]);const ov=document.createElement('div');ov.className='sh-ov';
+  const f=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)};
+  ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">これまでの結果</p><p class="sh-s">この端末に保存されています（最大30件）</p><div class="svk-list">'+(H.length?H.map(x=>'<a href="'+esc(x.u)+'"><span>'+esc(f(x.d))+'</span><b>'+esc(x.t||'結果')+'</b></a>').join(''):'<p class="svk-s">まだありません</p>')+'</div>'+(H.length?'<button class="btn sub svk-clr" style="margin-top:10px">記録をぜんぶ消す</button>':'')+'<button class="btn sub svk-x" style="margin-top:8px">とじる</button></div>';
+  document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
+  ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('.svk-x').onclick=close;const cl=ov.querySelector('.svk-clr');if(cl)cl.onclick=()=>{ls.set(svkKey(),[]);close();toast('記録を消しました');document.querySelectorAll('.svk-h').forEach(b=>b.textContent='これまでの結果（0）')}}
 /* ---- アクセス解析（回数だけ）とアツマルへの案内 ---- */
 const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_track',{p_site:siteKey()||'site',p_name:n}).then(()=>{},()=>{})}catch(e){}}
 if(siteKey()!=='admin')setTimeout(()=>amTrack(new URLSearchParams(location.search).toString()?'view_link':'view_top'),1500);
@@ -513,7 +548,7 @@ function result(n,m,d,fresh){show('vRes');const S=soul(n,m,d);const j=S.job;cons
     '<div style="margin-top:14px"><button class="btn sub" id="rAgain">べつの名前で診断する</button></div>'+atsumaruCard('mado_result','前世の仲間と、今世で遊ぼう')+footer()+'</div>';
   if(fresh){confetti(60,['#e9c46a','#fff3cf','#b48cff','#ffffff']);hap([15,40,15])}
   const sh=()=>shareSheet({title:'結果をシェア',sub:'このリンクから友だちが診断すると、ふたりの前世の関係がわかるよ',text:'わたしの前世は「'+S.era+'の'+j[0]+'」、生まれ変わったら「'+S.ani[1]+'」でした🌙\nあなたとの前世の関係、見てみて👇',url:link({f:n,s:S.seed,a:S.ani[0],j:S.era+'の'+j[0]}),image:()=>img(n,S)});
-  $('rShare').onclick=sh;$('rShare2').onclick=sh;$('rAgain').onclick=()=>home()}
+  setTimeout(()=>svkAttach('rShare'),0);$('rShare').onclick=sh;$('rShare2').onclick=sh;$('rAgain').onclick=()=>home()}
 /* ---- 画像 ---- */
 function svgImg(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function img(n,S){try{await document.fonts.load('800 40px "Shippori Mincho B1"')}catch(e){}const[c,g]=cv(1080,1350);

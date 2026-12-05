@@ -293,7 +293,7 @@ async function result(r,again){const q=P.q,box=$('playBox');const lv=lvOf(r.scor
     '<div class="card mk-cta"><b>こんどは、きみの番</b><p>じぶんの検定をつくって、友だちの「わかってる度」をはかろう</p><button class="btn" id="rMake">じぶんの検定をつくる</button></div>'+
     '<div class="sec">答えあわせ</div><div class="card rv">'+q.questions.map((qq,i)=>{const ok=r.picks&&r.picks[i]===r.keys[i];return '<div class="rv-i"><span class="m '+(ok?'o':'x')+'">'+(ok?'○':'×')+'</span><div><b>'+esc(qq.q)+'</b><span>正解：<em>'+esc(qq.c[r.keys[i]])+'</em>'+(ok?'':' ／ あなた：'+esc(qq.c[r.picks?r.picks[i]:0]||'—'))+'</span></div></div>'}).join('')+'</div>'+
     '<div class="sec">ランキング</div><div class="card rk" id="rkBox"><div class="spin"></div></div>'+atsumaruCard('kentei_result')+footer()+'</div>';
-  if(!again){if(pass)confetti(100);hap([20,40,20])}
+  if(!again){if(pass)confetti(100);hap([20,40,20])}setTimeout(()=>svkAttach('rShare'),0);
   $('rShare').onclick=()=>shareSheet({title:'結果をシェア',text:'「'+q.title+'」で '+r.score+'/'+r.total+'問正解！【'+lv[1]+'】\nきみは何問わかる？👇 #トモダチ検定',url:link({q:P.code}),image:()=>shareImg({title:q.title,big:r.score+'/'+r.total,sub:lv[1]+' ・ '+r.rank+'位',stamp:pass?'合格':'残念',name:r.name})});
   $('rMake').onclick=()=>{history.pushState(null,'','./');create()};loadRank()}
 async function loadRank(){const el=$('rkBox');try{const{data}=await sb.rpc('wk_ranking',{p_code:P.code});const rows=Array.isArray(data)?data:[];

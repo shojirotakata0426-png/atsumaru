@@ -238,7 +238,7 @@ function result(code,sc,name,fresh){show('vRes');const t=TY[code];const from=ls.
     '<div class="sec">相性</div><div class="match">'+[[bm,'最高の相性'],[gm,'いい相性'],[hm,'すれちがい注意']].map(m=>'<button class="card" data-k="'+m[0]+'"><small>'+m[1]+'</small><div class="mc">'+charSVG(m[0],G)+'</div><b>'+esc(chName(m[0]))+'</b><span>'+esc(TY[m[0]][1])+'</span></button>').join('')+'</div>'+
     '<div style="margin-top:18px;display:grid;gap:10px"><button class="btn sub" id="rAgain">もう一度診断する</button></div>'+atsumaruCard('koi_result','診断のあとは、友だちと遊ぼう')+footer()+'</div>';
     bindG('rg',draw);v.querySelectorAll('.pv-i').forEach(b=>b.onclick=()=>{hap(8);b.classList.toggle('open');const e=b.querySelector('em');if(e)e.textContent=b.classList.contains('open')?'🔓':'🔒'});v.querySelectorAll('.match button').forEach(b=>b.onclick=()=>preview(b.dataset.k));
-    $('rShare').onclick=()=>shareSheet({title:'結果をシェア',sub:'このリンクから友だちが診断すると、ふたりの相性がわかるよ',text:'わたしの恋愛タイプは「'+t[1]+'」（'+chName(code)+'）でした💗\nわたしとの相性、診断してみて👇',url:link({t:code,n:name}),image:()=>img(code,name,sc)});
+    setTimeout(()=>svkAttach('rShare'),0);$('rShare').onclick=()=>shareSheet({title:'結果をシェア',sub:'このリンクから友だちが診断すると、ふたりの相性がわかるよ',text:'わたしの恋愛タイプは「'+t[1]+'」（'+chName(code)+'）でした💗\nわたしとの相性、診断してみて👇',url:link({t:code,n:name}),image:()=>img(code,name,sc)});
     $('rAgain').onclick=()=>{A=[];qi=0;ask()}};
   draw();if(fresh){confetti(70,['#ff6f91','#ffc94d','#c86fff','#ff9671','#fff']);hap([15,40,15])}}
 /* ---- 画像 ---- */

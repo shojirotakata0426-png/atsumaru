@@ -142,7 +142,7 @@ function result(n,m,d,fresh){show('vRes');const S=soul(n,m,d);const j=S.job;cons
     '<div style="margin-top:14px"><button class="btn sub" id="rAgain">べつの名前で診断する</button></div>'+atsumaruCard('mado_result','前世の仲間と、今世で遊ぼう')+footer()+'</div>';
   if(fresh){confetti(60,['#e9c46a','#fff3cf','#b48cff','#ffffff']);hap([15,40,15])}
   const sh=()=>shareSheet({title:'結果をシェア',sub:'このリンクから友だちが診断すると、ふたりの前世の関係がわかるよ',text:'わたしの前世は「'+S.era+'の'+j[0]+'」、生まれ変わったら「'+S.ani[1]+'」でした🌙\nあなたとの前世の関係、見てみて👇',url:link({f:n,s:S.seed,a:S.ani[0],j:S.era+'の'+j[0]}),image:()=>img(n,S)});
-  $('rShare').onclick=sh;$('rShare2').onclick=sh;$('rAgain').onclick=()=>home()}
+  setTimeout(()=>svkAttach('rShare'),0);$('rShare').onclick=sh;$('rShare2').onclick=sh;$('rAgain').onclick=()=>home()}
 /* ---- 画像 ---- */
 function svgImg(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function img(n,S){try{await document.fonts.load('800 40px "Shippori Mincho B1"')}catch(e){}const[c,g]=cv(1080,1350);

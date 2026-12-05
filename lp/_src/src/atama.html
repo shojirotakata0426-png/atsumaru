@@ -202,7 +202,7 @@ async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れ�
       (deep?'<div class="card deepc"><small>心のいちばん奥にあるのは…</small><div><span class="k" style="background:'+BRAINC+';color:'+kcol(deep.ch)+'">'+esc(deep.ch)+'</span><p><b>'+esc(kinfo(deep.ch)[1])+'</b>'+esc(kinfo(deep.ch)[2])+'</p></div></div>':'')+
       '<div style="margin-top:14px"><button class="btn" id="sh">シェアする</button></div><div class="sec">頭の中の内訳 <small>まんなかに近いほど本音</small></div><div class="card leg">'+legend(list,pc)+'</div>'+
       '<p class="note2">'+(day?'今日のアタマは毎日かわるよ。また明日のぞいてみてね':'同じ名前なら、いつでも同じ結果になるよ。たまにレアな脳が出ることも')+'</p>';
-    $('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした🧠':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした🧠')+'\nあなたの頭の中ものぞいてみて👇',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},day?1400:1700)}
+    setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした🧠':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした🧠')+'\nあなたの頭の中ものぞいてみて👇',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},day?1400:1700)}
 /* ---- ふたり ---- */
 async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりの名前を入れてね');return}hap(15);addHist(a);addHist(b);await fonts();
   $('out').innerHTML='<div class="two" style="margin-top:14px"><div class="card"><canvas id="cA"></canvas><b>'+esc(a)+'</b></div><div class="card"><canvas id="cB"></canvas><b>'+esc(b)+'</b></div></div><div id="cmpBox"><div class="spin"></div></div>';
@@ -210,7 +210,7 @@ async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a
     let ov=0;Object.keys(ma).forEach(k=>{if(mb[k])ov+=Math.min(ma[k],mb[k])});const shared=Object.keys(ma).filter(k=>mb[k]);
     const pct=Math.max(12,Math.min(99,Math.round(ov*100*1.6+20+(hash([a,b].sort().join('|'))%12))));const msg=pct>=80?['頭の中がそっくり','言わなくても通じ合える、まるで双子みたいなふたり']:pct>=60?['かなり気が合う','考えていることが重なる場面が多いふたり']:pct>=40?['いいバランス','ちがうところが、おたがいの刺激になるふたり']:['正反対で面白い','頭の中はまったくちがう。だからこそ、話すと発見がいっぱい'];
     $('cmpBox').innerHTML='<div class="card cmp" style="margin-top:12px"><small class="muted" style="font-size:11px;letter-spacing:.3em">SYNC RATE</small><div class="pct">'+pct+'<span>%</span></div><h3>'+msg[0]+'</h3><p>'+msg[1]+'</p>'+(shared.length?'<div class="share-k">'+shared.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div><p style="margin-top:8px;font-size:12px">ふたりとも頭の中にある漢字</p>':'<p style="margin-top:10px;font-size:12px">共通の漢字はありませんでした</p>')+'</div><div style="margin-top:14px"><button class="btn" id="sh2">シェアする</button></div>';
-    $('sh2').onclick=()=>shareSheet({title:'シェアする',text:a+' と '+b+' のアタマのシンクロ率は '+pct+'%でした🧠\nあなたもくらべてみて👇',url:link({a,b}),image:()=>shareImg2(a,b,pct,msg[0])});hap([10,30,10])},500)}
+    setTimeout(()=>svkAttach('sh2'),0);$('sh2').onclick=()=>shareSheet({title:'シェアする',text:a+' と '+b+' のアタマのシンクロ率は '+pct+'%でした🧠\nあなたもくらべてみて👇',url:link({a,b}),image:()=>shareImg2(a,b,pct,msg[0])});hap([10,30,10])},500)}
 /* ---- 画像 ---- */
 async function shareImg(n,day,list,pc){await fonts();const[c,g]=cv(1080,1350);g.fillStyle='#f6f3ec';g.fillRect(0,0,1080,1350);g.fillStyle='#e3dccd';for(let y=0;y<1350;y+=18)for(let x=0;x<1080;x+=18){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
   const m=document.createElement('canvas');renderMap(m,n,day,860);g.drawImage(m,110,170);

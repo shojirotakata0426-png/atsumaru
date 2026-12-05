@@ -192,7 +192,7 @@ async function finishClassic(avg,res,fouls){stat();const prev=ME_.best;ME_.plays
     atsumaruCard('hayami_result','反射神経をいかすなら、早押しクイズ')+footer()+'</div>';
   if(isNew||avg<260){confetti(70,['#39ff9c','#4fb6ff','#ff4f9a','#ffd84a'])}hap([15,40,15]);
   $('rCh').onclick=()=>makeCh(avg);$('rAg').onclick=()=>classic();$('rHm').onclick=()=>{history.replaceState(null,'','./');home()};
-  let rank=null,total=null;$('rSh').onclick=()=>shareSheet({title:'結果をシェア',sub:'友だちも反射神経をはかってみよう',text:'反応速度 '+avg+'ms【'+T[2]+T[1]+'】反射神経年齢は'+age+'歳でした⚡\nあなたは何ms？👇',url:link({}),image:()=>shot({big:avg+'ms',title:T[2]+' '+T[1],sub:'反射神経年齢 '+age+'歳'+(rank?' ・ 全国'+rank+'位':''),mode:'反応テスト'})});
+  let rank=null,total=null;setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',sub:'友だちも反射神経をはかってみよう',text:'反応速度 '+avg+'ms【'+T[2]+T[1]+'】反射神経年齢は'+age+'歳でした⚡\nあなたは何ms？👇',url:link({}),image:()=>shot({big:avg+'ms',title:T[2]+' '+T[1],sub:'反射神経年齢 '+age+'歳'+(rank?' ・ 全国'+rank+'位':''),mode:'反応テスト'})});
   try{await ensureAuth();const{data}=await sb.rpc('rx_submit',{p_name:myName()||'ななし',p_ms:avg});if(data&&data.ok){rank=data.rank;total=data.total;$('kRank').textContent=data.rank+'位';$('kPct').textContent=Math.max(1,Math.round(data.rank/data.total*100))+'%'}}catch(e){}}
 async function finishDaily(score,avg,miss,fal,R){stat();tick();badge('daily');save();const v=$('vRes');show('vRes');
   v.innerHTML='<div class="stg"><div class="res"><small>今日のお題「'+esc(R.name)+'」</small><div class="ms">'+score+'<span>pt</span></div><div class="tt"><i>📅</i>'+(score<350?'お題マスター':score<500?'なかなかの集中力':'もう一回いける！')+'</div></div>'+
@@ -200,14 +200,14 @@ async function finishDaily(score,avg,miss,fal,R){stat();tick();badge('daily');sa
     '<p class="muted center" style="font-size:12px;margin-top:10px">スコア＝平均反応＋見のがし×250＋ひっかかり×300（小さいほど上位）</p><div class="kpi" style="grid-template-columns:1fr"><div><b id="kRank">—</b><span>今日の順位</span></div></div>'+
     '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_daily')+footer()+'</div>';
   hap([15,40,15]);if(score<400)confetti(60);$('rAg').onclick=()=>daily();$('rHm').onclick=()=>home();
-  $('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'今日のお題「'+R.name+'」で '+score+'pt でした📅\n明日にはお題が変わるよ。挑戦してみて👇',url:link({}),image:()=>shot({big:score+'pt',title:'今日のお題「'+R.name+'」',sub:today(),mode:'今日のお題'})});
+  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'今日のお題「'+R.name+'」で '+score+'pt でした📅\n明日にはお題が変わるよ。挑戦してみて👇',url:link({}),image:()=>shot({big:score+'pt',title:'今日のお題「'+R.name+'」',sub:today(),mode:'今日のお題'})});
   try{await ensureAuth();const{data}=await sb.rpc('rx_daily_submit',{p_name:myName()||'ななし',p_ms:score});if(data&&data.ok)$('kRank').textContent=data.rank+'位 / '+data.total+'人'}catch(e){}}
 function finishSniper(total,times,misses){stat();badge('hidden');const best=ls.get('rx_snipe',0);const isNew=!best||total<best;if(isNew)ls.set('rx_snipe',total);const v=$('vRes');show('vRes');const sec=(total/1000).toFixed(2);
   v.innerHTML='<div class="stg"><div class="res">'+(isNew&&best?'<span class="new">自己ベスト!</span>':'')+'<small>隠しモード：スナイパー</small><div class="ms">'+sec+'<span>秒</span></div><div class="tt"><i>🎯</i>'+(total<6000?'伝説のスナイパー':total<8000?'凄腕ガンマン':total<10000?'見習いハンター':'練習あるのみ')+'</div></div>'+
     '<div class="kpi"><div><b>'+Math.round(times.reduce((a,b)=>a+b,0)/times.length)+'ms</b><span>1発あたり</span></div><div><b>'+misses+'</b><span>はずれ</span></div><div><b>'+((ls.get('rx_snipe',total))/1000).toFixed(2)+'</b><span>ベスト(秒)</span></div></div>'+
     '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_sniper')+footer()+'</div>';
   hap([15,40,15]);$('rAg').onclick=()=>sniper();$('rHm').onclick=()=>home();
-  $('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'隠しモード「スナイパー」で '+sec+'秒🎯\n隠しモード、出せるかな？👇',url:link({}),image:()=>shot({big:sec+'秒',title:'🎯 隠しモード：スナイパー',sub:'10発を撃ちぬいたタイム',mode:'隠しモード'})})}
+  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'隠しモード「スナイパー」で '+sec+'秒🎯\n隠しモード、出せるかな？👇',url:link({}),image:()=>shot({big:sec+'秒',title:'🎯 隠しモード：スナイパー',sub:'10発を撃ちぬいたタイム',mode:'隠しモード'})})}
 /* ---- 挑戦状 ---- */
 async function makeCh(ms){try{await ensureAuth();const seed=1+Math.floor(Math.random()*2e9);const{data:code,error}=await sb.rpc('rx_ch_create',{p_name:myName()||'ななし',p_ms:ms,p_seed:seed});if(error)throw error;
   shareSheet({title:'挑戦状を送る',sub:'友だちは、あなたと同じタイミングで勝負します',text:'【挑戦状】反応速度 '+ms+'ms。わたしに勝てる？⚔️👇',url:link({c:code}),image:()=>shot({big:ms+'ms',title:'⚔️ 挑戦状',sub:esc(myName())+' に勝てる？',mode:'挑戦状'})})}catch(e){toast(friendlyErr(e))}}
@@ -226,7 +226,7 @@ async function chPage(code){show('vCh');const v=$('vCh');v.innerHTML='<div class
       '<div class="sec">この挑戦状のランキング</div><div class="card">'+(r&&Array.isArray(r.plays)?[{name:d.name+'（出題者）',ms:d.ms}].concat(r.plays).sort((a,b)=>a.ms-b.ms).map((x,i)=>'<div class="rk-i'+(x.me?' me':'')+'"><span class="n">'+(i+1)+'</span><b>'+esc(x.name)+'</b><span>'+x.ms+'<small>ms</small></span></div>').join(''):'')+'</div>'+atsumaruCard('hayami_vs')+footer()+'</div>';
     if(win)confetti(110,['#39ff9c','#ff4f9a','#ffd84a','#4fb6ff']);hap([20,40,20]);
     $('vBack').onclick=()=>makeCh(avg);$('vRe').onclick=()=>chPage(code);
-    $('vSh').onclick=()=>shareSheet({title:'結果をシェア',text:(win?d.name+'さんの挑戦状に勝利！':d.name+'さんの挑戦状に敗北…')+'（'+avg+'ms vs '+d.ms+'ms）⚔️\nあなたも挑戦してみて👇',url:link({c:code}),image:()=>shot({big:avg+' vs '+d.ms,title:win?'🎉 挑戦状に勝利！':'😭 挑戦状に敗北…',sub:esc(n)+' vs '+esc(d.name),mode:'対決'})})})}}
+    setTimeout(()=>svkAttach('vSh'),0);$('vSh').onclick=()=>shareSheet({title:'結果をシェア',text:(win?d.name+'さんの挑戦状に勝利！':d.name+'さんの挑戦状に敗北…')+'（'+avg+'ms vs '+d.ms+'ms）⚔️\nあなたも挑戦してみて👇',url:link({c:code}),image:()=>shot({big:avg+' vs '+d.ms,title:win?'🎉 挑戦状に勝利！':'😭 挑戦状に敗北…',sub:esc(n)+' vs '+esc(d.name),mode:'対決'})})})}}
 /* ---- シェア画像 ---- */
 async function shot({big,title,sub,mode}){try{await document.fonts.load('400 80px "Dela Gothic One"');await document.fonts.load('900 40px "Zen Maru Gothic"')}catch(e){}const[c,g]=cv(1080,1350);
   const bg=g.createRadialGradient(540,300,0,540,500,1100);bg.addColorStop(0,'#1d2a5a');bg.addColorStop(1,'#0d1020');g.fillStyle=bg;g.fillRect(0,0,1080,1350);

@@ -157,6 +157,12 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nmrow input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.75);color:inherit}
 .nmrow small{display:block;font-size:11px;opacity:.65;margin-top:6px}
 .nmrow .imgbtn{margin-top:10px;width:100%}
+.hs-ov{position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.45);display:flex;align-items:flex-end;justify-content:center;animation:hsf .25s ease}
+.hs-box{width:100%;max-width:520px;max-height:80vh;overflow:auto;background:#fffdf9;color:#2b2724;border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:hsu .3s ease}
+.hs-box b{display:block;font-size:17px}.hs-box small{display:block;font-size:11.5px;opacity:.6;margin:4px 0 12px}
+.hs-list{display:grid;gap:8px;margin-bottom:12px}.hs-list a{display:block;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.05);color:inherit;text-decoration:none;font-weight:700;font-size:14px}.hs-list span{display:block;font-size:11px;font-weight:500;opacity:.55}
+@keyframes hsf{from{opacity:0}}@keyframes hsu{from{transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){.hs-ov,.hs-box{animation:none}}
 </style>
 </head>
 <body>
@@ -211,6 +217,7 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
     <input id="nm" maxlength="10" placeholder="例：あだ名でもOK（入れなくてもOK）" autocomplete="off">
     <small>名前は画像に入るだけで、どこにも送信されません</small>
     <button class="btn btn-main imgbtn" id="save">名前入りの画像を作る</button>
+    <button class="btn btn-ghost imgbtn" id="hsb" type="button">これまでの結果</button>
   </div>
   <div id="cmp"></div>
   <div class="amshare">
@@ -442,6 +449,7 @@ var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v
 function text(r,m){ return m ? "わたしのココロノイロは「"+r.n+"」でした。あなたは何色？くらべてみよう" : "性格を100色であらわす診断、やってみて！"; }
 function openResult(id,m){
   var r=C[id]; if(!r) return; rid=id; mine=m;
+  if(m) hsAdd(r.n+"（"+r.s+"）", SITE+"?vs="+id);
   $("rhead").textContent = m ? "あなたのココロノイロは" : "ある人のココロノイロは";
   var chip=$("chip"); chip.style.background="linear-gradient(135deg,"+r.h+","+r.g+")";
   chip.classList.toggle("dark", lum(r.h)>0.72);
@@ -473,6 +481,14 @@ function copy(s){
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){toast("コピーしました")},fb); else fb();
 }
 
+var HSK="hs_kokoiro";
+function hsGet(){try{return JSON.parse(localStorage.getItem(HSK)||"[]")}catch(e){return []}}
+function hsAdd(t,u){var H=hsGet().filter(function(x){return x.u!==u});H.unshift({t:t,u:u,d:Date.now()});H=H.slice(0,30);try{localStorage.setItem(HSK,JSON.stringify(H))}catch(e){} var b=document.getElementById("hsb"); if(b) b.textContent="これまでの結果（"+H.length+"）";}
+function hsOpen(){var H=hsGet(),ov=document.createElement("div");ov.className="hs-ov";
+  var f=function(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)};
+  var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  ov.innerHTML='<div class="hs-box"><b>これまでの結果</b><small>この端末に保存されています（最大30件）</small><div class="hs-list">'+(H.length?H.map(function(x){return '<a href="'+e(x.u)+'"><span>'+f(x.d)+'</span>'+e(x.t)+'</a>'}).join(""):'<p>まだありません</p>')+'</div><button class="btn btn-ghost" id="hsx">とじる</button></div>';
+  document.body.appendChild(ov);ov.onclick=function(ev){if(ev.target===ov||ev.target.id==="hsx")ov.remove()};}
 function wrapText(x, s, maxW, lh, X, Y, maxLines){
   var line="", lines=[];
   for (var i=0;i<s.length;i++){ var t=line+s[i]; if (x.measureText(t).width>maxW && line){ lines.push(line); line=s[i]; } else line=t; }
@@ -542,6 +558,7 @@ function saveImg(){
 }
 function begin(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname)}catch(e){} show("quiz"); renderQ(); }
 $("start").addEventListener("click",begin);
+$("hsb").addEventListener("click",hsOpen);(function(){var n=hsGet().length;if(n)$("hsb").textContent="これまでの結果（"+n+"）";})();
 $("save").addEventListener("click",saveImg);
 try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 $("again").addEventListener("click",begin);
