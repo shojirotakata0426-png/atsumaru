@@ -128,6 +128,28 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 .kw i{font-style:normal;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 18%,#fff);border:1px solid color-mix(in srgb,var(--k) 45%,#fff)}
 .pair .pen{display:block;font-size:11.5px;opacity:.7;font-weight:500}
 .wheel{grid-template-columns:repeat(10,1fr)!important;gap:5px!important}.wheel button{border:1px solid rgba(0,0,0,.1)}
+
+/* アツマルでシェア・友だちとくらべる */
+.amshare{margin-top:18px;padding:18px;border-radius:18px;background:#1d1a2e;color:#fff;text-align:center}
+.amshare small{display:block;font-size:11px;letter-spacing:.14em;font-weight:800;color:#ffb02e}
+.amshare h3{font-size:17px;font-weight:900;margin:4px 0 12px}
+.amshare .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amshare a{display:block;padding:13px 6px;border-radius:12px;font-weight:900;font-size:14px;text-decoration:none;transition:transform .15s}
+.amshare a:active{transform:scale(.96)}
+.amshare .p{background:linear-gradient(135deg,#ffb02e,#ff7a45);color:#1d1a2e}
+.amshare .f{background:#fff;color:#1d1a2e}
+.amshare p{font-size:11.5px;opacity:.65;margin-top:10px}
+.vsb{margin:18px auto 16px;max-width:340px;padding:12px 16px;border-radius:14px;border:1.5px dashed currentColor;font-weight:800;font-size:14px;text-align:center;animation:vsIn .6s cubic-bezier(.16,1,.3,1) both}
+.vsb b{font-size:20px;padding:0 2px}
+@keyframes vsIn{from{opacity:0;transform:translateY(8px)}}
+.cmp{margin-top:18px;padding:18px;border-radius:18px;border:1.5px solid currentColor;text-align:center}
+.cmp h3{font-size:15px;font-weight:900;margin-bottom:12px}
+.cmp .two{display:flex;align-items:center;justify-content:center;gap:14px}
+.cmp .two div{display:grid;place-items:center;gap:4px;font-size:12px;font-weight:700}
+.cmp .two i{font-style:normal;display:grid;place-items:center;width:74px;height:74px;border-radius:18px;font-size:40px;font-weight:900}
+.cmp .x{font-size:22px;font-weight:900;opacity:.5}
+.cmp p{margin-top:12px;font-weight:800;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){.vsb{animation:none}}
 </style>
 </head>
 <body>
@@ -177,6 +199,13 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
   </div>
   <button class="btn btn-ghost copy" id="copy">結果のリンクをコピー</button>
 
+  <div id="cmp"></div>
+  <div class="amshare">
+    <small>ATSUMARU</small>
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="row"><a class="p" id="amP" href="#">広場に投稿</a><a class="f" id="amF" href="#">フレンドに送る</a></div>
+    <p>アツマルが開いて、投稿する前に確認できます</p>
+  </div>
   <div class="friend">
     <h3>友だちは何色だろう？</h3>
     <p>色をならべると、グループのバランスが見えてきます。</p>
@@ -394,7 +423,8 @@ function score(a){
 }
 var NOISE = 600;
 function finish(){ var id=score(ans); show("mixing"); setTimeout(function(){ openResult(id,true); }, reduce?200:1400); }
-function text(r,m){ return m ? "わたしのココロノイロは「"+r.n+"」でした。あなたは何色？" : "性格を100色であらわす診断、やってみて！"; }
+var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v&&C[v]?v:null})();
+function text(r,m){ return m ? "わたしのココロノイロは「"+r.n+"」でした。あなたは何色？くらべてみよう" : "性格を100色であらわす診断、やってみて！"; }
 function openResult(id,m){
   var r=C[id]; if(!r) return; rid=id; mine=m;
   $("rhead").textContent = m ? "あなたのココロノイロは" : "ある人のココロノイロは";
@@ -406,9 +436,15 @@ function openResult(id,m){
   $("ren").textContent=r.en; $("rorigin").textContent=r.o; $("rlk").textContent=r.lk;
   $("rkw").innerHTML=r.kw.split("・").map(function(w){return '<i style="--k:'+r.h+'">'+w+'</i>'}).join("");
   setBlobs(r.h, r.g, p.h);
-  var url = m ? SITE+"?c="+id : SITE, t = text(r,m);
+  var url = m ? SITE+"?vs="+id : SITE, t = text(r,m);
   $("sx").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent("ココロノイロ,性格の色診断");
   $("sl").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t);
+  var am="https://atsumaru-7sn.pages.dev/?lpshare=1&t="+encodeURIComponent("ココロノイロ")+"&r="+encodeURIComponent(r.n+"（"+r.s+"）")+"&u="+encodeURIComponent(SITE+"?vs="+id)+"&c="+encodeURIComponent(r.h);
+  $("amP").href=am; $("amF").href=am+"&to=friends";
+  var cm=$("cmp");
+  if (m && VS){ var v=C[VS], pr=pairOf(id), msg = VS===id ? "おそろい！ふたりとも同じ色" : (pr===VS||pairOf(VS)===id) ? "補色どうし。おたがいを引き立てる、最高のペア" : (r.f.some(function(t){return v.f.indexOf(t)>=0}) ? "似ているところがあるふたり。話が合いそう" : "ちがう色のふたり。だからこそ、いいチームになれる");
+    cm.innerHTML='<div class="cmp"><h3>友だちとくらべると</h3><div class="two"><div><i style="background:'+r.h+'"></i>あなた<br>'+r.n+'</div><span class="x">×</span><div><i style="background:'+v.h+'"></i>友だち<br>'+v.n+'</div></div><p>'+msg+'</p></div>'; }
+  else cm.innerHTML="";
   var w=""; ORDER.forEach(function(k){ w+='<button data-k="'+k+'" class="'+(k===id?"me":"")+'" style="background:'+C[k].h+'" aria-label="'+C[k].n+'"></button>'; });
   $("wheel").innerHTML=w;
   $("again").textContent = m ? "もう一度診断する" : "自分もやってみる";
@@ -424,10 +460,11 @@ function copy(s){
 function begin(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname)}catch(e){} show("quiz"); renderQ(); }
 $("start").addEventListener("click",begin);
 $("again").addEventListener("click",begin);
-$("copy").addEventListener("click",function(){ copy(mine ? text(C[rid],true)+" "+SITE+"?c="+rid : text(null,false)+" "+SITE); });
+$("copy").addEventListener("click",function(){ copy(mine ? text(C[rid],true)+" "+SITE+"?vs="+rid : text(null,false)+" "+SITE); });
 $("invite").addEventListener("click",function(){ var t=text(null,false); if(navigator.share) navigator.share({title:"ココロノイロ",text:t,url:SITE}).catch(function(){}); else copy(t+" "+SITE); });
 $("wheel").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var r=C[b.getAttribute("data-k")]; toast(r.n+"（"+r.h+"）｜"+r.s); });
 
+if (VS){ var st=$("start"); if(st) st.insertAdjacentHTML("beforebegin",'<div class="vsb">友だちのココロノイロは<br><b style="color:'+C[VS].h+'">●</b> '+C[VS].n+'。あなたは何色？</div>'); }
 var q=new URLSearchParams(location.search).get("c");
 if (q && C[q]) openResult(q,false);
 })();

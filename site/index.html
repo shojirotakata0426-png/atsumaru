@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v219',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v220',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2553,6 +2553,34 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-plaza{display:flex;align-items:center;gap:13px;width:100%;padding:14px;border-radius:22px;background:linear-gradient(135deg,rgba(255,176,46,.16),rgba(255,94,142,.12));border:1px solid rgba(255,176,46,.28);color:inherit;text-align:left;font:inherit;margin-bottom:12px}
 .pn-plaza img{width:54px;height:54px;object-fit:contain;flex:none}
 .pn-plaza .tx{flex:1;min-width:0}.pn-plaza b{display:block;font-size:16.5px;font-weight:900}.pn-plaza .tx span{font-size:12.5px;font-weight:700;opacity:.8}
+
+/* 誘導サイトの結果カード（広場・DM） */
+.lpc{display:block;min-width:200px;max-width:260px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,176,46,.16),rgba(255,94,142,.14));border:1px solid rgba(255,176,46,.4);color:inherit;text-decoration:none;transition:transform .15s}
+.lpc:active{transform:scale(.97)}
+.lpc small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#ffb02e}
+.lpc b{display:block;font-size:15px;font-weight:900;margin-top:2px;line-height:1.4}
+.lpc span{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#fff;color:#1d1a2e}
+.lpc svg{width:10px;height:10px}
+#lpsOv{position:fixed;inset:0;z-index:9999;background:rgba(5,6,15,.72);display:grid;place-items:end center;padding:16px;animation:lpsF .25s ease}
+@keyframes lpsF{from{opacity:0}}
+#lpsOv .box{width:min(440px,100%);max-height:86vh;overflow:auto;background:#141832;color:#f4f1ea;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0));animation:lpsU .4s cubic-bezier(.16,1,.3,1)}
+@keyframes lpsU{from{transform:translateY(40px);opacity:0}}
+#lpsOv h3{font-size:17px;font-weight:900;margin:0 0 4px}
+#lpsOv p.s{font-size:12.5px;opacity:.7;margin:0 0 14px}
+#lpsOv .pv{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+#lpsOv .pv i{width:44px;height:44px;border-radius:12px;flex:none;background:var(--c,#ffb02e)}
+#lpsOv .pv small{display:block;font-size:11px;font-weight:900;color:#ffb02e;letter-spacing:.06em}
+#lpsOv .pv b{display:block;font-size:15.5px;font-weight:900;line-height:1.4}
+#lpsOv .acts{display:grid;gap:10px;margin-top:16px}
+#lpsOv .acts button{font:inherit;font-weight:900;font-size:15px;padding:14px;border-radius:14px;border:0;cursor:pointer;transition:transform .15s}
+#lpsOv .acts button:active{transform:scale(.97)}
+#lpsOv .b1{background:linear-gradient(135deg,#ffb02e,#ff7a45);color:#1d1a2e}
+#lpsOv .b2{background:#fff;color:#1d1a2e}
+#lpsOv .b3{background:transparent;color:#f4f1ea;border:1px solid rgba(255,255,255,.18)!important}
+#lpsOv .fl{display:grid;gap:8px;margin-top:12px}
+#lpsOv .fl label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-weight:800;font-size:14px}
+#lpsOv .fl input{width:20px;height:20px;accent-color:#ff7a45}
+@media (prefers-reduced-motion:reduce){#lpsOv,#lpsOv .box{animation:none}}
 </style>
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -2943,7 +2971,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=219';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=220';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7837,7 +7865,10 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-function msgBody(t){const id=stParse(t);return id?'<span class="stw">'+stampSVG(id)+'</span>':esc(t)}
+const LP_HOSTS=['ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7'];
+function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
+function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
+function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
 let ACN={coins:0,stamps:[],skins:[],loaded:false};
 async function acLoad(){if(!me||!sb)return;try{const{data}=await sb.rpc('ac_me');if(data){ACN={...ACN,...data,loaded:true};acChip()}}catch(e){}}
 function acChip(){let c=$('acChip');const bell=$('bellBtn');if(!c&&bell){c=document.createElement('button');c.id='acChip';c.className='ac-chip';c.onclick=()=>{if(navGuard()||view==='warp')return;hap(5);acShop()};bell.parentNode.insertBefore(c,bell)}if(c){const to=ACN.coins||0,pb=c.querySelector('b'),from=pb?+(pb.textContent.replace(/\D/g,''))||0:null;c.innerHTML='<i class="ac-ic"></i><b>'+to+'</b>';if(from!=null&&to>from&&window.moCount){c._cu=1;c.classList.remove('gain');void c.offsetWidth;c.classList.add('gain');moCount(c.querySelector('b'),from,to,{done:()=>{c._cu=0}})}}const g=$('bzG');if(g)g.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>'}
@@ -9229,6 +9260,10 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'あそびサイトの結果を、広場やフレンドにシェアできるように',items:[
+ ['🔗','診断の結果をアツマルでシェア','「ことしの一字」「ココロノイロ」などのあそびサイトで出た結果を、ボタンひとつでアツマルの広場に投稿したり、フレンドに送ったりできるようになりました'],
+ ['🃏','広場とDMに結果カード','シェアされた結果はカードで表示され、「自分もやってみる」からすぐに同じ診断を遊べます'],
+ ]},
  {date:'12月のアップデート：地球戦争のお祝いに新しいイラスト',items:[
  ['🏰','お祝い画面のイラスト','地球戦争で施設が節目のレベルになったとき（城）、研究が終わったとき（フラスコ）、宣戦布告したとき（剣）、連合軍をつくった・入ったとき（旗）のお祝い画面に、新しいイラストが入りました。ぽんと出てくる動きつきです'],
  ]},
@@ -9695,7 +9730,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'219',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'220',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10177,7 +10212,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=219" defer></script>
+<script src="v140.js?v=220" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -10221,6 +10256,54 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 </style>
 <script>
 (function(){try{var K='am_restart1';if(localStorage.getItem(K))return;var o=document.getElementById('rsOv');if(!o)return;o.hidden=false;var done=function(){try{localStorage.setItem(K,'1')}catch(e){}o.classList.add('out');setTimeout(function(){o.remove()},750)};o.querySelector('.rs-ok').onclick=done;o.querySelector('.rs-go').addEventListener('click',function(){try{localStorage.setItem(K,'1')}catch(e){}})}catch(e){}})();
+</script>
+<script>
+// 誘導サイトの結果を、広場やフレンドにシェアする（?lpshare=1&t=サイト名&r=結果&u=URL&c=色&to=friends）
+(function(){try{
+  var P=new URLSearchParams(location.search);
+  if(P.get('lpshare')){
+    var d={t:(P.get('t')||'').slice(0,24),r:(P.get('r')||'').slice(0,90),u:(P.get('u')||'').slice(0,190),c:/^#[0-9a-fA-F]{6}$/.test(P.get('c')||'')?P.get('c'):'',to:P.get('to')||''};
+    try{sessionStorage.setItem('am_lpshare',JSON.stringify(d))}catch(e){}
+    try{['lpshare','t','r','u','c','to'].forEach(function(k){P.delete(k)});var q=P.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}
+  }
+  var raw=null;try{raw=sessionStorage.getItem('am_lpshare')}catch(e){}
+  if(!raw)return;var D=JSON.parse(raw);
+  var body='【'+D.t.replace(/[】\n]/g,'')+'】'+D.r.replace(/\n/g,' ')+'\n'+D.u;
+  if(!D.t||!D.r||typeof lpParse!=='function'||!lpParse(body)){try{sessionStorage.removeItem('am_lpshare')}catch(e){}return}
+  var tries=0;
+  function ready(){return typeof me!=='undefined'&&me&&typeof sb!=='undefined'&&sb}
+  function wait(){if(ready())return open();if(++tries<120)setTimeout(wait,500)}
+  function done(msg){try{sessionStorage.removeItem('am_lpshare')}catch(e){}var o=document.getElementById('lpsOv');if(o)o.remove();if(msg&&typeof toast==='function')toast(msg)}
+  function open(){
+    if(document.getElementById('lpsOv'))return;
+    var o=document.createElement('div');o.id='lpsOv';
+    o.innerHTML='<div class="box"><h3>結果をシェア</h3><p class="s">広場のみんなや、フレンドに見せよう</p>'+
+      '<div class="pv"><i style="--c:'+(D.c||'#ffb02e')+'"></i><div><small>'+esc(D.t)+'</small><b>'+esc(D.r)+'</b></div></div>'+
+      '<div class="acts"><button class="b1" id="lpsP">広場に投稿する</button><button class="b2" id="lpsF">フレンドに送る</button><button class="b3" id="lpsX">やめる</button></div><div id="lpsFL"></div></div>';
+    document.body.appendChild(o);
+    o.addEventListener('click',function(e){if(e.target===o)done()});
+    document.getElementById('lpsX').onclick=function(){done()};
+    document.getElementById('lpsP').onclick=async function(){this.disabled=true;
+      var r=await sb.from('chat_messages').insert({room:'plaza',body:body});
+      if(r.error){this.disabled=false;toast(String(r.error.message).includes('slow')?'ちょっと待ってから送ってね':'送れなかった…');return}
+      done('広場に投稿しました')};
+    document.getElementById('lpsF').onclick=async function(){
+      var box=document.getElementById('lpsFL');box.innerHTML='<p class="s" style="margin-top:12px">読みこみ中…</p>';
+      try{if((!FR||!FR.length)&&typeof loadFriends==='function')await loadFriends()}catch(e){}
+      var L=(typeof FR!=='undefined'&&FR)||[];
+      if(!L.length){box.innerHTML='<p class="s" style="margin-top:12px">まだフレンドがいません。「なかま」からフレンドを増やそう。</p>';return}
+      box.innerHTML='<div class="fl">'+L.map(function(f){return '<label><input type="checkbox" value="'+esc(f.id)+'">'+esc(f.name||f.handle||'フレンド')+'</label>'}).join('')+'</div><div class="acts"><button class="b1" id="lpsSend">えらんだフレンドに送る</button></div>';
+      document.getElementById('lpsSend').onclick=async function(){
+        var ids=[].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value});
+        if(!ids.length){toast('送る人をえらんでね');return}
+        this.disabled=true;var ok=0;
+        for(var i=0;i<ids.length;i++){var r=await sb.from('dms').insert({to_id:ids[i],body:body});if(!r.error)ok++}
+        done(ok?ok+'人に送りました':'送れなかった…')};
+    };
+    if(D.to==='friends')document.getElementById('lpsF').click();
+  }
+  wait();
+}catch(e){}})();
 </script>
 </body>
 </html>
