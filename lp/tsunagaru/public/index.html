@@ -282,6 +282,18 @@ a{color:inherit}
 .chips button small{display:block;font-size:10.5px;color:var(--sub)}
 .chips button.on{background:#f8e6de;border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
 .chips.tm button{font-size:13px}
+/* 新しい投稿のお知らせ・固定投稿・下書き */
+.newpill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;transform:translateX(-50%);border:0;border-radius:999px;padding:9px 18px;background:var(--ai);color:#fff;font:700 13.5px var(--got);letter-spacing:.04em;box-shadow:0 10px 24px -10px rgba(20,30,50,.55);animation:npIn .42s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer}
+.newpill::before{content:"";display:inline-block;width:7px;height:7px;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateY(1px) rotate(45deg);margin-right:8px}
+.newpill.out{animation:npOut .25s ease-in both}
+@keyframes npIn{from{opacity:0;transform:translate(-50%,-14px) scale(.92)}}
+@keyframes npOut{to{opacity:0;transform:translate(-50%,-10px) scale(.95)}}
+.pin-w{margin-top:6px}
+.pin-k{display:flex;align-items:center;gap:7px;margin:10px 18px -4px;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.pin-k i{display:block;width:12px;height:12px;border-radius:2px 50% 50% 50%;background:var(--gold);transform:rotate(45deg);opacity:.85}
+.pin-w .post{border-color:rgba(168,131,74,.45);animation:up .4s ease both}
+.draft-n{display:flex;align-items:center;gap:10px;margin:2px 0 6px;font-size:12.5px;color:var(--sub);animation:up .3s ease both}
+.draft-n button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 12px;font:600 12px var(--got);color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -351,7 +363,7 @@ document.querySelectorAll(".nav [data-go]").forEach(function(b){b.onclick=functi
   if(k==="new"){if(!needLogin())compose();return}
   if((k==="notifs"||k==="dm")&&needLogin())return;
   var h="#/"+(k==="home"?"":k);if(location.hash===h||(k==="home"&&(location.hash===""||location.hash==="#/"))){scrollTo({top:0,behavior:"smooth"});route();}else location.hash=h}});
-function route(){clearInterval(POLL);POLL=null;var h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);var k=h[0]||"home";CUR=k;scrollTo(0,0);
+function route(){clearInterval(POLL);POLL=null;var npl=document.querySelector(".newpill");if(npl)npl.remove();var h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);var k=h[0]||"home";CUR=k;scrollTo(0,0);
   var cb=document.querySelector(".cbar");if(cb)cb.remove();
   if(k==="home")return vHome();if(k==="search")return vSearch(h[1]||"");if(k==="notifs")return vNotifs();if(k==="dm")return h[1]?vThread(h[1]):vDms();
   if(k==="p")return vPost(+h[1]);if(k==="u")return vProfile(h[1]);if(k==="f")return vFollows(h[1],h[2]);if(k==="me"){return ME?vProfile(ME.id):(needLogin(),vHome())}
@@ -369,6 +381,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";
   loadFeed($("feed"),{mode:HMODE});
+  POLL=setInterval(newCheck,30000);
   rpc("tg_meet_list").then(function(L){var box=$("hmeet");if(!box)return;box.innerHTML='<div class="sec">これからの集合</div>'+(L.length?'<div class="mlist" id="mlist"></div>':'')+'<button class="mnew" id="mNew"><b>集合をかける</b><span>「21時からハヤオセやろう」みたいに、時間を決めてみんなを集めよう</span></button>';
     var ml=$("mlist");L.forEach(function(p){var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="ph"><a href="#/u/'+esc(p.user.id)+'">'+avatar(p.user,30)+'</a><a class="nm" href="#/p/'+p.id+'" style="text-decoration:none"><b>'+esc(p.user.name)+'</b><small>'+esc(p.body||"")+'</small></a></div>'+meetHtml(p.meet);ml.appendChild(c);bindMeet(p,c)});$("mNew").onclick=meetCompose}).catch(function(){});
   try{var S=await rpc("tg_suggest");var st=S.stats||{};
@@ -387,6 +400,11 @@ async function loadFeed(box,o,append){
     list.forEach(function(p){box.appendChild(postEl(p))});
     if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
   }catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>';err(e)}}
+/* 新しい投稿のお知らせ（ホーム・30秒ごと） */
+async function newCheck(){if(document.hidden||CUR!=="home"||HMODE==="hot")return;var fd=$("feed");if(!fd)return;var top=fd.querySelector(".post[data-id]");var tid=top?+top.dataset.id:0;
+  try{var l=await rpc("tg_feed",{p_mode:HMODE,p_user:null,p_before:null,p_lim:20});var n=l.filter(function(p){return p.id>tid&&!(p.mine)}).length;if(!n||CUR!=="home")return;
+    var pl=document.querySelector(".newpill");if(!pl){pl=document.createElement("button");pl.className="newpill";document.body.appendChild(pl);pl.onclick=function(){pl.classList.add("out");setTimeout(function(){pl.remove()},250);hap();scrollTo({top:0,behavior:"smooth"});if(HMODE==="hot"){HMODE="new";localStorage.setItem("tg_hm2","new");vHome()}else loadFeed($("feed"),{mode:HMODE})}}
+    pl.textContent="新しい投稿 "+(n>=20?"20+":n)+"件"}catch(e){}}
 function emptyFeed(m){return '<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">'+(m==="follow"?"フォローした人の投稿がここに出ます。<br>「さがす」で気になる人を見つけよう":m==="user"?"まだ投稿がありません":"まだ投稿がありません。<br>最初の投稿をしてみよう")+'</div>'}
 /* ---------- 集合（ツナガルだけの機能） ---------- */
 var GAMES=[["quiz","ハヤオセ！","早押しクイズ"],["wolf","ミヤブレ！","ワードウルフ"],["chain","ツナゲ！","しりとり"],["draw","アテロ！","お絵かき当て"],["battle","バトル星","バトル"],["free","なんでも","アツマルでなにか"]];
@@ -436,10 +454,12 @@ function cardHtml(c){var host="";try{host=new URL(c.u).host}catch(e){}return '<a
 async function like(p,d,on){var b=d.querySelector(".lk");p.liked=on;p.like_n=Math.max(0,(p.like_n||0)+(on?1:-1));b.classList.toggle("on",on);b.querySelector("span").textContent=p.like_n||"";
   try{var r=await rpc("tg_like",{p_id:p.id,p_on:on});p.like_n=r.like_n;b.querySelector("span").textContent=r.like_n||""}catch(e){err(e)}}
 function sharePost(p){var url=SELF+"#/p/"+p.id;var t=(p.user&&p.user.name||"")+"さんの投稿 ｜ ツナガル";if(navigator.share){navigator.share({title:t,url:url}).catch(function(){})}else{navigator.clipboard&&navigator.clipboard.writeText(url);toast("リンクをコピーしました")}}
+var PINID=null;
 function postMenu(p,d){var mine=p.mine,adm=ME&&ME.admin;
-  sheet('<div class="menu">'+(mine||adm?'<button class="dan" data-a="del">投稿を削除</button>':'')+(!mine?'<button data-a="rep">この投稿を通報</button><button data-a="user">'+esc(p.user.name)+'さんのページ</button>':'')+'<button data-a="link">リンクをコピー</button><button data-x>とじる</button></div>',function(ov,close){
+  sheet('<div class="menu">'+(mine?'<button data-a="pin">'+(PINID===p.id?'固定をはずす':'プロフィールに固定する')+'</button>':'')+(mine||adm?'<button class="dan" data-a="del">投稿を削除</button>':'')+(!mine?'<button data-a="rep">この投稿を通報</button><button data-a="user">'+esc(p.user.name)+'さんのページ</button>':'')+'<button data-a="link">リンクをコピー</button><button data-x>とじる</button></div>',function(ov,close){
     ov.querySelectorAll("[data-a]").forEach(function(b){b.onclick=async function(){var a=b.dataset.a;close();
       if(a==="del"){confirmSheet("この投稿を削除しますか？","削除する",async function(){try{await rpc("tg_post_delete",{p_id:p.id});d.remove();toast("削除しました");if(CUR==="p")history.back()}catch(e){err(e)}})}
+      else if(a==="pin"){var on=PINID!==p.id;try{await rpc("tg_pin",{p_post:on?p.id:null});PINID=on?p.id:null;hap([8,20,8]);toast(on?"プロフィールのいちばん上に固定しました":"固定をはずしました");if(CUR==="u"||CUR==="me")route()}catch(e){err(e)}}
       else if(a==="rep")report("post",p.id);else if(a==="user")location.hash="#/u/"+p.user.id;else{navigator.clipboard&&navigator.clipboard.writeText(SELF+"#/p/"+p.id);toast("リンクをコピーしました")}}})})}
 function report(kind,id){if(needLogin())return;var rs=["いやがらせ・悪口","個人情報（名前・学校・連絡先など）","性的な内容","スパム・宣伝","なりすまし","そのほか"];
   sheet('<h3>通報する</h3><p class="note" style="margin-top:0">理由をえらんでね。何人かから通報されると自動で見えなくなり、運営が確認します。</p><div class="menu">'+rs.map(function(r){return '<button data-r="'+esc(r)+'">'+esc(r)+'</button>'}).join("")+'<button data-x>やめる</button></div>',function(ov,close){
@@ -464,11 +484,12 @@ function compose(card,preset){if(needLogin())return;PICS=[];
   sheet('<div class="cp"><div style="display:flex;align-items:center;gap:10px">'+avatar(ME,36)+'<b style="flex:1">'+esc(ME.name)+'</b><button class="btn sm" id="cpGo" disabled>投稿</button></div><textarea id="cpT" maxlength="500" placeholder="いまどうしてる？ #タグ もつけられるよ"></textarea>'+(card&&card.u?cardHtml(card):'')+'<div class="pics" id="cpP"></div><div class="bar"><label class="ib" title="写真">'+I.img+'<input type="file" id="cpF" accept="image/*" multiple hidden></label><button class="btn sub sm" id="cpM" type="button">集合をかける</button><span class="cnt" id="cpC">写真4枚まで</span><span style="flex:1"></span><span class="cnt" id="cpN">0/500</span></div><p class="note">本名・学校名・住所・連絡先や、顔がはっきり分かる友だちの写真は載せないでね。<a href="#/rules" data-x>ルール</a></p></div>',function(ov,close){
     var ta=ov.querySelector("#cpT"),go=ov.querySelector("#cpGo"),f=ov.querySelector("#cpF");ov.querySelector("#cpM").onclick=function(){close();setTimeout(meetCompose,320)};
     var upd=function(){ov.querySelector("#cpN").textContent=ta.value.length+"/500";go.disabled=!(ta.value.trim()||PICS.length||(card&&card.u))};
-    if(preset){ta.value=preset;}ta.oninput=upd;setTimeout(function(){ta.focus();if(preset){var i=preset.indexOf("\n\n")+2;try{ta.setSelectionRange(i,i)}catch(e){}}},350);upd();
+    var DK="tg_draft",useDraft=!preset&&!(card&&card.u);if(useDraft){try{var dr=localStorage.getItem(DK);if(dr){ta.value=dr;var nt=document.createElement("div");nt.className="draft-n";nt.innerHTML='<span>下書きをもどしました</span><button type="button">消す</button>';ta.after(nt);nt.querySelector("button").onclick=function(){ta.value="";try{localStorage.removeItem(DK)}catch(e){}nt.remove();upd();ta.focus()}}}catch(e){}}
+    if(preset){ta.value=preset;}ta.oninput=function(){upd();if(useDraft){try{ta.value.trim()?localStorage.setItem(DK,ta.value):localStorage.removeItem(DK)}catch(e){}}};setTimeout(function(){ta.focus();if(preset){var i=preset.indexOf("\n\n")+2;try{ta.setSelectionRange(i,i)}catch(e){}}},350);upd();
     f.onchange=async function(){var fs=[].slice.call(f.files||[]).slice(0,4-PICS.length);f.value="";for(var i=0;i<fs.length;i++){try{var b=await shrink(fs[i]);PICS.push(b)}catch(e){toast("写真を読みこめませんでした")}}drawPics(ov);upd()};
     go.onclick=async function(){go.disabled=true;go.textContent="投稿中…";
       try{var paths=[];for(var i=0;i<PICS.length;i++)paths.push(await upload(PICS[i]));
-        var p=await rpc("tg_post_create",{p_body:ta.value,p_images:paths,p_card:card&&card.u?card:null});close();hap([10,30,10]);toast("投稿しました");
+        var p=await rpc("tg_post_create",{p_body:ta.value,p_images:paths,p_card:card&&card.u?card:null});if(useDraft){try{localStorage.removeItem(DK)}catch(e){}}close();hap([10,30,10]);toast("投稿しました");
         if(CUR==="home"&&HMODE==="new"){var fd=$("feed");if(fd){var e=fd.querySelector(".empty");if(e)e.remove();fd.prepend(postEl(p))}}else if(CUR==="home"){HMODE="new";localStorage.setItem("tg_hm2","new");vHome()}else location.hash="#/";
       }catch(e){err(e);go.disabled=false;go.textContent="投稿"}}})}
 function drawPics(ov){var box=ov.querySelector("#cpP");box.innerHTML=PICS.map(function(b,i){return '<div style="background-image:url('+URL.createObjectURL(b)+')"><button data-i="'+i+'">×</button></div>'}).join("");ov.querySelector("#cpC").textContent=PICS.length?PICS.length+"/4枚":"写真は4枚まで";
@@ -487,7 +508,8 @@ async function vProfile(id){setNav(ME&&id===ME.id?"":"");APP.innerHTML=topbar(""
       '<button class="btn '+(u.i_follow?"sub":"acc")+'" id="pfF">'+(u.i_follow?"フォロー中":(u.follows_me?"フォローバック":"フォロー"))+'</button><button class="btn sub" id="pfM">'+I.msg+'メッセージ</button><button class="btn sub sm" id="pfX">'+I.dots+'</button>';
     $("pfw").innerHTML='<div class="pf-band" style="--pc:'+esc(u.color)+'"></div><div class="pf">'+avatar(u,92)+'<h2>'+esc(u.name)+'</h2><div class="hd">'+(u.handle?"@"+esc(u.handle):"")+(u.follows_me&&!u.is_me?' ・ フォローされています':'')+'</div>'+(u.bio?'<p class="bio">'+richText(u.bio)+'</p>':'')+
       '<div class="nums"><button><b>'+u.posts+'</b>投稿</button><button onclick="location.hash=\'#/f/'+u.id+'/followers\'"><b>'+u.followers+'</b>フォロワー</button><button onclick="location.hash=\'#/f/'+u.id+'/following\'"><b>'+u.following+'</b>フォロー中</button></div><div class="btns">'+btns+'</div></div>'+
-      '<div class="vtab"><button class="on" data-v="grid">グリッド</button><button data-v="list">リスト</button></div><div id="pfp"></div>';
+      (u.pin&&!u.blocked?'<div class="pin-w"><div class="pin-k"><i></i>固定された投稿</div><div id="pfPin"></div></div>':'')+'<div class="vtab"><button class="on" data-v="grid">グリッド</button><button data-v="list">リスト</button></div><div id="pfp"></div>';
+    if(u.is_me)PINID=u.pin?u.pin.id:null;if(u.pin&&!u.blocked&&$("pfPin"))$("pfPin").appendChild(postEl(u.pin));
     var f=$("pfF");if(f)f.onclick=async function(){if(needLogin())return;hap();f.disabled=true;try{var r=await rpc("tg_follow",{p_uid:u.id,p_on:!u.i_follow});vProfile(id)}catch(e){err(e);f.disabled=false}};
     var m=$("pfM");if(m)m.onclick=function(){if(needLogin())return;location.hash="#/dm/"+u.id};
     var ub=$("pfUb");if(ub)ub.onclick=async function(){try{await rpc("tg_block",{p_uid:u.id,p_on:false});vProfile(id)}catch(e){err(e)}};

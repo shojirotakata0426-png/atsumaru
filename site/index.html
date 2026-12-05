@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v224',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v226',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2769,7 +2769,7 @@ function avH(a,cls,uid){const src=avSrc(a);return '<span class="av '+(cls||'')+(
 let toastT,toastQ=[],toastAt=0;function toast(m,ms){const t=$('toast');const now=Date.now();if(t.classList.contains('on')&&now-toastAt<700&&t.textContent!==m){if(toastQ.length<3)toastQ.push([m,ms]);return}t.textContent=m;t.classList.add('on');toastAt=now;clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('on');const n=toastQ.shift();if(n)setTimeout(()=>toast(n[0],n[1]),250)},ms||2400)}
 function fatal(m){const f=$('fatal');f.innerHTML=m;f.style.display='flex'}
 if(!window.THREE||!window.supabase){if(!sessionStorage.getItem('am_libretry')){sessionStorage.setItem('am_libretry','1');location.reload();throw new Error('lib-retry')}fatal('読み込みに失敗しました。<br>電波のいい所で開きなおしてね。');throw new Error('lib')}else{try{sessionStorage.removeItem('am_libretry')}catch(e){}}
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:!(function(){try{const x=JSON.parse(localStorage.getItem('am_xfer')||'null');return x&&Date.now()-x.t<35*60e3}catch(e){return false}})()}});
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:!(function(){try{const x=JSON.parse(localStorage.getItem('am_xfer')||'null');return x&&Date.now()-x.t<52*60e3}catch(e){return false}})()}});
 /* Cloudflare中継：みんな共通のデータはここ経由（中継がないときは今までどおり直接） */
 const EDGE_FN=new Set(['geo_world']);let edgeOk=null;
 async function edgeRpc(fn,args){if(edgeOk===false||!EDGE_FN.has(fn)||location.protocol!=='https:')return sb.rpc(fn,args||{});
@@ -2976,7 +2976,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=224';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=226';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -3090,7 +3090,9 @@ function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(bzBankLoad,0);setTimeout(()
     '<div class="bz-card"><h5>友だちとあそぶ 5</h5><ol class="bz-list"><li>🤝 <b>貸し借り</b>：利子・返済期限・信用スコアつき</li><li>🎁 <b>プレゼント</b>：コインを送れる（1日10万まで）</li><li>🏆 <b>フレンドランキング</b>：総資産で勝負</li><li>⚔️ <b>投資バトル</b>：1時間〜30日の好きな期間で、資産をより増やした方が賭け金をゲット</li><li>🏇 <b>いっしょに競馬</b>：同じレースの友だちの馬券が見える</li></ol></div>'+
     '<div class="bz-card"><h5>さいきんの動き</h5>'+((m.tx||[]).length?(m.tx||[]).map(x=>'<div class="bz-tx"><span>'+esc(x.memo||x.kind)+'</span><b class="'+(x.amount>=0?'up':'dn')+'">'+(x.amount>=0?'+':'')+yen(x.amount)+'</b></div>').join(''):'<p class="bz-note">まだ何もないよ。日給をもらってみよう！</p>')+'</div>'+
     '<p class="bz-foot">ここのお金はゲームの中だけのものです。現金への交換・現金での購入はできません。株価は本物の値動きに連動（取れないときはシミュレーション）しますが、投資のアドバイスではありません。</p>';
-  {const e=$('bzNet'),to=+e.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-k,4));if(!$('bzNet'))return;e.textContent='🪙 '+yen(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  {const e=$('bzNet'),to=+e.dataset.v,fr=(window.BZ_LASTNET!=null&&isFinite(window.BZ_LASTNET))?window.BZ_LASTNET:0,dl=to-fr,t0=performance.now(),noMo=document.body.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion:reduce)').matches;window.BZ_LASTNET=to;
+    if(noMo||!dl){e.textContent='🪙 '+yen(to)}else{if(fr&&Math.abs(dl)>=1){const r=e.getBoundingClientRect(),pl=document.createElement('div');pl.className='mo-plus'+(dl<0?' dn':'');pl.textContent=(dl>0?'+':'-')+coMan(Math.abs(dl));pl.style.left=(r.left+r.width/2)+'px';pl.style.top=(r.top-4)+'px';document.body.appendChild(pl);setTimeout(()=>pl.remove(),950);e.classList.remove('bz-tick');void e.offsetWidth;e.classList.add('bz-tick')}
+    const dur=fr?650:900;const f=t=>{const k=Math.min(1,(t-t0)/dur),v=fr+dl*(1-Math.pow(1-k,4));if(!$('bzNet'))return;e.textContent='🪙 '+yen(v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
   $('bzSal').onclick=async()=>{if(!m.salary_ok){toast('また明日もらえるよ');return}const r=await bzRpc('biz_salary');if(r&&r.ok){bzCoinBurst($('bzSal'),10);toast('💴 日給 '+yen(r.amount)+' コインをもらった！');sfx.win&&sfx.win();confetti&&confetti(30);await bizLoad();bzHome()}else if(r)toast(r.msg||'もらえなかった')}}
 
 /* ---------- 貯金 ---------- */
@@ -4327,20 +4329,21 @@ const XF_AUTH='sb-xzofibxlfescszjhrjyd-auth-token';
 function xferOpen(){const ov=document.createElement('div');ov.className='xf-ov';ov.innerHTML='<div class="xf-c"><h4>📱 データ引き継ぎ</h4><p>ブラウザで遊んでいたデータを、ホーム画面のアプリや新しいスマホに移せます。</p>'+
   '<div class="xf-step"><b>① 今まで遊んでいた方（移す元）</b><button class="cta" id="xfMake">引き継ぎコードを発行</button></div>'+
   '<div class="xf-step"><b>② 新しく遊ぶ方（移す先）</b><input class="bz-in" id="xfIn" maxlength="9" placeholder="8文字のコード" autocapitalize="characters"><button class="cta" id="xfGo">コードを入力して引き継ぐ</button></div>'+
-  '<p class="xf-note">※ コードは30分だけ有効。引き継ぐと、移す元のブラウザはログアウトされます。<br>※ 移す先で遊んでいたデータは、移ってきたデータに置きかわります。</p><button class="ghost" id="xfX" style="width:100%">とじる</button></div>';document.body.appendChild(ov);
+  '<p class="xf-note">※ コードは50分有効（切れても、すぐ出し直せます）。引き継ぐと、移す元のブラウザはログアウトされます。<br>※ 移す先で遊んでいたデータは、移ってきたデータに置きかわります。</p><button class="ghost" id="xfX" style="width:100%">とじる</button></div>';document.body.appendChild(ov);
   ov.querySelector('#xfX').onclick=()=>ov.remove();ov.querySelector('#xfMake').onclick=()=>{ov.remove();xferMake()};ov.querySelector('#xfGo').onclick=()=>{const v=ov.querySelector('#xfIn').value;ov.remove();xferClaim(v)}}
-async function xferMake(){try{const{data:{session}}=await sb.auth.getSession();if(!session){toast('ログインしていないみたい');return}const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.startsWith('sb-')||k==='am_xfer'||k==='am_moved')continue;data[k]=localStorage.getItem(k)}
+async function xferFresh(){try{const{data,error}=await sb.auth.refreshSession();if(!error&&data&&data.session)return data.session}catch(e){}const{data:{session}}=await sb.auth.getSession();return session}
+async function xferMake(){try{const session=await xferFresh();if(!session){toast('ログインしていないみたい');return}const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.startsWith('sb-')||k==='am_xfer'||k==='am_moved')continue;data[k]=localStorage.getItem(k)}
   const{data:r,error}=await sb.rpc('transfer_make',{p_rt:session.refresh_token,p_data:data});if(error||!r||!r.ok){toast((r&&r.msg)||'コードを作れなかった（SQL 47 が必要です）');return}
   try{sb.auth.stopAutoRefresh()}catch(e){}localStorage.setItem('am_xfer',JSON.stringify({code:r.code,t:Date.now()}));xferShow(r.code)}catch(e){toast('うまくいかなかった')}}
-function xferShow(code){let ov=document.querySelector('.xf-ov');if(ov)ov.remove();ov=document.createElement('div');ov.className='xf-ov';ov.innerHTML='<div class="xf-c"><h4>引き継ぎコード</h4><div class="xf-code">'+code.slice(0,4)+' '+code.slice(4)+'</div><p>移す先（アプリ・新しいスマホ）で<br>「せってい → データ引き継ぎ → コードを入力」</p><p class="xf-st" id="xfSt">⏳ 入力を待っています…（30分有効）</p><button class="cta" id="xfCp">コードをコピー</button><button class="ghost" id="xfCancel" style="width:100%;margin-top:6px">やめる</button></div>';document.body.appendChild(ov);
+function xferShow(code){let ov=document.querySelector('.xf-ov');if(ov)ov.remove();ov=document.createElement('div');ov.className='xf-ov';ov.innerHTML='<div class="xf-c"><h4>引き継ぎコード</h4><div class="xf-code">'+code.slice(0,4)+' '+code.slice(4)+'</div><p>移す先（アプリ・新しいスマホ）で<br>「せってい → データ引き継ぎ → コードを入力」</p><p class="xf-st" id="xfSt">⏳ 入力を待っています…（のこり <b id="xfLeft">50</b>分）</p><button class="cta" id="xfCp">コードをコピー</button><button class="ghost" id="xfCancel" style="width:100%;margin-top:6px">やめる</button></div>';document.body.appendChild(ov);
   ov.querySelector('#xfCp').onclick=()=>{try{navigator.clipboard.writeText(code);toast('コピーした')}catch(e){}};ov.querySelector('#xfCancel').onclick=()=>{clearInterval(window.XF_T);localStorage.removeItem('am_xfer');try{sb.auth.startAutoRefresh()}catch(e){}ov.remove();toast('引き継ぎをやめました')};
   clearInterval(window.XF_T);window.XF_T=setInterval(()=>xferPoll(code),3000)}
-async function xferPoll(code){try{const{data}=await sb.rpc('transfer_status',{p_code:code});if(!data)return;if(data.used){clearInterval(window.XF_T);localStorage.removeItem(XF_AUTH);localStorage.removeItem('am_xfer');localStorage.setItem('am_moved','1');const st=$('xfSt');if(st)st.textContent='✅ 引き継ぎ完了！ このブラウザからはログアウトします';setTimeout(()=>location.reload(),2500)}else if(data.expired){clearInterval(window.XF_T);localStorage.removeItem('am_xfer');try{sb.auth.startAutoRefresh()}catch(e){}const st=$('xfSt');if(st)st.textContent='⌛ 期限切れ。もう一度発行してね'}}catch(e){}}
+async function xferPoll(code){try{try{const x=JSON.parse(localStorage.getItem('am_xfer')||'null'),el=$('xfLeft');if(x&&el)el.textContent=Math.max(1,Math.ceil(50-(Date.now()-x.t)/60e3))}catch(e){}const{data}=await sb.rpc('transfer_status',{p_code:code});if(!data)return;if(data.used){clearInterval(window.XF_T);localStorage.removeItem(XF_AUTH);localStorage.removeItem('am_xfer');localStorage.setItem('am_moved','1');const st=$('xfSt');if(st)st.textContent='✅ 引き継ぎ完了！ このブラウザからはログアウトします';setTimeout(()=>location.reload(),2500)}else if(data.expired){clearInterval(window.XF_T);localStorage.removeItem('am_xfer');try{sb.auth.startAutoRefresh()}catch(e){}const st=$('xfSt');if(st){st.textContent='⌛ 期限切れになりました。';const b=document.createElement('button');b.className='cta';b.textContent='新しいコードを出す';b.style.cssText='width:100%;margin-top:6px';b.onclick=()=>{const o=document.querySelector('.xf-ov');if(o)o.remove();xferMake()};st.after(b)}}}catch(e){}}
 async function xferClaim(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==8){toast('コードは8文字だよ');return}
   try{const{data:r}=await sb.rpc('transfer_claim',{p_code:code});if(!r||!r.ok){toast((r&&r.msg)||'引き継げなかった');return}
     const{error}=await sb.auth.refreshSession({refresh_token:r.rt});if(error){toast('ログインを移せなかった。もう一度コードを発行してね');return}
     Object.entries(r.data||{}).forEach(([k,v])=>{try{localStorage.setItem(k,v)}catch(e){}});toast('✅ 引き継ぎ完了！ 読みこみ直します');setTimeout(()=>location.reload(),1500)}catch(e){toast('うまくいかなかった')}}
-setTimeout(()=>{try{const x=JSON.parse(localStorage.getItem('am_xfer')||'null');if(x){if(Date.now()-x.t<35*60e3){xferShow(x.code);xferPoll(x.code)}else{localStorage.removeItem('am_xfer');sb.auth.startAutoRefresh()}}if(localStorage.getItem('am_moved')){localStorage.removeItem('am_moved');setTimeout(()=>toast('このブラウザのデータは別の端末に引き継がれました',5000),2000)}}catch(e){}},1500);
+setTimeout(()=>{try{const x=JSON.parse(localStorage.getItem('am_xfer')||'null');if(x){if(Date.now()-x.t<52*60e3){xferShow(x.code);xferPoll(x.code)}else{localStorage.removeItem('am_xfer');sb.auth.startAutoRefresh()}}if(localStorage.getItem('am_moved')){localStorage.removeItem('am_moved');setTimeout(()=>toast('このブラウザのデータは別の端末に引き継がれました',5000),2000)}}catch(e){}},1500);
 /* ================= v70：お金を賭けた対戦（ポーカー・ダイス・タイマン） ================= */
 const VS_G={poker:['🃏','ポーカー','テキサスホールデム。2〜6人。チップが多いほど払い戻しが多い'],dice:['🎲','ダイス対決','サイコロ3つ（チンチロ風）。いちばん強い役の人が総取り。2〜6人'],war:['🎖️','軍略','部隊をかくして配置し、相手の軍旗をうばう1対1の頭脳戦'],duel:['⚔️','バトル星タイマン','バトル星で1対1。勝った人が総取り（実力ゲー）']};
 let VS=null,VSL={t:null};
@@ -5281,6 +5284,7 @@ const QUIZ=[
 ['虹は日本でふつう何色といわれる？','7色','5色','6色','8色'],['1年は何か月？','12か月','10か月','13か月','11か月'],['コアラがよく食べる葉っぱは？','ユーカリ','竹','クローバー','バナナ'],
 ['太陽に最も近い惑星は？','水星','金星','地球','火星'],['太陽は何の仲間？','恒星','惑星','衛星','彗星'],['目立つ環で有名な惑星は？','土星','水星','地球','火星'],['地球が属する銀河は？','天の川銀河','アンドロメダ銀河','大マゼラン雲','小マゼラン雲'],['太陽系の惑星は全部で何個？','8個','6個','7個','10個'],['月の重力は地球の表面の約何分の1？','6分の1','2分の1','3分の1','10分の1'],['太陽の光が地球に届くまで約何分？','約8分','約1分','約30分','約60分'],['太陽系で表面温度が最も高い惑星は？','金星','水星','火星','地球'],['冥王星は現在どの分類？','準惑星','恒星','衛星','銀河'],['日食のとき太陽と地球の間に入るのは？','月','火星','木星','土星'],['光年は何を表す単位？','距離','時間','温度','重さ'],['太陽が光るエネルギーのもとは？','核融合','石炭の燃焼','摩擦','核分裂'],['太陽系で一番外側を回る惑星は？','海王星','天王星','土星','木星'],['太陽系で一番大きい衛星は？','ガニメデ','タイタン','月','エウロパ'],['火星にある巨大な火山は？','オリンポス山','エベレスト','マウナロア','キリマンジャロ'],['太陽の次に地球に近い恒星は？','プロキシマ・ケンタウリ','シリウス','ベガ','北極星'],['ブラックホールで光も出られなくなる境界は？','事象の地平面','光球','対流圏','磁気圏'],['豆腐の主な原料は？','大豆','小麦','米','ジャガイモ'],['三角形の内角の和は？','180度','90度','270度','360度'],['タコの心臓は何個？','3個','1個','2個','4個'],['オーストラリアの首都は？','キャンベラ','シドニー','メルボルン','パース'],['バドミントンで打ち合うものは？','シャトル','パック','ボール','ディスク'],['「早起きは三文の徳」の「三文」は何？','お金','時間','距離','重さ'],['元素記号Wの元素は？','タングステン','チタン','亜鉛','白金'],['世界で面積が一番大きい湖は？','カスピ海','スペリオル湖','バイカル湖','ビクトリア湖']
 ['札幌市がある都道府県は？','北海道','青森県','岩手県','秋田県'],['沖縄県の県庁所在地は？','那覇市','石垣市','名護市','宮古島市'],['東京タワーがある都道府県は？','東京都','神奈川県','埼玉県','千葉県'],['日本の主な四つの島のうち最も南にあるのは？','九州','北海道','本州','四国'],['金閣寺がある都市は？','京都市','奈良市','大阪市','神戸市'],['日本の東側に広がる大洋は？','太平洋','大西洋','インド洋','北極海'],['横浜市がある県は？','神奈川県','静岡県','山梨県','茨城県'],['日本の都道府県は全部でいくつ？','47','43','45','49'],['鳥取砂丘がある地方は？','中国地方','東北地方','四国地方','関東地方'],['桜島がある県は？','鹿児島県','熊本県','宮崎県','長崎県'],['道後温泉がある県は？','愛媛県','香川県','徳島県','高知県'],['日光東照宮がある県は？','栃木県','群馬県','福島県','埼玉県'],['白川郷の合掌造り集落がある県は？','岐阜県','長野県','福井県','石川県'],['日本三景の松島がある県は？','宮城県','山形県','岩手県','青森県'],['本州と北海道の間にある海峡は？','津軽海峡','関門海峡','明石海峡','宗谷海峡'],['阿蘇山がある県は？','熊本県','大分県','佐賀県','福岡県'],['十和田湖がまたがる二つの県は？','青森県と秋田県','青森県と岩手県','秋田県と山形県','岩手県と宮城県'],['日本の標準時の基準となる経線は東経何度？','135度','120度','130度','145度'],['諏訪湖から流れ出る川は？','天竜川','木曽川','利根川','富士川'],['隠岐諸島が属する県は？','島根県','鳥取県','山口県','福井県'],['英語で「冬」を表す単語は？','winter','spring','summer','autumn'],['チョコレートの主な原料となる豆は？','カカオ豆','コーヒー豆','小豆','そら豆'],['音は真空中を伝わる？','伝わらない','空気中より速く伝わる','空気中と同じ速さで伝わる','光の速さで伝わる'],['カナダの首都は？','オタワ','トロント','バンクーバー','モントリオール'],['「一石二鳥」の意味は？','一つの行動で二つの得をする','二人で一つの仕事をする','何度も同じ失敗をする','急いで遠回りする'],['チェスで、斜めに何マスでも進めるが縦横には進めない駒は？','ビショップ','ルーク','ナイト','キング'],['人の体でインスリンを出す臓器は？','すい臓','心臓','肺','胃'],['正十二面体の1つの面は何角形？','五角形','三角形','四角形','六角形'],
+['キリンの首にある骨は通常いくつ？','7個','3個','12個','20個'],['卵から生まれる哺乳類は？','カモノハシ','カピバラ','ラッコ','モグラ'],['チョウの幼虫が成虫になる前の姿は？','さなぎ','種子','卵','胞子'],['カンガルーの赤ちゃんが育つ袋はどこにある？','母親のおなか','母親の背中','母親の耳','母親の足先'],['魚が水中で酸素を取り込む主な器官は？','えら','胃','うろこ','ひれ'],['カタツムリの殻は何の役に立つ？','体を守る','空を飛ぶ','音を出す','光を作る'],['ミツバチが花から集めて蜂蜜の原料にするものは？','花の蜜','葉っぱ','木の皮','根っこ'],['シマウマの体にある模様は？','しま模様','星形模様','水玉模様','格子模様'],['カエルの多くが幼生のときに持つものは？','尾','羽毛','角','翼'],['ラクダのこぶに主に蓄えられるものは？','脂肪','水','骨','空気'],['イルカは何で呼吸する？','肺','えら','ひれ','うろこ'],['ダンゴムシはどの仲間？','甲殻類','昆虫類','両生類','軟体動物'],['植物の葉で光合成を行う主な細胞小器官は？','葉緑体','核','液胞','ミトコンドリア'],['カブトガニに近い仲間は？','サソリ','エビ','カニ','貝'],['後ろ向きに飛び続けるのが得意な鳥は？','ハチドリ','ツバメ','ハト','カラス'],['菌類に分類される生きものは？','シイタケ','ワカメ','ゼニゴケ','アサガオ'],['イチョウの種子を包む果実はある？','ない','赤い果実がある','さや状の果実がある','翼のある果実がある'],['昆虫の体で脚がつく部分は？','胸部','頭部','腹部','触角'],['成熟した赤血球にふつう核がないのは？','哺乳類','鳥類','爬虫類','両生類'],['ヒトのミトコンドリアが主に母親から受け継がれる理由は？','卵細胞に由来するため','父親に存在しないため','出生後に作られるため','食事から得るため'],['1メートルは何センチメートル？','100','10','1000','60'],['フランス語の「ボンジュール」はどんな意味？','こんにちは','おやすみ','ありがとう','さようなら'],['ポップコーンの原料は？','トウモロコシ','大麦','大豆','米'],['ボウリングで1投目に全てのピンを倒すことは？','ストライク','スペア','ファウル','ガター'],['日本の硬貨で穴が開いているのは5円玉と何円玉？','50円玉','10円玉','100円玉','500円玉'],['エジプトを流れる大河は？','ナイル川','アマゾン川','ライン川','メコン川'],['「推敲」とは何をすること？','文章を練り直す','数字を足す','絵を飾る','地図を広げる'],['炭酸水に溶けている気体は？','二酸化炭素','酸素','水素','ヘリウム'],['1から100までの整数のうち素数は何個？','25個','20個','30個','35個'],['楽譜のアレグロが指示するのは？','速く','ゆっくり','弱く','なめらかに']
 ];
 const BOTS=[['ルナ','av:3'],['ソラ','av:2'],['ミケ','av:16'],['ポチ','av:13']];
 let mm=null,Q=null;
@@ -5380,7 +5384,7 @@ async function shareText(txt){mis('share');try{if(navigator.share){await navigat
   try{await navigator.clipboard.writeText(txt);toast('コピーしたよ。友だちに送ってみて');campShareBonus()}catch(e){toast('コピーできなかった…')}}
 
 /* ================= ミヤブレ！ ================= */
-const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO']];
+const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡']];
 let M=null;
 function openMysSheet(){openSheet('mystery',{icon:'🐺',title:'ミヤブレ！',sub:'ワードウルフ・少数派をさがせ（3〜8人）',color:'rgba(180,140,255,.15)'});
   $('shBody').innerHTML='<div class="card" style="margin-top:0"><h5>あそびかた</h5><ol class="rules"><li>全員にお題が配られる。でも <b>ウルフだけ少しちがうお題</b>。自分がどっちかは <b>自分にもわからない</b></li><li>順番に <b>ひとことヒント</b> を2周出す（お題そのものは言っちゃダメ）</li><li>話し合って、全員が「準備OK」を押したら <b>投票</b></li><li>ウルフが追放されたら、<b>逆転チャンス</b>：文字数だけをヒントに、多数派のお題を当てればウルフの勝ち！</li><li>5人からは、お題を知らない <b>「白」</b> も入れられる</li><li>何回も遊ぶとポイントがたまる。部屋で1位をめざそう</li></ol></div>'+
@@ -7610,7 +7614,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
   try{const{count}=await sb.from('sync_answers').select('day',{count:'exact',head:true}).eq('user_id',me.id);countUp($('msSync'),count||0,'日')}catch(e){}}
 
 /* ================= アテロ！（お絵かきクイズ） ================= */
-const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン'];
+const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム'];
 const DQ_DRAW=75000,DQ_PICK=12000;
 const dqNorm=s=>toHira(s).replace(/[\s　ー・ｰ\-]/g,'').toLowerCase();
 let D=null;
@@ -7936,7 +7940,7 @@ $('stampBtn').onclick=()=>{hap(5);stampPicker();$('stampRow').classList.toggle('
 $('chatSend').onclick=sendAny;$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)sendAny()});
 
 /* ブロック・通報 */
-function dialog(title,text,opts){$('dlgT').textContent=title;$('dlgP').textContent=text;const box=$('dlgOpts');box.innerHTML='';
+function dialog(title,text,opts){if(!Array.isArray(opts)||!opts.length)opts=[{label:'OK'}];$('dlgT').textContent=title;$('dlgP').textContent=text;const box=$('dlgOpts');box.innerHTML='';
   opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.danger?' danger':'');b.textContent=o.label;b.onclick=()=>{$('dlg').classList.remove('on');if(typeof o.fn==='function')o.fn()};box.appendChild(b)});$('dlg').classList.add('on')}
 $('dlgCancel').onclick=()=>$('dlg').classList.remove('on');
 function msgMenu(m){dialog(m.name,'この人の発言について',[
@@ -8273,7 +8277,7 @@ function instNudgeGame(){try{if(localStorage.getItem('inst_game')||instDismissed
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
 const UA_=navigator.userAgent,IS_IOS=/iPhone|iPad|iPod/.test(UA_)||(/Macintosh/.test(UA_)&&navigator.maxTouchPoints>1),IS_LINE=/Line\//i.test(UA_),IOS_V=(()=>{const m=UA_.match(/Version\/(\d+)/)||UA_.match(/OS (\d+)_/);return m?+m[1]:0})();
 // 引き継ぎコードを画面なしで作る（LINE→ブラウザに移るとき）
-async function xferMakeQuiet(){try{const{data:{session}}=await sb.auth.getSession();if(!session)return null;const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.startsWith('sb-')||k==='am_xfer'||k==='am_moved')continue;data[k]=localStorage.getItem(k)}
+async function xferMakeQuiet(){try{const session=await xferFresh();if(!session)return null;const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.startsWith('sb-')||k==='am_xfer'||k==='am_moved')continue;data[k]=localStorage.getItem(k)}
   const{data:r,error}=await sb.rpc('transfer_make',{p_rt:session.refresh_token,p_data:data});if(error||!r||!r.ok)return null;try{sb.auth.stopAutoRefresh()}catch(e){}return r.code}catch(e){return null}}
 async function openInBrowser(){const b=document.querySelector('.ib-line .go');if(b){b.disabled=true;b.textContent='準備中…'}
   const code=me?await xferMakeQuiet():null;const u=new URL(location.href);u.searchParams.delete('xf');if(code)u.searchParams.set('xf',code);u.searchParams.set('openExternalBrowser','1');amTrack&&amTrack('line_out');location.href=u.toString()}
@@ -8339,15 +8343,16 @@ function arcSheet(id){const d=ARC[id];const best=+(localStorage.getItem(id+'_bes
   openSheet(id,{icon:d.icon,title:d.name,sub:d.sub,color:d.col,short:true});
   $('shBody').innerHTML='<div class="card" style="margin-top:0;text-align:center"><h5>じぶんのベスト</h5><div style="font-family:Zen Maru Gothic;font-weight:900;font-size:34px">'+best+'</div></div>'+
     '<div class="card"><h5>あそびかた</h5><ol class="rules">'+d.rules.map(r=>'<li>'+r+'</li>').join('')+'</ol></div>'+
-    '<div class="btns"><button class="cta" id="arGo">あそぶ</button><button class="ghost" id="arRank" style="margin-top:0">ランキングを見る</button></div>';
-  $('arGo').onclick=()=>{sfx.open();arcOpen(id)};$('arRank').onclick=()=>arcRanking(id)}
-async function arcRanking(id){const d=ARC[id];openSheet('arcrank',{icon:'trophy',title:d.name+' ランキング',sub:'せかいの記録',color:'rgba(255,207,90,.15)'});
+    '<div class="btns"><button class="cta" id="arGo">あそぶ</button><button class="ghost" id="arRank" style="margin-top:0">ランキングを見る</button></div>'+
+    (id==='fit'?'<div class="card fitd-card"><h5>きょうのチャレンジ <small>60秒</small></h5><p class="fitd-p">きょうは全員が<b>同じ順番のブロック</b>。60秒でどこまで点をのばせるか、友だちと同じ条件で勝負しよう。何回でも挑戦できて、いちばんいい点が記録されます（日本時間の0時に新しい順番になります）。</p><div class="fitd-best">きょうのベスト <b>'+(+(localStorage.getItem('fitd'+jstDay().replace(/-/g,'')+'_best')||0))+'</b></div><div class="btns" style="flex-direction:row"><button class="cta" id="arDaily" style="flex:1">挑戦する</button><button class="ghost" id="arDRank" style="margin-top:0;flex:1">きょうの順位</button></div></div>':'');
+  $('arGo').onclick=()=>{sfx.open();arcOpen(id)};$('arRank').onclick=()=>arcRanking(id);if(id==='fit'){$('arDaily').onclick=()=>{sfx.open();arcOpen(id,'daily')};$('arDRank').onclick=()=>arcRanking(id,'daily')}}
+async function arcRanking(id,mode){const d=ARC[id];const gk=mode==='daily'?'fitd'+jstDay().replace(/-/g,''):id;openSheet('arcrank',{icon:'trophy',title:d.name+(mode==='daily'?' きょうのチャレンジ':' ランキング'),sub:mode==='daily'?fmtDay(jstDay())+'・60秒・同じブロック':'せかいの記録',color:'rgba(255,207,90,.15)'});
   $('shBody').innerHTML='<div class="skel" style="height:60px;margin-bottom:8px"></div><div class="skel" style="height:60px"></div>';
-  const{data,error}=await sb.rpc('game_ranking',{g:id});if(sheetKind!=='arcrank')return;if(error||!data){$('shBody').innerHTML='<div class="empty">'+ICON.info+'<b>読み込めませんでした</b></div>';return}
+  const{data,error}=await sb.rpc('game_ranking',{g:gk});if(sheetKind!=='arcrank')return;if(data&&!(data.top||[]).length){$('shBody').innerHTML='<div class="empty">'+ICON.info+'<b>まだだれも挑戦していません</b><small>いちばん乗りのチャンス！</small></div>';return}if(error||!data){$('shBody').innerHTML='<div class="empty">'+ICON.info+'<b>読み込めませんでした</b></div>';return}
   $('shBody').innerHTML='<div class="ip-myrank">きみの順位 <b>'+(data.rank||'–')+'位</b> / '+(data.total||0)+'人</div><div class="stg">'+(data.top||[]).map((r,i)=>'<div class="rk'+(i===0?' first':'')+'" style="padding:10px 12px;margin-top:8px'+(r.me?';border-color:var(--cyan)!important':'')+'"><div class="m" style="font-size:16px">'+(i+1)+'</div><div class="a">'+avH(r.avatar,'',r.user_id)+'</div><div class="n">'+esc(r.name)+(r.me?' <small style="color:var(--cyan)">きみ</small>':'')+'</div><div class="p" style="font-size:16px">'+r.best+'</div></div>').join('')+'</div>'}
-function arcOpen(id){const d=ARC[id];setFocus(id);stageOpen(d.name,'',arcClose);const b=SB();b.style.padding='0';
-  b.innerHTML='<div class="jp-wrap"><canvas id="arCv" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas><div class="jp-hud"><div><small class="mono">SCORE</small><b id="arScore">0</b></div><div><small class="mono">BEST</small><b id="arBest">'+(+(localStorage.getItem(id+'_best')||0))+'</b></div></div><div class="jp-ov" id="arOv"><div class="jp-t">'+esc(d.name)+'</div><div class="jp-s">'+esc(d.hint)+'</div><div class="ar-mr"><div class="mr-card-chr">'+marunSVG('smile')+'</div><div class="ar-mrb"><b>マルンのルール説明</b><ol>'+(d.rules||[]).map(r=>'<li>'+r+'</li>').join('')+'</ol></div></div><button class="cta" id="arStart">スタート</button></div></div>';
-  const cv=$('arCv');AR={id,d,run:false,over:false,score:0,S:{}};
+function arcOpen(id,mode){const d=ARC[id];const key=mode==='daily'?'fitd'+jstDay().replace(/-/g,''):id;setFocus(id);stageOpen(d.name,mode==='daily'?'きょうのチャレンジ':'',arcClose);const b=SB();b.style.padding='0';
+  b.innerHTML='<div class="jp-wrap"><canvas id="arCv" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas><div class="jp-hud"><div><small class="mono">SCORE</small><b id="arScore">0</b></div><div><small class="mono">BEST</small><b id="arBest">'+(+(localStorage.getItem(key+'_best')||0))+'</b></div></div><div class="jp-ov" id="arOv"><div class="jp-t">'+esc(d.name)+'</div><div class="jp-s">'+esc(mode==='daily'?'60秒・きょうは全員が同じ順番のブロック':d.hint)+'</div><div class="ar-mr"><div class="mr-card-chr">'+marunSVG('smile')+'</div><div class="ar-mrb"><b>マルンのルール説明</b><ol>'+(d.rules||[]).map(r=>'<li>'+r+'</li>').join('')+'</ol></div></div><button class="cta" id="arStart">スタート</button></div></div>';
+  const cv=$('arCv');AR={id,d,mode:mode||'',key,run:false,over:false,score:0,S:{}};
   $('arStart').onclick=e=>{e.stopPropagation();arcStart()};
   const P=(e)=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   cv.addEventListener('pointerdown',e=>{if(!AR||!AR.run||AR.over)return;cv.setPointerCapture(e.pointerId);d.down&&d.down(AR.S,P(e))});
@@ -8365,13 +8370,13 @@ function arcClose(){if(AR)AR.dead=true;AR=null;SB().style.padding='';onkeydown=n
 function arcStart(){const cv=$('arCv');$('arOv').classList.add('hide');AR.run=true;AR.over=false;AR.S={W:cv.clientWidth,H:cv.clientHeight,score:0,t:0};AR.d.init(AR.S);sfx.open()}
 try{if(!localStorage.getItem('dg_rs1')){localStorage.setItem('dg_rs1','1');localStorage.removeItem('dodge_best')}}catch(e){}
 async function arcOver(){if(!AR||AR.over)return;AR.over=true;instNudgeGame();const id=AR.id,d=AR.d,score=Math.floor(AR.S.score);blip(220,.4,.05,'sawtooth');hap(40);
-  const prev=+(localStorage.getItem(id+'_best')||0),isBest=score>prev;try{bump(id+'Best',score,'max')}catch(e){}if(isBest)localStorage.setItem(id+'_best',score);mis('games');sfHit(id);
-  const ov=$('arOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">GAME OVER</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">ベスト更新！</div>':'<div class="jp-s">ベスト '+Math.max(prev,score)+'</div>')+'<div class="jp-rank" id="arRk">…</div><div class="jp-btns"><button class="cta" id="arAgain">もう一回</button><button class="ghost" id="arShare" style="margin-top:0">シェア</button></div>';
+  const key=AR.key||id,daily=AR.mode==='daily';const prev=+(localStorage.getItem(key+'_best')||0),isBest=score>prev;try{if(!daily)bump(id+'Best',score,'max')}catch(e){}if(isBest)localStorage.setItem(key+'_best',score);mis('games');sfHit(id);
+  const ov=$('arOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">'+(daily?'TODAY\'S CHALLENGE':'GAME OVER')+'</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">ベスト更新！</div>':'<div class="jp-s">ベスト '+Math.max(prev,score)+'</div>')+(daily?'<div class="jp-s">きょうのチャレンジ（60秒）</div>':'')+'<div class="jp-rank" id="arRk">…</div><div class="jp-btns"><button class="cta" id="arAgain">もう一回</button><button class="ghost" id="arShare" style="margin-top:0">シェア</button></div>';
   if(isBest)confetti(80);$('arBest').textContent=Math.max(prev,score);
   $('arAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';arcStart()};
-  setTimeout(()=>tgNudge('arShare'),0);$('arShare').onclick=e=>{e.stopPropagation();shareResult({kicker:d.kick,title:d.name+'で',big:score+(d.unit||'点'),sub:'きみはこえられる？',av:me.avatar},d.name+'で '+score+(d.unit||'点')+'！\nきみはこえられる？\n'+appLink())};
+  setTimeout(()=>tgNudge('arShare'),0);$('arShare').onclick=e=>{e.stopPropagation();shareResult({kicker:d.kick,title:d.name+(daily?' きょうのチャレンジで':'で'),big:score+(d.unit||'点'),sub:daily?'同じブロックで勝負しよう':'きみはこえられる？',av:me.avatar},d.name+(daily?' きょうのチャレンジ（60秒・全員同じブロック）で ':'で ')+score+(d.unit||'点')+'！\n'+(daily?'同じ条件で勝負しよう':'きみはこえられる？')+'\n'+appLink())};
   try{if(!isStandalone()&&!localStorage.getItem('am_inst_nudge')){localStorage.setItem('am_inst_nudge','1');setTimeout(()=>toastAct('アプリにすると、次からワンタップで遊べるよ','入れる',installApp),1800)}}catch(e){}
-  try{await subScore(id,score);const{data}=await sb.rpc('game_ranking',{g:id});const el=$('arRk');if(el&&data)el.textContent='せかい '+(data.rank||'–')+'位 / '+data.total+'人'}catch(e){const el=$('arRk');if(el)el.textContent=''}}
+  try{await subScore(key,score);const{data}=await sb.rpc('game_ranking',{g:key});const el=$('arRk');if(el&&data)el.textContent=(daily?'きょう ':'せかい ')+(data.rank||'–')+'位 / '+data.total+'人'}catch(e){const el=$('arRk');if(el)el.textContent=''}}
 function arcBg(c,W,H,a,b){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
 const ARSTARS=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.4+.3,p:Math.random()*6}));
 function arcStars(c,W,H,t,off){c.fillStyle='#fff';ARSTARS.forEach(s=>{c.globalAlpha=.25+.35*Math.sin(t*2+s.p)+.3;c.fillRect(s.x*W,((s.y*H+(off||0)*s.s)%H+H)%H,s.s,s.s)});c.globalAlpha=1}
@@ -8450,14 +8455,14 @@ ARC.fit={name:'ハメロ！',sub:'ブロックをはめて列を消すパズル'
     [[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],[[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],
     [[0,0],[0,1],[0,2],[1,2]],[[1,0],[1,1],[1,2],[0,2]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[1,0],[2,0],[0,1],[0,2]]],
   COL:['#ff6b8a','#ffb84a','#ffe25a','#6be3a0','#5ac8ff','#9a8cff','#ff8ad8'],
-  init(S){S.g=new Array(64).fill(0);S.tray=[];S.drag=null;S.fx=[];S.combo=0;S.pop=null;this.deal(S)},
-  mk(){const sh=this.SH[Math.floor(Math.random()*this.SH.length)];return{c:sh,col:1+Math.floor(Math.random()*this.COL.length),w:Math.max(...sh.map(a=>a[0]))+1,h:Math.max(...sh.map(a=>a[1]))+1}},
-  deal(S){for(let t=0;t<12;t++){S.tray=[this.mk(),this.mk(),this.mk()];if(S.tray.some(pc=>this.anyFit(S,pc)))break}},
+  init(S){S.g=new Array(64).fill(0);S.tray=[];S.drag=null;S.fx=[];S.combo=0;S.pop=null;S.daily=!!(AR&&AR.mode==='daily');if(S.daily){let a=0;for(const ch of 'fit'+jstDay())a=(a*31+ch.charCodeAt(0))|0;S.rng=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};S.tl=60}this.deal(S)},
+  mk(S){const R=S&&S.rng||Math.random,sh=this.SH[Math.floor(R()*this.SH.length)];return{c:sh,col:1+Math.floor(R()*this.COL.length),w:Math.max(...sh.map(a=>a[0]))+1,h:Math.max(...sh.map(a=>a[1]))+1}},
+  deal(S){if(S.daily){S.tray=[this.mk(S),this.mk(S),this.mk(S)];S.dealT=0;return}for(let t=0;t<12;t++){S.tray=[this.mk(),this.mk(),this.mk()];if(S.tray.some(pc=>this.anyFit(S,pc)))break}S.dealT=0},
   fits(S,pc,gx,gy){return pc.c.every(([x,y])=>{const X=gx+x,Y=gy+y;return X>=0&&X<8&&Y>=0&&Y<8&&!S.g[Y*8+X]})},
   anyFit(S,pc){for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(this.fits(S,pc,x,y))return true;return false},
   lay(S){const W=S.W,H=S.H,sz=Math.max(160,Math.min(W-28,H-250,520)),cell=sz/8,x0=(W-sz)/2,y0=Math.max(84,(H-sz-140)/2+30);return{sz,cell,x0,y0,ty:y0+sz+70}},
   dpos(d,L){const lift=Math.max(70,L.cell*1.6),px=d.x-d.pc.w*L.cell/2,py=d.y-lift-d.pc.h*L.cell/2;return{px,py,gx:Math.round((px-L.x0)/L.cell),gy:Math.round((py-L.y0)/L.cell)}},
-  down(S,p){const L=this.lay(S);if(p.y<L.ty-70)return;const i=Math.max(0,Math.min(2,Math.floor(p.x/(S.W/3)))),pc=S.tray[i];if(!pc)return;S.drag={i,pc,x:p.x,y:p.y};hap(6)},
+  down(S,p){if(S.daily&&S.tl<=0)return;const L=this.lay(S);if(p.y<L.ty-70)return;const i=Math.max(0,Math.min(2,Math.floor(p.x/(S.W/3)))),pc=S.tray[i];if(!pc)return;S.drag={i,pc,x:p.x,y:p.y};hap(6)},
   move(S,p){if(S.drag){S.drag.x=p.x;S.drag.y=p.y}},
   up(S,p){const d=S.drag;if(!d)return;S.drag=null;d.x=p.x;d.y=p.y;const q=this.dpos(d,this.lay(S));if(!this.fits(S,d.pc,q.gx,q.gy)){hap(4);return}this.place(S,d.i,q.gx,q.gy)},
   full(g){const rs=[],cs=[];for(let k=0;k<8;k++){let r=1,c=1;for(let j=0;j<8;j++){if(!g[k*8+j])r=0;if(!g[j*8+k])c=0}if(r)rs.push(k);if(c)cs.push(k)}return{rs,cs}},
@@ -8469,7 +8474,7 @@ ARC.fit={name:'ハメロ！',sub:'ブロックをはめて列を消すパズル'
     else{S.combo=0;blip(330,.04,.03,'sine');hap(6)}
     if(S.tray.every(t=>!t))this.deal(S);
     if(!S.tray.some(t=>t&&this.anyFit(S,t)))setTimeout(arcOver,700)},
-  step(S,dt){S.t+=dt;S.fx=S.fx.filter(f=>(f.t+=dt*3)<1);if(S.pop){S.pop.t+=dt;if(S.pop.t>1.3)S.pop=null}},
+  step(S,dt){S.t+=dt;S.dealT=(S.dealT||0)+dt;S.fx=S.fx.filter(f=>(f.t+=dt*3)<1);if(S.pop){S.pop.t+=dt;if(S.pop.t>1.3)S.pop=null}if(S.daily&&S.tl>0){const was=Math.ceil(S.tl);S.tl-=dt;if(S.tl<=10&&Math.ceil(S.tl)<was&&S.tl>0)blip(880,.03,.03,'sine');if(S.tl<=0){S.tl=0;S.pop={t:0,txt:'タイムアップ！'};S.drag=null;setTimeout(arcOver,600)}}},
   blk(c,x,y,s,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;rr(c,x+2,y+2,s-4,s-4,Math.max(3,s*.18));c.fill();c.fillStyle='rgba(255,255,255,.28)';rr(c,x+4,y+4,s-8,(s-8)*.35,Math.max(2,s*.12));c.fill();c.globalAlpha=1},
   draw(c,S,W,H,run){arcBg(c,W,H,'#0f2a2a','#0a0f1c');arcStars(c,W,H,S.t||0);if(!run||!S.g)return;const L=this.lay(S),cl=L.cell,C=this.COL;
     c.fillStyle='rgba(255,255,255,.06)';rr(c,L.x0-6,L.y0-6,L.sz+12,L.sz+12,16);c.fill();
@@ -8479,7 +8484,8 @@ ARC.fit={name:'ハメロ！',sub:'ブロックをはめて列を消すパズル'
     S.fx.forEach(f=>{const s=cl*(1-f.t),x=L.x0+(f.k%8)*cl+(cl-s)/2,y=L.y0+(f.k>>3)*cl+(cl-s)/2;if(s>4)this.blk(c,x,y,s,C[f.col-1],1-f.t)});
     if(q&&!q.bad)S.drag.pc.c.forEach(([x,y])=>this.blk(c,L.x0+(q.gx+x)*cl,L.y0+(q.gy+y)*cl,cl,C[S.drag.pc.col-1],.35));
     const ts=Math.min(cl*.55,W/3/6);
-    S.tray.forEach((pc,i)=>{if(!pc||(S.drag&&S.drag.i===i))return;const cx=W*(i+.5)/3,a=this.anyFit(S,pc)?1:.3;pc.c.forEach(([x,y])=>this.blk(c,cx-pc.w*ts/2+x*ts,L.ty-pc.h*ts/2+y*ts,ts,C[pc.col-1],a))});
+    S.tray.forEach((pc,i)=>{if(!pc||(S.drag&&S.drag.i===i))return;const k=Math.min(1,Math.max(0,((S.dealT==null?9:S.dealT)-i*.06)/.32)),e=1-Math.pow(1-k,3),cx=W*(i+.5)/3,dy=(1-e)*26,a=(this.anyFit(S,pc)?1:.3)*e;pc.c.forEach(([x,y])=>this.blk(c,cx-pc.w*ts/2+x*ts,L.ty-pc.h*ts/2+y*ts+dy,ts,C[pc.col-1],a))});
+    if(S.daily){const k=Math.max(0,S.tl/60),bw=L.sz,by=L.y0-30;c.fillStyle='rgba(255,255,255,.1)';rr(c,L.x0,by,bw,8,4);c.fill();c.fillStyle=S.tl<=10?'#ff8a8a':'#6be3a0';rr(c,L.x0,by,Math.max(8,bw*k),8,4);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.font='800 12px "Zen Maru Gothic"';c.textAlign='left';c.fillText('きょうのチャレンジ',L.x0,by-6);c.textAlign='right';c.fillText(Math.ceil(S.tl)+'秒',L.x0+bw,by-6)}
     if(q)S.drag.pc.c.forEach(([x,y])=>this.blk(c,q.px+x*cl,q.py+y*cl,cl,C[S.drag.pc.col-1],q.bad?.75:.95));
     if(S.pop){c.globalAlpha=Math.max(0,1-S.pop.t/1.3);c.fillStyle='#fff';c.font='900 '+Math.max(16,cl*.42)+'px "Zen Maru Gothic"';c.textAlign='center';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.fillText(S.pop.txt,W/2,L.y0-14-S.pop.t*14);c.shadowBlur=0;c.globalAlpha=1}}};
 
@@ -9274,6 +9280,12 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'ハメロ！に「きょうのチャレンジ」',items:[
+ ['🧩','ハメロ！ きょうのチャレンジ','1日1つ、全員が同じ順番のブロックで遊ぶ60秒のモードができました。友だちと同じ条件で点数をくらべられます。ハメロ！の画面の「挑戦する」から。きょうの順位も見られます（日本時間の0時に新しい順番になります）'],
+ ['🪙','ビジネスの星の総資産が動くように','お金が増えたり減ったりしたとき、総資産の数字が前の金額からなめらかに変わり、増えた・減った金額が少しだけ表示されます'],
+ ['📱','データ引き継ぎのコードが50分有効に','引き継ぎコードの有効時間を30分から50分にのばしました。残り時間も表示されます。期限が切れても、ボタンひとつで新しいコードを出せます。コードを出すときにログイン情報を新しくするので、とちゅうでコードが使えなくなることも起きにくくなりました'],
+ ['❓','クイズとお題を追加','ハヤオセ！に生きものの問題など30問、ミヤブレ！に「望遠鏡／双眼鏡」など3組、アテロ！に「タツノオトシゴ」など7つ、アワセロ！に2つのお題を追加しました'],
+ ]},
  {date:'ゲームの結果を、ワンタップでツナガルに',items:[
  ['🔗','ツナガルに投稿する','ハヤオセ！・アテロ！・ミヤブレ！・バトル星・ミニゲームなどの結果画面に「ツナガルに投稿する」ボタンができました。押すだけで結果がツナガルに投稿されます'],
  ]},
@@ -9755,7 +9767,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'224',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'226',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -9861,6 +9873,16 @@ body.lowfx .mo-coin,body.lowfx .mo-ring{display:none}
 body.no-motion .mo-up,body.no-motion .mo-r,body.no-motion .mo-bar .mis-bar i,body.no-motion .mo-load i{animation:none!important}
 body.no-motion .mo-coin,body.no-motion .mo-ring{display:none}
 @media (prefers-reduced-motion:reduce){.mo-up,.mo-r,.mo-bar .mis-bar i,.mo-plus,.mo-load i{animation:none!important}.mo-coin,.mo-ring{display:none}}
+/* v226：ハメロ！きょうのチャレンジ・ビジネスの星の総資産の動き */
+.fitd-card{animation:moUp .44s cubic-bezier(.2,.85,.3,1) .08s both;background:linear-gradient(135deg,rgba(110,227,170,.12),rgba(90,200,255,.06))!important}
+.fitd-card h5 small{font-weight:700;opacity:.7;margin-left:4px}
+.fitd-p{font-size:13px;line-height:1.75;margin:4px 0 8px;opacity:.9}
+.fitd-best{font-size:12.5px;opacity:.85}.fitd-best b{font-family:'Zen Maru Gothic';font-size:20px;margin-left:6px;font-variant-numeric:tabular-nums}
+.mo-plus.dn{color:#ff9a9a}
+@keyframes bzTick{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+.bz-big{font-variant-numeric:tabular-nums}.bz-big.bz-tick{animation:bzTick .45s cubic-bezier(.3,.7,.4,1)}
+body.no-motion .fitd-card,body.no-motion .bz-big.bz-tick{animation:none}
+@media (prefers-reduced-motion:reduce){.fitd-card,.bz-big.bz-tick{animation:none}}
 </style>
 <script>
 /* ===== v211：アツマル・モーション ===== */
@@ -10237,7 +10259,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=224" defer></script>
+<script src="v140.js?v=226" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
