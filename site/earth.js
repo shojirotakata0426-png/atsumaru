@@ -665,11 +665,15 @@ function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKe
     GL.forEach(g=>{const ddx=g._x-g._x0,ddy=g._y-g._y0,d=Math.hypot(ddx,ddy);if(d>26){g._x=g._x0+ddx/d*26;g._y=g._y0+ddy/d*26}})}
    const pr=g=>(g.k===mk?1000:0)+(EA.army&&g.list.some(a=>a.id===EA.army)?5000:0)+g.list.reduce((s,a)=>s+Object.values(a.units||{}).reduce((x,y)=>x+(+y||0),0),0);
    const ord=GL.slice().sort((a,b)=>pr(b)-pr(a));const placed=[];for(const g of ord){const hit=g.k===mk?null:placed.find(p=>Math.abs(p._x-g._x)<MW&&Math.abs(p._y-g._y)<MH);if(hit){g._hide=true;hit._more+=1}else placed.push(g)}}
+  // 行き先の線：駒が画面の外でも・重なりで隠れていても、いつも描く（先に描いて駒の下に）
+  groups.forEach(gr=>{if(!gr.mv)return;const a0=gr.list[0];if(!a0.path)return;const [wx,wy]=armyPos(a0);const mine=gr.k===mk;if(!mine&&!(EA.army&&gr.list.some(a=>a.id===EA.army))&&V.s<0.6)return;
+    let sx=wrapX(wx);const y0=sy(wy);let px=wx;const pts=[[sx,y0]];for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];if(!r)break;let dx=r.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;sx+=dx*V.s;pts.push([sx,sy(r.ly)])}
+    let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;pts.forEach(q=>{mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1])});if(mxx<-20||mnx>V.w+20||mxy<-20||mny>V.h+20)return;
+    g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])});
   groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);if(gr._hide)return;let x=gr._x,y=gr._y;if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
     const tot={};let n=0,hp=0;gr.list.forEach(a=>{for(const k in a.units){tot[k]=(tot[k]||0)+a.units[k];n+=a.units[k]}hp+=a.hp});hp/=gr.list.length;
     const main=Object.keys(tot).sort((p,q)=>tot[q]-tot[p])[0]||'inf';const col=keyColor(gr.k),mine=gr.k===mk,sel=gr.list.some(a=>a.id===EA.army);
     const train=gr.list.every(a=>a.status==='train');
-    if(mv&&a0.path){g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();g.moveTo(x,y);{let px=wx,sx=x;for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];if(!r)break;let dx=r.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;sx+=dx*V.s;g.lineTo(sx,sy(r.ly))}}g.stroke();g.setLineDash([])}
     let dir=-1,seaLeg=false;if(mv&&a0.path){const nx=a0.path[a0.step-1],np=P[nx];if(np){let dx=np.lx-wx;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;dir=dx>0?1:-1;seaLeg=(tot.nav|0)>0&&(P[a0.prov].sea||[]).includes(nx)}}else if(main==='nav')seaLeg=true;
     let hh=24;if(true){drawArmyToken(g,{x,y,t:now,main,n,col,mine,sel,train,inB,hp,ck:gr.list.some(a=>a.ck),na:gr.list.length,more:gr._more||0})}else{
     const w=44,h=21;g.save();if(sel){g.shadowColor='#ffd23f';g.shadowBlur=12}
