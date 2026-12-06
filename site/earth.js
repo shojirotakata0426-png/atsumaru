@@ -1382,7 +1382,7 @@ function autoGroupForm(g,pre){const A=myArm().slice().sort((a,b)=>a.id-b.id);if(
     '<label class="au-l">動き方</label><div class="au-modes">'+Object.keys(AMODE).filter(k=>k!=='conquerp'||k===mode).map(k=>'<label class="au-md"><input type="radio" name="auMd" value="'+k+'"'+(k===mode?' checked':'')+'><span><b>'+AMODE[k][0]+'</b><small>'+AMODE[k][1]+'</small></span></label>').join('')+'</div>'+
     '<label class="au-l">本拠地 <small>（守る場所・休みに帰る場所）</small></label><select class="au-in" id="auHome">'+landOpts(g?g.home:(pre&&pre.length&&landOf((A.find(x=>x.id===pre[0])||{}).prov)?A.find(x=>x.id===pre[0]).prov:EA.me.n.capital))+'</select>'+
     '<label class="au-l">体力がこれより下がったら、本拠地で休む</label><select class="au-in" id="auHp">'+[.3,.4,.5,.6,.7].map(v=>'<option value="'+v+'"'+(Math.abs((g?g.hp_min:.4)-v)<.01?' selected':'')+'>'+Math.round(v*100)+'%</option>').join('')+'</select>',
-    async()=>{const ids=[...$('eaModal').querySelectorAll('.au-arms input:checked')].map(x=>+x.value);if(!ids.length)return '軍をえらんでね';if(ids.length>12)return '12軍までだよ';
+    async()=>{const ids=[...$('eaModal').querySelectorAll('.au-arms input:checked')].map(x=>+x.value);if(!ids.length)return '軍をえらんでね';
       const r=await rpc('geo_auto_set',{p_id:g?g.id:null,p_armies:ids,p_mode:$('eaModal').querySelector('[name=auMd]:checked').value,p_name:$('auNm').value,p_home:+$('auHome').value,p_hp:+$('auHp').value},true);if(!r)return '通信できませんでした';if(!r.ok)return r.msg||'保存できませんでした';advSay('軍団を保存しました。1分以内に動きはじめます');return null})}
 function autoProdForm(r){const L=myLands().filter(l=>Object.keys(UFAC).some(k=>((l.b||{})[UFAC[k]]|0)>0));if(!L.length){advSay('まず兵営などの施設を建てよう','warn');return}
   const p0=r?r.prov:L[0].id;
