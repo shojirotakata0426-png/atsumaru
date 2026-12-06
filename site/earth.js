@@ -97,8 +97,18 @@ async function loadWorld(){if(EA.loaded)return;const W=await (await fetch('geo/w
 
 /* ---------- サーバー ---------- */
 const RO=new Set(['geo_world','geo_me','geo_pinfo','geo_rank','geo_cpuinfo','geo_poke','geo_seed_status']);
+/* v228：サーバー（ワールド）。サーバー2以降は geoN_xxx を呼ぶ */
+const WNOMAP=new Set(['geo_myworld','geo_worlds_info','geo_world_pick','geo_skin_list','geo_skin_buy','geo_skin_set']);
+function wfn(fn){return (EA.wid||1)>1&&fn.startsWith('geo_')&&!WNOMAP.has(fn)?'geo'+EA.wid+'_'+fn.slice(4):fn}
+const wName=w=>'サーバー'+(w||EA.wid||1);
+async function loadWid(){try{const r=await sb.rpc('geo_worlds_info');if(!r.error&&r.data){EA.worlds=r.data;const nw=r.data.me||1;if(nw!==(EA.wid||1)){EA.wid=nw;EA.wv=0;EA.world=null;EA.me=null}}}catch(e){}}
+async function switchWorld(w){const r=await rpc('geo_world_pick',{p_w:w});if(!r||!r.ok)return false;EA.wid=w;EA.wv=0;EA.world=null;EA.me=null;EA.ownMap=new Map();EA.cpuCap=new Map();EA.mil=new Map();EA.baseDirty=true;ovDirty=true;await loadWid();await refreshAll();EA.dirty=true;return true}
+function worldPicker(next){skinCss();const W=(EA.worlds&&EA.worlds.worlds)||[];const cur=EA.wid||1;const newest=W.length?W[W.length-1].wid:1;
+  panel('wpick','<div class="ea-ph"><h3>サーバーをえらぶ<small>建国するサーバー。国をつくると、そのサーバーで遊びつづけます</small></h3><button class="ea-x" data-x>×</button></div><div class="ea-wl">'+W.map((w,i)=>'<button class="ea-wc'+(w.wid===cur?' on':'')+'" data-w="'+w.wid+'" style="--mi:'+i+'"><b>'+esc2(w.name)+(w.wid===newest&&W.length>1?' <em>新しい</em>':'')+'</b><small>プレイヤーの国 '+w.nations+' ・ '+new Date(w.opened).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'にひらいた</small><i>'+(w.wid===newest&&W.length>1?'みんな同じスタートライン。はじめての人におすすめ':'先に始めた人たちの国がある、にぎやかな地球')+'</i></button>').join('')+'</div><div class="ea-row" style="margin-top:12px"><button class="ea-b pri big shine" id="eaWGo">'+esc2(wName(cur))+'で建国する</button></div>',true);
+  document.querySelectorAll('#eaPanel [data-w]').forEach(b=>b.onclick=async()=>{const w=+b.dataset.w;if(w===(EA.wid||1))return;b.classList.add('ea-busy');const ok=await switchWorld(w);if(ok){toast(wName(w)+'にしました');worldPicker(next)}});
+  const go=$('eaWGo');if(go)go.onclick=()=>{EA.wpicked=true;closePanel();next()}}
 async function rpc(fn,args,quiet){const ae=document.activeElement;const btn=!quiet&&ae&&ae.closest?ae.closest('#eaUI button'):null;if(btn)btn.classList.add('ea-busy');
-  try{for(let i=0;i<2;i++){let res;try{res=await (window.edgeRpc?window.edgeRpc(fn,args||{}):sb.rpc(fn,args||{}))}catch(e){res={error:{message:'network '+(e&&e.message||'')}}}const{data,error}=res;
+  try{for(let i=0;i<2;i++){let res;try{const fw=wfn(fn);res=await (window.edgeRpc?window.edgeRpc(fw,args||{}):sb.rpc(fw,args||{}))}catch(e){res={error:{message:'network '+(e&&e.message||'')}}}const{data,error}=res;
     if(!error){if(data&&data.ok===false&&!quiet)advSay(data.msg||'できませんでした','warn');return data}
     const m=(error.message||'')+' '+(error.code||'')+' '+(error.status||'');const tmo=/57014|timeout|503|upstream/i.test(m),net=/network|fetch|Failed|connection/i.test(m);
     if(i===0&&(tmo||(net&&RO.has(fn)))){await new Promise(r=>setTimeout(r,RO.has(fn)?700:1200));continue}
@@ -1303,7 +1313,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   else if(tab==='set'){h+='<div class="ea-sec">'+ico('coin',14)+'税率 <b id="eaTaxV" style="margin-left:4px">'+N.tax+'%</b> <small>高いと税収↑・安定度↓（20%をこえると下がりはじめる）</small></div><input type="range" id="eaTax" min="0" max="60" value="'+N.tax+'" style="width:100%"><div class="ea-row"><button class="ea-b pri" id="eaTaxB">税率を決める</button></div>'+
       '<div class="ea-sec">'+ico('people',14)+'兵役の法律</div><div class="ea-sel">'+Object.keys(LAW).map(k=>'<button data-law="'+k+'" class="'+(N.law===k?'on':'')+'"><b>'+LAW[k][0]+'</b><small>'+LAW[k][1]+'</small></button>').join('')+'</div>'+
       '<div class="ea-sec">'+ico('crown',14)+'政治体制 <small>変えると安定度−15</small></div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(N.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>'+
-      '<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
+      ''+((EA.worlds&&(EA.worlds.worlds||[]).length>1)?'<div class="ea-sec">'+ico('globe',14)+'サーバー <small>'+esc2(wName())+'で遊んでいます</small></div>':'')+'<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
       '<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
   panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();
   const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();await refreshAll();advSay('国をたたみました。好きな場所をえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
@@ -1332,6 +1342,7 @@ function skinCss(){if(document.getElementById('eaSkinCss'))return;const st=docum
 .ea-skc b{font-size:13px}.ea-skc small{font-size:11.5px;opacity:.8}.ea-skc.on small{color:#ffcf5a;opacity:1}
 .ea-skl{display:grid;gap:10px}.ea-skl i{display:block;height:64px;border-radius:14px;background:rgba(255,255,255,.06)}
 @keyframes eaSkIn{from{opacity:0;transform:translate3d(0,10px,0)}}
+.ea-wl{display:grid;gap:10px}.ea-wc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit;animation:eaSkIn .38s cubic-bezier(.2,.85,.3,1) both;animation-delay:calc(var(--mi,0)*60ms);transition:transform .16s,border-color .2s}.ea-wc:active{transform:scale(.98)}.ea-wc.on{border-color:#ffcf5a;background:rgba(255,207,90,.08)}.ea-wc b{font-size:15px}.ea-wc b em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:99px;background:#ff7a3d;color:#fff;margin-left:6px;vertical-align:2px}.ea-wc small{font-size:12px;opacity:.75}.ea-wc i{font-style:normal;font-size:12.5px;opacity:.9}
 body.lowfx .ea-skc{animation-duration:.2s;animation-delay:0s}
 @media (prefers-reduced-motion:reduce){.ea-skc{animation:none}}`;document.head.appendChild(st)}
 async function skinShop(){skinCss();panel('skin','<div class="ea-ph"><h3>領土スキン<small>自分の土地の見た目を変える</small></h3><button class="ea-x" data-x>×</button></div><div class="ea-skl"><i></i><i></i><i></i></div>',true);
@@ -1889,7 +1900,8 @@ function bossWatch(){const L=(EA.world&&EA.world.boss)||[];if(EA.bossSeen==null)
   d.querySelector('.go').onclick=()=>{clearTimeout(tm);close();if(!p)return;closePanel();setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,3));setTimeout(()=>bossPanel(b),700)}}
 /* ---------- 建国 ---------- */
 function startFound(){if(!me){toast('ログインしてね');return}if(alive()){EA.found=null;openLand('home');return}if(!EA.me){toast('読みこみ中です。少し待ってね');return}
-  EA.found={step:1};setMode('map');closePanel();missionCard();timersDock();hint('建国する場所をタップ（ベージュ＝まだ誰も治めていない土地）');
+  if(!EA.wpicked&&EA.worlds&&!EA.worlds.has&&(EA.worlds.worlds||[]).length>1){worldPicker(startFound);return}
+  EA.found={step:1};setMode('map');closePanel();missionCard();timersDock();hint(((EA.worlds&&(EA.worlds.worlds||[]).length>1)?wName()+'：':'')+'建国する場所をタップ（ベージュ＝まだ誰も治めていない土地）');
   if(V.s<1.6){const m=merc(137,36);V.cx=m[0];V.cy=m[1];V.s=2.2;clampV()}EA.dirty=true;
   advSay('建国できるのは、まだ誰も治めていない土地（ベージュ）です。赤いドクロの武装勢力やCPUの都市国家の土地はえらべません',null,5200)}
 function foundPick(id){const p=P[id];const k=ownerOf(id);EA.sel=id;EA.dirty=true;H(6);const ml=EA.mil.get(id);const cl=EA.claims.get(id);const ok=k==='x'&&!ml&&!cl;
@@ -1934,6 +1946,7 @@ function soonTimer(){return (EA.timers||[]).some(t=>secLeft(t.d)<90)}
 window.earthEnter=async function(){build();EA.on=true;$('eaUI').classList.add('on');document.body.classList.add('in-earth');glInit();setMode(EA.mode||'globe');
   if(!EA.loaded){loadUI('地図を読みこんでいます…',.1);try{await loadWorld()}catch(e){loadUI('地図の読みこみに失敗しました',-1);return}loadUI(null)}
   if(!EA.landPath){EA.landPath=new Path2D();P.forEach(p=>EA.landPath.addPath(p.path))}
+  if(me)await loadWid();
   if(me){const ok=await seedIfNeeded();if(!ok)return}
   await refreshAll();EA.dirty=true;
   if(alive()){const c=P[EA.me.n.capital];if(c){GL.tlon=c.lon;GL.tlat=c.lat;const m=merc(c.lon,c.lat);V.cx=m[0];V.cy=m[1];V.s=2.6;clampV()}setTimeout(()=>{if(!EA.on)return;let x=false;try{x=!!localStorage.getItem('ea_explain')}catch(e){}if(!x)explain()},700)}
