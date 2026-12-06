@@ -294,6 +294,30 @@ a{color:inherit}
 .pin-w .post{border-color:rgba(168,131,74,.45);animation:up .4s ease both}
 .draft-n{display:flex;align-items:center;gap:10px;margin:2px 0 6px;font-size:12.5px;color:var(--sub);animation:up .3s ease both}
 .draft-n button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 12px;font:600 12px var(--got);color:var(--sub)}
+
+/* 写真の編集（切り抜き・色味） */
+.cp .pics div{cursor:pointer}
+.cp .pics div i{position:absolute;left:6px;bottom:6px;padding:1px 7px;border-radius:999px;background:rgba(29,26,23,.72);color:#f4efe4;font:700 10px var(--got);font-style:normal;letter-spacing:.06em}
+.pe h3{display:flex;align-items:center;gap:8px}
+.pe-stage{position:relative;margin:4px auto 10px;border-radius:14px;overflow:hidden;background:#1d1a17;display:flex;align-items:center;justify-content:center;touch-action:none;min-height:180px}
+.pe-stage canvas{display:block;max-width:100%;max-height:52vh;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.pe-stage canvas.flip{opacity:.55;transform:scale(.985)}
+.pe-stage .pe-tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:rgba(29,26,23,.66);color:#f4efe4;font-size:11px;letter-spacing:.06em;pointer-events:none;transition:opacity .3s}
+.pe-lab{margin:12px 0 6px;font:800 12px var(--min);letter-spacing:.18em;color:var(--sub)}
+.pe-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.pe-row::-webkit-scrollbar{display:none}
+.pe-r{flex:0 0 auto;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1.2px var(--line);font-size:12.5px;font-weight:700;color:var(--ink);transition:transform .12s,background .2s,color .2s}
+.pe-r.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.pe-f{flex:0 0 auto;width:64px;text-align:center;font-size:11px;font-weight:700;color:var(--sub);transition:transform .12s}
+.pe-f canvas{display:block;width:64px;height:64px;border-radius:12px;margin-bottom:4px;box-shadow:0 0 0 0 var(--ink);transition:box-shadow .2s}
+.pe-f.on{color:var(--ink)}.pe-f.on canvas{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.pe-r:active,.pe-f:active{transform:scale(.94)}
+.pe-b{display:flex;gap:8px;margin-top:14px}
+/* タグのページ */
+.taghd{margin:10px 18px 4px;padding:18px 18px 16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);animation:up .35s ease both}
+.taghd small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.taghd b{display:block;margin:2px 0 4px;font:800 24px/1.3 var(--min);color:var(--shu);word-break:break-all}
+.taghd p{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+.taghd .btn{height:40px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -484,7 +508,7 @@ function compose(card,preset){if(needLogin())return;PICS=[];
   sheet('<div class="cp"><div style="display:flex;align-items:center;gap:10px">'+avatar(ME,36)+'<b style="flex:1">'+esc(ME.name)+'</b><button class="btn sm" id="cpGo" disabled>投稿</button></div><textarea id="cpT" maxlength="500" placeholder="いまどうしてる？ #タグ もつけられるよ"></textarea>'+(card&&card.u?cardHtml(card):'')+'<div class="pics" id="cpP"></div><div class="bar"><label class="ib" title="写真">'+I.img+'<input type="file" id="cpF" accept="image/*" multiple hidden></label><button class="btn sub sm" id="cpM" type="button">集合をかける</button><span class="cnt" id="cpC">写真4枚まで</span><span style="flex:1"></span><span class="cnt" id="cpN">0/500</span></div><p class="note">本名・学校名・住所・連絡先や、顔がはっきり分かる友だちの写真は載せないでね。<a href="#/rules" data-x>ルール</a></p></div>',function(ov,close){
     var ta=ov.querySelector("#cpT"),go=ov.querySelector("#cpGo"),f=ov.querySelector("#cpF");ov.querySelector("#cpM").onclick=function(){close();setTimeout(meetCompose,320)};
     var upd=function(){ov.querySelector("#cpN").textContent=ta.value.length+"/500";go.disabled=!(ta.value.trim()||PICS.length||(card&&card.u))};
-    var DK="tg_draft",useDraft=!preset&&!(card&&card.u);if(useDraft){try{var dr=localStorage.getItem(DK);if(dr){ta.value=dr;var nt=document.createElement("div");nt.className="draft-n";nt.innerHTML='<span>下書きをもどしました</span><button type="button">消す</button>';ta.after(nt);nt.querySelector("button").onclick=function(){ta.value="";try{localStorage.removeItem(DK)}catch(e){}nt.remove();upd();ta.focus()}}}catch(e){}}
+    try{localStorage.removeItem("tg_draft")}catch(e){}var DK="tg_draft:"+ME.id,useDraft=!preset&&!(card&&card.u);if(useDraft){try{var dr=localStorage.getItem(DK);if(dr){ta.value=dr;var nt=document.createElement("div");nt.className="draft-n";nt.innerHTML='<span>下書きをもどしました</span><button type="button">消す</button>';ta.after(nt);nt.querySelector("button").onclick=function(){ta.value="";try{localStorage.removeItem(DK)}catch(e){}nt.remove();upd();ta.focus()}}}catch(e){}}
     if(preset){ta.value=preset;}ta.oninput=function(){upd();if(useDraft){try{ta.value.trim()?localStorage.setItem(DK,ta.value):localStorage.removeItem(DK)}catch(e){}}};setTimeout(function(){ta.focus();if(preset){var i=preset.indexOf("\n\n")+2;try{ta.setSelectionRange(i,i)}catch(e){}}},350);upd();
     f.onchange=async function(){var fs=[].slice.call(f.files||[]).slice(0,4-PICS.length);f.value="";for(var i=0;i<fs.length;i++){try{var b=await shrink(fs[i]);PICS.push(b)}catch(e){toast("写真を読みこめませんでした")}}drawPics(ov);upd()};
     go.onclick=async function(){go.disabled=true;go.textContent="投稿中…";
@@ -492,8 +516,47 @@ function compose(card,preset){if(needLogin())return;PICS=[];
         var p=await rpc("tg_post_create",{p_body:ta.value,p_images:paths,p_card:card&&card.u?card:null});if(useDraft){try{localStorage.removeItem(DK)}catch(e){}}close();hap([10,30,10]);toast("投稿しました");
         if(CUR==="home"&&HMODE==="new"){var fd=$("feed");if(fd){var e=fd.querySelector(".empty");if(e)e.remove();fd.prepend(postEl(p))}}else if(CUR==="home"){HMODE="new";localStorage.setItem("tg_hm2","new");vHome()}else location.hash="#/";
       }catch(e){err(e);go.disabled=false;go.textContent="投稿"}}})}
-function drawPics(ov){var box=ov.querySelector("#cpP");box.innerHTML=PICS.map(function(b,i){return '<div style="background-image:url('+URL.createObjectURL(b)+')"><button data-i="'+i+'">×</button></div>'}).join("");ov.querySelector("#cpC").textContent=PICS.length?PICS.length+"/4枚":"写真は4枚まで";
-  box.querySelectorAll("button").forEach(function(b){b.onclick=function(){PICS.splice(+b.dataset.i,1);drawPics(ov)}})}
+function drawPics(ov){var box=ov.querySelector("#cpP");box.innerHTML=PICS.map(function(b,i){return '<div data-e="'+i+'" style="background-image:url('+URL.createObjectURL(b)+')"><button data-i="'+i+'">×</button><i>'+(b._ed?"編集済み":"編集")+'</i></div>'}).join("");
+  box.querySelectorAll("[data-e]").forEach(function(d){d.onclick=function(e){if(e.target.closest("button"))return;hap();picEdit(+d.dataset.e,function(nb){PICS[+d.dataset.e]=nb;drawPics(ov)})}});ov.querySelector("#cpC").textContent=PICS.length?PICS.length+"/4枚":"写真は4枚まで";
+  box.querySelectorAll("button").forEach(function(b){b.onclick=function(e){e.stopPropagation();PICS.splice(+b.dataset.i,1);drawPics(ov)}})}
+
+/* ---------- 写真の編集（切り抜き・色味） ---------- */
+var PE_R=[["元のまま",0],["正方形",1],["たて 4:5",.8],["よこ 16:9",16/9]];
+var PE_F=[["なし",""],["あたたか","warm"],["すずしい","cool"],["墨","mono"],["セピア","sepia"],["くっきり","vivid"],["ふんわり","soft"],["夕ぐれ","dusk"]];
+function peApply(d,f){if(!f)return;var a=d.data,n=a.length,i,r,g,b,l;
+  for(i=0;i<n;i+=4){r=a[i];g=a[i+1];b=a[i+2];
+    if(f==="warm"){r=r*1.06+10;g=g*1.01+3;b=b*.9}
+    else if(f==="cool"){r=r*.92;g=g*1.0+2;b=b*1.06+12}
+    else if(f==="mono"){l=.299*r+.587*g+.114*b;l=(l-128)*1.12+128;r=g=b=l}
+    else if(f==="sepia"){var R=.393*r+.769*g+.189*b,G=.349*r+.686*g+.168*b,B=.272*r+.534*g+.131*b;r=r*.15+R*.85;g=g*.15+G*.85;b=b*.15+B*.85}
+    else if(f==="vivid"){l=.299*r+.587*g+.114*b;r=l+(r-l)*1.35;g=l+(g-l)*1.35;b=l+(b-l)*1.35;r=(r-128)*1.1+128;g=(g-128)*1.1+128;b=(b-128)*1.1+128}
+    else if(f==="soft"){l=.299*r+.587*g+.114*b;r=l+(r-l)*.85;g=l+(g-l)*.85;b=l+(b-l)*.85;r=r*.86+34;g=g*.86+32;b=b*.86+30}
+    else if(f==="dusk"){r=r*1.08+14;g=g*.94+2;b=b*.98+18;l=.299*r+.587*g+.114*b;r=l+(r-l)*.9;g=l+(g-l)*.9;b=l+(b-l)*.9}
+    a[i]=r<0?0:r>255?255:r;a[i+1]=g<0?0:g>255?255:g;a[i+2]=b<0?0:b>255?255:b}}
+function peRect(w,h,ratio,fx,fy){if(!ratio)return{x:0,y:0,w:w,h:h};var cw=w,ch=w/ratio;if(ch>h){ch=h;cw=h*ratio}return{x:(w-cw)*fx,y:(h-ch)*fy,w:cw,h:ch}}
+function peDraw(cv,im,st,maxS){var rc=peRect(im.naturalWidth,im.naturalHeight,st.r,st.fx,st.fy),k=Math.min(1,maxS/Math.max(rc.w,rc.h));cv.width=Math.max(1,Math.round(rc.w*k));cv.height=Math.max(1,Math.round(rc.h*k));
+  var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,rc.x,rc.y,rc.w,rc.h,0,0,cv.width,cv.height);
+  if(st.f){var d=g.getImageData(0,0,cv.width,cv.height);peApply(d,st.f);g.putImageData(d,0,0)}return rc}
+function picEdit(idx,done){var src=PICS[idx];if(!src)return;var im=new Image();im.onload=function(){
+  var st=src._st?Object.assign({},src._st):{r:0,f:"",fx:.5,fy:.5};
+  sheet('<div class="pe"><h3>写真を整える</h3><div class="pe-stage" id="peS"><canvas id="peC"></canvas><span class="pe-tip" id="peT">ドラッグで位置をずらせます</span></div><div class="pe-lab">切り抜き</div><div class="pe-row" id="peR">'+PE_R.map(function(r,i){return '<button class="pe-r" data-r="'+i+'">'+r[0]+'</button>'}).join("")+'</div><div class="pe-lab">色味</div><div class="pe-row" id="peF">'+PE_F.map(function(f,i){return '<button class="pe-f" data-f="'+i+'"><canvas width="64" height="64"></canvas>'+f[0]+'</button>'}).join("")+'</div><div class="pe-b"><button class="btn sub" data-x>やめる</button><button class="btn" id="peOk">この写真にする</button></div></div>',function(ov,close){
+    var cv=ov.querySelector("#peC"),tip=ov.querySelector("#peT"),stage=ov.querySelector("#peS");
+    var thumb=document.createElement("canvas");peDraw(thumb,im,{r:1,f:"",fx:.5,fy:.5},64);
+    ov.querySelectorAll(".pe-f canvas").forEach(function(c,i){var g=c.getContext("2d");g.drawImage(thumb,0,0,64,64);if(PE_F[i][1]){var d=g.getImageData(0,0,64,64);peApply(d,PE_F[i][1]);g.putImageData(d,0,0)}});
+    var raf=0,render=function(anim){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){peDraw(cv,im,st,720);if(anim){cv.classList.add("flip");requestAnimationFrame(function(){requestAnimationFrame(function(){cv.classList.remove("flip")})})}})};
+    var mark=function(){ov.querySelectorAll(".pe-r").forEach(function(b){b.classList.toggle("on",PE_R[+b.dataset.r][1]===st.r)});ov.querySelectorAll(".pe-f").forEach(function(b){b.classList.toggle("on",PE_F[+b.dataset.f][1]===st.f)});tip.style.opacity=st.r?1:0};
+    ov.querySelectorAll(".pe-r").forEach(function(b){b.onclick=function(){hap();st.r=PE_R[+b.dataset.r][1];st.fx=.5;st.fy=.5;mark();render(true)}});
+    ov.querySelectorAll(".pe-f").forEach(function(b){b.onclick=function(){hap();st.f=PE_F[+b.dataset.f][1];mark();render(true)}});
+    var drag=null;stage.addEventListener("pointerdown",function(e){if(!st.r)return;drag={x:e.clientX,y:e.clientY,fx:st.fx,fy:st.fy};try{stage.setPointerCapture(e.pointerId)}catch(x){}tip.style.opacity=0});
+    stage.addEventListener("pointermove",function(e){if(!drag)return;var rc=peRect(im.naturalWidth,im.naturalHeight,st.r,0,0),sx=im.naturalWidth-rc.w,sy=im.naturalHeight-rc.h,k=rc.w/Math.max(1,cv.getBoundingClientRect().width);
+      if(sx>0)st.fx=Math.min(1,Math.max(0,drag.fx-(e.clientX-drag.x)*k/sx));if(sy>0)st.fy=Math.min(1,Math.max(0,drag.fy-(e.clientY-drag.y)*k/sy));render(false)});
+    var end=function(){drag=null};stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+    ov.querySelector("#peOk").onclick=function(){var b=this;b.disabled=true;b.textContent="仕上げ中…";setTimeout(function(){var out=document.createElement("canvas");peDraw(out,im,st,1280);
+      var fin=function(nb){if(!nb){toast("うまく保存できませんでした");b.disabled=false;b.textContent="この写真にする";return}nb._st=Object.assign({},st);nb._ed=!!(st.r||st.f);nb._orig=src._orig||src;close();done(nb)};
+      var tryQ=function(q){out.toBlob(function(x){if(!x)return fin(null);if(x.size>560000&&q>.5)return tryQ(q-.12);fin(x)},"image/webp",q)};
+      out.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.86);else out.toBlob(fin,"image/jpeg",.84)},"image/webp",.86)},30)};
+    mark();render(false)})};
+  im.onerror=function(){toast("写真を読みこめませんでした")};im.src=URL.createObjectURL(src._orig||src)}
 function shrink(file){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var M=1280,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);
   var tryQ=function(q){c.toBlob(function(b){if(!b)return rej();if(b.size>560000&&q>.5)return tryQ(q-.12);res(b)},"image/webp",q)};
   c.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.84);else c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.82)},"image/webp",.84)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
@@ -534,7 +597,9 @@ function settings(){sheet('<h3>設定</h3><div class="menu"><button onclick="loc
 async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
   var inp=$("sQ"),t;var run=async function(){var v=inp.value.trim().replace(/^[#@]/,"");try{var r=await rpc("tg_search",{p_q:v});var box=$("sr");box.innerHTML="";
       if(!v){box.innerHTML='<div class="sec">最近よく投稿している人</div>'+(r.users.length?r.users.map(userRow).join(""):'<div class="empty" style="padding:24px">まだいません</div>')+'<div class="sec">みんなの投稿</div><div id="sf"></div>';loadFeed($("sf"),{mode:"new"});return}
-      box.innerHTML=(r.users.length?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
+      var isTag=/^#/.test(inp.value.trim())&&!/\s/.test(v);
+      box.innerHTML=(isTag?'<div class="taghd"><small>タグ</small><b>#'+esc(v)+'</b><p>'+(r.posts.length?(r.posts.length>=20?"20件以上":r.posts.length+"件")+'の投稿があります':'まだこのタグの投稿はありません。いちばん乗りしてみよう')+'</p><button class="btn" id="tgW">このタグで投稿する</button></div>':'')+(r.users.length&&!isTag?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
+      var tw=$("tgW");if(tw)tw.onclick=function(){if(needLogin())return;compose(null,"#"+v+"\n\n")};
       if(!r.posts.length)sp.innerHTML='<div class="empty" style="padding:24px">見つかりませんでした</div>';else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}catch(e){err(e)}};
   inp.oninput=function(){clearTimeout(t);t=setTimeout(run,350)};run()}
 /* ---------- 通知 ---------- */
