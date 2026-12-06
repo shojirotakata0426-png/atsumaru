@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v242',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v243',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3016,7 +3016,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=242.1';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=243';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5048,7 +5048,7 @@ loop();
 
 /* ================= シート ================= */
 let sheetKind=null;
-function openSheet(kind,{icon,title,sub,color,short}){try{if(sheetKind!==kind)scrollTop0($('shBody'))}catch(e){}amPush();document.querySelectorAll('.img-ov').forEach(e=>e.remove());sheetKind=kind;sheet.dataset.k=kind;const _ik=typeof IC!=='undefined'&&(IC[kind]?kind:{arcrank:'trophy',jumprank:'trophy',gfwin:'trophy',acshop:'shop',invite:'heart',hkmenu:'sync'}[kind]);$('shIc').innerHTML=_ik?icI(_ik,'shi'):(ICON[EMOJI_ICON[icon]||icon]||esc(icon));$('shIc').classList.toggle('has-img',!!_ik);$('shIc').style.color=(color||'').replace(/rgba\((\d+),(\d+),(\d+),[^)]*\)/,'rgb($1,$2,$3)')||'var(--ink)';$('shIc').style.background=color||'rgba(255,255,255,.06)';$('shT').textContent=title;$('shS').textContent=sub||'';
+function openSheet(kind,{icon,title,sub,color,short}){{const cn=$('chNew');if(cn)cn.remove()}try{if(sheetKind!==kind)scrollTop0($('shBody'))}catch(e){}amPush();document.querySelectorAll('.img-ov').forEach(e=>e.remove());sheetKind=kind;sheet.dataset.k=kind;const _ik=typeof IC!=='undefined'&&(IC[kind]?kind:{arcrank:'trophy',jumprank:'trophy',gfwin:'trophy',acshop:'shop',invite:'heart',hkmenu:'sync'}[kind]);$('shIc').innerHTML=_ik?icI(_ik,'shi'):(ICON[EMOJI_ICON[icon]||icon]||esc(icon));$('shIc').classList.toggle('has-img',!!_ik);$('shIc').style.color=(color||'').replace(/rgba\((\d+),(\d+),(\d+),[^)]*\)/,'rgb($1,$2,$3)')||'var(--ink)';$('shIc').style.background=color||'rgba(255,255,255,.06)';$('shT').textContent=title;$('shS').textContent=sub||'';
   sheet.classList.toggle('short',!!short);$('composer').classList.toggle('on',kind==='plaza'||kind==='dm');sheet.classList.add('on');updateChrome()}
 function closeSheet(keepFocus){sheet.classList.remove('on');sheetKind=null;if(!keepFocus){setFocus('home');ctl.tr=96;ctl.tph=1.08}updateChrome();document.activeElement&&document.activeElement.blur()}
 $('shX').onclick=()=>{sfx.tap();closeSheet()};
@@ -5238,7 +5238,7 @@ function setTab(t){hap();sfx.tap();
   if(t==='plaza'){if(view!=='system'){warpTo('system',()=>focusOn('plaza'));return}tab='home';updateChrome();focusOn('plaza');return}
   if(sheet.classList.contains('on'))closeSheet();
   if(t==='home'&&view==='galaxy'){goHomeWarp()}
-  tab=t;if(t==='play')renderPlay();if(t==='me')renderMePage();if(t==='friends'){renderFriends();loadFriends()}updateChrome();const tb=document.querySelector('#tabbar [data-tab="'+t+'"]');if(tb){tb.classList.remove('bounce');void tb.offsetWidth;tb.classList.add('bounce')}}
+  tab=t;if(t==='play'){window._pnAnim=1;renderPlay()}if(t==='me')renderMePage();if(t==='friends'){renderFriends();loadFriends()}updateChrome();const tb=document.querySelector('#tabbar [data-tab="'+t+'"]');if(tb){tb.classList.remove('bounce');void tb.offsetWidth;tb.classList.add('bounce')}}
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function openGame(id){if(id==='world'){tab='home';goWorld();return}tab='home';updateChrome();if(view!=='system')warpTo('system',()=>focusOn(id));else focusOn(id)}
 function planetArt(p){setTimeout(miniLoop,30);return '<div class="pa pa-w" style="box-shadow:0 0 30px '+p.glow.replace('.9','.3')+'"><canvas class="pa3d" data-pid="'+p.id+'" width="160" height="160"></canvas>'+(IC[p.id]?icI(p.id,'pa-ic'):'')+'</div>'}
@@ -5264,7 +5264,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
   const CH='<svg class="pn-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   const live=c=>c?'<span class="pn-live"><i></i>'+c+'人</span>':'';
   const big=(g,img,en,name,desc,sh,cls)=>'<button class="pn-big'+(cls||'')+'" data-g="'+g+'" style="--sh:'+sh+'"><img src="'+img+'" alt="" loading="lazy">'+live(C[g])+'<span class="en">'+en+'</span><b>'+name+'</b><span class="d">'+desc+'</span></button>';
-  $('playList').className='pn';
+  $('playList').className='pn'+(window._pnAnim&&!document.body.classList.contains('no-motion')?' pn-in':'');window._pnAnim=0;
   $('playList').innerHTML=playSeg()+
     '<button class="pn-today" data-g="sync"><img src="lp/k0.webp" alt=""><span class="lb">TODAY</span><h2>今日のアワセロ！</h2><p>'+esc(syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう')+'</p><span class="ans">'+(syncDone?'結果を見る':'答える')+'<u>'+CH+'</u></span></button>'+
     sfCard()+misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
@@ -5823,7 +5823,7 @@ function ipBattle(k,chain){const big=k%10===9,ov=document.createElement('div');o
       if(!rage&&hp/hp0<.5){rage=true;const rg=$('btRage');rg.classList.add('on');setTimeout(()=>rg.classList.remove('on'),1600);blip(70,.5,.08,'sawtooth');hap([50,50,50]);shake=.3;nextS=Math.min(nextS,1.5)}
       const rm=rage?.8:1;
       if(auto&&!hold&&shield<=0){autoT+=dt;while(autoT>=1/7){autoT-=1/7;const r=cv.getBoundingClientRect(),o=ov.getBoundingClientRect();hitAt(r.left-o.left+r.width*(.32+Math.random()*.36),r.top-o.top+r.height*(.3+Math.random()*.4))}}
-      if(hold){holdAcc+=dt;while(holdAcc>=1/7){holdAcc-=1/7;hitAt(hold.x+(Math.random()-.5)*30,hold.y+(Math.random()-.5)*30)}}
+      if(hold){holdAcc+=dt;while(hold&&holdAcc>=1/7){holdAcc-=1/7;hitAt(hold.x+(Math.random()-.5)*30,hold.y+(Math.random()-.5)*30)}}
       autoAcc+=dt;if(autoAcc>=1){autoAcc-=1;const r=cv.getBoundingClientRect(),o=ov.getBoundingClientRect();dmg(r.left-o.left+r.width*(.3+Math.random()*.4),r.top-o.top+r.height*.25,a*.8/(auto?.8:1),'🪮 ','au')}
       nextW-=dt;if(nextW<=0){nextW=((big?1.8:2.6)+Math.random()*1.5)*rm;W.style.left=(18+Math.random()*64)+'%';W.style.top=(20+Math.random()*55)+'%';W.style.display='block';wT=0;clearTimeout(W._t);W._t=setTimeout(()=>W.style.display='none',(big?900:1200)/spd)}
       if(W.style.display==='block'){wT+=dt;if(auto&&wT>.4)weak()}
@@ -7890,10 +7890,19 @@ async function openChat(){openSheet('plaza',{icon:'💬',title:'広場',sub:'い
   chatMsgs.forEach(m=>appendMsg(m,false));body.scrollTop=body.scrollHeight}
 function appendMsg(m,anim){if(blocked.has(m.user_id))return;const list=$('chatList');if(!list)return;const sys=list.querySelector('.sys');if(sys)sys.remove();
   const self=me&&m.user_id===me.id;const d=document.createElement('div');d.className='msg'+(self?' self':'');if(!anim)d.style.animation='none';
-  const t=new Date(m.created_at);const tm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+  const t=new Date(m.created_at);const dk=t.getFullYear()+'-'+t.getMonth()+'-'+t.getDate();if(list.dataset.dk!==dk){list.dataset.dk=dk;const sp=document.createElement('div');sp.className='ch-day';sp.innerHTML='<span>'+chDay(t)+'</span>';if(!anim)sp.style.animation='none';list.appendChild(sp)}
+  const body0=$('shBody'),near=!body0||body0.scrollHeight-body0.scrollTop-body0.clientHeight<160;const tm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
   d.innerHTML='<div class="mav">'+avH(m.avatar,'xl',self?null:m.user_id)+'</div><div class="mb"><div class="mh"><b>'+esc(m.name||'だれか')+'</b>'+ttlB(m.user_id)+'<time>'+tm+'</time>'+(self?'':'<button aria-label="メニュー">⋯</button>')+'</div><div class="mt">'+msgBody(m.body)+'</div></div>';
   if(!self)d.querySelector('button').onclick=()=>msgMenu(m);
-  list.appendChild(d);const body=$('shBody');if(body.scrollHeight-body.scrollTop-body.clientHeight<160||self)body.scrollTop=body.scrollHeight}
+  list.appendChild(d);const body=$('shBody');if(near||self)body.scrollTop=body.scrollHeight;else if(anim)chNew(1)}
+function chDay(t){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),x=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();if(x===d0)return 'きょう';if(x===d0-864e5)return 'きのう';return (t.getMonth()+1)+'月'+t.getDate()+'日（'+'日月火水木金土'[t.getDay()]+'）'}
+/* 広場：上を読んでいる間に届いた新しいメッセージのお知らせ */
+function chNew(k){const sh=$('sheet'),body=$('shBody');if(!sh||!body)return;let b=$('chNew');
+  if(!b){b=document.createElement('button');b.id='chNew';b.type='button';b.dataset.n='0';b.innerHTML='新しいメッセージ <b>0</b>件<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';sh.appendChild(b);
+    b.onclick=()=>{hap(6);body.scrollTo({top:body.scrollHeight,behavior:document.body.classList.contains('no-motion')?'auto':'smooth'});chNewHide()};
+    if(!body._chs){body._chs=1;body.addEventListener('scroll',()=>{if($('chNew')&&(sheetKind!=='plaza'||body.scrollHeight-body.scrollTop-body.clientHeight<60))chNewHide()},{passive:true})}}
+  const n=(+b.dataset.n||0)+k;b.dataset.n=n;const nb=b.querySelector('b');nb.textContent=n>99?'99+':n;nb.classList.remove('bp');void nb.offsetWidth;nb.classList.add('bp')}
+function chNewHide(){const b=$('chNew');if(!b||b.classList.contains('out'))return;b.classList.add('out');setTimeout(()=>b.remove(),230)}
 async function sendChat(){const inp=$('chatIn');const v=inp.value.trim();if(!v)return;inp.value='';
   const {data:row,error}=await sb.from('chat_messages').insert({room:'plaza',body:v}).select().single();
   if(error){inp.value=v;toast(String(error.message).includes('slow')?'ちょっと待ってから送ってね':'送れなかった…')}else{chatSent(row);sfx.tap();bump('chat');mis('chat')}}
@@ -9364,6 +9373,11 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'広場が読みやすく',items:[
+  ['💬','広場','日付が変わるところに「きょう」「きのう」の区切りが出るようになりました。上のほうを読んでいる間に新しいメッセージが来ると「新しいメッセージ ◯件」が出て、押すといちばん下へ戻れます'],
+  ['🎮','あそぶ','「あそぶ」を開いたとき、カードが順番にすっと出てくるようにしました（設定でアニメをオフにしている人には出ません）'],
+  ['🛠','不具合','地球戦争の「自動」タブを開いたまま画面を切りかえるとエラーになることがあったのを直しました。ボスバトルで長押し中にエラーが出ることがあったのも直しました'],
+  ['🔗','ツナガル','投稿を「引用」して、ひとこと添えて投稿できるようになりました。通知が「きょう・きのう」ごとに分かれ、さがすに「よく使われているタグ」が出ます']]},
  {date:'自動でいちばん新しい版になるように',items:[
  ['🔄','自動更新','新しい版が出たら、アプリを開いたときに自動で読み込み直すようにしました。古い画面のまま残ることがなくなります'],
  ['⚔','軍団','軍団に入れる軍の数に上限はありません']]},
@@ -9901,7 +9915,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'242',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'243',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10021,6 +10035,26 @@ body.no-motion .mo-coin,body.no-motion .mo-ring{display:none}
 .bz-big{font-variant-numeric:tabular-nums}.bz-big.bz-tick{animation:bzTick .45s cubic-bezier(.3,.7,.4,1)}
 body.no-motion .fitd-card,body.no-motion .bz-big.bz-tick{animation:none}
 @media (prefers-reduced-motion:reduce){.fitd-card,.bz-big.bz-tick{animation:none}}
+/* v243 広場の日付の区切り・新着のお知らせ／あそぶの登場 */
+.ch-day{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 -2px;font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:.1em;animation:chdIn .4s ease both}
+.ch-day::before,.ch-day::after{content:'';flex:1;height:1px;background:var(--line)}
+.ch-day span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+#chNew{position:absolute;left:50%;bottom:calc(var(--safe-b) + 78px);z-index:4;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 15px;border-radius:99px;border:1px solid rgba(255,207,90,.5);background:#1c1f38;color:#ffe9b0;font:inherit;font-size:12.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.45);transform:translateX(-50%);animation:chnIn .32s cubic-bezier(.2,.9,.3,1.15) both}
+#chNew b{display:inline-block;min-width:1em;text-align:center;color:#ffcf5a}#chNew b.bp{animation:chnB .3s ease}
+#chNew.out{animation:chnOut .22s ease forwards;pointer-events:none}
+@keyframes chdIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes chnIn{from{opacity:0;transform:translate(-50%,14px) scale(.94)}}
+@keyframes chnOut{to{opacity:0;transform:translate(-50%,10px)}}
+@keyframes chnB{45%{transform:scale(1.28)}}
+.pn-in>*{animation:pnIn .46s cubic-bezier(.2,.8,.25,1) backwards}
+.pn-in>*:nth-child(2){animation-delay:.04s}.pn-in>*:nth-child(3){animation-delay:.08s}.pn-in>*:nth-child(4){animation-delay:.12s}.pn-in>*:nth-child(5){animation-delay:.16s}.pn-in>*:nth-child(6){animation-delay:.2s}.pn-in>*:nth-child(n+7){animation-delay:.24s}
+.pn-in .pn-rail>.pn-big{animation:pnInX .5s cubic-bezier(.2,.8,.25,1) backwards}.pn-in .pn-rail>.pn-big:nth-child(1){animation-delay:.16s}.pn-in .pn-rail>.pn-big:nth-child(2){animation-delay:.22s}.pn-in .pn-rail>.pn-big:nth-child(3){animation-delay:.28s}
+.pn-in .pn-list>*{animation:pnIn .42s cubic-bezier(.2,.8,.25,1) backwards}
+.pn-in .pn-list>*:nth-child(1){animation-delay:.26s}.pn-in .pn-list>*:nth-child(2){animation-delay:.29s}.pn-in .pn-list>*:nth-child(3){animation-delay:.32s}.pn-in .pn-list>*:nth-child(4){animation-delay:.35s}.pn-in .pn-list>*:nth-child(5){animation-delay:.38s}.pn-in .pn-list>*:nth-child(6){animation-delay:.41s}.pn-in .pn-list>*:nth-child(7){animation-delay:.44s}.pn-in .pn-list>*:nth-child(n+8){animation-delay:.47s}
+@keyframes pnIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes pnInX{from{opacity:0;transform:translateX(26px)}}
+body.no-motion .ch-day,body.no-motion #chNew,body.no-motion #chNew b{animation:none}
+@media (prefers-reduced-motion:reduce){.ch-day,#chNew,#chNew b,.pn-in>*,.pn-in .pn-rail>.pn-big,.pn-in .pn-list>*{animation:none}}
 </style>
 <script>
 /* ===== v211：アツマル・モーション ===== */
@@ -10397,7 +10431,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=242" defer></script>
+<script src="v140.js?v=243" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
