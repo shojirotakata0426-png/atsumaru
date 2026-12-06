@@ -139,7 +139,8 @@ const cpuName=code=>(EA.cpu[code]||{}).name||'CPUの国';
 const keyName=k=>k==='x'?'未統治地':k.startsWith('u:')?((EA.nat&&EA.nat[k])||{}).full||'国':cpuName(k.slice(2));
 const hashc=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const keyColor=k=>k==='x'?XCOL:k.startsWith('u:')?((EA.nat&&EA.nat[k])||{}).color||'#fff':CPUPAL[hashc(k)%CPUPAL.length];
-/* v227：領土スキン（🪙で買う模様。国の色の上に重ねて描く） */
+/* v227：領土スキン（🪙で買う模様。国の色の上に重ねて描く）
+   模様は土地に貼りつける（拡大率を2倍きざみに丸めて、拡大・移動しても模様が土地の上をすべらないように） */
 const SKINS={stripe:'斜めストライプ',dot:'水玉',check:'市松',wave:'青海波',hex:'亀甲',star:'星くず',gold:'金の国境',sakura:'さくら',ice:'氷河',lava:'マグマ',neon:'ネオン',aurora:'オーロラ',galaxy:'銀河',rainbow:'にじ',goldfill:'黄金'};
 const SKFULL={sakura:1,ice:1,lava:1,neon:1,aurora:1,galaxy:1,rainbow:1,goldfill:1};
 const skinOf=k=>k&&k.startsWith('u:')?((((EA.nat||{})[k])||{}).skin||''):'';
@@ -162,7 +163,7 @@ function skinTile(sk){if(SKC[sk])return SKC[sk];const n={stripe:14,dot:16,check:
   else if(sk==='sakura'){x.fillStyle='#f6a9c4';x.fillRect(0,0,n,n);const pt=(cx,cy,r,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<5;k++){x.rotate(Math.PI*2/5);x.beginPath();x.ellipse(0,-r*.55,r*.32,r*.55,0,0,7);x.fill()}x.fillStyle='#e05a8a';x.beginPath();x.arc(0,0,r*.16,0,7);x.fill();x.restore()};pt(n*.28,n*.3,n*.2,.2);pt(n*.75,n*.72,n*.15,1)}
   else if(sk==='gold'){x.strokeStyle='rgba(255,220,130,.32)';x.lineWidth=1;x.beginPath();x.moveTo(0,n);x.lineTo(n,0);x.stroke()}
   return SKC[sk]=c}
-function skinFill(g,k,path,sc){const sk=skinOf(k);if(!sk||!SKINS[sk])return;try{const pt=g.createPattern(skinTile(sk),'repeat');if(pt&&pt.setTransform&&sc)pt.setTransform(new DOMMatrix().scale(1/sc));const ga=g.globalAlpha;if(SKFULL[sk])g.globalAlpha=ga*.96;g.fillStyle=pt;path?g.fill(path):g.fill();g.globalAlpha=ga;if(sk==='neon'){g.strokeStyle='rgba(0,240,255,.95)';g.lineWidth=(sc?2/sc:2);path?g.stroke(path):g.stroke()}
+function skinFill(g,k,path,sc){const sk=skinOf(k);if(!sk||!SKINS[sk])return;try{const pt=g.createPattern(skinTile(sk),'repeat');if(pt&&pt.setTransform&&sc){const q=Math.pow(2,Math.round(Math.log2(sc)));pt.setTransform(new DOMMatrix().scale(1/q))}const ga=g.globalAlpha;if(SKFULL[sk])g.globalAlpha=ga*.96;g.fillStyle=pt;path?g.fill(path):g.fill();g.globalAlpha=ga;if(sk==='neon'){g.strokeStyle='rgba(0,240,255,.95)';g.lineWidth=(sc?2/sc:2);path?g.stroke(path):g.stroke()}
   if(sk==='gold'){g.strokeStyle='rgba(240,200,110,.95)';g.lineWidth=(sc?2.2/sc:2.2);path?g.stroke(path):g.stroke()}}catch(e){}}
 const relOf=(a,b)=>{if(!EA.rel)return{};const k=a<b?a+'|'+b:b+'|'+a;return EA.rel[k]||{}};
 const isWar=(a,b)=>!!relOf(a,b).war;const isAlly=(a,b)=>a===b||!!relOf(a,b).ally;
