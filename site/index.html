@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v229',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v230',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2550,6 +2550,11 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-g b{display:block;font-size:16.5px;font-weight:900;margin-top:5px}
 .pn-g .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5;color:#6a6478;font-weight:700;margin-top:2px}
 .pn-g .ar,.pn-plaza .ar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(255,122,69,.9)}
+#lostOv{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,8,20,.82);opacity:0;transition:opacity .3s}#lostOv.on{opacity:1}
+#lostOv .lo-c{width:min(420px,100%);background:#141a33;color:#eef1ff;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px 18px 16px;text-align:center;transform:translateY(12px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}#lostOv.on .lo-c{transform:none}
+#lostOv .lo-i svg{width:52px;height:52px}#lostOv b{display:block;font-size:18px;font-weight:900;margin:6px 0 8px}#lostOv p{font-size:13px;line-height:1.7;color:#c4cae6;margin:0 0 14px}#lostOv em{font-style:normal;color:#ffd27a;font-weight:800}
+#lostOv .lo-b{display:block;width:100%;margin-top:8px;padding:13px 0;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}#lostOv .lo-b.main{border:0;background:linear-gradient(135deg,#ffb02e,#ff7a45);color:#1d1a2e}#lostOv .lo-b.ghost{background:none;border:0;color:#8d94b8;font-size:12.5px;font-weight:700}
+#lostOv small{display:block;font-size:11.5px;color:#8d94b8;line-height:1.6;margin-top:8px}
 .tg-1tap{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,138,107,.45);background:linear-gradient(135deg,rgba(255,138,107,.16),rgba(143,180,230,.12));color:inherit;font:inherit;text-align:left;cursor:pointer;animation:tgIn .5s .3s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s}
 .tg-1tap:active{transform:scale(.97)}.tg-1tap span{flex:1;min-width:0}.tg-1tap b{display:block;font-size:14.5px;font-weight:900}.tg-1tap small{display:block;font-size:11.5px;opacity:.75}.tg-1tap.done{border-color:rgba(79,209,184,.6);background:rgba(79,209,184,.12)}
 @keyframes tgIn{from{opacity:0;transform:translateY(8px)}}
@@ -3011,7 +3016,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=229';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=230';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5141,7 +5146,14 @@ async function boot(tries){tries=tries||0;if(!tries)loadPop();
   }catch(e){console.warn('boot',e);
     if(tries<3||(me&&tries<30)){setTimeout(()=>boot(tries+1),[1500,3000,6000][tries]||10000);if(tries>=1)bootErr(true);return}
     bootErr(true);return}
-  bootErr(false);showOnb(false)}
+  bootErr(false);{let c=null;try{c=JSON.parse(localStorage.getItem('am_me1')||'null')}catch(e){}if(c&&c.id&&c.handle&&!window.__lostShown){window.__lostShown=1;me=null;lostAcct(c);return}}showOnb(false)}
+// ログインが切れてしまった人（この端末で前に使っていたアカウントがある）：いきなり新規登録にせず、もどる方法を案内する
+function lostAcct(c){const ov=document.createElement('div');ov.id='lostOv';ov.innerHTML='<div class="lo-c"><div class="lo-i"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#ffb02e" stroke-width="2.4"/><path d="M24 13v13M24 33v.5" stroke="#ffb02e" stroke-width="3.4" stroke-linecap="round"/></svg></div><b>ログインが切れてしまいました</b><p>この端末では <em>@'+esc(c.handle)+'</em>（'+esc(c.name||'')+'）を使っていました。データは消えていません。下のどれかで、前のアカウントにもどれます。</p>'+
+ '<button class="lo-b main" id="loPw">IDと合言葉でもどる</button><button class="lo-b" id="loHelp">運営に復旧をたのむ</button><small>合言葉を決めていなかった人は「運営に復旧をたのむ」から送ってね。運営が確認して、もどれるようにします。</small><button class="lo-b ghost" id="loNew">新しいアカウントではじめる</button></div>';
+ document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),300)};
+ ov.querySelector('#loPw').onclick=()=>{close();showOnb(false);setTimeout(()=>{try{window.akLogin&&akLogin();const i=document.getElementById('akId');if(i)i.value=c.handle}catch(e){}},400)};
+ ov.querySelector('#loHelp').onclick=()=>{try{window.amBug&&amBug('ログインが切れた');setTimeout(()=>{const t=document.getElementById('bugTx');if(t&&!t.value)t.value='ログインが切れてしまいました。前のアカウント @'+c.handle+'（'+(c.name||'')+'）にもどりたいです。（この端末の記録：'+String(c.id).slice(0,8)+'）'},250)}catch(e){}};
+ ov.querySelector('#loNew').onclick=()=>{close();try{localStorage.removeItem('am_me1')}catch(e){}showOnb(false)}}
 function bootErr(on){let b=$('bootErr');if(!on){if(b)b.remove();return}if(me)return;if(!b){b=document.createElement('div');b.id='bootErr';b.className='boot-err';b.innerHTML='<b>つながりにくいみたい…</b><small>電波のいいところで、もう一度ためしてね</small><button id="bootRe">もう一度つなぐ</button>';document.body.appendChild(b);b.querySelector('#bootRe').onclick=()=>{try{hap(8)}catch(e){}b.querySelector('#bootRe').textContent='つないでいます…';boot(3)}}else{const r=b.querySelector('#bootRe');if(r)r.textContent='もう一度つなぐ'}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!me&&$('bootErr'))boot(3)});
 window.addEventListener('online',()=>{if(!me&&$('bootErr'))boot(3)});
@@ -9850,7 +9862,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'229',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'230',date:UPD_REL[0].date,items:UPD_REL[0].items};
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
@@ -10342,7 +10354,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=229" defer></script>
+<script src="v140.js?v=230" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
