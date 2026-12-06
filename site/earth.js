@@ -602,7 +602,7 @@ function drawMap(){if(!mctx||EA.mode!=='map')return;const g=mctx;const s=V.s;g.s
     if(EA.resHL){const ri=RES.indexOf(EA.resHL),col=RESC[EA.resHL];for(const p of P){if(!p||!p.res||!vis(p))continue;const v=+p.res[ri]||0;if(v<=0.05||(EA.resHL==='food'&&v<1))continue;g.globalAlpha=Math.min(.7,.18+v*.16);g.fillStyle=col;g.fill(p.path);g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=1.6/s;g.stroke(p.path)}}
     if(EA.sel!=null){const p=P[EA.sel];g.fillStyle='rgba(255,255,255,.2)';g.fill(p.path);g.strokeStyle='#ffd23f';g.lineWidth=2.6/s;g.stroke(p.path)}
     if(EA.target!=null){const p=P[EA.target];g.strokeStyle='rgba(255,90,70,'+(.6+.4*Math.sin(now*6))+')';g.lineWidth=3/s;g.stroke(p.path)}
-    if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd23f';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);EA.plan.path.forEach(id=>g.lineTo(P[id].lx,P[id].ly));g.stroke();g.setLineDash([])}
+    if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd23f';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);{let px=a0.lx;EA.plan.path.forEach(id=>{const q=P[id];let dx=q.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;g.lineTo(px,q.ly)})}g.stroke();g.setLineDash([])}
     drawFront(g,s,now);fxDraw(g,s,now);
   }
   g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawArmies(g,now);if(EA.home)homeBadges(g)}
@@ -669,7 +669,7 @@ function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKe
     const tot={};let n=0,hp=0;gr.list.forEach(a=>{for(const k in a.units){tot[k]=(tot[k]||0)+a.units[k];n+=a.units[k]}hp+=a.hp});hp/=gr.list.length;
     const main=Object.keys(tot).sort((p,q)=>tot[q]-tot[p])[0]||'inf';const col=keyColor(gr.k),mine=gr.k===mk,sel=gr.list.some(a=>a.id===EA.army);
     const train=gr.list.every(a=>a.status==='train');
-    if(mv&&a0.path){g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();g.moveTo(x,y);for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];g.lineTo(wrapX(r.lx),sy(r.ly))}g.stroke();g.setLineDash([])}
+    if(mv&&a0.path){g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();g.moveTo(x,y);{let px=wx,sx=x;for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];if(!r)break;let dx=r.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;sx+=dx*V.s;g.lineTo(sx,sy(r.ly))}}g.stroke();g.setLineDash([])}
     let dir=-1,seaLeg=false;if(mv&&a0.path){const nx=a0.path[a0.step-1],np=P[nx];if(np){let dx=np.lx-wx;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;dir=dx>0?1:-1;seaLeg=(tot.nav|0)>0&&(P[a0.prov].sea||[]).includes(nx)}}else if(main==='nav')seaLeg=true;
     let hh=24;if(true){drawArmyToken(g,{x,y,t:now,main,n,col,mine,sel,train,inB,hp,ck:gr.list.some(a=>a.ck),na:gr.list.length,more:gr._more||0})}else{
     const w=44,h=21;g.save();if(sel){g.shadowColor='#ffd23f';g.shadowBlur=12}
