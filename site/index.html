@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v243',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v244',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3016,7 +3016,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=243';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=244';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7967,7 +7967,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho'];
+const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -8437,8 +8437,11 @@ function arcSheet(id){const d=ARC[id];const best=+(localStorage.getItem(id+'_bes
   $('shBody').innerHTML='<div class="card" style="margin-top:0;text-align:center"><h5>じぶんのベスト</h5><div style="font-family:Zen Maru Gothic;font-weight:900;font-size:34px">'+best+'</div></div>'+
     '<div class="card"><h5>あそびかた</h5><ol class="rules">'+d.rules.map(r=>'<li>'+r+'</li>').join('')+'</ol></div>'+
     '<div class="btns"><button class="cta" id="arGo">あそぶ</button><button class="ghost" id="arRank" style="margin-top:0">ランキングを見る</button></div>'+
-    (id==='fit'?'<div class="card fitd-card"><h5>きょうのチャレンジ <small>60秒</small></h5><p class="fitd-p">きょうは全員が<b>同じ順番のブロック</b>。60秒でどこまで点をのばせるか、友だちと同じ条件で勝負しよう。何回でも挑戦できて、いちばんいい点が記録されます（日本時間の0時に新しい順番になります）。</p><div class="fitd-best">きょうのベスト <b>'+(+(localStorage.getItem('fitd'+jstDay().replace(/-/g,'')+'_best')||0))+'</b></div><div class="btns" style="flex-direction:row"><button class="cta" id="arDaily" style="flex:1">挑戦する</button><button class="ghost" id="arDRank" style="margin-top:0;flex:1">きょうの順位</button></div></div>':'');
-  $('arGo').onclick=()=>{sfx.open();arcOpen(id)};$('arRank').onclick=()=>arcRanking(id);if(id==='fit'){$('arDaily').onclick=()=>{sfx.open();arcOpen(id,'daily')};$('arDRank').onclick=()=>arcRanking(id,'daily')}}
+    (id==='fit'?'<div class="card fitd-card"><h5>きょうのチャレンジ <small>60秒</small></h5><p class="fitd-p">きょうは全員が<b>同じ順番のブロック</b>。60秒でどこまで点をのばせるか、友だちと同じ条件で勝負しよう。何回でも挑戦できて、いちばんいい点が記録されます（日本時間の0時に新しい順番になります）。</p><div class="fitd-best">きょうのベスト <b>'+(+(localStorage.getItem('fitd'+jstDay().replace(/-/g,'')+'_best')||0))+'</b></div><div id="fitdChamp"></div><div class="btns" style="flex-direction:row"><button class="cta" id="arDaily" style="flex:1">挑戦する</button><button class="ghost" id="arDRank" style="margin-top:0;flex:1">きょうの順位</button></div></div>':'');
+  $('arGo').onclick=()=>{sfx.open();arcOpen(id)};$('arRank').onclick=()=>arcRanking(id);if(id==='fit'){$('arDaily').onclick=()=>{sfx.open();arcOpen(id,'daily')};$('arDRank').onclick=()=>arcRanking(id,'daily');fitdChamp()}}
+/* v244：ハメロ！きのうのチャンピオン（同点は全員・翌日だけの記念バッジ） */
+async function fitdChamp(){const y=new Date(Date.now()+9*3600e3-864e5).toISOString().slice(0,10);try{const{data}=await sb.rpc('game_ranking',{g:'fitd'+y.replace(/-/g,'')});const box=$('fitdChamp');if(!box||!data)return;const top=data.top||[];if(!top.length)return;const b=top[0].best;const ch=top.filter(r=>r.best===b).slice(0,5);
+  box.innerHTML='<div class="fitd-ch"><div class="fitd-chk"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8l4 3 4-6 4 6 4-3-2 10H6z" fill="currentColor"/></svg>きのうのチャンピオン <small>'+fmtDay(y)+'・'+b+'点</small></div><div class="fitd-chl">'+ch.map((r,i)=>'<div class="fitd-chu" style="animation-delay:'+(i*.07+.1)+'s">'+avH(r.avatar,'',r.user_id)+'<span>'+esc(r.name)+(r.me?' <i>きみ</i>':'')+'</span></div>').join('')+'</div>'+(ch.some(r=>r.me)?'<div class="fitd-chme">きのうの1位、おめでとう！ このバッジはきょう1日だけ表示されます</div>':'')+'</div>'}catch(e){}}
 async function arcRanking(id,mode){const d=ARC[id];const gk=mode==='daily'?'fitd'+jstDay().replace(/-/g,''):id;openSheet('arcrank',{icon:'trophy',title:d.name+(mode==='daily'?' きょうのチャレンジ':' ランキング'),sub:mode==='daily'?fmtDay(jstDay())+'・60秒・同じブロック':'せかいの記録',color:'rgba(255,207,90,.15)'});
   $('shBody').innerHTML='<div class="skel" style="height:60px;margin-bottom:8px"></div><div class="skel" style="height:60px"></div>';
   const{data,error}=await sb.rpc('game_ranking',{g:gk});if(sheetKind!=='arcrank')return;if(data&&!(data.top||[]).length){$('shBody').innerHTML='<div class="empty">'+ICON.info+'<b>まだだれも挑戦していません</b><small>いちばん乗りのチャンス！</small></div>';return}if(error||!data){$('shBody').innerHTML='<div class="empty">'+ICON.info+'<b>読み込めませんでした</b></div>';return}
@@ -8567,7 +8570,7 @@ ARC.fit={name:'ハメロ！',sub:'ブロックをはめて列を消すパズル'
     else{S.combo=0;blip(330,.04,.03,'sine');hap(6)}
     if(S.tray.every(t=>!t))this.deal(S);
     if(!S.tray.some(t=>t&&this.anyFit(S,t)))setTimeout(arcOver,700)},
-  step(S,dt){S.t+=dt;S.dealT=(S.dealT||0)+dt;S.fx=S.fx.filter(f=>(f.t+=dt*3)<1);if(S.pop){S.pop.t+=dt;if(S.pop.t>1.3)S.pop=null}if(S.daily&&S.tl>0){const was=Math.ceil(S.tl);S.tl-=dt;if(S.tl<=10&&Math.ceil(S.tl)<was&&S.tl>0)blip(880,.03,.03,'sine');if(S.tl<=0){S.tl=0;S.pop={t:0,txt:'タイムアップ！'};S.drag=null;setTimeout(arcOver,600)}}},
+  step(S,dt){S.t+=dt;S.dealT=(S.dealT||0)+dt;S.fx=S.fx.filter(f=>(f.t+=dt*3)<1);if(S.pop){S.pop.t+=dt;if(S.pop.t>1.3)S.pop=null}if(S.daily&&S.tl>0&&S.t>.35){const was=Math.ceil(S.tl);S.tl-=dt;if(S.tl<=10&&Math.ceil(S.tl)<was&&S.tl>0)blip(880,.03,.03,'sine');if(S.tl<=0){S.tl=0;S.pop={t:0,txt:'タイムアップ！'};S.drag=null;setTimeout(arcOver,600)}}},
   blk(c,x,y,s,col,a){c.globalAlpha=a==null?1:a;c.fillStyle=col;rr(c,x+2,y+2,s-4,s-4,Math.max(3,s*.18));c.fill();c.fillStyle='rgba(255,255,255,.28)';rr(c,x+4,y+4,s-8,(s-8)*.35,Math.max(2,s*.12));c.fill();c.globalAlpha=1},
   draw(c,S,W,H,run){arcBg(c,W,H,'#0f2a2a','#0a0f1c');arcStars(c,W,H,S.t||0);if(!run||!S.g)return;const L=this.lay(S),cl=L.cell,C=this.COL;
     c.fillStyle='rgba(255,255,255,.06)';rr(c,L.x0-6,L.y0-6,L.sz+12,L.sz+12,16);c.fill();
@@ -9373,6 +9376,10 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'ツナガルに「ひとこま」',items:[
+  ['📷','ツナガル','24時間で消える「ひとこま」ができました。ホームの上の「＋ ひとこま」から、ひとことや写真を1枚のせられます。友だちのひとこまはタップでめくれて、長おしで止まります'],
+  ['🧩','ハメロ！','きょうのチャレンジの画面に「きのうのチャンピオン」が出るようになりました（同じ点の人は全員。翌日の1日だけの記念です）。60秒のタイマーは、最初のブロックが配られ終わってから数え始めるようにしました'],
+  ['🔗','誘導サイト','「サンタの通知表」の結果を広場やフレンドにシェアしたとき、結果カードで表示されるようにしました']]},
  {date:'広場が読みやすく',items:[
   ['💬','広場','日付が変わるところに「きょう」「きのう」の区切りが出るようになりました。上のほうを読んでいる間に新しいメッセージが来ると「新しいメッセージ ◯件」が出て、押すといちばん下へ戻れます'],
   ['🎮','あそぶ','「あそぶ」を開いたとき、カードが順番にすっと出てくるようにしました（設定でアニメをオフにしている人には出ません）'],
@@ -9915,7 +9922,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'243',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'244',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10028,6 +10035,18 @@ body.no-motion .mo-coin,body.no-motion .mo-ring{display:none}
 /* v226：ハメロ！きょうのチャレンジ・ビジネスの星の総資産の動き */
 .fitd-card{animation:moUp .44s cubic-bezier(.2,.85,.3,1) .08s both;background:linear-gradient(135deg,rgba(110,227,170,.12),rgba(90,200,255,.06))!important}
 .fitd-card h5 small{font-weight:700;opacity:.7;margin-left:4px}
+.fitd-ch{margin:10px 0 2px;padding:10px 12px;border-radius:14px;background:rgba(255,207,90,.08);border:1px solid rgba(255,207,90,.28);animation:moUp .4s cubic-bezier(.2,.85,.3,1) both}
+.fitd-chk{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#ffd77a}
+.fitd-chk small{font-weight:700;opacity:.75;color:var(--text,inherit);margin-left:2px}
+.fitd-chl{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.fitd-chu{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;animation:fitdChIn .42s cubic-bezier(.2,.85,.3,1) both}
+.fitd-chu .av,.fitd-chu>div:first-child{width:28px;height:28px;flex:0 0 28px}
+.fitd-chu i{font-style:normal;font-size:11px;color:var(--cyan);margin-left:2px}
+.fitd-chme{margin-top:7px;font-size:12px;opacity:.85}
+@keyframes fitdChIn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+body.no-motion .fitd-ch,body.no-motion .fitd-chu{animation:none}
+@media (prefers-reduced-motion:reduce){.fitd-ch,.fitd-chu{animation:none}}
+
 .fitd-p{font-size:13px;line-height:1.75;margin:4px 0 8px;opacity:.9}
 .fitd-best{font-size:12.5px;opacity:.85}.fitd-best b{font-family:'Zen Maru Gothic';font-size:20px;margin-left:6px;font-variant-numeric:tabular-nums}
 .mo-plus.dn{color:#ff9a9a}
@@ -10431,7 +10450,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=243" defer></script>
+<script src="v140.js?v=244" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">

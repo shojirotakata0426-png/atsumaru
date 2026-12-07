@@ -331,6 +331,54 @@ a{color:inherit}
 .taghd b{display:block;margin:2px 0 4px;font:800 24px/1.3 var(--min);color:var(--shu);word-break:break-all}
 .taghd p{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
 .taghd .btn{height:40px}
+
+/* ひとこま（24時間で消える投稿） */
+.hk{display:flex;gap:10px;overflow-x:auto;padding:12px 18px 6px;scrollbar-width:none}
+.hk::-webkit-scrollbar{display:none}
+.hk .k{flex:0 0 auto;width:66px;text-align:center;font-size:11px;animation:hkIn .42s cubic-bezier(.2,.7,.2,1) both}
+.hk .k .f{position:relative;display:block;width:66px;height:88px;border-radius:12px;overflow:hidden;background:var(--c,#2f3a56);border:1px solid var(--line);box-shadow:0 8px 16px -14px rgba(40,25,10,.8);transition:transform .18s}
+.hk .k:active .f{transform:scale(.95)}
+.hk .k .f img.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hk .k .f .tx{position:absolute;inset:8px 6px 22px;color:#fff;font-family:var(--min);font-weight:700;font-size:10px;line-height:1.35;overflow:hidden;text-align:left;word-break:break-all}
+.hk .k .f .ua{position:absolute;left:5px;bottom:5px;line-height:0}
+.hk .k.new .f{border:2px solid var(--shu)}
+.hk .k.new .f::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:2px;background:var(--shu);box-shadow:0 0 0 2px #fff}
+.hk .k .nm{display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--min);font-weight:700}
+.hk .k.add .f{background:var(--card);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--sub);font-weight:700}
+.hk .k.add .f b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+@keyframes hkIn{from{opacity:0;transform:translateX(14px)}}
+.hv{position:fixed;inset:0;z-index:80;background:#14110e;display:flex;justify-content:center;animation:hvIn .26s ease both}
+.hv.out{animation:hvOut .2s ease both}
+@keyframes hvIn{from{opacity:0;transform:scale(.97)}}
+@keyframes hvOut{to{opacity:0;transform:scale(.97)}}
+.hv .st{position:relative;width:100%;max-width:520px;height:100%;background:var(--c,#2f3a56);overflow:hidden}
+.hv .st img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14110e}
+.hv .bars{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:4px;z-index:3}
+.hv .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.hv .bars i b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hv .bars i.done b{transform:none}
+.hv .hd{position:absolute;left:12px;right:12px;top:calc(22px + env(safe-area-inset-top));display:flex;align-items:center;gap:9px;z-index:3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hv .hd a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;min-width:0}
+.hv .hd b{font-family:var(--min);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv .hd small{opacity:.8;font-size:11px}
+.hv .hd .sp{flex:1}
+.hv .hd button{color:#fff;width:36px;height:36px;font-size:20px;display:flex;align-items:center;justify-content:center}
+.hv .bd{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);color:#fff;font-family:var(--min);font-weight:700;font-size:24px;line-height:1.6;text-align:center;white-space:pre-wrap;word-break:break-word;z-index:2;pointer-events:none;animation:hvTx .4s .06s cubic-bezier(.2,.7,.2,1) both}
+.hv .bd.onph{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:none;font-size:17px;background:rgba(20,17,14,.55);border-radius:14px;padding:10px 14px}
+@keyframes hvTx{from{opacity:0;transform:translateY(calc(-50% + 10px))}}
+.hv .bd.onph{animation:none}
+.hv .zl,.hv .zr{position:absolute;top:80px;bottom:70px;z-index:1}
+.hv .zl{left:0;width:34%}.hv .zr{right:0;width:66%}
+.hv .ft{position:absolute;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;z-index:3;color:#fff;font-size:12px}
+.hv .ft .sp{flex:1}
+.hv .ft button{height:38px;padding:0 14px;border-radius:19px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:13px}
+.hkc .pv{position:relative;height:210px;border-radius:16px;background:var(--c,#2f3a56);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px;color:#fff;font-family:var(--min);font-weight:700;font-size:19px;text-align:center;white-space:pre-wrap;word-break:break-word;transition:background-color .25s}
+.hkc .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hkc .pv span{position:relative}
+.hkc .pv.hasph span{align-self:flex-end;font-size:14px;background:rgba(20,17,14,.55);border-radius:10px;padding:6px 10px}
+.hkc .bgs{display:flex;gap:9px;margin:12px 0 4px;flex-wrap:wrap}
+.hkc .bgs button{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);transition:transform .15s}
+.hkc .bgs button.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -413,13 +461,14 @@ var ODAI=["冬休みにやりたいこと","最近いちばん笑ったこと","
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+'<div id="hlive"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button></div><div id="feed"><div class="spin"></div></div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button></div><div id="feed"><div class="spin"></div></div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";
   loadFeed($("feed"),{mode:HMODE});
   POLL=setInterval(newCheck,30000);
+  loadMoments();
   rpc("tg_meet_list").then(function(L){var box=$("hmeet");if(!box)return;box.innerHTML='<div class="sec">これからの集合</div>'+(L.length?'<div class="mlist" id="mlist"></div>':'')+'<button class="mnew" id="mNew"><b>集合をかける</b><span>「21時からハヤオセやろう」みたいに、時間を決めてみんなを集めよう</span></button>';
     var ml=$("mlist");L.forEach(function(p){var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="ph"><a href="#/u/'+esc(p.user.id)+'">'+avatar(p.user,30)+'</a><a class="nm" href="#/p/'+p.id+'" style="text-decoration:none"><b>'+esc(p.user.name)+'</b><small>'+esc(p.body||"")+'</small></a></div>'+meetHtml(p.meet);ml.appendChild(c);bindMeet(p,c)});$("mNew").onclick=meetCompose}).catch(function(){});
   try{var S=await rpc("tg_suggest");var st=S.stats||{};
@@ -490,7 +539,7 @@ async function toggleRx(p,d,k){var on=(p.myreacts||[]).indexOf(k)<0;if(on){var p
 function stampPick(p,d){var my=p.myreacts||[];sheet('<h3>スタンプを送る</h3><div class="stamps">'+RXK.map(function(k){return '<button data-s="'+k[0]+'" class="'+(my.indexOf(k[0])>=0?"on":"")+'">'+stImg(k[0],64)+'<span>'+k[1]+'</span></button>'}).join("")+'</div><p class="note">もう一度おすと取り消せます</p>',function(ov,close){ov.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){close();hap(10);toggleRx(p,d,b.dataset.s)}})})}
 var QPRE=SELF+"#/p/";
 function isQuote(c){return !!(c&&typeof c.u==="string"&&c.u.indexOf(QPRE)===0)}
-function quoteHtml(c){var id=c.u.slice(QPRE.length).replace(/[^0-9]/g,"");return '<a class="qt" href="#/p/'+id+'"><small><i>引用</i>'+esc(c.t)+'</small><span>'+esc(c.r)+'</span></a>'}
+function quoteHtml(c){if(c.gone)return '<div class="qt" style="opacity:.6"><small><i>引用</i></small><span>'+esc(c.r)+'</span></div>';var id=c.u.slice(QPRE.length).replace(/[^0-9]/g,"");return '<a class="qt" href="#/p/'+id+'"><small><i>引用</i>'+esc(c.t)+'</small><span>'+esc(c.r)+'</span></a>'}
 function quotePost(p){if(needLogin())return;var u=p.user||{};var r=(p.body||"").replace(/\s+/g," ").trim();if(!r)r=p.images&&p.images.length?"写真の投稿":p.card&&p.card.r?p.card.r:"投稿";if(r.length>88)r=r.slice(0,87)+"…";
   compose({t:String(u.name||"だれか").slice(0,24),r:r,u:QPRE+p.id,c:"#2c4a6b"},null)}
 function cardHtml(c){if(isQuote(c))return quoteHtml(c);var host="";try{host=new URL(c.u).host}catch(e){}return '<a class="card" style="--cc:'+esc(c.c||"#b8402e")+'" href="'+esc(c.u)+'" target="_blank" rel="noopener"><div><small>'+esc(c.t)+'</small><b>'+esc(c.r)+'</b><em>あなたも<br>やってみる</em></div></a>'}
@@ -582,6 +631,50 @@ function shrink(file){return new Promise(function(res,rej){var im=new Image();im
   c.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.84);else c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.82)},"image/webp",.84)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
 async function upload(blob){var ext=blob.type==="image/webp"?"webp":"jpg";var path=AUTH.id+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+"."+ext;
   var r=await sb.storage.from("tg").upload(path,blob,{contentType:blob.type,upsert:false});if(r.error)throw new Error("写真のアップロードに失敗しました");return path}
+
+/* ---------- ひとこま（24時間で消える投稿） ---------- */
+var HK=[],HKBG=["#2f3a56","#b8402e","#2c4a6b","#4f7a5a","#6b4c7a","#a8834a","#1d1a17","#8a5a3c"];
+async function loadMoments(){var box=$("hmom");if(!box)return;
+  try{HK=await rpc("tg_moments_get")}catch(e){HK=[];if(!ME)return}
+  if(!$("hmom"))return;
+  var mine=ME&&HK.find(function(g){return g.user&&g.user.id===ME.id});
+  var h='';
+  if(ME)h+='<button class="k add" data-hk="new"><span class="f"><b>＋</b>ひとこま</span><span class="nm">つくる</span></button>';
+  HK.forEach(function(g,i){var it=g.items[g.items.length-1]||{},u=g.user||{},me=ME&&u.id===ME.id;
+    h+='<button class="k'+(g.unseen?' new':'')+'" data-hk="'+i+'" style="animation-delay:'+Math.min(i,8)*.045+'s"><span class="f" style="--c:'+esc(it.bg||"#2f3a56")+'">'+(it.image?'<img class="bgi" src="'+esc(pub(it.image))+'" alt="" loading="lazy">':'<span class="tx">'+esc((it.body||"").slice(0,40))+'</span>')+'<span class="ua">'+avatar(u,22)+'</span></span><span class="nm">'+(me?"じぶん":esc(u.name))+'</span></button>'});
+  if(!h){box.innerHTML='';return}
+  box.innerHTML='<div class="sec" style="display:flex;align-items:baseline;gap:8px">ひとこま<small style="font-size:11px;color:var(--sub);font-weight:500;letter-spacing:0">24時間で消える、きょうのひとこま</small></div><div class="hk">'+h+'</div>';
+  box.querySelectorAll("[data-hk]").forEach(function(b){b.onclick=function(){hap();if(b.dataset.hk==="new")momentCompose();else momentView(+b.dataset.hk,0)}})}
+function momentCompose(){if(needLogin())return;var bg=HKBG[Math.floor(Math.random()*HKBG.length)],pic=null;
+  sheet('<div class="hkc"><h3>ひとこま</h3><p class="note" style="margin-top:-4px">24時間たつと自動で消えます。名前・学校・連絡先は書かないでね</p><div class="pv" id="hkP" style="--c:'+bg+'"><span id="hkT">きょうのひとこま</span></div><div class="bgs" id="hkB">'+HKBG.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===bg?"on":"")+'" aria-label="背景の色"></button>'}).join("")+'</div><textarea class="inp" id="hkI" rows="3" maxlength="120" placeholder="いま何してる？（120文字まで）"></textarea><div style="display:flex;gap:8px;margin-top:10px"><label class="btn sub" style="flex:1;cursor:pointer">写真をえらぶ<input type="file" accept="image/*" id="hkF" hidden></label><button class="btn" style="flex:1" id="hkS">のせる</button></div></div>',function(ov,close){
+    var P=ov.querySelector("#hkP"),T=ov.querySelector("#hkT"),I2=ov.querySelector("#hkI");
+    I2.oninput=function(){T.textContent=I2.value||"きょうのひとこま"};
+    ov.querySelectorAll("#hkB button").forEach(function(b){b.onclick=function(){bg=b.dataset.c;P.style.setProperty("--c",bg);ov.querySelectorAll("#hkB button").forEach(function(x){x.classList.toggle("on",x===b)})}});
+    ov.querySelector("#hkF").onchange=async function(e){var f=e.target.files[0];if(!f)return;try{pic=await shrink(f);var old=P.querySelector("img");if(old)old.remove();var im=document.createElement("img");im.src=URL.createObjectURL(pic);P.insertBefore(im,T);P.classList.add("hasph")}catch(x){toast("写真を読みこめませんでした")}};
+    ov.querySelector("#hkS").onclick=async function(){var b=this,t=I2.value.trim();if(!t&&!pic){toast("何か書くか、写真をえらんでね");return}b.disabled=true;b.textContent="のせています…";
+      try{var path=pic?await upload(pic):null;await rpc("tg_moment_create",{p_body:t,p_image:path,p_bg:bg});close();hap(14);toast("ひとこまをのせました");loadMoments()}catch(x){err(x);b.disabled=false;b.textContent="のせる"}};
+  })}
+function momentView(gi,ii){var g=HK[gi];if(!g||!g.items.length)return;var u=g.user||{},me=ME&&u.id===ME.id,DUR=5200,t0=0,el=0,raf=0,paused=false,dead=false;
+  var v=document.createElement("div");v.className="hv";document.body.appendChild(v);document.body.style.overflow="hidden";
+  function close(){if(dead)return;dead=true;cancelAnimationFrame(raf);v.classList.add("out");setTimeout(function(){v.remove();document.body.style.overflow="";loadMoments()},190)}
+  function show(){var it=g.items[ii];if(!it)return;
+    v.innerHTML='<div class="st" style="--c:'+esc(it.bg||"#2f3a56")+'">'+(it.image?'<img class="ph" src="'+esc(pub(it.image))+'" alt="">':'')+'<div class="bars">'+g.items.map(function(x,k){return '<i class="'+(k<ii?"done":"")+'"><b></b></i>'}).join("")+'</div><div class="hd"><a href="#/u/'+esc(u.id)+'">'+avatar(u,32)+'<b>'+esc(u.name)+'</b></a><small>'+ago(it.at)+'</small><span class="sp"></span><button data-a="m" aria-label="メニュー">…</button><button data-a="x" aria-label="とじる">×</button></div>'+(it.body?'<div class="bd'+(it.image?' onph':'')+'">'+esc(it.body)+'</div>':'')+'<div class="zl"></div><div class="zr"></div><div class="ft">'+(me?'<span>見た人 '+(it.views||0)+'人</span>':'')+'<span class="sp"></span>'+(me?'<button data-a="add">＋ もう1枚</button>':'<button data-a="r">返事を送る</button>')+'</div></div>';
+    v.querySelector(".hd a").onclick=function(){close()};
+    v.querySelector("[data-a=x]").onclick=close;
+    v.querySelector(".zl").onclick=function(){go(-1)};v.querySelector(".zr").onclick=function(){go(1)};
+    var st=v.querySelector(".st");st.onpointerdown=function(e){if(e.target.closest("button,a"))return;paused=true};st.onpointerup=st.onpointercancel=function(){paused=false};
+    v.querySelector("[data-a=m]").onclick=function(){paused=true;var mm=me||(ME&&ME.admin);sheet('<div class="menu">'+(mm?'<button class="dan" data-a="del">このひとこまを消す</button>':'')+(me?'':'<button data-a="rep">通報する</button>')+'<button data-x>とじる</button></div>',function(ov,cl){var d=ov.querySelector("[data-a=del]");if(d)d.onclick=async function(){cl();try{await rpc("tg_moment_delete",{p_id:it.id});toast("消しました");close()}catch(x){err(x)}};var r=ov.querySelector("[data-a=rep]");if(r)r.onclick=function(){cl();close();report("moment",it.id)};ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest("[data-x]"))paused=false})})};
+    var ab=v.querySelector("[data-a=add]");if(ab)ab.onclick=function(){close();setTimeout(momentCompose,200)};
+    var rb=v.querySelector("[data-a=r]");if(rb)rb.onclick=function(){close();location.hash="#/dm/"+encodeURIComponent(u.id)};
+    if(!me&&!it.seen){it.seen=true;rpc("tg_moment_seen_mark",{p_id:it.id}).catch(function(){})}
+    el=0;t0=performance.now();var bar=v.querySelectorAll(".bars i b")[ii];
+    var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cancelAnimationFrame(raf);(function tick(now){if(dead)return;if(paused||document.hidden){t0=now-el}else el=now-t0;if(bar)bar.style.transform=still?"scaleX(1)":"scaleX("+Math.min(1,el/DUR)+")";if(el>=DUR){go(1);return}raf=requestAnimationFrame(tick)})(t0)}
+  function go(d){ii+=d;if(ii<0){if(gi>0){gi--;g=HK[gi];u=g.user||{};me=ME&&u.id===ME.id;ii=g.items.length-1}else ii=0}
+    else if(ii>=g.items.length){if(gi<HK.length-1){gi++;g=HK[gi];u=g.user||{};me=ME&&u.id===ME.id;ii=0}else{close();return}}
+    show()}
+  addEventListener("hashchange",close,{once:true});
+  show()}
 /* ---------- プロフィール ---------- */
 async function vProfile(id){setNav(ME&&id===ME.id?"":"");APP.innerHTML=topbar("",1)+'<div id="pfw"><div class="spin"></div></div>';
   try{var args=/^[0-9a-f-]{36}$/.test(id)?{p_uid:id,p_handle:null}:{p_uid:null,p_handle:id};var u=await rpc("tg_profile",args);if(!u){$("pfw").innerHTML='<div class="empty">ユーザーが見つかりませんでした</div>';return}
@@ -661,6 +754,7 @@ function vRules(){setNav("");APP.innerHTML=topbar("ルールと安全のため�
  '<h3 style="margin:0 0 6px">みんなが気持ちよく使うために</h3><ol style="padding-left:20px;margin:0">'+
  '<li>悪口・いやがらせ・なかま外れにする投稿はしない</li><li>本名・学校名・住所・電話番号・メール・LINEなどの連絡先は書かない</li><li>人の写真は、その人がいいと言ったものだけ。顔がはっきり分かる写真は気をつけて</li><li>性的な内容・暴力的な内容・ほかの人の作品の無断転載はしない</li><li>知らない人と会う約束はしない。お金やプレゼントの話にも乗らない</li><li>宣伝・スパム・なりすましはしない</li></ol>'+
  '<h3 style="margin:18px 0 6px">こまったときは</h3><p style="margin:0">いやな投稿やメッセージは、投稿の「…」やプロフィールから<b>通報</b>・<b>ブロック</b>できます。ブロックすると、おたがいの投稿・コメント・メッセージが見えなくなります。何人かから通報された投稿は自動で見えなくなり、運営が確認します。ひとりで悩まず、家族や先生など信頼できる大人にも相談してね。</p>'+
+ '<h3 style="margin:18px 0 6px">ひとこまについて</h3><p style="margin:0">ひとこまは24時間で見えなくなります。消えるからといって、ルールはふつうの投稿と同じです。スクリーンショットで残ることもあるので、見られて困ることはのせないでね。ひとこまも「…」から通報できます。</p>'+
  '<h3 style="margin:18px 0 6px">メッセージについて</h3><p style="margin:0">フォローしていない人からのメッセージは「リクエスト」に届きます。返事をするまでは、相手は3通までしか送れず、写真も送れません。</p>'+
  '<h3 style="margin:18px 0 6px">アカウント</h3><p style="margin:0">ツナガルはアツマルと同じアカウントを使います。名前やアイコンはアツマルで変えられます。困ったことはアツマルの「要望箱」へ。</p></div>'}
 /* ---------- シート ---------- */
