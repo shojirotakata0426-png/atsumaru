@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>サンタの通知表 ｜ 今年のあなたに、サンタから賞をひとつ</title>
+<meta name="description" content="10の質問に答えると、サンタが今年のあなたを通知表で採点。48の賞からひとつと、ひとこと、プレゼントのヒントが届きます。友だちと通知表を見せ合おう。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#1f4436">
+<link rel="canonical" href="https://tsuchihyo.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="サンタの通知表">
+<meta property="og:title" content="サンタの通知表 ｜ 今年のあなたに、賞をひとつ">
+<meta property="og:description" content="10の質問で、サンタが今年のあなたを採点。48の賞からひとつ。友だちと見せ合おう。">
+<meta property="og:image" content="https://tsuchihyo.pages.dev/og.png">
+<meta property="og:url" content="https://tsuchihyo.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="サンタの通知表 ｜ 今年のあなたに、賞をひとつ">
+<meta name="twitter:description" content="10の質問で、サンタが今年のあなたを採点。友だちと見せ合おう。">
+<meta name="twitter:image" content="https://tsuchihyo.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1f4436; --pine2:#2c5a48; --pine3:#163328; --red:#b8322a; --red2:#93241e;
+  --gold:#c9a24e; --paper:#fbf8ef; --paper2:#f3eedf; --rule:#e4dcc6; --grid:#ece6d4;
+  --ink:#2b2a26; --ink2:#6d675c; --blue:#2f4f86;
+  --hand:"Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--pine3);min-height:100vh;
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 70% 40%,rgba(255,255,255,.05) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.05) 0 1.5px,transparent 2.5px);
+  background-size:120px 120px,170px 170px,90px 90px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px 40px;position:relative}
+.screen{display:none}
+.screen.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+.wrap>*{position:relative;z-index:1}
+
+/* 表紙 */
+.count{display:flex;justify-content:center;gap:8px;color:#e9dfc4;font-size:13px;letter-spacing:.08em;margin:4px 0 14px}
+.count b{color:#fff;font-size:15px}
+.cover{background:linear-gradient(160deg,var(--pine2),var(--pine) 60%,#18382c);border-radius:6px 14px 14px 6px;padding:30px 24px 26px 34px;color:#f4ecd6;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 8px 0 0 rgba(0,0,0,.18);overflow:hidden}
+.cover:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(transparent 0 10px,rgba(255,255,255,.18) 10px 16px)}
+.cover .frame{border:1.5px solid rgba(201,162,78,.7);padding:22px 16px 20px;text-align:center;position:relative}
+.cover .frame:after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,78,.35);pointer-events:none}
+.cover small{display:block;font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.cover h1{font-family:var(--hand);font-weight:600;font-size:46px;letter-spacing:.12em;margin:14px 0 4px;color:#fff8e6}
+.cover .yr{font-family:var(--hand);font-size:18px;letter-spacing:.2em;color:#e6d9b8}
+.cover .art{width:150px;height:118px;margin:14px auto 6px;display:block}
+.cover .sch{font-size:13px;letter-spacing:.18em;color:#d6c9a7;margin-top:6px}
+.cover .namebox{margin:16px auto 0;width:82%;border-bottom:1px solid rgba(244,236,214,.5);text-align:left;font-size:12px;color:#cfc2a0;padding:0 2px 4px;display:flex;justify-content:space-between}
+.lead{color:#efe6cd;text-align:center;font-size:14.5px;line-height:1.9;margin:20px 4px 6px}
+.lead b{color:#fff}
+.vsb{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 14px;margin:14px 0 2px;font-size:14px;line-height:1.7;border-left:6px solid var(--red)}
+.vsb b{color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;font-weight:900;font-size:16.5px;letter-spacing:.06em;margin-top:14px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red2)}
+.btn-red:active{box-shadow:0 2px 0 var(--red2);transform:translateY(3px)}
+.btn-gold{background:var(--gold);color:#2b2214;box-shadow:0 5px 0 #9d7c33}
+.btn-ghost{background:transparent;border:1.5px solid rgba(43,42,38,.25);color:var(--ink);min-height:48px;font-size:15px}
+.dark .btn-ghost,.btn-ghost.lt{border-color:rgba(244,236,214,.45);color:#f4ecd6}
+.note{color:#bcb293;font-size:12px;text-align:center;margin-top:12px;line-height:1.7}
+
+/* 質問 */
+.sheet{background:var(--paper);border-radius:14px;padding:20px 18px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);background-image:linear-gradient(var(--grid) 1px,transparent 1px);background-size:100% 34px;background-position:0 12px}
+.qhead{display:flex;align-items:center;gap:12px;color:#e9dfc4;font-size:13px;margin-bottom:12px}
+.qhead .bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.qhead .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.qno{font-family:var(--hand);color:var(--red);font-size:15px;font-weight:600}
+.qt{font-family:var(--hand);font-weight:600;font-size:21px;line-height:1.6;margin:4px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:14px 14px;margin-top:10px;font-size:15.5px;line-height:1.5;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.opt:active{transform:scale(.985)}
+.opt .ck{flex:0 0 26px;height:26px;border:1.5px solid #c9bfa6;border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-weight:600;color:#a69b80;font-size:13px}
+.opt.sel{border-color:var(--red);background:#fff6f2}
+.opt.sel .ck{border-color:var(--red);background:var(--red);color:#fff}
+.back{display:block;margin:14px auto 0;color:var(--ink2);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+
+/* 採点中 */
+.grading{text-align:center;color:#f4ecd6;padding:60px 0}
+.grading .pen{width:120px;height:120px;margin:0 auto 18px;display:block}
+.grading .pen path.w{stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grading p{font-family:var(--hand);font-size:20px}
+.grading small{display:block;color:#bcb293;margin-top:8px;font-size:13px}
+
+/* 結果：通知表 */
+.rtop{text-align:center;color:#e9dfc4;font-size:14px;margin:4px 0 10px;letter-spacing:.08em}
+.card{background:var(--paper);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden;animation:openc .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+@keyframes openc{from{opacity:0;transform:perspective(900px) rotateY(-28deg)}to{opacity:1;transform:none}}
+.card .hd{background:var(--pine);color:#f4ecd6;padding:12px 92px 12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.08em}
+.card .hd b{font-family:var(--hand);font-size:18px;letter-spacing:.14em;font-weight:600}
+.award{padding:22px 18px 14px;text-align:center;position:relative;border-bottom:1.5px dashed var(--rule)}
+.award small{font-size:12px;color:var(--ink2);letter-spacing:.2em}
+.award h2{font-family:var(--hand);font-weight:600;font-size:34px;line-height:1.3;margin:6px 0 2px;color:var(--red);word-break:keep-all}
+.award .no{font-size:12px;color:var(--ink2)}
+.seal{position:absolute;right:12px;top:-34px;width:64px;height:64px;transform:rotate(-12deg);opacity:.95;background:rgba(251,248,239,.88);border-radius:50%}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:middle}
+.tbl th{font-weight:700;width:36%;white-space:nowrap}
+.tbl th small{display:block;font-weight:500;font-size:11px;color:var(--ink2)}
+.tbl td{font-family:var(--hand);font-weight:600;font-size:14px;white-space:nowrap}
+.tbl tr.top td{color:var(--red)}
+.st{display:inline-flex;align-items:center;gap:8px}
+.st{gap:6px}.st svg{width:26px;height:26px;flex:0 0 26px}
+.box{padding:14px 18px;border-bottom:1px solid var(--rule)}
+.box h3{font-size:12.5px;color:var(--pine);letter-spacing:.14em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.box h3:before{content:"";width:8px;height:8px;background:var(--red);border-radius:2px;transform:rotate(45deg)}
+.box p{font-family:var(--hand);font-size:16px;line-height:1.85}
+.gift{display:flex;align-items:center;gap:14px;background:#f6efdc;margin:14px 18px;border-radius:12px;padding:12px 14px}
+.gift svg{flex:0 0 52px;width:52px;height:52px}
+.gift small{display:block;font-size:11.5px;color:var(--ink2);letter-spacing:.1em}
+.gift b{font-family:var(--hand);font-size:18px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.two .box:first-child{border-right:1px solid var(--rule)}
+.two .box p{font-size:14.5px;line-height:1.75}
+.pair{padding:12px 18px 16px;font-size:13.5px;color:var(--ink2)}
+.pair button{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot-note{font-size:11.5px;color:var(--ink2);text-align:center;padding:0 16px 14px}
+
+.cmp{background:var(--paper);border-radius:14px;padding:18px 16px;margin-top:16px;box-shadow:0 10px 24px rgba(0,0,0,.3);text-align:center;border-top:6px solid var(--gold)}
+.cmp h3{font-family:var(--hand);font-weight:600;font-size:20px}
+.cmp .vs{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;margin:14px 0 6px}
+.cmp .vs div{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:10px 6px;font-size:12px;color:var(--ink2)}
+.cmp .vs b{display:block;font-family:var(--hand);font-size:16px;color:var(--red);margin:2px 0;line-height:1.35}
+.cmp .x{font-family:var(--hand);color:var(--ink2)}
+.cmp .pct{font-family:var(--hand);font-size:48px;font-weight:600;color:var(--pine)}
+.cmp .pct small{font-size:20px}
+.cmp p{font-size:14.5px;line-height:1.75;margin-top:4px}
+.cmp .game{background:#f3eedf;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.7}
+.cmp .game b{color:var(--pine)}
+.cmp .ps{font-size:11.5px;color:var(--ink2);margin-top:8px}
+
+.panel{background:var(--paper);border-radius:14px;padding:18px 16px;margin-top:16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.panel h3{font-family:var(--hand);font-weight:600;font-size:19px;margin-bottom:4px}
+.panel p.s{font-size:13px;color:var(--ink2);line-height:1.7}
+.sns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.sbtn svg{width:18px;height:18px}
+.sbtn.x{background:#111}.sbtn.line{background:#06c755}
+.nmrow label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 6px}
+.nmrow input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--rule);background:#fff}
+.nmrow input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.amshare{background:linear-gradient(150deg,#2a2347,#3b2e63);color:#fff;border-radius:14px;padding:18px 16px;margin-top:16px;text-align:center}
+.amshare small{font-size:11px;letter-spacing:.3em;color:#cbbcf0}
+.amshare h3{font-size:17px;margin:4px 0 12px}
+.amshare .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amshare a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14.5px}
+.amshare .p{background:#fff;color:#3b2e63}.amshare .f{background:#ffd76a;color:#3b2a00}
+.amshare .tg{background:#f4ecd6;color:#7a2a1f;margin-top:10px}
+.amshare p{font-size:11.5px;color:#d6cdf0;margin-top:10px}
+.cta{background:linear-gradient(150deg,var(--red),#7e1d18);color:#fff;border-radius:16px;padding:22px 18px;margin-top:16px;text-align:center;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.cta small{font-size:11px;letter-spacing:.3em;color:#ffd9cf}
+.cta h3{font-family:var(--hand);font-weight:600;font-size:22px;margin:6px 0 8px}
+.cta p{font-size:13.5px;line-height:1.8;color:#ffe9e2}
+.cta .btn{background:#fff;color:var(--red);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.all{margin-top:22px;color:#e9dfc4}
+.all h4{font-family:var(--hand);font-weight:600;font-size:18px;text-align:center}
+.all p{font-size:12px;text-align:center;color:#bcb293;margin:4px 0 10px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.grid button{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#efe6cd}
+.grid button.me{background:var(--gold);color:#2b2214;border-color:var(--gold);font-weight:700}
+footer{margin-top:30px;text-align:center;color:#a99f82;font-size:12px;line-height:1.8}
+footer nav{display:grid;gap:10px;margin-bottom:14px}
+footer nav a{display:block;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:#f4ecd6;text-decoration:none;font-weight:700;font-size:14px}
+footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(20,30,25,.94);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hs-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.hs-box{background:var(--paper);border-radius:16px;padding:18px;width:100%;max-width:400px;max-height:80vh;display:flex;flex-direction:column}
+.hs-box b{font-family:var(--hand);font-size:19px}
+.hs-box small{font-size:12px;color:var(--ink2);margin-bottom:8px}
+.hs-list{overflow:auto;flex:1}
+.hs-list a{display:block;padding:10px 4px;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px}
+.hs-list a span{display:block;font-size:11.5px;color:var(--ink2)}
+.hs-list p{color:var(--ink2);font-size:14px;padding:12px 0}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+
+<section id="top" class="screen on">
+  <p class="count" id="count">クリスマスまで あと<b>--</b>日</p>
+  <div class="cover">
+    <div class="frame">
+      <small>REPORT CARD</small>
+      <h1>通知表</h1>
+      <p class="yr" id="yrLine">二〇二六年</p>
+      <svg class="art" viewBox="0 0 150 118" aria-hidden="true">
+        <g fill="none" stroke="#c9a24e" stroke-width="1.6" stroke-linecap="round">
+          <path d="M75 8v14M68 15h14M70 10l10 10M80 10l-10 10" />
+        </g>
+        <path d="M75 26 46 70h12L38 98h74L92 70h12z" fill="#2f6b52" stroke="#c9a24e" stroke-width="1.4" stroke-linejoin="round"/>
+        <rect x="68" y="98" width="14" height="12" fill="#7a5a3a"/>
+        <circle cx="64" cy="62" r="3.2" fill="#b8322a"/><circle cx="86" cy="80" r="3.2" fill="#c9a24e"/><circle cx="72" cy="88" r="3" fill="#f4ecd6"/><circle cx="82" cy="54" r="2.6" fill="#f4ecd6"/><circle cx="58" cy="90" r="2.6" fill="#b8322a"/>
+        <rect x="106" y="80" width="30" height="26" rx="2" fill="#b8322a"/><rect x="118" y="80" width="6" height="26" fill="#c9a24e"/><path d="M121 80c-8-10-14-4-8 0M121 80c8-10 14-4 8 0" fill="none" stroke="#c9a24e" stroke-width="2"/>
+        <rect x="14" y="88" width="24" height="18" rx="2" fill="#f4ecd6"/><rect x="24" y="88" width="4" height="18" fill="#b8322a"/>
+      </svg>
+      <p class="sch">サンタクロースより</p>
+      <div class="namebox"><span>なまえ</span><span>今年のあなたへ</span></div>
+    </div>
+  </div>
+  <p class="lead">今年いちばんがんばったのは、どんなところ？<br><b>10の質問</b>に答えると、サンタが通知表をつけて<br>あなたに<b>賞をひとつ</b>くれます。</p>
+  <div id="vsSlot"></div>
+  <button class="btn btn-red" id="start">通知表をもらう</button>
+  <p class="note">全部で48の賞。1分くらいで終わります。<br>お遊びの診断です。答えはどこにも送信されません。</p>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="qhead"><span id="qcount">1 / 10</span><div class="bar"><i id="bar"></i></div></div>
+  <div class="sheet" id="qarea"></div>
+</section>
+
+<section id="grade" class="screen">
+  <div class="grading">
+    <svg class="pen" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(244,236,214,.25)" stroke-width="2"/>
+      <path class="w" d="M30 64c8-24 30-34 46-24s10 34-12 38-30-12-18-26 34-10 40 4" fill="none" stroke="#e05a4b" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p>サンタが採点しています</p>
+    <small>赤ペンで、はなまるを書いているところ</small>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <p class="rtop" id="rtop">サンタから、あなたへの通知表</p>
+  <div class="card" id="card">
+    <div class="hd"><b id="rhd">通知表</b><span id="ryr">二〇二六年</span></div>
+    <div class="award">
+      <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#b8322a" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#b8322a" stroke-width="1.2"/><text x="32" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#b8322a" font-family="serif">サンタ</text><text x="32" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#b8322a" font-family="serif">認定</text></svg>
+      <small>今年のあなたに贈る賞</small>
+      <h2 id="raw"></h2>
+      <p class="no" id="rno"></p>
+    </div>
+    <table class="tbl" id="rtbl"></table>
+    <div class="box"><h3>サンタからのひとこと</h3><p id="rmsg"></p></div>
+    <div class="gift">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="20" width="40" height="28" rx="3" fill="#b8322a"/><rect x="4" y="14" width="44" height="10" rx="2" fill="#d2453b"/><rect x="23" y="14" width="6" height="34" fill="#c9a24e"/><path d="M26 14c-10-12-18-4-10 0M26 14c10-12 18-4 10 0" fill="none" stroke="#c9a24e" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><small>プレゼントのヒント</small><b id="rgift"></b></div>
+    </div>
+    <div class="two">
+      <div class="box"><h3>いいところ</h3><p id="rgood"></p></div>
+      <div class="box"><h3>来年のこころえ</h3><p id="rcare"></p></div>
+    </div>
+    <p class="pair" id="rpair"></p>
+    <p class="foot-note">※ お遊びの診断です</p>
+  </div>
+
+  <div id="cmp"></div>
+
+  <div class="panel">
+    <h3>通知表を見せ合おう</h3>
+    <p class="s">リンクから友だちがやると、ふたりの通知表をくらべられます。</p>
+    <div class="sns">
+      <a class="sbtn x" id="sx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Xでシェア</a>
+      <a class="sbtn line" id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.1 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで送る</a>
+    </div>
+    <button class="btn btn-red" id="invite">友だちにもやってもらう</button>
+    <div class="sns">
+      <button class="btn btn-ghost" id="copy" style="margin-top:0">リンクをコピー</button>
+      <button class="btn btn-ghost" id="viewOnly" style="margin-top:0">結果だけ見せる</button>
+    </div>
+  </div>
+
+  <div class="panel nmrow">
+    <h3>名前入りの通知表を保存</h3>
+    <label for="nm">画像に入れる名前（10文字まで・この端末の中だけで使います）</label>
+    <input id="nm" maxlength="10" placeholder="あだ名でもOK（入れなくてもOK）" autocomplete="off">
+    <button class="btn btn-red" id="save">名前入りの画像を作る</button>
+    <button class="btn btn-ghost" id="hsb" type="button">これまでの結果</button>
+  </div>
+
+  <div class="amshare">
+    <small>ATSUMARU</small>
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="row"><a class="p" id="amP" href="#">広場に投稿</a><a class="f" id="amF" href="#">フレンドに送る</a></div>
+    <a class="tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+    <p>アツマル・ツナガルが開いて、投稿する前に確認できます</p>
+  </div>
+
+  <div class="cta">
+    <small>ATSUMARU</small>
+    <h3>冬休みは、アツマルで集まろう</h3>
+    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録してすぐ遊べます。</p>
+    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=tsuchihyo">アツマルで遊ぶ</a>
+  </div>
+
+  <button class="btn btn-ghost lt" id="again" style="margin-top:16px">もう一度やる</button>
+
+  <div class="all">
+    <h4>ぜんぶで48の賞</h4>
+    <p>タップすると、サンタのひとことが少し見られます</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer>
+  <nav>
+    <a class="go" href="https://atsumaru-7sn.pages.dev/?from=tsuchihyo">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
+    <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
+  </nav>
+  <p>サンタの通知表 ／ クリスマスを楽しむためのお遊び診断です。<br>本物の成績や評価とは関係ありません。答えはどこにも送信されません。</p>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+/*DATA*/
+var T = ["A","B","C","D","E","F"];
+var SUB = {A:["やってみる科","ちょうせん"],B:["ひらめき科","アイデア"],C:["なかよし科","やさしさ"],D:["こつこつ科","つみかさね"],E:["たのしみ科","わらい"],F:["マイペース科","じぶん時間"]};
+/* [賞, サンタのひとこと, プレゼントのヒント, 主, 副, いいところ, 来年のこころえ] */
+var C = [
+["小さな一歩賞","今年は何かを始めるたびに、新しい可能性を広げてきたね。大きな成果だけでなく、小さな一歩も大切にして来年を楽しもう。","新しいノート","A","D","まず動いてみる身軽さ。始めるハードルを自分で低くできる人","始めたことを、ときどき振り返ってみよう。続いている自分に気づけるはず"],
+["好奇心いっぱい賞","知らないことに興味を持つ気持ちは、毎日を冒険に変える宝物じゃ。今年の発見を大切に、来年も面白い疑問を探してみよう。","小さな図鑑","B","A","「なんで？」を楽しめる心。どんな話題にも入っていける","気になることが多すぎたら、今月のひとつを決めてみよう"],
+["ひらめき名人賞","ふと浮かんだアイデアには、思いがけない楽しさが隠れているぞ。今年のひらめきをたたえて、来年も自由に想像してみよう。","カラーペン","B","E","思いつきを笑いや遊びに変えられる。まわりの空気がふっと軽くなる","ひらめいたら、すぐメモ。忘れるにはもったいないアイデアばかり"],
+["のんびり上手賞","急がず過ごす時間にも、今年の素敵な思い出が詰まっているね。来年も自分のペースを大切に、ゆっくり楽しむ時間を作ろう。","温かいお茶","F","E","あせらない空気をまとっている。いっしょにいる人もほっとする","大事な予定だけは、少し早めにカレンダーへ"],
+["工夫の達人賞","いつものことに少し工夫を加えるだけで、新しい楽しみが生まれるものじゃ。今年の工夫に拍手。来年もいろいろ試してみよう。","折り紙","B","D","めんどうなことも、やり方を変えて楽しくできる","工夫したやり方は、友だちにも教えてあげよう。きっと喜ばれる"],
+["笑顔の種賞","楽しい瞬間を見つけることは、とても素敵な才能じゃ。今年の小さな喜びを集めて、来年も笑いたくなる出来事を探してみよう。","面白い本","E","C","いるだけで場が明るくなる。笑いのきっかけを作るのが上手","つかれた日は、自分が笑わせてもらう側になってもいいんじゃよ"],
+["聞き上手賞","誰かの話に耳を傾ける時間は、互いを知るきっかけになるね。今年のその気持ちを大切に、来年もいろんな話を楽しもう。","ゆっくりおしゃべり","C","F","最後まで話を聞ける。相談したくなる人ナンバーワン","ときには自分の話もしてみよう。聞きたい人はちゃんといる"],
+["言葉の宝箱賞","言葉には気持ちや想像を届ける力があるぞ。今年出会ったお気に入りの言葉を宝物にして、来年も素敵な表現を見つけよう。","小さな辞書","B","C","気持ちを言葉にするのがうまい。メッセージがあたたかい","言葉が見つからない日は、スタンプひとつでも気持ちは届くよ"],
+["冒険の準備賞","やってみたいことを思い描く時間も、冒険の始まりじゃ。今年のわくわくを忘れずに、来年は気になることを一つ試してみよう。","散歩","A","B","やりたいことリストが長い。未来を楽しみにできる人","リストのいちばん上を、来年の春までにひとつだけ"],
+["切り替え上手賞","思いどおりにいかないときも、別の楽しみを探すことができるね。今年の経験を味方にして、来年も柔らかな発想で進もう。","好きな音楽","F","A","うまくいかない日も、次へ気持ちを向けられる","切り替える前に、少しだけ「くやしい」を味わうのもあり"],
+["発見の虫めがね賞","見慣れたものにも、よく見ると新しい発見があるものじゃ。今年の気づきを大切に、来年も身近な不思議を楽しんでみよう。","虫めがね","F","B","ほかの人が通りすぎるものに気づける目を持っている","見つけたものを写真やメモで残すと、来年の宝物になる"],
+["こつこつ積み木賞","小さな積み重ねは、いつか振り返ると大きな思い出になるぞ。今年の歩みをたたえて、来年も無理なく一つずつ積み上げよう。","積み木","D","A","続ける力がある。気づけば大きなものを積み上げている","休む日も「積み木のうち」。止まっても崩れはしないよ"],
+["想像の翼賞","頭の中なら、どこへでも自由に旅ができるね。今年思い描いた世界を大切にして、来年も新しい物語や遊びを考えてみよう。","白い画用紙","B","F","頭の中に自分だけの世界がある。話すと人をわくわくさせる","思い描いた世界を、絵や文で少しだけ外に出してみよう"],
+["色あつめ賞","好きな色を見つけると、何気ない景色も楽しくなるものじゃ。今年の色とりどりの瞬間を胸に、来年もお気に入りを増やそう。","色鉛筆","E","F","「好き」がはっきりしている。持ち物にもその人らしさが出る","いつもと違う色をひとつ試すと、新しい「好き」に出会えるかも"],
+["ありがとう賞","感謝を伝える言葉は、小さくても温かい贈り物になるね。今年のうれしかった出来事を思い出して、来年も気持ちを届けよう。","メッセージカード","C","D","「ありがとう」を出し惜しみしない。まわりの人が気持ちよく動ける","自分にも「今年もありがとう」と言ってあげよう"],
+["遊びの発明賞","いつもの遊びも、ルールを少し変えると新しい面白さが生まれるぞ。今年の遊び心をたたえて、来年も自由な発想を楽しもう。","サイコロ","E","B","退屈な時間を遊びに変えられる。新しいルールを作る名人","ルールを作ったら、みんなが分かるように説明してあげよう"],
+["音の探検賞","身近な音や好きな曲には、思い出を呼び起こす力があるね。今年の楽しい音を覚えておいて、来年も耳を澄ませてみよう。","音楽を聴く","F","E","小さな音や好きな曲で、気分を上手に整えられる","お気に入りの曲を友だちとおすすめし合ってみよう"],
+["丁寧な時間賞","一つのことをじっくり味わう時間は、今年の大切な宝物じゃ。来年も急ぐばかりではなく、好きなことに向き合う時間を作ろう。","お気に入りの本","D","F","ひとつのことを大切に扱える。仕上がりがきれい","時間が足りない日は「ここまででOK」を決めておこう"],
+["挑戦のつぼみ賞","できるか分からないことに興味を持つだけでも、立派な始まりじゃ。今年の挑戦する気持ちを大切に、来年も一歩を楽しもう。","小さなパズル","A","F","できるか分からなくても、気になる気持ちを大事にできる","最初の一歩は小さくていい。五分だけやってみる、から"],
+["思い出集め賞","何気ない一日にも、覚えておきたい瞬間はあるものじゃ。今年の思い出を大切にしまって、来年も心に残る景色を集めよう。","一行日記","E","C","楽しかったことをちゃんと覚えている。思い出話の名手","集めた思い出を、ときどき友だちと見返してみよう"],
+["まっさらページ賞","今年の経験は、新しいページを開くためのヒントになるぞ。来年は決まりきった答えにこだわらず、好きな物語を描いてみよう。","スケッチブック","A","B","新しいことを始めるのに、ためらいが少ない","前のページも捨てずにとっておこう。あとで役に立つ"],
+["おもしろ発見賞","思わず笑ってしまう出来事は、毎日を彩る小さな贈り物じゃ。今年の面白かった瞬間を覚えて、来年も楽しい発見を増やそう。","なぞなぞ","E","A","日常の中から面白いことを見つけてくる。話のネタが尽きない","笑いのツボが合わない人がいても、それもまた発見"],
+["選ぶ楽しさ賞","何を選ぼうか考える時間にも、わくわくが詰まっているね。今年見つけた好みを大切にして、来年も自分なりの選択を楽しもう。","しおり","D","E","じっくり比べて選べる。選んだものを長く大切にする","迷ったら、ワクワクするほうを選ぶ日があってもいい"],
+["気づきの星賞","ふと気づいたことが、新しい考えにつながることもあるぞ。今年の小さな発見をたたえて、来年も気になったことを覚えておこう。","メモ帳","F","D","ちょっとした変化にすぐ気づける。細やかな目がある","気づいたことは、ひとことでも口に出してみよう"],
+["やり直し名人賞","一度でうまくいかなくても、別の方法を試す楽しさがあるね。今年の試行錯誤を大切にして、来年も気軽に新しい方法を探そう。","消せる鉛筆","A","D","失敗してもまた立ち上がる。何度でもやり直せる強さ","やり直す前に、うまくいったところも数えてあげよう"],
+["余白の達人賞","何もしない時間から、面白い考えが浮かぶこともあるものじゃ。今年のひと休みに拍手を送って、来年も余白を楽しんでみよう。","空を眺める","F","B","休むのが上手。ぼんやりした時間からアイデアが生まれる","余白でひらめいたことは、忘れないうちにメモしよう"],
+["季節の探検賞","季節が変わるたびに、景色や音にも新しい表情が生まれるね。今年の季節の思い出を胸に、来年も小さな変化を見つけよう。","落ち葉の観察","F","A","季節の楽しみ方を知っている。外に出るのが楽しくなる人","寒い日はあたたかくして、冬の探検も楽しんでね"],
+["質問の天才賞","どうしてだろう、と考える気持ちは知る楽しさの入り口じゃ。今年の疑問を宝物にして、来年も答えを探す冒険を楽しもう。","クイズの本","B","A","いい質問ができる。話が深く、面白くなる","答えが出なくても大丈夫。考えた時間がもう宝物"],
+["夢中の時間賞","好きなことに夢中になる時間は、日々を彩る大切なひとときじゃ。今年のお気に入りを大事にして、来年も楽しい時間を作ろう。","好きな遊び","E","D","好きなことにまっすぐ。夢中な顔がいちばん輝いている","夢中になりすぎたら、ときどき水を飲んで休憩じゃ"],
+["小さな親切賞","相手を思いやる気持ちは、ささやかな行動にも表れるものじゃ。今年の温かな気持ちをたたえて、来年も無理なく大切にしよう。","お礼の言葉","C","D","さりげない親切ができる。気づいた人はみんな感謝している","人に優しくした分、自分にも優しくしてあげよう"],
+["組み合わせ賞","違うものを組み合わせると、予想外の面白さが生まれるぞ。今年の自由な発想に拍手。来年も新しい組み合わせを試してみよう。","ブロック遊び","B","E","ちがうもの同士をつなげるのが得意。意外な名案を出す","組み合わせがうまくいかなくても、それも実験のうち"],
+["観察の達人賞","じっくり眺めると、見過ごしていた模様や形に気づくことがあるね。今年の観察する気持ちを大切に、来年も世界を楽しもう。","雲の観察","D","F","よく見て、よく考えてから動ける。落ちついた判断ができる","見ているだけでなく、ときには一歩前へ出てみよう"],
+["物語の旅人賞","物語に触れると、知らない世界へ旅したような気分になれるね。今年出会った物語を大切に、来年も新しい世界をのぞいてみよう。","短い物語","B","F","物語や作品から気持ちを感じとる力がある","好きな物語を、友だちにおすすめしてみよう"],
+["お気に入り賞","自分が好きだと思えるものは、毎日を楽しくする宝物じゃ。今年のお気に入りを大切にしながら、来年も新しい好きを探そう。","好きな柄の小物","E","F","好きなものを大切にできる。自分の機嫌を自分でとれる","人の「好き」の話を聞くのも楽しいぞ"],
+["わくわく計画賞","楽しみな予定を考えるだけで、心が弾むこともあるね。今年のわくわくをたたえて、来年も小さな楽しみを予定に加えてみよう。","カレンダー","A","E","楽しい予定を立てるのが上手。みんなを誘える","予定を詰めすぎず、何もない日もひとつ残しておこう"],
+["見方を変えた賞","同じものでも違う角度から見ると、新しい面白さが見つかるぞ。今年の発想を大切に、来年もいろいろな見方を楽しもう。","万華鏡","B","C","人とちがう角度から考えられる。行きづまった話を動かせる","自分とちがう見方の人の話も、面白がって聞いてみよう"],
+["手作りの心賞","自分で何かを作る時間には、完成とは別の楽しさがあるね。今年の創作する気持ちをたたえて、来年も気軽に手を動かそう。","紙工作","D","B","手を動かして形にできる。作ったものに気持ちがこもる","完成しなくても、作っている時間を楽しめたら大成功"],
+["リズム発見賞","手拍子や足音にも、楽しいリズムが隠れているものじゃ。今年出会った音を思い出して、来年も身近なリズムを楽しんでみよう。","手拍子","E","A","ノリがよく、まわりを楽しい流れに乗せられる","ゆっくりのリズムの日があっても、それもまた音楽"],
+["今日を楽しむ賞","特別な日だけでなく、何気ない今日にも楽しみは見つかるぞ。今年の一日一日をたたえて、来年も小さな喜びを味わおう。","好きなおやつ","E","C","ふつうの一日を楽しめる。いっしょにいると毎日が明るい","「今日はいまいち」な日も、明日に楽しみをとっておこう"],
+["未来のポケット賞","今年出会ったものや考えたことは、未来へ持っていける宝物じゃ。来年も新しい発見をポケットに入れるように集めていこう。","小さなポーチ","A","C","出会いを大切にして、次につなげていける","ポケットがいっぱいになったら、ときどき中身を整理しよう"],
+["応援団長賞","友だちのがんばりを、自分のことのように応援できたね。その声に元気をもらった人はたくさんいるはずじゃ。来年もその熱さでいこう。","メガホン型のペン","C","A","人のがんばりを心から喜べる。応援がまっすぐ届く","ときには自分のことも全力で応援してあげよう"],
+["となりの太陽賞","そばにいるだけで、まわりがあたたかくなる一年じゃったな。君の明るさに助けられた人がきっといる。来年もそのままでいておくれ。","あったか手袋","C","E","いっしょにいると安心する。みんなの気持ちをほぐせる","くもりの日があっても大丈夫。太陽だって休む日はある"],
+["まとめ役賞","みんなの意見を聞いて、ひとつにまとめてくれたね。目立たない役でも、君がいたから進んだことがたくさんあったぞ。","色つきのふせん","C","D","人の話を整理して、いい形にまとめられる","全部ひとりで抱えず、ときには「手伝って」と言おう"],
+["おすそわけ賞","楽しいことや好きなものを、まわりにも分けてくれた一年じゃな。分けた分だけ、楽しさは大きくなったはずじゃ。来年もよろしく。","みんなで食べるおやつ","C","E","うれしいことを独りじめしない。人を誘うのが上手","自分の分もちゃんと残しておくんじゃよ"],
+["約束まもり賞","小さな約束を大切にしてきたね。守ってくれる人がいるから、みんな安心して頼れるんじゃ。来年もその誠実さを大切に。","手帳","D","C","言ったことをちゃんとやる。まわりからの信頼があつい","守れない日があったら、正直に伝えれば大丈夫"],
+["早起きの鳥賞","朝の時間を上手に使えた一年じゃったな。一日のはじまりを大切にする人には、いいことが集まってくるものじゃ。","目覚まし時計","D","A","時間を味方につけるのが上手。毎日にリズムがある","冬休みは、ときどきの朝寝坊もごほうびのうち"],
+["整理整とん賞","机も頭の中も、すっきり整えるのが上手じゃったね。整えた場所からは、次の楽しいことが始まるものじゃ。","小物入れ","D","F","ものも気持ちも整えられる。探しものが少ない人","散らかる時間も、楽しく遊んだあかしじゃよ"],
+["なかなおり名人賞","ぎくしゃくした空気をそっと元に戻せたね。言い出すのは勇気がいること。その勇気に、今年いちばんの拍手を送るぞ。","ふたりで分けるお菓子","C","F","気まずい空気をほどける。関係を大切にできる人","がまんしすぎず、自分の気持ちも大事にしよう"]
+];
+var N = C.length;
+/* 質問：[質問, [[選択肢, {T:点}]...]] */
+var Q = [
+["今年の休みの日、いちばん多かった過ごし方は？",[["行ったことのない場所へ出かけた",{A:2}],["何かを作ったり、考えたりしていた",{B:2}],["友だちや家族とわいわい",{C:2}],["家でのんびり、好きなことを",{F:2}]]],
+["今年、新しく始めたことは？",[["気づけば、いくつも始めていた",{A:2,E:1}],["ひとつのことを、ずっと続けている",{D:2}],["始めたいことを、いま考え中",{B:1,F:1}],["だれかに誘われて始めた",{C:2}]]],
+["友だちが落ちこんでいたら？",[["話をじっくり聞く",{C:2,F:1}],["笑わせて元気づける",{E:2}],["気分転換に外へ連れ出す",{A:2}],["そっと好きなおやつを渡す",{C:1,D:1}]]],
+["やることがたまってしまったら？",[["計画を立てて、少しずつ",{D:2}],["えいっと一気に片づける",{A:2}],["楽しくなる工夫を考える",{B:2}],["好きな音楽をかけて、マイペースに",{F:1,E:1}]]],
+["今年のカメラロールに多いのは？",[["空や景色",{F:2}],["友だちとの写真",{C:2}],["食べものやおやつ",{E:2}],["メモやスクリーンショット",{D:1,B:1}]]],
+["今年、言われてうれしかった言葉は？",[["「がんばってるね」",{D:2}],["「おもしろいね」",{E:2}],["「ありがとう」",{C:2}],["「そのアイデア、いいね」",{B:2}]]],
+["今年の自分を天気にたとえると？",[["からっと快晴",{E:1,A:1}],["ときどき虹",{B:2}],["おだやかなくもり",{F:2}],["夕立のあとの晴れ",{A:1,D:1}]]],
+["サンタに会えたら、聞いてみたいことは？",[["どうやって一晩で回っているの？",{B:1,D:1}],["トナカイのそりに乗せて！",{A:2}],["いつもおつかれさま、と伝えたい",{C:2}],["好きなおやつは何？",{E:1,F:1}]]],
+["冬休みに、いちばんしたいことは？",[["行ったことのない所へ行く",{A:2}],["こたつでゆっくりする",{F:2}],["みんなで集まって遊ぶ",{C:1,E:1}],["気になっていたことをじっくり",{D:1,B:1}]]],
+["来年の自分に、ひとこと送るなら？",[["もっといろいろやってみよう",{A:1,B:1}],["このまま、自分のペースで",{F:2}],["まわりの人を大切に",{C:2}],["毎日をもっと楽しもう",{E:2}]]]
+];
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function scores(ans){ var s={A:0,B:0,C:0,D:0,E:0,F:0}; ans.forEach(function(a,i){ var o=Q[i][1][a][1]; for(var k in o) s[k]+=o[k]; }); return s; }
+function judge(ans){
+  var s=scores(ans), h=hash(ans.join("")), best=-1, bi=0;
+  for(var i=0;i<N;i++){ var c=C[i];
+    var v = 3*s[c[3]] + 1.6*s[c[4]] + ((h ^ Math.imul(i+1,2654435761))>>>0)%1000/1000*2.2 + (W[i]||0);
+    if(v>best){best=v;bi=i;} }
+  return bi+1;
+}
+var W = [0.07,0.39,1.31,0.13,1.02,0.86,-2.92,-0.59,-0.77,-0.66,0.24,2.13,0.87,0.94,-0.65,1.15,0.13,2.87,-1.61,0.85,-0.77,-0.13,2.65,0.66,0.08,0.24,-0.64,0.4,1.93,-0.65,1.32,2.86,0.88,0.93,-1.83,-0.58,1.92,-0.13,0.85,-3.01,-3.46,-1.26,-0.65,-1.25,1.27,2.13,2.85,-2.93];
+/*ENDDATA*/
+
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(id){ return document.getElementById(id); };
+var SITE = "https://tsuchihyo.pages.dev/";
+var TAG = "サンタの通知表";
+var now = new Date(), Y = now.getMonth()===0 ? now.getFullYear()-1 : now.getFullYear();
+function kanNum(n){ var d=["〇","一","二","三","四","五","六","七","八","九"]; return String(n).split("").map(function(c){return d[+c]}).join(""); }
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function show(id){ ["top","quiz","grade","result"].forEach(function(s){ $(s).classList.toggle("on", s===id); }); window.scrollTo(0,0); }
+
+/* 雪 */
+if(!reduce){ var sn=$("snow"), hs=""; for(var i=0;i<26;i++){ var sz=2+Math.random()*4; hs+='<i style="left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+(Math.random()*18)+'s;opacity:'+(.3+Math.random()*.6)+'"></i>'; } sn.innerHTML=hs; }
+
+/* クリスマスまで */
+(function(){ var m=now.getMonth(), d=now.getDate(), el=$("count");
+  var xmas=new Date(now.getFullYear(),11,25), t=new Date(now.getFullYear(),m,d), left=Math.round((xmas-t)/86400000);
+  if(m===11 && left>0) el.innerHTML="クリスマスまで あと<b>"+left+"</b>日";
+  else if(m===11 && left===0) el.innerHTML="<b>メリークリスマス</b>";
+  else if(m===11) el.innerHTML="今年もおつかれさま。<b>よいお年を</b>";
+  else el.innerHTML="今年のふりかえりに";
+})();
+$("yrLine").textContent=kanNum(Y)+"年"; $("ryr").textContent=kanNum(Y)+"年";
+
+/* 質問 */
+var ans=[], cur=0;
+function renderQ(){
+  var q=Q[cur], h='<p class="qno">第'+(cur+1)+'問</p><p class="qt">'+esc(q[0])+'</p>';
+  q[1].forEach(function(o,i){ h+='<button class="opt'+(ans[cur]===i?' sel':'')+'" data-i="'+i+'"><span class="ck">'+"あいうえ"[i]+'</span>'+esc(o[0])+'</button>'; });
+  if(cur>0) h+='<button class="back" id="prev">ひとつ前にもどる</button>';
+  $("qarea").innerHTML=h; $("qcount").textContent=(cur+1)+" / "+Q.length; $("bar").style.width=(cur/Q.length*100)+"%";
+  var p=$("prev"); if(p) p.onclick=function(){ cur--; renderQ(); };
+}
+$("qarea").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b || $("qarea").dataset.lock) return;
+  ans[cur]=+b.getAttribute("data-i"); b.classList.add("sel"); $("qarea").dataset.lock="1";
+  setTimeout(function(){ delete $("qarea").dataset.lock; cur++;
+    if(cur<Q.length) renderQ();
+    else { $("bar").style.width="100%"; show("grade"); var id=judge(ans); LAST=ans.slice(); setTimeout(function(){ openResult(id,true); }, reduce?200:1700); }
+  }, 220);
+});
+
+/* 結果 */
+var LAST=null, resultId=null, mineNow=true;
+function resultUrl(id){ return SITE+"?vs="+id; }
+function viewUrl(id){ return SITE+"?k="+id; }
+function oneLine(c){ return "サンタの通知表で「"+c[0]+"」をもらいました。プレゼントのヒントは「"+c[2]+"」"; }
+function shareText(c,mine){
+  return mine ? "サンタから「"+c[0]+"」をもらった！ あなたの通知表は？くらべてみよう"
+              : "サンタが今年のあなたを通知表で採点してくれるよ。いっしょにやって見せ合おう";
+}
+function profile(id, ans){
+  // 6教科の点：自分の答えがあればそれを使い、なければ賞から推定
+  var s;
+  if(ans) s=scores(ans);
+  else { var c=C[id-1]; s={A:2,B:2,C:2,D:2,E:2,F:2}; s[c[3]]+=8; s[c[4]]+=5; var h=hash("p"+id); T.forEach(function(k,i){ s[k]+=(h>>(i*3))&3; }); }
+  return s;
+}
+function ranks(s){ return T.slice().sort(function(a,b){ return s[b]-s[a] || T.indexOf(a)-T.indexOf(b); }); }
+var STAMP = {
+  3:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 5c5 0 9 4 9 9s-4 9-9 9-9-4-9-9c0-4 3-7 6-7s5 2 5 5-2 4-4 4" fill="none" stroke="#b8322a" stroke-width="2.2" stroke-linecap="round"/><g fill="#b8322a"><circle cx="15" cy="2.6" r="2"/><circle cx="26" cy="9" r="2"/><circle cx="26" cy="21" r="2"/><circle cx="15" cy="27.4" r="2"/><circle cx="4" cy="21" r="2"/><circle cx="4" cy="9" r="2"/></g></svg>',
+  2:'<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="none" stroke="#b8322a" stroke-width="2.4"/></svg>',
+  1:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4l3.2 7 7.6.8-5.7 5.1 1.6 7.5L15 20.6l-6.7 3.8 1.6-7.5-5.7-5.1 7.6-.8z" fill="none" stroke="#2f4f86" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+var GRADE = {3:"たいへんよくできました",2:"よくできました",1:"のびしろたっぷり"};
+function gradesOf(s){ var r=ranks(s), g={}; r.forEach(function(k,i){ g[k]= i<2?3:(i<4?2:1); }); return {r:r,g:g}; }
+function pairOf(id){
+  var c=C[id-1], best=null;
+  for(var i=0;i<N;i++){ if(i===id-1) continue; var d=C[i]; if(d[3]===c[4] && d[4]===c[3]){ best=i+1; break; } }
+  if(!best){ var cand=[]; for(var j=0;j<N;j++){ if(j!==id-1 && C[j][3]===c[4]) cand.push(j+1); } best=cand[hash("pr"+id)%cand.length]; }
+  return best;
+}
+var VS=(function(){ var v=+new URLSearchParams(location.search).get("vs"); return v>=1&&v<=N ? v : 0; })();
+function openResult(id, mine){
+  var c=C[id-1]; if(!c) return;
+  resultId=id; mineNow=mine;
+  if(mine) hsAdd(c[0], resultUrl(id));
+  var s=profile(id, mine?LAST:null), G=gradesOf(s);
+  $("rtop").textContent = mine ? "サンタから、あなたへの通知表" : "サンタから、ある人への通知表";
+  $("rhd").textContent = "通知表";
+  $("raw").textContent=c[0]; $("rno").textContent="第"+id+"号 ／ ぜんぶで"+N+"の賞";
+  $("rtbl").innerHTML = '<tr><th>教科</th><td style="font-family:var(--sans);font-size:12px;color:var(--ink2);font-weight:700">サンタのつけた評価</td></tr>' + T.map(function(k){
+    return '<tr'+(G.r[0]===k?' class="top"':'')+'><th>'+SUB[k][0]+'<small>'+SUB[k][1]+'</small></th><td><span class="st">'+STAMP[G.g[k]]+GRADE[G.g[k]]+'</span></td></tr>';
+  }).join("");
+  $("rmsg").textContent=c[1]; $("rgift").textContent=c[2];
+  $("rgood").textContent=c[5]; $("rcare").textContent=c[6];
+  var p=pairOf(id);
+  $("rpair").innerHTML='相性のいい賞：<button type="button" data-k="'+p+'">'+esc(C[p-1][0])+'</button>　いちばんの得意：'+SUB[c[3]][0];
+  var url = mine ? resultUrl(id) : SITE, txt = shareText(c,mine);
+  $("sx").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent(TAG+",クリスマス");
+  $("sl").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+  var am="https://atsumaru-7sn.pages.dev/?lpshare=1&t="+encodeURIComponent("サンタの通知表")+"&r="+encodeURIComponent(oneLine(c).slice(0,90))+"&u="+encodeURIComponent(resultUrl(id))+"&c="+encodeURIComponent("#b8322a");
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace("https://atsumaru-7sn.pages.dev/?lpshare=1","https://tsunagaru-578.pages.dev/?share=1");
+  $("cmp").innerHTML = (mine && VS) ? cmpHTML(id, VS) : "";
+  var g=""; for(var k=1;k<=N;k++) g+='<button data-k="'+k+'"'+(k===id?' class="me"':'')+'>'+esc(C[k-1][0])+'</button>';
+  $("grid").innerHTML=g;
+  $("again").textContent = mine ? "もう一度やる" : "自分もやってみる";
+  var cd=$("card"); cd.style.animation="none"; void cd.offsetWidth; cd.style.animation="";
+  show("result");
+  try{ history.replaceState(null,"","?k="+id); }catch(e){}
+  document.title = "「"+c[0]+"」 ｜ サンタの通知表";
+}
+var PAIRMSG = {
+ AA:"ふたりとも、まず動くタイプ。思いついたら即集合の、行動力コンビ",
+ AB:"ひらめく人と、やってみる人。アイデアがすぐ形になるふたり",
+ AC:"走りだす人と、みんなを巻きこむ人。にぎやかな計画が立ちそう",
+ AD:"勢いとていねいさ。ちょうどいい速さで、遠くまで行けるふたり",
+ AE:"楽しいことに一直線。いっしょにいると予定がどんどん増える",
+ AF:"前へ進む人と、立ち止まって景色を見る人。おたがいに新しい発見がある",
+ BB:"アイデアがアイデアを呼ぶ。話しはじめたら止まらないふたり",
+ BC:"ひらめきを、やさしく広げてくれる相棒。みんなが楽しめる案になる",
+ BD:"思いつく人と、仕上げる人。ふたりでひとつの作品が作れそう",
+ BE:"おもしろい発想が、笑いに変わる。遊びの発明コンビ",
+ BF:"頭の中の世界を、ゆっくり語り合えるふたり",
+ CC:"思いやりの二乗。いっしょにいると、まわりまであたたかい",
+ CD:"気配りと誠実さ。安心して何でも任せ合えるふたり",
+ CE:"笑顔とやさしさ。ふたりのまわりに人が集まってくる",
+ CF:"話す人と、ゆっくり聞く人。沈黙も気にならない仲",
+ DD:"こつこつ×こつこつ。気づけば大きなことをやりとげているふたり",
+ DE:"楽しみながら続けられる。長く続く趣味がいっしょに見つかりそう",
+ DF:"おだやかなペースが合う。いっしょにいるとほっとするふたり",
+ EE:"笑いが止まらないふたり。今日がいちばん楽しい日になる",
+ EF:"好きなものを好きなだけ。ゆるくて楽しい時間を作れるふたり",
+ FF:"マイペース同士。ちがうことをしていても、なぜか居心地がいい"
+};
+var GAMES = [["ハヤオセ！","早押しクイズ。ひらめきと勢いで勝負"],["アテロ！","お絵かき当てっこ。描くのも当てるのも笑える"],["アワセロ！","お題で答えをそろえる。心が通じているか試せる"],["ハメロ！","ブロックパズル。同じ条件で点数をくらべっこ"],["ワードウルフ","ひとりだけちがうお題の人を見つける会話ゲーム"]];
+function compat(a,b){
+  var ca=C[a-1], cb=C[b-1], key=[ca[3],cb[3]].sort().join("");
+  if(a===b) return {p:100, m:"まさかの同じ賞！ サンタも思わず二度見したふたり", key:key};
+  var p = 70 + hash(Math.min(a,b)+"x"+Math.max(a,b))%22;
+  if(ca[3]===cb[4] || cb[3]===ca[4]) p+=5;
+  if(pairOf(a)===b || pairOf(b)===a) p=99;
+  return {p:Math.min(p,99), m:PAIRMSG[key], key:key};
+}
+function cmpHTML(id, vs){
+  var a=C[id-1], b=C[vs-1], r=compat(id,vs), gm=GAMES[(T.indexOf(a[3])+T.indexOf(b[3])+hash(r.key))%GAMES.length];
+  return '<div class="cmp"><h3>友だちとくらべると</h3><div class="vs">'+
+   '<div>あなた<b>'+esc(a[0])+'</b>'+SUB[a[3]][0]+'</div><span class="x">×</span>'+
+   '<div>友だち<b>'+esc(b[0])+'</b>'+SUB[b[3]][0]+'</div></div>'+
+   '<div class="pct">'+r.p+'<small>%</small></div><p>'+esc(r.m)+'</p>'+
+   '<div class="game">ふたりで遊ぶなら <b>'+gm[0]+'</b><br>'+gm[1]+'</div>'+
+   '<p class="ps">※ 相性はお遊びです</p></div>';
+}
+
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){t.classList.remove("show")},2200); }
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){toast("コピーしました")},function(){fallback(text)});
+  else fallback(text);
+}
+function fallback(text){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("コピーしました")}catch(e){} document.body.removeChild(ta); }
+
+/* これまでの結果 */
+var HSK="hs_tsuchihyo";
+function hsGet(){try{return JSON.parse(localStorage.getItem(HSK)||"[]")}catch(e){return []}}
+function hsAdd(t,u){var H=hsGet().filter(function(x){return x.u!==u});H.unshift({t:t,u:u,d:Date.now()});H=H.slice(0,30);try{localStorage.setItem(HSK,JSON.stringify(H))}catch(e){} $("hsb").textContent="これまでの結果（"+H.length+"）";}
+function hsOpen(){var H=hsGet(),ov=document.createElement("div");ov.className="hs-ov";
+  var f=function(t){var d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)};
+  ov.innerHTML='<div class="hs-box"><b>これまでの結果</b><small>この端末に保存されています（最大30件）</small><div class="hs-list">'+(H.length?H.map(function(x){return '<a href="'+esc(x.u.replace("?vs=","?k="))+'"><span>'+f(x.d)+'</span>'+esc(x.t)+'</a>'}).join(""):'<p>まだありません</p>')+'</div><button class="btn btn-red" id="hsx">とじる</button></div>';
+  document.body.appendChild(ov); ov.onclick=function(ev){ if(ev.target===ov||ev.target.id==="hsx") ov.remove(); };}
+
+/* 名前入りの画像 */
+function nmGet(){ var v=$("nm").value||""; v=v.replace(/[\r\n]/g,"").trim().slice(0,10); try{localStorage.setItem("lp_nm",v)}catch(e){} return v; }
+function today(){ var d=new Date(); return d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2); }
+function wrapText(x,s,maxW,lh,X,Y0,maxLines){
+  var line="",lines=[];
+  for(var i=0;i<s.length;i++){ var t=line+s[i]; if(x.measureText(t).width>maxW && line){ lines.push(line); line=s[i]; } else line=t; }
+  if(line) lines.push(line);
+  for(var j=1;j<lines.length;j++){ while(/^[、。」）！？]/.test(lines[j])){ lines[j-1]+=lines[j][0]; lines[j]=lines[j].slice(1); } }
+  lines=lines.filter(function(l){return l});
+  if(maxLines && lines.length>maxLines){ lines=lines.slice(0,maxLines); lines[maxLines-1]=lines[maxLines-1].slice(0,-1)+"…"; }
+  lines.forEach(function(l,i){ x.fillText(l,X,Y0+i*lh); });
+  return lines.length;
+}
+function rr(x,X,Yy,W,H,R){ x.beginPath(); x.moveTo(X+R,Yy); x.arcTo(X+W,Yy,X+W,Yy+H,R); x.arcTo(X+W,Yy+H,X,Yy+H,R); x.arcTo(X,Yy+H,X,Yy,R); x.arcTo(X,Yy,X+W,Yy,R); x.closePath(); }
+function mix(s, nm){
+  var hv=hash((nm||"")+"#"+resultId), o={};
+  T.forEach(function(k,i){ o[k]=s[k]+1+((hv>>(i*4))&15)/15*1.2; });
+  var sum=T.reduce(function(t,k){return t+o[k]},0);
+  var arr=T.map(function(k){ return [k, Math.max(3,Math.round(o[k]/sum*100))]; }).sort(function(a,b){return b[1]-a[1]});
+  arr[0][1]+=100-arr.reduce(function(t,a){return t+a[1]},0);
+  return arr;
+}
+function stampDraw(x,lv,cx,cy,r){
+  x.save(); x.lineCap="round"; x.lineJoin="round";
+  if(lv===3){ x.strokeStyle="#b8322a"; x.lineWidth=r*.16; x.beginPath();
+    for(var t=0;t<=Math.PI*3.2;t+=.08){ var rad=r*.62*(1-t/(Math.PI*4.4)); var px=cx+Math.cos(t-1.6)*rad, py=cy+Math.sin(t-1.6)*rad; if(t===0) x.moveTo(px,py); else x.lineTo(px,py); } x.stroke();
+    x.fillStyle="#b8322a"; for(var k=0;k<6;k++){ var an=k/6*Math.PI*2-Math.PI/2; x.beginPath(); x.arc(cx+Math.cos(an)*r*.86, cy+Math.sin(an)*r*.86, r*.14, 0, 7); x.fill(); } }
+  else if(lv===2){ x.strokeStyle="#b8322a"; x.lineWidth=r*.16; x.beginPath(); x.arc(cx,cy,r*.7,0,7); x.stroke(); }
+  else { x.strokeStyle="#2f4f86"; x.lineWidth=r*.12; x.beginPath(); for(var j=0;j<10;j++){ var a=j/10*Math.PI*2-Math.PI/2, rd=j%2?r*.36:r*.8; var qx=cx+Math.cos(a)*rd, qy=cy+Math.sin(a)*rd; if(j===0)x.moveTo(qx,qy); else x.lineTo(qx,qy);} x.closePath(); x.stroke(); }
+  x.restore();
+}
+function drawImage(){
+  var id=resultId, c=C[id-1], W=1080, H=1500, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  var x=cv.getContext("2d"), HD='"Klee One","Hiragino Maru Gothic ProN",sans-serif', G='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+  var nm=nmGet(), s=profile(id, mineNow?LAST:null), Gr=gradesOf(s), mx=mix(s,nm), no=("000"+(hash(nm+"/"+id+"/"+today())%10000)).slice(-4);
+  // 背景
+  x.fillStyle="#163328"; x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.5)"; for(var i=0;i<60;i++){ var hx=hash("s"+i); x.beginPath(); x.arc(hx%W, (hx>>>10)%H, 1.5+(hx>>>20)%3, 0, 7); x.fill(); }
+  // 用紙
+  var PX=70, PY=70, PW=W-140, PH=1270;
+  x.save(); x.shadowColor="rgba(0,0,0,.5)"; x.shadowBlur=40; x.shadowOffsetY=14; x.fillStyle="#fbf8ef"; x.fillRect(PX,PY,PW,PH); x.restore();
+  x.strokeStyle="#ece6d4"; x.lineWidth=1.5; for(var gy=PY+250; gy<PY+PH-20; gy+=40){ x.beginPath(); x.moveTo(PX+24,gy); x.lineTo(PX+PW-24,gy); x.stroke(); }
+  // ヘッダー帯
+  x.fillStyle="#1f4436"; x.fillRect(PX,PY,PW,120);
+  x.fillStyle="#c9a24e"; x.fillRect(PX,PY+120,PW,6);
+  x.textAlign="left"; x.fillStyle="#fff8e6";
+  var head = nm ? nm+" の通知表" : (mineNow ? "わたしの通知表" : "サンタの通知表"), hf=52;
+  do{ x.font="600 "+hf+"px "+HD; hf-=2; }while(x.measureText(head).width>PW-330 && hf>26);
+  x.fillText(head, PX+44, PY+76);
+  x.textAlign="right"; x.fillStyle="#e6d9b8"; x.font="700 24px "+G; x.fillText(kanNum(Y)+"年", PX+PW-44, PY+58); x.font="500 20px "+G; x.fillText("No."+no+"　"+today(), PX+PW-44, PY+92);
+  // 賞
+  x.textAlign="center"; x.fillStyle="#6d675c"; x.font="700 24px "+G; x.fillText("今年のあなたに贈る賞", W/2, PY+190);
+  x.fillStyle="#b8322a"; var fs=112; do{ x.font="600 "+fs+"px "+HD; fs-=4; }while(x.measureText(c[0]).width>PW-300 && fs>50); x.fillText(c[0], W/2-40, PY+300);
+  // はんこ
+  x.save(); x.translate(PX+PW-92, PY+226); x.rotate(-.2); x.strokeStyle="rgba(184,50,42,.85)"; x.lineWidth=5; x.beginPath(); x.arc(0,0,54,0,7); x.stroke(); x.lineWidth=2; x.beginPath(); x.arc(0,0,45,0,7); x.stroke();
+  x.fillStyle="rgba(184,50,42,.9)"; x.font="900 22px "+G; x.fillText("サンタ",0,-4); x.fillText("認定",0,24); x.restore();
+  // 教科表
+  var ty=PY+340, rowH=54, colX=PX+60, colW=PW-120;
+  x.strokeStyle="#d9cfb4"; x.lineWidth=2; x.strokeRect(colX,ty,colW,rowH*6);
+  T.forEach(function(k,i){ var y=ty+i*rowH;
+    if(i) { x.beginPath(); x.moveTo(colX,y); x.lineTo(colX+colW,y); x.stroke(); }
+    if(Gr.r[0]===k){ x.fillStyle="rgba(201,162,78,.16)"; x.fillRect(colX+1,y+1,colW-2,rowH-2); }
+    x.textAlign="left"; x.fillStyle="#2b2a26"; x.font="700 28px "+G; x.fillText(SUB[k][0], colX+24, y+37);
+    stampDraw(x, Gr.g[k], colX+330, y+rowH/2, 24);
+    x.fillStyle = Gr.g[k]===1 ? "#2f4f86" : "#b8322a"; x.font="600 30px "+HD; x.fillText(GRADE[Gr.g[k]], colX+376, y+38);
+  });
+  x.beginPath(); x.moveTo(colX+290,ty); x.lineTo(colX+290,ty+rowH*6); x.stroke();
+  // ひとこと
+  var my=ty+rowH*6+54;
+  x.textAlign="left"; x.fillStyle="#1f4436"; x.font="900 26px "+G; x.fillText("サンタからのひとこと", colX, my);
+  x.fillStyle="#2b2a26"; x.font="600 30px "+HD; var nl=wrapText(x, c[1], colW, 46, colX, my+50, 3);
+  // プレゼント＋成分
+  var by=my+50+nl*46+4;
+  x.fillStyle="#f3ead3"; rr(x,colX,by,colW,80,14); x.fill();
+  x.fillStyle="#b8322a"; x.fillRect(colX+26,by+28,40,34); x.fillStyle="#c9a24e"; x.fillRect(colX+43,by+28,6,34); x.fillStyle="#d2453b"; x.fillRect(colX+22,by+20,48,12);
+  x.fillStyle="#6d675c"; x.font="700 22px "+G; x.fillText("プレゼントのヒント", colX+90, by+34);
+  x.fillStyle="#2b2a26"; x.font="600 32px "+HD; x.fillText(c[2], colX+90, by+68);
+  var sy=by+124;
+  x.fillStyle="#1f4436"; x.font="900 26px "+G; x.fillText((nm? nm+" の" : "")+"今年の成分", colX, sy);
+  mx.forEach(function(a,i){ var col=i%2, row=Math.floor(i/2), bx=colX+col*(colW/2+10), yy=sy+26+row*48, bw=colW/2-10;
+    x.fillStyle="#2b2a26"; x.font="700 22px "+G; x.textAlign="left"; x.fillText(SUB[a[0]][1], bx, yy+24);
+    x.fillStyle="#ece4cf"; rr(x,bx+140,yy+8,bw-220,20,10); x.fill();
+    x.fillStyle = i===0 ? "#b8322a" : (i<3 ? "#c9a24e" : "#7f9c8c"); rr(x,bx+140,yy+8,Math.max(20,(bw-220)*Math.min(1,a[1]/45)),20,10); x.fill();
+    x.textAlign="right"; x.fillStyle="#2b2a26"; x.font="900 24px "+G; x.fillText(a[1]+"%", bx+bw, yy+26);
+  });
+  x.textAlign="center"; x.fillStyle="#f4ecd6"; x.font="700 30px "+G; x.fillText("#サンタの通知表　あなたは何賞？", W/2, H-82);
+  x.fillStyle="rgba(244,236,214,.7)"; x.font="500 22px "+G; x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")+"　※お遊びの診断です", W/2, H-40);
+  return cv;
+}
+
+$("start").addEventListener("click",function(){ ans=[]; cur=0; show("quiz"); renderQ(); });
+$("again").addEventListener("click",function(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname+(VS?"?vs="+VS:""))}catch(e){} show("quiz"); renderQ(); });
+$("copy").addEventListener("click",function(){ var c=C[resultId-1]; copy(mineNow ? shareText(c,true)+" "+resultUrl(resultId) : shareText(c,false)+" "+SITE); });
+$("viewOnly").addEventListener("click",function(){ copy(oneLine(C[resultId-1])+" "+viewUrl(resultId)); });
+$("invite").addEventListener("click",function(){
+  var c=C[resultId-1], t=shareText(c,mineNow), u=mineNow?resultUrl(resultId):SITE;
+  if(navigator.share) navigator.share({title:"サンタの通知表",text:t,url:u}).catch(function(){}); else copy(t+" "+u);
+});
+$("save").addEventListener("click",function(){
+  var go=function(){
+    var cv=drawImage();
+    cv.toBlob(function(b){
+      var f=new File([b],"tsuchihyo-"+resultId+".png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:"サンタの通知表"}).catch(function(){}); return; }
+      var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
+      toast("画像を保存しました");
+    },"image/png");
+  };
+  var ps=[]; if(document.fonts && document.fonts.load){ ps=['600 50px "Klee One"','700 28px "Zen Kaku Gothic New"','900 26px "Zen Kaku Gothic New"','500 20px "Zen Kaku Gothic New"'].map(function(f){return document.fonts.load(f,"通知表サンタ賞よくできました")}); }
+  var done=false, once=function(){ if(!done){ done=true; go(); } };
+  Promise.all(ps).then(once,once); setTimeout(once,1500);
+});
+function awardToast(k){ var c=C[k-1]; toast(c[0]+"：「"+c[1].slice(0,24)+"…」"); }
+$("grid").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) awardToast(+b.getAttribute("data-k")); });
+$("rpair").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) awardToast(+b.getAttribute("data-k")); });
+$("hsb").addEventListener("click",hsOpen);
+
+if(VS){ $("vsSlot").innerHTML='<div class="vsb">友だちはサンタから「<b>'+esc(C[VS-1][0])+'</b>」をもらいました。あなたは何賞？</div>'; }
+try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
+(function(){ var n=hsGet().length; if(n) $("hsb").textContent="これまでの結果（"+n+"）"; })();
+var pk=+new URLSearchParams(location.search).get("k");
+if(pk>=1 && pk<=N) openResult(pk,false);
+})();
+</script>
+</body>
+</html>
