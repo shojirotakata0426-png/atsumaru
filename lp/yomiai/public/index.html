@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ヨミアイ ｜ 1〜5の札で、友だちと読み合い勝負</title>
+<meta name="description" content="1〜5の札を同時に出して、大きいほうが勝ち。でも1だけは5に勝つ。部屋コードで友だちとオンライン対戦、CPU戦、同じスマホでふたり対戦ができる読み合いゲーム。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#0d0e11">
+<link rel="canonical" href="https://yomiai.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ヨミアイ">
+<meta property="og:title" content="ヨミアイ ｜ 1〜5の札で、友だちと読み合い勝負">
+<meta property="og:description" content="同時に札を出して、大きいほうが勝ち。でも1だけは5に勝つ。友だちとオンラインで対戦しよう。">
+<meta property="og:image" content="https://yomiai.pages.dev/og.png">
+<meta property="og:url" content="https://yomiai.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ヨミアイ ｜ 1〜5の札で読み合い勝負">
+<meta name="twitter:description" content="同時に札を出して、大きいほうが勝ち。でも1だけは5に勝つ。">
+<meta name="twitter:image" content="https://yomiai.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e11; --felt:#16181e; --felt2:#1d2028; --line:#2a2e38; --card:#f4efe4; --card2:#e7dfcd;
+  --ink:#121317; --mute:#8b90a0; --text:#eceef3;
+  --me:#ff5a36; --me2:#c93f20; --op:#3cc4c9; --op2:#22898d; --gold:#f0c548;
+  --disp:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --sans:"M PLUS 1p","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{max-width:460px;margin:0 auto;padding:16px 16px 36px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* top */
+.logo{text-align:center;margin:18px 0 6px}
+.logo .cards{display:flex;justify-content:center;gap:10px;height:118px;align-items:flex-end}
+.logo .mini{width:70px;height:100px;border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--disp);font-size:46px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.5);position:relative}
+.logo .mini.l{transform:rotate(-10deg) translateY(6px);border-bottom:5px solid var(--me)}
+.logo .mini.r{transform:rotate(9deg) translateY(4px);border-bottom:5px solid var(--op)}
+.logo .mini small{position:absolute;left:7px;top:5px;font-size:13px}
+.logo .vs{font-family:var(--disp);font-size:18px;color:var(--mute);align-self:center}
+h1{font-family:var(--disp);font-weight:400;font-size:52px;letter-spacing:.06em;margin-top:14px;line-height:1}
+h1 span{color:var(--me)}
+.tag{color:var(--mute);font-size:13.5px;letter-spacing:.14em;margin-top:8px}
+.rules{background:var(--felt);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0 6px}
+.rules h2{font-size:13px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.rules ol{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding-left:30px;font-size:14px;line-height:1.7;margin:6px 0}
+.rules li:before{content:counter(r);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:6px;background:var(--felt2);border:1px solid var(--line);font-family:var(--disp);font-size:12px;display:grid;place-items:center;color:var(--text)}
+.rules b{color:#fff}.rules .hl{color:var(--me);font-weight:800}
+.vsb{border:1.5px solid var(--gold);background:rgba(240,197,72,.08);border-radius:14px;padding:12px 14px;margin:14px 0 4px;font-size:14px;line-height:1.7}
+.vsb b{color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;font-weight:800;font-size:16.5px;letter-spacing:.04em;margin-top:12px;text-decoration:none;transition:transform .12s ease}
+.btn:active{transform:scale(.98)}
+.btn small{font-weight:500;font-size:12px;opacity:.8}
+.btn.col{flex-direction:column;gap:0;line-height:1.35}
+.b-me{background:var(--me);color:#fff;box-shadow:0 4px 0 var(--me2)}
+.b-op{background:var(--op);color:#062426;box-shadow:0 4px 0 var(--op2)}
+.b-dark{background:var(--felt2);border:1px solid var(--line);color:var(--text)}
+.b-gold{background:var(--gold);color:#2a2000;box-shadow:0 4px 0 #b08d22}
+.b-line{background:transparent;border:1.5px solid var(--line);color:var(--text);min-height:48px;font-size:15px}
+.joinrow{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-top:12px}
+.joinrow input{font:inherit;font-family:var(--disp);font-size:22px;letter-spacing:.3em;text-transform:uppercase;text-align:center;background:var(--felt);border:1.5px solid var(--line);border-radius:14px;color:#fff;min-height:52px;padding:0 10px}
+.joinrow input:focus{outline:2px solid var(--op);border-color:var(--op)}
+.joinrow .btn{margin-top:0;min-height:52px}
+.note{color:var(--mute);font-size:12px;text-align:center;line-height:1.7;margin-top:12px}
+
+/* room */
+.panel{background:var(--felt);border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin-top:14px;text-align:center}
+.panel h3{font-size:15px;color:var(--mute);letter-spacing:.1em}
+.code{font-family:var(--disp);font-size:58px;letter-spacing:.18em;margin:6px 0 4px;color:#fff}
+.wait{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:14px;margin-top:8px}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--op);margin:0 2px;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.sns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14.5px;color:#fff}
+.sbtn svg{width:17px;height:17px}
+.sbtn.x{background:#000;border:1px solid #333}.sbtn.line{background:#06c755}
+.err{background:rgba(255,90,54,.1);border:1.5px solid var(--me);border-radius:14px;padding:14px;margin-top:14px;font-size:14px;line-height:1.7;text-align:left}
+
+/* game */
+.gbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.gbar b{font-family:var(--disp);color:#fff;font-weight:400;font-size:15px}
+.gbar .quit{font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.side{display:flex;align-items:center;justify-content:space-between;background:var(--felt);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.side .who{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.side .who i{width:10px;height:10px;border-radius:3px;display:block}
+.side.op .who i{background:var(--op)}.side.me .who i{background:var(--me)}
+.side .pts{font-family:var(--disp);font-size:28px;line-height:1}
+.side .pts small{font-family:var(--sans);font-size:11px;color:var(--mute);margin-left:3px}
+.chips{display:flex;gap:4px}
+.chips span{width:22px;height:28px;border-radius:5px;background:var(--card);color:var(--ink);font-family:var(--disp);font-size:13px;display:grid;place-items:center;transition:opacity .3s ease,transform .3s ease}
+.chips span.used{opacity:.14;transform:scale(.85)}
+.st-op{font-size:12px;color:var(--op);min-height:18px;margin:6px 2px 0;text-align:left}
+.field{position:relative;height:250px;margin:6px 0;border-radius:20px;background:radial-gradient(ellipse at center,#20242d 0,#14161b 70%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:30px;overflow:hidden}
+.slot{width:104px;height:150px;border-radius:14px;border:2px dashed #343946;perspective:700px;position:relative;margin-top:-14px}
+.slot:after{content:attr(data-l);position:absolute;left:0;right:0;bottom:-22px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.slot.op:after{color:var(--op)}.slot.me:after{color:var(--me)}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.flip.show{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:repeating-linear-gradient(135deg,#262a35 0 8px,#1c1f27 8px 16px);border:2px solid #3a3f4d;display:grid;place-items:center;font-family:var(--disp);color:#4c5262;font-size:26px}
+.face{transform:rotateY(180deg)}
+.slot.op .back{border-color:var(--op2)}.slot.me .back{border-color:var(--me2)}
+.empty .flip{opacity:0}
+.card{background:var(--card);color:var(--ink);border-radius:14px;display:grid;place-items:center;font-family:var(--disp);position:relative;box-shadow:0 8px 18px rgba(0,0,0,.45);overflow:hidden}
+.card .n{font-size:64px;line-height:1}
+.card .c1,.card .c2{position:absolute;font-size:14px}
+.card .c1{left:8px;top:6px}.card .c2{right:8px;bottom:6px;transform:rotate(180deg)}
+.card .pips{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px}
+.card .pips i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
+.card .rib{position:absolute;top:10px;right:-24px;transform:rotate(40deg);background:var(--me);color:#fff;font-family:var(--sans);font-weight:800;font-size:9px;padding:2px 26px;letter-spacing:.1em}
+.card.v5 .rib{background:var(--ink)}
+.face.card{height:100%}
+.pot{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+.pot b{font-family:var(--disp);font-size:15px;font-weight:400}
+.rlabel{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-family:var(--disp);font-size:40px;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.7);pointer-events:none;transition:transform .3s cubic-bezier(.2,1.4,.4,1),opacity .25s ease}
+.banner.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.banner small{display:block;text-align:center;font-family:var(--sans);font-weight:800;font-size:15px;color:var(--gold);margin-top:2px}
+.banner.w{color:var(--me)}.banner.l{color:var(--op)}.banner.d{color:#fff}
+.tl{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.tl i{width:34px;height:8px;border-radius:4px;background:var(--line)}
+.tl i.w{background:var(--me)}.tl i.l{background:var(--op)}.tl i.d{background:#7a7f8e}.tl i.now{outline:1.5px solid #fff;outline-offset:1px}
+.hand{display:flex;justify-content:center;gap:8px;margin-top:14px;height:118px;align-items:flex-end}
+.hc{width:62px;height:94px;border-radius:11px;transition:transform .2s ease,opacity .25s ease,box-shadow .2s ease;flex:0 0 62px}
+.hc .n{font-size:40px}.hc .c1,.hc .c2{font-size:11px}.hc .pips{bottom:8px}.hc .pips i{width:4px;height:4px}.hc .rib{font-size:7px;top:7px;right:-26px}
+.hc.sel{transform:translateY(-18px);box-shadow:0 0 0 3px var(--me),0 14px 22px rgba(0,0,0,.5)}
+.hc.used{opacity:.1;pointer-events:none;transform:scale(.9)}
+.hc:disabled{cursor:default}
+.go{opacity:.35;pointer-events:none}
+.go.ready{opacity:1;pointer-events:auto}
+.hint{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px;min-height:18px}
+.pass{position:fixed;inset:0;z-index:40;background:#0b0c0f;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.pass.on{display:flex;animation:fade .3s ease both}
+.pass .big{font-family:var(--disp);font-size:34px;margin:10px 0}
+.pass p{color:var(--mute);font-size:14px;line-height:1.8}
+.pass .btn{max-width:320px}
+.ov{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+.ov .box{background:var(--felt);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center}
+.ov .box p{font-size:15px;line-height:1.7;margin-bottom:4px}
+
+/* result */
+.res-h{text-align:center;margin:10px 0 4px}
+.res-h small{color:var(--mute);font-size:13px;letter-spacing:.12em}
+.res-h .big{font-family:var(--disp);font-size:56px;line-height:1.1;margin-top:4px}
+.res-h .big.w{color:var(--me)}.res-h .big.l{color:var(--op)}
+.score{display:flex;justify-content:center;align-items:center;gap:14px;font-family:var(--disp);font-size:44px;margin:6px 0}
+.score .a{color:var(--me)}.score .b{color:var(--op)}.score i{font-style:normal;font-size:20px;color:var(--mute)}
+.res-sub{text-align:center;color:var(--mute);font-size:13.5px}
+.rtab{width:100%;border-collapse:collapse;margin-top:14px;background:var(--felt);border-radius:14px;overflow:hidden}
+.rtab th,.rtab td{padding:9px 6px;text-align:center;font-size:13px;border-bottom:1px solid var(--line)}
+.rtab th{color:var(--mute);font-weight:700;font-size:11.5px}
+.rtab td.c{font-family:var(--disp);font-size:20px}
+.rtab td.c.me{color:var(--me)}.rtab td.c.op{color:var(--op)}
+.rtab .w{color:var(--me);font-weight:800}.rtab .l{color:var(--op);font-weight:800}
+.style{background:var(--felt);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.style h4{font-size:13px;color:var(--gold);letter-spacing:.12em}
+.style .tp{font-family:var(--disp);font-size:24px;margin:4px 0 2px}
+.style p{font-size:13px;color:var(--mute);line-height:1.6}
+.bars{margin-top:10px}
+.bars div{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.bars s{display:block;height:9px;border-radius:5px;background:var(--line);position:relative;overflow:hidden;text-decoration:none}
+.bars s i{position:absolute;left:0;top:0;bottom:0;background:var(--me);border-radius:5px}
+.bars b{text-align:right;font-family:var(--disp);font-weight:400}
+.cmp{border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin-top:14px;text-align:center;background:rgba(240,197,72,.06)}
+.cmp h3{font-size:16px;color:var(--gold)}
+.cmp .two{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;margin:10px 0}
+.cmp .two div{background:var(--felt);border-radius:12px;padding:10px 4px;font-size:12px;color:var(--mute)}
+.cmp .two b{display:block;font-family:var(--disp);font-size:26px;color:#fff;font-weight:400}
+.cmp p{font-size:14px;line-height:1.7}
+.sec{background:var(--felt);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.sec h3{font-size:16px;margin-bottom:4px}
+.sec p.s{font-size:12.5px;color:var(--mute);line-height:1.6}
+.sec label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 6px}
+.sec input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:#fff}
+.sec input:focus{outline:2px solid var(--me);border-color:var(--me)}
+.amshare{background:linear-gradient(150deg,#2a2347,#3b2e63);border-radius:16px;padding:16px;margin-top:14px;text-align:center}
+.amshare small{font-size:11px;letter-spacing:.3em;color:#cbbcf0}
+.amshare h3{font-size:16px;margin:4px 0 12px}
+.amshare .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amshare a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px}
+.amshare .p{background:#fff;color:#3b2e63}.amshare .f{background:#ffd76a;color:#3b2a00}
+.amshare .tg{background:#f4ecd6;color:#7a2a1f;margin-top:10px}
+.amshare p{font-size:11.5px;color:#d6cdf0;margin-top:10px}
+.cta{background:var(--me);color:#fff;border-radius:18px;padding:22px 18px;margin-top:14px;text-align:center;position:relative;overflow:hidden}
+.cta:before{content:"5";position:absolute;right:-6px;bottom:-34px;font-family:var(--disp);font-size:150px;color:rgba(0,0,0,.12)}
+.cta small{font-size:11px;letter-spacing:.3em;opacity:.85}
+.cta h3{font-family:var(--disp);font-weight:400;font-size:22px;margin:6px 0 8px}
+.cta p{font-size:13.5px;line-height:1.75;position:relative}
+.cta .btn{background:#fff;color:var(--me2);box-shadow:0 4px 0 rgba(0,0,0,.25);position:relative}
+footer{margin-top:28px;text-align:center;color:var(--mute);font-size:12px;line-height:1.8}
+footer nav{display:grid;gap:10px;margin-bottom:12px}
+footer nav a{display:block;padding:12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:800;font-size:14px;color:var(--text)}
+footer nav a.go2{background:var(--gold);color:#2a2000;border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hs-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:60;padding:16px}
+.hs-box{background:var(--felt);border:1px solid var(--line);border-radius:16px;padding:18px;width:100%;max-width:400px;max-height:80vh;display:flex;flex-direction:column}
+.hs-box b{font-size:18px}.hs-box small{font-size:12px;color:var(--mute);margin-bottom:8px}
+.hs-list{overflow:auto;flex:1}
+.hs-list a{display:block;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}
+.hs-list a span{display:block;font-size:11.5px;color:var(--mute)}
+.hs-list p{color:var(--mute);padding:12px 0}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="top" class="screen on">
+  <div class="logo">
+    <div class="cards"><div class="mini l"><small>1</small>1</div><span class="vs">vs</span><div class="mini r"><small>5</small>5</div></div>
+    <h1>ヨミ<span>アイ</span></h1>
+    <p class="tag">同時に出す、5枚の読み合い</p>
+  </div>
+  <div id="vsSlot"></div>
+  <div id="roomSlot"></div>
+  <div class="rules">
+    <h2>ルール（30秒）</h2>
+    <ol>
+      <li>ふたりとも <b>1〜5の札</b>を1枚ずつ持つ。5回勝負。</li>
+      <li>同時に1枚出して、<b>大きいほうが勝ち</b>。ただし<span class="hl">1だけは5に勝つ</span>。</li>
+      <li>勝った人は、場に出た札の<b>数字の合計</b>をもらえる。あいこの札は場に残って、次に勝った人がまとめて取る。</li>
+      <li>相手の残りの札は見えている。最後に点が多いほうの勝ち。</li>
+    </ol>
+  </div>
+  <button class="btn b-me col" id="mOnline">友だちとオンライン対戦<small>部屋を作って、リンクを送るだけ</small></button>
+  <div class="joinrow"><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" inputmode="latin" aria-label="部屋コード"><button class="btn b-op" id="joinBtn">参加</button></div>
+  <button class="btn b-dark col" id="mCpu">CPUと対戦<small>あなたのクセを読んでくるCPU</small></button>
+  <button class="btn b-dark col" id="mPair">同じスマホでふたり<small>交互に渡して、こっそり選ぶ</small></button>
+  <p class="note">登録なし・無料。オンライン対戦では、出した札だけを相手に送ります。<br>名前やほかの情報は送りません。</p>
+</section>
+
+<section id="room" class="screen">
+  <div class="panel">
+    <h3 id="roomTitle">部屋を作りました</h3>
+    <div class="code" id="roomCode">----</div>
+    <div class="wait" id="roomWait"><span class="dots"><i></i><i></i><i></i></span><span id="roomMsg">相手を待っています</span></div>
+    <div id="roomErr"></div>
+  </div>
+  <div class="sec" id="inviteBox">
+    <h3>友だちを呼ぶ</h3>
+    <p class="s">このリンクを開くと、同じ部屋に入れます。コードを伝えて「参加」してもらってもOK。</p>
+    <button class="btn b-me" id="rShare">リンクを送る</button>
+    <div class="sns">
+      <a class="sbtn line" id="rLine" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.1 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで送る</a>
+      <button class="btn b-line" id="rCopy" style="margin-top:0">リンクをコピー</button>
+    </div>
+  </div>
+  <button class="btn b-line" id="roomLeave">やめてトップへ</button>
+</section>
+
+<section id="game" class="screen">
+  <div class="gbar"><span id="gMode">CPU戦</span><b id="gRound">1 / 5</b><button class="quit" id="gQuit">やめる</button></div>
+  <div class="side op"><div><div class="who"><i></i><span id="opName">CPU</span></div><div class="chips" id="opChips" style="margin-top:6px"></div></div><div class="pts" id="opPts">0<small>点</small></div></div>
+  <p class="st-op" id="opState"></p>
+  <div class="field" id="field">
+    <div class="pot" id="pot"></div>
+    <div class="slot op empty" id="sOp" data-l="CPU"><div class="flip" id="fOp"><div class="back">?</div><div class="face card" id="cOp"></div></div></div>
+    <div class="slot me empty" id="sMe" data-l="あなた"><div class="flip" id="fMe"><div class="back">?</div><div class="face card" id="cMe"></div></div></div>
+    <div class="banner" id="banner"></div>
+    <div class="rlabel" id="rlabel"></div>
+  </div>
+  <div class="tl" id="tl"></div>
+  <div class="side me"><div><div class="who"><i></i><span id="meName">あなた</span></div></div><div class="pts" id="mePts">0<small>点</small></div></div>
+  <div class="hand" id="hand"></div>
+  <button class="btn b-me go" id="goBtn">この札で勝負</button>
+  <p class="hint" id="hint">札をえらんでください</p>
+</section>
+
+<section id="result" class="screen">
+  <div class="res-h"><small id="resMode">CPU戦の結果</small><div class="big" id="resBig">勝利</div></div>
+  <div class="score"><span class="a" id="resA">0</span><i>対</i><span class="b" id="resB">0</span></div>
+  <p class="res-sub" id="resSub"></p>
+  <div id="resActs"></div>
+  <table class="rtab" id="rtab"></table>
+  <div class="style" id="styleBox"></div>
+  <div id="cmp"></div>
+
+  <div class="sec">
+    <h3>友だちに挑戦状を送る</h3>
+    <p class="s">リンクを開いた友だちは、あなたの点数を目標に挑戦できます。</p>
+    <div class="sns">
+      <a class="sbtn x" id="sx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Xでシェア</a>
+      <a class="sbtn line" id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.1 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで送る</a>
+    </div>
+    <button class="btn b-me" id="invite">友だちにもやってもらう</button>
+    <div class="sns">
+      <button class="btn b-line" id="copy" style="margin-top:0">リンクをコピー</button>
+      <button class="btn b-line" id="viewOnly" style="margin-top:0">結果だけ見せる</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>名前入りの対戦記録を保存</h3>
+    <label for="nm">画像に入れる名前（10文字まで・この端末の中だけで使います）</label>
+    <input id="nm" maxlength="10" placeholder="あだ名でもOK（入れなくてもOK）" autocomplete="off">
+    <button class="btn b-me" id="save">名前入りの画像を作る</button>
+    <button class="btn b-line" id="hsb" type="button">これまでの結果</button>
+  </div>
+
+  <div class="amshare">
+    <small>ATSUMARU</small>
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="row"><a class="p" id="amP" href="#">広場に投稿</a><a class="f" id="amF" href="#">フレンドに送る</a></div>
+    <a class="tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+    <p>アツマル・ツナガルが開いて、投稿する前に確認できます</p>
+  </div>
+
+  <div class="cta">
+    <small>ATSUMARU</small>
+    <h3>読み合いの次は、アツマルで</h3>
+    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録してすぐ遊べます。</p>
+    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=yomiai">アツマルで遊ぶ</a>
+  </div>
+  <button class="btn b-line" id="toTop" style="margin-top:16px">トップにもどる</button>
+</section>
+
+<footer>
+  <nav>
+    <a class="go2" href="https://atsumaru-7sn.pages.dev/?from=yomiai">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
+    <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
+  </nav>
+  <p>ヨミアイ ／ 友だちと遊ぶための読み合いゲームです。<br>オンライン対戦では出した札だけを送ります。記録はこの端末の中にだけ残ります。</p>
+</footer>
+</div>
+
+<div class="pass" id="pass"><p id="passSub">こっそり選んでね</p><div class="big" id="passBig">プレイヤー2の番</div><p id="passTxt">スマホを相手にわたしてください。<br>見ないようにね。</p><button class="btn b-me" id="passGo">準備OK</button></div>
+<div class="ov" id="ov"><div class="box"><p id="ovTxt"></p><div id="ovBtns"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var SITE = "https://yomiai.pages.dev/";
+var SB_URL = "https://xzofibxlfescszjhrjyd.supabase.co", SB_KEY = "sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl";
+var MOCK = /[?&]mock=1/.test(location.search);
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function show(id){ ["top","room","game","result"].forEach(function(s){ $(s).classList.toggle("on", s===id); }); window.scrollTo(0,0); }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){t.classList.remove("show")},2200); }
+function copy(text){ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){toast("コピーしました")},function(){fb(text)}); else fb(text); }
+function fb(text){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("コピーしました")}catch(e){} document.body.removeChild(ta); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, reduce?Math.min(ms,120):ms); }); }
+
+/* ---------- ルール ---------- */
+function beats(a,b){ if(a===b) return false; if(a===1&&b===5) return true; if(a===5&&b===1) return false; return a>b; }
+function simulate(m,o){
+  var pot=0, A=0, B=0, rows=[], w=0, l=0, d=0;
+  for(var i=0;i<m.length;i++){
+    var s=pot+m[i]+o[i], res;
+    if(m[i]===o[i]){ pot=s; res="d"; d++; rows.push({m:m[i],o:o[i],res:res,gain:0,pot:pot}); continue; }
+    if(beats(m[i],o[i])){ A+=s; res="w"; w++; } else { B+=s; res="l"; l++; }
+    rows.push({m:m[i],o:o[i],res:res,gain:s,pot:0}); pot=0;
+  }
+  var r = A>B?"w":(A<B?"l":(w>l?"w":(w<l?"l":"d")));
+  return {rows:rows,A:A,B:B,w:w,l:l,d:d,res:r,left:pot};
+}
+function cardHTML(v, cls){
+  var rib = v===1?'<span class="rib">逆転</span>':(v===5?'<span class="rib">最強</span>':'');
+  var p=""; for(var i=0;i<v;i++) p+="<i></i>";
+  return '<span class="c1">'+v+'</span><span class="n">'+v+'</span><span class="c2">'+v+'</span><span class="pips">'+p+'</span>'+rib;
+}
+function permOk(a){ return a.length===5 && a.slice().sort().join("")==="12345"; }
+function encode(m,o,mode){ return m.join("")+"."+o.join("")+mode; }
+function decode(s){
+  var mt=/^([1-5]{5})\.([1-5]{5})([cpo])$/.exec(s||""); if(!mt) return null;
+  var m=mt[1].split("").map(Number), o=mt[2].split("").map(Number);
+  if(!permOk(m)||!permOk(o)) return null;
+  return {m:m,o:o,mode:mt[3],code:s};
+}
+var MODE_NAME = {c:"CPU戦", p:"ふたり対戦", o:"オンライン対戦"};
+
+/* ---------- CPU（クセを読む） ---------- */
+var LK="ym_learn";
+function learnGet(){ try{ var v=JSON.parse(localStorage.getItem(LK)||"null"); if(v&&v.r) return v; }catch(e){} var r=[]; for(var i=0;i<5;i++) r.push([0,0,0,0,0]); return {r:r}; }
+function learnAdd(m){ var L=learnGet(), rem=[1,2,3,4,5];
+  m.forEach(function(v,i){ var rk=rem.indexOf(v); if(rk>=0) L.r[i][Math.min(4,rk*5/rem.length|0)]+=1; rem.splice(rk,1); });
+  try{ localStorage.setItem(LK, JSON.stringify(L)); }catch(e){} }
+function cpuChoose(){
+  var my=G.op.slice(), you=G.my.slice(), L=learnGet(), ri=G.r;
+  if(my.length===1) return my[0];
+  // 相手（人）の札の確率：残り札の中での「位置」のクセ
+  var pr=you.map(function(v,k){ var b=Math.min(4,k*5/you.length|0); return 1+L.r[ri][b]*1.4; });
+  var ps=pr.reduce(function(a,b){return a+b},0); pr=pr.map(function(p){return p/ps});
+  var ev=my.map(function(c){ var e=0; you.forEach(function(o,k){ var s=G.pot+c+o;
+      e += pr[k]*(c===o ? 0.15*s : (beats(c,o)? s : -s)); });
+    // 先の見通し：強い札を残す価値
+    e -= (c===5?1.2:0)*(my.length>2?1:0) - (c===1 && you.indexOf(5)>=0 ? 0.6 : 0);
+    return e; });
+  var T=2.6, ws=ev.map(function(e){return Math.exp(e/T)}), sw=ws.reduce(function(a,b){return a+b},0), x=Math.random()*sw;
+  if(Math.random()<0.08) return my[Math.random()*my.length|0];
+  for(var i=0;i<my.length;i++){ x-=ws[i]; if(x<=0) return my[i]; }
+  return my[my.length-1];
+}
+
+/* ---------- 盤面 ---------- */
+var G=null, busy=false;
+function newMatch(mode){
+  G={mode:mode, my:[1,2,3,4,5], op:[1,2,3,4,5], r:0, pot:0, A:0, B:0, hm:[], ho:[], res:[], sel:null, turn:0, p1:null, match:(G&&G.mode===mode&&mode==="o")?G.match:1};
+  $("gMode").textContent = MODE_NAME[mode] + (mode==="o"?"・部屋 "+Net.code:"");
+  $("opName").textContent = mode==="c"?"CPU":(mode==="p"?"プレイヤー2":"あいて");
+  $("meName").textContent = mode==="p"?"プレイヤー1":"あなた";
+  $("sOp").setAttribute("data-l",$("opName").textContent); $("sMe").setAttribute("data-l",$("meName").textContent);
+  clearField(); renderAll(); show("game");
+  if(mode==="p") passScreen(0);
+}
+function clearField(){
+  ["Op","Me"].forEach(function(k){ $("s"+k).classList.add("empty"); $("f"+k).classList.remove("show"); });
+  $("banner").className="banner";
+}
+function renderAll(){
+  $("gRound").textContent = Math.min(G.r+1,5)+" / 5";
+  $("opPts").innerHTML = G.B+"<small>点</small>"; $("mePts").innerHTML = G.A+"<small>点</small>";
+  var ch=""; for(var v=1;v<=5;v++) ch+='<span class="'+(G.op.indexOf(v)<0?"used":"")+'">'+v+'</span>'; $("opChips").innerHTML=ch;
+  $("pot").innerHTML = G.pot ? '場にのこっている札　<b>'+G.pot+'</b>　点' : '';
+  var tl=""; for(var i=0;i<5;i++) tl+='<i class="'+(G.res[i]||"")+(i===G.r&&G.r<5?" now":"")+'"></i>'; $("tl").innerHTML=tl;
+  $("rlabel").textContent = G.r<5 ? "第"+(G.r+1)+"戦" : "";
+  renderHand();
+}
+function curHand(){ return (G.mode==="p" && G.turn===1) ? G.op : G.my; }
+function renderHand(){
+  var hand=curHand(), h="";
+  for(var v=1;v<=5;v++){ var used=hand.indexOf(v)<0; h+='<button class="card hc v'+v+(used?" used":"")+(G.sel===v?" sel":"")+'" data-v="'+v+'" aria-label="'+v+'の札">'+cardHTML(v)+'</button>'; }
+  $("hand").innerHTML=h;
+  $("goBtn").classList.toggle("ready", G.sel!==null && !busy);
+  if(!busy) $("hint").textContent = G.sel? G.sel+" を出す？ もう一度タップか、下のボタンで決定" : (G.mode==="p" ? (G.turn===0?"プレイヤー1":"プレイヤー2")+"、札をえらんでください" : "札をえらんでください");
+  // 自分の陣営の色
+  document.querySelector(".side.me .who i").style.background = (G.mode==="p"&&G.turn===1)?"var(--op)":"var(--me)";
+}
+$("hand").addEventListener("click",function(e){
+  var b=e.target.closest(".hc"); if(!b||busy) return; var v=+b.getAttribute("data-v");
+  if(curHand().indexOf(v)<0) return;
+  if(G.sel===v){ confirmPick(); return; }
+  G.sel=v; renderHand();
+});
+$("goBtn").addEventListener("click",function(){ if(G.sel!==null && !busy) confirmPick(); });
+
+function confirmPick(){
+  var v=G.sel; if(v===null) return;
+  if(G.mode==="c"){ busy=true; G.sel=null; var o=cpuChoose(); placeMine(v); $("opState").textContent="CPUが札を出しました"; setTimeout(function(){ reveal(v,o); },reduce?50:420); }
+  else if(G.mode==="p"){
+    if(G.turn===0){ G.p1=v; G.sel=null; G.turn=1; placeMine(v,true); passScreen(1); }
+    else { busy=true; var p1=G.p1; G.sel=null; G.turn=0; renderHand(); reveal(p1, v); }
+  }
+  else { onlinePick(v); }
+}
+function placeMine(v, hideFace){
+  $("sMe").classList.remove("empty"); $("cMe").className="face card v"+v; $("cMe").innerHTML=cardHTML(v);
+  if(hideFace){ $("fMe").classList.remove("show"); }
+  renderHand();
+}
+function placeOpBack(){ $("sOp").classList.remove("empty"); }
+async function reveal(m,o){
+  busy=true; $("goBtn").classList.remove("ready");
+  $("sMe").classList.remove("empty"); $("sOp").classList.remove("empty");
+  $("cMe").className="face card v"+m; $("cMe").innerHTML=cardHTML(m);
+  $("cOp").className="face card v"+o; $("cOp").innerHTML=cardHTML(o);
+  $("hint").textContent="";
+  await wait(260); $("fOp").classList.add("show"); $("fMe").classList.add("show");
+  await wait(600);
+  var s=G.pot+m+o, res, bn=$("banner"), mine = G.mode==="p" ? "プレイヤー1" : "あなた", theirs = G.mode==="c"?"CPU":(G.mode==="p"?"プレイヤー2":"あいて");
+  G.my.splice(G.my.indexOf(m),1); G.op.splice(G.op.indexOf(o),1); G.hm.push(m); G.ho.push(o);
+  if(m===o){ res="d"; G.pot=s; bn.innerHTML="あいこ<small>札は場に残る（"+s+"点）</small>"; }
+  else if(beats(m,o)){ res="w"; G.A+=s; G.pot=0; bn.innerHTML=(m===1?"逆転！":mine+"の勝ち")+"<small>+"+s+"点</small>"; }
+  else { res="l"; G.B+=s; G.pot=0; bn.innerHTML=(o===1?"逆転された！":theirs+"の勝ち")+"<small>+"+s+"点</small>"; }
+  if(G.mode==="p" && res!=="d") bn.innerHTML = bn.innerHTML.replace("逆転された！","プレイヤー2の逆転！").replace("逆転！","プレイヤー1の逆転！");
+  bn.className="banner "+res+" on"; G.res.push(res); G.r++;
+  renderAll(); $("opState").textContent="";
+  await wait(1300);
+  bn.className="banner "+res; clearField();
+  if(G.r>=5){ busy=false; finish(); return; }
+  busy=false; G.sel=null; renderAll();
+  if(G.mode==="p") passScreen(0);
+  if(G.mode==="o") onlineNextRound();
+}
+function passScreen(who){
+  $("passBig").textContent = (who===0?"プレイヤー1":"プレイヤー2")+"の番";
+  $("passSub").textContent = "第"+(G.r+1)+"戦";
+  $("passTxt").innerHTML = who===0 ? (G.r===0?"プレイヤー1から始めます。<br>プレイヤー2は見ないでね。":"スマホをプレイヤー1にわたしてください。<br>プレイヤー2は見ないでね。") : "スマホをプレイヤー2にわたしてください。<br>プレイヤー1は見ないでね。";
+  $("pass").classList.add("on"); renderHand();
+}
+$("passGo").addEventListener("click",function(){ $("pass").classList.remove("on"); renderHand(); });
+
+function finish(){
+  var code=encode(G.hm,G.ho,G.mode);
+  if(G.mode==="c") learnAdd(G.hm);
+  showResult(code, true);
+}
+$("gQuit").addEventListener("click",function(){
+  ovShow("勝負をやめてトップにもどりますか？",[["やめる","b-me",function(){ ovHide(); netLeave(); show("top"); }],["つづける","b-line",ovHide]]);
+});
+function ovShow(t,btns){ $("ovTxt").innerHTML=t; var b=$("ovBtns"); b.innerHTML=""; btns.forEach(function(x){ var e=document.createElement("button"); e.className="btn "+x[1]; e.textContent=x[0]; e.onclick=x[2]; b.appendChild(e); }); $("ov").classList.add("on"); }
+function ovHide(){ $("ov").classList.remove("on"); }
+
+/* ---------- 結果 ---------- */
+var CUR=null, mineNow=true;
+var VS=decode(new URLSearchParams(location.search).get("vs"));
+function resultWord(r,mode){ return r==="w"?(mode==="p"?"プレイヤー1の勝ち":"勝利"):(r==="l"?(mode==="p"?"プレイヤー2の勝ち":"敗北"):"引き分け"); }
+function styleOf(m,o,sim){
+  var speed=((m[0]+m[1])/2-1)/4, keep=m.indexOf(5)/4, i1=m.indexOf(1), i5o=o.indexOf(5);
+  var rev = (m[i1]===1 && o[i1]===5) ? 1 : (i1<=i5o ? .55 : .2), read=sim.w/5;
+  var raw={speed:speed+.15, keep:keep+.15, rev:rev+.1, read:read+.15}, sum=raw.speed+raw.keep+raw.rev+raw.read;
+  var arr=[["速攻","speed"],["温存","keep"],["逆転ねらい","rev"],["読み","read"]].map(function(a){ return [a[0],a[1],Math.max(4,Math.round(raw[a[1]]/sum*100))]; });
+  var tot=arr.reduce(function(t,a){return t+a[2]},0); arr.sort(function(a,b){return b[2]-a[2]}); arr[0][2]+=100-tot;
+  return arr;
+}
+var TYPES={speed:["速攻型","最初から大きい札で流れをつかむ。勢いで相手を飲みこむタイプ"],keep:["温存型","切り札の5は最後まで見せない。終盤の一撃にかけるタイプ"],rev:["逆転型","1で5を討つ瞬間をねらっている。相手の強気を逆手にとるタイプ"],read:["読み切り型","相手の残り札から次の一手を見抜く。勝ち数で押し切るタイプ"]};
+function showResult(code, mine){
+  var d=decode(code); if(!d) return; CUR=d; mineNow=mine;
+  var sim=simulate(d.m,d.o), mode=d.mode;
+  if(mine) hsAdd(resultWord(sim.res,mode)+" "+sim.A+"対"+sim.B+"（"+MODE_NAME[mode]+"）", SITE+"?vs="+code);
+  $("resMode").textContent = (mine?"":"ある人の")+MODE_NAME[mode]+"の結果";
+  var big=$("resBig"); big.textContent=resultWord(sim.res,mode); big.className="big "+sim.res;
+  $("resA").textContent=sim.A; $("resB").textContent=sim.B;
+  var oppN = mode==="c"?"CPU":(mode==="p"?"プレイヤー2":"あいて"), meN = mode==="p"?"プレイヤー1":(mine?"あなた":"この人");
+  $("resSub").textContent = meN+" "+sim.w+"勝 "+sim.l+"敗 "+sim.d+"分　／　相手："+oppN+(sim.left?"　（最後の場の "+sim.left+" 点はだれのものにもならず）":"");
+  var t='<tr><th>戦</th><th>'+esc(meN)+'</th><th></th><th>'+esc(oppN)+'</th><th>結果</th></tr>';
+  sim.rows.forEach(function(r,i){ t+='<tr><td>'+(i+1)+'</td><td class="c me">'+r.m+'</td><td style="color:var(--mute)">vs</td><td class="c op">'+r.o+'</td><td class="'+r.res+'">'+(r.res==="w"?"勝 +"+r.gain:(r.res==="l"?"負（相手+"+r.gain+"）":"あいこ"))+'</td></tr>'; });
+  $("rtab").innerHTML=t;
+  var st=styleOf(d.m,d.o,sim), tp=TYPES[st[0][1]];
+  $("styleBox").innerHTML='<h4>'+esc(meN)+'の読み合いタイプ</h4><div class="tp">'+tp[0]+'</div><p>'+tp[1]+'</p><div class="bars">'+st.map(function(a,i){ return '<div><span>'+a[0]+'</span><s><i style="width:'+Math.min(100,a[2]*2)+'%;'+(i?'background:#5d6373':'')+'"></i></s><b>'+a[2]+'%</b></div>'; }).join("")+'</div>';
+  $("cmp").innerHTML = (mine && VS) ? cmpHTML(sim, simulate(VS.m,VS.o)) : "";
+  var acts="";
+  if(mine && mode==="o") acts='<button class="btn b-gold" id="againO">もう一戦</button><p class="hint" id="againMsg"></p><button class="btn b-line" id="leaveO">部屋を出る</button>';
+  else if(mine) acts='<button class="btn b-gold" id="againL">もう一戦</button>';
+  else acts='<button class="btn b-me" id="tryIt">自分もやってみる</button>';
+  $("resActs").innerHTML=acts;
+  var a1=$("againO"); if(a1) a1.onclick=onlineAgain;
+  var a2=$("leaveO"); if(a2) a2.onclick=function(){ netLeave(); show("top"); };
+  var a3=$("againL"); if(a3) a3.onclick=function(){ newMatch(mode); };
+  var a4=$("tryIt"); if(a4) a4.onclick=function(){ try{history.replaceState(null,"",location.pathname)}catch(e){} show("top"); };
+  var txt=shareText(sim,mode,mine), url=mine?SITE+"?vs="+code:SITE;
+  $("sx").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent("ヨミアイ");
+  $("sl").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+  var am="https://atsumaru-7sn.pages.dev/?lpshare=1&t="+encodeURIComponent("ヨミアイ")+"&r="+encodeURIComponent(oneLine(sim,mode).slice(0,90))+"&u="+encodeURIComponent(SITE+"?vs="+code)+"&c="+encodeURIComponent("#ff5a36");
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace("https://atsumaru-7sn.pages.dev/?lpshare=1","https://tsunagaru-578.pages.dev/?share=1");
+  show("result");
+  try{ history.replaceState(null,"",location.pathname+"?k="+code+(MOCK?"&mock=1":"")); }catch(e){}
+}
+function oneLine(sim,mode){ return "ヨミアイ（"+MODE_NAME[mode]+"）で"+sim.A+"対"+sim.B+"の"+resultWord(sim.res,mode)+"。"+sim.w+"勝"+sim.l+"敗"+sim.d+"分。あなたは勝てる？"; }
+function shareText(sim,mode,mine){
+  return mine ? "1〜5の札で読み合い勝負。"+MODE_NAME[mode]+"で"+sim.A+"対"+sim.B+"の"+resultWord(sim.res,mode)+"！ この点数、こえられる？"
+              : "1〜5の札を同時に出す読み合いゲーム。1だけは5に勝つ。いっしょにやろう";
+}
+function cmpHTML(me, fr){
+  var msg, a=me.A, b=fr.A;
+  if(a>b) msg="あなたのほうが "+(a-b)+" 点多い！ 次は直接対決で決着を";
+  else if(a<b) msg="友だちのほうが "+(b-a)+" 点上。リベンジしよう";
+  else msg="まさかの同点。ふたりの読み、そっくりかも";
+  if(me.res==="w" && fr.res!=="w") msg="友だちは勝てなかった相手に勝利！ "+msg;
+  return '<div class="cmp"><h3>友だちとくらべると</h3><div class="two"><div>あなた<b>'+a+'点</b>'+me.w+'勝'+me.l+'敗'+me.d+'分</div><span>×</span><div>友だち<b>'+b+'点</b>'+fr.w+'勝'+fr.l+'敗'+fr.d+'分</div></div><p>'+esc(msg)+'</p><button class="btn b-op" id="cmpRoom">友だちと直接オンライン対戦する</button></div>';
+}
+document.addEventListener("click",function(e){ if(e.target && e.target.id==="cmpRoom") createRoom(); });
+$("toTop").addEventListener("click",function(){ try{history.replaceState(null,"",location.pathname+(MOCK?"?mock=1":""))}catch(e){} show("top"); });
+$("copy").addEventListener("click",function(){ var s=simulate(CUR.m,CUR.o); copy(shareText(s,CUR.mode,mineNow)+" "+(mineNow?SITE+"?vs="+CUR.code:SITE)); });
+$("viewOnly").addEventListener("click",function(){ var s=simulate(CUR.m,CUR.o); copy(oneLine(s,CUR.mode)+" "+SITE+"?k="+CUR.code); });
+$("invite").addEventListener("click",function(){ var s=simulate(CUR.m,CUR.o), t=shareText(s,CUR.mode,mineNow), u=mineNow?SITE+"?vs="+CUR.code:SITE;
+  if(navigator.share) navigator.share({title:"ヨミアイ",text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
+
+/* これまでの結果 */
+var HSK="hs_yomiai";
+function hsGet(){try{return JSON.parse(localStorage.getItem(HSK)||"[]")}catch(e){return []}}
+function hsAdd(t,u){var H=hsGet();H.unshift({t:t,u:u,d:Date.now()});H=H.slice(0,30);try{localStorage.setItem(HSK,JSON.stringify(H))}catch(e){} $("hsb").textContent="これまでの結果（"+H.length+"）";}
+function hsOpen(){var H=hsGet(),ov=document.createElement("div");ov.className="hs-ov";
+  var f=function(t){var d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)};
+  ov.innerHTML='<div class="hs-box"><b>これまでの結果</b><small>この端末に保存されています（最大30件）</small><div class="hs-list">'+(H.length?H.map(function(x){return '<a href="'+esc(x.u.replace("?vs=","?k="))+'"><span>'+f(x.d)+'</span>'+esc(x.t)+'</a>'}).join(""):'<p>まだありません</p>')+'</div><button class="btn b-me" id="hsx">とじる</button></div>';
+  document.body.appendChild(ov); ov.onclick=function(ev){ if(ev.target===ov||ev.target.id==="hsx") ov.remove(); };}
+$("hsb").addEventListener("click",hsOpen);
+
+/* 名前入りの画像 */
+function nmGet(){ var v=($("nm").value||"").replace(/[\r\n]/g,"").trim().slice(0,10); try{localStorage.setItem("lp_nm",v)}catch(e){} return v; }
+function today(){ var d=new Date(); return d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2); }
+function rr(x,X,Y,W,H,R){ x.beginPath(); x.moveTo(X+R,Y); x.arcTo(X+W,Y,X+W,Y+H,R); x.arcTo(X+W,Y+H,X,Y+H,R); x.arcTo(X,Y+H,X,Y,R); x.arcTo(X,Y,X+W,Y,R); x.closePath(); }
+function fitFont(x,txt,max,weight,size,fam,min){ do{ x.font=weight+" "+size+"px "+fam; size-=2; }while(x.measureText(txt).width>max && size>min); }
+function drawCardC(x,X,Y,W,H,v,col){
+  x.save(); x.shadowColor="rgba(0,0,0,.45)"; x.shadowBlur=18; x.shadowOffsetY=8; x.fillStyle="#f4efe4"; rr(x,X,Y,W,H,12); x.fill(); x.restore();
+  x.fillStyle=col; x.fillRect(X+8,Y+H-10,W-16,5);
+  x.fillStyle="#121317"; x.textAlign="center"; x.font='400 '+Math.round(H*.55)+'px "Dela Gothic One","Hiragino Sans",sans-serif'; x.fillText(v, X+W/2, Y+H*.68);
+}
+function drawImage(){
+  var d=CUR, sim=simulate(d.m,d.o), W=1080, H=1500, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  var x=cv.getContext("2d"), D='"Dela Gothic One","Hiragino Sans",sans-serif', S='"M PLUS 1p","Hiragino Sans",sans-serif';
+  var nm=nmGet(), no=("000"+(hash(nm+"/"+d.code+"/"+today())%10000)).slice(-4), mode=d.mode;
+  x.fillStyle="#0d0e11"; x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(255,255,255,.04)"; x.lineWidth=1; for(var g=0;g<W;g+=36){ x.beginPath(); x.moveTo(g,0); x.lineTo(g,H); x.stroke(); } for(g=0;g<H;g+=36){ x.beginPath(); x.moveTo(0,g); x.lineTo(W,g); x.stroke(); }
+  // 見出し
+  x.fillStyle="#ff5a36"; x.fillRect(70,70,14,96);
+  x.textAlign="left"; x.fillStyle="#fff"; var head=(nm?nm+" の":"")+"ヨミアイ"; fitFont(x,head,700,"400",64,D,34); x.fillText(head, 110, 128);
+  x.fillStyle="#8b90a0"; x.font="700 26px "+S; x.fillText(MODE_NAME[mode]+"　No."+no+"　"+today(), 112, 168);
+  // 勝敗
+  x.textAlign="center"; x.fillStyle = sim.res==="w"?"#ff5a36":(sim.res==="l"?"#3cc4c9":"#ffffff");
+  var big = sim.res==="w"?"WIN":(sim.res==="l"?"LOSE":"DRAW"); x.font="400 170px "+D; x.fillText(big, W/2, 380);
+  x.fillStyle="#fff"; x.font="400 92px "+D; x.fillText(sim.A+"  -  "+sim.B, W/2, 500);
+  x.fillStyle="#8b90a0"; x.font="700 30px "+S; x.fillText(sim.w+"勝 "+sim.l+"敗 "+sim.d+"分　／　"+resultWord(sim.res,mode), W/2, 552);
+  // 5戦
+  var cy=610, cw=104, chh=148, gap=(W-140-cw*5)/4;
+  x.textAlign="left"; x.fillStyle="#f0c548"; x.font="800 26px "+S; x.fillText("5戦の札", 70, cy+4);
+  sim.rows.forEach(function(r,i){
+    var X=70+i*(cw+gap), Y=cy+30;
+    drawCardC(x,X,Y,cw,chh,r.o,"#3cc4c9");
+    drawCardC(x,X,Y+chh+64,cw,chh,r.m,"#ff5a36");
+    x.textAlign="center"; x.font="800 26px "+S;
+    x.fillStyle = r.res==="w"?"#ff5a36":(r.res==="l"?"#3cc4c9":"#cfd3dc");
+    x.fillText(r.res==="w"?"勝 +"+r.gain:(r.res==="l"?"負":"あいこ"), X+cw/2, Y+chh+42);
+  });
+  var oN=mode==="c"?"CPU":(mode==="p"?"プレイヤー2":"あいて"), mN=mode==="p"?"プレイヤー1":(nm||"わたし");
+  x.textAlign="right"; x.font="700 22px "+S; x.fillStyle="#3cc4c9"; var lw=x.measureText("下 "+mN).width; x.fillStyle="#ff5a36"; x.fillText("下 "+mN, W-70, cy+4); x.fillStyle="#3cc4c9"; x.fillText("上 "+oN+"　", W-70-lw, cy+4);
+  // タイプ
+  var st=styleOf(d.m,d.o,sim), tp=TYPES[st[0][1]], sy=1090;
+  x.fillStyle="#16181e"; rr(x,70,sy,W-140,270,22); x.fill(); x.strokeStyle="#2a2e38"; x.lineWidth=2; x.stroke();
+  x.textAlign="left"; x.fillStyle="#f0c548"; x.font="800 24px "+S; x.fillText("読み合いタイプ", 104, sy+48);
+  x.fillStyle="#fff"; x.font="400 46px "+D; x.fillText(tp[0], 104, sy+108);
+  st.forEach(function(a,i){ var yy=sy+150+i*28, bx=104, bw=W-140-68-150;
+    x.fillStyle="#cfd3dc"; x.font="700 20px "+S; x.textAlign="left"; x.fillText(a[0], bx, yy+8);
+    x.fillStyle="#2a2e38"; rr(x,bx+130,yy-4,bw-60,14,7); x.fill();
+    x.fillStyle=i?"#5d6373":"#ff5a36"; rr(x,bx+130,yy-4,Math.max(14,(bw-60)*Math.min(1,a[2]/50)),14,7); x.fill();
+    x.fillStyle="#fff"; x.textAlign="right"; x.font="400 20px "+D; x.fillText(a[2]+"%", W-104, yy+9);
+  });
+  x.textAlign="center"; x.fillStyle="#fff"; x.font="800 32px "+S; x.fillText("#ヨミアイ　この点数、こえられる？", W/2, H-78);
+  x.fillStyle="#8b90a0"; x.font="500 24px "+S; x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,""), W/2, H-38);
+  return cv;
+}
+$("save").addEventListener("click",function(){
+  var done=false, go=function(){ if(done) return; done=true;
+    var cv=drawImage();
+    cv.toBlob(function(b){
+      var f=new File([b],"yomiai-"+CUR.code.replace(".","-")+".png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:"ヨミアイ"}).catch(function(){}); return; }
+      var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); toast("画像を保存しました");
+    },"image/png"); };
+  var ps=[]; if(document.fonts&&document.fonts.load){ ps=['400 60px "Dela Gothic One"','800 26px "M PLUS 1p"','700 26px "M PLUS 1p"'].map(function(f){return document.fonts.load(f,"ヨミアイ勝敗0123456789")}); }
+  Promise.all(ps).then(go,go); setTimeout(go,1500);
+});
+
+/* ---------- オンライン（通信アダプタ） ---------- */
+var Net={code:null, id:Math.random().toString(36).slice(2,10), t:0, ad:null, peers:[], op:null, started:false, lostTimer:null};
+var CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newCode(){ var s=""; for(var i=0;i<4;i++) s+=CH[Math.random()*CH.length|0]; return s; }
+function loadSB(){
+  return new Promise(function(res,rej){
+    if(window.supabase && window.supabase.createClient) return res();
+    var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";
+    s.onload=function(){ res(); }; s.onerror=function(){ rej(new Error("load")); }; document.head.appendChild(s);
+    setTimeout(function(){ rej(new Error("timeout")); }, 9000);
+  });
+}
+function mockAdapter(code, h){
+  var bc=new BroadcastChannel("yomiai:"+code), peers={}, closed=false;
+  peers[Net.id]={t:Net.t,last:Infinity};
+  function emitPeers(){ var now=Date.now(); Object.keys(peers).forEach(function(k){ if(k!==Net.id && now-peers[k].last>3200) delete peers[k]; });
+    h.onPeers(Object.keys(peers).map(function(k){ return {id:k,t:peers[k].t}; })); }
+  bc.onmessage=function(e){ var d=e.data; if(!d||closed) return;
+    if(d._hb){ var isNew=!peers[d.id]; peers[d.id]={t:d.t,last:Date.now()}; if(isNew){ bc.postMessage({_hb:1,id:Net.id,t:Net.t}); emitPeers(); } return; }
+    if(d._bye){ delete peers[d.id]; emitPeers(); return; }
+    h.onMsg(d); };
+  var iv=setInterval(function(){ if(!closed){ bc.postMessage({_hb:1,id:Net.id,t:Net.t}); emitPeers(); } },900);
+  setTimeout(function(){ bc.postMessage({_hb:1,id:Net.id,t:Net.t}); h.onReady(); emitPeers(); },50);
+  return { send:function(m){ if(!closed) bc.postMessage(m); }, close:function(){ closed=true; try{bc.postMessage({_bye:1,id:Net.id})}catch(e){} clearInterval(iv); bc.close(); } };
+}
+function sbAdapter(code, h){
+  var sb=window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  var ch=sb.channel("yomiai:"+code,{config:{broadcast:{self:false},presence:{key:Net.id}}}), ready=false, closed=false;
+  ch.on("broadcast",{event:"m"},function(p){ if(!closed && p && p.payload) h.onMsg(p.payload); });
+  ch.on("presence",{event:"sync"},function(){ var st=ch.presenceState(), list=[];
+    Object.keys(st).forEach(function(k){ var m=st[k]&&st[k][0]; list.push({id:k,t:(m&&m.t)||0}); }); h.onPeers(list); });
+  ch.subscribe(function(s){
+    if(s==="SUBSCRIBED"){ ch.track({t:Net.t}); if(!ready){ ready=true; h.onReady(); } }
+    else if((s==="CHANNEL_ERROR"||s==="TIMED_OUT") && !ready){ h.onError(s); }
+  });
+  setTimeout(function(){ if(!ready && !closed) h.onError("timeout"); }, 10000);
+  return { send:function(m){ if(!closed) ch.send({type:"broadcast",event:"m",payload:m}); }, close:function(){ closed=true; try{ ch.untrack(); sb.removeChannel(ch); }catch(e){} } };
+}
+async function connect(code, creating){
+  netLeave(); Net.code=code; Net.t=Date.now(); Net.started=false; Net.op=null; Net.peers=[];
+  $("roomCode").textContent=code; $("roomTitle").textContent= creating?"部屋を作りました":"部屋に入ります"; $("roomErr").innerHTML="";
+  $("roomWait").style.display="flex"; $("roomMsg").textContent= "つないでいます"; $("inviteBox").style.display = creating?"block":"none";
+  var url=SITE+"?room="+code, t="ヨミアイで勝負しよう！ 部屋コード "+code;
+  $("rLine").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t);
+  show("room");
+  try{ history.replaceState(null,"",location.pathname+"?room="+code+(MOCK?"&mock=1":"")); }catch(e){}
+  var h={ onMsg:onNetMsg, onPeers:onPeers, onReady:function(){ $("roomMsg").textContent= creating?"相手を待っています":"相手を待っています"; }, onError:netFail };
+  if(MOCK){ Net.ad=mockAdapter(code,h); return; }
+  try{ await loadSB(); Net.ad=sbAdapter(code,h); }catch(e){ netFail("load"); }
+}
+function netFail(){
+  $("roomWait").style.display="none";
+  $("roomErr").innerHTML='<div class="err">オンライン対戦につなげませんでした。電波のよいところでもう一度ためすか、CPU対戦・同じスマホでのふたり対戦で遊んでね。<button class="btn b-me" id="eRetry">もう一度つなぐ</button><button class="btn b-dark" id="eCpu">CPUと対戦</button><button class="btn b-dark" id="ePair">同じスマホでふたり</button></div>';
+  $("eRetry").onclick=function(){ connect(Net.code, $("inviteBox").style.display!=="none"); };
+  $("eCpu").onclick=function(){ netLeave(); newMatch("c"); };
+  $("ePair").onclick=function(){ netLeave(); newMatch("p"); };
+}
+function netLeave(){ if(Net.ad){ try{Net.ad.close()}catch(e){} Net.ad=null; } clearTimeout(Net.lostTimer); Net.lostTimer=null; Net.started=false; Net.op=null; }
+function send(m){ m.from=Net.id; if(Net.ad) Net.ad.send(m); }
+function onPeers(list){
+  list.sort(function(a,b){ return (a.t-b.t) || (a.id<b.id?-1:1); });
+  var idx=list.findIndex(function(p){return p.id===Net.id});
+  if(idx>=2){ netLeave(); $("roomWait").style.display="none"; $("roomErr").innerHTML='<div class="err">この部屋はもう2人そろっています。新しい部屋を作ってね。<button class="btn b-me" id="eNew">新しい部屋を作る</button></div>'; $("eNew").onclick=createRoom; show("room"); return; }
+  var other=list.slice(0,2).filter(function(p){return p.id!==Net.id})[0];
+  if(other){
+    if(Net.lostTimer){ clearTimeout(Net.lostTimer); Net.lostTimer=null; } if($("ovTxt").textContent.indexOf("接続")>=0) ovHide();
+    if(!Net.started){ Net.op=other.id; Net.started=true; startOnline(1); }
+    else if(Net.op!==other.id){ Net.op=other.id; } else { resendState(); }
+  } else if(Net.started && !Net.lostTimer){
+    Net.lostTimer=setTimeout(function(){ Net.lostTimer=null;
+      ovShow("相手との接続が切れました。<br>もどってくるのを待つこともできます。",[["待つ","b-dark",function(){ ovHide(); $("opState").textContent="相手を待っています…"; }],["トップへ","b-me",function(){ ovHide(); netLeave(); show("top"); }]]);
+    }, 4000);
+  }
+}
+/* commit-reveal */
+var OB={}; // 受け取ったメッセージ（match-round ごと）
+async function sha(s){
+  try{ if(window.crypto && crypto.subtle){ var b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.prototype.map.call(new Uint8Array(b),function(v){return ("0"+v.toString(16)).slice(-2)}).join(""); } }catch(e){}
+  return hash(s).toString(16)+hash(s+"#").toString(16);
+}
+function key(){ return G.match+"-"+G.r; }
+function startOnline(match){
+  OB={}; G=null; newMatch("o"); G.match=match; G.my_c=null; G.sentV=false; G.again=false; G.opAgain=false;
+  $("gMode").textContent="オンライン対戦・部屋 "+Net.code; $("opState").textContent="対戦開始！";
+  toast("相手が来ました。勝負開始！");
+  send({k:"hello"});
+}
+async function onlinePick(v){
+  busy=true; G.sel=null; placeMine(v); $("goBtn").classList.remove("ready");
+  var salt=Math.random().toString(36).slice(2)+Date.now().toString(36), h=await sha(v+":"+salt+":"+Net.id);
+  G.my_c={k:key(), v:v, salt:salt, h:h}; G.sentV=false;
+  send({k:"c", m:G.match, r:G.r, h:h});
+  $("hint").textContent = OB[key()]&&OB[key()].h ? "" : "相手が選ぶのを待っています";
+  checkV();
+}
+function checkV(){
+  var o=OB[key()];
+  if(G.my_c && G.my_c.k===key() && o && o.h && !G.sentV){ G.sentV=true; send({k:"v", m:G.match, r:G.r, v:G.my_c.v, s:G.my_c.salt}); }
+  if(G.my_c && G.my_c.k===key() && o && o.ok) { var mv=G.my_c.v, ov=o.v; G.my_c=null; o.done=true; reveal(mv, ov); }
+}
+async function onNetMsg(d){
+  if(!d || d.from===Net.id) return;
+  if(Net.op && d.from!==Net.op) return;
+  if(!G || G.mode!=="o") return;
+  if(d.k==="c"||d.k==="v"){
+    if(d.m!==G.match) { if(d.m>G.match) return; return; }
+    var k=d.m+"-"+d.r, o=OB[k]||(OB[k]={});
+    if(d.k==="c"){ if(o.h) return; o.h=d.h; if(k===key()){ $("opState").textContent= G.my_c?"":"あいては札を決めました"; } }
+    else {
+      if(o.ok||!o.h) return;
+      var hv=await sha(d.v+":"+d.s+":"+d.from), valid = hv===o.h && G.op.indexOf(d.v)>=0;
+      if(!valid && d.r===G.r){ toast("相手の札を確かめられませんでした"); return; }
+      o.v=d.v; o.ok=true;
+    }
+    if(k===key()) checkV();
+  } else if(d.k==="again"){
+    if(d.m===G.match){ G.opAgain=true; var am=$("againMsg"); if(am) am.textContent = G.again?"":"あいてはもう一戦したいみたい！"; if(G.again) startOnline(G.match+1); }
+  } else if(d.k==="hello"){ resendState(); }
+}
+function resendState(){
+  if(!G || G.mode!=="o") return;
+  if(G.my_c && G.my_c.k===key()){ send({k:"c", m:G.match, r:G.r, h:G.my_c.h}); if(G.sentV) send({k:"v", m:G.match, r:G.r, v:G.my_c.v, s:G.my_c.salt}); }
+  if(G.again) send({k:"again", m:G.match});
+}
+function onlineNextRound(){ $("opState").textContent=""; var o=OB[key()]; if(o && o.h) $("opState").textContent="あいては札を決めました"; }
+function onlineAgain(){
+  if(!Net.ad || !Net.op){ toast("相手がいません"); return; }
+  G.again=true; send({k:"again", m:G.match}); var am=$("againMsg"); if(am) am.textContent="相手の返事を待っています";
+  if(G.opAgain) startOnline(G.match+1);
+}
+function createRoom(){ connect(newCode(), true); }
+$("mOnline").addEventListener("click",createRoom);
+$("joinBtn").addEventListener("click",function(){ var c=($("codeIn").value||"").toUpperCase().replace(/[^A-Z0-9]/g,""); if(c.length!==4){ toast("4文字の部屋コードを入れてね"); return; } connect(c,false); });
+$("codeIn").addEventListener("keydown",function(e){ if(e.key==="Enter") $("joinBtn").click(); });
+$("rShare").addEventListener("click",function(){ var u=SITE+"?room="+Net.code, t="ヨミアイで勝負しよう！ 部屋コード "+Net.code; if(navigator.share) navigator.share({title:"ヨミアイ",text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
+$("rCopy").addEventListener("click",function(){ copy("ヨミアイで勝負しよう！ 部屋コード "+Net.code+" "+SITE+"?room="+Net.code); });
+$("roomLeave").addEventListener("click",function(){ netLeave(); try{history.replaceState(null,"",location.pathname+(MOCK?"?mock=1":""))}catch(e){} show("top"); });
+$("mCpu").addEventListener("click",function(){ newMatch("c"); });
+$("mPair").addEventListener("click",function(){ newMatch("p"); });
+window.addEventListener("pagehide",function(){ netLeave(); });
+
+/* ---------- はじめ ---------- */
+try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
+(function(){ var n=hsGet().length; if(n) $("hsb").textContent="これまでの結果（"+n+"）"; })();
+if(VS){ var vs=simulate(VS.m,VS.o); $("vsSlot").innerHTML='<div class="vsb">友だちは'+MODE_NAME[VS.mode]+'で <b>'+vs.A+'対'+vs.B+'の'+resultWord(vs.res,VS.mode)+'</b>（'+vs.w+'勝）。あなたは何点とれる？</div>'; }
+var qs=new URLSearchParams(location.search), room=(qs.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+var kk=decode(qs.get("k"));
+if(room.length===4){ $("roomSlot").innerHTML='<div class="vsb">部屋 <b>'+room+'</b> に招待されています。<button class="btn b-op" id="joinInv">部屋に入って対戦する</button></div>'; $("joinInv").onclick=function(){ connect(room,false); }; }
+else if(kk) showResult(kk.code,false);
+})();
+</script>
+</body>
+</html>

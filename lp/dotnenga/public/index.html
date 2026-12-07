@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ドット年賀状 ｜ 24×24のドット絵で、2027年の年賀状をURLで届けよう</title>
+<meta name="description" content="指でドットを打って描く、未年（2027年）のドット絵年賀状。和の16色・下絵14種・はがきのデザイン8種・あいさつ19種。できた年賀状はURLで友だちへ。届いた人は封筒をひらいて、返事の年賀状を書けます。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#2b2724">
+<link rel="canonical" href="https://dotnenga.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ドット年賀状">
+<meta property="og:title" content="ドット年賀状 ｜ ドット絵で描いて、URLで届ける2027年の年賀状">
+<meta property="og:description" content="24×24のマスに指でドットを打って、未年の年賀状を作ろう。リンクで送ると、封筒がひらいてドットが1つずつ現れます。返事も書けます。">
+<meta property="og:image" content="https://dotnenga.pages.dev/og.png">
+<meta property="og:url" content="https://dotnenga.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ドット年賀状 ｜ ドット絵で描いて、URLで届ける年賀状">
+<meta name="twitter:description" content="24×24のマスに指でドットを打って、2027年・未年の年賀状を作ろう。返事も書けます。">
+<meta name="twitter:image" content="https://dotnenga.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Yomogi&family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sumi:#2b2724; --sumi2:#4a433d; --shu:#d9442b; --beni:#c8243b; --kin:#c39432; --kin2:#e9c86a;
+  --paper:#f2e9d6; --paper2:#fbf6ea; --paper3:#e6dbc2; --ai:#213f72; --matsu:#3c6a37; --mute:#7a7066;
+  --dot:"DotGothic16","Osaka-Mono","MS Gothic",monospace;
+  --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --fude:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--maru);color:var(--sumi);background:var(--paper);min-height:100vh;
+  background-image:radial-gradient(rgba(43,39,36,.13) 1px,transparent 1.4px);background-size:14px 14px;background-position:7px 7px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px;position:relative}
+
+/* ヘッダー */
+.bar{position:sticky;top:0;z-index:30;background:var(--sumi);color:var(--paper2);border-bottom:3px solid var(--kin)}
+.bar .in{max-width:480px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--dot);font-size:20px;letter-spacing:.06em;text-decoration:none;color:var(--paper2);margin-right:auto}
+.logo svg{width:28px;height:28px;display:block}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:2px solid rgba(251,246,234,.35)}
+.ib svg{width:18px;height:18px}
+.ib:active{background:rgba(255,255,255,.1)}
+.pxi{shape-rendering:crispEdges;fill:currentColor}
+
+/* ボタン */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 16px;border:3px solid var(--sumi);background:var(--paper2);
+  box-shadow:4px 4px 0 var(--sumi);font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.35;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sumi)}
+.btn.red{background:var(--shu);color:#fff8ec}
+.btn.gold{background:var(--kin2)}
+.btn.dark{background:var(--sumi);color:var(--paper2);box-shadow:4px 4px 0 var(--kin)}
+.btn.big{min-height:60px;font-size:18px;font-family:var(--dot);letter-spacing:.06em}
+.btn svg{width:18px;height:18px;flex:none}
+.lnk{display:block;margin:12px auto 0;font-size:13px;text-decoration:underline;color:var(--sumi2);padding:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:14px}
+
+/* 画面 */
+.scr{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{background:var(--paper2);border:3px solid var(--sumi);box-shadow:5px 5px 0 rgba(43,39,36,.85);padding:16px;margin-top:20px}
+.panel h3{font-family:var(--dot);font-weight:400;font-size:17px;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.panel h3:before{content:"";width:10px;height:10px;background:var(--shu);box-shadow:3px 3px 0 var(--kin)}
+.note{font-size:12.5px;color:var(--mute);line-height:1.7;margin-bottom:10px}
+
+/* トップ */
+.hero{text-align:center;padding:22px 0 6px}
+.hero .yr{display:inline-flex;gap:6px;align-items:center;font-family:var(--dot);font-size:13px;letter-spacing:.2em;background:var(--sumi);color:var(--kin2);padding:4px 10px}
+.hero h1{font-family:var(--dot);font-weight:400;font-size:42px;letter-spacing:.06em;line-height:1.15;margin:14px 0 6px;text-shadow:3px 3px 0 var(--kin2)}
+.hero h1 small{display:block;font-size:15px;letter-spacing:.12em;text-shadow:none;color:var(--sumi2);margin-top:8px}
+.stage{position:relative;width:min(264px,72vw);margin:18px auto 8px;aspect-ratio:1/1.48;background:var(--paper2);border:3px solid var(--sumi);box-shadow:6px 6px 0 var(--sumi);transform:rotate(-2deg)}
+.stage canvas{width:100%;height:100%;display:block}
+.stage:after{content:"";position:absolute;right:-14px;top:-14px;width:46px;height:46px;background:var(--beni);
+  clip-path:polygon(0 18%,18% 18%,18% 0,82% 0,82% 18%,100% 18%,100% 82%,82% 82%,82% 100%,18% 100%,18% 82%,0 82%);transform:rotate(8deg)}
+.stage b{position:absolute;right:-14px;top:-14px;width:46px;height:46px;display:grid;place-items:center;color:#fff6e6;font-family:var(--fude);font-size:24px;font-weight:400;z-index:1;transform:rotate(8deg)}
+.lead{font-size:14.5px;line-height:1.9;text-align:center;margin:14px 0 18px}
+.lead b{background:linear-gradient(transparent 62%,rgba(233,200,106,.75) 62%)}
+.steps{display:grid;gap:10px;margin-top:6px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;font-size:13.5px;line-height:1.6}
+.step i{font-style:normal;width:42px;height:42px;display:grid;place-items:center;background:var(--sumi);color:var(--kin2);font-family:var(--dot);font-size:20px}
+.step b{display:block;font-size:14.5px}
+.gal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.gal canvas{width:100%;aspect-ratio:1;background:#fffaf0;border:2px solid var(--paper3);image-rendering:pixelated;display:block}
+.gotbar{display:block;width:100%;margin-top:14px;padding:12px 14px;background:var(--beni);color:#fff7ea;border:3px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi);font-weight:700;text-align:left;line-height:1.5}
+.draftbar{margin-top:14px;padding:12px;border:2px dashed var(--sumi2);font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.draftbar button{font-weight:700;text-decoration:underline;padding:6px}
+
+/* エディタ */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 12px;border:3px solid var(--sumi);background:var(--paper2)}
+.tabs button{padding:10px 4px;font-family:var(--dot);font-size:14.5px;letter-spacing:.04em;border-right:3px solid var(--sumi)}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--sumi);color:var(--kin2)}
+.replybar{font-size:13px;background:var(--sumi);color:var(--paper2);padding:8px 12px;margin-top:12px;line-height:1.5}
+.replybar b{color:var(--kin2)}
+.boardwrap{display:flex;justify-content:center}
+.boardbox{position:relative;border:3px solid var(--sumi);box-shadow:5px 5px 0 var(--sumi);background:#fffdf7;line-height:0}
+#board{display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:2px solid var(--sumi);background:var(--paper2);font-size:10.5px;font-weight:700;padding:4px 2px;line-height:1.2}
+.tb svg{width:20px;height:20px}
+.tb.on{background:var(--sumi);color:var(--kin2)}
+.tb.tog.on{background:var(--shu);color:#fff8ec;border-color:var(--sumi)}
+.tb:disabled{opacity:.35;cursor:default}
+.tb:not(:disabled):active{transform:translateY(1px)}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:12px;padding:8px;background:var(--sumi)}
+.sw{aspect-ratio:1;border:2px solid rgba(0,0,0,.25);position:relative}
+.sw.on{outline:3px solid var(--kin2);outline-offset:1px;z-index:1}
+.sw.on:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:var(--sumi);box-shadow:0 0 0 2px #fff8ec}
+.curc{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--sumi2);margin-top:8px}
+.curc b{font-family:var(--fude);font-size:17px;font-weight:400;color:var(--sumi)}
+.ulbar{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;background:#fff7e4;border:2px solid var(--kin);padding:6px 10px}
+.ulbar span{margin-right:auto}
+.ulbar button{font-weight:700;text-decoration:underline;padding:4px}
+.pvwrap{display:flex;justify-content:center;margin:4px 0 6px}
+.pvwrap canvas{width:min(250px,64vw);box-shadow:5px 5px 0 var(--sumi);border:2px solid var(--sumi);display:block}
+.fl{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+.fl small{font-weight:500;color:var(--mute);margin-left:6px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:252px;overflow:auto;padding:2px 4px 4px 2px;overscroll-behavior:contain}
+.gr button{border:2px solid var(--sumi);background:var(--paper2);padding:9px 6px;font-family:var(--fude);font-size:14.5px;line-height:1.35;min-height:52px}
+.gr button.on{background:var(--beni);color:#fff7ea}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--sumi)}
+.seg button{padding:10px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--sumi);color:var(--kin2)}
+.inp{width:100%;padding:12px;border:2px solid var(--sumi);background:#fffdf7;font-size:16px;border-radius:0;outline:none}
+.inp:focus{box-shadow:3px 3px 0 var(--kin)}
+.cnt{float:right;font-weight:500;color:var(--mute);font-size:12px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.themes button{display:flex;flex-direction:column;gap:5px;align-items:center;font-size:11px;font-weight:700;padding:4px 2px 6px;border:2px solid transparent}
+.themes button canvas{width:100%;display:block;box-shadow:2px 2px 0 rgba(43,39,36,.6)}
+.themes button.on{border-color:var(--shu);background:#fff6e2}
+.sendbar{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:18px;background:linear-gradient(rgba(242,233,214,0),var(--paper) 30%)}
+
+/* シート */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(30,26,22,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{width:100%;max-width:480px;max-height:86vh;overflow:auto;background:var(--paper2);border-top:4px solid var(--sumi);padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .28s ease both}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-family:var(--dot);font-weight:400;font-size:18px;margin-bottom:4px}
+.tpls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tpls button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px;border:2px solid transparent}
+.tpls button canvas{width:100%;aspect-ratio:1;background:#fffaf0;border:2px solid var(--paper3);display:block;image-rendering:pixelated}
+.tpls button.on{border-color:var(--shu);background:#fff1dc}
+.tplgo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+
+/* 封筒 */
+.openmsg{text-align:center;font-size:17px;font-weight:700;line-height:1.7;margin-top:26px}
+.openmsg b{font-family:var(--fude);font-weight:400;font-size:24px;color:var(--beni)}
+.env{position:relative;display:block;width:236px;height:330px;margin:34px auto 0;perspective:900px;cursor:pointer}
+.env>span{position:absolute;display:block}
+.env-back{inset:0;background:#9e1b2e}
+.letter{left:12px;right:12px;top:10px;height:300px;background:#fbf6ea;border:2px solid #e2d6bc;transition:transform .75s cubic-bezier(.3,.9,.4,1) .4s;z-index:2;display:flex!important;align-items:center;justify-content:center;font-family:var(--dot);color:var(--beni);font-size:20px;letter-spacing:.15em}
+.env-front{inset:0;z-index:3;background:#c8243b;clip-path:polygon(0 0,50% 42.5%,100% 0,100% 100%,0 100%);
+  background-image:radial-gradient(rgba(255,230,200,.18) 1.2px,transparent 1.6px);background-size:12px 12px}
+.env-band{left:0;right:0;bottom:50px;height:10px;z-index:4;background:linear-gradient(#e9c86a 0 30%,#c8243b 30% 40%,#fff4dc 40% 60%,#c8243b 60% 70%,#e9c86a 70%)}
+.env-to{z-index:4;right:24px;top:146px;writing-mode:vertical-rl;font-family:var(--fude);font-size:22px;line-height:1;color:#fff3dc;letter-spacing:.06em;max-height:128px;overflow:hidden;white-space:nowrap}
+.env-from{z-index:4;left:18px;bottom:16px;font-size:12px;color:#ffe2c4;font-weight:700}
+.flap{left:0;right:0;top:0;height:140px;z-index:5;background:#b01f34;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .5s ease,z-index 0s .25s}
+.seal{z-index:6;left:50%;top:116px;width:48px;height:48px;margin-left:-24px;background:var(--kin2);color:var(--beni);display:grid!important;place-items:center;font-family:var(--fude);font-size:26px;
+  clip-path:polygon(0 20%,20% 20%,20% 0,80% 0,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0 80%);transition:transform .35s,opacity .35s}
+.env.opening .seal{transform:scale(1.7) rotate(20deg);opacity:0}
+.env.opening .flap{transform:rotateX(180deg);z-index:1}
+.env.opening .letter{transform:translateY(-56%)}
+.env:not(.opening){animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1deg)}}
+.tap{text-align:center;font-family:var(--dot);font-size:15px;letter-spacing:.12em;margin-top:24px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* カード表示 */
+.cardbox{display:flex;justify-content:center;margin-top:16px}
+.cardbox canvas{width:min(340px,86vw);display:block;border:2px solid var(--sumi);box-shadow:6px 6px 0 var(--sumi)}
+.arrive{position:relative;margin-top:18px;padding:14px 16px;background:var(--sumi);color:var(--paper2);font-size:15px;line-height:1.7;font-weight:700}
+.arrive b{color:var(--kin2)}
+.arrive:after{content:"";position:absolute;left:40px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--sumi)}
+.meta{text-align:center;font-family:var(--dot);font-size:12.5px;color:var(--sumi2);margin-top:12px;letter-spacing:.05em}
+h2.ttl{font-family:var(--dot);font-weight:400;font-size:24px;text-align:center;margin-top:22px;letter-spacing:.06em}
+h2.ttl small{display:block;font-family:var(--maru);font-size:13px;color:var(--sumi2);margin-top:4px;letter-spacing:0}
+.urlbox{display:flex;border:2px solid var(--sumi);background:#fffdf7;margin-bottom:12px}
+.urlbox input{flex:1;min-width:0;border:0;background:none;padding:10px;font-size:12px;font-family:monospace;outline:none}
+.amz{display:grid;gap:10px}
+.amz .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta{margin-top:22px;padding:16px;background:var(--sumi);color:var(--paper2);border:3px solid var(--sumi);box-shadow:5px 5px 0 var(--kin)}
+.cta p{font-size:13px;line-height:1.7;margin-bottom:12px}
+.cta p b{color:var(--kin2)}
+.cta .btn{background:var(--kin2);color:var(--sumi);border-color:var(--paper2);box-shadow:4px 4px 0 var(--shu)}
+.cmp .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:12px;font-weight:700}
+.cmp .two canvas{width:100%;display:block;border:2px solid var(--sumi);margin-bottom:6px}
+.cmp ul{list-style:none;margin-top:12px;font-size:13.5px;line-height:1.8}
+.cmp ul li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--paper3);padding:2px 0}
+.cmp .say{margin-top:12px;font-family:var(--fude);font-size:18px;text-align:center;color:var(--beni);line-height:1.5}
+.cmp .chips{display:inline-flex;gap:3px;vertical-align:middle}
+.cmp .chips i{width:12px;height:12px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+
+/* これまで */
+.hs-list{display:grid;gap:8px;margin:12px 0 14px}
+.hs-list a{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;text-decoration:none;border:2px solid var(--sumi);background:#fffdf7;padding:6px 8px}
+.hs-list canvas{width:48px;height:48px;display:block;image-rendering:pixelated;background:#fffaf0;border:1px solid var(--paper3)}
+.hs-list b{display:block;font-size:14px}
+.hs-list small{display:block;font-family:var(--dot);font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-list a>div{min-width:0}
+.hs-list b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-list .k{display:inline-block;font-size:10.5px;padding:1px 6px;margin-right:6px;background:var(--sumi);color:var(--kin2);font-weight:700}
+.hs-list .k.got{background:var(--beni);color:#fff7ea}
+
+#toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-14px);background:var(--sumi);color:var(--paper2);padding:10px 16px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;border:2px solid var(--kin2);max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{margin-top:34px;padding:22px 16px 34px;background:var(--sumi);color:#cfc4b2;text-align:center;font-size:12px;line-height:1.8}
+footer nav{display:grid;gap:10px;max-width:440px;margin:0 auto 14px}
+footer nav a{display:block;padding:12px;border:2px solid rgba(251,246,234,.3);color:var(--paper2);text-decoration:none;font-weight:700;font-size:14px}
+footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2)}
+@media (max-width:370px){
+  .hero h1{font-size:36px}
+  .tb{font-size:9.5px;min-height:50px}
+  .themes{grid-template-columns:repeat(4,1fr);gap:5px}
+  .btn{font-size:14px;padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="logo" href="./" id="logo"><svg viewBox="0 0 16 16" class="pxi" aria-hidden="true"><path fill="#fbf6ea" d="M4 3h8v1h1v1h1v5h-1v1h-1v1H4v-1H3v-1H2V5h1V4h1z"/><path fill="#f4cfa6" d="M5 6h6v5H5z"/><path fill="#2b2724" d="M6 8h1v1H6zM9 8h1v1H9z"/><path fill="#c39432" d="M2 6h2v2H2zM12 6h2v2h-2z"/><path fill="#f1a2ad" d="M7 10h2v1H7z"/></svg>ドット年賀状</a>
+  <button class="ib" id="hsTop" aria-label="これまでの年賀状"><svg viewBox="0 0 12 12" class="pxi"><path d="M1 1h10v2H1zM1 5h10v2H1zM1 9h10v2H1z"/></svg></button>
+  <button class="ib" id="mute" aria-label="音のオンオフ"><svg viewBox="0 0 12 12" class="pxi" id="muteIc"></svg></button>
+</div></header>
+
+<main class="wrap">
+
+<!-- トップ -->
+<section id="s-top" class="scr">
+  <div class="hero">
+    <span class="yr">2027 ・ 未年</span>
+    <h1>ドット年賀状<small>24×24のマスで描く、はがき一枚</small></h1>
+  </div>
+  <div class="stage"><canvas id="hero" width="528" height="782"></canvas><b>未</b></div>
+  <p class="lead">指でドットを打って、<b>2027年の年賀状</b>を作ろう。<br>できたら<b>リンクで届けられます</b>。<br>受けとった人は封筒をひらいて、返事も書けます。</p>
+  <div id="gotSlot"></div>
+  <div class="stack">
+    <button class="btn red big" id="startNew">年賀状をつくる</button>
+    <div id="draftSlot"></div>
+  </div>
+  <div class="panel">
+    <h3>あそびかた</h3>
+    <div class="steps">
+      <div class="step"><i>1</i><div><b>ドットで描く</b>和の16色。ペン・塗りつぶし・左右対称・下絵（14種）でかんたん。</div></div>
+      <div class="step"><i>2</i><div><b>はがきに仕上げる</b>あいさつ19種（縦書き・横書き）、ひとこと、あだ名、デザイン8種。</div></div>
+      <div class="step"><i>3</i><div><b>リンクで送る</b>絵も文字もリンクの中に。届いた人は封筒をタップしてひらきます。</div></div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="note" style="margin:10px 0 0">下絵はぜんぶ、このサイトのために打ったドット絵です。なぞっても、そのまま使っても。</p>
+  </div>
+  <button class="btn" id="hsBtn" style="width:100%;margin-top:20px">これまでの年賀状</button>
+</section>
+
+<!-- エディタ -->
+<section id="s-edit" class="scr" hidden>
+  <div id="replyBar" class="replybar" hidden></div>
+  <div class="tabs" role="tablist">
+    <button data-tab="draw" class="on" role="tab">1 絵</button>
+    <button data-tab="text" role="tab">2 文字</button>
+    <button data-tab="design" role="tab">3 デザイン</button>
+  </div>
+
+  <div id="p-draw" class="pane">
+    <div class="boardwrap"><div class="boardbox"><canvas id="board" aria-label="ドット絵のキャンバス 24×24"></canvas></div></div>
+    <div id="ulBar" class="ulbar" hidden><span id="ulName">下絵</span><button id="ulToggle">かくす</button><button id="ulUse">そのまま使う</button><button id="ulDel">はずす</button></div>
+    <div class="tools" id="tools1">
+      <button class="tb on" data-tool="pen"><svg viewBox="0 0 12 12" class="pxi" data-ic="pen"></svg>ペン</button>
+      <button class="tb" data-tool="eraser"><svg viewBox="0 0 12 12" class="pxi" data-ic="eraser"></svg>けしゴム</button>
+      <button class="tb" data-tool="fill"><svg viewBox="0 0 12 12" class="pxi" data-ic="fill"></svg>ぬる</button>
+      <button class="tb" data-tool="pick"><svg viewBox="0 0 12 12" class="pxi" data-ic="pick"></svg>スポイト</button>
+      <button class="tb tog" id="symBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="sym"></svg>左右対称</button>
+      <button class="tb tog" id="sizeBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="size"></svg>太ペン</button>
+    </div>
+    <div class="tools">
+      <button class="tb" id="undoBtn" disabled><svg viewBox="0 0 12 12" class="pxi" data-ic="undo"></svg>もどす</button>
+      <button class="tb" id="redoBtn" disabled><svg viewBox="0 0 12 12" class="pxi" data-ic="redo"></svg>すすむ</button>
+      <button class="tb" id="tplBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="tpl"></svg>下絵</button>
+      <button class="tb" id="shiftL"><svg viewBox="0 0 12 12" class="pxi" data-ic="left"></svg>左へ</button>
+      <button class="tb" id="shiftR"><svg viewBox="0 0 12 12" class="pxi" data-ic="right"></svg>右へ</button>
+      <button class="tb" id="clearBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="trash"></svg>全消し</button>
+    </div>
+    <div class="pal" id="pal"></div>
+    <div class="curc"><span>いまの色：<b id="curName">紅</b></span><span id="dotCount">0ドット</span></div>
+  </div>
+
+  <div id="p-text" class="pane" hidden>
+    <div class="pvwrap"><canvas id="pvT"></canvas></div>
+    <label class="fl">あいさつ <small>19種から1つ</small></label>
+    <div class="gr" id="greets"></div>
+    <label class="fl">書きかた</label>
+    <div class="seg" id="vertSeg"><button data-v="0" class="on">横書き</button><button data-v="1">縦書き</button></div>
+    <label class="fl" for="msgIn">ひとこと <small>20字まで</small><span class="cnt" id="msgCnt">0/20</span></label>
+    <input class="inp" id="msgIn" maxlength="40" placeholder="例）今年もいっぱい遊ぼうね" autocomplete="off">
+    <label class="fl" for="fromIn">差出人のあだ名 <small>あだ名でOK・10字まで</small></label>
+    <input class="inp" id="fromIn" maxlength="20" placeholder="例）ひつじ係" autocomplete="off">
+    <label class="fl" for="toIn">あて名 <small>空でもOK・10字まで</small></label>
+    <input class="inp" id="toIn" maxlength="20" placeholder="例）みーちゃん" autocomplete="off">
+  </div>
+
+  <div id="p-design" class="pane" hidden>
+    <div class="pvwrap"><canvas id="pvD"></canvas></div>
+    <label class="fl">はがきのデザイン <small>8種</small></label>
+    <div class="themes" id="themes"></div>
+  </div>
+
+  <div class="sendbar">
+    <button class="btn" id="nextBtn">次へ：文字</button>
+    <button class="btn red" id="sendBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="send"></svg>送る</button>
+  </div>
+</section>
+
+<!-- 封筒 -->
+<section id="s-open" class="scr" hidden>
+  <p class="openmsg" id="openMsg"></p>
+  <button class="env" id="env" type="button" aria-label="封筒をひらく">
+    <span class="env-back"></span>
+    <span class="letter">2027</span>
+    <span class="env-front"></span>
+    <span class="env-band"></span>
+    <span class="env-to" id="envTo">あなたへ</span>
+    <span class="env-from" id="envFrom"></span>
+    <span class="flap"></span>
+    <span class="seal">賀</span>
+  </button>
+  <p class="tap">タップしてひらく</p>
+</section>
+
+<!-- 届いた年賀状 -->
+<section id="s-view" class="scr" hidden>
+  <div class="arrive" id="arrive"></div>
+  <div class="cardbox"><canvas id="viewCv"></canvas></div>
+  <p class="meta" id="viewMeta"></p>
+  <div class="grid2" style="margin-top:18px">
+    <button class="btn red" id="replyBtn">返事を書く</button>
+    <button class="btn" id="viewSave">画像で保存</button>
+  </div>
+  <button class="lnk" id="replayBtn">もう一度ひらく</button>
+  <button class="btn" id="viewMake" style="width:100%;margin-top:8px">自分も年賀状を作る</button>
+  <button class="lnk" id="viewEdit" hidden>この年賀状をもとに作りなおす</button>
+  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。年賀状の返事が来たら、そのままいっしょに遊ぼう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
+</section>
+
+<!-- 送る -->
+<section id="s-sent" class="scr" hidden>
+  <h2 class="ttl">年賀状ができました<small id="sentSub">リンクを送ると、相手の画面で封筒がひらきます</small></h2>
+  <div class="cardbox"><canvas id="sentCv"></canvas></div>
+  <p class="meta" id="sentMeta"></p>
+  <div class="panel">
+    <h3>友だちに届ける</h3>
+    <p class="note">絵も文字も、このリンクの中にまるごと入っています（サーバーには保存しません）。<span id="urlLen"></span></p>
+    <div class="urlbox"><input id="urlOut" readonly aria-label="年賀状のリンク"></div>
+    <div class="grid2">
+      <button class="btn red" id="copyBtn">リンクをコピー</button>
+      <button class="btn" id="shareBtn">共有して送る</button>
+      <a class="btn" id="sl" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <a class="btn" id="sx" href="#" target="_blank" rel="noopener">Xに投稿</a>
+    </div>
+    <button class="lnk" id="viewOnly">見るだけのリンク（封筒なし）をコピー</button>
+  </div>
+  <div id="cmp"></div>
+  <div class="panel">
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="amz">
+      <div class="row"><a class="btn" id="amP" href="#">広場に投稿</a><a class="btn" id="amF" href="#">フレンドに送る</a></div>
+      <a class="btn" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>名前入りの画像</h3>
+    <p class="note">年賀状を縦長の画像（1080×1500）にします。名前はこの端末の中だけで使います。</p>
+    <input class="inp" id="nm" maxlength="20" placeholder="あだ名でOK（空でもOK）" autocomplete="off">
+    <button class="btn gold" id="saveImg" style="width:100%;margin-top:12px">名前入りの画像を作る</button>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <button class="btn" id="againBtn">もう1枚つくる</button>
+    <button class="btn" id="fixBtn">この年賀状を直す</button>
+  </div>
+  <button class="btn" id="inviteBtn" style="width:100%;margin-top:14px">友だちにもやってもらう</button>
+  <button class="lnk hsOpen" id="hsSent">これまでの年賀状</button>
+  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。年賀状を送った相手と、お正月にいっしょに遊ぼう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
+</section>
+
+</main>
+
+<footer>
+  <nav>
+    <a class="go" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ（友だちとオンラインで遊べるミニゲーム集）</a>
+    <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
+  </nav>
+  <p>ドット年賀状 ・ 絵と文字はリンクの中だけに入り、サーバーには保存されません。<br>下絵・デザインはこのサイトのオリジナルです。</p>
+</footer>
+
+<div id="sheet" class="sheet" hidden><div class="box">
+  <h3>下絵をえらぶ</h3>
+  <p class="note" style="margin:0">「なぞる」は薄く表示されるので、上からドットを打てます。「そのまま使う」はキャンバスに置きます（もどせます）。</p>
+  <div class="tpls" id="tpls"></div>
+  <div class="tplgo"><button class="btn" id="tplTrace" disabled>なぞる（薄く表示）</button><button class="btn red" id="tplUse" disabled>そのまま使う</button></div>
+  <button class="lnk" id="tplClose">とじる</button>
+</div></div>
+<div id="hsSheet" class="sheet" hidden><div class="box">
+  <h3>これまでの年賀状</h3>
+  <p class="note" style="margin:0">作った年賀状・届いた年賀状を、この端末に最大30件まで残しています。</p>
+  <div class="hs-list" id="hsList"></div>
+  <button class="btn" id="hsClose" style="width:100%">とじる</button>
+</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var SITE="https://dotnenga.pages.dev/";
+var TAG="ドット年賀状";
+var $=function(id){return document.getElementById(id)};
+
+/*CODEC-START*/
+var GW=24, GN=GW*GW;
+var PAL=[null,"#2b2724","#7e7973","#cdc7bc","#fbf7ee","#c8243b","#e65a2e","#f1a2ad","#f4b41a","#c39432","#7a4a2b","#f4cfa6","#3c6a37","#78b05c","#213f72","#86b9de","#9a7bbf"];
+var PALN=["なし","墨","鼠","銀鼠","胡粉","紅","朱","桃","山吹","金","茶","肌","松葉","若竹","藍","空","藤"];
+var NC=PAL.length;
+var EXTRA="、。！？「」・〜…♪☆★○●◎♡＆（）　『』【】々〇年月日今春新明";
+var DAY0=Date.UTC(2026,0,1);
+function BW(){this.a=[];this.n=0;}
+BW.prototype.bit=function(v){ if((this.n&7)===0) this.a.push(0); if(v) this.a[this.a.length-1]|=128>>(this.n&7); this.n++; };
+BW.prototype.w=function(v,k){ for(var i=k-1;i>=0;i--) this.bit((v>>>i)&1); };
+BW.prototype.g=function(L){ var k=0; while((L>>>(k+1))>0) k++; this.w(0,k); this.w(L,k+1); };
+function BR(a){this.a=a;this.n=0;}
+BR.prototype.bit=function(){ var i=this.n>>3; if(i>=this.a.length) throw new Error("eof"); var v=(this.a[i]>>(7-(this.n&7)))&1; this.n++; return v; };
+BR.prototype.r=function(k){ var v=0; for(var i=0;i<k;i++) v=v*2+this.bit(); return v; };
+BR.prototype.g=function(){ var k=0; while(this.bit()===0){ if(++k>12) throw new Error("gamma"); } var v=1; for(var i=0;i<k;i++) v=v*2+this.bit(); return v; };
+function chars(s){ return Array.from(s||""); }
+function cleanText(s,max){ return chars(String(s==null?"":s).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g,"").replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g,"$1")).slice(0,max).join(""); }
+function wText(b,s,bits){
+  var max=(1<<bits)-1, u=[]; for(var i=0;i<s.length&&u.length<max;i++) u.push(s.charCodeAt(i));
+  if(u.length && u[u.length-1]>=0xd800 && u[u.length-1]<0xdc00) u.pop();
+  b.w(u.length,bits);
+  for(var j=0;j<u.length;j++){ var c=u[j], e;
+    if(c>=0x20&&c<0x7f){ b.w(0,2); b.w(c-0x20,7); }
+    else if((e=EXTRA.indexOf(String.fromCharCode(c)))>=0){ b.w(0,2); b.w(95+e,7); }
+    else if(c>=0x3040&&c<0x30a0){ b.w(1,2); b.w(c-0x3040,7); }
+    else if(c>=0x30a0&&c<0x3100){ b.w(2,2); b.w(c-0x30a0,7); }
+    else { b.w(3,2); b.w(c,16); }
+  }
+}
+function rText(b,bits){
+  var n=b.r(bits), s="";
+  for(var i=0;i<n;i++){ var p=b.r(2), v;
+    if(p===3){ s+=String.fromCharCode(b.r(16)); continue; }
+    v=b.r(7);
+    if(p===0){ if(v<95) s+=String.fromCharCode(0x20+v); else { if(v-95>=EXTRA.length) throw new Error("x"); s+=EXTRA[v-95]; } }
+    else s+=String.fromCharCode((p===1?0x3040:0x30a0)+v);
+  }
+  return s;
+}
+function orderOf(mode,w){
+  var o=[], x, y, j;
+  if(mode===2){ for(x=0;x<w;x++) for(j=0;j<GW;j++){ y=(x&1)?GW-1-j:j; o.push(y*GW+x); } }
+  else { for(y=0;y<GW;y++) for(j=0;j<w;j++){ x=(mode===1&&(y&1))?w-1-j:j; o.push(y*GW+x); } }
+  return o;
+}
+function isSym(px){ for(var y=0;y<GW;y++) for(var x=0;x<GW/2;x++) if(px[y*GW+x]!==px[y*GW+GW-1-x]) return false; return true; }
+function wImg(b,px,mode,w){
+  var o=orderOf(mode===3?0:mode,w), seq=o.map(function(i){return px[i]||0});
+  if(mode===3){ seq.forEach(function(c){ b.w(c,5); }); return; }
+  var prev=-1, i=0;
+  while(i<seq.length){ var c=seq[i], L=1; while(i+L<seq.length && seq[i+L]===c) L++;
+    if(prev<0) b.w(c,5); else b.w(c<prev?c:c-1,4);
+    b.g(L); prev=c; i+=L; }
+}
+function wHead(b,d){
+  b.w(1,2); b.w(d.theme&15,4); b.w(d.greet&31,5); b.bit(d.vert?1:0); b.bit(d.reply?1:0);
+  b.w(Math.max(0,Math.min(4095,d.day|0)),12);
+  wText(b,cleanText(d.from,10),5); wText(b,cleanText(d.to,10),5); wText(b,cleanText(d.msg,20),6);
+}
+function b64e(a){ var s=""; for(var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function b64d(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var t=atob(s), a=[]; for(var i=0;i<t.length;i++) a.push(t.charCodeAt(i)); return a; }
+function encodeCard(d){
+  var px=d.px, sym=isSym(px), w=sym?GW/2:GW, best=null;
+  for(var m=0;m<4;m++){ var b=new BW(); wHead(b,d); b.w(m,2); b.bit(sym?1:0); wImg(b,px,m,w); if(!best||b.n<best.n) best=b; }
+  var a=best.a.slice(), ck=0x5a; for(var i=0;i<a.length;i++) ck=(ck*31+a[i])&255; a.push(ck);
+  return b64e(a);
+}
+function decodeCard(s){
+  try{
+    if(!s || s.length>4000 || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
+    var a=b64d(s); if(a.length<5) return null;
+    var ck=0x5a; for(var i=0;i<a.length-1;i++) ck=(ck*31+a[i])&255; if(ck!==a[a.length-1]) return null;
+    var b=new BR(a.slice(0,-1)), d={};
+    if(b.r(2)!==1) return null;
+    d.theme=b.r(4); d.greet=b.r(5); d.vert=b.bit(); d.reply=b.bit(); d.day=b.r(12);
+    d.from=rText(b,5); d.to=rText(b,5); d.msg=rText(b,6);
+    var mode=b.r(2), sym=b.bit(), w=sym?GW/2:GW, o=orderOf(mode===3?0:mode,w), px=new Uint8Array(GN), c, k;
+    if(mode===3){ for(k=0;k<o.length;k++){ c=b.r(5); if(c>=NC) return null; px[o[k]]=c; } }
+    else { var f=0, prev=-1;
+      while(f<o.length){ if(prev<0) c=b.r(5); else { c=b.r(4); if(c>=prev) c++; } if(c>=NC) return null;
+        var L=b.g(); if(f+L>o.length) return null; for(k=0;k<L;k++) px[o[f++]]=c; prev=c; } }
+    if(sym) for(var y=0;y<GW;y++) for(var x=0;x<GW/2;x++) px[y*GW+GW-1-x]=px[y*GW+x];
+    d.px=px; return d;
+  }catch(e){ return null; }
+}
+/*CODEC-END*/
+
+var TPL=[
+ {id:"hitsuji",name:"ひつじ",rows:["........................","........................","........................","........................","........................","........................","..........gggg..........","......nnggwwwwggg.......","...kkkkwnwwwwwwwwg......","...kkkknwwwwwwwwwwg.....","..kkkkkkgwwwwwwwwwg.....","..kkwkwkwwwwwwwwwwwg....","..kkkkkkwwwwwwwwwwwwg...","...kkpkwwwwwwwwwwwwwwg..","...kkkkwwwwwwwwwwwwwg...","...gwwwwwwwwwwwwwwwwg...","....gwwwwwwwwwwwwwwg....",".....gwwwwwwwwwwwwg.....",".....gwwwwwwwwwwwwg.....","......gwwwwwwwwwwg......",".......gkkwwwwkkg.......","........kkggggkk....l...","....l...kk.m..kk...l....","...lllllllllllllllllll.."]},
+ {id:"kao",name:"ひつじの顔",rows:["........................","........gggggggg........",".......gwwwwwwwwg.......",".....ggwwwwwwwwwwgg.....","....gwwwwwwwwwwwwwwg....","...gwwwwwwwwwwwwwwwwg...","..gwwwwwwwwwwwwwwwwwwg..","..gwnnwwwwwwwwwwwwnnwg..","...ncnwwwwwwwwwwwwncn...","..cncwnhhhwwwwhhhnwcnc..",".chhnnwhhhhhhhhhhwnnhhc.",".chpphhhhhhhhhhhhhhpphc.","..c..chhhkhhhhkhhhc..c..",".....chhhkhhhhkhhhc.....",".....chhhhhhhhhhhhc.....",".....chpphhhhhhpphc.....",".....chhhhhcchhhhhc.....","......chhhhcchhhhc......","......chhhchhchhhc......",".......chhhcchhhc.......","........chhhhhhc........",".........cccccc.........","........................","........................"]},
+ {id:"kagami",name:"鏡もち",rows:["........................","........................","..............ll........","............cmm.........","..........oooo..........",".........ooyyoo.........",".........ooyooo.........","......sssoooooosss......",".....swwwwoooowwwws.....","....swwwwwwwwwwwwwws....","....swwwwwwwwwwwwwws....","....swwwwwwwwwwwwwws....","....sswwwwwwwwwwwwss....","...swwwwwwwwwwwwwwwws...","..swwwwwwwwwwwwwwwwwws..","..swwwwwwwwwwwwwwwwwws..","...swwwwwwwwwwwwwwwws...","....sswwwwwwwwwwwwss....","...rrrrrrrrrrrrrrrrrr...","....nnnnnnnnnnnnnnnn....","....cccccccccccccccc....","......nnnnccccnnnn......","......nnnnccccnnnn......","......cc........cc......"]},
+ {id:"kadomatsu",name:"門松",rows:["........................","........................",".............l..........","............ww..........","...........llm..........","...........llm..........",".........l.llm...l......","........ww.mmm..ww......","....mmrrlm.llm.llrr.....","...mmmrplm.llm.lmrpm....","...mlmmllm.llm.lmmml....","...mmm.mmm.mmm.mmmmm....","..mmmm.llm.llm.llmmmm...","..mmml.llm.llm.llmlmm...","..mmm..llm.llm.llmmmm...",".mmmm..mmm.mmm.mmmmmmm..",".mmmyyyyyyyyyyyyyyyymm..","..mmncnncnncnncnncnnm...","....cccccccccccccccc....","....nncnncnncnncnncn....","....cccccccccccccccc....","....ncnncnncnncnncnn....","....cccccccccccccccc....","...cccccccccccccccccc..."]},
+ {id:"daruma",name:"だるま",rows:["........................","........................","........................","..........rrrr..........","........rrrrrrrr........","......rrrrrwwrrrrr......","......rowwwwwwwwrr......",".....rrwkkkwwwkkkrr.....","....rrowwwwwwwwwwrrr....","....rrrwkkkwwwkkkrrr....","....rorwkkkwwwkwkrrr....","....rorwwkwkkwkwwrrr....","...rrrrrwwkkkkwwrrrrr...","...rrrrrrrwwwwrrrrrrr...","....rrrrrrrrrrrrrrrr....","....rrrrrrrrrrrrrrrr....","....rrrrrnrnrnrnrrrr....","....rrrrrrnrnrnrrrrr....",".....rrrrrrrrrrrrrr.....","......rryryryryryr......","......rrryryryryrr......","........rrrrrrrr........","..........rrrr..........","........................"]},
+ {id:"fuji",name:"富士山",rows:["........................","........................","..................rrr...",".................rrrrr..",".................rrrrr..","...........ww....rrrrr..","..........wwww....rrr...","..........wwww..........",".........wwwwww.........","........wwwwwwww........",".......bwbbwbbwbw.......","......bbbwbbwbbwbb......","......bbbbbbbbbbbb......","...sssbbbbbbbbbbbbb.....","..ssssssbbbbbbbbbsss....","...bbbbbbbbbbbbsssssss..","...bbbbbbbbbbbbbbbbbb...","..bbbbbbbbbbbbbbbbbbbb..",".bbbbbbbbbbbbbbbbbbbbbb.","bbbbbbbbbbbbbbbbbbbbbbbb","bbbbbbbbbbbbbbbbbbbbbbbb","nyynnyynnyynnyynnyynnyyn","yyyyyyyyyyyyyyyyyyyyyyyy","nnnnnnnnnnnnnnnnnnnnnnnn"]},
+ {id:"hinode",name:"日の出",rows:["........................","........................","........................","........................","...........y............","........y..y...y........","........y......y........",".....yy..........yy.....",".........rrrrrr.........","..y....rrrrrrrrrr....y..","....y.rrrrrrrrrrrr.y....","......rrrooorrrrrr......",".....rrrroooorrrrrr.....",".yy..rrrrooorrrrrrr..yy.",".....rrrrrrrrrrrrrr.....","bbbbbbbbbbbbbbbbbbbbbbbb","bbbbbbboooooooooobbbbbbb","aaabbaaabbaaabbaaabbaaab","bbbbbbbboooooooobbbbbbbb","bbaaabbaaabbaaabbaaabbaa","bbbbbbbbbboooobbbbbbbbbb","baaabbaaabbaaabbaaabbaaa","bbbbbbbbbbboobbbbbbbbbbb","bbbbbbbbbbbbbbbbbbbbbbbb"]},
+ {id:"ume",name:"梅",rows:["........................","........................","........................",".....................r..",".......p........p...rr..",".....ppppp....ppppp.c...","....pppyppp..pppyppp....",".....pyrypp..ppyrypp....",".....ppppp....ppppp.....","......ppp......ppp......",".......c........c.......",".......c..r...rc........","........c..p..c...p.....","........cpppppccppppp...","........pppyppppppyppp..","........ppyryppppyrypp..",".......ccppppp..ppppp...","......cc..ppp....ppp....","....pcc.................","....rc..................","...cc...................","..cc....................",".cc.....................","........................"]},
+ {id:"koma",name:"こま",rows:["........................","........................","...........nn...........","...........cc...........","...........cc...........","...........cc...........","...........cc...........","..........yyyy..........","........yyyrryyy........","......yyrrrrrrryyy......","....yyrrrllllllrrryy....","...ryyyrrrllllrrryyyr...","....rrrryyyyyyyyrrrr....",".....rrrrrrrrrrrrrr.....","sss...rrrrrrrrrrrr...sss",".......bbbbbbbbbb.......","........bbbbbbbb........",".sss.....rrrrrr.....sss.","..........nnnn..........","...........rr...........","...........kk...........","...........kk...........","...........kk...........","............k..........."]},
+ {id:"hagoita",name:"羽子板",rows:["........................","........................",".....nnnnnnnnn..........","....nnwwwwwwwnn.........","....nwwwwwwwwwn.........","...nwwwwrrrwwwn.........","...nwwwrrrrrwwn.........","...nwwrrorrrrwn.....yy..","...nwwrrrrrrrwn..rr.y...","...nwwwrrrrrwwn..r..y.ll","...nwwwwrrrwwwn...r.y..l","...nwwwwwwwwwwn...r.y.l.","...nwwwmwmwmwwn....ry.l.","...nwmmwmwmwmmn....ryl..","...nwwmwwmwwmwn...kkkl..","...nwbbbbbbbbbn...kkk...","...nnnnnnnnnnnn...kkk...",".......nnnnn............","........ccc.............","........ccc.............","........ccc.............","........ccc.............","........ccc.............","........ccc............."]},
+ {id:"tsuru",name:"折り鶴",rows:["........................","........................","....................o...",".......r............o...",".......rr..........o....","..r....rr.........oo....",".rrr...rrr.......ooo....","rrrr...rrrr.....oooo..oo","..rrr..rrrr.....ooo...oo","...rr...rrrr...oooo..oo.","...rrr..rrrrr.ooooo..oo.","...rrr..rrrrrroooo..oo..","....rrrrrrrrrrrrr..ooo..","....rrrrrrrrrrrrrrroo...",".....oooooooooooooo.....",".......oooooooooo.......","........oooooooo........","..........oooo..........","........................","........................","........................","......sssssssssssss.....",".........sssssss........","........................"]},
+ {id:"tako",name:"凧",rows:["........................","...cccccccccccccccc.....","...cwwwwwwwwwwwwwwc.....","...cwwwwwwwwwwwwwwc....c","...cwwwwwwrrwwwwwwc..cc.","...cwwwwrrwwrrwwwwc.c...","...cwwwrrrwwrrrwwwcc....","...cwwrrwwwwwwrrwwc.....","...cwwrroowwrrrrwwc.....","...cwrrwwwwwwwwrrwc....c","...cwrrrrrwwrrrrrwc..cc.","...cwwrrrwwwwrrrwwc.c...","...cwwrrwrwwrwrrwwcc....","...cwwwwrrwwrrwwwwc.....","...cwwwwrrwwrrwwwwc.....","...cwwwwwwwwwwwwwwc.....","...cwwwwwwwwwwwwwwc.....","...cwwwwwwwwwwwwwwc.....","...bccccccccccccccr.....","..r................b....","...b...............r....","..r.................b...","...b................r...","..r..................b.."]},
+ {id:"hitsujiban",name:"未の判",rows:["........................","........rrrrrrrr........","......rrrrr..rrrrr......",".....rrr........rrr.....","....rr..rrrwwrrr..rr....","...rr..rrrrwwrrrr..rr...","..rr..rrrrrwwrrrrr..rr..","..rr.rrrwwwwwwwwrrr.rr..",".rr.rrrrwwwwwwwwrrrr.rr.",".rr.rrrrrrrwwrrrrrrr.rr.",".rr.rrrrrrrwwrrrrrrr.rr.",".r..rrwwwwwwwwwwwwrr..r.",".r..rrwwwwwwwwwwwwrr..r.",".rr.rrrrrrwwwwrrrrrr.rr.",".rr.rrrrrwwwwwwrrrrr.rr.",".rr.rrrrwwrwwrwwrrrr.rr.","..rr.rrwwrrwwrrwwrr.rr..","..rr..wwrrrwwrrrww..rr..","...rr..rrrrwwrrrr..rr...","....rr..rrrwwrrr..rr....",".....rrr...ww...rrr.....","......rrrrr..rrrrr......","........rrrrrrrr........","........................"]},
+ {id:"matsu",name:"松",rows:["........................","..........mmmm..........",".........mllllm.........","..........mmmm..........","......mmmmmmmmmmm.......",".....mmlllllllllmm......",".....mmmmmmmmmmmmm......","......mmmmmmmmmmm.......","..........mmm...........","...mmmmmm....mmmmmmmm...","..mllllllm..mllllllllm..","..mmmmmmmm..mmmmmmmmmm..","...mmmmmm....mmmmmmmm...",".......c..ccc..c........","........c.ccc.c.........",".........cckcc..........","..........ccc...........","..........ccc...........","..........kcc...........","..........ccc...........","..........ccc...........",".....sssssssssssss......","....ggggggggggggggg.....","......ggggggggggg......."]},
+];
+
+var GREET=["謹賀新年","あけまして/おめでとう","あけましておめでとう/ございます","今年も/よろしく","本年もどうぞ/よろしくお願いします","迎春","賀正","新春の/およろこびを申し上げます","HAPPY/NEW YEAR","今年も/いっしょに遊ぼう","初春","福来たる","笑う門には/福来たる","今年も/笑って過ごそう","めえめえ/おめでとう","謹んで新春の/お慶びを申し上げます","未年も/よろしくね","ことしも/なかよくしてね","本年も/よろしくお願い/いたします"];
+var G_F='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif';
+var T_F='"Yomogi","Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif';
+var M_F='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif';
+var D_F='"DotGothic16","Noto Sans CJK JP",monospace';
+var CH=1.48;
+var RM=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function hash(s){ var h=2166136261; s=String(s); for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ var s=seed>>>0||1; return function(){ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function tplPx(t){ var M={".":0,k:1,g:2,s:3,w:4,r:5,o:6,p:7,y:8,n:9,c:10,h:11,m:12,l:13,b:14,a:15,f:16}, px=new Uint8Array(GN); t.rows.forEach(function(r,y){ for(var x=0;x<GW;x++) px[y*GW+x]=M[r[x]]||0; }); return px; }
+var TPX=TPL.map(tplPx);
+
+/* ---------- はがきのデザイン ---------- */
+function pxMotif(x,u,rows,map,ox,oy,ps){ rows.forEach(function(r,j){ for(var i=0;i<r.length;i++){ var c=map[r[i]]; if(c){ x.fillStyle=c; x.fillRect(ox+i*ps*u,oy+j*ps*u,ps*u+.6,ps*u+.6); } } }); }
+var PLUM=[".p.p.","ppppp",".pyp.","ppppp",".p.p."];
+var THEMES=[
+ {name:"金の水引", g:"#2b2724", t:"#2b2724", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#f6efdc"; x.fillRect(0,0,W,H);
+   var R=rng(11); x.fillStyle="rgba(170,140,90,.10)"; for(var i=0;i<260;i++) x.fillRect(R()*W,R()*H,.35*u,.35*u);
+   x.strokeStyle="#c39432"; x.lineWidth=.45*u; x.strokeRect(3*u,3*u,W-6*u,H-6*u); x.lineWidth=.2*u; x.strokeRect(4.3*u,4.3*u,W-8.6*u,H-8.6*u);
+   var cols=["#c8243b","#d9b04c","#c8243b"];
+   x.lineCap="round";
+   for(var k=0;k<3;k++){ var o=(k-1)*.75*u; x.strokeStyle=cols[k]; x.lineWidth=.5*u;
+     x.beginPath(); x.moveTo(8*u,6*u+o); x.bezierCurveTo(22*u,6*u+o,30*u,4.6*u+o,38*u,5.6*u+o); x.stroke();
+     x.beginPath(); x.moveTo(92*u,6*u+o); x.bezierCurveTo(78*u,6*u+o,70*u,4.6*u+o,62*u,5.6*u+o); x.stroke();
+     x.beginPath(); x.ellipse(44*u,6*u,6*u+o,2.7*u+o*.5,0,0,Math.PI*2); x.stroke();
+     x.beginPath(); x.ellipse(56*u,6*u,6*u+o,2.7*u+o*.5,0,0,Math.PI*2); x.stroke();
+     x.beginPath(); x.ellipse(50*u,8*u,3.2*u+o*.6,2.2*u+o*.4,0,Math.PI*.05,Math.PI*.95); x.stroke(); }
+ }},
+ {name:"朱の判", g:"#2b2724", t:"#2b2724", a:"#c8312b", seal:1, bg:function(x,u,W,H){
+   x.fillStyle="#fdfbf5"; x.fillRect(0,0,W,H);
+   x.strokeStyle="#c8312b"; x.lineWidth=.35*u; x.strokeRect(3.5*u,3.5*u,W-7*u,H-7*u);
+   x.fillStyle="#c8312b"; [[3.5,3.5,1,1],[96.5,3.5,-1,1],[3.5,144.5,1,-1],[96.5,144.5,-1,-1]].forEach(function(c){ x.fillRect(c[0]*u-(c[2]<0?4*u:0),c[1]*u-(c[3]<0?1.2*u:0),4*u,1.2*u); x.fillRect(c[0]*u-(c[2]<0?1.2*u:0),c[1]*u-(c[3]<0?4*u:0),1.2*u,4*u); });
+ }},
+ {name:"和紙", g:"#2b2724", t:"#3a332d", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#eee3cb"; x.fillRect(0,0,W,H);
+   var R=rng(77); x.lineCap="round";
+   for(var i=0;i<170;i++){ var px=R()*W, py=R()*H, l=(1.5+R()*5)*u, a=R()*6.28; x.strokeStyle=R()<.6?"rgba(255,255,255,.6)":"rgba(140,110,70,.16)"; x.lineWidth=(.12+R()*.22)*u;
+     x.beginPath(); x.moveTo(px,py); x.quadraticCurveTo(px+Math.cos(a+.8)*l*.6,py+Math.sin(a+.8)*l*.6,px+Math.cos(a)*l,py+Math.sin(a)*l); x.stroke(); }
+   var g=x.createRadialGradient(W/2,H/2,W*.35,W/2,H/2,W*.95); g.addColorStop(0,"rgba(120,90,50,0)"); g.addColorStop(1,"rgba(120,90,50,.18)"); x.fillStyle=g; x.fillRect(0,0,W,H);
+   pxMotif(x,u,PLUM,{p:"#d9708a",y:"#e3b23c"},4*u,4*u,1); pxMotif(x,u,PLUM,{p:"#e597a8",y:"#e3b23c"},9.5*u,7*u,.8);
+ }},
+ {name:"夜明け", g:"#fbefd2", t:"#fbefd2", a:"#f6c35a", panel:"#f8f2e4", bg:function(x,u,W,H){
+   var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#141f45"); g.addColorStop(.5,"#2f3266"); g.addColorStop(.8,"#6e3f6a"); g.addColorStop(1,"#a8505c"); x.fillStyle=g; x.fillRect(0,0,W,H);
+   var R=rng(5); for(var i=0;i<46;i++){ var sx=R()*W, sy=R()*H*.45, s=(.25+R()*.4)*u; x.fillStyle="rgba(255,248,225,"+(.35+R()*.5)+")"; x.fillRect(sx,sy,s,s); }
+   var gl=x.createRadialGradient(50*u,H+8*u,4*u,50*u,H+8*u,46*u); gl.addColorStop(0,"rgba(255,200,110,.55)"); gl.addColorStop(1,"rgba(255,200,110,0)"); x.fillStyle=gl; x.fillRect(0,0,W,H);
+   x.strokeStyle="rgba(246,195,90,.85)"; x.lineWidth=.35*u; x.beginPath(); x.arc(50*u,H+6*u,13*u,Math.PI,0); x.stroke();
+ }},
+ {name:"松竹梅", g:"#2b2724", t:"#2b2724", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#f3f0e1"; x.fillRect(0,0,W,H);
+   x.strokeStyle="#3c6a37"; x.lineWidth=.5*u; x.strokeRect(2.6*u,2.6*u,W-5.2*u,H-5.2*u); x.lineWidth=.2*u; x.strokeRect(3.8*u,3.8*u,W-7.6*u,H-7.6*u);
+   pxMotif(x,u,["..mmm...","mmmmmmm.",".mlllm..","...c....","mmmcmmm.","mllclllm","...c....","...c...."],{m:"#3c6a37",l:"#78b05c",c:"#7a4a2b"},5*u,4.6*u,.95);
+   pxMotif(x,u,["l..l..","ll.l.l",".lll.l","..l.ll","..ll..","..l...","..l...","..l..."],{l:"#5f9a4a"},88*u,4.6*u,.95);
+   pxMotif(x,u,PLUM,{p:"#d9506a",y:"#e3b23c"},90*u,138*u,.9);
+ }},
+ {name:"青海波", g:"#213f72", t:"#2b2724", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#fbfaf5"; x.fillRect(0,0,W,H);
+   function band(y0,y1){ x.save(); x.beginPath(); x.rect(0,y0,W,y1-y0); x.clip(); x.fillStyle="#213f72"; x.fillRect(0,y0,W,y1-y0);
+     var r=4*u, row=0; for(var yy=y0-r; yy<y1+r; yy+=r*.5){ var off=(row%2)*r; for(var xx=-r; xx<W+r; xx+=r*2){ for(var k=4;k>=1;k--){ x.beginPath(); x.arc(xx+off,yy+r,r*k/4,Math.PI,0); x.closePath(); x.fillStyle=k%2?"#213f72":"#86b9de"; x.fill(); } } row++; }
+     x.restore(); }
+   band(0,8*u); band(H-5.5*u,H);
+   x.fillStyle="#c39432"; x.fillRect(0,8*u,W,.5*u); x.fillRect(0,H-6*u,W,.5*u);
+ }},
+ {name:"紅白", g:"#c8243b", t:"#2b2724", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#c8243b"; x.fillRect(0,0,W,H);
+   x.fillStyle="#fdf8ee"; x.fillRect(4.6*u,4.6*u,W-9.2*u,H-9.2*u);
+   x.strokeStyle="#c39432"; x.lineWidth=.35*u; x.strokeRect(5.8*u,5.8*u,W-11.6*u,H-11.6*u);
+   [[.7,.7],[95.3-3.2,.7],[.7,144.6],[95.3-3.2,144.6]].forEach(function(p){ pxMotif(x,u,PLUM,{p:"#fdf8ee",y:"#e9c86a"},p[0]*u,p[1]*u,.64); });
+   x.fillStyle="rgba(255,240,220,.35)"; for(var i=8;i<92;i+=6){ x.fillRect(i*u,1.9*u,1.2*u,.8*u); x.fillRect(i*u,H-2.7*u,1.2*u,.8*u); }
+ }},
+ {name:"ドット", g:"#2b2724", t:"#2b2724", a:"#c8243b", bg:function(x,u,W,H){
+   x.fillStyle="#fff7e6"; x.fillRect(0,0,W,H);
+   var cs=["#c8243b","#f4b41a","#3c6a37","#213f72","#e65a2e","#c39432"], s=2.5*u, n=0, i;
+   for(i=0;i*s<W;i++){ x.fillStyle=cs[n++%6]; x.fillRect(i*s,0,s,s); x.fillStyle=cs[(n+2)%6]; x.fillRect(i*s,H-s,s,s); }
+   for(i=1;i*s<H-s;i++){ x.fillStyle=cs[n++%6]; x.fillRect(0,i*s,s,s); x.fillStyle=cs[(n+3)%6]; x.fillRect(W-s,i*s,s,s); }
+   x.fillStyle="rgba(43,39,36,.07)"; for(var yy=6;yy<145;yy+=3) for(var xx=6;xx<95;xx+=3) x.fillRect(xx*u,yy*u,.35*u,.35*u);
+ }}
+];
+
+var DIG={"2":["111","001","111","100","111"],"0":["111","101","101","101","111"],"7":["111","001","001","010","010"]};
+function fitW(x,s,maxW,font,max){ var sz=max; x.font=font(sz); var w=x.measureText(s).width; if(w>maxW) sz=sz*maxW/w; return sz; }
+var ROT="ー－—―〜～…‥（）「」『』【】()[]-~=＝";
+var SMALL="ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
+function vText(x,s,cx,top,sz){
+  var cs=chars(s), step=sz*1.04;
+  x.textAlign="center"; x.textBaseline="middle";
+  cs.forEach(function(ch,i){ var cy=top+step*i+sz/2;
+    if(ROT.indexOf(ch)>=0){ x.save(); x.translate(cx,cy); x.rotate(Math.PI/2); x.fillText(ch,0,0); x.restore(); }
+    else if(ch==="、"||ch==="。"||ch==="，"||ch==="．"){ x.fillText(ch,cx+sz*.6,cy-sz*.55); }
+    else if(SMALL.indexOf(ch)>=0){ x.fillText(ch,cx+sz*.12,cy-sz*.12); }
+    else x.fillText(ch,cx,cy);
+  });
+}
+/* o: {ps:fn(i)->scale, ta:textAlpha} */
+function drawCard(x,W,d,o){
+  o=o||{}; var u=W/100, H=W*CH, th=THEMES[d.theme]||THEMES[0];
+  x.save(); x.clearRect(0,0,W,H); x.textBaseline="middle";
+  th.bg(x,u,W,H);
+  var parts=(GREET[d.greet]||GREET[0]).split("/"), joined=parts.reduce(function(a,b){ return a+(/[A-Za-z]$/.test(a)&&/^[A-Za-z]/.test(b)?" ":"")+b; },""), GF=function(s){return s+"px "+G_F;};
+  var ta=o.ta==null?1:o.ta, ax, ay, as;
+  var gDraw;
+  if(!d.vert){
+    var sz=fitW(x,joined,84*u,GF,12*u);
+    if(sz>=7.4*u||parts.length===1){ gDraw=function(){ x.font=GF(sz); x.textAlign="center"; x.fillText(joined,50*u,20.5*u); }; }
+    else { var s2=Math.min(8.4*u,19*u/(parts.length*1.18)); parts.forEach(function(p){ s2=Math.min(s2,fitW(x,p,84*u,GF,8.4*u)); }); var lh=s2*1.18, y0=20.5*u-(parts.length-1)*lh/2;
+      gDraw=function(){ x.font=GF(s2); x.textAlign="center"; parts.forEach(function(p,i){ x.fillText(p,50*u,y0+i*lh); }); }; }
+    as=64*u; ax=18*u; ay=32*u;
+  } else {
+    var cols=chars(joined).length<=8?[joined]:parts, n=cols.length, longest=0;
+    cols.forEach(function(c){ longest=Math.max(longest,chars(c).length); });
+    var vs=Math.min(10.5*u, 88*u/(longest*1.04), 26*u/(n*1.28)), colW=vs*1.28, gw=n*colW;
+    gDraw=function(){ x.font=GF(vs); cols.forEach(function(c,i){ vText(x,c,92*u-colW/2-i*colW,12*u,vs); }); };
+    as=Math.min(66*u,92*u-gw-4*u-7*u); ax=7*u+(92*u-gw-4*u-7*u-as)/2; ay=56*u-as/2;
+  }
+  // 絵
+  if(th.panel){ x.fillStyle=th.panel; x.fillRect(ax-1.6*u,ay-1.6*u,as+3.2*u,as+3.2*u); }
+  var cs=as/GW;
+  for(var i=0;i<GN;i++){ var c=d.px[i]; if(!c) continue; var s=o.ps?o.ps(i):1; if(s<=0) continue;
+    var cx=ax+(i%GW)*cs, cy=ay+Math.floor(i/GW)*cs; x.fillStyle=PAL[c];
+    if(s===1){ var X0=Math.floor(cx), Y0=Math.floor(cy); x.fillRect(X0,Y0,Math.ceil(cx+cs)-X0,Math.ceil(cy+cs)-Y0); }
+    else { var hs=cs*s/2; x.fillRect(cx+cs/2-hs,cy+cs/2-hs,hs*2,hs*2); } }
+  x.globalAlpha=ta;
+  x.fillStyle=th.g; gDraw();
+  // ひとこと
+  if(d.msg){ x.fillStyle=th.t; x.textAlign="center"; var ms=fitW(x,d.msg,84*u,function(s){return s+"px "+T_F;},5.6*u); x.font=ms+"px "+T_F; x.fillText(d.msg,50*u,106*u); }
+  // 2027
+  var ds=1.35*u, dx=8*u, dy=114.5*u;
+  x.fillStyle=th.a;
+  "2027".split("").forEach(function(ch,k){ DIG[ch].forEach(function(r,j){ for(var q=0;q<3;q++) if(r[q]==="1") x.fillRect(dx+(k*4+q)*ds,dy+j*ds,ds-.12*u,ds-.12*u); }); });
+  x.fillStyle=th.t; x.textAlign="left"; x.font=(3.5*u)+"px "+D_F; x.fillText("未年　元旦",8*u,127*u);
+  // はんこ
+  if(th.seal){ x.save(); x.translate(39*u,121.5*u); x.rotate(-.1); x.fillStyle="#c8312b"; x.fillRect(-6*u,-6*u,12*u,12*u);
+    x.fillStyle="#fdfbf5"; x.font=(8.6*u)+"px "+G_F; x.textAlign="center"; x.fillText("未",0,.4*u);
+    x.strokeStyle="#fdfbf5"; x.lineWidth=.35*u; x.strokeRect(-5*u,-5*u,10*u,10*u);
+    var R=rng(hash(d.from||"x")); x.fillStyle="#fdfbf5"; for(var e=0;e<14;e++) x.fillRect((R()*12-6)*u,(R()*12-6)*u,.35*u,.35*u);
+    x.restore(); }
+  // 宛名・差出人
+  x.textAlign="right";
+  if(d.to){ x.fillStyle=th.t; var tt=d.to+" さんへ", tsz=fitW(x,tt,44*u,function(s){return "700 "+s+"px "+M_F;},3.8*u); x.font="700 "+tsz+"px "+M_F; x.fillText(tt,92*u,118.5*u); }
+  if(d.from){ x.fillStyle=th.t; var ft=d.from+" より", fsz=fitW(x,ft,46*u,function(s){return s+"px "+T_F;},5.8*u); x.font=fsz+"px "+T_F; x.fillText(ft,92*u,130.5*u); }
+  x.restore();
+}
+function setupCv(cv,cssW){ var dpr=Math.min(3,window.devicePixelRatio||1), W=Math.round(cssW*dpr); cv.width=W; cv.height=Math.round(W*CH); cv.style.width=cssW+"px"; cv.style.height=Math.round(cssW*CH)+"px"; return W; }
+function drawPix(cv,px,size){ var x=cv.getContext("2d"); cv.width=size; cv.height=size; x.clearRect(0,0,size,size); var c=size/GW; for(var i=0;i<GN;i++){ if(px[i]){ x.fillStyle=PAL[px[i]]; x.fillRect(Math.floor((i%GW)*c),Math.floor(Math.floor(i/GW)*c),Math.ceil(c),Math.ceil(c)); } } }
+
+/* ---------- フォント ---------- */
+var fontSeen={};
+function needFonts(d){
+  if(!document.fonts||!document.fonts.load) return;
+  var txt=(GREET[d.greet]||"")+(d.msg||"")+(d.from||"")+(d.to||"")+"さんへより未年元旦";
+  if(fontSeen[txt]) return; fontSeen[txt]=1;
+  Promise.all(['20px "Yuji Syuku"','20px "Yomogi"','700 20px "Zen Maru Gothic"','20px "DotGothic16"'].map(function(f){ return document.fonts.load(f,txt).catch(function(){}); })).then(function(){ redrawAll(); });
+}
+function fontsWait(d){ return new Promise(function(res){ var done=false, fin=function(){ if(!done){ done=true; res(); } };
+  if(document.fonts&&document.fonts.load){ var txt=(GREET[d.greet]||"")+(d.msg||"")+(d.from||"")+(d.to||"")+"さんへより未年元旦の年賀状ドット使った色個"+(nmVal()||"");
+    Promise.all(['20px "Yuji Syuku"','20px "Yomogi"','700 20px "Zen Maru Gothic"','20px "DotGothic16"'].map(function(f){ return document.fonts.load(f,txt); })).then(fin,fin); }
+  else fin(); setTimeout(fin,1500); }); }
+
+/* ---------- 音 ---------- */
+var AC=null, muted=false;
+try{ muted=localStorage.getItem("dotnenga_mute")==="1"; }catch(e){}
+function ac(){ if(muted) return null; if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC.state==="suspended") AC.resume(); return AC; }
+function tone(f,dur,type,vol,when){ var a=ac(); if(!a) return; var t=a.currentTime+(when||0), os=a.createOscillator(), g=a.createGain();
+  os.type=type||"square"; os.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.025,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  os.connect(g); g.connect(a.destination); os.start(t); os.stop(t+dur+.03); }
+var PENTA=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5];
+var lastTick=0;
+function tick(c){ var n=performance.now(); if(n-lastTick<35) return; lastTick=n; tone(PENTA[c%8]*(c?1:.5),.06,"square",.018); }
+function chime(){ [0,4,7,12,16].forEach(function(s,i){ tone(523.3*Math.pow(2,s/12),.5,"triangle",.035,i*.09); }); }
+var ICON={
+ pen:["........##..",".......####.","......####..",".....####...","....####....","...####.....","..####......",".#.##.......",".##.........","###.........","............","............"],
+ eraser:["............","......####..",".....######.","....######..","...######...","..#..###....",".#....#.....","#....#......",".#..#.......","..##........","............","############"],
+ fill:["....#.......","...#.#......","..#...#.....",".#.....#....","#########...",".#######.#..","..#####..##.","...###...##.","....#....##.","............","............","............"],
+ pick:["........###.",".......#####","......######",".....#####..","......###...",".....#.##...","....#..#....","...#..#.....","..#..#......",".#.##.......",".##.........","#..........."],
+ sym:[".....##.....","#....##....#","##...##...##","###..##..###","####.##.####","###..##..###","##...##...##","#....##....#",".....##.....",".....##.....",".....##.....","............"],
+ size:["............","............","..########..","..########..","..########..","..########..","..########..","..########..","..########..","..########..","............","............"],
+ undo:["............","...#........","..##........",".#########..","..##......#.","...#.......#","...........#","...........#","..........#.","...#######..","............","............"],
+ redo:["............","........#...","........##..","..#########.",".#......##..","#.......#...","#...........","#...........",".#..........","..#######...","............","............"],
+ tpl:["############","#..........#","#.##.......#","#.##...#...#","#......###.#","#.....#####","#....######","#...########","#..#########","############","............","............"],
+ left:["............","....#.......","...##.......","..#########.",".##########.","..#########.","...##.......","....#.......","............","............","............","............"],
+ right:["............",".......#....",".......##...",".#########..",".##########.",".#########..",".......##...",".......#....","............","............","............","............"],
+ trash:["....####....","############","............",".##########.",".#.#.##.#.#.",".#.#.##.#.#.",".#.#.##.#.#.",".#.#.##.#.#.",".#.#.##.#.#.",".##########.","............","............"],
+ send:["...........#",".........###","......######","...########.","############","......####..","......###...","......##....","......#.....","............","............","............"],
+ snd:["............","....#.......","...##...#...","#####....#..","#####.#..#..","#####.#..#..","#####....#..","...##...#...","....#.......","............","............","............"],
+ mut:["............","....#.......","...##.......","#####.#...#.","#####..#.#..","#####...#...","#####..#.#..","...##.#...#.","....#.......","............","............","............"]
+};
+function icPath(n){ var b=ICON[n], d=""; if(!b) return ""; b.forEach(function(r,y){ for(var x=0;x<12;x++) if(r[x]==="#") d+="M"+x+" "+y+"h1v1h-1z"; }); return '<path d="'+d+'"/>'; }
+document.querySelectorAll("[data-ic]").forEach(function(s){ s.innerHTML=icPath(s.getAttribute("data-ic")); });
+function setMuteIc(){ $("muteIc").innerHTML=icPath(muted?"mut":"snd"); $("mute").setAttribute("aria-pressed",muted?"true":"false"); }
+setMuteIc();
+$("mute").addEventListener("click",function(){ muted=!muted; try{ localStorage.setItem("dotnenga_mute",muted?"1":"0"); }catch(e){} setMuteIc(); if(!muted) tone(784,.1,"square",.03); toast(muted?"音を消しました":"音を出します"); });
+
+/* ---------- 状態 ---------- */
+var S={px:new Uint8Array(GN),theme:0,greet:1,vert:0,reply:0,from:"",to:"",msg:""};
+var GOT=null, GOTCODE="", CUR=null, CURCODE="", MINEVIEW=false;
+var tool="pen", color=5, big=false, sym=false, under=null, underOn=true, underName="";
+var undoS=[], redoS=[];
+function dayNow(){ return Math.max(0,Math.min(4095,Math.floor((Date.now()-DAY0)/864e5))); }
+function dayStr(n){ var d=new Date(DAY0+n*864e5); return d.getUTCFullYear()+"."+("0"+(d.getUTCMonth()+1)).slice(-2)+"."+("0"+d.getUTCDate()).slice(-2); }
+function cardData(){ return {px:S.px,theme:S.theme,greet:S.greet,vert:S.vert,reply:S.reply,day:dayNow(),from:S.from,to:S.to,msg:S.msg}; }
+function noOf(code){ return ("000"+(hash(code)%10000)).slice(-4); }
+function nmVal(){ var e=$("nm"); return e?cleanText(e.value,10).trim():""; }
+function greetText(d){ return (GREET[d.greet]||GREET[0]).replace(/\//g,""); }
+
+/* ---------- 画面 ---------- */
+var curScr="s-top";
+function show(id){ ["s-top","s-edit","s-open","s-view","s-sent"].forEach(function(s){ $(s).hidden=(s!==id); }); curScr=id; window.scrollTo(0,0); if(id==="s-edit") layoutBoard(); if(id==="s-top") heroStart(); else heroStop(); }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove("show"); },2200); }
+function copy(text,msg){
+  var ok=function(){ toast(msg||"コピーしました"); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok,function(){ fallback(text,ok); }); else fallback(text,ok);
+}
+function fallback(text,ok){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
+
+/* ---------- トップのアニメ ---------- */
+var heroT=0, heroRaf=0, heroIdx=0, heroStartT=0;
+var HERO_SAMPLES=[{t:0,g:1,th:0,m:"今年もいっぱい遊ぼう"},{t:4,g:0,th:3,m:"",v:1},{t:9,g:3,th:6,m:"めえ"},{t:5,g:14,th:5,m:"",v:1},{t:2,g:16,th:7,m:"いい一年に！"},{t:7,g:10,th:2,m:"",v:1},{t:3,g:11,th:4,m:"福がきますように"}];
+function heroCard(k){ var h=HERO_SAMPLES[k%HERO_SAMPLES.length]; return {px:TPX[h.t],theme:h.th,greet:h.g,vert:h.v||0,from:"",to:"",msg:h.m,day:0}; }
+function revealOrder(px,seed){ var R=rng(seed), idx=[], key={}; for(var i=0;i<GN;i++) if(px[i]){ idx.push(i); var xx=i%GW-11.5, yy=Math.floor(i/GW)-11.5; key[i]=Math.sqrt(xx*xx+yy*yy)+R()*5; } idx.sort(function(a,b){ return key[a]-key[b]; }); var pos={}; idx.forEach(function(v,k){ pos[v]=k; }); return {n:idx.length,pos:pos}; }
+function easeBack(t){ var c=1.9; t=t-1; return 1+(c+1)*t*t*t+c*t*t; }
+function heroFrame(){
+  var cv=$("hero"), x=cv.getContext("2d"), d=heroCard(heroIdx), W=cv.width, now=performance.now(), el=now-heroStartT;
+  needFonts(d);
+  if(RM){ drawCard(x,W,d); return; }
+  if(!heroFrame.ord||heroFrame.k!==heroIdx){ heroFrame.ord=revealOrder(d.px,heroIdx+3); heroFrame.k=heroIdx; }
+  var ord=heroFrame.ord, dur=1500;
+  drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/220; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/500))});
+  if(el>4600){ heroIdx++; heroStartT=now; }
+  heroRaf=requestAnimationFrame(heroFrame);
+}
+function heroStart(){ heroStop(); heroStartT=performance.now(); heroRaf=requestAnimationFrame(heroFrame); }
+function heroStop(){ if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+(function(){ var g=$("gal"); TPX.slice(0,14).forEach(function(px,k){ if(k>=14) return; var c=document.createElement("canvas"); drawPix(c,px,48); c.title=TPL[k].name; g.appendChild(c); }); })();
+
+/* ---------- キャンバス（ドット絵） ---------- */
+var bd=$("board"), bx=bd.getContext("2d"), cell=14, bdW=336;
+function layoutBoard(){
+  var avail=Math.min(document.querySelector(".wrap").clientWidth-32-6, 432);
+  cell=Math.max(10,Math.floor(avail/GW)); bdW=cell*GW;
+  var dpr=Math.min(3,window.devicePixelRatio||1);
+  bd.width=Math.round(bdW*dpr); bd.height=Math.round(bdW*dpr); bd.style.width=bdW+"px"; bd.style.height=bdW+"px";
+  bx.setTransform(dpr,0,0,dpr,0,0); drawBoard();
+}
+function drawBoard(){
+  var x=bx, c=cell, i;
+  x.clearRect(0,0,bdW,bdW);
+  for(i=0;i<GN;i++){ var gx=i%GW, gy=Math.floor(i/GW); x.fillStyle=((gx+gy)&1)?"#fbf6ea":"#fffdf7"; x.fillRect(gx*c,gy*c,c,c); }
+  if(under&&underOn){ x.globalAlpha=.32; for(i=0;i<GN;i++){ if(under[i]&&!S.px[i]){ x.fillStyle=PAL[under[i]]; x.fillRect((i%GW)*c,Math.floor(i/GW)*c,c,c); } } x.globalAlpha=1; }
+  for(i=0;i<GN;i++){ if(S.px[i]){ x.fillStyle=PAL[S.px[i]]; x.fillRect((i%GW)*c,Math.floor(i/GW)*c,c,c); } }
+  x.fillStyle="rgba(43,39,36,.10)";
+  for(i=1;i<GW;i++){ x.fillRect(i*c,0,1,bdW); x.fillRect(0,i*c,bdW,1); }
+  x.fillStyle="rgba(43,39,36,.22)";
+  for(i=6;i<GW;i+=6){ x.fillRect(i*c,0,1,bdW); x.fillRect(0,i*c,bdW,1); }
+  if(sym){ x.fillStyle="#d9442b"; for(var y=0;y<bdW;y+=8) x.fillRect(bdW/2-1,y,2,4); }
+  var n=0; for(i=0;i<GN;i++) if(S.px[i]) n++;
+  $("dotCount").textContent=n+"ドット";
+}
+var paletteBox=$("pal");
+PAL.forEach(function(p,k){ if(!k) return; var b=document.createElement("button"); b.className="sw"+(k===color?" on":""); b.style.background=p; b.setAttribute("aria-label",PALN[k]); b.setAttribute("data-c",k); paletteBox.appendChild(b); });
+paletteBox.addEventListener("click",function(e){ var b=e.target.closest(".sw"); if(!b) return; setColor(+b.getAttribute("data-c")); if(tool==="eraser"||tool==="pick") setTool("pen"); tone(PENTA[color%8],.07,"square",.02); });
+function setColor(c){ color=c; paletteBox.querySelectorAll(".sw").forEach(function(b){ b.classList.toggle("on",+b.getAttribute("data-c")===c); }); $("curName").textContent=PALN[c]; }
+var prevTool="pen";
+function setTool(t){ if(t==="pick"&&tool!=="pick") prevTool=tool; tool=t; document.querySelectorAll("#tools1 [data-tool]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-tool")===t); }); }
+document.querySelectorAll("#tools1 [data-tool]").forEach(function(b){ b.addEventListener("click",function(){ setTool(b.getAttribute("data-tool")); }); });
+$("symBtn").addEventListener("click",function(){ sym=!sym; this.classList.toggle("on",sym); drawBoard(); toast(sym?"左右対称：オン（左右に同時に打てます）":"左右対称：オフ"); });
+$("sizeBtn").addEventListener("click",function(){ big=!big; this.classList.toggle("on",big); toast(big?"太ペン：2×2マス":"ふつうのペン：1マス"); });
+
+function snap(){ return new Uint8Array(S.px); }
+function pushUndo(before){ undoS.push(before); if(undoS.length>100) undoS.shift(); redoS=[]; updUndo(); changed(); }
+function updUndo(){ $("undoBtn").disabled=!undoS.length; $("redoBtn").disabled=!redoS.length; }
+function doUndo(){ if(!undoS.length) return; redoS.push(snap()); S.px=undoS.pop(); updUndo(); drawBoard(); changed(); tone(392,.07,"square",.02); }
+function doRedo(){ if(!redoS.length) return; undoS.push(snap()); S.px=redoS.pop(); updUndo(); drawBoard(); changed(); tone(587,.07,"square",.02); }
+$("undoBtn").addEventListener("click",doUndo); $("redoBtn").addEventListener("click",doRedo);
+document.addEventListener("keydown",function(e){ if(curScr!=="s-edit"||/INPUT|TEXTAREA/.test((e.target||{}).tagName||"")) return; var k=(e.key||"").toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==="z"){ e.preventDefault(); if(e.shiftKey) doRedo(); else doUndo(); } else if((e.ctrlKey||e.metaKey)&&k==="y"){ e.preventDefault(); doRedo(); } });
+
+function setPx(gx,gy,c){ if(gx<0||gy<0||gx>=GW||gy>=GW) return false; var i=gy*GW+gx; if(S.px[i]===c) return false; S.px[i]=c; return true; }
+function paintAt(gx,gy,c){
+  var pts=[[gx,gy]], ch=false; if(big) pts.push([gx+1,gy],[gx,gy+1],[gx+1,gy+1]);
+  if(sym) pts=pts.concat(pts.map(function(p){ return [GW-1-p[0],p[1]]; }));
+  pts.forEach(function(p){ if(setPx(p[0],p[1],c)) ch=true; }); return ch;
+}
+function flood(gx,gy,c){
+  var t=S.px[gy*GW+gx]; if(t===c) return false; var st=[gy*GW+gx], seen=new Uint8Array(GN);
+  while(st.length){ var i=st.pop(); if(seen[i]||S.px[i]!==t) continue; seen[i]=1; S.px[i]=c; var x=i%GW, y=(i-x)/GW;
+    if(x>0) st.push(i-1); if(x<GW-1) st.push(i+1); if(y>0) st.push(i-GW); if(y<GW-1) st.push(i+GW); }
+  return true;
+}
+function cellOf(e){ var r=bd.getBoundingClientRect(); var gx=Math.floor((e.clientX-r.left)/r.width*GW), gy=Math.floor((e.clientY-r.top)/r.height*GW); return [Math.max(0,Math.min(GW-1,gx)),Math.max(0,Math.min(GW-1,gy))]; }
+function pick(gx,gy){ var i=gy*GW+gx, c=S.px[i]||(under&&underOn?under[i]:0); return c; }
+var stroke=null, ptrs={}, ptrN=0;
+function lineCells(x0,y0,x1,y1,f){ var dx=Math.abs(x1-x0), dy=-Math.abs(y1-y0), sx=x0<x1?1:-1, sy=y0<y1?1:-1, e=dx+dy; for(;;){ f(x0,y0); if(x0===x1&&y0===y1) break; var e2=2*e; if(e2>=dy){ e+=dy; x0+=sx; } if(e2<=dx){ e+=dx; y0+=sy; } } }
+function strokeTo(gx,gy){
+  if(!stroke) return;
+  if(stroke.pick){ var c=pick(gx,gy); stroke.c=c; if(c) setColor(c); return; }
+  var c2=tool==="eraser"?0:color, any=false;
+  lineCells(stroke.lx,stroke.ly,gx,gy,function(a,b){ if(paintAt(a,b,c2)) any=true; });
+  stroke.lx=gx; stroke.ly=gy;
+  if(any){ stroke.ch=true; drawBoard(); tick(c2); }
+}
+bd.addEventListener("pointerdown",function(e){
+  e.preventDefault(); ac();
+  if(!ptrs[e.pointerId]){ ptrs[e.pointerId]=1; ptrN++; }
+  if(ptrN>1){ if(stroke&&stroke.before&&stroke.ch){ S.px=stroke.before; drawBoard(); } stroke=null; return; }
+  try{ bd.setPointerCapture(e.pointerId); }catch(er){}
+  var p=cellOf(e);
+  if(tool==="fill"){ var b=snap(), ch=flood(p[0],p[1],color); if(sym){ var mx=GW-1-p[0]; if(S.px[p[1]*GW+mx]!==color&&flood(mx,p[1],color)) ch=true; } if(ch){ pushUndo(b); drawBoard(); tone(659,.09,"triangle",.03); tone(988,.12,"triangle",.025,.06); } return; }
+  if(tool==="pick"){ stroke={pick:true,c:0}; strokeTo(p[0],p[1]); return; }
+  stroke={before:snap(),lx:p[0],ly:p[1],ch:false};
+  var c2=tool==="eraser"?0:color; if(paintAt(p[0],p[1],c2)){ stroke.ch=true; drawBoard(); tick(c2); }
+});
+bd.addEventListener("pointermove",function(e){ if(!stroke||ptrN>1) return; e.preventDefault(); var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e]; (evs.length?evs:[e]).forEach(function(ev){ var p=cellOf(ev); strokeTo(p[0],p[1]); }); });
+function endPtr(e){
+  if(ptrs[e.pointerId]){ delete ptrs[e.pointerId]; ptrN=Math.max(0,ptrN-1); }
+  if(!stroke) return;
+  if(stroke.pick){ var c=stroke.c; stroke=null; if(c){ setColor(c); setTool(prevTool==="eraser"?"pen":prevTool); toast(PALN[c]+"をえらびました"); } else { setTool("eraser"); toast("なにもないマス：けしゴムにしました"); } return; }
+  if(stroke.ch) pushUndo(stroke.before);
+  stroke=null;
+}
+bd.addEventListener("pointerup",endPtr); bd.addEventListener("pointercancel",endPtr); bd.addEventListener("lostpointercapture",function(e){ if(ptrs[e.pointerId]) endPtr(e); });
+["touchstart","touchmove","gesturestart","gesturechange"].forEach(function(t){ bd.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+bd.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+
+function shift(dx){ var b=snap(), n=new Uint8Array(GN); for(var y=0;y<GW;y++) for(var x=0;x<GW;x++){ var sx=x-dx; if(sx>=0&&sx<GW) n[y*GW+x]=S.px[y*GW+sx]; } var same=true; for(var i=0;i<GN;i++) if(n[i]!==S.px[i]){ same=false; break; } if(same) return; S.px=n; pushUndo(b); drawBoard(); }
+$("shiftL").addEventListener("click",function(){ shift(-1); }); $("shiftR").addEventListener("click",function(){ shift(1); });
+$("clearBtn").addEventListener("click",function(){ var any=false; for(var i=0;i<GN;i++) if(S.px[i]){ any=true; break; } if(!any) return; if(!confirm("絵をぜんぶ消しますか？（もどすで戻せます）")) return; var b=snap(); S.px=new Uint8Array(GN); pushUndo(b); drawBoard(); });
+
+/* 下絵 */
+var tplSel=-1, tplItems=[];
+function openTpl(){
+  var box=$("tpls"); box.innerHTML=""; tplItems=TPL.map(function(t,k){ return {name:t.name,px:TPX[k]}; });
+  if(GOT) tplItems.unshift({name:(GOT.from?GOT.from+"さんの絵":"届いた絵"),px:GOT.px});
+  tplItems.forEach(function(t,k){ var b=document.createElement("button"); b.type="button"; var c=document.createElement("canvas"); drawPix(c,t.px,72); b.appendChild(c); b.appendChild(document.createTextNode(t.name)); b.setAttribute("data-k",k); box.appendChild(b); });
+  tplSel=-1; $("tplTrace").disabled=$("tplUse").disabled=true; $("sheet").hidden=false;
+}
+$("tpls").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; tplSel=+b.getAttribute("data-k"); this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); $("tplTrace").disabled=$("tplUse").disabled=false; tone(659,.06,"square",.02); });
+$("tplBtn").addEventListener("click",openTpl);
+$("tplClose").addEventListener("click",function(){ $("sheet").hidden=true; });
+$("sheet").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
+function setUnder(px,name){ under=px?new Uint8Array(px):null; underOn=true; underName=name||""; $("ulBar").hidden=!under; $("ulName").textContent="下絵："+underName; $("ulToggle").textContent="かくす"; drawBoard(); }
+$("tplTrace").addEventListener("click",function(){ if(tplSel<0) return; var t=tplItems[tplSel]; setUnder(t.px,t.name); $("sheet").hidden=true; toast("「"+t.name+"」を薄く出しました。上からなぞってね"); });
+function usePx(px){ var b=snap(); S.px=new Uint8Array(px); pushUndo(b); drawBoard(); }
+$("tplUse").addEventListener("click",function(){ if(tplSel<0) return; var t=tplItems[tplSel]; usePx(t.px); $("sheet").hidden=true; toast("「"+t.name+"」を置きました。好きに描きかえてね"); chime(); });
+$("ulToggle").addEventListener("click",function(){ underOn=!underOn; this.textContent=underOn?"かくす":"見せる"; drawBoard(); });
+$("ulUse").addEventListener("click",function(){ if(!under) return; var b=snap(), ch=false; for(var i=0;i<GN;i++) if(!S.px[i]&&under[i]){ S.px[i]=under[i]; ch=true; } if(ch) pushUndo(b); setUnder(null); toast("下絵をキャンバスに置きました"); });
+$("ulDel").addEventListener("click",function(){ setUnder(null); });
+
+/* 文字・デザイン */
+var gbox=$("greets");
+GREET.forEach(function(g,k){ var b=document.createElement("button"); b.type="button"; b.textContent=g.replace(/\//g," "); b.setAttribute("data-g",k); gbox.appendChild(b); });
+gbox.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.greet=+b.getAttribute("data-g"); syncForm(); changed(); tone(784,.06,"square",.02); });
+$("vertSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.vert=+b.getAttribute("data-v"); syncForm(); changed(); });
+function bindText(id,key,max,cnt){ var el=$(id); el.addEventListener("input",function(){ var v=cleanText(el.value,max); if(v!==el.value) el.value=v; S[key]=v.trim(); if(cnt) $(cnt).textContent=chars(v).length+"/"+max; if(key==="from"){ try{ localStorage.setItem("lp_nm",S.from); }catch(e){} } changed(); }); }
+bindText("msgIn","msg",20,"msgCnt"); bindText("fromIn","from",10); bindText("toIn","to",10);
+var thBox=$("themes"), thCvs=[];
+THEMES.forEach(function(t,k){ var b=document.createElement("button"); b.type="button"; b.setAttribute("data-t",k); var c=document.createElement("canvas"); b.appendChild(c); b.appendChild(document.createTextNode(t.name)); thBox.appendChild(b); thCvs.push(c); });
+thBox.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.theme=+b.getAttribute("data-t"); syncForm(); changed(); tone(880,.08,"triangle",.03); });
+function syncForm(){
+  gbox.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",+b.getAttribute("data-g")===S.greet); });
+  $("vertSeg").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",+b.getAttribute("data-v")===S.vert); });
+  thBox.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",+b.getAttribute("data-t")===S.theme); });
+  $("msgIn").value=S.msg; $("fromIn").value=S.from; $("toIn").value=S.to; $("msgCnt").textContent=chars(S.msg).length+"/20";
+}
+var tab="draw", pvRaf=0;
+function setTab(t){ tab=t; document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-tab")===t); });
+  $("p-draw").hidden=t!=="draw"; $("p-text").hidden=t!=="text"; $("p-design").hidden=t!=="design";
+  $("nextBtn").textContent=t==="draw"?"次へ：文字":(t==="text"?"次へ：デザイン":"もどる：絵");
+  if(t==="draw") layoutBoard(); else renderPv(); }
+document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click",function(){ setTab(b.getAttribute("data-tab")); window.scrollTo(0,0); }); });
+$("nextBtn").addEventListener("click",function(){ setTab(tab==="draw"?"text":(tab==="text"?"design":"draw")); window.scrollTo(0,0); });
+function renderPv(){
+  if(curScr!=="s-edit") return; var d=cardData(); needFonts(d);
+  if(tab==="text"||tab==="design"){ var cv=tab==="text"?$("pvT"):$("pvD"), w=Math.min(250,Math.round(window.innerWidth*.64)), W=setupCv(cv,w); drawCard(cv.getContext("2d"),W,d); }
+  if(tab==="design"){ thCvs.forEach(function(c,k){ var w=c.parentNode.clientWidth||80, W=setupCv(c,Math.max(40,w-4)); c.style.width="100%"; c.style.height="auto"; var dd=Object.assign({},d,{theme:k}); drawCard(c.getContext("2d"),W,dd); }); }
+}
+var draftT=0;
+function changed(){ if(pvRaf) cancelAnimationFrame(pvRaf); pvRaf=requestAnimationFrame(function(){ pvRaf=0; renderPv(); }); clearTimeout(draftT); draftT=setTimeout(saveDraft,400); }
+function saveDraft(){ try{ localStorage.setItem("dotnenga_draft",JSON.stringify({c:encodeCard(cardData()),t:Date.now(),r:S.reply?GOTCODE:""})); }catch(e){} }
+function loadDraft(){ try{ var j=JSON.parse(localStorage.getItem("dotnenga_draft")||"null"); if(j&&j.c){ var d=decodeCard(j.c); if(d){ var n=0; for(var i=0;i<GN;i++) if(d.px[i]) n++; d._n=n; d._r=j.r||""; return d; } } }catch(e){} return null; }
+
+/* 編集をはじめる */
+function startEdit(d,opts){
+  opts=opts||{};
+  S.px=d?new Uint8Array(d.px):new Uint8Array(GN); S.theme=d?Math.min(d.theme,THEMES.length-1):0; S.greet=d?Math.min(d.greet,GREET.length-1):1; S.vert=d?d.vert:0;
+  S.msg=d?d.msg:""; S.to=d?d.to:""; S.reply=d?d.reply:0;
+  var nm=""; try{ nm=localStorage.getItem("lp_nm")||""; }catch(e){} S.from=d&&d.from?d.from:cleanText(nm,10);
+  if(opts.reply&&GOT){ S.reply=1; S.to=cleanText(GOT.from,10); S.greet=3; S.theme=Math.min(GOT.theme,THEMES.length-1); }
+  if(!S.reply) $("replyBar").hidden=true;
+  else { $("replyBar").hidden=false; $("replyBar").innerHTML="<b>"+esc(GOT&&GOT.from?GOT.from+"さん":"届いた年賀状")+"</b>への返事を書いています。下絵に相手の絵も使えます。"; }
+  undoS=[]; redoS=[]; updUndo(); setUnder(null); setTool("pen"); syncForm();
+  show("s-edit"); setTab("draw"); changed();
+}
+$("startNew").addEventListener("click",function(){ ac(); var dr=loadDraft(); if(dr&&dr._n>0&&!confirm("かきかけの年賀状があります。消して新しく始めますか？\n（キャンセルで、つづきから）")){ resumeDraft(dr); return; } GOT=GOT&&VSD?GOT:null; startEdit(null); });
+function resumeDraft(dr){ if(dr._r){ var g=decodeCard(dr._r); if(g){ GOT=g; GOTCODE=dr._r; } } startEdit(dr); }
+function draftUI(){ var dr=loadDraft(), s=$("draftSlot"); if(!dr||dr._n===0){ s.innerHTML=""; return; } s.innerHTML='<div class="draftbar"><span>かきかけの年賀状（'+dr._n+'ドット）</span><button type="button" id="resume">つづきから</button></div>'; $("resume").addEventListener("click",function(){ ac(); resumeDraft(loadDraft()); }); }
+
+/* 送る */
+$("sendBtn").addEventListener("click",function(){
+  var n=0; for(var i=0;i<GN;i++) if(S.px[i]) n++;
+  if(n<3){ setTab("draw"); toast("絵を描いてから送ろう（下絵を使ってもOK）"); return; }
+  if(!S.from&&tab!=="text"&&!sendBtnWarned){ sendBtnWarned=true; setTab("text"); toast("差出人のあだ名を入れると、だれからか伝わります（空でも送れます）"); setTimeout(function(){ $("fromIn").focus(); },300); return; }
+  var d=cardData(), code=encodeCard(d); CUR=decodeCard(code); CURCODE=code;
+  hsAdd("made",code,CUR); try{ localStorage.removeItem("dotnenga_draft"); }catch(e){}
+  openSent(); chime();
+});
+var sendBtnWarned=false;
+function vsUrl(code){ return SITE+"?vs="+code; }
+function kUrl(code){ return SITE+"?k="+code; }
+function rLine(d){ var m=d.msg||greetText(d); return ("ドット年賀状を作りました。ひとこと："+m).replace(/[\r\n]/g," ").slice(0,90); }
+function openSent(){
+  var d=CUR, code=CURCODE, url=vsUrl(code);
+  show("s-sent");
+  var W=setupCv($("sentCv"),Math.min(340,Math.round(window.innerWidth*.86))); needFonts(d); animateCard($("sentCv"),W,d,{fast:1});
+  $("sentMeta").textContent="No."+noOf(code)+" ・ "+dayStr(d.day)+(d.to?" ・ "+d.to+"さんへ":"");
+  $("sentSub").textContent=d.reply?"返事のリンクを送ると、相手の画面で封筒がひらきます":"リンクを送ると、相手の画面で封筒がひらきます";
+  $("urlOut").value=url; $("urlLen").textContent="（リンクの長さ "+url.length+"文字）";
+  var txt=d.reply?((d.to?d.to+"さん、":"")+"年賀状の返事をドット絵で書きました。開けてみてね"):"ドット絵で年賀状を作りました。開けてみて！ あなたも返事を書いてくれる？";
+  $("sx").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent(TAG+",年賀状2027");
+  $("sl").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent((d.from?d.from+"から":"")+"年賀状が届いています。タップしてひらいてね（返事も書けます）");
+  var am="https://atsumaru-7sn.pages.dev/?lpshare=1&t="+encodeURIComponent("ドット年賀状")+"&r="+encodeURIComponent(rLine(d))+"&u="+encodeURIComponent(url)+"&c="+encodeURIComponent("#c8243b");
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace("https://atsumaru-7sn.pages.dev/?lpshare=1","https://tsunagaru-578.pages.dev/?share=1");
+  try{ var n0=localStorage.getItem("lp_nm"); $("nm").value=n0||d.from||""; }catch(e){ $("nm").value=d.from||""; }
+  $("cmp").innerHTML=""; if(d.reply&&GOT) renderCmp(GOT,d);
+  try{ history.replaceState(null,"","?k="+code+"&m=1"); }catch(e){}
+  document.title="年賀状ができました ｜ ドット年賀状";
+}
+$("copyBtn").addEventListener("click",function(){ copy(vsUrl(CURCODE),"リンクをコピーしました。LINEやメールに貼って送ってね"); });
+$("shareBtn").addEventListener("click",function(){ var u=vsUrl(CURCODE), t=(CUR.from?CUR.from+"から":"")+"年賀状が届いています。タップしてひらいてね"; if(navigator.share) navigator.share({title:"ドット年賀状",text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
+$("viewOnly").addEventListener("click",function(){ copy(kUrl(CURCODE),"見るだけのリンクをコピーしました"); });
+$("inviteBtn").addEventListener("click",function(){ var t="24×24のドット絵で年賀状を作れるよ。あなたも1枚作って送ってみない？"; if(navigator.share) navigator.share({title:"ドット年賀状",text:t,url:SITE}).catch(function(){}); else copy(t+" "+SITE); });
+$("againBtn").addEventListener("click",function(){ GOT=null; GOTCODE=""; startEdit(null); });
+$("fixBtn").addEventListener("click",function(){ startEdit(CUR); });
+
+/* ふたりの年賀状 */
+function colorsOf(px){ var cnt={}; for(var i=0;i<GN;i++) if(px[i]) cnt[px[i]]=(cnt[px[i]]||0)+1; return cnt; }
+function renderCmp(a,b){
+  var ca=colorsOf(a.px), cb=colorsOf(b.px), ka=Object.keys(ca), kb=Object.keys(cb), na=0, nb=0, k;
+  for(k in ca) na+=ca[k]; for(k in cb) nb+=cb[k];
+  var com=ka.filter(function(c){ return cb[c]; }), an=a.from?esc(a.from)+"さん":"友だち";
+  var say;
+  if(com.length>=4) say="おそろいの色が"+com.length+"つ。好きな色が似ているふたり";
+  else if(a.theme===b.theme) say="はがきのデザインがおそろい。今年も気が合いそう";
+  else if(com.length>=1) say="「"+PALN[com[0]]+"」がおそろい。来年もこの色で";
+  else say="使った色がまるでちがう。ならべると、にぎやかな二枚";
+  var chip=function(list){ return '<span class="chips">'+list.slice(0,8).map(function(c){ return '<i style="background:'+PAL[c]+'"></i>'; }).join("")+'</span>'; };
+  $("cmp").innerHTML='<div class="panel cmp"><h3>ふたりの年賀状</h3><div class="two"><div><canvas id="cmpA"></canvas>'+an+'から</div><div><canvas id="cmpB"></canvas>あなたの返事</div></div>'+
+   '<ul><li><span>ドットの数</span><span>'+an+' '+na+' ／ あなた '+nb+'</span></li><li><span>使った色</span><span>'+ka.length+'色 ／ '+kb.length+'色</span></li><li><span>おそろいの色</span><span>'+(com.length?chip(com)+' '+com.length+'色':'なし')+'</span></li></ul>'+
+   '<p class="say">'+esc(say)+'</p></div>';
+  [["cmpA",a],["cmpB",b]].forEach(function(p){ var c=$(p[0]), W=setupCv(c,150); c.style.width="100%"; c.style.height="auto"; drawCard(c.getContext("2d"),W,p[1]); });
+}
+
+/* ---------- 届いた年賀状 ---------- */
+var animRaf=0;
+function animateCard(cv,W,d,opt){
+  opt=opt||{}; if(animRaf) cancelAnimationFrame(animRaf);
+  var x=cv.getContext("2d");
+  if(RM){ drawCard(x,W,d); return; }
+  var ord=revealOrder(d.px,hash(d.from+d.msg)), dur=opt.fast?700:Math.min(2400,600+ord.n*5), t0=performance.now(), lastN=-1;
+  (function fr(){ var el=performance.now()-t0;
+    drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/200; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/500))});
+    if(!opt.fast){ var shown=Math.floor(Math.min(1,el/dur)*ord.n); if(shown>lastN+6){ lastN=shown; tone(PENTA[(shown/6|0)%8],.05,"square",.012); } }
+    if(el<dur+700) animRaf=requestAnimationFrame(fr); else { animRaf=0; drawCard(x,W,d); if(opt.done) opt.done(); } })();
+}
+function openEnvelope(){
+  var d=GOT; show("s-open");
+  $("openMsg").innerHTML=(d.from?"<b>"+esc(d.from)+"</b> さんから<br>":"")+"年賀状が届いています";
+  var et=d.to?d.to+" さんへ":"あなたへ"; $("envTo").textContent=et; $("envTo").style.fontSize=Math.min(22,Math.floor(128/(chars(et).length*1.08)))+"px"; $("envFrom").textContent=d.from?d.from+" より":"";
+  var env=$("env"); env.classList.remove("opening"); env.disabled=false;
+  document.title=(d.from?d.from+"さんから":"")+"年賀状が届きました ｜ ドット年賀状";
+}
+$("env").addEventListener("click",function(){
+  var env=this; if(env.classList.contains("opening")) return; env.classList.add("opening"); ac();
+  tone(330,.12,"triangle",.04); tone(494,.14,"triangle",.035,.12);
+  setTimeout(function(){ openView(GOT,GOTCODE,false); chime(); },RM?50:1250);
+});
+function openView(d,code,mine){
+  show("s-view"); MINEVIEW=!!mine;
+  var who=d.from?"<b>"+esc(d.from)+"</b>さん":"だれか";
+  $("arrive").innerHTML=mine?"あなたが作った年賀状です。":who+"から年賀状が届きました。返事を書く？";
+  $("replyBtn").hidden=!!mine; $("viewEdit").hidden=!mine;
+  $("viewMeta").textContent="No."+noOf(code)+" ・ "+dayStr(d.day)+"に作られた年賀状";
+  var W=setupCv($("viewCv"),Math.min(340,Math.round(window.innerWidth*.86))); needFonts(d); animateCard($("viewCv"),W,d);
+  if(!mine) hsAdd("got",code,d);
+  try{ var _n=localStorage.getItem("lp_nm"); if(_n&&!$("nm").value) $("nm").value=_n; }catch(e){}
+}
+$("replyBtn").addEventListener("click",function(){ ac(); startEdit(null,{reply:true}); });
+$("replayBtn").addEventListener("click",function(){ if(MINEVIEW){ openView(CUR,CURCODE,true); } else openEnvelope(); });
+$("viewMake").addEventListener("click",function(){ ac(); var keep=GOT; startEdit(null); GOT=keep; });
+$("viewEdit").addEventListener("click",function(){ startEdit(CUR); });
+$("viewSave").addEventListener("click",function(){ saveImage(MINEVIEW?CUR:GOT,MINEVIEW?CURCODE:GOTCODE,MINEVIEW?"made":"got"); });
+
+/* ---------- 名前入りの画像 ---------- */
+function drawImage(d,code,kind){
+  var W=1080, H=1500, cv=document.createElement("canvas"); cv.width=W; cv.height=H; var x=cv.getContext("2d");
+  var nm=nmVal(); try{ localStorage.setItem("lp_nm",nm); }catch(e){}
+  x.fillStyle="#2b2724"; x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(251,246,234,.06)"; for(var yy=0;yy<H;yy+=24) for(var xx=(yy/24%2)*12;xx<W;xx+=24) x.fillRect(xx,yy,4,4);
+  // ヘッダー
+  var head=kind==="got"?(nm?nm+"に届いた年賀状":"届いた年賀状"):(nm?nm+"の年賀状":"わたしの年賀状");
+  x.textBaseline="middle"; x.textAlign="left"; x.fillStyle="#fbf6ea";
+  var hs=54; do{ x.font=hs+"px "+D_F; hs-=2; }while(x.measureText(head).width>700&&hs>28);
+  x.fillText(head,70,78);
+  x.textAlign="right"; x.fillStyle="#e9c86a"; x.font="34px "+D_F; x.fillText("2027",W-70,62); x.font="22px "+D_F; x.fillStyle="#cfc4b2"; x.fillText("未年 ・ ドット年賀状",W-70,102);
+  x.fillStyle="#c39432"; x.fillRect(70,128,W-140,4);
+  // はがき
+  var CW=800, CHh=Math.round(CW*CH), cx=(W-CW)/2, cy=150;
+  x.fillStyle="rgba(0,0,0,.45)"; x.fillRect(cx+14,cy+14,CW,CHh);
+  var cc=document.createElement("canvas"); cc.width=CW; cc.height=CHh; drawCard(cc.getContext("2d"),CW,d); x.drawImage(cc,cx,cy);
+  // 色の内訳
+  var cnt=colorsOf(d.px), keys=Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; }), tot=0; keys.forEach(function(k){ tot+=cnt[k]; });
+  var by=cy+CHh+26, bw=W-140, bxp=70;
+  x.textAlign="left"; x.fillStyle="#cfc4b2"; x.font="22px "+D_F; x.fillText("使った色 "+keys.length+"色 ／ ドット "+tot+"個"+(d.from&&kind==="got"?" ／ "+d.from+"さんより":""),bxp,by+4);
+  var bx0=bxp, barY=by+24; keys.forEach(function(k){ var w=Math.max(4,cnt[k]/Math.max(1,tot)*bw); x.fillStyle=PAL[k]; x.fillRect(bx0,barY,Math.min(w,bxp+bw-bx0),18); bx0+=w; });
+  x.strokeStyle="rgba(251,246,234,.4)"; x.lineWidth=2; x.strokeRect(bxp,barY,bw,18);
+  x.textAlign="center"; x.fillStyle="#fbf6ea"; x.font="700 30px "+M_F; x.fillText("#ドット年賀状　#年賀状2027",W/2,H-60);
+  x.fillStyle="rgba(251,246,234,.7)"; x.font="22px "+D_F; x.fillText("No."+noOf(code)+"　"+dayStr(d.day)+"　"+SITE.replace(/^https?:\/\//,"").replace(/\/$/,""),W/2,H-22);
+  return cv;
+}
+function saveImage(d,code,kind){
+  if(!d) return; toast("画像を作っています…");
+  fontsWait(d).then(function(){
+    var cv=drawImage(d,code,kind);
+    cv.toBlob(function(b){
+      var f=new File([b],"dotnenga-"+noOf(code)+".png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:"ドット年賀状"}).catch(function(){}); return; }
+      var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); toast("画像を保存しました");
+    },"image/png");
+  });
+}
+$("saveImg").addEventListener("click",function(){ saveImage(CUR,CURCODE,"made"); });
+
+/* ---------- これまでの年賀状 ---------- */
+var HSK="hs_dotnenga";
+function hsGet(){ try{ var a=JSON.parse(localStorage.getItem(HSK)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function hsAdd(kind,code,d){ var H=hsGet().filter(function(x){ return x.c!==code||x.k!==kind; }); var t=kind==="made"?(d.to?d.to+"さんへ":"作った年賀状")+(d.reply?"（返事）":""):(d.from?d.from+"さんから":"届いた年賀状");
+  H.unshift({k:kind,c:code,t:t,d:Date.now()}); H=H.slice(0,30); try{ localStorage.setItem(HSK,JSON.stringify(H)); }catch(e){} hsLabel(); }
+function hsLabel(){ var n=hsGet().length; $("hsBtn").textContent="これまでの年賀状（"+n+"）"; }
+function hsOpen(){
+  var H=hsGet(), box=$("hsList"); box.innerHTML="";
+  if(!H.length) box.innerHTML='<p class="note">まだありません。作ったり届いたりすると、ここに残ります。</p>';
+  var f=function(t){ var d=new Date(t); return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2); };
+  H.forEach(function(it){ var d=decodeCard(it.c); if(!d) return; var a=document.createElement("a"); a.href=it.k==="made"?"?k="+it.c+"&m=1":"?vs="+it.c;
+    var c=document.createElement("canvas"); drawPix(c,d.px,48); a.appendChild(c);
+    var dv=document.createElement("div"); dv.innerHTML='<b><span class="k'+(it.k==="got"?" got":"")+'">'+(it.k==="got"?"届いた":"作った")+'</span>'+esc(it.t)+'</b><small>'+f(it.d)+'　'+esc((d.msg||greetText(d)).slice(0,16))+'</small>'; a.appendChild(dv); box.appendChild(a); });
+  $("hsSheet").hidden=false;
+}
+$("hsBtn").addEventListener("click",hsOpen); $("hsTop").addEventListener("click",hsOpen); $("hsSent").addEventListener("click",hsOpen);
+$("hsClose").addEventListener("click",function(){ $("hsSheet").hidden=true; });
+$("hsSheet").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
+
+/* ---------- 再描画 ---------- */
+function redrawAll(){
+  if(curScr==="s-edit") renderPv();
+  if(!animRaf){ if(curScr==="s-view"&&(MINEVIEW?CUR:GOT)){ var v=$("viewCv"); drawCard(v.getContext("2d"),v.width,MINEVIEW?CUR:GOT); }
+    if(curScr==="s-sent"&&CUR){ var s=$("sentCv"); drawCard(s.getContext("2d"),s.width,CUR); if(CUR.reply&&GOT&&$("cmpA")) renderCmp(GOT,CUR); } }
+}
+if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener("loadingdone",function(){ redrawAll(); });
+var rsT=0; window.addEventListener("resize",function(){ clearTimeout(rsT); rsT=setTimeout(function(){ if(curScr==="s-edit"){ if(tab==="draw") layoutBoard(); else renderPv(); } },150); });
+
+/* ---------- 起動 ---------- */
+var Q=new URLSearchParams(location.search), VSD=null;
+hsLabel(); draftUI();
+(function(){
+  var vs=Q.get("vs"), k=Q.get("k");
+  if(vs){ var d=decodeCard(vs); if(d){ d.theme=Math.min(d.theme,THEMES.length-1); d.greet=Math.min(d.greet,GREET.length-1); GOT=d; GOTCODE=vs; VSD=d;
+      $("gotSlot").innerHTML='<button class="gotbar" id="gotOpen">'+(d.from?esc(d.from)+"さんから":"")+'年賀状が届いています。ひらく</button>';
+      $("gotOpen").addEventListener("click",openEnvelope); openEnvelope(); return; }
+    toast("年賀状を読みこめませんでした（リンクが途中で切れているかも）"); }
+  if(k){ var d2=decodeCard(k); if(d2){ d2.theme=Math.min(d2.theme,THEMES.length-1); d2.greet=Math.min(d2.greet,GREET.length-1);
+      if(Q.get("m")==="1"){ CUR=d2; CURCODE=k; openView(d2,k,true); } else { GOT=d2; GOTCODE=k; openView(d2,k,false); } return; } }
+  show("s-top");
+})();
+})();
+</script>
+</body>
+</html>
