@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v245',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v246',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3016,7 +3016,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=245';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=246';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5087,7 +5087,7 @@ const HDL_W=['hoshi','sora','tsuki','kumo','nami','hana','kaze','ame','yuki','ni
 function hdlCheck(){const i=$('onbHandle');let v=i.value.toLowerCase().replace(/[^a-z0-9_]/g,'');if(v!==i.value)i.value=v;const box=$('hdlBox'),note=$('hdlNote');hdlOK=false;box.className='hdl';clearTimeout(hdlT);
   if(me&&me.handle===v){hdlOK=true;box.className='hdl ok';note.textContent='いまのIDです';return}
   if(v.length<3){note.textContent='半角英数字と _ で3〜15文字';return}box.className='hdl wait';note.textContent='たしかめています…';const seq=++hdlSeq;
-  hdlT=setTimeout(async()=>{try{const{data,error}=await sb.rpc('handle_available',{h:v});if(seq!==hdlSeq)return;if(error)throw error;hdlOK=!!data;box.className='hdl '+(data?'ok':'ng');note.textContent=data?'@'+v+' は使えます':'このIDはもう使われています';if(data)blip(980,.06,.03,'triangle')}catch(e){box.className='hdl';note.textContent='確認できませんでした。電波を確認して、もう一度入力してね'}},380)}
+  hdlT=setTimeout(async()=>{try{const{data,error}=await sb.rpc('handle_available',{h:v});if(seq!==hdlSeq)return;if(error)throw error;hdlOK=!!data;box.className='hdl '+(data?'ok':'ng');note.textContent=data?'@'+v+' は使えます':'このIDはもう使われています';if(!data&&!me&&window.akRecover){const rb=document.createElement('button');rb.type='button';rb.className='ak-link';rb.textContent='自分のIDなら、ここから取りもどせます';rb.onclick=e=>{e.preventDefault();akRecover()};note.appendChild(document.createTextNode(' '));note.appendChild(rb)}if(data)blip(980,.06,.03,'triangle')}catch(e){box.className='hdl';note.textContent='確認できませんでした。電波を確認して、もう一度入力してね'}},380)}
 $('onbHandle').addEventListener('input',hdlCheck);
 $('hdlAuto').onclick=()=>{$('onbHandle').value=HDL_W[Math.floor(Math.random()*HDL_W.length)]+'_'+Math.floor(10+Math.random()*990);hdlCheck();sfx.tap()};
 let obStep=0;
@@ -5127,7 +5127,7 @@ $('onbGo').onclick=async()=>{if(!editMode&&obStep===0){obGo(1);return}if((editMo
     const first=!me;me=data;renderMe();
     if(first){await issuePassport();goOnline();updateChrome();afterSignup()}else{$('onb').classList.remove('on');sfx.win();track();toast('プロフィールを更新したよ')}
   }catch(e){console.error(e);const m=String(e.message||e);
-    $('onbErr').innerHTML=m.includes('profiles_handle')||m.includes('duplicate')?'このIDはもう使われています。別のIDにしてね':m.startsWith('photo:')?'写真をアップロードできませんでした。イラストのアイコンにするか、もう一度ためしてね':m.startsWith('auth:')?'登録できませんでした。少し時間をおいて、もう一度押してね':'うまくいきませんでした。もう一度押してね（直らないときは「相談する」へ）<br><small style="opacity:.6">'+esc(m.slice(0,80))+'</small>'}
+    $('onbErr').innerHTML=m.includes('profiles_handle')||m.includes('duplicate')?'このIDはもう使われています。別のIDにしてね'+(!me?' <button type="button" class="ak-link" onclick="akRecover()">自分のIDなら取りもどす</button>':''):m.startsWith('photo:')?'写真をアップロードできませんでした。イラストのアイコンにするか、もう一度ためしてね':m.startsWith('auth:')?'登録できませんでした。少し時間をおいて、もう一度押してね':'うまくいきませんでした。もう一度押してね（直らないときは「相談する」へ）<br><small style="opacity:.6">'+esc(m.slice(0,80))+'</small>'}
   btn.disabled=false};
 function issuePassport(){return new Promise(res=>{const pp=$('pp');$('obScroll').scrollTo({top:0,behavior:'smooth'});$('onb').classList.add('issuing');
   setTimeout(()=>pressHanko($('ppSeal'),'入星','許可',w=>{w.remove();const st=document.createElement('div');st.className='pp-stamp';st.innerHTML=hankoSVG('入星','許可');pp.appendChild(st);pp.classList.add('issued');sfx.win();confetti(70);
@@ -9377,6 +9377,9 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'合言葉がなくてもアカウントを取りもどせるように',items:[
+  ['🔑','アカウント','合言葉を決めていなかった人も、前のアカウントを取りもどせるようになりました。最初の画面の「質問に答えて取りもどす」から、アツマルで使っていた名前を入れて、フレンドの名前などの質問に答えてください。合えばその場で戻れます。戻ったら、新しい合言葉を決めてね'],
+  ['🪪','登録','新しく登録するときに「このIDはもう使われています」と出たら、そこから取りもどしの画面に進めるようにしました']]},
  {date:'地球戦争：指揮官スカウトも10連・100連',items:[
  ['🎖','指揮官10連・100連','指揮官スカウトにも10連・100連を追加しました。券でも勲章でもまとめて引けます。10回はSR以上1人・100回はSSR以上1人かならず出ます']]},
  {date:'地球戦争：隊長スカウト100連',items:[
@@ -9932,7 +9935,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'245',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'246',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10410,6 +10413,15 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 .ak-done circle{fill:none;stroke:#46e68c;stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170;animation:bgDraw .55s cubic-bezier(.6,0,.3,1) forwards}
 .ak-done path{fill:none;stroke:#46e68c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:bgDraw .35s ease-out .45s forwards}
 .ak-done b{display:block;margin-top:8px;font-size:17px;font-weight:900}.ak-done small{display:block;margin-top:6px;font-size:12.5px;color:#aeb5d6;line-height:1.6}
+
+.ak-link{display:inline;border:0;background:none;padding:0;color:#ffcf6a;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.rc-q{margin-top:4px;animation:rcIn .36s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rcIn{from{opacity:0;transform:translateY(8px)}}
+.rc-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.rc-ch button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;transition:transform .15s,background-color .2s,border-color .2s}
+.rc-ch button:active{transform:scale(.95)}
+.rc-ch button.on{background:rgba(255,176,46,.22);border-color:rgba(255,176,46,.75)}
+@media (prefers-reduced-motion:reduce){.rc-q{animation:none}.rc-ch button{transition:none}}
 @media (prefers-reduced-motion:reduce){.ak-card,#akOv,#akOv .ak-sh{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.ak-done circle,.ak-done path{animation:none;stroke-dashoffset:0}}
 </style>
 <script>
@@ -10438,14 +10450,45 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   // IDと合言葉で前のアカウントにもどる
   window.akLogin=function(){const o=sheet('前のアカウントにもどる','合言葉を決めてあるアカウントに、IDと合言葉で入れます。'+(typeof me!=='undefined'&&me?'いまこの端末で使っているアカウントからは、ログアウトします。':''),
       '<span class="ak-l">ID</span><input class="ak-in" id="akId" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="@から始まるID" maxlength="17"><span class="ak-l">合言葉</span><input class="ak-in" id="akPw" type="password" autocomplete="current-password" maxlength="64">'+
-      '<button class="ak-go" id="akIn">もどる</button><div class="ak-msg" id="akMsg"></div><div class="ak-warn" style="color:#aeb5d6">合言葉を決めていなかったときは、ここからは戻れません。下の「相談する」から運営に知らせてください。</div><button class="ak-btn sub" id="akHelp" style="margin-top:8px">相談する</button>');
-    const q=s=>o.querySelector(s);q('#akHelp').onclick=()=>{close();window.amBug&&amBug('最初の登録')};
+      '<button class="ak-go" id="akIn">もどる</button><div class="ak-msg" id="akMsg"></div><div class="ak-warn" style="color:#aeb5d6">合言葉を決めていなかった人は、かんたんな質問に答えて取りもどせます。</div><button class="ak-btn" id="akRc" style="margin-top:8px;width:100%">合言葉なしで取りもどす</button><button class="ak-btn sub" id="akHelp" style="margin-top:8px;width:100%">相談する</button>');
+    const q=s=>o.querySelector(s);q('#akHelp').onclick=()=>{close();window.amBug&&amBug('最初の登録')};q('#akRc').onclick=()=>akRecover();
     q('#akIn').onclick=async()=>{const id=q('#akId').value.trim().replace(/^@/,'').toLowerCase(),pw=q('#akPw').value,m=q('#akMsg'),g=q('#akIn');if(!/^[a-z0-9_]{3,15}$/.test(id)){m.textContent='IDは半角英数字と _ で3〜15文字だよ';return}if(!pw){m.textContent='合言葉を入れてね';return}
       g.disabled=true;g.textContent='たしかめています…';m.textContent='';
       try{const{data:email,error:e1}=await sb.rpc('acct_login_email',{p_handle:id});if(e1)throw e1;if(!email){m.textContent='そのIDには合言葉が設定されていません';g.disabled=false;g.textContent='もどる';return}
         const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error){m.textContent=/rate|many/i.test(error.message)?'何回もまちがえたので、少し時間をおいてね':'IDか合言葉がちがいます';g.disabled=false;g.textContent='もどる';return}
         if(!ov)return;q('.ak-b').innerHTML=done('もどりました','読みこみ直します…');setTimeout(()=>location.reload(),1200)}
       catch(e){m.textContent='うまくいきませんでした。電波のよいところでもう一度ためしてね';g.disabled=false;g.textContent='もどる'}}};
+  // v246：合言葉がなくても、名前と質問で前のアカウントを取りもどす（答え合わせはサーバーで自動）
+  const RC_W=[['w0','11月8日より前'],['w1','11月9日〜15日'],['w2','11月16日〜22日'],['w3','11月23日〜29日'],['w4','11月30日より後']];
+  const RC_G=[['fit','ハメロ！'],['stack','ツミアゲ！'],['merge','ガッタイ！'],['dodge','ヨケロ！'],['jump','トベ！イッポ'],['hr','カットバセ！'],['br','バトル星'],['rogue','ナガアタマ遠征隊'],['none','あまり遊んでいない']];
+  function rcTok(){let t=LS.get('am_rc_tok');if(!t){t='rc'+Math.random().toString(36).slice(2)+Date.now().toString(36);LS.set('am_rc_tok',t)}return t}
+  window.akRecover=function(){
+    const o=sheet('アカウントを取りもどす','合言葉を決めていなかった人向けです。アツマルで使っていた名前を入れると、本人かどうかをたしかめる質問が出ます。',
+      '<span class="ak-l">アツマルで使っていた名前</span><input class="ak-in" id="rcN" maxlength="30" autocomplete="off" placeholder="広場やランキングに出ていた名前"><button class="ak-go" id="rcGo">つぎへ</button><div class="ak-msg" id="akMsg"></div>');
+    const q=s=>o.querySelector(s);let name='';
+    q('#rcGo').onclick=async()=>{const n=q('#rcN').value.trim(),m=q('#akMsg'),g=q('#rcGo');if(!n){m.textContent='名前を入れてね';return}
+      g.disabled=true;g.textContent='さがしています…';m.textContent='';
+      try{const{data:r,error}=await sb.rpc('acct_recover_check',{p_name:n});if(error)throw error;
+        if(!r||!r.ok){m.textContent=(r&&r.msg)||'見つかりませんでした';g.disabled=false;g.textContent='つぎへ';if(r&&r.why==='key'&&!q('#rcKey')){const b=document.createElement('button');b.id='rcKey';b.className='ak-btn sub';b.style.cssText='margin-top:8px;width:100%';b.textContent='IDと合言葉でもどる';b.onclick=()=>akLogin();m.after(b)}return}
+        name=n;step2()}catch(e){m.textContent='うまくいきませんでした。電波のよいところでもう一度ためしてね';g.disabled=false;g.textContent='つぎへ'}};
+    function chips(id,list){return '<div class="rc-ch" id="'+id+'">'+list.map(x=>'<button type="button" data-v="'+x[0]+'">'+h(x[1])+'</button>').join('')+'</div>'}
+    function step2(){if(!ov)return;const b=q('.ak-b');b.innerHTML='<div class="rc-q"><span class="ak-l">フレンドの名前（覚えている人を2人まで）</span><input class="ak-in" id="rcF1" maxlength="30" autocomplete="off" placeholder="1人目"><input class="ak-in" id="rcF2" maxlength="30" autocomplete="off" placeholder="2人目" style="margin-top:6px"></div>'+
+        '<div class="rc-q"><span class="ak-l">アツマルを始めたのはいつごろ？</span>'+chips('rcS',RC_W)+'</div>'+
+        '<div class="rc-q"><span class="ak-l">いちばんよく遊んだミニゲームは？</span>'+chips('rcG',RC_G)+'</div>'+
+        '<div class="rc-q"><span class="ak-l">広場に書いたことのあることば（覚えていれば。一部でOK）</span><input class="ak-in" id="rcW" maxlength="40" autocomplete="off"></div>'+
+        '<div class="ak-warn" style="color:#aeb5d6">わからないところは空のままでだいじょうぶ。いくつか合えば戻れます。1つのアカウントにつき、1日3回までためせます。</div><button class="ak-go" id="rcTry">たしかめる</button><div class="ak-msg" id="akMsg"></div>';
+      b.querySelectorAll('.rc-q').forEach((x,i)=>{x.style.animationDelay=(i*.06)+'s'});
+      b.querySelectorAll('.rc-ch').forEach(c=>c.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const was=t.classList.contains('on');c.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(!was)t.classList.add('on');try{hap&&hap(6)}catch(_){}}));
+      q('#rcTry').onclick=async()=>{const m=q('#akMsg'),g=q('#rcTry');const pick=id=>{const x=q('#'+id+' button.on');return x?x.dataset.v:''};
+        const ans={f1:q('#rcF1').value.trim(),f2:q('#rcF2').value.trim(),start:pick('rcS'),game:pick('rcG'),word:q('#rcW').value.trim()};
+        if(!ans.f1&&!ans.f2&&!ans.start&&!ans.game&&!ans.word){m.textContent='どれか1つは答えてね';return}
+        g.disabled=true;g.textContent='たしかめています…';m.textContent='';
+        try{const{data:r,error}=await sb.rpc('acct_recover_try',{p_name:name,p_tok:rcTok(),p_ans:ans});if(error)throw error;
+          if(!r||!r.ok){m.textContent=(r&&r.msg)||'答えが合いませんでした';g.disabled=false;g.textContent='たしかめる';return}
+          const{error:e2}=await sb.auth.signInWithPassword({email:r.email,password:r.pw});if(e2){m.textContent='ログインを移せませんでした。少したってからもう一度ためしてね';g.disabled=false;g.textContent='たしかめる';return}
+          LS.set('am_rc_after','1');if(!ov)return;q('.ak-b').innerHTML=done('取りもどしました','読みこみ直します。このあと、新しい合言葉を決めてね（次からはIDと合言葉で戻れます）');try{hap&&hap(20)}catch(_){}const ok=q('#akOk');if(ok)ok.onclick=()=>location.reload();setTimeout(()=>location.reload(),1800)}
+        catch(e){m.textContent='うまくいきませんでした。電波のよいところでもう一度ためしてね';g.disabled=false;g.textContent='たしかめる'}}}
+  };
   // マイページのカード
   function cardHTML(){if(KS===true)return '<div class="ak-card ok" id="akCard"><b>アカウントの合言葉：設定ずみ</b><p>ほかの端末でも @'+h(me.handle||'')+' と合言葉で入れます。</p><div class="ak-btns"><button class="ak-btn sub" data-ak="set">合言葉を変える</button></div></div>';
     return '<div class="ak-card" id="akCard"><b>アカウントを守ろう</b><p>いまのアカウントは、この端末のブラウザにだけ保存されています。合言葉を決めておくと、スマホを変えたりデータが消えたりしても、IDと合言葉で戻れます。</p><div class="ak-btns"><button class="ak-btn" data-ak="set">合言葉を決める</button></div></div>'}
@@ -10453,14 +10496,15 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   document.addEventListener('click',e=>{const t=e.target.closest('[data-ak]');if(!t)return;if(t.dataset.ak==='set')akSet();else if(t.dataset.ak==='login')akLogin()});
   function hookMe(){if(typeof renderMePage!=='function'||renderMePage._ak)return;const o=renderMePage;const w=async function(){const r=await o.apply(this,arguments);try{cardRefresh();status().then(cardRefresh)}catch(e){}return r};w._ak=1;renderMePage=w;window.renderMePage=w}
   function boot(){hookMe();
-    try{const f=document.querySelector('#onb .ob-foot');if(f&&!f.querySelector('.ob-back2')){const b=document.createElement('button');b.type='button';b.className='ob-help ob-back2';b.textContent='前のアカウントにもどる（IDと合言葉）';b.onclick=()=>akLogin();f.insertBefore(b,f.firstChild)}}catch(e){}
+    try{if(LS.get('am_rc_after')){const w=()=>{if(typeof me!=='undefined'&&me){try{localStorage.removeItem('am_rc_after')}catch(e){}try{toast('おかえりなさい！ 新しい合言葉を決めてね',4000)}catch(e){}setTimeout(()=>akSet(),900);return}setTimeout(w,800)};setTimeout(w,1500)}}catch(e){}
+    try{const f=document.querySelector('#onb .ob-foot');if(f&&!f.querySelector('.ob-back2')){const b=document.createElement('button');b.type='button';b.className='ob-help ob-back2';b.textContent='前のアカウントにもどる（IDと合言葉）';b.onclick=()=>akLogin();f.insertBefore(b,f.firstChild)}if(f&&!f.querySelector('.ob-back3')){const c=document.createElement('button');c.type='button';c.className='ob-help ob-back3';c.textContent='合言葉を決めていなかった人：質問に答えて取りもどす';c.onclick=()=>akRecover();const b2=f.querySelector('.ob-back2');f.insertBefore(c,b2?b2.nextSibling:f.firstChild)}}catch(e){}
     // ログインして少したったら、合言葉がまだの人に3日に1回だけお知らせ
     setTimeout(async()=>{try{if(typeof me==='undefined'||!me||!me.handle)return;const age=me.created_at?Date.now()-Date.parse(me.created_at):0;if(age<86400e3)return;const last=+(LS.get('am_key_nudge')||0);if(Date.now()-last<3*86400e3)return;
       const s=await status();if(s!==false)return;LS.set('am_key_nudge',String(Date.now()));if(typeof toastAct==='function')toastAct('アカウントを守る「合言葉」を決めよう。データが消えても戻れます','決める',()=>akSet())}catch(e){}},15000)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=245" defer></script>
+<script src="v140.js?v=246" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
