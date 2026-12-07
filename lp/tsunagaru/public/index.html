@@ -347,6 +347,16 @@ a{color:inherit}
 .hk .k.add .f{background:var(--card);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--sub);font-weight:700}
 .hk .k.add .f b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
 @keyframes hkIn{from{opacity:0;transform:translateX(14px)}}
+.pf-hk{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;border:1px solid var(--line);border-radius:7px;background:var(--card);font:700 12px/1.2 var(--min);color:var(--ink);animation:pfhkIn .34s cubic-bezier(.2,.7,.2,1) .12s both;transition:transform .16s}
+.pf-hk:active{transform:scale(.95)}
+.pf-hk i{width:7px;height:7px;border-radius:2px;background:var(--sub)}
+.pf-hk.new{border-color:var(--shu)}.pf-hk.new i{background:var(--shu)}
+.pf-hk b{color:var(--sub);font-weight:700}
+@keyframes pfhkIn{from{opacity:0;transform:translateY(6px)}}
+.hkc .hint{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;color:var(--sub)}
+.hkc .hint button{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:4px 9px;font:700 11.5px/1.2 var(--min);color:var(--ink)}
+.hkc .hint span{flex:1;min-width:0;transition:opacity .18s,transform .18s}
+.hkc .hint span.sw{opacity:0;transform:translateY(-4px)}
 .hv{position:fixed;inset:0;z-index:80;background:#14110e;display:flex;justify-content:center;animation:hvIn .26s ease both}
 .hv.out{animation:hvOut .2s ease both}
 @keyframes hvIn{from{opacity:0;transform:scale(.97)}}
@@ -645,10 +655,12 @@ async function loadMoments(){var box=$("hmom");if(!box)return;
   if(!h){box.innerHTML='';return}
   box.innerHTML='<div class="sec" style="display:flex;align-items:baseline;gap:8px">ひとこま<small style="font-size:11px;color:var(--sub);font-weight:500;letter-spacing:0">24時間で消える、きょうのひとこま</small></div><div class="hk">'+h+'</div>';
   box.querySelectorAll("[data-hk]").forEach(function(b){b.onclick=function(){hap();if(b.dataset.hk==="new")momentCompose();else momentView(+b.dataset.hk,0)}})}
-function momentCompose(){if(needLogin())return;var bg=HKBG[Math.floor(Math.random()*HKBG.length)],pic=null;
-  sheet('<div class="hkc"><h3>ひとこま</h3><p class="note" style="margin-top:-4px">24時間たつと自動で消えます。名前・学校・連絡先は書かないでね</p><div class="pv" id="hkP" style="--c:'+bg+'"><span id="hkT">きょうのひとこま</span></div><div class="bgs" id="hkB">'+HKBG.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===bg?"on":"")+'" aria-label="背景の色"></button>'}).join("")+'</div><textarea class="inp" id="hkI" rows="3" maxlength="120" placeholder="いま何してる？（120文字まで）"></textarea><div style="display:flex;gap:8px;margin-top:10px"><label class="btn sub" style="flex:1;cursor:pointer">写真をえらぶ<input type="file" accept="image/*" id="hkF" hidden></label><button class="btn" style="flex:1" id="hkS">のせる</button></div></div>',function(ov,close){
+var HKHINT=["ふと思いついたこと","今日のうれしい発見","ちょっと笑ったこと","今の気分をひとことで","今日の自分に拍手","なんとなく気になること","心に残ったひとこと","今ひらめいたアイデア","今日の小さな達成","最近のお気に入り","今食べたいおやつ","今日の気分を色にすると","つい口ずさみたくなる曲","今日のほっとした瞬間","今やってみたい遊び","思わずにっこりしたこと","明日の小さな楽しみ","今の気分を天気にすると","今日をひとことで","いま見えている空の色"];
+function momentCompose(){if(needLogin())return;var bg=HKBG[Math.floor(Math.random()*HKBG.length)],pic=null,hi=Math.floor(Math.random()*HKHINT.length);
+  sheet('<div class="hkc"><h3>ひとこま</h3><p class="note" style="margin-top:-4px">みんなからは24時間で見えなくなります（ルール違反の確認のため、記録は残ります）。名前・学校・連絡先は書かないでね</p><div class="pv" id="hkP" style="--c:'+bg+'"><span id="hkT">きょうのひとこま</span></div><div class="bgs" id="hkB">'+HKBG.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===bg?"on":"")+'" aria-label="背景の色"></button>'}).join("")+'</div><textarea class="inp" id="hkI" rows="3" maxlength="120" placeholder="'+esc(HKHINT[hi])+'（120文字まで）"></textarea><div class="hint">書き出しのヒント：<span id="hkH">'+esc(HKHINT[hi])+'</span><button type="button" id="hkHn">ほかのヒント</button></div><div style="display:flex;gap:8px;margin-top:10px"><label class="btn sub" style="flex:1;cursor:pointer">写真をえらぶ<input type="file" accept="image/*" id="hkF" hidden></label><button class="btn" style="flex:1" id="hkS">のせる</button></div></div>',function(ov,close){
     var P=ov.querySelector("#hkP"),T=ov.querySelector("#hkT"),I2=ov.querySelector("#hkI");
     I2.oninput=function(){T.textContent=I2.value||"きょうのひとこま"};
+    var HH=ov.querySelector("#hkH");ov.querySelector("#hkHn").onclick=function(){hap();hi=(hi+1+Math.floor(Math.random()*(HKHINT.length-1)))%HKHINT.length;HH.classList.add("sw");setTimeout(function(){HH.textContent=HKHINT[hi];I2.placeholder=HKHINT[hi]+"（120文字まで）";HH.classList.remove("sw")},180)};
     ov.querySelectorAll("#hkB button").forEach(function(b){b.onclick=function(){bg=b.dataset.c;P.style.setProperty("--c",bg);ov.querySelectorAll("#hkB button").forEach(function(x){x.classList.toggle("on",x===b)})}});
     ov.querySelector("#hkF").onchange=async function(e){var f=e.target.files[0];if(!f)return;try{pic=await shrink(f);var old=P.querySelector("img");if(old)old.remove();var im=document.createElement("img");im.src=URL.createObjectURL(pic);P.insertBefore(im,T);P.classList.add("hasph")}catch(x){toast("写真を読みこめませんでした")}};
     ov.querySelector("#hkS").onclick=async function(){var b=this,t=I2.value.trim();if(!t&&!pic){toast("何か書くか、写真をえらんでね");return}b.disabled=true;b.textContent="のせています…";
@@ -685,6 +697,7 @@ async function vProfile(id){setNav(ME&&id===ME.id?"":"");APP.innerHTML=topbar(""
     $("pfw").innerHTML='<div class="pf-band" style="--pc:'+esc(u.color)+'"></div><div class="pf">'+avatar(u,92)+'<h2>'+esc(u.name)+'</h2><div class="hd">'+(u.handle?"@"+esc(u.handle):"")+(u.follows_me&&!u.is_me?' ・ フォローされています':'')+'</div>'+(u.bio?'<p class="bio">'+richText(u.bio)+'</p>':'')+
       '<div class="nums"><button><b>'+u.posts+'</b>投稿</button><button onclick="location.hash=\'#/f/'+u.id+'/followers\'"><b>'+u.followers+'</b>フォロワー</button><button onclick="location.hash=\'#/f/'+u.id+'/following\'"><b>'+u.following+'</b>フォロー中</button></div><div class="btns">'+btns+'</div></div>'+
       (u.pin&&!u.blocked?'<div class="pin-w"><div class="pin-k"><i></i>固定された投稿</div><div id="pfPin"></div></div>':'')+'<div class="vtab"><button class="on" data-v="grid">グリッド</button><button data-v="list">リスト</button></div><div id="pfp"></div>';
+    if(!u.blocked&&!u.blocked_me)(async function(){try{var L=await rpc("tg_moments_get");var hd=document.querySelector("#pfw .pf .hd");if(!hd||!L)return;var gi=L.findIndex(function(g){return g.user&&g.user.id===u.id&&g.items&&g.items.length});if(gi<0)return;var g=L[gi],b=document.createElement("button");b.className="pf-hk"+(g.unseen?" new":"");b.innerHTML='<i></i>ひとこま<b>'+g.items.length+'</b>';hd.insertAdjacentElement("afterend",b);b.onclick=function(){hap();HK=L;momentView(gi,0);b.classList.remove("new")}}catch(e){}})();
     if(u.is_me)PINID=u.pin?u.pin.id:null;if(u.pin&&!u.blocked&&$("pfPin"))$("pfPin").appendChild(postEl(u.pin));
     var f=$("pfF");if(f)f.onclick=async function(){if(needLogin())return;hap();f.disabled=true;try{var r=await rpc("tg_follow",{p_uid:u.id,p_on:!u.i_follow});vProfile(id)}catch(e){err(e);f.disabled=false}};
     var m=$("pfM");if(m)m.onclick=function(){if(needLogin())return;location.hash="#/dm/"+u.id};

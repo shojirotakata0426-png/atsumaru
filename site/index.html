@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v247',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v248',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3016,7 +3016,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=247';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=248';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5277,7 +5277,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
     PLANETS.filter(p=>p.id!=='sync').map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
       return '<button class="pn-g" data-g="'+p.id+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span><span class="ar">'+CH+'</span></button>'}).join('')+'</div>'+
     '<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru-578.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
-  $('playSub').textContent=n?'いま '+n+'人がオンライン':'ゲームをえらぼう';
+  $('playSub').textContent=n>1?'いま '+n+'人がオンライン':'「ひとりでOK」のゲームなら、いつでもすぐ遊べるよ';
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>{hap();const g=b.dataset.g;if(g==='earth'){tab='home';updateChrome();goEarth();return}if(g==='biz'){tab='home';updateChrome();goBiz();return}openGame(g)});playSegBind();bindMis();growMount('play')}
 function renderToday(){const el=$('todayCard');if(!el)return;el.innerHTML='<div class="tc-ic">'+ICON.globe+'</div><div class="tc-t"><small>今日のアワセロ！'+(syncDone?' ・ 回答ずみ':'')+'</small><b>'+esc(syncInfo?syncInfo.prompt:'読み込み中…')+'</b></div><div class="tc-go">'+(syncDone?'結果':'答える')+'</div>'}
 let syncDone=false;
@@ -5334,6 +5334,7 @@ const QUIZ=[
 ['キリンの首にある骨は通常いくつ？','7個','3個','12個','20個'],['卵から生まれる哺乳類は？','カモノハシ','カピバラ','ラッコ','モグラ'],['チョウの幼虫が成虫になる前の姿は？','さなぎ','種子','卵','胞子'],['カンガルーの赤ちゃんが育つ袋はどこにある？','母親のおなか','母親の背中','母親の耳','母親の足先'],['魚が水中で酸素を取り込む主な器官は？','えら','胃','うろこ','ひれ'],['カタツムリの殻は何の役に立つ？','体を守る','空を飛ぶ','音を出す','光を作る'],['ミツバチが花から集めて蜂蜜の原料にするものは？','花の蜜','葉っぱ','木の皮','根っこ'],['シマウマの体にある模様は？','しま模様','星形模様','水玉模様','格子模様'],['カエルの多くが幼生のときに持つものは？','尾','羽毛','角','翼'],['ラクダのこぶに主に蓄えられるものは？','脂肪','水','骨','空気'],['イルカは何で呼吸する？','肺','えら','ひれ','うろこ'],['ダンゴムシはどの仲間？','甲殻類','昆虫類','両生類','軟体動物'],['植物の葉で光合成を行う主な細胞小器官は？','葉緑体','核','液胞','ミトコンドリア'],['カブトガニに近い仲間は？','サソリ','エビ','カニ','貝'],['後ろ向きに飛び続けるのが得意な鳥は？','ハチドリ','ツバメ','ハト','カラス'],['菌類に分類される生きものは？','シイタケ','ワカメ','ゼニゴケ','アサガオ'],['イチョウの種子を包む果実はある？','ない','赤い果実がある','さや状の果実がある','翼のある果実がある'],['昆虫の体で脚がつく部分は？','胸部','頭部','腹部','触角'],['成熟した赤血球にふつう核がないのは？','哺乳類','鳥類','爬虫類','両生類'],['ヒトのミトコンドリアが主に母親から受け継がれる理由は？','卵細胞に由来するため','父親に存在しないため','出生後に作られるため','食事から得るため'],['1メートルは何センチメートル？','100','10','1000','60'],['フランス語の「ボンジュール」はどんな意味？','こんにちは','おやすみ','ありがとう','さようなら'],['ポップコーンの原料は？','トウモロコシ','大麦','大豆','米'],['ボウリングで1投目に全てのピンを倒すことは？','ストライク','スペア','ファウル','ガター'],['日本の硬貨で穴が開いているのは5円玉と何円玉？','50円玉','10円玉','100円玉','500円玉'],['エジプトを流れる大河は？','ナイル川','アマゾン川','ライン川','メコン川'],['「推敲」とは何をすること？','文章を練り直す','数字を足す','絵を飾る','地図を広げる'],['炭酸水に溶けている気体は？','二酸化炭素','酸素','水素','ヘリウム'],['1から100までの整数のうち素数は何個？','25個','20個','30個','35個'],['楽譜のアレグロが指示するのは？','速く','ゆっくり','弱く','なめらかに'],
 ['元日は何月何日？','1月1日','1月2日','12月31日','2月1日'],['大みそかは何月何日？','12月31日','12月1日','1月31日','11月30日'],['新年に初めて神社や寺へお参りすることは？','初詣','花見','月見','七夕'],['鏡餅の主な材料は？','もち米','小麦','大麦','そば粉'],['クリスマスは何月何日？','12月25日','12月24日','1月25日','11月25日'],['スキーで雪の上をすべるとき足につけるものは？','スキー板','浮き輪','竹馬','ローラースケート'],['新年のあいさつを届けるはがきは？','年賀状','招待状','賞状','領収書'],['水がこおって固体になったものは？','氷','水蒸気','砂','塩'],['冬至のころ、北半球でいちばん短くなるのは？','昼の長さ','1日の長さ','1週間の長さ','月の公転周期'],['年越しそばのそば粉は何の実から作る？','ソバ','イネ','アワ','トウモロコシ'],['おせちの数の子は何の卵？','ニシン','サケ','マグロ','サンマ'],['雪の結晶の基本の形は何回対称？','六回対称','五回対称','七回対称','九回対称'],['門松に使われる松はどんな植物？','常緑樹','一年草','菌類','水草'],['カーリングで氷の上をすべらせる道具は？','ストーン','シャトル','バトン','パック'],['十二支で子（ね）の次に来るのは？','丑','寅','卯','辰'],['空気中の水蒸気が地面などで直接氷の結晶になったものは？','霜','露','雨','虹'],['二十四節気で冬至の次に来るのは？','小寒','大寒','立冬','大雪'],['春の七草の「すずしろ」は何の野菜？','ダイコン','カブ','ニンジン','ゴボウ'],['オリオン座のベテルギウスはどんな星？','赤色超巨星','白色矮星','中性子星','褐色矮星'],['雪の上で日光が強くはね返る、その「反射率」を表すことばは？','アルベド','ドップラー効果','屈折率','粘度'],['バスケットボールのフリースロー1本の得点は？','1点','2点','3点','4点'],['うどんの主な原料は？','小麦粉','片栗粉','きな粉','米ぬか'],['漢字の「木」を二つ横にならべると？','林','森','休','本'],['イタリアの首都は？','ローマ','ミラノ','ナポリ','フィレンツェ'],['磁石のN極とS極を近づけると？','引き合う','反発する','磁力が消える','光る'],['食酢のすっぱさの主な成分は？','酢酸','乳糖','デンプン','食塩'],['将棋で成ると「と金」になる駒は？','歩兵','香車','桂馬','銀将'],['元素記号Agが表す元素は？','銀','金','銅','アルミニウム'],['正方形の対角線の長さは一辺の何倍？','√2倍','√3倍','2倍','3倍'],
 ['楽器のトライアングルは何角形の形？','三角形','四角形','五角形','六角形'],['英語で「橋」を表す単語は？','bridge','cloud','river','stone'],['鉛筆の芯の主な材料の一つは？','黒鉛','鉛','鉄','銅'],['バレーボールで相手コートとの間に張るものは？','ネット','カーテン','ロープの輪','旗'],['ピアノの標準的な鍵盤の数は？','88鍵','66鍵','72鍵','100鍵'],['スエズ運河が結ぶ海は、地中海と何？','紅海','黒海','バルト海','カリブ海'],['「雨後のたけのこ」は何のたとえ？','似たものが次々に現れる','長い間待つ','急に静かになる','少しずつ減る'],['寒天の原料となる生きものは？','テングサなどの海藻','イネ','ダイズ','シイタケ'],['圧力の単位は？','パスカル','ジュール','ワット','テスラ'],['正二十面体の頂点の数は？','12個','8個','20個','30個'],
+['英語で「雲」を表す単語は？','cloud','leaf','rain','snow'],['サンドイッチで具をはさむものは？','パン','豆腐','こんにゃく','寒天'],['陸上のリレーで走者が受け渡す道具は？','バトン','ラケット','ミット','ストーン'],['時計の長針が一周するのに何分かかる？','60分','30分','12分','100分'],['ブラジルの公用語は？','ポルトガル語','スペイン語','フランス語','イタリア語'],['「二の足を踏む」とはどんな意味？','ためらう','急いで走る','繰り返し練習する','順番を抜かす'],['光ファイバーが光を閉じこめて伝えるしくみは？','全反射','回折','分散','偏光'],['オセロの盤面は全部で何マス？','64マス','49マス','81マス','100マス'],['元素記号Snが表す元素は？','スズ','亜鉛','鉛','ケイ素'],['正八面体の辺の数は？','12本','8本','6本','24本'],
 ];
 const BOTS=[['ルナ','av:3'],['ソラ','av:2'],['ミケ','av:16'],['ポチ','av:13']];
 let mm=null,Q=null;
@@ -5433,7 +5434,7 @@ async function shareText(txt){mis('share');try{if(navigator.share){await navigat
   try{await navigator.clipboard.writeText(txt);toast('コピーしたよ。友だちに送ってみて');campShareBonus()}catch(e){toast('コピーできなかった…')}}
 
 /* ================= ミヤブレ！ ================= */
-const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア']];
+const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア'],['フルート','クラリネット'],['お好み焼き','チヂミ'],['しおり','ブックカバー']];
 let M=null;
 function openMysSheet(){openSheet('mystery',{icon:'🐺',title:'ミヤブレ！',sub:'ワードウルフ・少数派をさがせ（3〜8人）',color:'rgba(180,140,255,.15)'});
   $('shBody').innerHTML='<div class="card" style="margin-top:0"><h5>あそびかた</h5><ol class="rules"><li>全員にお題が配られる。でも <b>ウルフだけ少しちがうお題</b>。自分がどっちかは <b>自分にもわからない</b></li><li>順番に <b>ひとことヒント</b> を2周出す（お題そのものは言っちゃダメ）</li><li>話し合って、全員が「準備OK」を押したら <b>投票</b></li><li>ウルフが追放されたら、<b>逆転チャンス</b>：文字数だけをヒントに、多数派のお題を当てればウルフの勝ち！</li><li>5人からは、お題を知らない <b>「白」</b> も入れられる</li><li>何回も遊ぶとポイントがたまる。部屋で1位をめざそう</li></ol></div>'+
@@ -7699,7 +7700,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
   try{const{count}=await sb.from('sync_answers').select('day',{count:'exact',head:true}).eq('user_id',me.id);countUp($('msSync'),count||0,'日')}catch(e){}}
 
 /* ================= アテロ！（お絵かきクイズ） ================= */
-const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ'];
+const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ','すいとう','やどかり','そろばん','つるはし','まつぼっくり','すべりだい','ちょうちん','あんこう'];
 const DQ_DRAW=75000,DQ_PICK=12000;
 const dqNorm=s=>toHira(s).replace(/[\s　ー・ｰ\-]/g,'').toLowerCase();
 let D=null;
@@ -7968,7 +7969,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze'];
+const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -9377,6 +9378,12 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'地球戦争：新しい鉱山が121か所',items:[
+  ['⛏️','地球戦争','鉄鉱石・非鉄金属・レアメタルがとれる州を増やしました（鉄鉱石+45・非鉄金属+40・レアメタル+36）。地球戦争を開くとお知らせが出て、地図で光らせて探せます。新しい鉱山には「NEW」のしるしが付きます（12/22まで）'],
+  ['⚙️','地球戦争','軍団の「ばらばらに攻める」で軍をたくさん入れていると、サーバーの処理が重くなり、まわりの動きまで遅れていたのを直しました'],
+  ['🛠️','地球戦争','軍の画面や軍団の設定を開いている途中で画面を切りかえると、エラーになることがあったのを直しました'],
+  ['❓','クイズとお題','ハヤオセ！に10問、ミヤブレ！に「フルート／クラリネット」など3組、アテロ！にお題8つ、アワセロ！にお題2つを追加しました'],
+  ['🌱','ツナガル','ひとこまを作るとき、書き出しのヒントが出るように。プロフィールから、その人のひとこまを見られるようにしました']]},
  {date:'合言葉がなくてもアカウントを取りもどせるように',items:[
   ['🔑','アカウント','合言葉を決めていなかった人も、前のアカウントを取りもどせるようになりました。最初の画面の「質問に答えて取りもどす」から、アツマルで使っていた名前を入れて、フレンドの名前などの質問に答えてください。合えばその場で戻れます。戻ったら、新しい合言葉を決めてね'],
   ['🪪','登録','新しく登録するときに「このIDはもう使われています」と出たら、そこから取りもどしの画面に進めるようにしました'],
@@ -9936,7 +9943,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'247',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'248',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10506,7 +10513,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=247" defer></script>
+<script src="v140.js?v=248" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
