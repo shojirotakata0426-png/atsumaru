@@ -730,7 +730,7 @@ function mapInput(){const c=$('eaMap');const pts=new Map();let st=null,moved=0,t
   c.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);V.s*=Math.exp(-e.deltaY*0.0015);clampV();V.cx=w[0]-(e.clientX-V.w/2)/V.s;V.cy=w[1]-(e.clientY-V.h/2)/V.s;clampV();EA.dirty=true},{passive:false});
   addEventListener('resize',()=>{if(EA.on)mapResize()})}
 /* 核兵器（v249）：作る・狙って落とす・管理者の解放。サーバー2では使えない */
-function nukeOk(){return EA.wid===1}
+function nukeOk(){return (EA.wid||1)===1}
 function nukeSec(){
   if(!nukeOk())return '';
   if(EA.isAdmin===undefined&&!EA.adminQ){EA.adminQ=1;rpc('am_is_admin',{},true).then(v=>{EA.isAdmin=!!v})}
