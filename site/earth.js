@@ -729,8 +729,31 @@ function mapInput(){const c=$('eaMap');const pts=new Map();let st=null,moved=0,t
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);V.s*=Math.exp(-e.deltaY*0.0015);clampV();V.cx=w[0]-(e.clientX-V.w/2)/V.s;V.cy=w[1]-(e.clientY-V.h/2)/V.s;clampV();EA.dirty=true},{passive:false});
   addEventListener('resize',()=>{if(EA.on)mapResize()})}
+/* 核兵器（v249）：作る・狙って落とす・管理者の解放。サーバー2では使えない */
+function nukeOk(){return EA.wid!==2}
+function nukeSec(){
+  if(!nukeOk())return '';
+  if(EA.isAdmin===undefined&&!EA.adminQ){EA.adminQ=1;rpc('am_is_admin',{},true).then(v=>{EA.isAdmin=!!v})}
+  const N=(EA.me&&EA.me.n)||{};const k=((N.items||{}).nuke)|0;
+  return '<div class="ea-sec" style="margin-top:18px;color:#ffb36a">'+ico('flag',14)+'核兵器 <small>持っている数：'+k+'発</small></div><p style="font-size:12px;opacity:.8;margin:0 0 8px">作るにはお金3000・金属10・レアメタル2が必要です。狙った州は消滅します（同盟や他の国の州も狙えます）。</p><div class="ea-row"><button class="ea-b" id="eaNukeCraft">核を作る</button><button class="ea-b warn" id="eaNukeAim"'+(k>0?'':' disabled')+'>狙って落とす</button></div>'+(EA.isAdmin?'<div class="ea-row" style="margin-top:8px"><button class="ea-b warn" id="eaNukeRel">核兵器を解放（管理者）</button></div>':'')+'<div style="height:14px"></div>';
+}
+function bindNuke(){
+  const c=$('eaNukeCraft');if(c)c.onclick=async()=>{H(5);const r=await rpc('geo_nuke_craft',{});if(r&&r.ok){SFX('open');toast('核をつくったよ');await refreshAll();openLand('set',true)}};
+  const a=$('eaNukeAim');if(a)a.onclick=()=>{EA.nukeAim=true;closePanel();toast('狙う州をタップしてね')};
+  const rl=$('eaNukeRel');if(rl)rl.onclick=async()=>{if(!await confirmEa('核兵器を解放','全員に核を1発ずつ配ります。よいですか？','解放する',true))return;const r=await rpc('geo_nuke_release',{});if(r&&r.ok){nukeFx();await refreshAll()}};
+}
+async function nukeFire(id){
+  const p=P[id];if(!await confirmEa('核を落とす',(p?p.name:'この州')+'を消滅させます。土地も軍もなくなり、元にはもどせません。','落とす',true))return;
+  const r=await rpc('geo_nuke_fire',{p_prov:id});if(r&&r.ok){nukeFx();await refreshAll();EA.dirty=true}
+}
+function nukeFx(){
+  if(document.getElementById('nukeFx'))return;
+  if(!document.getElementById('nukeCss')){const s=document.createElement('style');s.id='nukeCss';s.textContent='#nukeFx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}#nukeFx .nk-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:nkF 1.6s ease-out .15s forwards}#nukeFx .nk-cloud{position:absolute;left:50%;top:50%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0%,#ff7a3a 30%,#7a2a1a 60%,transparent 70%);opacity:0;transform:scale(.2);animation:nkC 2.4s cubic-bezier(.2,.7,.2,1) .3s forwards}@keyframes nkF{0%{opacity:0}10%{opacity:.9}100%{opacity:0}}@keyframes nkC{0%{opacity:0;transform:scale(.2)}30%{opacity:.85}100%{opacity:0;transform:scale(1.6)}}@media (prefers-reduced-motion:reduce){#nukeFx .nk-flash,#nukeFx .nk-cloud{animation-duration:.01s}}';document.head.appendChild(s)}
+  const d=document.createElement('div');d.id='nukeFx';d.innerHTML='<div class="nk-flash"></div><div class="nk-cloud"></div>';document.body.appendChild(d);setTimeout(()=>d.remove(),3200);
+}
 function mapTap(x,y){if(!EA.moveMode)for(const bb of BOSSES){if(Math.hypot(bb.x-x,bb.y-y)<30){bossPanel(bb.b);return}}if(!EA.moveMode)for(const a of ARMS){if(Math.abs(a.x-x)<26&&Math.abs(a.y-y)<(a.h||14)){if(a.ids.length===1)selectArmy(a.ids[0]);else selectProv(a.prov,'armies');return}}
   const id=provAt(x,y);if(id==null){if(!EA.moveMode){EA.sel=null;closePanel()}return}
+  if(EA.nukeAim){EA.nukeAim=false;nukeFire(id);return}
   if(EA.multiPick){multiPickEnd();H(8);sendArmyList(id);return}
   if(EA.moveMode){planMove(id);return}
   if(EA.found&&alive())EA.found=null;if(EA.found&&EA.found.step===1){foundPick(id);return}
@@ -1441,9 +1464,9 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
       '<div class="ea-sec">'+ico('people',14)+'兵役の法律</div><div class="ea-sel">'+Object.keys(LAW).map(k=>'<button data-law="'+k+'" class="'+(N.law===k?'on':'')+'"><b>'+LAW[k][0]+'</b><small>'+LAW[k][1]+'</small></button>').join('')+'</div>'+
       '<div class="ea-sec">'+ico('crown',14)+'政治体制 <small>変えると安定度−15</small></div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(N.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>'+
       ''+((EA.worlds&&(EA.worlds.worlds||[]).length>1)?'<div class="ea-sec">'+ico('globe',14)+'サーバー <small>'+esc2(wName())+'で遊んでいます</small></div>':'')+'<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
-      '<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
+      nukeSec()+'<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
   panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();if(tab==='auto')autoLoad();
-  const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();EA.wpicked=false;await loadWid();await refreshAll();advSay('国をたたみました。サーバーをえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
+  bindNuke();const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();EA.wpicked=false;await loadWid();await refreshAll();advSay('国をたたみました。サーバーをえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
   const pn=$('eaPanel');pn.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.gp];setMode('map');flyTo(p.lon,p.lat,EA.home?Math.max(V.s,3):3);selectProv(p.id,'fac')});
   pn.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('b',b.dataset.bu)});pn.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('n',b.dataset.bn)});pn.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('t',b.dataset.bt)});
   {const bc=$('eaBpClr');if(bc)bc.onclick=async()=>{if(!await confirmEa('予約をやめる','まだ始まっていない強化の予約をすべて取り消します（お金はまだ払っていません）','取り消す'))return;await rpc('geo_bplan_clear',{});await refreshMe();openLand('build',true)};
