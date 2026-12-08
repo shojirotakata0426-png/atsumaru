@@ -118,7 +118,7 @@ async function seedIfNeeded(){const st=await rpc('geo_seed_status',{},true);if(!
   loadUI('世界をつくっています…',0);let i=0;for(const k of parts){const txt=await (await fetch('geo/seed/'+k+'.json')).text();const r=await rpc('geo_seed',{p_part:k,p_data:txt},true);if(!r||!r.ok){loadUI('準備に失敗しました。もう一度ひらいてね',-1);return false}i++;loadUI('世界をつくっています… '+i+'/'+parts.length,i/parts.length)}
   loadUI(null);return true}
 let prevMe=null;
-async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if(!w)return;
+async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if(!w)return;rpc('geo_rad_list',{},true).then(r=>{EA.rad=new Set(Array.isArray(r)?r:[]);EA.dirty=true}).catch(()=>{});
   if(w.now)srvOff=new Date(w.now).getTime()+(w._age||0)-Date.now();
   if(w.cpu){EA.cpu={};EA.cpuCap=new Map();w.cpu.forEach(c=>{EA.cpu[c[0]]={name:c[1],cap:c[2],alive:c[3]};if(c[3])EA.cpuCap.set(c[2],c[0])});ovDirty=true}
   if(w.mil){EA.mil=new Map(w.mil.map(x=>[x[0],x[1]]))}
@@ -624,7 +624,7 @@ function drawMap(){if(!mctx||EA.mode!=='map')return;const g=mctx;const s=V.s;g.s
     if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd23f';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);{let px=a0.lx;EA.plan.path.forEach(id=>{const q=P[id];let dx=q.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;g.lineTo(px,q.ly)})}g.stroke();g.setLineDash([])}
     drawFront(g,s,now);fxDraw(g,s,now);
   }
-  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawArmies(g,now);if(EA.home)homeBadges(g)}
+  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawRad(g,now);drawArmies(g,now);if(EA.home)homeBadges(g)}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function skull(g,x,y,r,lv){g.save();g.translate(x,y);g.fillStyle='rgba(20,6,6,.85)';g.beginPath();g.arc(0,0,r+3,0,7);g.fill();g.strokeStyle='#ff6a5a';g.lineWidth=1.6;g.stroke();
   g.fillStyle='#ffe0d8';g.beginPath();g.arc(0,-r*.15,r*.62,0,7);g.fill();g.fillRect(-r*.36,r*.2,r*.72,r*.42);g.fillStyle='#2a0808';g.beginPath();g.arc(-r*.24,-r*.18,r*.17,0,7);g.arc(r*.24,-r*.18,r*.17,0,7);g.fill();
@@ -731,11 +731,12 @@ function mapInput(){const c=$('eaMap');const pts=new Map();let st=null,moved=0,t
   addEventListener('resize',()=>{if(EA.on)mapResize()})}
 /* 核兵器（v249）：作る・狙って落とす・管理者の解放。サーバー2では使えない */
 function nukeOk(){return (EA.wid||1)===1}
+function nukeCss(){if(document.getElementById('nukeCss2'))return;const s=document.createElement('style');s.id='nukeCss2';s.textContent='.nk-hot{position:relative;background:linear-gradient(135deg,#ff3d2e,#b3121c)!important;color:#fff!important;border:1px solid rgba(255,190,150,.7)!important;font-weight:800}.nk-hot::after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 18px 4px rgba(255,80,40,.7);opacity:.3;animation:nkPulse 1.6s ease-in-out infinite;pointer-events:none}.nk-hot[disabled]{background:#3a2a2a!important;opacity:.6}.nk-hot[disabled]::after{animation:none;opacity:0}@keyframes nkPulse{0%,100%{opacity:.25}50%{opacity:.95}}@media (prefers-reduced-motion:reduce){.nk-hot::after{animation:none}}';document.head.appendChild(s)}
 function nukeSec(){
-  if(!nukeOk())return '';
+  if(!nukeOk())return '';nukeCss();
   if(EA.isAdmin===undefined&&!EA.adminQ){EA.adminQ=1;rpc('am_is_admin',{},true).then(v=>{EA.isAdmin=!!v})}
   const N=(EA.me&&EA.me.n)||{};const k=((N.items||{}).nuke)|0;
-  return '<div class="ea-sec" style="margin-top:18px;color:#ffb36a">'+ico('flag',14)+'核兵器 <small>持っている数：'+k+'発</small></div><p style="font-size:12px;opacity:.8;margin:0 0 8px">作るにはお金3000・金属10・レアメタル2が必要です。狙った州は消滅します（同盟や他の国の州も狙えます）。</p><div class="ea-row"><button class="ea-b" id="eaNukeCraft">核を作る</button><button class="ea-b warn" id="eaNukeAim"'+(k>0?'':' disabled')+'>狙って落とす</button></div>'+(EA.isAdmin?'<div class="ea-row" style="margin-top:8px"><button class="ea-b warn" id="eaNukeRel">核兵器を解放（管理者）</button></div>':'')+'<div style="height:14px"></div>';
+  return '<div class="ea-sec" style="margin-top:18px;color:#ffb36a">'+ico('flag',14)+'核兵器 <small>持っている数：'+k+'発</small></div><p style="font-size:12px;opacity:.8;margin:0 0 8px">作るにはお金3000・金属10・レアメタル2が必要です。狙った州は消滅します（同盟や他の国の州も狙えます）。</p><div class="ea-row"><button class="ea-b" id="eaNukeCraft">核を作る</button><button class="ea-b nk-hot" id="eaNukeAim"'+(k>0?'':' disabled')+'>狙って落とす</button></div>'+(EA.isAdmin?'<div class="ea-row" style="margin-top:8px"><button class="ea-b warn" id="eaNukeRel">核兵器を解放（管理者）</button></div>':'')+'<div style="height:14px"></div>';
 }
 function bindNuke(){
   const c=$('eaNukeCraft');if(c)c.onclick=async()=>{H(5);const r=await rpc('geo_nuke_craft',{});if(r&&r.ok){SFX('open');toast('核をつくったよ');await refreshAll();openLand('set',true)}};
@@ -2048,6 +2049,7 @@ document.addEventListener('click',async e=>{const r=e.target.closest&&e.target.c
 let BOSSES=[];const BIM={};function bImg(k){const src=IMG['boss_'+k];if(!src)return null;let im=BIM[k];if(!im){im=new Image();im.src=src;BIM[k]=im}return im.complete&&im.naturalWidth?im:null}
 const BOSSK={golem:{ic:'🗿',c:'#d8b27f',t:'大地を砕く古代の巨人兵器。守りがとても固い（ダメージが入りにくい）'},dragon:{ic:'🐉',c:'#ff5a3c',t:'炎を吐く機械仕掛けの竜。反撃がはげしい（軍の被害が大きい）'},kraken:{ic:'🦑',c:'#5ab0ff',t:'海から現れた巨大な獣。体力がとても多い'}};
 const bossAt=pid=>(EA.world&&EA.world.boss||[]).find(b=>b.prov===pid);
+function drawRad(g,now){if(!EA.rad||!EA.rad.size)return;const t=now/1000,k=1/V.s;for(const id of EA.rad){const p=P[id];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly);if(x<-80||x>V.w+80||y<-80||y>V.h+80)continue;g.save();g.globalAlpha=.9;g.fillStyle='rgba(20,12,8,.8)';g.beginPath();g.arc(x,y,9*k,0,7);g.fill();g.strokeStyle='rgba(255,200,80,'+(0.35+0.4*Math.sin(t*3))+')';g.lineWidth=2*k;g.beginPath();g.arc(x,y,(14+3*Math.sin(t*3))*k,0,7);g.stroke();g.restore()}}
 function drawBosses(g,now){BOSSES=[];const L=(EA.world&&EA.world.boss)||[];for(const b of L){const p=P[b.prov];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly)-6;if(x<-60||x>V.w+60||y<-60||y>V.h+60)continue;const K=BOSSK[b.kind]||BOSSK.golem;const t=now/1000;
     const R=24+Math.min(10,b.lv*2);const pulse=1+Math.sin(t*3)*.08;
     g.save();g.globalAlpha=.35+Math.sin(t*3)*.12;g.fillStyle=K.c;g.beginPath();g.arc(x,y,R*1.7*pulse,0,7);g.fill();g.restore();
