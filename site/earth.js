@@ -748,8 +748,26 @@ async function nukeFire(id){
 }
 function nukeFx(){
   if(document.getElementById('nukeFx'))return;
-  if(!document.getElementById('nukeCss')){const s=document.createElement('style');s.id='nukeCss';s.textContent='#nukeFx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}#nukeFx .nk-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:nkF 1.6s ease-out .15s forwards}#nukeFx .nk-cloud{position:absolute;left:50%;top:50%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0%,#ff7a3a 30%,#7a2a1a 60%,transparent 70%);opacity:0;transform:scale(.2);animation:nkC 2.4s cubic-bezier(.2,.7,.2,1) .3s forwards}@keyframes nkF{0%{opacity:0}10%{opacity:.9}100%{opacity:0}}@keyframes nkC{0%{opacity:0;transform:scale(.2)}30%{opacity:.85}100%{opacity:0;transform:scale(1.6)}}@media (prefers-reduced-motion:reduce){#nukeFx .nk-flash,#nukeFx .nk-cloud{animation-duration:.01s}}';document.head.appendChild(s)}
-  const d=document.createElement('div');d.id='nukeFx';d.innerHTML='<div class="nk-flash"></div><div class="nk-cloud"></div>';document.body.appendChild(d);setTimeout(()=>d.remove(),3200);
+  if(!document.getElementById('nukeCss')){const s=document.createElement('style');s.id='nukeCss';s.textContent=
+  '#nukeFx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}'+
+  '#nukeFx.sh{animation:nkShake .6s .25s linear}'+
+  '#nukeFx .nk-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff 0%,#ffe9b8 35%,#ff9a4a 70%,#000 100%);opacity:0;animation:nkF 1.8s ease-out .05s forwards}'+
+  '#nukeFx .nk-ball{position:absolute;left:50%;top:55%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;background:radial-gradient(circle,#fff6d6 0%,#ffc26b 25%,#ff6a2a 55%,rgba(120,30,10,0) 72%);opacity:0;transform:scale(.1);animation:nkB 1.1s cubic-bezier(.2,.7,.2,1) .15s forwards}'+
+  '#nukeFx .nk-ring{position:absolute;left:50%;top:55%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;border:3px solid rgba(255,220,160,.9);box-shadow:0 0 30px rgba(255,160,80,.7);opacity:0;transform:scale(.2);animation:nkR 1.6s cubic-bezier(.1,.6,.2,1) .2s forwards}'+
+  '#nukeFx .nk-stem{position:absolute;left:50%;bottom:0;width:14vmin;height:60vh;margin-left:-7vmin;background:linear-gradient(180deg,rgba(255,170,90,.85),rgba(90,40,20,.7) 60%,rgba(0,0,0,0));transform:scaleY(0);transform-origin:bottom;opacity:0;animation:nkS 1.8s ease-out .5s forwards}'+
+  '#nukeFx .nk-cap{position:absolute;left:50%;top:22%;width:70vmin;height:34vmin;margin-left:-35vmin;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffd9a0 0%,#ff7a3a 30%,#6a2418 60%,rgba(40,10,5,0) 72%);opacity:0;transform:translateY(40vh) scale(.2);animation:nkC 2.6s cubic-bezier(.2,.7,.2,1) .7s forwards}'+
+  '#nukeFx .nk-msg{position:absolute;left:0;right:0;top:12%;text-align:center;color:#ffe9c8;font:700 18px/1.4 sans-serif;letter-spacing:.2em;opacity:0;animation:nkM 2.6s ease-out .4s forwards}'+
+  '@keyframes nkF{0%{opacity:0}8%{opacity:1}100%{opacity:0}}'+
+  '@keyframes nkB{0%{opacity:0;transform:scale(.1)}25%{opacity:1}100%{opacity:0;transform:scale(2.4)}}'+
+  '@keyframes nkR{0%{opacity:0;transform:scale(.2)}20%{opacity:.9}100%{opacity:0;transform:scale(9)}}'+
+  '@keyframes nkS{0%{opacity:0;transform:scaleY(0)}30%{opacity:.9}100%{opacity:0;transform:scaleY(1)}}'+
+  '@keyframes nkC{0%{opacity:0;transform:translateY(40vh) scale(.2)}30%{opacity:.9}100%{opacity:0;transform:translateY(-6vh) scale(1.5)}}'+
+  '@keyframes nkM{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}'+
+  '@keyframes nkShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-6px,4px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-4px,-6px)}60%{transform:translate(4px,6px)}75%{transform:translate(-2px,2px)}}'+
+  '@media (prefers-reduced-motion:reduce){#nukeFx.sh{animation:none}#nukeFx .nk-flash,#nukeFx .nk-ball,#nukeFx .nk-ring,#nukeFx .nk-stem,#nukeFx .nk-cap,#nukeFx .nk-msg{animation-duration:.01s;animation-delay:0s}}';document.head.appendChild(s)}
+  const d=document.createElement('div');d.id='nukeFx';d.className='sh';
+  d.innerHTML='<div class="nk-flash"></div><div class="nk-ring"></div><div class="nk-ball"></div><div class="nk-stem"></div><div class="nk-cap"></div><div class="nk-msg">核兵器 投下</div>';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3600);
 }
 function mapTap(x,y){if(!EA.moveMode)for(const bb of BOSSES){if(Math.hypot(bb.x-x,bb.y-y)<30){bossPanel(bb.b);return}}if(!EA.moveMode)for(const a of ARMS){if(Math.abs(a.x-x)<26&&Math.abs(a.y-y)<(a.h||14)){if(a.ids.length===1)selectArmy(a.ids[0]);else selectProv(a.prov,'armies');return}}
   const id=provAt(x,y);if(id==null){if(!EA.moveMode){EA.sel=null;closePanel()}return}
