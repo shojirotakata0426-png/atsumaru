@@ -100,6 +100,26 @@ input.txt:focus{outline:none;border-color:var(--accent)}
 .cta .go{flex:0 0 auto;background:var(--accent2);color:#fff;font-weight:900;font-size:13px;padding:11px 15px;border-radius:999px;text-decoration:none}
 .foot{text-align:center;padding:14px 0 4px;color:var(--mute);font-size:11px;font-weight:700}
 .foot a{color:var(--accent2);font-weight:900;text-decoration:none}
+/* ホーム（リッチ版） */
+.hero{position:relative;background:linear-gradient(160deg,#2c2556,#191535);border:2px solid var(--line);border-radius:24px;padding:22px 18px;overflow:hidden;margin:4px 0 16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.hero::before{content:"";position:absolute;left:0;right:0;top:-30%;height:70%;background:radial-gradient(60% 100% at 50% 0,rgba(255,216,77,.18),transparent 70%);pointer-events:none}
+.demo{width:186px;max-width:60%;display:block;margin:0 auto 14px;position:relative}
+.demo .hpath{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(255,216,77,.8));stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-in-out infinite}
+.demo .sil{opacity:.3;transform-box:fill-box;transform-origin:center;animation:silpop 5s ease-in-out infinite}
+.demo .cellbg{fill:#1b1636;stroke:rgba(255,255,255,.08);stroke-width:1.5}
+@keyframes draw{0%{stroke-dashoffset:1}38%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes silpop{0%,72%,100%{opacity:.28;transform:scale(.9)}24%,58%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.demo .sil{opacity:1;animation:none}.demo .hpath{stroke-dashoffset:0;animation:none}}
+.hero h1{font-size:23px;font-weight:900;line-height:1.5;text-align:center;margin-bottom:9px}
+.hero h1 .hl{color:var(--accent);text-shadow:0 0 16px rgba(255,216,77,.5)}
+.hero .hsub{color:var(--mute);font-size:13px;font-weight:700;line-height:1.75;text-align:center;margin:0 auto 18px;max-width:24em}
+.secH{font-size:12px;font-weight:900;color:var(--mute);margin:20px 4px 10px;letter-spacing:.06em}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:13px;background:var(--bg2);border:2px solid var(--line);border-radius:15px;padding:13px 15px}
+.step .num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#ffe26a,#ffcf2b);color:#4a3800;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step .tx{font-size:13.5px;font-weight:800;line-height:1.4}.step .tx small{display:block;color:var(--mute);font-weight:700;font-size:11.5px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 2px}
+.chips span{background:var(--bg2);border:1.5px solid var(--line);color:var(--mute);font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2550;border:2px solid var(--line);color:#fff;font-weight:800;font-size:13px;padding:11px 18px;border-radius:999px;z-index:90;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
@@ -115,16 +135,45 @@ input.txt:focus{outline:none;border-color:var(--accent)}
 
   <!-- ホーム -->
   <section id="home">
-    <h2>みんなでポーズして、1まいの絵を完成！</h2>
-    <p class="lead">えらんだ絵の線を、ますごとに分けます。みんなで一人ひとり、その線に合わせてポーズして撮ると、全部そろって<b>ひとつの絵</b>になります。リンクを渡せば、それぞれのスマホから参加できます。</p>
-    <button class="btn pri" id="toMake">へやをつくる</button>
-    <div class="card" style="margin-top:14px">
+    <div class="hero">
+      <svg class="demo" viewBox="0 0 300 300" aria-hidden="true">
+        <g>
+          <rect class="cellbg" x="8" y="8" width="84" height="84" rx="15"/><rect class="cellbg" x="108" y="8" width="84" height="84" rx="15"/><rect class="cellbg" x="208" y="8" width="84" height="84" rx="15"/>
+          <rect class="cellbg" x="8" y="108" width="84" height="84" rx="15"/><rect class="cellbg" x="108" y="108" width="84" height="84" rx="15"/><rect class="cellbg" x="208" y="108" width="84" height="84" rx="15"/>
+          <rect class="cellbg" x="8" y="208" width="84" height="84" rx="15"/><rect class="cellbg" x="108" y="208" width="84" height="84" rx="15"/><rect class="cellbg" x="208" y="208" width="84" height="84" rx="15"/>
+        </g>
+        <g fill="#ded7f2">
+          <g class="sil" style="animation-delay:0s"><circle cx="50" cy="42" r="14"/><rect x="26" y="58" width="48" height="34" rx="18"/></g>
+          <g class="sil" style="animation-delay:.5s"><circle cx="250" cy="42" r="14"/><rect x="226" y="58" width="48" height="34" rx="18"/></g>
+          <g class="sil" style="animation-delay:1s"><circle cx="150" cy="142" r="14"/><rect x="126" y="158" width="48" height="34" rx="18"/></g>
+          <g class="sil" style="animation-delay:1.5s"><circle cx="50" cy="242" r="14"/><rect x="26" y="258" width="48" height="34" rx="18"/></g>
+          <g class="sil" style="animation-delay:2s"><circle cx="250" cy="242" r="14"/><rect x="226" y="258" width="48" height="34" rx="18"/></g>
+        </g>
+        <path class="hpath" pathLength="1" d="M150 95 C132 55 75 48 51 87 C24 129 48 177 99 216 C126 240 150 267 150 273 C150 267 174 240 201 216 C252 177 276 129 249 87 C225 48 168 55 150 95 Z"/>
+      </svg>
+      <h1>みんなでポーズして、<br><span class="hl">1まいの絵</span>を完成！</h1>
+      <p class="hsub">えらんだ絵の線を、ますごとに分担。線に合わせてポーズして撮ると、全部そろって、みんなで1まいの絵になります。</p>
+      <button class="btn pri" id="toMake">へやをつくる</button>
+    </div>
+
+    <div class="card">
       <label class="fld">へやコードで参加</label>
       <div class="row">
         <input class="txt" id="joinCode" placeholder="5文字コード" maxlength="5" autocapitalize="characters" style="flex:2;text-transform:uppercase;letter-spacing:.15em">
         <button class="btn sec mini" id="toJoin" style="flex:1">入る</button>
       </div>
     </div>
+
+    <div class="secH">あそびかた</div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><span class="tx">絵とマスの数をえらんで、へやをつくる<small>ハート・星など／2×2〜4×4（＝人数）</small></span></div>
+      <div class="step"><span class="num">2</span><span class="tx">リンクを配って、みんなを集める<small>それぞれのスマホから参加できる</small></span></div>
+      <div class="step"><span class="num">3</span><span class="tx">あいたますで、線に合わせてポーズ！<small>全部そろうと、1まいの絵が完成</small></span></div>
+    </div>
+
+    <div class="secH">こんなときに</div>
+    <div class="chips"><span>クラス会</span><span>たんじょうび</span><span>サークル</span><span>家族で</span><span>推し活</span><span>打ち上げ</span></div>
+
     <div class="foot">これは「アツマル」のあそびのひとつ<br><a href="https://atsumaru-7sn.pages.dev/?from=posemosaic">▶ アツマルで遊ぶ（友だちとオンライン）</a></div>
   </section>
 
@@ -283,9 +332,8 @@ function drawMosaic(canvas,strong){const mc=canvas||$('mcv');const N=room.cols,g
   g.fillStyle='#0d0b1e';g.fillRect(0,0,mc.width,mc.height);
   const guide=markCanvasFor();
   for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,x=c*GPX,y=r*GPX;const im=imgCache[i]&&imgCache[i].el;
-    if(im){g.drawImage(im,x,y,GPX,GPX);}else{g.drawImage(guide,x,y,GPX,GPX,x,y,GPX,GPX);}}
-  // 線を上に薄くかさねて、絵として読めるように
-  g.globalAlpha=im_any()?(strong?.32:.22):0;g.drawImage(strong?room._mkS:guide,0,0);g.globalAlpha=1;
+    if(im){g.drawImage(im,x,y,GPX,GPX);}            // 撮影済み：写真だけ（線は消す）
+    else{g.drawImage(guide,x,y,GPX,GPX,x,y,GPX,GPX);}} // あいてる：半透明の線ガイド
   if(strong){g.fillStyle='rgba(255,255,255,.9)';g.font='700 '+Math.round(mc.width*.03)+'px "Zen Maru Gothic",sans-serif';g.textAlign='right';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6;g.fillText('ポーズモザイク',mc.width-14,mc.height-16);g.shadowBlur=0;}}
 function im_any(){return Object.keys(imgCache).length>0;}
 function paintCells(){const tg=$('tgrid');[...tg.children].forEach(d=>{const i=+d.dataset.i;const filled=!!(imgCache[i]&&imgCache[i].el);
@@ -318,7 +366,7 @@ $('shareImg').onclick=async()=>{const text='みんなでポーズして1まい�
 
 /* ---- 撮影 ---- */
 const svid=$('svid'),gcanvas=$('gcanvas'),work=$('work');let sstream=null,sface='user',smir=true,sidx=0,capData=null;
-async function openShoot(i){sidx=i;$('shoot').hidden=false;$('sprev').classList.remove('on');$('stip').textContent='線に合わせてポーズ！（'+(i+1)+'ばんめ）';
+async function openShoot(i){sidx=i;$('shoot').hidden=false;$('sprev').classList.remove('on');$('stip').textContent='線に合わせてポーズ！線は写真に入らないよ';
   drawGuide();try{await startSCam('user');}catch(e){toast('カメラが使えないよ');}}
 function drawGuide(){const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;const guide=markCanvasFor();
   // ステージに合わせて正方形ガイドを中央に
@@ -326,8 +374,8 @@ function drawGuide(){const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;const guide
     gcanvas.width=W;gcanvas.height=H;const g=gcanvas.getContext('2d');g.clearRect(0,0,W,H);
     const ox=(W-S)/2,oy=(H-S)/2;
     // 枠
-    g.drawImage(room._mkS, c*GPX,r*GPX,GPX,GPX, ox,oy,S,S);
-    g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.strokeRect(ox+1.5,oy+1.5,S-3,S-3);
+    g.globalAlpha=.5;g.drawImage(room._mkS, c*GPX,r*GPX,GPX,GPX, ox,oy,S,S);g.globalAlpha=1;
+    g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=3;g.strokeRect(ox+1.5,oy+1.5,S-3,S-3);
     $('frameM').style.clipPath='none';});}
 async function startSCam(f){if(sstream)sstream.getTracks().forEach(t=>t.stop());
   sstream=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1280},height:{ideal:1280}},audio:false});
@@ -341,9 +389,8 @@ $('sshot').onclick=()=>{const OUT=480;work.width=OUT;work.height=OUT;const g=wor
   const st=$('stage'),W=st.clientWidth,H=st.clientHeight,S=Math.min(W,H),scl=Math.max(W/vw,H/vh),sideV=S/scl;
   const sx=(vw-sideV)/2,sy=(vh-sideV)/2;
   g.save();if(smir){g.translate(OUT,0);g.scale(-1,1);}g.drawImage(svid,sx,sy,sideV,sideV,0,0,OUT,OUT);g.restore();
-  // ガイドの線を薄く焼き込み（絵としてつながるように）
-  const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;g.globalAlpha=.9;g.drawImage(room._mkS,c*GPX,r*GPX,GPX,GPX,0,0,OUT,OUT);g.globalAlpha=1;
-  capData=work.toDataURL('image/jpeg',.72);$('spimg').src=capData;$('sprev').classList.add('on');
+  // 線は焼き込まない（ポーズが見えるように写真だけ）
+  capData=work.toDataURL('image/jpeg',.78);$('spimg').src=capData;$('sprev').classList.add('on');
   const f=$('sflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}};
 $('reshoot').onclick=()=>$('sprev').classList.remove('on');
 $('useShot').onclick=async()=>{if(!capData)return;const b=$('useShot');b.disabled=true;b.innerHTML='<span class="spin"></span>';
