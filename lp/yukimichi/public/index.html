@@ -185,6 +185,20 @@ a{color:inherit}
 .area-h span{display:block;font-size:11.5px;color:var(--mute);line-height:1.5}
 .area-h em{margin-left:auto;font-style:normal;font-size:12px;color:var(--lamp);font-weight:700;white-space:nowrap}
 .area.lock{opacity:.45}
+.tour{display:block;position:relative;width:100%;margin-top:14px;border-radius:22px;overflow:hidden;text-align:left;min-height:176px;background:linear-gradient(135deg,#2c4c8f,#1a2d5a);box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,207,90,.55);transition:transform .15s}
+.tour:active{transform:scale(.985)}
+.tour canvas{position:absolute;right:0;top:0;width:58%;height:100%}
+.tour-tx{position:relative;padding:16px 16px 16px;width:66%;background:linear-gradient(90deg,rgba(26,45,90,.95) 70%,rgba(26,45,90,0))}
+.tour-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--lamp);color:#3a2208;font-size:11px;font-weight:900;letter-spacing:.05em}
+.tour b{display:block;font-family:var(--title);font-size:30px;letter-spacing:.06em;margin-top:6px;line-height:1.15}
+.tour-sub{display:block;font-size:12px;color:var(--snow2);line-height:1.55;margin-top:4px}
+.tour-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}
+.tour-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd86b,#ff9f5a)}
+.tour-go{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#ffd86b,#ffad47);color:#3a2208;font-weight:900;font-size:14.5px;box-shadow:0 4px 14px rgba(255,180,70,.35)}
+.tour-go:after{content:"›";font-size:18px;line-height:1}
+.menu1{margin-top:10px}
+.menu1 button{width:100%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:13px 14px;text-align:left}
+.menu1 b{font-size:15px}.menu1 span{font-size:11.5px;color:var(--mute)}.menu1 em{margin-left:auto;font-style:normal;font-size:20px;color:var(--mute)}
 .stg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
 .stg{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;position:relative}
 .stg small{font-size:9px;letter-spacing:-1px;color:var(--lamp);margin-top:2px;height:11px}
@@ -241,6 +255,16 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
     <button class="big-btn lamp" id="goBtn">配達をはじめる</button>
     <div class="streak" id="streak"></div>
   </div>
+  <button class="tour" id="toStages">
+    <canvas id="tourCv" aria-hidden="true"></canvas>
+    <div class="tour-tx">
+      <span class="tour-tag" id="tourTag">100ステージ</span>
+      <b>町めぐり</b>
+      <span class="tour-sub">5つの地区を順番に。坂・橋・手紙をひとつずつ覚えよう</span>
+      <div class="tour-bar"><i id="tourBar"></i></div>
+      <span class="tour-go" id="tourGo">町めぐりをはじめる</span>
+    </div>
+  </button>
   <div class="sec"><h3>あそびかた</h3><div class="steps">
   <div class="step"><i>1</i><svg viewBox="0 0 96 64"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient></defs><rect width="96" height="64" rx="10" fill="#1a2d5a"/><line x1="20" y1="40" x2="76" y2="40" stroke="#566c97" stroke-width="9" stroke-linecap="round"/><line x1="20" y1="40" x2="76" y2="40" stroke="#f3f7fd" stroke-width="7" stroke-linecap="round"/><g transform="translate(20 38)"><rect x="-7" y="-5" width="14" height="10" fill="#b5643f"/><path d="M-9-4L0-12 9-4z" fill="#2b3b66"/><path d="M-9.5-4L0-12.5 9.5-4 6-3.4 0-9-6-3.4z" fill="#f4f8ff"/><rect x="-5" y="-2" width="3.4" height="3.6" fill="#1a2647"/><rect x="1.6" y="-2" width="3.4" height="3.6" fill="#1a2647"/></g><g transform="translate(76 38)"><rect x="-7" y="-5" width="14" height="10" fill="#b5643f"/><path d="M-9-4L0-12 9-4z" fill="#2b3b66"/><path d="M-9.5-4L0-12.5 9.5-4 6-3.4 0-9-6-3.4z" fill="#f4f8ff"/><rect x="-5" y="-2" width="3.4" height="3.6" fill="#1a2647"/><rect x="1.6" y="-2" width="3.4" height="3.6" fill="#1a2647"/></g><g transform="translate(22 40)"><circle r="9" fill="none" stroke="#ffcf5a" stroke-width="1.6" opacity=".9"/><circle r="14" fill="none" stroke="#ffcf5a" stroke-width="1" opacity=".45"/><path d="M-2 2v-9a2 2 0 0 1 4 0v7l5 1.4c1.6.5 2.4 2 2 3.6l-1.4 5.5H-1l-4.5-5.6c-.8-1 .1-2.6 1.4-2.3z" fill="#fff" stroke="#1d2742" stroke-width="1.1" stroke-linejoin="round" transform="translate(2 6)"/></g></svg><b>家をタッチ</b><span>どの家からでも出発できる</span></div>
   <div class="step"><i>2</i><svg viewBox="0 0 96 64"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient></defs><rect width="96" height="64" rx="10" fill="#1a2d5a"/><line x1="20" y1="40" x2="76" y2="40" stroke="#566c97" stroke-width="9" stroke-linecap="round"/><line x1="20" y1="40" x2="76" y2="40" stroke="#aebfdb" stroke-width="7" stroke-linecap="round"/><ellipse cx="30" cy="39" rx="1.6" ry=".9" fill="#58709a"/><ellipse cx="35" cy="41" rx="1.6" ry=".9" fill="#58709a"/><ellipse cx="40" cy="39" rx="1.6" ry=".9" fill="#58709a"/><ellipse cx="45" cy="41" rx="1.6" ry=".9" fill="#58709a"/><ellipse cx="50" cy="39" rx="1.6" ry=".9" fill="#58709a"/><ellipse cx="55" cy="41" rx="1.6" ry=".9" fill="#58709a"/><g transform="translate(20 38)"><rect x="-7" y="-5" width="14" height="10" fill="#b5643f"/><path d="M-9-4L0-12 9-4z" fill="#2b3b66"/><path d="M-9.5-4L0-12.5 9.5-4 6-3.4 0-9-6-3.4z" fill="#f4f8ff"/><rect x="-5" y="-2" width="3.4" height="3.6" fill="#1a2647"/><rect x="1.6" y="-2" width="3.4" height="3.6" fill="#1a2647"/></g><g transform="translate(76 38)"><rect x="-7" y="-5" width="14" height="10" fill="#b5643f"/><path d="M-9-4L0-12 9-4z" fill="#2b3b66"/><path d="M-9.5-4L0-12.5 9.5-4 6-3.4 0-9-6-3.4z" fill="#f4f8ff"/><rect x="-5" y="-2" width="3.4" height="3.6" fill="#1a2647"/><rect x="1.6" y="-2" width="3.4" height="3.6" fill="#1a2647"/></g><path d="M28 26h36" stroke="#ffcf5a" stroke-width="2" stroke-dasharray="3 3"/><path d="M62 22l5 4-5 4" fill="none" stroke="#ffcf5a" stroke-width="2"/><g transform="translate(64 40)"><circle r="9" fill="none" stroke="#ffcf5a" stroke-width="1.6" opacity=".9"/><circle r="14" fill="none" stroke="#ffcf5a" stroke-width="1" opacity=".45"/><path d="M-2 2v-9a2 2 0 0 1 4 0v7l5 1.4c1.6.5 2.4 2 2 3.6l-1.4 5.5H-1l-4.5-5.6c-.8-1 .1-2.6 1.4-2.3z" fill="#fff" stroke="#1d2742" stroke-width="1.1" stroke-linejoin="round" transform="translate(2 6)"/></g></svg><b>道をなぞる</b><span>となりの家まで指ですーっと</span></div>
@@ -249,10 +273,7 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
     <div class="gmchips"><button data-gm="slope"><svg viewBox="0 0 64 40"><rect width="64" height="40" rx="8" fill="#1a2d5a"/><line x1="8" y1="20" x2="56" y2="20" stroke="#566c97" stroke-width="12" stroke-linecap="round"/><line x1="8" y1="20" x2="56" y2="20" stroke="#f3f7fd" stroke-width="9" stroke-linecap="round"/><line x1="16" y1="20" x2="48" y2="20" stroke="#5bb4ee" stroke-opacity=".3" stroke-width="6"/><path d="M22 16l4 4-4 4M32 16l4 4-4 4M42 16l4 4-4 4" fill="none" stroke="#2f80c8" stroke-width="2" stroke-linecap="round"/></svg>すべり坂</button><button data-gm="bridge"><svg viewBox="0 0 64 40"><rect width="64" height="40" rx="8" fill="#1a2d5a"/><line x1="8" y1="6" x2="56" y2="34" stroke="#566c97" stroke-width="9" stroke-linecap="round"/><line x1="8" y1="6" x2="56" y2="34" stroke="#f3f7fd" stroke-width="7" stroke-linecap="round"/><line x1="8" y1="34" x2="56" y2="6" stroke="#566c97" stroke-width="9" stroke-linecap="round"/><line x1="8" y1="34" x2="56" y2="6" stroke="#f3f7fd" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-30.3 32 20)"><rect x="17" y="15" width="30" height="10" fill="#6e4c33"/><rect x="18" y="17" width="28" height="6" fill="#f3f7fd"/><rect x="17" y="13.5" width="30" height="2" fill="#3d2a1d"/><rect x="17" y="24.5" width="30" height="2" fill="#3d2a1d"/></g></svg>橋</button><button data-gm="letter"><svg viewBox="0 0 64 40"><rect width="64" height="40" rx="8" fill="#1a2d5a"/><line x1="8" y1="20" x2="56" y2="20" stroke="#566c97" stroke-width="12" stroke-linecap="round"/><line x1="8" y1="20" x2="56" y2="20" stroke="#f3f7fd" stroke-width="9" stroke-linecap="round"/><rect x="22" y="12" width="20" height="14" fill="#fffdf7" stroke="#bfb397"/><path d="M22 12l10 7 10-7" fill="none" stroke="#bfb397"/><circle cx="38" cy="25" r="5.5" fill="#e0503a"/><text x="38" y="27.6" font-size="7.5" fill="#fff" text-anchor="middle" font-weight="900">1</text></svg>手紙</button></div>
     <button class="big-btn" id="tryTut" style="background:rgba(255,255,255,.12);font-size:15px">練習の町で試してみる（30秒）</button>
   </div>
-  <div class="menu">
-    <button id="toStages"><b>町めぐり</b><span>100の町を5つの地区で。坂・橋・手紙をひとつずつ覚える</span></button>
-    <button id="toArch"><b>これまでの便</b><span>前の日の町にも配達できる</span></button>
-  </div>
+  <div class="menu1"><button id="toArch"><b>これまでの便</b><span>前の日の町にも配達できる</span><em>›</em></button></div>
   <p class="note">毎日0時（日本時間）に、新しい町が3つ届きます。<br>全員が同じ町。タイムと「もどった回数」をくらべよう。</p>
   <div class="sec" id="topHist" hidden><h3>これまでの結果</h3><div class="hist" id="histTop"></div></div>
   <div class="ftbox"></div>
@@ -753,7 +774,16 @@ function dayTotal(r){ return r.t[0]+r.t[1]+r.t[2]; }
 function binIcon(i){ return ['<svg viewBox="0 0 44 34"><circle cx="31" cy="12" r="7" fill="#ffcf5a"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="8" y="16" width="16" height="12" fill="#c76f45"/><path d="M6 17l10-8 10 8z" fill="#3a4f86"/><rect x="12" y="20" width="4" height="4" fill="#ffd96b"/></svg>',
   '<svg viewBox="0 0 44 34"><circle cx="22" cy="9" r="6" fill="#ffe08a"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="5" y="18" width="13" height="10" fill="#c76f45"/><path d="M3 19l8.5-7 8.5 7z" fill="#3a4f86"/><rect x="25" y="16" width="14" height="12" fill="#8a4f39"/><path d="M23 17l9-7 9 7z" fill="#2b3b66"/></svg>',
   '<svg viewBox="0 0 44 34"><path d="M34 4a7 7 0 1 0 5 11 6 6 0 0 1-5-11z" fill="#ffe08a"/><circle cx="8" cy="6" r="1" fill="#fff"/><circle cx="18" cy="3" r="1" fill="#fff"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="5" y="18" width="13" height="10" fill="#c76f45"/><path d="M3 19l8.5-7 8.5 7z" fill="#3a4f86"/><rect x="8" y="21" width="3" height="3" fill="#ffd96b"/><rect x="25" y="16" width="14" height="12" fill="#c76f45"/><path d="M23 17l9-7 9 7z" fill="#3a4f86"/><rect x="29" y="20" width="3" height="3" fill="#ffd96b"/><rect x="34" y="20" width="3" height="3" fill="#ffd96b"/></svg>'][i]; }
-function renderTop(){
+function renderTour(){ var n=0, st=0; for(var i=0;i<NSTAGE;i++){ if(DB.stages[i]){ n++; st+=DB.stages[i]; } }
+  var open=0; while(open<NSTAGE&&DB.stages[open]) open++;
+  $("tourBar").style.width=(n/NSTAGE*100)+"%";
+  $("tourGo").textContent=n?("つづきから "+Math.min(open+1,NSTAGE)+" へ"):"町めぐりをはじめる";
+  $("tourTag").textContent=n?(AREAS[Math.floor(Math.min(open,NSTAGE-1)/20)].name+"・"+n+"/"+NSTAGE):"100ステージ";
+  var cv=$("tourCv"), W=cv.clientWidth, H=cv.clientHeight; if(!W) return; var d=Math.min(2,window.devicePixelRatio||1); cv.width=W*d; cv.height=H*d; var x=cv.getContext("2d"); x.setTransform(d,0,0,d,0,0);
+  var m=stageMap(Math.min(open,NSTAGE-1)), th=TH[m.opt.area||0]; bgTexture(x,W,H,5,th); var b=mapBox(m,W,H,.5);
+  var used=m.edges.map(function(){return false}), fr=m.edges.map(function(){return -1}); nodeTrees(x,b.u,m,b.ox,b.oy,th);
+  drawTown(x,m,b.u,b.ox,b.oy,{used:used,from:fr,anim:null,lit:{},hlE:-1,next:1,pul:.5,now:0,t:0}); }
+function renderTop(){ setTimeout(renderTour,0);
   var d=ctxDay, ms=getDay(d), r=DB.days[d];
   $("tdNo").textContent="No."+(d+1)+(d===TODAY?"　きょうの便":(VS&&VS.day===d?"　友だちの便":"　前の便"));
   $("tdDate").textContent=dayStr(d);
