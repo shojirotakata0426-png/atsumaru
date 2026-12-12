@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ゆきみち郵便 ｜ 雪の夜の町を、一筆書きで配達する毎日パズル</title>
+<meta name="description" content="雪の積もった町の道を、ぜんぶ一度ずつ通って配達する一筆書きパズル。毎日ちがう町が3つ届きます。坂道・橋・手紙の順番。タイムを友だちとくらべよう。無料・登録不要。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#0e1830">
+<link rel="canonical" href="https://yukimichi.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ゆきみち郵便">
+<meta property="og:title" content="ゆきみち郵便 ｜ 雪の町を一筆書きで配達">
+<meta property="og:description" content="道をぜんぶ一度ずつ。毎日ちがう町が3つ届く、冬の一筆書きパズル。友だちとタイムをくらべよう。">
+<meta property="og:image" content="https://yukimichi.pages.dev/og.png">
+<meta property="og:url" content="https://yukimichi.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ゆきみち郵便 ｜ 雪の町を一筆書きで配達">
+<meta name="twitter:description" content="道をぜんぶ一度ずつ。毎日ちがう町が3つ届く、冬の一筆書きパズル。">
+<meta name="twitter:image" content="https://yukimichi.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0e1830; --night2:#16264a; --night3:#1f3361; --snow:#eef3fb; --snow2:#c9d5ea; --mute:#8ea0c4;
+  --lamp:#ffcf5a; --lamp2:#ffb547; --scarf:#e0503a; --ice:#5bb4ee; --card:#f7f4ec; --ink:#1d2742;
+  --title:"Kaisei HarunoUmi","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#0e1830}
+body{font-family:var(--sans);color:var(--snow);background:var(--night);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(120% 60% at 50% 0%,#20366a 0%,#14244a 45%,#0e1830 100%) fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+[hidden]{display:none!important}
+#snowfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{max-width:460px;margin:0 auto;padding:14px 14px 40px;position:relative;z-index:1}
+.scr{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top-bar{display:flex;align-items:center;justify-content:space-between;height:40px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--title);font-size:17px;letter-spacing:.06em}
+.brand svg{width:26px;height:26px}
+.ic-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.ic-btn svg{width:20px;height:20px;fill:none;stroke:var(--snow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{position:relative;margin:6px -4px 0;border-radius:22px;overflow:hidden;background:linear-gradient(#1a2d5a,#132349)}
+.hero canvas{display:block;width:100%;height:240px}
+.hero-tx{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(10,18,38,.85))}
+.hero h1{font-family:var(--title);font-size:34px;letter-spacing:.08em;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero p{font-size:13px;color:var(--snow2);margin-top:6px;line-height:1.6}
+.vsban{margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#ffcf5a,#ff9f5a);color:#3a2208;font-weight:700;font-size:14px;line-height:1.6;display:flex;gap:10px;align-items:center}
+.vsban svg{flex:none;width:34px;height:34px}
+.vsban b{font-size:17px}
+/* today card */
+.today{margin-top:14px;background:var(--card);color:var(--ink);border-radius:22px;padding:16px 16px 14px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.today:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(-45deg,#e0503a 0 10px,#f7f4ec 10px 20px,#2f5fb0 20px 30px,#f7f4ec 30px 40px)}
+.today-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.today-h b{font-family:var(--title);font-size:22px;letter-spacing:.05em}
+.today-h span{font-size:12px;color:#6b7591}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bin{position:relative;border-radius:14px;padding:10px 6px 9px;text-align:center;background:#fff;border:1.5px solid #e2dccc;transition:transform .15s}
+.bin:active{transform:scale(.97)}
+.bin svg{width:44px;height:34px;display:block;margin:0 auto 4px}
+.bin .nm{font-weight:900;font-size:14px}
+.bin .sub{font-size:11px;color:#6b7591;margin-top:2px}
+.bin .tm{font-size:13px;font-weight:700;color:#2f5fb0;margin-top:3px;font-variant-numeric:tabular-nums}
+.bin.done{background:#fff8e6;border-color:#f0c869}
+.bin.done:after{content:"済";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;border:1.5px solid #e0503a;color:#e0503a;font-size:11px;font-weight:900;display:grid;place-items:center;transform:rotate(-12deg)}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:15px;border-radius:16px;background:var(--ink);color:#fff;font-weight:900;font-size:17px;letter-spacing:.05em;transition:transform .15s}
+.big-btn:active{transform:scale(.98)}
+.big-btn.lamp{background:linear-gradient(135deg,#ffd86b,#ffad47);color:#3a2208;box-shadow:0 6px 18px rgba(255,180,70,.35)}
+.streak{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:12px;color:#6b7591}
+.streak b{color:var(--ink);font-size:14px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.menu button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 12px;text-align:left}
+.menu b{display:block;font-size:15px}
+.menu span{font-size:11.5px;color:var(--mute);line-height:1.5;display:block;margin-top:3px}
+.note{font-size:12px;color:var(--mute);line-height:1.7;margin-top:14px;text-align:center}
+/* play */
+.play-h{display:flex;align-items:center;gap:8px;height:44px}
+.play-h .ttl{flex:1;min-width:0}
+.play-h .ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play-h .ttl span{font-size:11px;color:var(--mute)}
+.timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;letter-spacing:.02em;min-width:76px;text-align:right}
+.prog{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--snow2);margin:2px 2px 8px}
+.prog .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd86b,#ff9f5a);border-radius:3px;transition:width .25s}
+.board{position:relative;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06)}
+.board canvas{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+.msg{min-height:44px;margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:13.5px;line-height:1.55;display:flex;align-items:center;gap:8px;transition:background .2s}
+.msg.warn{background:rgba(224,80,58,.22)}
+.msg.good{background:rgba(255,207,90,.18)}
+.ctrls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.ctrls button{padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.09);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.ctrls button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctrls button:disabled{opacity:.35}
+.ctrls .pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{background:rgba(255,207,90,.35)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:11.5px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend svg{width:26px;height:14px}
+.clear{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(10,18,38,.35);animation:fade .4s ease both}
+.clear-in{background:var(--card);color:var(--ink);border-radius:20px;padding:20px 20px 16px;width:min(86%,320px);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.stamp{width:96px;height:96px;margin:-2px auto 6px;border-radius:50%;border:3px solid #e0503a;color:#e0503a;display:grid;place-items:center;font-family:var(--title);font-size:19px;line-height:1.15;transform:rotate(-10deg);animation:stamp .5s .15s cubic-bezier(.3,1.6,.5,1) both;position:relative}
+.stamp:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.2px solid #e0503a}
+@keyframes stamp{from{transform:scale(1.8) rotate(-10deg);opacity:0}}
+.clear-in .tm{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.clear-in .sm{font-size:12.5px;color:#6b7591;margin-top:4px;line-height:1.6}
+.stars{display:flex;justify-content:center;gap:4px;margin:6px 0 2px}
+.stars svg{width:30px;height:30px}
+.clear-in .big-btn{margin-top:14px}
+.ghost{display:block;width:100%;margin-top:8px;padding:10px;border-radius:14px;font-weight:700;font-size:14px;color:#55607e}
+/* result */
+.res-card{margin-top:10px;background:var(--card);color:var(--ink);border-radius:22px;padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.res-card .lbl{font-size:12px;color:#6b7591;letter-spacing:.08em}
+.res-card h2{font-family:var(--title);font-size:24px;letter-spacing:.04em;margin-top:2px}
+.res-total{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.res-total b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.res-total span{font-size:13px;color:#6b7591}
+.res-rows{margin-top:10px;border-top:1px dashed #d8d1bf}
+.res-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #d8d1bf;font-size:14px}
+.res-row canvas{width:46px;height:46px;flex:none;border-radius:10px;background:#16264a}
+.res-row .n{flex:1;font-weight:700}
+.res-row .n small{display:block;font-weight:500;font-size:11px;color:#6b7591}
+.res-row .t{font-weight:900;font-variant-numeric:tabular-nums}
+.res-stamp{position:absolute;right:14px;top:14px;width:78px;height:78px;border-radius:50%;border:2.5px solid #e0503a;color:#e0503a;display:grid;place-items:center;text-align:center;font-family:var(--title);font-size:14px;line-height:1.2;transform:rotate(12deg)}
+.sec{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px}
+.sec h3{font-size:15px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec h3:before{content:"";width:6px;height:16px;border-radius:3px;background:var(--lamp)}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.cmp .who{font-size:12px;color:var(--mute)}
+.cmp .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.cmp .vs{font-family:var(--title);color:var(--lamp);font-size:18px}
+.cmp-rows{margin-top:10px;font-size:13px}
+.cmp-rows div{display:grid;grid-template-columns:1fr 70px 1fr;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center;font-variant-numeric:tabular-nums}
+.cmp-rows .win{color:var(--lamp);font-weight:900}
+.cmp-say{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,207,90,.14);font-size:13.5px;line-height:1.6}
+.shbtns{display:grid;gap:8px}
+.shbtns a,.shbtns button{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;font-weight:700;font-size:14.5px;text-decoration:none}
+.sh-am{background:#ff8a3d;color:#fff}
+.sh-amf{background:#fff;color:#c4521a}
+.sh-tg{background:#2f8f83;color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh-x{background:#000;color:#fff}
+.sh-line{background:#06c755;color:#fff}
+.sh-cp,.sh-sh{background:rgba(255,255,255,.12);color:var(--snow)}
+.nm-row{display:flex;gap:8px}
+.nm-row input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px}
+.nm-row input::placeholder{color:#7e8fb3}
+.img-btn{margin-top:8px;width:100%;padding:13px;border-radius:14px;background:var(--snow);color:var(--ink);font-weight:900;font-size:15px}
+.tiny{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.6}
+.hist{display:grid;gap:6px}
+.hist a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);text-decoration:none;font-size:13.5px}
+.hist a b{font-variant-numeric:tabular-nums}
+.hist .em{font-size:12.5px;color:var(--mute);text-align:center;padding:8px}
+.atm{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#ff7a3d,#e0503a);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(224,80,58,.35)}
+.atm svg{width:44px;height:44px;flex:none}
+.atm b{font-size:17px;display:block}
+.atm span{font-size:12px;opacity:.92;line-height:1.5;display:block}
+.atm em{margin-left:auto;font-style:normal;font-size:22px}
+/* stages */
+.stg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.stg{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;position:relative}
+.stg small{font-size:9px;letter-spacing:-1px;color:var(--lamp);margin-top:2px;height:11px}
+.stg.lock{opacity:.3}
+.stg.new{background:rgba(255,207,90,.22);box-shadow:inset 0 0 0 1.5px var(--lamp)}
+.stg .gm{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%}
+.arch{display:grid;gap:6px;margin-top:10px}
+.arch button{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:14px;text-align:left}
+.arch b{font-variant-numeric:tabular-nums}
+h2.pg{font-family:var(--title);font-size:24px;letter-spacing:.05em;margin-top:6px}
+.pg-sub{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.6}
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(5,10,24,.6);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s ease both}
+.sheet{width:100%;max-width:460px;max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{font-family:var(--title);font-size:21px;margin-bottom:10px}
+.sheet h4{font-size:14.5px;margin:14px 0 6px}
+.sheet p,.sheet li{font-size:13.5px;line-height:1.75;color:#3b4560}
+.sheet ul{padding-left:18px}
+.gm-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed #d8d1bf}
+.gm-row svg{width:64px;height:40px;flex:none;border-radius:8px;background:#16264a}
+.gm-row p{font-size:13px}
+details{margin-top:12px;background:#efe9da;border-radius:12px;padding:10px 12px}
+summary{font-weight:900;font-size:13.5px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:.25s;z-index:40;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* footer */
+.ft{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:12px;color:var(--mute);line-height:1.8}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ft-links a{padding:12px;border-radius:14px;background:rgba(255,255,255,.07);text-decoration:none;color:var(--snow);font-weight:700;font-size:13.5px}
+.ft-links a span{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snowfx" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<!-- ===== トップ ===== -->
+<section id="s-top" class="scr">
+  <div class="top-bar">
+    <div class="brand"><svg viewBox="0 0 32 32"><rect x="3" y="8" width="26" height="18" rx="3" fill="#f7f4ec"/><path d="M3 10l13 9 13-9" fill="none" stroke="#2f5fb0" stroke-width="2"/><circle cx="24" cy="21" r="4" fill="#e0503a"/></svg>ゆきみち郵便</div>
+    <div style="display:flex;gap:6px">
+      <button class="ic-btn" id="muteBtn" aria-label="音"><svg viewBox="0 0 24 24" id="muteIc"></svg></button>
+      <button class="ic-btn" data-open="howto" aria-label="あそびかた"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+    </div>
+  </div>
+  <div class="hero"><canvas id="heroCv"></canvas>
+    <div class="hero-tx"><h1>ゆきみち郵便</h1><p>雪の町の道を、ぜんぶ一度ずつ。<br>同じ道は二度と通れない、一筆書きの配達パズル。</p></div>
+  </div>
+  <div class="vsban" id="vsBan" hidden><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="22" rx="3" fill="#fff8e6"/><path d="M4 12l16 11 16-11" fill="none" stroke="#c4521a" stroke-width="2.2"/><circle cx="31" cy="27" r="6" fill="#e0503a"/><path d="M28.5 27l2 2 3.5-3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div id="vsTx"></div></div>
+  <div class="today">
+    <div class="today-h"><b id="tdNo">No.1</b><span id="tdDate"></span></div>
+    <div class="bins" id="bins"></div>
+    <button class="big-btn lamp" id="goBtn">配達をはじめる</button>
+    <div class="streak" id="streak"></div>
+  </div>
+  <div class="menu">
+    <button id="toStages"><b>町めぐり</b><span>30の町を順番に。坂・橋・手紙をひとつずつ覚える</span></button>
+    <button id="toArch"><b>これまでの便</b><span>前の日の町にも配達できる</span></button>
+  </div>
+  <p class="note">毎日0時（日本時間）に、新しい町が3つ届きます。<br>全員が同じ町。タイムと「もどった回数」をくらべよう。</p>
+  <div class="sec" id="topHist" hidden><h3>これまでの結果</h3><div class="hist" id="histTop"></div></div>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 遊ぶ ===== -->
+<section id="s-play" class="scr" hidden>
+  <div class="play-h">
+    <button class="ic-btn" id="backBtn" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b id="plTtl">あさ便</b><span id="plSub"></span></div>
+    <div class="timer" id="timer">0:00.0</div>
+  </div>
+  <div class="prog"><span id="progTx">0 / 0 本</span><div class="bar"><i id="progBar"></i></div><span id="litTx"></span></div>
+  <div class="board" id="board"><canvas id="cv"></canvas><div class="clear" id="clearBox" hidden></div></div>
+  <div class="msg" id="msg">好きな家から出発。道をなぞって進もう。</div>
+  <div class="ctrls">
+    <button id="undoBtn"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>もどる</button>
+    <button id="resetBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>最初から</button>
+    <button id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.2 1 2.1h5c0-.9.4-1.7 1-2.1A6 6 0 0 0 12 3z"/></svg>ヒント</button>
+  </div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<!-- ===== 結果 ===== -->
+<section id="s-result" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">配達記録</div><span style="width:38px"></span></div>
+  <div class="res-card" id="resCard"></div>
+  <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div id="cmpBox"></div></div>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <div class="sec" id="shSec">
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="shbtns">
+      <a class="sh-am" id="amP" href="#" target="_blank" rel="noopener">アツマルの広場に投稿</a>
+      <a class="sh-amf" id="amF" href="#" target="_blank" rel="noopener">アツマルのフレンドに送る</a>
+      <a class="sh-tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>友だちに挑戦してもらう</h3>
+    <div class="shbtns">
+      <button class="sh-sh" id="shNative" style="background:var(--lamp);color:#3a2208">友だちにもやってもらう</button>
+      <div class="row2"><a class="sh-x" id="shX" href="#" target="_blank" rel="noopener">Xでシェア</a><a class="sh-line" id="shL" href="#" target="_blank" rel="noopener">LINEで送る</a></div>
+      <button class="sh-cp" id="shCopy">挑戦リンクをコピー</button>
+    </div>
+    <p class="tiny">リンクをひらいた友だちには「〇分〇秒に勝てる？」と出て、同じ町に配達できます。</p>
+  </div>
+  <div class="sec">
+    <h3>記録を画像にする</h3>
+    <div class="nm-row"><input id="nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off"></div>
+    <button class="img-btn" id="imgBtn">名前入りの画像を作る</button>
+    <p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p>
+  </div>
+  <div class="sec"><h3>これまでの結果</h3><div class="hist" id="histRes"></div></div>
+  <button class="big-btn" data-home style="background:rgba(255,255,255,.1)">トップへ</button>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 見るだけ ===== -->
+<section id="s-view" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">配達記録</div><span style="width:38px"></span></div>
+  <div class="res-card" id="viewCard"></div>
+  <button class="big-btn lamp" id="viewGo">この日の町に配達してみる</button>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 町めぐり ===== -->
+<section id="s-stages" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">町めぐり</div><span style="width:38px"></span></div>
+  <h2 class="pg">町めぐり</h2>
+  <p class="pg-sub">30の町を順番に。★1 配達できた　★2 ヒントなし　★3 ヒントなし・もどらずに一筆で</p>
+  <div class="stg-grid" id="stgGrid"></div>
+  <p class="note" id="stgSum"></p>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== これまでの便 ===== -->
+<section id="s-arch" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">これまでの便</div><span style="width:38px"></span></div>
+  <h2 class="pg">これまでの便</h2>
+  <p class="pg-sub">前の日の町にも配達できます。その日の記録として残ります（連続記録には入りません）。</p>
+  <div class="arch" id="archList"></div>
+  <div class="ftbox"></div>
+</section>
+
+</div>
+
+<div class="modal" id="howto" hidden><div class="sheet">
+  <h3>あそびかた</h3>
+  <p>雪の積もった町の道を、<b>ぜんぶ一度ずつ</b>通って配達します。通った道には足あとがつき、もう通れません。</p>
+  <ul><li>好きな家をさわって出発。となりの家まで指でなぞって進みます（タップでもOK）。</li>
+  <li>家につながる道をぜんぶ通ると、その家に明かりがつきます。町じゅうに明かりがついたら配達完了。</li>
+  <li>行き止まりになったら「もどる」で1本ずつもどれます。</li>
+  <li>タイマーは最初の一歩から動きます。とちゅうでやめても止まりません。ヒントを使うと10秒たされます。</li></ul>
+  <h4>町のしかけ</h4>
+  <div class="gm-row"><svg viewBox="0 0 64 40"><line x1="8" y1="20" x2="56" y2="20" stroke="#5d7096" stroke-width="12" stroke-linecap="round"/><line x1="8" y1="20" x2="56" y2="20" stroke="#dcecf9" stroke-width="9" stroke-linecap="round"/><path d="M22 16l4 4-4 4M32 16l4 4-4 4M42 16l4 4-4 4" fill="none" stroke="#3f8fd0" stroke-width="2"/></svg><p><b>すべり坂</b>：こおった下り坂。矢印の向きにしか通れません。</p></div>
+  <div class="gm-row"><svg viewBox="0 0 64 40"><line x1="8" y1="8" x2="56" y2="32" stroke="#eef3fb" stroke-width="8" stroke-linecap="round"/><line x1="8" y1="32" x2="56" y2="8" stroke="#0b1428" stroke-width="13"/><line x1="8" y1="32" x2="56" y2="8" stroke="#8b6a4a" stroke-width="10"/><line x1="8" y1="32" x2="56" y2="8" stroke="#eef3fb" stroke-width="6"/></svg><p><b>橋</b>：ななめの道どうしは橋で立体交差。交わっても曲がれません。</p></div>
+  <div class="gm-row"><svg viewBox="0 0 64 40"><line x1="8" y1="20" x2="56" y2="20" stroke="#eef3fb" stroke-width="9" stroke-linecap="round"/><rect x="22" y="11" width="20" height="15" rx="2" fill="#fff" stroke="#c9bfa8"/><path d="M22 12l10 7 10-7" fill="none" stroke="#c9bfa8"/><circle cx="38" cy="25" r="6" fill="#e0503a"/><text x="38" y="28" font-size="8" fill="#fff" text-anchor="middle" font-weight="900">1</text></svg><p><b>手紙</b>：番号のついた道は、①→②→③の順に通ります。</p></div>
+  <details><summary>配達のコツ（少しネタバレ）</summary><p>道が<b>1本・3本・5本</b>の家（奇数の家）に注目。奇数の家が2つあるときは、片方から出発して、もう片方で終わるしかありません。坂や手紙があるときは、その向きと順番から逆算してみよう。</p></details>
+  <button class="big-btn" data-close style="margin-top:16px">とじる</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== ゆきみち郵便 エンジン（地図づくり・判定・ヒント） ===== */
+function hash(s){ var h=2166136261; s=String(s); for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ var s=(seed>>>0)||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+/* 便の設定 */
+var BIN=[
+  {key:"asa", name:"あさ便", cols:3, rows:4, len:[11,13], diag:.22, ow:0, let:0, p:[.06,.25]},
+  {key:"hiru",name:"ひる便", cols:4, rows:5, len:[17,20], diag:.3,  ow:3, let:0, p:[.015,.08]},
+  {key:"yoru",name:"よる便", cols:5, rows:6, len:[24,28], diag:.36, ow:3, let:3, p:[.002,.025]}
+];
+function stageOpt(i){ /* i: 0..29 */
+  var t=i/29;
+  var cols=i<3?3:(i<10?4:(i<20?4:5)), rows=i<3?3:(i<10?4:(i<20?5:6));
+  var lo=Math.round(6+t*20), hi=lo+2;
+  return {key:"st"+i, name:"町めぐり "+(i+1), cols:cols, rows:rows, len:[lo,hi], diag:i<7?0.12:(.2+t*.2),
+    ow:i<3?0:(i<10?Math.min(3,1+((i-3)>>1)):(2+(i%3))), let:i<14?0:(i<20?2:3),
+    p:[Math.max(.002,.3*Math.pow(1-t,2.2)), Math.max(.02,.6*Math.pow(1-t,1.6))]};
+}
+/* 候補の道（格子の上下左右とななめ） */
+function slotXY(c,r,cols){ return r*cols+c; }
+function buildMap(seed,o){
+  var R=rng(seed), cols=o.cols, rows=o.rows, N=cols*rows, best=null, bestScore=1e9, tries=0;
+  var jit=[]; for(var k=0;k<N;k++) jit.push([(R()-.5)*.34,(R()-.5)*.34]);
+  var cand=[]; /* [a,b,isDiag] */
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var a=slotXY(c,r,cols);
+    if(c+1<cols) cand.push([a,slotXY(c+1,r,cols),0]);
+    if(r+1<rows) cand.push([a,slotXY(c,r+1,cols),0]);
+    if(c+1<cols&&r+1<rows){ cand.push([a,slotXY(c+1,r+1,cols),1]); cand.push([slotXY(c+1,r,cols),slotXY(c,r+1,cols),1]); }
+  }
+  var adj=[]; for(k=0;k<N;k++) adj.push([]);
+  cand.forEach(function(e,i){ adj[e[0]].push(i); adj[e[1]].push(i); });
+  var want=o.cands||36;
+  while(tries<want*6 && (tries<want || !best)){
+    tries++;
+    var L=o.len[0]+Math.floor(R()*(o.len[1]-o.len[0]+1));
+    var used=new Array(cand.length).fill(false), walk=[], seq=[], cur=Math.floor(R()*N);
+    seq.push(cur);
+    while(walk.length<L){
+      var opts=[], ws=0;
+      adj[cur].forEach(function(ci){ if(!used[ci]){ var w=cand[ci][2]?o.diag:1; /* 新しい場所へ行く道を少しだけ好む */ var nx=cand[ci][0]===cur?cand[ci][1]:cand[ci][0]; if(seq.indexOf(nx)<0) w*=1.6; opts.push([ci,w]); ws+=w; } });
+      if(!opts.length) break;
+      var x=R()*ws, pick=opts[0][0];
+      for(var q=0;q<opts.length;q++){ x-=opts[q][1]; if(x<=0){ pick=opts[q][0]; break; } }
+      used[pick]=true; walk.push(pick);
+      cur=cand[pick][0]===cur?cand[pick][1]:cand[pick][0]; seq.push(cur);
+    }
+    if(walk.length<L) continue;
+    /* 地図にする */
+    var idmap={}, nodes=[], edges=[];
+    function nid(s){ if(idmap[s]==null){ idmap[s]=nodes.length; nodes.push({s:s,x:(s%cols)+jit[s][0],y:Math.floor(s/cols)+jit[s][1]}); } return idmap[s]; }
+    seq.forEach(nid);
+    var deg={}; walk.forEach(function(ci,k){ var a=seq[k], b=seq[k+1]; edges.push({a:nid(a),b:nid(b),d:cand[ci][2],dir:0,let:0,ci:ci,br:0}); });
+    nodes.forEach(function(n,i){ deg[i]=0; }); edges.forEach(function(e){ deg[e.a]++; deg[e.b]++; });
+    var big=0; for(var dk in deg) if(deg[dk]>=3) big++;
+    if(big<Math.max(2,Math.floor(nodes.length*.3))) continue;
+    /* 坂（一方通行）：歩いた向きに */
+    var order=[]; for(k=0;k<edges.length;k++) order.push(k);
+    for(k=order.length-1;k>0;k--){ var j=Math.floor(R()*(k+1)), tt=order[k]; order[k]=order[j]; order[j]=tt; }
+    for(k=0;k<o.ow&&k<order.length;k++) edges[order[k]].dir=1; /* a→b だけ */
+    /* 手紙：歩いた順に ①②③ */
+    if(o.let){ var span=edges.length/(o.let+1), prev=-1, bad=false; for(k=1;k<=o.let;k++){ var at=Math.max(prev+1,Math.min(edges.length-1,Math.floor(span*k+(R()-.5)*span*.6))); while(at<edges.length&&edges[at].dir) at++; if(at>=edges.length){ bad=true; break; } edges[at].let=k; prev=at; } if(bad) continue; }
+    /* 橋：同じマスのななめ2本 */
+    edges.forEach(function(e,i){ if(!e.d) return; edges.forEach(function(f,j){ if(j>i&&f.d){ var A=[nodes[e.a].s,nodes[e.b].s], B=[nodes[f.a].s,nodes[f.b].s]; var cA=[Math.min(A[0]%cols,A[1]%cols),Math.min(Math.floor(A[0]/cols),Math.floor(A[1]/cols))], cB=[Math.min(B[0]%cols,B[1]%cols),Math.min(Math.floor(B[0]/cols),Math.floor(B[1]/cols))]; if(cA[0]===cB[0]&&cA[1]===cB[1]) f.br=1; } }); });
+    var m={nodes:nodes,edges:edges,cols:cols,rows:rows};
+    m.adj=nodes.map(function(){ return []; }); edges.forEach(function(e,i){ m.adj[e.a].push(i); m.adj[e.b].push(i); });
+    var p=simulate(m,R,o.sims||360);
+    var lo=o.p[0], hi=o.p[1], sc=p<lo?(lo-p)/lo:(p>hi?(p-hi)/hi:0);
+    if(p===0) sc=99;
+    sc+=R()*.01;
+    if(sc<bestScore){ bestScore=sc; best=m; m.p=p; }
+    if(sc<.011 && tries>=Math.min(want,10)) break;
+  }
+  /* 空いた場所に木を置く（かざり） */
+  var usedS={}; best.nodes.forEach(function(n){ usedS[n.s]=1; });
+  best.trees=[]; for(k=0;k<N;k++) if(!usedS[k] && R()<.7) best.trees.push({x:(k%cols)+jit[k][0]*.6,y:Math.floor(k/cols)+jit[k][1]*.6,s:.7+R()*.5});
+  best.seed=seed; best.opt=o;
+  return best;
+}
+/* 動けるか：cur から辺 ei を通れるか。理由を返す（""なら通れる） */
+function canGo(m,st,ei,from){
+  var e=m.edges[ei];
+  if(st.used[ei]) return "used";
+  if(e.a!==from&&e.b!==from) return "far";
+  if(e.dir&&e.a!==from) return "slope";
+  if(e.let&&e.let!==st.next) return "letter";
+  return "";
+}
+function otherEnd(e,n){ return e.a===n?e.b:e.a; }
+function movesFrom(m,st,n){ var r=[]; m.adj[n].forEach(function(ei){ if(!canGo(m,st,ei,n)) r.push(ei); }); return r; }
+function simulate(m,R,runs){
+  var ok=0, E=m.edges.length, starts=[];
+  m.nodes.forEach(function(n,i){ starts.push(i); });
+  for(var r=0;r<runs;r++){
+    var st={used:new Array(E).fill(false),next:1}, cur=starts[Math.floor(R()*starts.length)], cnt=0;
+    for(;;){ var mv=movesFrom(m,st,cur); if(!mv.length) break; var ei=mv[Math.floor(R()*mv.length)]; st.used[ei]=true; if(m.edges[ei].let) st.next++; cur=otherEnd(m.edges[ei],cur); cnt++; }
+    if(cnt===E) ok++;
+  }
+  return ok/runs;
+}
+/* 解けるか（残りの道を全部まわれるか）。memo つき深さ優先 */
+function solvable(m,st,cur,limit){
+  var E=m.edges.length, memo={}, steps=0, used=st.used.slice(), next=st.next, left=0;
+  for(var i=0;i<E;i++) if(!used[i]) left++;
+  function connected(c){ /* 残りの道が c からつながっているか */
+    if(!left) return true; var seen={}, stack=[c], cntE=0, mark=new Array(E).fill(false); seen[c]=1;
+    while(stack.length){ var n=stack.pop(); m.adj[n].forEach(function(ei){ if(!used[ei]&&!mark[ei]){ mark[ei]=true; cntE++; var o=otherEnd(m.edges[ei],n); if(!seen[o]){ seen[o]=1; stack.push(o); } } }); }
+    return cntE===left;
+  }
+  function key(c){ var s=c+":"; for(var i=0;i<E;i+=24){ var v=0; for(var j=i;j<Math.min(E,i+24);j++) if(used[j]) v|=1<<(j-i); s+=v.toString(36)+","; } return s; }
+  function go(c){
+    if(!left) return true;
+    if(++steps>(limit||400000)) throw "limit";
+    var k=key(c); if(memo[k]!==undefined) return memo[k];
+    var res=false;
+    if(connected(c)){
+      var mv=movesFrom(m,{used:used,next:next},c);
+      for(var q=0;q<mv.length&&!res;q++){ var ei=mv[q], e=m.edges[ei]; used[ei]=true; left--; if(e.let) next++;
+        res=go(otherEnd(e,c));
+        used[ei]=false; left++; if(e.let) next--; }
+    }
+    memo[k]=res; return res;
+  }
+  try{ return go(cur); }catch(x){ return null; }
+}
+/* ヒント：次に通るべき道 */
+function hintMove(m,st,cur){
+  var mv=movesFrom(m,st,cur);
+  for(var q=0;q<mv.length;q++){ var ei=mv[q], e=m.edges[ei]; var s2={used:st.used.slice(),next:st.next+(e.let?1:0)}; s2.used[ei]=true; if(solvable(m,s2,otherEnd(e,cur))) return ei; }
+  return -1;
+}
+function goodStarts(m){ var E=m.edges.length, r=[]; m.nodes.forEach(function(n,i){ if(solvable(m,{used:new Array(E).fill(false),next:1},i)) r.push(i); }); return r; }
+var DAY0=Date.UTC(2026,11,11,15,0,0); /* 2026-12-12 0時（日本時間） */
+function dayNow(){ return Math.max(0,Math.floor((Date.now()-DAY0)/864e5)); }
+function dayMaps(day){ return BIN.map(function(o,i){ return buildMap(hash("yukimichi:"+day+":"+o.key),o); }); }
+var _stc={}; function stageMap(i){ if(!_stc[i]){ var o=stageOpt(i); o.cands=24; _stc[i]=buildMap(hash("yukimichi-stage:"+i),o); } return _stc[i]; }
+
+</script>
+<script>
+"use strict";
+var SITE="https://yukimichi.pages.dev/", PROJECT="yukimichi", ATSU="https://atsumaru-7sn.pages.dev/", TGR="https://tsunagaru-578.pages.dev/", MATOME="https://matome-2f7.pages.dev/";
+var SITE_NAME="ゆきみち郵便", COLOR="#ffb547", PEN=100; /* ヒント1回 +10秒（0.1秒単位） */
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function fmt(ds){ ds=Math.max(0,Math.round(ds)); var m=Math.floor(ds/600), s=Math.floor(ds/10)%60, d=ds%10; return m+":"+("0"+s).slice(-2)+"."+d; }
+function fmtJ(ds){ ds=Math.round(ds); var m=Math.floor(ds/600), s=(ds%600)/10; return (m?m+"分":"")+s.toFixed(1)+"秒"; }
+function dayStr(d){ var t=new Date(DAY0+d*864e5+9*36e5); return t.getUTCFullYear()+"."+(t.getUTCMonth()+1)+"."+t.getUTCDate(); }
+function lsGet(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove("show"); },2200); }
+function atsuUrl(tag){ return ATSU+"?from="+PROJECT+(tag?"_"+tag:""); }
+
+/* ===== 保存 ===== */
+var DB=lsGet("yukimichi_v1",null)||{days:{},stages:{},prog:{}};
+DB.days=DB.days||{}; DB.stages=DB.stages||{}; DB.prog=DB.prog||{};
+function save(){ lsSet("yukimichi_v1",DB); }
+var TODAY=dayNow();
+
+/* ===== 音 ===== */
+var AC=null, muted=lsGet("yukimichi_mute",false);
+function ac(){ if(muted) return null; if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC.state==="suspended") AC.resume(); return AC; }
+function tone(f,dur,type,vol,when){ var a=ac(); if(!a) return; var t=a.currentTime+(when||0), o=a.createOscillator(), g=a.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.05,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.02); }
+var noiseBuf=null;
+function crunch(){ var a=ac(); if(!a) return; if(!noiseBuf){ noiseBuf=a.createBuffer(1,a.sampleRate*.12,a.sampleRate); var d=noiseBuf.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); }
+  var s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=noiseBuf; f.type="bandpass"; f.frequency.value=1800+Math.random()*900; f.Q.value=.8; g.gain.value=.16; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+var PENTA=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5];
+function bell(i){ tone(PENTA[i%8],.6,"triangle",.04); tone(PENTA[i%8]*2,.4,"sine",.015,.01); }
+function fanfare(){ [0,2,4,5,7].forEach(function(k,i){ tone(PENTA[k],.7,"triangle",.045,i*.1); }); }
+function buzz(){ tone(150,.12,"square",.03); }
+function setMute(){ $("muteIc").innerHTML=muted?'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>'; }
+$("muteBtn").addEventListener("click",function(){ muted=!muted; lsSet("yukimichi_mute",muted); setMute(); if(!muted) bell(2); });
+setMute();
+
+/* ===== 雪（背景） ===== */
+(function(){ var cv=$("snowfx"), x=cv.getContext("2d"), fl=[], W=0, H=0;
+  function rs(){ var d=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; x.setTransform(d,0,0,d,0,0); }
+  rs(); addEventListener("resize",rs);
+  for(var i=0;i<46;i++) fl.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.2+Math.random()*.5,p:Math.random()*6});
+  function fr(t){ x.clearRect(0,0,W,H); x.fillStyle="#fff";
+    fl.forEach(function(f){ if(!RM){ f.y+=f.v/H*1.2; f.p+=.01; if(f.y>1.02){ f.y=-.02; f.x=Math.random(); } }
+      x.globalAlpha=.25+f.r*.15; x.beginPath(); x.arc(f.x*W+Math.sin(f.p)*12,f.y*H,f.r,0,7); x.fill(); });
+    x.globalAlpha=1; if(!RM) requestAnimationFrame(fr); }
+  requestAnimationFrame(fr); })();
+
+/* ===== 地図の描画 ===== */
+function nodeTrees(x,u,m,ox,oy){ (m.trees||[]).forEach(function(t){ var cx=ox+t.x*u, cy=oy+t.y*u, s=u*.2*t.s;
+  x.fillStyle="#173058"; x.beginPath(); x.moveTo(cx,cy-s*1.5); x.lineTo(cx+s,cy+s*.6); x.lineTo(cx-s,cy+s*.6); x.closePath(); x.fill();
+  x.fillStyle="rgba(238,243,251,.85)"; x.beginPath(); x.moveTo(cx,cy-s*1.5); x.lineTo(cx+s*.45,cy-s*.55); x.lineTo(cx-s*.45,cy-s*.55); x.closePath(); x.fill(); }); }
+function edgePts(m,e,u,ox,oy){ var A=m.nodes[e.a], B=m.nodes[e.b]; return [ox+A.x*u,oy+A.y*u,ox+B.x*u,oy+B.y*u]; }
+function drawRoad(x,p,u,used,isBr,walkFrom,prog,m,e){
+  var w=u*.25;
+  if(isBr){ x.strokeStyle="rgba(5,10,24,.55)"; x.lineWidth=w*1.75; x.lineCap="butt"; line(x,p,.18); x.strokeStyle="#7a5a3e"; x.lineWidth=w*1.42; line(x,p,.2); }
+  x.lineCap="round";
+  x.strokeStyle=used?"#3d527b":"#5d7096"; x.lineWidth=w*1.18; line(x,p,0);
+  x.strokeStyle=used?"#9fb1cf":(e.dir?"#dcecf9":"#eef3fb"); x.lineWidth=w*.92; line(x,p,0);
+  if(isBr){ x.strokeStyle="#c9a77d"; x.lineWidth=1.3; var dx=p[2]-p[0], dy=p[3]-p[1], L=Math.hypot(dx,dy), nx=-dy/L*w*.62, ny=dx/L*w*.62;
+    [[1],[-1]].forEach(function(sg){ x.beginPath(); x.moveTo(p[0]+dx*.22+nx*sg[0],p[1]+dy*.22+ny*sg[0]); x.lineTo(p[0]+dx*.78+nx*sg[0],p[1]+dy*.78+ny*sg[0]); x.stroke(); }); }
+  if(used) footprints(x,p,u,walkFrom===e.a,prog);
+  if(e.dir) chevrons(x,p,u,used);
+}
+function line(x,p,cut){ var dx=p[2]-p[0], dy=p[3]-p[1]; x.beginPath(); x.moveTo(p[0]+dx*cut,p[1]+dy*cut); x.lineTo(p[2]-dx*cut,p[3]-dy*cut); x.stroke(); }
+function footprints(x,p,u,fwd,prog){
+  var sx=fwd?p[0]:p[2], sy=fwd?p[1]:p[3], ex=fwd?p[2]:p[0], ey=fwd?p[3]:p[1], dx=ex-sx, dy=ey-sy, L=Math.hypot(dx,dy), ang=Math.atan2(dy,dx), step=u*.13, n=Math.floor((L-u*.3)/step);
+  x.fillStyle="#5a6f96";
+  for(var i=0;i<=n;i++){ var t=(u*.15+i*step)/L; if(t>(prog==null?1:prog)) break; var side=(i%2?1:-1)*u*.035;
+    var cx=sx+dx*t-Math.sin(ang)*side, cy=sy+dy*t+Math.cos(ang)*side;
+    x.save(); x.translate(cx,cy); x.rotate(ang); x.beginPath(); x.ellipse(0,0,u*.034,u*.019,0,0,7); x.fill(); x.restore(); }
+}
+function chevrons(x,p,u,used){
+  var dx=p[2]-p[0], dy=p[3]-p[1], L=Math.hypot(dx,dy), ang=Math.atan2(dy,dx), n=Math.max(2,Math.floor(L/(u*.24))-1), s=u*.06;
+  x.strokeStyle=used?"rgba(63,143,208,.4)":"#3f8fd0"; x.lineWidth=Math.max(1.6,u*.028); x.lineCap="round"; x.lineJoin="round";
+  for(var i=1;i<=n;i++){ var t=.18+(.64*(i-.5)/n); var cx=p[0]+dx*t, cy=p[1]+dy*t;
+    x.save(); x.translate(cx,cy); x.rotate(ang); x.beginPath(); x.moveTo(-s*.6,-s); x.lineTo(s*.5,0); x.lineTo(-s*.6,s); x.stroke(); x.restore(); }
+}
+function envelope(x,cx,cy,u,num,done,hot){
+  var w=u*.3, h=u*.21; x.save(); x.translate(cx,cy); if(hot) x.scale(1.08,1.08);
+  x.fillStyle="rgba(5,10,24,.35)"; x.fillRect(-w/2+2,-h/2+3,w,h);
+  x.fillStyle=done?"#e8e2d2":"#fffdf7"; x.strokeStyle="#c9bfa8"; x.lineWidth=1; x.beginPath(); x.rect(-w/2,-h/2,w,h); x.fill(); x.stroke();
+  x.beginPath(); x.moveTo(-w/2,-h/2); x.lineTo(0,h*.08); x.lineTo(w/2,-h/2); x.stroke();
+  var r=u*.075; x.fillStyle=done?"#d9a93a":"#e0503a"; x.beginPath(); x.arc(w*.3,h*.35,r,0,7); x.fill();
+  x.fillStyle="#fff"; x.font="900 "+Math.round(r*1.45)+"px \"Zen Maru Gothic\",sans-serif"; x.textAlign="center"; x.textBaseline="middle";
+  if(done){ x.strokeStyle="#fff"; x.lineWidth=Math.max(1.4,r*.28); x.beginPath(); x.moveTo(w*.3-r*.45,h*.35); x.lineTo(w*.3-r*.1,h*.35+r*.38); x.lineTo(w*.3+r*.5,h*.35-r*.4); x.stroke(); }
+  else x.fillText(String(num),w*.3,h*.35+r*.06);
+  x.restore();
+}
+function house(x,cx,cy,u,lit,glow,sel){
+  var w=u*.34, h=u*.22, rf=u*.17;
+  if(lit){ var g=x.createRadialGradient(cx,cy,0,cx,cy,u*(.55+glow*.25)); g.addColorStop(0,"rgba(255,207,90,"+(.45+glow*.3)+")"); g.addColorStop(1,"rgba(255,207,90,0)"); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,u*(.55+glow*.25),0,7); x.fill(); }
+  x.fillStyle="rgba(5,10,24,.35)"; x.beginPath(); x.ellipse(cx,cy+h*.62,w*.62,h*.22,0,0,7); x.fill();
+  x.fillStyle=lit?"#c76f45":"#8a4f39"; x.fillRect(cx-w/2,cy-h*.4,w,h);
+  x.fillStyle=lit?"#3a4f86":"#2b3b66"; x.beginPath(); x.moveTo(cx-w*.62,cy-h*.36); x.lineTo(cx,cy-h*.4-rf); x.lineTo(cx+w*.62,cy-h*.36); x.closePath(); x.fill();
+  x.fillStyle="#f4f8ff"; x.beginPath(); x.moveTo(cx-w*.6,cy-h*.38); x.lineTo(cx,cy-h*.42-rf); x.lineTo(cx+w*.6,cy-h*.38); x.lineTo(cx+w*.42,cy-h*.3); x.lineTo(cx,cy-h*.3-rf*.62); x.lineTo(cx-w*.42,cy-h*.3); x.closePath(); x.fill();
+  x.fillStyle=lit?"#ffd96b":"#1a2647"; var ww=w*.26, wh=h*.36; x.fillRect(cx-w*.3,cy-h*.15,ww,wh); x.fillRect(cx+w*.04,cy-h*.15,ww,wh);
+  if(sel){ x.strokeStyle=sel; x.lineWidth=2.5; x.beginPath(); x.arc(cx,cy-h*.1,u*.33,0,7); x.stroke(); }
+}
+function mapBox(m,W,H,padU){ var cw=(m.cols-1)+padU*2, ch=(m.rows-1)+padU*2, u=Math.min(W/cw,H/ch); return {u:u,ox:(W-u*(m.cols-1))/2,oy:(H-u*(m.rows-1))/2}; }
+function bgTexture(x,W,H,seed){ var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1c3060"); g.addColorStop(1,"#122249"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  var R=rng(seed||7); for(var i=0;i<W*H/900;i++){ x.fillStyle="rgba(220,232,255,"+(R()*.08)+")"; x.beginPath(); x.arc(R()*W,R()*H,R()*2.4+.4,0,7); x.fill(); } }
+/* 小さい地図（結果・画像用）。order があれば道すじを色で */
+function drawThumb(x,m,X,Y,W,H,path){
+  x.save(); x.beginPath(); x.rect(X,Y,W,H); x.clip(); x.translate(X,Y); bgTexture(x,W,H,m.seed);
+  var b=mapBox(m,W,H,.45), u=b.u;
+  x.lineCap="round"; x.lineJoin="round";
+  m.edges.forEach(function(e){ var p=edgePts(m,e,u,b.ox,b.oy); x.strokeStyle="#5d7096"; x.lineWidth=u*.2; line(x,p,0); x.strokeStyle="#c3d1e8"; x.lineWidth=u*.14; line(x,p,0); });
+  if(path&&path.e.length){ var n=path.e.length, cur=path.s;
+    path.e.forEach(function(ei,k){ var e=m.edges[ei], A=m.nodes[cur], nx=otherEnd(e,cur), B=m.nodes[nx], t=k/Math.max(1,n-1);
+      x.strokeStyle="hsl("+(45-t*35)+" 95% "+(62-t*6)+"%)"; x.lineWidth=u*.09; x.beginPath(); x.moveTo(b.ox+A.x*u,b.oy+A.y*u); x.lineTo(b.ox+B.x*u,b.oy+B.y*u); x.stroke(); cur=nx; });
+    var S=m.nodes[path.s], Ee=m.nodes[cur]; x.fillStyle="#fff"; x.beginPath(); x.arc(b.ox+S.x*u,b.oy+S.y*u,u*.12,0,7); x.fill(); x.fillStyle="#e0503a"; x.beginPath(); x.arc(b.ox+Ee.x*u,b.oy+Ee.y*u,u*.12,0,7); x.fill();
+  }
+  m.nodes.forEach(function(nd){ x.fillStyle="#ffd96b"; x.beginPath(); x.arc(b.ox+nd.x*u,b.oy+nd.y*u,u*.07,0,7); x.fill(); });
+  x.restore();
+}
+
+/* ===== ヒーロー（自動で配達するデモ） ===== */
+var hero={m:null,path:null,t0:0,raf:0};
+function heroInit(){ var o={cols:5,rows:3,len:[13,13],diag:.2,ow:0,let:0,p:[.02,.3],cands:6,sims:60}; hero.m=buildMap(hash("hero"+TODAY),o);
+  var st={used:hero.m.edges.map(function(){return false}),next:1}, gs=goodStarts(hero.m), cur=gs[0], seq=[];
+  while(seq.length<hero.m.edges.length){ var ei=hintMove(hero.m,st,cur); if(ei<0) break; st.used[ei]=true; seq.push({ei:ei,from:cur}); cur=otherEnd(hero.m.edges[ei],cur); }
+  hero.path=seq; }
+function heroFrame(t){
+  var cv=$("heroCv"), W=cv.clientWidth, H=cv.clientHeight; if(!W){ hero.raf=0; return; }
+  var d=Math.min(2,window.devicePixelRatio||1); if(cv.width!==Math.round(W*d)){ cv.width=Math.round(W*d); cv.height=Math.round(H*d); }
+  var x=cv.getContext("2d"); x.setTransform(d,0,0,d,0,0); var m=hero.m;
+  bgTexture(x,W,H,3);
+  var b=mapBox(m,W,H*.6,.45), u=b.u, oy=b.oy;
+  nodeTrees(x,u,m,b.ox,oy);
+  var per=420, tot=hero.path.length, el=RM?tot*per:(Math.max(0,t-hero.t0)%((tot+8)*per)), k=Math.min(tot,Math.floor(el/per)), pr=(el%per)/per;
+  var used={}, frm={}; hero.path.forEach(function(s,i){ if(i<k){ used[s.ei]=1; frm[s.ei]=s.from; } });
+  m.edges.forEach(function(e,i){ var p=edgePts(m,e,u,b.ox,oy), isCur=(i===(hero.path[k]||{}).ei); drawRoad(x,p,u,used[i]||isCur,0,used[i]?frm[i]:(isCur?hero.path[k].from:null),isCur?pr:null,m,e); });
+  m.nodes.forEach(function(nd,i){ var all=m.adj[i].every(function(ei){ return used[ei]; }); house(x,b.ox+nd.x*u,oy+nd.y*u,u,all,0,null); });
+  var pos; if(k<tot){ var s=hero.path[k], A=m.nodes[s.from], B=m.nodes[otherEnd(m.edges[s.ei],s.from)]; pos=[A.x+(B.x-A.x)*pr,A.y+(B.y-A.y)*pr]; } else { var L=hero.path[tot-1], E=m.nodes[otherEnd(m.edges[L.ei],L.from)]; pos=[E.x,E.y]; }
+  postman(x,b.ox+pos[0]*u,oy+pos[1]*u,u,t);
+  if(!RM&&curScr==="s-top") hero.raf=requestAnimationFrame(heroFrame); else hero.raf=0;
+}
+function heroStart(){ if(!hero.m) heroInit(); if(!hero.raf){ hero.t0=performance.now(); hero.raf=requestAnimationFrame(heroFrame); } }
+function postman(x,cx,cy,u,t){
+  var s=u*.16, bob=RM?0:Math.sin(t/120)*s*.06;
+  var g=x.createRadialGradient(cx+s*.9,cy-s*.2,0,cx+s*.9,cy-s*.2,u*.42); g.addColorStop(0,"rgba(255,214,110,.55)"); g.addColorStop(1,"rgba(255,214,110,0)"); x.fillStyle=g; x.beginPath(); x.arc(cx+s*.9,cy-s*.2,u*.42,0,7); x.fill();
+  x.fillStyle="rgba(5,10,24,.4)"; x.beginPath(); x.ellipse(cx,cy+s*1.05,s*.9,s*.28,0,0,7); x.fill();
+  cy+=bob-s*.35;
+  x.fillStyle="#24407a"; x.beginPath(); x.moveTo(cx-s*.8,cy+s*1.1); x.quadraticCurveTo(cx-s*.85,cy-s*.1,cx,cy-s*.15); x.quadraticCurveTo(cx+s*.85,cy-s*.1,cx+s*.8,cy+s*1.1); x.closePath(); x.fill();
+  x.fillStyle="#c08a4a"; x.fillRect(cx-s*.75,cy+s*.35,s*.55,s*.5);
+  x.fillStyle="#f6d7bd"; x.beginPath(); x.arc(cx,cy-s*.55,s*.48,0,7); x.fill();
+  x.fillStyle="#e0503a"; x.beginPath(); x.ellipse(cx,cy-s*.12,s*.55,s*.17,0,0,7); x.fill(); x.fillRect(cx+s*.15,cy-s*.12,s*.22,s*.55);
+  x.fillStyle="#1d2a4f"; x.beginPath(); x.arc(cx,cy-s*.68,s*.5,Math.PI,0); x.fill(); x.fillRect(cx-s*.62,cy-s*.72,s*1.24,s*.13);
+  x.fillStyle="#1d2742"; x.beginPath(); x.arc(cx-s*.17,cy-s*.52,s*.06,0,7); x.arc(cx+s*.17,cy-s*.52,s*.06,0,7); x.fill();
+  x.fillStyle="#ffd96b"; x.strokeStyle="#6b4a2a"; x.lineWidth=1; x.beginPath(); x.rect(cx+s*.72,cy+s*.05,s*.36,s*.46); x.fill(); x.stroke();
+}
+
+/* ===== 画面 ===== */
+var curScr="s-top";
+function show(id){ ["s-top","s-play","s-result","s-view","s-stages","s-arch"].forEach(function(s){ $(s).hidden=(s!==id); }); curScr=id; window.scrollTo(0,0); if(id==="s-top") heroStart(); }
+document.addEventListener("click",function(e){ var t=e.target.closest("[data-home]"); if(t){ goTop(); return; }
+  t=e.target.closest("[data-open]"); if(t){ $(t.getAttribute("data-open")).hidden=false; return; }
+  if(e.target.closest("[data-close]")||e.target.classList.contains("modal")){ document.querySelectorAll(".modal").forEach(function(mm){ mm.hidden=true; }); } });
+
+/* ===== 便（その日の3つの町） ===== */
+var mapsCache={};
+function getDay(d){ if(!mapsCache[d]) mapsCache[d]=dayMaps(d); return mapsCache[d]; }
+var ctxDay=TODAY;
+function dayRec(d){ return DB.days[d]; }
+function binDone(d,i){ var r=DB.days[d]; return r&&r.t&&r.t[i]!=null; }
+function dayDone(d){ return binDone(d,0)&&binDone(d,1)&&binDone(d,2); }
+function dayTotal(r){ return r.t[0]+r.t[1]+r.t[2]; }
+function binIcon(i){ return ['<svg viewBox="0 0 44 34"><circle cx="31" cy="12" r="7" fill="#ffcf5a"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="8" y="16" width="16" height="12" fill="#c76f45"/><path d="M6 17l10-8 10 8z" fill="#3a4f86"/><rect x="12" y="20" width="4" height="4" fill="#ffd96b"/></svg>',
+  '<svg viewBox="0 0 44 34"><circle cx="22" cy="9" r="6" fill="#ffe08a"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="5" y="18" width="13" height="10" fill="#c76f45"/><path d="M3 19l8.5-7 8.5 7z" fill="#3a4f86"/><rect x="25" y="16" width="14" height="12" fill="#8a4f39"/><path d="M23 17l9-7 9 7z" fill="#2b3b66"/></svg>',
+  '<svg viewBox="0 0 44 34"><path d="M34 4a7 7 0 1 0 5 11 6 6 0 0 1-5-11z" fill="#ffe08a"/><circle cx="8" cy="6" r="1" fill="#fff"/><circle cx="18" cy="3" r="1" fill="#fff"/><path d="M2 30h40" stroke="#c9d5ea" stroke-width="2"/><rect x="5" y="18" width="13" height="10" fill="#c76f45"/><path d="M3 19l8.5-7 8.5 7z" fill="#3a4f86"/><rect x="8" y="21" width="3" height="3" fill="#ffd96b"/><rect x="25" y="16" width="14" height="12" fill="#c76f45"/><path d="M23 17l9-7 9 7z" fill="#3a4f86"/><rect x="29" y="20" width="3" height="3" fill="#ffd96b"/><rect x="34" y="20" width="3" height="3" fill="#ffd96b"/></svg>'][i]; }
+function renderTop(){
+  var d=ctxDay, ms=getDay(d), r=DB.days[d];
+  $("tdNo").textContent="No."+(d+1)+(d===TODAY?"　きょうの便":(VS&&VS.day===d?"　友だちの便":"　前の便"));
+  $("tdDate").textContent=dayStr(d);
+  $("bins").innerHTML=ms.map(function(m,i){ var done=binDone(d,i), pg=DB.prog[d+":"+i];
+    return '<button class="bin'+(done?' done':'')+'" data-bin="'+i+'">'+binIcon(i)+'<div class="nm">'+BIN[i].name+'</div><div class="sub">道 '+m.edges.length+'本'+(m.edges.some(function(e){return e.dir})?'・坂':'')+(m.edges.some(function(e){return e.br})?'・橋':'')+(m.edges.some(function(e){return e.let})?'・手紙':'')+'</div><div class="tm">'+(done?fmt(r.t[i]):(pg?'配達中…':'&nbsp;'))+'</div></button>'; }).join("");
+  $("bins").querySelectorAll("[data-bin]").forEach(function(b){ b.addEventListener("click",function(){ startBin(d,+b.getAttribute("data-bin")); }); });
+  var all=dayDone(d);
+  $("goBtn").textContent=all?"配達記録を見る":(binDone(d,0)||binDone(d,1)?"つづきを配達する":"配達をはじめる");
+  var sk=streak(), tot=Object.keys(DB.days).filter(function(k){ return dayDone(+k); }).length;
+  $("streak").innerHTML='連続配達 <b>'+sk+'</b> 日　・　配達した日 <b>'+tot+'</b>';
+  if(VS){ $("vsBan").hidden=false; $("vsTx").innerHTML='友だちは No.'+(VS.day+1)+' を <b>'+fmt(VS.t[0]+VS.t[1]+VS.t[2])+'</b> で配達'+(VS.u?'（もどる'+VS.u+'回）':'（一度ももどらず）')+'。<br>あなたは勝てる？'; }
+  renderHist($("histTop")); $("topHist").hidden=!Object.keys(DB.days).some(function(k){ return dayDone(+k); });
+}
+$("goBtn").addEventListener("click",function(){ var d=ctxDay; if(dayDone(d)){ showResult(d); return; } for(var i=0;i<3;i++) if(!binDone(d,i)){ startBin(d,i); return; } });
+function streak(){ var n=0, d=TODAY; if(!(DB.days[d]&&DB.days[d].live&&dayDone(d))) d--; while(d>=0&&DB.days[d]&&DB.days[d].live&&dayDone(d)){ n++; d--; } return n; }
+
+/* ===== 遊ぶ ===== */
+var G=null; /* 遊んでいる町 */
+function startBin(d,i){ var m=getDay(d)[i]; var rec=binDone(d,i);
+  startGame(m,{kind:"day",day:d,bin:i,label:"No."+(d+1)+"　"+BIN[i].name,sub:rec?"配達ずみ（いまの記録はそのまま）":(d===TODAY?"きょうの便":"No."+(d+1)+" の便"),practice:rec}); }
+function startStage(i){ var m=stageMap(i); startGame(m,{kind:"stage",idx:i,label:"町めぐり "+(i+1)+" / 30",sub:stageTip(i)}); }
+function stageTip(i){ var m=stageMap(i); var f=[]; if(m.edges.some(function(e){return e.dir})) f.push("すべり坂"); if(m.edges.some(function(e){return e.br})) f.push("橋"); if(m.edges.some(function(e){return e.let})) f.push("手紙"); return "道 "+m.edges.length+"本"+(f.length?"・"+f.join("・"):""); }
+function startGame(m,meta){
+  G={m:m,meta:meta,used:m.edges.map(function(){return false}),from:m.edges.map(function(){return -1}),path:[],start:-1,cur:-1,next:1,
+     t0:0,pen:0,u:0,h:0,done:false,anim:null,lit:{},hl:null,hlT:0,stuck:false,drag:false,shake:0};
+  if(meta.kind==="day"&&!meta.practice){ var pg=DB.prog[meta.day+":"+meta.bin]; if(pg){ G.t0=pg.t0; G.pen=pg.pen||0; G.u=pg.u||0; G.h=pg.h||0; } }
+  $("plTtl").textContent=meta.label; $("plSub").textContent=meta.sub; $("clearBox").hidden=true;
+  var lg=[]; lg.push('<span><svg viewBox="0 0 26 14"><path d="M6 3h14v8H6z" fill="#c76f45"/><rect x="9" y="5" width="3" height="3" fill="#ffd96b"/><rect x="14" y="5" width="3" height="3" fill="#ffd96b"/></svg>道を全部通ると明かり</span>');
+  if(m.edges.some(function(e){return e.dir})) lg.push('<span><svg viewBox="0 0 26 14"><line x1="2" y1="7" x2="24" y2="7" stroke="#dcecf9" stroke-width="7" stroke-linecap="round"/><path d="M9 4l3 3-3 3M15 4l3 3-3 3" fill="none" stroke="#3f8fd0" stroke-width="1.6"/></svg>すべり坂は矢印の向きだけ</span>');
+  if(m.edges.some(function(e){return e.br})) lg.push('<span><svg viewBox="0 0 26 14"><line x1="2" y1="2" x2="24" y2="12" stroke="#eef3fb" stroke-width="4"/><line x1="2" y1="12" x2="24" y2="2" stroke="#7a5a3e" stroke-width="7"/><line x1="2" y1="12" x2="24" y2="2" stroke="#eef3fb" stroke-width="4"/></svg>橋では曲がれない</span>');
+  if(m.edges.some(function(e){return e.let})) lg.push('<span><svg viewBox="0 0 26 14"><rect x="5" y="2" width="15" height="10" fill="#fff"/><circle cx="17" cy="10" r="4" fill="#e0503a"/></svg>手紙は①②③の順</span>');
+  $("legend").innerHTML=lg.join("");
+  show("s-play"); layout(); updHud();
+  setMsg(meta.kind==="stage"&&meta.idx===0?"どの家からでも出発できます。家をさわって、となりの家まで道をなぞろう。":(G.t0?"タイマーは動いたままです。好きな家から出発し直そう。":"好きな家をさわって出発。道をなぞって進もう。"));
+  loop();
+}
+var cv=$("cv"), cx2=cv.getContext("2d"), BX=null;
+function layout(){ if(!G) return; var m=G.m, W=Math.min(432,document.querySelector(".wrap").clientWidth-28), Hmax=Math.max(300,innerHeight-300);
+  var cw=(m.cols-1)+1.1, ch=(m.rows-1)+1.1, u=Math.min(W/cw,Hmax/ch), w=Math.round(u*cw), h=Math.round(u*ch), d=Math.min(3,window.devicePixelRatio||1);
+  cv.width=Math.round(w*d); cv.height=Math.round(h*d); cv.style.width=w+"px"; cv.style.height=h+"px"; $("board").style.width=w+"px";
+  BX={u:u,ox:u*.55,oy:u*.55,w:w,h:h,d:d};
+  var bg=document.createElement("canvas"); bg.width=cv.width; bg.height=cv.height; var bx=bg.getContext("2d"); bx.setTransform(d,0,0,d,0,0); bgTexture(bx,w,h,m.seed); nodeTrees(bx,u,m,BX.ox,BX.oy); BX.bg=bg;
+}
+addEventListener("resize",function(){ if(curScr==="s-play") layout(); });
+function npos(i){ var n=G.m.nodes[i]; return [BX.ox+n.x*BX.u,BX.oy+n.y*BX.u]; }
+var rafOn=false;
+function loop(){ if(rafOn) return; rafOn=true; requestAnimationFrame(frame); }
+function frame(t){
+  if(curScr!=="s-play"||!G){ rafOn=false; return; }
+  draw(t); updTimer(); requestAnimationFrame(frame);
+}
+function elapsed(){ if(!G.t0) return 0; var end=G.done?G.tEnd:Date.now(); return Math.floor((end-G.t0)/100)+G.pen; }
+function updTimer(){ $("timer").textContent=fmt(elapsed()); }
+function draw(t){
+  var x=cx2, m=G.m, u=BX.u; x.setTransform(1,0,0,1,0,0); x.drawImage(BX.bg,0,0); x.setTransform(BX.d,0,0,BX.d,0,0);
+  var an=G.anim, ap=1; if(an){ ap=Math.min(1,(t-an.t0)/an.dur); if(ap>=1) G.anim=an=null; }
+  var shk=G.shake&&t-G.shake<300?Math.sin((t-G.shake)/18)*3*(1-(t-G.shake)/300):0; if(shk) x.translate(shk,0);
+  var order=[]; m.edges.forEach(function(e,i){ if(!e.br) order.push(i); }); m.edges.forEach(function(e,i){ if(e.br) order.push(i); });
+  var hlE=G.hl&&G.hl.e!=null?G.hl.e:-1, pul=RM?.6:(.5+.5*Math.sin(t/180));
+  order.forEach(function(i){ var e=m.edges[i], p=edgePts(m,e,u,BX.ox,BX.oy), isA=an&&an.e===i;
+    drawRoad(x,p,u,G.used[i],e.br,G.from[i],isA?ap:null,m,e);
+    if(i===hlE){ x.strokeStyle="rgba(255,207,90,"+(.35+pul*.5)+")"; x.lineWidth=u*.08; x.setLineDash([u*.08,u*.08]); line(x,p,.12); x.setLineDash([]); }
+  });
+  m.edges.forEach(function(e,i){ if(e.let){ var p=edgePts(m,e,u,BX.ox,BX.oy); envelope(x,(p[0]+p[2])/2,(p[1]+p[3])/2,u,e.let,G.used[i],!G.used[i]&&e.let===G.next&&pul>.5); } });
+  var now=performance.now(), nbr={}; if(G.cur>=0&&!G.done&&!G.anim) movesFrom(m,G,G.cur).forEach(function(ei){ nbr[otherEnd(m.edges[ei],G.cur)]=1; });
+  m.nodes.forEach(function(nd,i){ var c=npos(i), lit=!!G.lit[i], gl=lit&&!RM?Math.max(0,1-(now-G.lit[i])/700):0, sel=null;
+    if(G.hl&&G.hl.n&&G.hl.n.indexOf(i)>=0) sel="rgba(255,207,90,"+(.4+pul*.6)+")";
+    else if(G.cur<0&&!G.path.length) sel="rgba(238,243,251,"+(.12+pul*.18)+")";
+    else if(nbr[i]) sel="rgba(255,255,255,.28)";
+    house(x,c[0],c[1],u,lit,gl,sel); });
+  if(G.cur>=0){ var pc; if(an){ var A=npos(an.a), B=npos(an.b), k=1-Math.pow(1-ap,2); pc=[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k]; } else pc=npos(G.cur); postman(x,pc[0],pc[1],u,t); }
+  if(G.hl&&now-G.hlT>4500) G.hl=null;
+}
+function setMsg(s,cls){ var e=$("msg"); e.textContent=s; e.className="msg"+(cls?" "+cls:""); }
+function updHud(){ var m=G.m, n=G.path.length, N=m.edges.length, L=0; for(var k in G.lit) L++;
+  $("progTx").textContent=n+" / "+N+" 本"; $("progBar").style.width=(n/N*100)+"%"; $("litTx").textContent="明かり "+L+"/"+m.nodes.length;
+  $("undoBtn").disabled=!n||G.done; $("resetBtn").disabled=(!n&&G.cur<0)||G.done; $("hintBtn").disabled=G.done;
+  $("undoBtn").classList.toggle("pulse",G.stuck); }
+function recomputeLit(){ var m=G.m, now=performance.now(), nl={}; m.nodes.forEach(function(nd,i){ if(m.adj[i].every(function(ei){ return G.used[ei]; })) nl[i]=G.lit[i]||now; }); var newly=[]; for(var k in nl) if(!G.lit[k]) newly.push(+k); G.lit=nl; return newly; }
+function saveProg(){ if(G.meta.kind!=="day"||G.meta.practice) return; DB.prog[G.meta.day+":"+G.meta.bin]={t0:G.t0,pen:G.pen,u:G.u,h:G.h}; save(); }
+function chooseStart(i){ G.start=i; G.cur=i; G.hl=null; tone(660,.08,"sine",.04); setMsg("ここから出発。となりの家まで道をなぞろう。"); updHud(); }
+function tryMove(to,quiet){
+  var m=G.m, from=G.cur; if(from<0||G.done||to===from) return false;
+  var ei=-1, why="far";
+  m.adj[from].forEach(function(k){ if(otherEnd(m.edges[k],from)===to){ var w=canGo(m,G,k,from); if(!w){ ei=k; why=""; } else if(why==="far"||why==="used") why=w; } });
+  if(ei<0){
+    /* ひとつ前の家へ戻るなら「もどる」 */
+    if(G.path.length&&G.from[G.path[G.path.length-1]]===to&&otherEnd(m.edges[G.path[G.path.length-1]],to)===from){ undo(); return true; }
+    if(!quiet&&why!=="far"){ G.shake=performance.now(); buzz(); setMsg(why==="used"?"その道はもう足あとでいっぱい。同じ道は通れません。":why==="slope"?"すべり坂は矢印の向きにしか進めません。":"手紙は順番どおりに。先に「"+["","①","②","③"][G.next]+"」の道を通ろう。","warn"); }
+    return false;
+  }
+  if(!G.t0){ G.t0=Date.now(); }
+  var e=m.edges[ei]; G.used[ei]=true; G.from[ei]=from; G.path.push(ei); if(e.let) G.next++;
+  G.cur=to; G.anim={e:ei,a:from,b:to,t0:performance.now(),dur:RM?1:170}; G.hl=null;
+  crunch(); if(navigator.vibrate) try{ navigator.vibrate(6); }catch(x){}
+  var newly=recomputeLit(); newly.forEach(function(n,k){ setTimeout(function(){ bell(3+Object.keys(G.lit).length); },120+k*90); });
+  if(e.let) setTimeout(function(){ tone(988,.2,"triangle",.04); tone(1318,.3,"triangle",.03,.08); },60);
+  if(G.path.length===m.edges.length){ finish(); }
+  else if(!movesFrom(m,G,to).length){ G.stuck=true; setMsg("行き止まり… まだ "+(m.edges.length-G.path.length)+" 本の道が残っています。「もどる」で1本ずつもどれます。","warn"); buzz(); }
+  else { G.stuck=false; if(e.let) setMsg("手紙「"+["","①","②","③"][e.let]+"」を届けた！","good"); else if(newly.length) setMsg("明かりがついた（"+Object.keys(G.lit).length+"/"+m.nodes.length+"）"); }
+  saveProg(); updHud(); return true;
+}
+function undo(){ if(!G.path.length||G.done) return; var ei=G.path.pop(), e=G.m.edges[ei]; G.cur=G.from[ei]; G.used[ei]=false; G.from[ei]=-1; if(e.let) G.next--; G.u++; G.stuck=false; G.anim=null; recomputeLit(); tone(392,.07,"sine",.04); setMsg("1本もどりました（もどる "+G.u+"回）"); saveProg(); updHud(); }
+function resetMap(){ if(G.done) return; if(G.path.length) G.u++; G.used=G.m.edges.map(function(){return false}); G.from=G.m.edges.map(function(){return -1}); G.path=[]; G.cur=-1; G.start=-1; G.next=1; G.lit={}; G.stuck=false; G.anim=null; G.hl=null; setMsg("最初から。好きな家をさわって出発しよう。"+(G.t0?"（タイマーは動いたまま）":"")); saveProg(); updHud(); }
+function hint(){
+  if(G.done) return; var m=G.m; G.h++; G.pen+=PEN; if(!G.t0) G.t0=Date.now(); saveProg();
+  if(!G.path.length){ var gs=goodStarts(m); G.hl={n:gs}; G.hlT=performance.now(); setMsg("光っている家から出発すると、ぜんぶ回りきれます。（+10秒）","good"); updHud(); return; }
+  var st={used:G.used,next:G.next};
+  if(solvable(m,st,G.cur)){ var ei=hintMove(m,st,G.cur); G.hl={e:ei,n:[otherEnd(m.edges[ei],G.cur)]}; G.hlT=performance.now(); setMsg("光っている道へ進もう。（+10秒）","good"); }
+  else { /* 何歩もどればいいか */
+    var used=G.used.slice(), next=G.next, cur=G.cur, k=0, p=G.path.slice();
+    while(p.length){ var ei2=p.pop(), e2=m.edges[ei2]; used[ei2]=false; if(e2.let) next--; cur=G.from[ei2]; k++; if(solvable(m,{used:used,next:next},cur)) break; }
+    if(!p.length&&!solvable(m,{used:used,next:next},cur)){ G.hl={n:goodStarts(m)}; setMsg("出発する家から考え直そう。「最初から」で、光っている家から出発すると回りきれます。（+10秒）","warn"); }
+    else { G.hl={n:[cur]}; setMsg("この道すじでは回りきれません。"+k+"本もどって、光っている家からやり直そう。（+10秒）","warn"); }
+    G.hlT=performance.now();
+  }
+  updHud();
+}
+$("undoBtn").addEventListener("click",undo);
+$("resetBtn").addEventListener("click",resetMap);
+$("hintBtn").addEventListener("click",hint);
+$("backBtn").addEventListener("click",function(){ var k=G&&G.meta.kind; G=null; if(k==="stage") showStages(); else goTop(); });
+function nodeAt(px,py,rad){ var best=-1, bd=1e9; G.m.nodes.forEach(function(nd,i){ var c=npos(i), d=Math.hypot(c[0]-px,c[1]-py); if(d<bd){ bd=d; best=i; } }); return bd<=rad?best:-1; }
+function evPos(e){ var r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+cv.addEventListener("pointerdown",function(e){ if(!G||G.done) return; e.preventDefault(); ac(); try{ cv.setPointerCapture(e.pointerId); }catch(x){}
+  var p=evPos(e), n=nodeAt(p[0],p[1],Math.max(24,BX.u*.42));
+  G.drag=true; if(n<0) return;
+  if(G.cur<0||(!G.path.length&&n!==G.cur&&!tryMove(n,true))){ chooseStart(n); return; }
+  if(n!==G.cur) tryMove(n,false); });
+cv.addEventListener("pointermove",function(e){ if(!G||!G.drag||G.done||G.cur<0) return; var p=evPos(e), n=nodeAt(p[0],p[1],Math.max(18,BX.u*.3)); if(n>=0&&n!==G.cur) tryMove(n,true); });
+function endDrag(){ if(G) G.drag=false; }
+cv.addEventListener("pointerup",endDrag); cv.addEventListener("pointercancel",endDrag);
+
+/* ===== 配達完了 ===== */
+function finish(){
+  G.done=true; G.tEnd=Date.now(); var t=elapsed(), meta=G.meta; G.stuck=false;
+  setTimeout(fanfare,200);
+  var box=$("clearBox"), html="";
+  if(meta.kind==="day"){
+    var d=meta.day, first=!meta.practice;
+    if(first){ var r=DB.days[d]||{t:[null,null,null],u:[0,0,0],h:[0,0,0],p:[null,null,null]}; r.t[meta.bin]=t; r.u[meta.bin]=G.u; r.h[meta.bin]=G.h; r.p[meta.bin]=G.start.toString(36)+"."+G.path.map(function(k){ return k.toString(36); }).join("-"); r.live=(r.live!==false)&&d===TODAY; DB.days[d]=r; delete DB.prog[d+":"+meta.bin]; save(); }
+    var nxt=-1; for(var i=0;i<3;i++) if(!binDone(d,i)){ nxt=i; break; }
+    html='<div class="clear-in"><div class="stamp">配達<br>完了</div><div class="tm">'+fmt(t)+'</div><div class="sm">'+BIN[meta.bin].name+'　もどる '+G.u+'回'+(G.h?'・ヒント '+G.h+'回':'')+(G.u===0&&G.h===0?'<br><b style="color:#e0503a">一度ももどらず一筆で配達！</b>':'')+(first?'':'<br>（練習なので記録は変わりません）')+'</div>'+
+      (nxt>=0?'<button class="big-btn lamp" id="cNext">次は '+BIN[nxt].name+' へ</button>':'<button class="big-btn lamp" id="cRes">配達記録を見る</button>')+'<button class="ghost" id="cTop">トップへ</button></div>';
+    box.innerHTML=html; box.hidden=false;
+    if($("cNext")) $("cNext").onclick=function(){ startBin(d,nxt); };
+    if($("cRes")) $("cRes").onclick=function(){ showResult(d); };
+  } else {
+    var s=1+(G.h===0?1:0)+(G.h===0&&G.u===0?1:0), old=DB.stages[meta.idx]||0; if(s>old){ DB.stages[meta.idx]=s; save(); }
+    var star=function(on){ return '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="'+(on?'#ffb547':'#ddd5c2')+'"/></svg>'; };
+    html='<div class="clear-in"><div class="stamp">配達<br>完了</div><div class="stars">'+star(s>=1)+star(s>=2)+star(s>=3)+'</div><div class="tm">'+fmt(t)+'</div><div class="sm">もどる '+G.u+'回'+(G.h?'・ヒント '+G.h+'回':'')+(s<3?'<br>★3は、ヒントなし・もどらずに一筆で。':'')+'</div>'+
+      (meta.idx<29?'<button class="big-btn lamp" id="cNext">次の町へ（'+(meta.idx+2)+'）</button>':'<button class="big-btn lamp" id="cTop2">30の町を回りきった！</button>')+'<button class="ghost" id="cRetry">もう一度</button><button class="ghost" id="cStg" style="margin-top:0">町めぐりの一覧へ</button></div>';
+    box.innerHTML=html; box.hidden=false;
+    if($("cNext")) $("cNext").onclick=function(){ startStage(meta.idx+1); };
+    if($("cTop2")) $("cTop2").onclick=showStages;
+    $("cRetry").onclick=function(){ startStage(meta.idx); }; $("cStg").onclick=showStages;
+  }
+  if($("cTop")) $("cTop").onclick=goTop;
+  setMsg("町じゅうに明かりがつきました。","good"); updHud();
+}
+
+/* ===== 結果 ===== */
+function idOf(d){ var r=DB.days[d]; return d.toString(36)+"."+r.t.map(function(v){ return v.toString(36); }).join(".")+"."+(r.u[0]+r.u[1]+r.u[2]).toString(36)+"."+(r.h[0]+r.h[1]+r.h[2]).toString(36); }
+function parseId(s){ if(!s||s.length>40||!/^[0-9a-z.]+$/.test(s)) return null; var a=s.split("."); if(a.length!==6) return null; var v=a.map(function(z){ return parseInt(z,36); }); if(v.some(function(n){ return !isFinite(n)||n<0||n>36*36*36*36; })) return null; if(v[0]>TODAY+1) return null; return {day:v[0],t:[v[1],v[2],v[3]],u:v[4],h:v[5]}; }
+function resUrl(d){ return SITE+"?vs="+idOf(d); }
+function oneLine(d){ var r=DB.days[d], U=r.u[0]+r.u[1]+r.u[2]; return "No."+(d+1)+" の3つの町を "+fmtJ(dayTotal(r))+" で配達完了（"+(U?"もどる"+U+"回":"一度ももどらず")+"）"; }
+function shareText(d){ return "ゆきみち郵便 "+oneLine(d)+"。同じ雪の町、あなたは何秒で回れる？"; }
+var curRes=-1;
+function resCardHtml(d,rec,U,H,name){
+  var tot=dayTotal(rec);
+  return '<div class="lbl">No.'+(d+1)+'　'+dayStr(d)+'</div><h2>'+(name?esc(name)+'の':'')+'配達記録</h2>'+(U===0&&H===0?'<div class="res-stamp">一筆<br>配達</div>':'')+
+   '<div class="res-total"><b>'+fmt(tot)+'</b><span>3つの町の合計<br>もどる '+U+'回'+(H?'・ヒント '+H+'回':'')+'</span></div>'+
+   '<div class="res-rows">'+[0,1,2].map(function(i){ return '<div class="res-row"><canvas data-th="'+i+'"></canvas><div class="n">'+BIN[i].name+'<small>道 '+getDay(d)[i].edges.length+'本'+(rec.u?'　もどる '+rec.u[i]+'回':'')+'</small></div><div class="t">'+fmt(rec.t[i])+'</div></div>'; }).join("")+'</div>';
+}
+function fillThumbs(root,d,rec){ root.querySelectorAll("canvas[data-th]").forEach(function(c){ var i=+c.getAttribute("data-th"), s=46, dp=Math.min(3,window.devicePixelRatio||1); c.width=s*dp; c.height=s*dp; var x=c.getContext("2d"); x.scale(dp,dp); drawThumb(x,getDay(d)[i],0,0,s,s,rec.p?pathOf(rec.p[i]):null); }); }
+function pathOf(s){ if(!s) return null; var a=s.split("."); return {s:parseInt(a[0],36),e:a[1]?a[1].split("-").map(function(z){ return parseInt(z,36); }):[]}; }
+function showResult(d){
+  curRes=d; var r=DB.days[d]; show("s-result");
+  $("resCard").innerHTML=resCardHtml(d,r,r.u[0]+r.u[1]+r.u[2],r.h[0]+r.h[1]+r.h[2],""); fillThumbs($("resCard"),d,r);
+  /* くらべる */
+  if(VS&&VS.day===d){ $("cmpSec").hidden=false; var me=dayTotal(r), fr=VS.t[0]+VS.t[1]+VS.t[2], U=r.u[0]+r.u[1]+r.u[2], diff=Math.abs(me-fr)/10, say;
+    if(Math.abs(me-fr)<10) say="ほぼ同着！ "+diff.toFixed(1)+"秒差。ふたりとも雪道のプロです。";
+    else if(me<fr) say=diff.toFixed(1)+"秒差で、あなたの勝ち！ "+(U>VS.u?"でも、もどった回数は友だちのほうが少ない。":"足どりもまっすぐでした。")+"リンクを送り返して見せつけよう。";
+    else say="友だちが "+diff.toFixed(1)+"秒はやかった。"+(U<VS.u?"でも、もどった回数はあなたのほうが少ない。":"")+"あしたの便でリベンジしよう。";
+    var wins=[0,1,2].map(function(i){ return r.t[i]<VS.t[i]?1:(r.t[i]>VS.t[i]?-1:0); });
+    $("cmpBox").innerHTML='<div class="cmp"><div><div class="who">あなた</div><div class="v">'+fmt(me)+'</div></div><div class="vs">vs</div><div><div class="who">友だち</div><div class="v">'+fmt(fr)+'</div></div></div>'+
+      '<div class="cmp-rows">'+[0,1,2].map(function(i){ return '<div><span class="'+(wins[i]>0?'win':'')+'">'+fmt(r.t[i])+'</span><span>'+BIN[i].name+'</span><span class="'+(wins[i]<0?'win':'')+'">'+fmt(VS.t[i])+'</span></div>'; }).join("")+
+      '<div><span>'+U+'回</span><span>もどる</span><span>'+VS.u+'回</span></div></div><div class="cmp-say">'+esc(say)+'</div>';
+  } else $("cmpSec").hidden=true;
+  var url=resUrl(d), txt=shareText(d);
+  $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+"\n")+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent("ゆきみち郵便,アツマル");
+  $("shL").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+  var am=ATSU+"?lpshare=1&t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(oneLine(d).replace(/[\r\n]/g," ").slice(0,90))+"&u="+encodeURIComponent(url)+"&c="+encodeURIComponent(COLOR);
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace(ATSU+"?lpshare=1",TGR+"?share=1");
+  $("atm1").href=atsuUrl("result");
+  renderHist($("histRes"));
+  try{ history.replaceState(null,"","?k="+idOf(d)); }catch(e){}
+}
+function renderHist(el){
+  var ks=Object.keys(DB.days).map(Number).filter(dayDone).sort(function(a,b){ return b-a; }).slice(0,30);
+  el.innerHTML=ks.length?ks.map(function(d){ var r=DB.days[d], U=r.u[0]+r.u[1]+r.u[2]; return '<a href="?k='+idOf(d)+'"><span>No.'+(d+1)+'　'+dayStr(d)+'</span><b>'+fmt(dayTotal(r))+(U?'':'　一筆')+'</b></a>'; }).join(""):'<div class="em">まだありません</div>';
+}
+$("shCopy").addEventListener("click",function(){ copy(shareText(curRes)+" "+resUrl(curRes)); });
+$("shNative").addEventListener("click",function(){ var u=resUrl(curRes), t=shareText(curRes); if(navigator.share) navigator.share({title:SITE_NAME,text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
+function copy(text){ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ toast("コピーしました"); },function(){ fb(text); }); else fb(text); }
+function fb(text){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("コピーしました"); }catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
+
+/* ===== 名前入りの画像 ===== */
+function nmGet(){ var v=($("nm").value||"").replace(/[\r\n]/g,"").trim().slice(0,10); try{ localStorage.setItem("lp_nm",v); }catch(e){} return v; }
+try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
+$("imgBtn").addEventListener("click",function(){ var nm=nmGet(), btn=$("imgBtn"); btn.disabled=true; btn.textContent="作っています…";
+  var done=function(){ btn.disabled=false; btn.textContent="名前入りの画像を作る"; };
+  var fl=document.fonts&&document.fonts.load?Promise.all(['700 40px "Kaisei HarunoUmi"','900 40px "Zen Maru Gothic"','700 40px "Zen Maru Gothic"'].map(function(f){ return document.fonts.load(f,"配達記録0123"); })):Promise.resolve();
+  Promise.race([fl,new Promise(function(r){ setTimeout(r,2500); })]).then(function(){ var c=makeImage(curRes,nm); c.toBlob(function(b){ done(); if(!b){ toast("画像を作れませんでした"); return; } var f=new File([b],"yukimichi-no"+(curRes+1)+".png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:SITE_NAME,text:shareText(curRes)}).catch(function(){ dl(b,f.name); }); else dl(b,f.name); },"image/png"); }).catch(done); });
+function dl(b,name){ var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); toast("画像を保存しました"); }
+function fitFont(x,s,maxW,base,font){ var sz=base; x.font=font(sz); while(x.measureText(s).width>maxW&&sz>12){ sz-=2; x.font=font(sz); } return sz; }
+function makeImage(d,nm){
+  var W=1080,H=1500,c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d"), r=DB.days[d];
+  var T='"Kaisei HarunoUmi","Hiragino Mincho ProN",serif', S='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+  var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#22396f"); g.addColorStop(.55,"#142650"); g.addColorStop(1,"#0d1730"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  var R=rng(d*7+3); for(var i=0;i<160;i++){ x.globalAlpha=.15+R()*.5; x.fillStyle="#fff"; x.beginPath(); x.arc(R()*W,R()*H,R()*3+.6,0,7); x.fill(); } x.globalAlpha=1;
+  /* 雪の地面 */
+  x.fillStyle="#e9eff9"; x.beginPath(); x.moveTo(0,H-200); x.quadraticCurveTo(W*.3,H-250,W*.55,H-210); x.quadraticCurveTo(W*.8,H-175,W,H-225); x.lineTo(W,H); x.lineTo(0,H); x.fill();
+  /* 切手風のふち */
+  x.strokeStyle="rgba(255,255,255,.25)"; x.setLineDash([2,14]); x.lineWidth=6; x.lineCap="round"; x.strokeRect(40,40,W-80,H-80); x.setLineDash([]);
+  x.textAlign="center"; x.textBaseline="alphabetic";
+  x.fillStyle="#ffcf5a"; x.font="700 34px "+S; x.fillText("ゆきみち郵便　No."+(d+1)+"　"+dayStr(d),W/2,128);
+  var title=(nm?nm+"の":"")+"配達記録"; x.fillStyle="#fff"; fitFont(x,title,W-180,92,function(z){ return "700 "+z+"px "+T; }); x.fillText(title,W/2,240);
+  /* 地図3つ */
+  var tw=290, th=360, gap=(W-120-tw*3)/2;
+  [0,1,2].forEach(function(i){ var X=60+i*(tw+gap), Y=300;
+    x.save(); x.fillStyle="rgba(0,0,0,.3)"; roundRect(x,X+6,Y+10,tw,th,26); x.fill(); x.restore();
+    x.save(); roundRect(x,X,Y,tw,th,26); x.clip(); drawThumb(x,getDay(d)[i],X,Y,tw,th,r.p?pathOf(r.p[i]):null); x.restore();
+    x.strokeStyle="rgba(255,255,255,.18)"; x.lineWidth=2; roundRect(x,X,Y,tw,th,26); x.stroke();
+    x.fillStyle="#c9d5ea"; x.font="700 32px "+S; x.fillText(BIN[i].name,X+tw/2,Y+th+52);
+    x.fillStyle="#fff"; x.font="900 46px "+S; x.fillText(fmt(r.t[i]),X+tw/2,Y+th+108); });
+  var U=r.u[0]+r.u[1]+r.u[2], Hh=r.h[0]+r.h[1]+r.h[2];
+  x.fillStyle="#f7f4ec"; roundRect(x,110,860,W-220,250,32); x.fill();
+  x.fillStyle="#6b7591"; x.font="700 32px "+S; x.fillText("3つの町の合計",W/2,920);
+  x.fillStyle="#1d2742"; x.font="900 120px "+S; x.fillText(fmt(dayTotal(r)),W/2,1040);
+  x.fillStyle="#6b7591"; x.font="700 30px "+S; x.fillText("もどる "+U+"回"+(Hh?"　ヒント "+Hh+"回":"")+"　道 "+getDay(d).reduce(function(a,m){ return a+m.edges.length; },0)+"本",W/2,1088);
+  if(U===0&&Hh===0){ x.save(); x.translate(W-190,880); x.rotate(.22); x.strokeStyle="#e0503a"; x.lineWidth=6; x.beginPath(); x.arc(0,0,80,0,7); x.stroke(); x.lineWidth=2.5; x.beginPath(); x.arc(0,0,68,0,7); x.stroke(); x.fillStyle="#e0503a"; x.font="700 40px "+T; x.fillText("一筆",0,-6); x.fillText("配達",0,40); x.restore(); }
+  x.fillStyle="#fff"; x.font="700 34px "+S; x.fillText("道をぜんぶ一度ずつ。あなたは何秒で回れる？",W/2,1190);
+  x.fillStyle="#2a3d6e"; x.font="700 30px "+S; x.fillText("#ゆきみち郵便　#アツマル",W/2,H-140+40);
+  x.fillStyle="#56688f"; x.font="500 26px "+S; x.fillText("No."+("000"+((hash(idOf(d))%9000)+1000)).slice(-4)+"　"+SITE.replace(/^https?:\/\//,"").replace(/\/$/,""),W/2,H-58);
+  /* 郵便屋さん */
+  x.save(); x.translate(150,H-250); postman(x,0,0,260,0); x.restore();
+  return c;
+}
+function roundRect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+
+/* ===== 見るだけ ===== */
+function showView(v){ show("s-view"); $("viewCard").innerHTML=resCardHtml(v.day,{t:v.t,u:null,p:null},v.u,v.h,"");
+  fillThumbs($("viewCard"),v.day,{p:null}); $("atm2").href=atsuUrl("view");
+  $("viewGo").textContent=dayDone(v.day)?"自分の記録とくらべる":"No."+(v.day+1)+" の町に配達してみる";
+  $("viewGo").onclick=function(){ VS=v; ctxDay=v.day; try{ history.replaceState(null,"","?vs="+[v.day.toString(36)].concat(v.t.map(function(z){return z.toString(36)})).concat([v.u.toString(36),v.h.toString(36)]).join(".")); }catch(e){} if(dayDone(v.day)) showResult(v.day); else goTop(); }; }
+
+/* ===== 町めぐり・これまでの便 ===== */
+function showStages(){ show("s-stages"); var g=$("stgGrid"), open=0; while(open<30&&DB.stages[open]) open++; var tot=0;
+  var h=""; for(var i=0;i<30;i++){ var s=DB.stages[i]||0; tot+=s; var o=stageOpt(i), col=o.let?"#e0503a":(o.ow?"#3f8fd0":"transparent");
+    h+='<button class="stg'+(i>open?' lock':'')+(i===open?' new':'')+'" data-st="'+i+'"'+(i>open?' disabled':'')+'><i class="gm" style="background:'+col+'"></i>'+(i+1)+'<small>'+(s?"★★★".slice(0,s):"")+'</small></button>'; }
+  g.innerHTML=h; g.querySelectorAll("[data-st]").forEach(function(b){ b.addEventListener("click",function(){ startStage(+b.getAttribute("data-st")); }); });
+  $("stgSum").textContent="あつめた★ "+tot+" / 90"; }
+$("toStages").addEventListener("click",showStages);
+$("toArch").addEventListener("click",function(){ show("s-arch"); var h=""; for(var d=TODAY;d>=0;d--){ var r=DB.days[d]; h+='<button data-d="'+d+'"><span>No.'+(d+1)+'　'+dayStr(d)+(d===TODAY?'（きょう）':'')+'</span><b>'+(dayDone(d)?fmt(dayTotal(r)):(r?'とちゅう':'未配達'))+'</b></button>'; }
+  $("archList").innerHTML=h; $("archList").querySelectorAll("[data-d]").forEach(function(b){ b.addEventListener("click",function(){ ctxDay=+b.getAttribute("data-d"); goTop(); }); }); });
+function goTop(){ G=null; try{ history.replaceState(null,"",location.pathname+(VS?"?vs="+qVs:"")); }catch(e){} show("s-top"); renderTop(); }
+
+/* ===== フッター ===== */
+document.querySelectorAll(".ftbox").forEach(function(b){ b.innerHTML='<div class="ft"><div class="ft-links"><a href="'+atsuUrl("footer")+'">アツマルで遊ぶ<span>友だちとオンラインで遊べるミニゲーム集</span></a><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a></div><p>ゆきみち郵便 は アツマル の仲間のサイトです<br>無料・登録不要。記録はこの端末の中だけに保存されます。</p></div>'; });
+
+/* ===== はじまり ===== */
+var Q=new URLSearchParams(location.search), qVs=Q.get("vs"), VS=parseId(qVs), KV=parseId(Q.get("k"));
+if(!VS) qVs=null;
+if(VS) ctxDay=Math.min(VS.day,TODAY);
+if(KV){ showView(KV); } else { show("s-top"); renderTop(); if(!lsGet("yukimichi_seen",false)){ lsSet("yukimichi_seen",true); setTimeout(function(){ $("howto").hidden=false; },600); } }
+</script>
+</body>
+</html>
