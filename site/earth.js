@@ -42,7 +42,7 @@ const SUFFIX=['共和国','王国','連邦','帝国','合衆国','公国','民�
 const FAC=['gov','camp','arms','tank','airb','yard','lab','power','mine','farm','ind','fort'];
 const FACN={gov:'政府庁舎',camp:'陸軍訓練所',arms:'兵器工場',tank:'戦車工場',airb:'空軍基地',yard:'造船所',lab:'研究所',power:'発電所',mine:'鉱山',farm:'農場',ind:'商業地区',fort:'要塞'};
 const FACE={gov:'国の中心。ほかの施設のレベル上限になり、税収も増える（首都だけ）',camp:'歩兵師団をつくる。レベルで1回の数と速さが上がる',arms:'砲兵旅団をつくる',tank:'機甲師団（戦車）をつくる',airb:'航空団をつくる',yard:'艦隊をつくる。海の向こうの開拓もできる（海ぞいのみ）',
-  lab:'研究ができる。レベルで研究が速くなる',power:'エネルギー +6／日（レベルごと）',mine:'地下資源の産出 +50%（レベルごと）',farm:'食料 +40%（レベルごと）',ind:'この州のGDP +10%（レベルごと）',fort:'この州の守り +25%（レベルごと）'};
+  lab:'研究ができる。レベルで研究が速くなる',power:'エネルギー +6／日（レベルごと）',mine:'地下資源の産出 +50%（レベルごと）',farm:'食料 +40%（レベルごと）',ind:'この州のGDP +10%（レベルごと）',fort:'この州の守り +40%（レベルごと）'};
 const UNIT={inf:'歩兵',art:'砲兵',arm:'機甲',air:'航空',nav:'艦隊'};const UNITF={inf:'歩兵師団',art:'砲兵旅団',arm:'機甲師団',air:'航空団',nav:'艦隊'};
 const UFAC={inf:'camp',art:'arms',arm:'tank',air:'airb',nav:'yard'};
 const TECH={econ:['経済学','GDP +5%／Lv'],army:['陸軍戦術','歩兵・砲兵・機甲の攻撃と防御 +6%／Lv'],navy:['海空軍','航空団・艦隊の攻撃と防御 +6%／Lv'],infra:['インフラ','建設の費用と時間・移動 −5%／Lv'],logi:['兵站','人的資源の上限 +10%／Lv'],admin:['行政','Lv3：工事枠+1　Lv5：開拓団+1　Lv7：工事枠+1']};
@@ -486,7 +486,7 @@ function resBar(){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};const pr=st
   $('eaRes').innerHTML=h}
 function resInfo(k){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};
   if(k==='money'){const net=(st.inc_h||0)-(st.up_h||0);return advSay('国庫 '+fm(N.money)+'。税収は1時間に約'+fm(st.inc_h||0)+'、軍の維持費は'+fm(st.up_h||0)+'、差し引き '+(net>=0?'+':'−')+fm(Math.abs(net))+'/時。'+(net<0?(N.money>0?'このままだと約'+Math.max(1,Math.floor(N.money/-net))+'時間で国庫が0になります。':'国庫がマイナスです。')+'部隊を減らすか、税収を増やそう。':'')+'商業地区や領土を増やすとGDPが上がります')}
-  if(k==='mp')return advSay('人的資源（兵士になれる人）は '+Math.floor(N.mp)+'千人／上限'+Math.round(st.mpmax)+'千人。1時間に上限の12%回復します。州を増やすか、法律を変えると上限が上がります');
+  if(k==='mp')return advSay('人的資源（兵士になれる人）は '+Math.floor(N.mp)+'千人／上限'+Math.round(st.mpmax)+'千人。1時間に上限の12%回復します。「国」の概要から、お金で補充することもできます（1日300千人まで）。州を増やすか、法律を変えると上限が上がります');
   if(k==='items'){const it=N.items||{};return advSay('勲章 '+(N.medals|0)+'個（10個で指揮官スカウト）。短縮5分×'+(it.sp5|0)+'・30分×'+(it.sp30|0)+'・1時間×'+(it.sp60|0)+'・スカウト券×'+(it.scout|0))}
   if(RESN[k])return resDetail(k);const pr=(st.prod||{})[k]||0,nd=(st.need||{})[k]||0;advSay(RESN[k]+'：1日に +'+pr.toFixed(1)+' つくって −'+nd.toFixed(1)+' 使います。'+(k==='food'?'農場で増やせます':k==='energy'?'発電所や鉱山で増やせます':'資源のある州に鉱山を建てるか、市場で買えます'))}
 const ADVN='参謀 ミナト';
@@ -730,6 +730,15 @@ function mapInput(){const c=$('eaMap');const pts=new Map();let st=null,moved=0,t
   c.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);V.s*=Math.exp(-e.deltaY*0.0015);clampV();V.cx=w[0]-(e.clientX-V.w/2)/V.s;V.cy=w[1]-(e.clientY-V.h/2)/V.s;clampV();EA.dirty=true},{passive:false});
   addEventListener('resize',()=>{if(EA.on)mapResize()})}
 /* 核兵器（v249）：作る・狙って落とす・管理者の解放。サーバー2では使えない */
+function jstDay(){return new Date(Date.now()+9*36e5).toISOString().slice(0,10)}
+function mpCss(){if(document.getElementById('mpbCss'))return;const s=document.createElement('style');s.id='mpbCss';s.textContent='.mpb-row{display:flex;gap:6px;margin:8px 0 2px}.mpb-row .ea-b{flex:1;flex-direction:column;gap:1px;padding:7px 4px;line-height:1.15;font-size:12.5px}.mpb-row .ea-b small{font-size:10.5px;opacity:.75;font-weight:600}.mpb-note{font-size:11px;opacity:.65;margin:4px 0 0;line-height:1.5}#eaMpN{display:inline-block;transition:color .3s}#eaMpN.mpb-up{color:#9fd0ff;animation:mpbUp .55s cubic-bezier(.2,.9,.3,1.2)}#eaMpB.mpb-anim{transition:width .65s cubic-bezier(.2,.8,.2,1)}@keyframes mpbUp{0%{transform:translateY(0)}35%{transform:translateY(-3px) scale(1.06)}100%{transform:none}}@media (prefers-reduced-motion:reduce){#eaMpN.mpb-up{animation:none}#eaMpB.mpb-anim{transition:none}}';document.head.appendChild(s)}
+function mpBuyH(N,st){mpCss();const mb=(N.items||{}).mpb||{};const used=mb.d===jstDay()?(mb.n|0):0,left=Math.max(0,300-used),room=Math.max(0,Math.floor((st.mpmax||0)-N.mp));
+  return '<div class="mpb-row">'+[50,100,300].map(k=>{const q=Math.min(k,left,room);return '<button class="ea-b'+(q>0&&N.money>=q*30?' ok':'')+'" data-mpb="'+k+'"'+(q>0?'':' disabled')+'>+'+k+'千人<small>'+fm(k*30)+'</small></button>'}).join('')+'</div><p class="mpb-note">お金で人的資源を補充できます（1千人あたり'+fm(30)+'・上限まで・きょうはあと'+left+'千人）</p>'}
+function bindMpBuy(){document.querySelectorAll('#eaPanel [data-mpb]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;H(6);const N0=EA.me.n,st0=EA.me.st||{},from=Math.floor(N0.mp),fp=Math.min(100,N0.mp/Math.max(1,st0.mpmax||1)*100);
+  const r=await rpc('geo_mp_buy',{p_k:+b.dataset.mpb});if(r&&r.ok){SFX('open');toast('人的資源を'+r.k+'千人補充しました（'+fm(r.cost)+'）');await refreshMe();openLand('home',true);mpCount(from,fp)}else b.disabled=false})}
+function mpCount(from,fp){const el=$('eaMpN'),bar=$('eaMpB');if(!el||!EA.me)return;const to=Math.floor(EA.me.n.mp);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('lowfx');
+  if(bar&&!rm){const w=bar.style.width;bar.style.width=fp+'%';void bar.offsetWidth;bar.classList.add('mpb-anim');bar.style.width=w;setTimeout(()=>bar.classList.remove('mpb-anim'),700)}
+  if(rm||to<=from){el.textContent=to;return}const t0=performance.now(),D=620;el.classList.add('mpb-up');const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>el.classList.remove('mpb-up'),200)};requestAnimationFrame(step)}
 function nukeOk(){return (EA.wid||1)===1}
 function nukeCss(){if(document.getElementById('nukeCss2'))return;const s=document.createElement('style');s.id='nukeCss2';s.textContent='.nk-hot{position:relative;background:linear-gradient(135deg,#ff3d2e,#b3121c)!important;color:#fff!important;border:1px solid rgba(255,190,150,.7)!important;font-weight:800}.nk-hot::after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 18px 4px rgba(255,80,40,.7);opacity:.3;animation:nkPulse 1.6s ease-in-out infinite;pointer-events:none}.nk-hot[disabled]{background:#3a2a2a!important;opacity:.6}.nk-hot[disabled]::after{animation:none;opacity:0}@keyframes nkPulse{0%,100%{opacity:.25}50%{opacity:.95}}@media (prefers-reduced-motion:reduce){.nk-hot::after{animation:none}}';document.head.appendChild(s)}
 function nukeSec(){
@@ -837,7 +846,7 @@ const stLabel=a=>a.status==='rally'?(a.leg_at?'同時攻撃の出発待ち（あ
 const UST={inf:[2,3,4],art:[4,1.5,3.5],arm:[6,4,6],air:[7,2,15],nav:[5,6,7]};
 function armyAtk(a,terr){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
 const TM={mount:1.6,jungle:1.4,wet:1.3,high:1.25,forest:1.25,tundra:1.15,ice:1.3};
-function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);return pi.gar*2*(1+.25*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
+function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);return pi.gar*2*(1+.4*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
 function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return oddsChip0(r,att,def)+'<small class="ea-odn" style="display:inline-block;font-size:10px;opacity:.6;margin-left:4px" title="体力・守りの施設・地形・援軍で結果は変わります">攻撃力だけの目安</small>'}
 function oddsChip0(r,att,def){return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
 
@@ -1463,7 +1472,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   if(tab==='home'){h+=(N.motto?'<p style="font-size:12.5px;opacity:.8;margin:0 0 6px">「'+esc2(N.motto)+'」</p>':'')+
       '<div class="ea-grid"><div><small>GDP（年）</small><b>'+fm(st.gdp)+'</b></div><div><small>総合戦力</small><b style="color:#ffd38a">'+(st.pw||0).toLocaleString()+'</b></div><div><small>税収／時</small><b style="color:#9ff0c0">+'+fm(st.inc_h)+'</b></div><div><small>軍の維持費／時</small><b style="color:#ffb3a8">−'+fm(st.up_h)+'</b></div><div><small>人口</small><b>'+fp(st.pop)+'</b></div><div><small>領土</small><b>'+(st.prov||0)+'州・'+Math.round(st.area||0).toLocaleString()+'km²</b></div></div>'+
       '<div class="ea-sec">'+ico('people',14)+'安定度 '+Math.round(N.stab)+' <small>（低いと税収が減ります）</small></div><div class="ea-bar'+(N.stab<40?' red':'')+'"><u style="width:'+N.stab+'%"></u></div>'+
-      '<div class="ea-sec">'+ico('people',14)+'人的資源 '+Math.floor(N.mp)+' / '+Math.round(st.mpmax||0)+'千人 <small>（'+LAW[N.law][0]+'）</small></div><div class="ea-bar"><u style="width:'+Math.min(100,N.mp/Math.max(1,st.mpmax)*100)+'%"></u></div>'+
+      '<div class="ea-sec">'+ico('people',14)+'人的資源 <b id="eaMpN">'+Math.floor(N.mp)+'</b> / '+Math.round(st.mpmax||0)+'千人 <small>（'+LAW[N.law][0]+'）</small></div><div class="ea-bar"><u id="eaMpB" style="width:'+Math.min(100,N.mp/Math.max(1,st.mpmax)*100)+'%"></u></div>'+mpBuyH(N,st)+
       (N.boost&&N.boost.u&&new Date(N.boost.u)>new Date()?'<div class="ea-chips"><span class="ea-chip '+(N.boost.g>=0?'good':'bad')+'">GDP '+(N.boost.g>0?'+':'')+N.boost.g+'%（あと<span data-cd="'+N.boost.u+'">…</span>）</span></div>':'')+
       dailyH()+itemsH();}
   else if(tab==='build'){h+=homeBuildH()}
@@ -1485,7 +1494,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
       '<div class="ea-sec">'+ico('crown',14)+'政治体制 <small>変えると安定度−15</small></div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(N.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>'+
       ''+((EA.worlds&&(EA.worlds.worlds||[]).length>1)?'<div class="ea-sec">'+ico('globe',14)+'サーバー <small>'+esc2(wName())+'で遊んでいます</small></div>':'')+'<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
       nukeSec()+'<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
-  panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();if(tab==='auto')autoLoad();
+  panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();bindMpBuy();if(tab==='auto')autoLoad();
   bindNuke();const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();EA.wpicked=false;await loadWid();await refreshAll();advSay('国をたたみました。サーバーをえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
   const pn=$('eaPanel');pn.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.gp];setMode('map');flyTo(p.lon,p.lat,EA.home?Math.max(V.s,3):3);selectProv(p.id,'fac')});
   pn.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('b',b.dataset.bu)});pn.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('n',b.dataset.bn)});pn.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('t',b.dataset.bt)});
