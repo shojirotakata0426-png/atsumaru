@@ -744,7 +744,8 @@ function bindNuke(){
   const rl=$('eaNukeRel');if(rl)rl.onclick=async()=>{if(!await confirmEa('核兵器を解放','全員に核を1発ずつ配ります。よいですか？','解放する',true))return;const r=await rpc('geo_nuke_release',{});if(r&&r.ok){nukeFx();await refreshAll()}};
 }
 async function nukeFire(id){
-  const p=P[id];if(!await confirmEa('核を落とす',(p?p.name:'この州')+'を消滅させます。土地も軍もなくなり、元にはもどせません。','落とす',true))return;
+  const p=P[id];let info='';try{const bl=[id].concat((p&&p.nb)||[]),mk=myKey();const mine=bl.filter(x=>ownerOf(x)===mk).length,oth=new Set(bl.map(x=>ownerOf(x)).filter(k=>k&&k!==mk)).size;info='まわりの州もふくめて'+bl.length+'州が消えます。'+(mine?'そのうち'+mine+'州はあなたの州です。':'')+(oth?'ほかの国（'+oth+'か国）の州もまきこみます。':'')}catch(e){}
+  if(!await confirmEa('核を落とす',(p?p.name:'この州')+'を消滅させます。'+info+'土地も軍もなくなり、元にはもどせません。','落とす',true))return;
   const r=await rpc('geo_nuke_fire',{p_prov:id});if(r&&r.ok){nukeFx();await refreshAll();EA.dirty=true}
 }
 function nukeFx(){
