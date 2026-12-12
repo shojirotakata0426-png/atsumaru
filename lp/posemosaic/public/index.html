@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>ポーズモザイク ｜ みんなでポーズして、1まいの絵を完成させよう</title>
+<meta name="description" content="ハートや星の線を、ますごとに分けて、みんなで一人ひとりポーズして撮る。全部そろうと、ひとつの絵が完成！リンクを渡せば、それぞれのスマホから参加できる。アツマルのあそび。">
+<meta name="theme-color" content="#14122a">
+<link rel="canonical" href="https://posemosaic.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ポーズモザイク">
+<meta property="og:title" content="ポーズモザイク ｜ みんなでポーズして1まいの絵を完成！">
+<meta property="og:description" content="線をますごとに分けて、みんなでポーズして撮る。全部そろうとひとつの絵に。リンクで各自のスマホから参加できる。">
+<meta property="og:image" content="https://posemosaic.pages.dev/og.png">
+<meta property="og:url" content="https://posemosaic.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ポーズモザイク ｜ みんなでポーズして1まいの絵を完成！">
+<meta name="twitter:description" content="線をますごとに分けて、みんなでポーズ。全部そろうとひとつの絵に。">
+<meta name="twitter:image" content="https://posemosaic.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#14122a;--bg2:#211d3e;--ink:#f4f1fb;--mute:#a79fc8;--line:#352e5c;--accent:#ffd84d;--accent2:#ff5db0;--ok:#56e39f;
+ --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--maru);color:var(--ink);background:
+ radial-gradient(120% 60% at 50% -5%,#2a2350,#14122a 60%);min-height:100vh;min-height:100dvh;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:9px;padding:calc(12px + env(safe-area-inset-top)) 2px 12px}
+.bar .mk{width:28px;height:28px;filter:drop-shadow(0 0 7px rgba(255,216,77,.6))}
+.bar b{font-size:18px;font-weight:900;letter-spacing:.02em}
+.bar .sub{margin-left:auto;color:var(--mute);font-size:11px;font-weight:700}
+h2{font-size:18px;font-weight:900;margin:8px 2px 10px}
+.lead{color:var(--mute);font-size:13px;font-weight:700;line-height:1.75;margin:0 2px 14px}
+.card{background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:16px}
+.btn.pri{background:linear-gradient(180deg,#ffe26a,#ffcf2b);color:#4a3800;box-shadow:0 8px 20px rgba(255,207,43,.33)}
+.btn.sec{background:#2b2550;border:2px solid var(--line);color:var(--ink)}
+.btn.pink{background:linear-gradient(180deg,#ff79c3,#ff2e9c);color:#fff;box-shadow:0 8px 20px rgba(255,46,156,.3)}
+.btn+.btn{margin-top:10px}
+.mini{font-size:13px;padding:11px 14px;width:auto;border-radius:11px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+label.fld{display:block;font-size:12px;font-weight:800;color:var(--mute);margin:2px 2px 6px}
+input.txt{width:100%;background:#191636;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700}
+input.txt:focus{outline:none;border-color:var(--accent)}
+.grid-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk-b{aspect-ratio:1;border-radius:14px;background:#191636;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:11px;font-weight:800}
+.mk-b svg{width:46px;height:46px}
+.mk-b.on{border-color:var(--accent);color:var(--ink);background:#262048}
+.mk-b.on svg path,.mk-b.on svg circle{stroke:var(--accent)!important}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px 6px;border-radius:12px;background:#191636;border:2px solid var(--line);color:var(--mute);font-weight:900}
+.seg button .n{font-size:11px;display:block;color:var(--mute);font-weight:700;margin-top:2px}
+.seg button.on{border-color:var(--accent);color:var(--ink);background:#262048}
+/* へや */
+.codebox{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px 0 10px}
+.codebox .c{font-size:30px;font-weight:900;letter-spacing:.22em;color:var(--accent);text-shadow:0 0 14px rgba(255,216,77,.4)}
+.mosaic{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0d0b1e;margin:2px 0 12px;border:2px solid var(--line)}
+.mosaic canvas{width:100%;height:100%;display:block}
+.tgrid{position:absolute;inset:0;display:grid}
+.tcell{border:1px dashed rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;position:relative}
+.tcell .lab{font-size:11px;font-weight:900;color:#fff;background:rgba(255,46,156,.85);padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.tcell.mine .lab{background:rgba(86,227,159,.9);color:#083}
+.tcell.filled{cursor:default}
+.prog{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;color:var(--mute);font-size:13px;font-weight:800}
+.prog .bar{flex:1;height:9px;border-radius:999px;background:#241f45;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
+.note{color:var(--mute);font-size:12px;font-weight:700;line-height:1.7;margin:0 2px}
+/* 撮影 */
+#shoot{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}
+#stage{flex:1 1 auto;position:relative;overflow:hidden}
+#svid,#spho{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#svid.mir{transform:scaleX(-1)}
+#gcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+#frameM{display:none}
+#stip{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(0,0,0,.5);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+#sflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#sflash.go{animation:fl .4s ease-out}@keyframes fl{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
+.sdock{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px calc(16px + env(safe-area-inset-bottom));background:#000}
+.sic{display:flex;flex-direction:column;align-items:center;gap:3px;color:#cfc8e6;font-size:10px;font-weight:800;min-width:60px}
+.sic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbtn{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px #000 inset}
+.sbtn:active{transform:scale(.94)}
+.sprev{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;background:#000}
+.sprev.on{display:flex}
+.sprev img{flex:1;min-height:0;width:100%;object-fit:contain}
+.sprev .pb{display:flex;gap:10px;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.sprev .pb button{flex:1;padding:14px;border-radius:14px;font-weight:900}
+/* CTA */
+.cta{background:linear-gradient(180deg,#241f45,#1a1636);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;margin-top:4px}
+.cta .tx{flex:1;font-size:12px;color:var(--mute);font-weight:700;line-height:1.55}.cta .tx b{color:var(--ink)}
+.cta .go{flex:0 0 auto;background:var(--accent2);color:#fff;font-weight:900;font-size:13px;padding:11px 15px;border-radius:999px;text-decoration:none}
+.foot{text-align:center;padding:14px 0 4px;color:var(--mute);font-size:11px;font-weight:700}
+.foot a{color:var(--accent2);font-weight:900;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b2550;border:2px solid var(--line);color:#fff;font-weight:800;font-size:13px;padding:11px 18px;border-radius:999px;z-index:90;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <svg class="mk" viewBox="0 0 32 32"><g fill="none" stroke="#ffd84d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11 C14 7 9 6.5 7 9.5 C4.6 13 7 18 11.5 22 C13.6 23.9 16 26.4 16 27 C16 26.4 18.4 23.9 20.5 22 C25 18 27.4 13 25 9.5 C23 6.5 18 7 16 11 Z"/></g></svg>
+    <b>ポーズモザイク</b><span class="sub">アツマルのあそび</span>
+  </div>
+
+  <!-- ホーム -->
+  <section id="home">
+    <h2>みんなでポーズして、1まいの絵を完成！</h2>
+    <p class="lead">えらんだ絵の線を、ますごとに分けます。みんなで一人ひとり、その線に合わせてポーズして撮ると、全部そろって<b>ひとつの絵</b>になります。リンクを渡せば、それぞれのスマホから参加できます。</p>
+    <button class="btn pri" id="toMake">へやをつくる</button>
+    <div class="card" style="margin-top:14px">
+      <label class="fld">へやコードで参加</label>
+      <div class="row">
+        <input class="txt" id="joinCode" placeholder="5文字コード" maxlength="5" autocapitalize="characters" style="flex:2;text-transform:uppercase;letter-spacing:.15em">
+        <button class="btn sec mini" id="toJoin" style="flex:1">入る</button>
+      </div>
+    </div>
+    <div class="foot">これは「アツマル」のあそびのひとつ<br><a href="https://atsumaru-7sn.pages.dev/?from=posemosaic">▶ アツマルで遊ぶ（友だちとオンライン）</a></div>
+  </section>
+
+  <!-- つくる -->
+  <section id="make" hidden>
+    <h2>へやをつくる</h2>
+    <label class="fld">どの絵にする？</label>
+    <div class="grid-pick" id="marks"></div>
+    <label class="fld" style="margin-top:16px">何マス？（＝何人）</label>
+    <div class="seg" id="sizes"></div>
+    <label class="fld" style="margin-top:16px">タイトル（なくてもOK）</label>
+    <input class="txt" id="roomTitle" placeholder="たとえば：3年2組" maxlength="40">
+    <div style="height:16px"></div>
+    <button class="btn pri" id="doMake">このへやをつくる</button>
+    <button class="btn sec" id="backHome1" style="margin-top:10px">もどる</button>
+  </section>
+
+  <!-- へや -->
+  <section id="room" hidden>
+    <h2 id="roomTitleH">へや</h2>
+    <div class="codebox"><span class="c" id="roomCode">-----</span>
+      <button class="btn sec mini" id="copyLink">リンクを配る</button></div>
+    <div class="prog"><span id="progT">0 / 0</span><span class="bar"><i id="progI" style="width:0"></i></span></div>
+    <div class="mosaic" id="mosaic">
+      <canvas id="mcv"></canvas>
+      <div class="tgrid" id="tgrid"></div>
+    </div>
+    <p class="note" id="roomNote">あいてるますをタップして、線に合わせてポーズして撮ろう。みんながそろうと完成！</p>
+    <div style="height:14px"></div>
+    <button class="btn pink" id="finish" hidden>★ 完成した絵をみる</button>
+    <button class="btn sec" id="backHome2" style="margin-top:10px">やめる</button>
+    <div class="cta" style="margin-top:14px"><div class="tx"><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。できた絵を送って、いっしょに遊ぼう。</div><a class="go" href="https://atsumaru-7sn.pages.dev/?from=posemosaic">遊ぶ</a></div>
+  </section>
+
+  <!-- 完成 -->
+  <section id="done" hidden>
+    <h2>完成！</h2>
+    <div class="mosaic"><canvas id="dcv"></canvas></div>
+    <div class="row">
+      <button class="btn sec" id="saveImg">保存</button>
+      <button class="btn pink" id="shareImg">シェア</button>
+    </div>
+    <button class="btn sec" id="backRoom" style="margin-top:10px">へやにもどる</button>
+    <div class="cta" style="margin-top:14px"><div class="tx"><b>アツマル</b>でも、友だちとオンラインで遊べるよ。</div><a class="go" href="https://atsumaru-7sn.pages.dev/?from=posemosaic">遊ぶ</a></div>
+  </section>
+</div>
+
+<!-- 撮影（全画面） -->
+<div id="shoot" hidden>
+  <div id="stage">
+    <video id="svid" playsinline muted autoplay></video>
+    <canvas id="gcanvas"></canvas>
+    <div id="frameM"></div>
+    <div id="stip">線に合わせてポーズ！</div>
+    <div id="sflash"></div>
+    <div class="sprev" id="sprev">
+      <img id="spimg" alt="">
+      <div class="pb"><button class="btn sec" id="reshoot">とりなおす</button><button class="btn pri" id="useShot">これにする</button></div>
+    </div>
+  </div>
+  <div class="sdock">
+    <button class="sic" id="sflip"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><path d="M12 10v5m0 0l-2-2m2 2l2-2"/></svg>切替</button>
+    <button class="sbtn" id="sshot" aria-label="さつえい"></button>
+    <button class="sic" id="sclose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>やめる</button>
+  </div>
+</div>
+
+<canvas id="work" hidden></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SB_URL='https://xzofibxlfescszjhrjyd.supabase.co', SB_KEY='sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+const SITE='https://posemosaic.pages.dev/';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900);}
+
+/* ---- マーク（0..100 の箱に描く） ---- */
+function starD(n,rO,rI,rot){rot=rot||-90;let d='';for(let i=0;i<n*2;i++){const r=i%2?rI:rO,a=(rot+i*180/n)*Math.PI/180;d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)+' ';}return d+'Z';}
+const HEART="M50 33 C44 18 25 16 17 29 C8 43 16 59 33 72 C42 80 50 89 50 91 C50 89 58 80 67 72 C84 59 92 43 83 29 C75 16 56 18 50 33 Z";
+const CIRC="M50 12 C73 12 90 29 90 50 C90 72 72 90 50 90 C27 90 10 71 10 50 C10 28 28 12 50 12 Z";
+const BOLT="M58 7 L28 55 L46 55 L40 93 L74 39 L55 39 Z";
+function P(d){return new Path2D(d);}
+const MARKS=[
+ {id:'heart',label:'ハート',draw:(g)=>{g.stroke(P(HEART));}},
+ {id:'star', label:'ほし',  draw:(g)=>{g.stroke(P(starD(5,44,18)));}},
+ {id:'circle',label:'まる', draw:(g)=>{g.stroke(P(CIRC));}},
+ {id:'smile',label:'にっこり',draw:(g)=>{g.stroke(P(CIRC));const lw=g.lineWidth;g.lineWidth=lw*0.9;
+    g.stroke(P("M36 42 a4 4 0 1 0 .1 0 Z"));g.stroke(P("M64 42 a4 4 0 1 0 .1 0 Z"));
+    g.stroke(P("M33 60 Q50 78 67 60"));g.lineWidth=lw;}},
+ {id:'bolt', label:'いなずま',draw:(g)=>{g.stroke(P(BOLT));}},
+ {id:'moon', label:'つき',  draw:(g)=>{g.stroke(P("M62 14 A40 40 0 1 0 62 86 A30 30 0 1 1 62 14 Z"));}}
+];
+let mark=MARKS[0], gridN=3;
+const SIZES=[[2,'4人'],[3,'9人'],[4,'16人']];
+
+/* マーク一覧UI */
+const mw=$('marks');
+MARKS.forEach(m=>{const b=document.createElement('button');b.className='mk-b'+(m===mark?' on':'');
+  b.innerHTML='<svg viewBox="0 0 100 100"><g fill="none" stroke="#a79fc8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" id="p"></g></svg>'+m.label;
+  // draw into svg via a path string approx: reuse canvas? simpler: render mark to a data by tracing — use foreignless: draw with canvas then set as image
+  const sg=b.querySelector('g');drawMarkSVG(sg,m);
+  b.onclick=()=>{mark=m;[...mw.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');};mw.appendChild(b);});
+function drawMarkSVG(g,m){ // マークを<path>としてSVGに（canvasの代わりに静的化）
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');
+  // 近似：主要マークはdで、複合はcanvasトレースの代わりに個別path
+  const paths={heart:[HEART],star:[starD(5,44,18)],circle:[CIRC],bolt:[BOLT],
+   smile:[CIRC,"M36 42 a4 4 0 1 0 .1 0 Z","M64 42 a4 4 0 1 0 .1 0 Z","M33 60 Q50 78 67 60"],
+   moon:["M62 14 A40 40 0 1 0 62 86 A30 30 0 1 1 62 14 Z"]}[m.id]||[HEART];
+  g.innerHTML=paths.map(d=>'<path d="'+d+'"/>').join('');
+}
+const sw=$('sizes');
+SIZES.forEach(([n,lab])=>{const b=document.createElement('button');b.className=(n===gridN?'on':'');
+  b.innerHTML=n+'×'+n+'<span class="n">'+lab+'</span>';b.onclick=()=>{gridN=n;[...sw.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');};sw.appendChild(b);});
+
+/* ---- マークをグリッド解像度のキャンバスに描く ---- */
+const GPX=360; // 1マスの解像度
+function renderMarkCanvas(m,N,strong){const W=N*GPX;const c=document.createElement('canvas');c.width=W;c.height=W;const g=c.getContext('2d');
+  const s=W*0.84/100, off=(W-s*100)/2;g.setTransform(s,0,0,s,off,off);
+  g.lineJoin='round';g.lineCap='round';
+  g.strokeStyle=strong?'#ffd84d':'rgba(255,216,77,.55)';g.lineWidth=strong?7:6.2;
+  if(strong){g.shadowColor='#ffd84d';g.shadowBlur=10;}
+  m.draw(g);if(strong){g.shadowBlur=0;}
+  g.setTransform(1,0,0,1,0,0);return c;}
+
+/* ---- 画面きりかえ ---- */
+function show(id){['home','make','room','done'].forEach(s=>$(s).hidden=(s!==id));window.scrollTo(0,0);}
+$('toMake').onclick=()=>show('make');
+$('backHome1').onclick=()=>show('home');
+$('backHome2').onclick=()=>{stopPoll();show('home');location.hash='';};
+$('backRoom').onclick=()=>{show('room');startPoll();};
+
+/* ---- つくる ---- */
+$('doMake').onclick=async()=>{const b=$('doMake');b.disabled=true;b.innerHTML='<span class="spin"></span> つくっています…';
+  const {data,error}=await sb.rpc('pogo_create',{p_mark:mark.id,p_cols:gridN,p_rows:gridN,p_title:$('roomTitle').value||null});
+  b.disabled=false;b.textContent='このへやをつくる';
+  if(error||!data||!data.ok){toast((data&&data.msg)||'つくれませんでした');return;}
+  location.hash=data.code;enterRoom(data.code);};
+
+/* ---- 参加 ---- */
+$('toJoin').onclick=()=>{const c=$('joinCode').value.trim().toUpperCase();if(c.length<4){toast('コードを入れてね');return;}location.hash=c;enterRoom(c);};
+
+/* ---- へや ---- */
+let room=null, imgCache={}, pollTimer=null, myTiles=JSON.parse(localStorage.getItem('pogo_mine')||'{}');
+async function enterRoom(code){const {data,error}=await sb.rpc('pogo_status',{p_code:code});
+  if(error||!data||!data.ok){toast((data&&data.msg)||'へやが見つからないよ');show('home');location.hash='';return;}
+  room=data;imgCache={};show('room');buildRoom();await syncTiles(data);startPoll();}
+function buildRoom(){$('roomCode').textContent=room.code;$('roomTitleH').textContent=room.title?room.title:'へや';
+  const N=room.cols;const mc=$('mcv');mc.width=N*GPX;mc.height=N*GPX;
+  const tg=$('tgrid');tg.style.gridTemplateColumns='repeat('+N+',1fr)';tg.style.gridTemplateRows='repeat('+N+',1fr)';
+  tg.innerHTML='';for(let i=0;i<N*N;i++){const d=document.createElement('div');d.className='tcell';d.dataset.i=i;
+    d.innerHTML='<span class="lab">あいてる</span>';d.onclick=()=>openShoot(i);tg.appendChild(d);}
+  drawMosaic();}
+function markCanvasFor(){if(!room._mk){room._mk=renderMarkCanvas(mark.id===room.mark?mark:(MARKS.find(m=>m.id===room.mark)||MARKS[0]),room.cols,false);room._mkS=renderMarkCanvas(MARKS.find(m=>m.id===room.mark)||MARKS[0],room.cols,true);}return room._mk;}
+function drawMosaic(canvas,strong){const mc=canvas||$('mcv');const N=room.cols,g=mc.getContext('2d');g.clearRect(0,0,mc.width,mc.height);
+  g.fillStyle='#0d0b1e';g.fillRect(0,0,mc.width,mc.height);
+  const guide=markCanvasFor();
+  for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,x=c*GPX,y=r*GPX;const im=imgCache[i]&&imgCache[i].el;
+    if(im){g.drawImage(im,x,y,GPX,GPX);}else{g.drawImage(guide,x,y,GPX,GPX,x,y,GPX,GPX);}}
+  // 線を上に薄くかさねて、絵として読めるように
+  g.globalAlpha=im_any()?(strong?.32:.22):0;g.drawImage(strong?room._mkS:guide,0,0);g.globalAlpha=1;
+  if(strong){g.fillStyle='rgba(255,255,255,.9)';g.font='700 '+Math.round(mc.width*.03)+'px "Zen Maru Gothic",sans-serif';g.textAlign='right';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6;g.fillText('ポーズモザイク',mc.width-14,mc.height-16);g.shadowBlur=0;}}
+function im_any(){return Object.keys(imgCache).length>0;}
+function paintCells(){const tg=$('tgrid');[...tg.children].forEach(d=>{const i=+d.dataset.i;const filled=!!(imgCache[i]&&imgCache[i].el);
+  d.classList.toggle('filled',filled);d.classList.toggle('mine',myTiles[room.code]===i);
+  const lab=d.querySelector('.lab');if(filled){const nm=imgCache[i].name;lab.textContent=myTiles[room.code]===i?'あなた':(nm||'OK');if(!nm&&myTiles[room.code]!==i)lab.style.display='none';else lab.style.display='';}
+   else{lab.textContent='あいてる';lab.style.display='';}});}
+async function syncTiles(st){const want=(st.tiles||[]);let changed=false;
+  for(const t of want){const cur=imgCache[t.idx];if(!cur||cur.v!==t.v){const {data}=await sb.rpc('pogo_tile_img',{p_code:room.code,p_idx:t.idx});
+    if(data&&data.ok){await new Promise(res=>{const im=new Image();im.onload=()=>{imgCache[t.idx]={el:im,v:data.v,name:data.name};changed=true;res();};im.onerror=res;im.src=data.img;});}}}
+  // 消えたタイル（再読込時）
+  const have=new Set(want.map(t=>t.idx));Object.keys(imgCache).forEach(k=>{if(!have.has(+k)){delete imgCache[k];changed=true;}});
+  st.filled=want.filter(t=>true).length;drawMosaic();paintCells();
+  const tot=st.cols*st.rows;$('progT').textContent=st.filled+' / '+tot;$('progI').style.width=Math.round(st.filled/tot*100)+'%';
+  $('finish').hidden=(st.filled<tot);$('roomNote').textContent=st.filled>=tot?'全部そろった！「完成した絵をみる」から保存・シェアできるよ。':'あいてるますをタップして、線に合わせてポーズして撮ろう。';
+  return changed;}
+function startPoll(){stopPoll();pollTimer=setInterval(async()=>{if($('room').hidden){return;}const {data}=await sb.rpc('pogo_status',{p_code:room.code});if(data&&data.ok){room.title=data.title;await syncTiles(data);}},3500);}
+function stopPoll(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+$('copyLink').onclick=async()=>{const url=SITE+'#'+room.code;const text='「ポーズモザイク」でいっしょに1まいの絵をつくろう！\nへやコード '+room.code+'\n'+url;
+  try{if(navigator.share){await navigator.share({title:'ポーズモザイク',text,url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(url);toast('リンクをコピーしたよ');}catch(e){toast(url);}};
+
+/* ---- 完成 ---- */
+$('finish').onclick=()=>{const N=room.cols;const dc=$('dcv');dc.width=N*GPX;dc.height=N*GPX;drawMosaic(dc,true);show('done');stopPoll();};
+$('saveImg').onclick=()=>{const a=document.createElement('a');a.href=$('dcv').toDataURL('image/jpeg',.92);a.download='posemosaic.jpg';a.click();};
+$('shareImg').onclick=async()=>{const text='みんなでポーズして1まいの絵ができた！✨\n'+SITE;
+  try{const blob=await new Promise(r=>$('dcv').toBlob(r,'image/jpeg',.9));const f=new File([blob],'posemosaic.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return;}
+    if(navigator.share){await navigator.share({text,url:SITE});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  $('saveImg').click();};
+
+/* ---- 撮影 ---- */
+const svid=$('svid'),gcanvas=$('gcanvas'),work=$('work');let sstream=null,sface='user',smir=true,sidx=0,capData=null;
+async function openShoot(i){sidx=i;$('shoot').hidden=false;$('sprev').classList.remove('on');$('stip').textContent='線に合わせてポーズ！（'+(i+1)+'ばんめ）';
+  drawGuide();try{await startSCam('user');}catch(e){toast('カメラが使えないよ');}}
+function drawGuide(){const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;const guide=markCanvasFor();
+  // ステージに合わせて正方形ガイドを中央に
+  requestAnimationFrame(()=>{const st=$('stage');const W=st.clientWidth,H=st.clientHeight,S=Math.min(W,H);
+    gcanvas.width=W;gcanvas.height=H;const g=gcanvas.getContext('2d');g.clearRect(0,0,W,H);
+    const ox=(W-S)/2,oy=(H-S)/2;
+    // 枠
+    g.drawImage(room._mkS, c*GPX,r*GPX,GPX,GPX, ox,oy,S,S);
+    g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=3;g.strokeRect(ox+1.5,oy+1.5,S-3,S-3);
+    $('frameM').style.clipPath='none';});}
+async function startSCam(f){if(sstream)sstream.getTracks().forEach(t=>t.stop());
+  sstream=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1280},height:{ideal:1280}},audio:false});
+  sface=f;smir=(f==='user');svid.srcObject=sstream;svid.classList.toggle('mir',smir);await svid.play();}
+$('sflip').onclick=()=>startSCam(sface==='user'?'environment':'user').catch(()=>toast('切替できないよ'));
+$('sclose').onclick=()=>{if(sstream)sstream.getTracks().forEach(t=>t.stop());sstream=null;$('shoot').hidden=true;};
+addEventListener('resize',()=>{if(!$('shoot').hidden)drawGuide();});
+$('sshot').onclick=()=>{const S=480;work.width=S;work.height=S;const g=work.getContext('2d');
+  const vw=svid.videoWidth,vh=svid.videoHeight;if(!vw){toast('まだ準備中…');return;}
+  const side=Math.min(vw,vh),sx=(vw-side)/2,sy=(vh-side)/2;
+  g.save();if(smir){g.translate(S,0);g.scale(-1,1);}g.drawImage(svid,sx,sy,side,side,0,0,S,S);g.restore();
+  // ガイドの線を薄く焼き込み（絵としてつながるように）
+  const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;g.globalAlpha=.9;g.drawImage(room._mkS,c*GPX,r*GPX,GPX,GPX,0,0,S,S);g.globalAlpha=1;
+  capData=work.toDataURL('image/jpeg',.72);$('spimg').src=capData;$('sprev').classList.add('on');
+  const f=$('sflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}};
+$('reshoot').onclick=()=>$('sprev').classList.remove('on');
+$('useShot').onclick=async()=>{if(!capData)return;const b=$('useShot');b.disabled=true;b.innerHTML='<span class="spin"></span>';
+  const nm=localStorage.getItem('pogo_name')||null;
+  const {data,error}=await sb.rpc('pogo_set_tile',{p_code:room.code,p_idx:sidx,p_img:capData,p_name:nm});
+  b.disabled=false;b.textContent='これにする';
+  if(error||!data||!data.ok){toast((data&&data.msg)||'おくれなかった…');return;}
+  myTiles[room.code]=sidx;localStorage.setItem('pogo_mine',JSON.stringify(myTiles));
+  if(sstream)sstream.getTracks().forEach(t=>t.stop());sstream=null;$('shoot').hidden=true;
+  const {data:st}=await sb.rpc('pogo_status',{p_code:room.code});if(st&&st.ok)await syncTiles(st);toast('おくったよ！');};
+
+/* ---- 起動 ---- */
+function boot(){const h=(location.hash||'').replace('#','').trim().toUpperCase();if(h.length>=4&&h.length<=5){enterRoom(h);}else{show('home');}}
+addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#','').trim().toUpperCase();if(h.length>=4&&h.length<=5&&(!room||room.code!==h)){enterRoom(h);}});
+boot();
+</script>
+</body>
+</html>
