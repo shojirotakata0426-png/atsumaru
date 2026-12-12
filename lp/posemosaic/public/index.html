@@ -335,12 +335,14 @@ async function startSCam(f){if(sstream)sstream.getTracks().forEach(t=>t.stop());
 $('sflip').onclick=()=>startSCam(sface==='user'?'environment':'user').catch(()=>toast('切替できないよ'));
 $('sclose').onclick=()=>{if(sstream)sstream.getTracks().forEach(t=>t.stop());sstream=null;$('shoot').hidden=true;};
 addEventListener('resize',()=>{if(!$('shoot').hidden)drawGuide();});
-$('sshot').onclick=()=>{const S=480;work.width=S;work.height=S;const g=work.getContext('2d');
+$('sshot').onclick=()=>{const OUT=480;work.width=OUT;work.height=OUT;const g=work.getContext('2d');
   const vw=svid.videoWidth,vh=svid.videoHeight;if(!vw){toast('まだ準備中…');return;}
-  const side=Math.min(vw,vh),sx=(vw-side)/2,sy=(vh-side)/2;
-  g.save();if(smir){g.translate(S,0);g.scale(-1,1);}g.drawImage(svid,sx,sy,side,side,0,0,S,S);g.restore();
+  // 画面(cover表示)のガイド正方形に対応する、ビデオ側の切り出し範囲を計算（ずれ防止）
+  const st=$('stage'),W=st.clientWidth,H=st.clientHeight,S=Math.min(W,H),scl=Math.max(W/vw,H/vh),sideV=S/scl;
+  const sx=(vw-sideV)/2,sy=(vh-sideV)/2;
+  g.save();if(smir){g.translate(OUT,0);g.scale(-1,1);}g.drawImage(svid,sx,sy,sideV,sideV,0,0,OUT,OUT);g.restore();
   // ガイドの線を薄く焼き込み（絵としてつながるように）
-  const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;g.globalAlpha=.9;g.drawImage(room._mkS,c*GPX,r*GPX,GPX,GPX,0,0,S,S);g.globalAlpha=1;
+  const N=room.cols,r=Math.floor(sidx/N),c=sidx%N;g.globalAlpha=.9;g.drawImage(room._mkS,c*GPX,r*GPX,GPX,GPX,0,0,OUT,OUT);g.globalAlpha=1;
   capData=work.toDataURL('image/jpeg',.72);$('spimg').src=capData;$('sprev').classList.add('on');
   const f=$('sflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}};
 $('reshoot').onclick=()=>$('sprev').classList.remove('on');
