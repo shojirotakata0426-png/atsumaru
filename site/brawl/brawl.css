@@ -389,3 +389,20 @@ body.bw-on #confetti{z-index:90}body.bw-on #toast{z-index:95}
 .bw-set i{font-style:normal;font-weight:900;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.4)}.bw-set.on i{background:#ffd23a;color:#3a2600}
 .bw-hs button b.bw-gear{font-size:24px;line-height:1}
 .bw-vig{box-shadow:inset 0 0 60px 12px rgba(255,0,0,.5)}
+/* v259：結果画面の登場（行が順に・数字はJSでカウントアップ） */
+@keyframes bwRowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bwHeroIn{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes bwFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bwTd{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+@keyframes bwLv{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+.bw-res .bw-rr{animation:bwRowIn .38s cubic-bezier(.2,.9,.3,1) var(--d,.3s) both}
+.bw-res .bw-res-hero{animation:bwHeroIn .5s cubic-bezier(.2,.9,.3,1) .12s both}
+.bw-res .bw-res-card{animation:bwFadeUp .34s ease .2s both}
+.bw-res .bw-bottom{animation:bwFadeUp .34s ease .85s both}
+.bw-res .bw-rr>b{font-variant-numeric:tabular-nums}
+.bw-res .bw-rr>b.bw-done{animation:bwTd .32s ease}
+.bw-tro-d.in .bw-td{display:inline-block;animation:bwTd .38s cubic-bezier(.2,1.4,.4,1)}
+.bw-tro-d.up .bw-td{color:#7cf05a}.bw-tro-d.down .bw-td{color:#ff9a7a}
+.bw-rr em.bw-lvup{display:inline-block;animation:bwLv .9s ease-in-out 1.2s 2}
+@media (prefers-reduced-motion:reduce){.bw-res .bw-rr,.bw-res .bw-res-hero,.bw-res .bw-res-card,.bw-res .bw-bottom,.bw-res .bw-rr>b.bw-done,.bw-tro-d.in .bw-td,.bw-rr em.bw-lvup{animation:none}}
+body.lowfx .bw-res .bw-rr,body.lowfx .bw-res .bw-res-hero,body.no-motion .bw-res .bw-rr,body.no-motion .bw-res .bw-res-hero,body.no-motion .bw-res .bw-bottom{animation:none}

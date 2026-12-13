@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v258',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v259',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -1465,6 +1465,13 @@ body.w-surv #wFlyB{display:none}
 .pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 12px}.pv-seg button{border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:11px;font-weight:800;font-size:14px}.pv-seg button.on{background:var(--acc,#ff7a45);border-color:transparent;color:#fff}
 .lv-on{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 0 2px;color:var(--sub)}.lv-on i{width:8px;height:8px;border-radius:50%;background:#5fd39a;box-shadow:0 0 8px #5fd39a}.lv-on b{font-size:22px;color:var(--ink)}
 .lv-c{margin-top:6px}.lv-g{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--ink);padding:7px 0;font-size:13px;text-align:left}.lv-g u{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.07);text-decoration:none;overflow:hidden}.lv-g u i{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#ffb36b)}.lv-g b{text-align:right}
+/* v259：みんなの様子のバーは左から伸びる・人数はその場で書きかわる */
+.lv-g u i{width:100%;transform-origin:0 50%;transform:scaleX(var(--w,0));transition:transform .6s cubic-bezier(.2,.9,.3,1);animation:lvGrow .7s cubic-bezier(.2,.9,.3,1) both}
+.lv-g u i.nof{animation:none}.lv-g span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-g b{font-variant-numeric:tabular-nums}
+.lv-g:nth-child(2) u i{animation-delay:.06s}.lv-g:nth-child(3) u i{animation-delay:.12s}.lv-g:nth-child(4) u i{animation-delay:.18s}.lv-g:nth-child(n+5) u i{animation-delay:.22s}
+@keyframes lvGrow{from{transform:scaleX(0)}}
+#lvOnN{display:inline-block}#lvOnN.bump{animation:lvBump .4s ease}@keyframes lvBump{40%{transform:translateY(-3px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.lv-g u i,#lvOnN.bump{animation:none;transition:none}}
 .lv-new{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lv-new button{border:1px dashed var(--line);background:none;color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12px}.lv-m{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.lv-m:first-child{border-top:0}.lv-m small{display:block;color:var(--sub);font-size:11px}
 .rs{display:block;font-size:10.5px;color:var(--sub);font-weight:400;margin-top:2px}.list .row .ri{flex-wrap:wrap}
 body.no-motion *{animation-duration:.01s!important;transition-duration:.01s!important}
@@ -2370,6 +2377,15 @@ a.row{text-decoration:none;color:inherit}
 @keyframes wnFall{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
 #wnFab{position:fixed;right:12px;bottom:calc(84px + var(--safe-b,0px));z-index:8;display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 9px 6px;border-radius:16px;border:1.5px solid rgba(170,215,255,.6);background:linear-gradient(160deg,rgba(90,150,255,.9),rgba(40,60,160,.92));color:#fff;box-shadow:0 8px 20px rgba(40,80,200,.45);animation:wnBob 2.4s ease-in-out infinite}
 #wnFab span{font-size:22px;line-height:1}#wnFab b{font-size:10px}
+/* v259（要望箱）：冬のボタンはホームの画面だけ・×で今日はかくせる・ずっと揺れない */
+#wnFab{animation:wnIn .42s cubic-bezier(.2,.9,.3,1) backwards;transition:opacity .22s ease,transform .22s ease}
+body:not(.wn-home) #wnFab{opacity:0;transform:translateY(10px) scale(.92);pointer-events:none}
+#wnFab .wn-x{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(16,22,48,.92);color:#cfe0ff;font-size:12px;line-height:18px;padding:0}
+body:not(.wn-home) #wnSnow{opacity:0}#wnSnow{transition:opacity .4s ease}
+.wn-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;margin:-4px 0 14px;padding:11px 14px;border-radius:16px;border:1px solid rgba(150,200,255,.22);background:linear-gradient(100deg,rgba(70,110,200,.22),rgba(40,50,110,.18));color:var(--ink);text-align:left;transition:transform .15s ease}
+.wn-row:active{transform:scale(.98)}.wn-row-k{grid-row:1/3;font-size:9.5px;letter-spacing:.24em;font-weight:800;color:#a9d2ff;writing-mode:vertical-rl;transform:rotate(180deg)}.wn-row b{font-size:14px}.wn-row small{grid-column:2;color:var(--sub);font-size:11.5px}.wn-row em{grid-row:1/3;grid-column:3;font-style:normal;color:#a9d2ff;font-size:20px}
+@keyframes wnIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#wnFab{animation:none;transition:none}}
 @keyframes wnBob{50%{transform:translateY(-4px)}}
 .wn-hero{padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(120,180,255,.25),rgba(255,255,255,.04));margin-bottom:10px;display:flex;flex-direction:column;gap:4px}.wn-hero b{font-size:17px}.wn-hero small{opacity:.85;line-height:1.6}
 .wn-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 12px}
@@ -3033,7 +3049,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=258';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=259';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -4979,7 +4995,7 @@ function updateChrome(){const sys=view==='system',sheetOn=sheet.classList.contai
   $('hint').textContent=view==='galaxy'?'ドラッグで銀河を見わたせる':'惑星をタップしてあそぶ';$('hint').style.opacity=(sys&&!sheetOn&&tab==='home')?1:0;{const gd=$('gDock');if(gd){if(!gd.dataset.b){gd.dataset.b=1;gd.innerHTML=PLANETS.filter(p=>IC[p.id]).map(p=>'<button data-gd="'+p.id+'" aria-label="'+esc(p.name)+'">'+icI(p.id)+'<small>'+esc(p.name.replace('ナガアタマ遠征隊','遠征隊').replace('！',''))+'</small></button>').join('');gd.querySelectorAll('[data-gd]').forEach(b=>b.onclick=e=>{e.stopPropagation();hap(8);sfx.tap();focusOn(b.dataset.gd)})}gd.classList.toggle('on',sys&&!sheetOn&&tab==='home')}}$('warpDock').classList.toggle('on',view==='galaxy'&&!!me);document.body.classList.toggle('gal-first',view==='galaxy'&&!arrived);$('galBtn').classList.toggle('on',view==='galaxy');
   $('tabbar').classList.toggle('hide',view==='warp'||view==='world'||view==='biz'||!me||(view==='galaxy'&&!arrived));$('todayCard').classList.toggle('show',sys&&!sheetOn&&tab==='home'&&!!me);
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(sheetKind==='plaza'?'plaza':tab)));
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',(p.dataset.tab===tab&&view==='system')||(PEEK&&p.dataset.tab===PEEK)));document.body.classList.toggle('tab-other',tab!=='home'&&view==='system');
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',(p.dataset.tab===tab&&view==='system')||(PEEK&&p.dataset.tab===PEEK)));document.body.classList.toggle('tab-other',tab!=='home'&&view==='system');document.body.classList.toggle('wn-home',(sys||view==='galaxy')&&!sheetOn&&tab==='home');
   if(!sys||tab!=='home'){Object.values(labels).forEach(l=>l.style.opacity=0);meLabel.style.opacity=0}
   if(view!=='galaxy'){galLabel.style.opacity=0;if(window.worldLabel)worldLabel.style.opacity=0;if(window.hubLabel)hubLabel.style.opacity=0;if(window.bizLabel)bizLabel.style.opacity=0;if(window.earthLabel)earthLabel.style.opacity=0}if(window.earthLabel)earthLabel.style.pointerEvents=view==='galaxy'?'auto':'none';if(window.bizLabel)bizLabel.style.pointerEvents=view==='galaxy'?'auto':'none';if(window.hubLabel)hubLabel.style.pointerEvents=view==='galaxy'?'auto':'none';galLabel.style.pointerEvents=view==='galaxy'?'auto':'none';if(window.worldLabel)worldLabel.style.pointerEvents=view==='galaxy'?'auto':'none';const ho_=!!(me&&window.hubOpen&&hubOpen());const wa=$('wdWorld');if(wa)wa.hidden=!ho_;const wb=$('wdBiz');if(wb)wb.hidden=!ho_;const wh=$('wdHub');if(wh)wh.hidden=!(me&&window.hubOpen&&hubOpen());const we=$('wdEarth');if(we)we.hidden=!me}
 
@@ -5193,7 +5209,7 @@ function syncPlayers(){const st=plaza.presenceState();const seen=new Set();const
     let o=players.get(id);if(!o){o={sprite:playerSprite(id,me&&id===me.id),phase:Math.random()*6.28,spd:.25+Math.random()*.35};scene.add(o.sprite);players.set(id,o)}
     o.planet=pl;o.name=m.name});
   players.forEach((o,id)=>{if(!seen.has(id)){scene.remove(o.sprite);players.delete(id)}});
-  let onN=seen.size+(me&&!seen.has(me.id)&&!document.hidden?1:0);if(onF){const u=new Set([...ONL.set,...seen]);if(me&&!document.hidden)u.add(me.id);onN=u.size}lastCounts=counts;$('onlineN').textContent=onN;$('wdOn').textContent=onN;if(tab==='friends'&&frLoaded)renderFriends();if(tab==='play')renderPlay();galLabel.querySelector('span').textContent=onN+'人がオンライン';
+  let onN=seen.size+(me&&!seen.has(me.id)&&!document.hidden?1:0);if(onF){const u=new Set([...ONL.set,...seen]);if(me&&!document.hidden)u.add(me.id);onN=u.size}lastCounts=counts;$('onlineN').textContent=onN;$('wdOn').textContent=onN;if(tab==='friends'&&frLoaded)renderFriends();if(tab==='play'){if(PLAYV==='live')liveSoft();else renderPlay()}galLabel.querySelector('span').textContent=onN+'人がオンライン';
   Object.entries(labels).forEach(([id,el])=>{const n=counts[id]||0;const sp=el.querySelector('span');
     if(id==='plaza'){sp.textContent=n?n+'人がいる':'だれもいない';sp.className=n?'live':''}
     else{const p=planetById[id];sp.textContent=p.ready?(n?n+'人があそんでる':p.sub):'近日公開';sp.className=n&&p.ready?'live':''}})}
@@ -5262,11 +5278,20 @@ function planetArt(p){setTimeout(miniLoop,30);return '<div class="pa pa-w" style
 let PLAYV='games';
 function playSeg(){return '<div class="pv-seg"><button data-pv="games" class="'+(PLAYV==='games'?'on':'')+'">ゲーム</button><button data-pv="live" class="'+(PLAYV==='live'?'on':'')+'">みんなの様子</button></div>'}
 function playSegBind(){document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{hap(5);PLAYV=b.dataset.pv;renderPlay()})}
-function renderLive(){pubInit();const n=+($('onlineN').textContent||0);const names={plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！'};
-  const cs=Object.entries(lastCounts||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cs.map(x=>x[1]));
+/* v259（要望箱）：みんなの様子。人数が変わるたびに全体を作り直さず、人数のところだけ書きかえる */
+const LV_NAMES={plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！',hr:'カットバセ！'};
+function lvName(k){return LV_NAMES[k]||(typeof planetById!=='undefined'&&planetById[k]&&planetById[k].name)||'そのほかの画面'}
+function lvCountsHtml(){const n=+($('onlineN').textContent||0);const cs=Object.entries(lastCounts||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);const sum=cs.reduce((t,x)=>t+x[1],0);if(n>sum&&sum>0)cs.push(['_other',n-sum]);const mx=Math.max(1,...cs.map(x=>x[1]));
+  return cs.length?cs.map(([k,v])=>'<button class="lv-g" data-lg="'+k+'"><span>'+esc(k==='_other'?'ほかの画面・移動中':lvName(k))+'</span><u><i style="--w:'+(v/mx).toFixed(3)+'"></i></u><b>'+v+'人</b></button>').join(''):(n>1?'<div class="pub-empty">'+n+'人がアツマルにいるよ<br><small>どの画面にいるかは、少しあとで出てきます</small></div>':'<div class="pub-empty">いまはだれも遊んでいないみたい<br><small>部屋をつくって、みんなを待とう</small></div>')}
+function liveSoft(){const c=$('lvCnt'),o=$('lvOnN');if(!c||!o){renderLive();return}const n=+($('onlineN').textContent||0);if(o.textContent!==String(n)){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
+  const h=lvCountsHtml();if(c.dataset.h===h)return;const old={};c.querySelectorAll('[data-lg] i').forEach(i=>{old[i.closest('[data-lg]').dataset.lg]=i.style.getPropertyValue('--w')});c.dataset.h=h;c.innerHTML=h;
+  c.querySelectorAll('[data-lg] i').forEach(i=>{const k=i.closest('[data-lg]').dataset.lg,to=i.style.getPropertyValue('--w');if(old[k]!=null){i.style.setProperty('--w',old[k]);i.classList.add('nof');requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.setProperty('--w',to)}))}});lvBind()}
+function lvBind(){document.querySelectorAll('#lvCnt [data-lg]').forEach(b=>b.onclick=()=>{const k=b.dataset.lg;if(typeof planetById!=='undefined'&&planetById[k])openGame(k)})}
+let LV_GIFT=null;
+function renderLive(){pubInit();const n=+($('onlineN').textContent||0);
   const rooms=PUBS.filter(r=>r.phase==='lobby'&&r.n<r.max).sort((a,b)=>b.n-a.n||a.t-b.t);
-  $('playList').className=$('playList').childElementCount?'stg ran':'stg';$('playList').innerHTML=playSeg()+'<div class="lv-on"><i></i><b>'+n+'</b>人がオンライン</div>'+
-   '<div class="sec-t">いま遊ばれているゲーム</div><div class="card lv-c">'+(cs.length?cs.map(([k,v])=>'<button class="lv-g" data-lg="'+k+'"><span>'+esc(names[k]||k)+'</span><u><i style="width:'+(v/mx*100)+'%"></i></u><b>'+v+'人</b></button>').join(''):'<div class="pub-empty">いまはだれも遊んでいないみたい<br><small>部屋をつくって、みんなを待とう</small></div>')+'</div>'+
+  $('playList').className=$('playList').childElementCount?'stg ran':'stg';$('playList').innerHTML=playSeg()+'<div class="lv-on"><i></i><b id="lvOnN">'+n+'</b>人がオンライン</div>'+
+   '<div class="sec-t">いまいる場所</div><div class="card lv-c" id="lvCnt">'+lvCountsHtml()+'</div>'+
    '<div class="sec-t">いま開いている部屋 <em class="pill-n">'+rooms.length+'</em></div><div class="card lv-c">'+(rooms.length?rooms.map(r=>'<button class="pub-r" data-rg="'+r.g+'" data-c="'+esc(r.code)+'"><span class="a">'+avH(r.avatar,'',r.uid)+'</span><span class="t"><b>'+esc(PUB[r.g]?PUB[r.g].name:r.g)+' ・ '+esc(r.name)+' の部屋</b><small><i></i>'+r.n+' / '+r.max+'人 ・ 待っています</small></span><em>入る</em></button>').join(''):'<div class="pub-empty">いま開いている部屋はありません</div>')+
    '<div class="lv-new">'+Object.entries(PUB).map(([g,p])=>'<button data-ng="'+g+'">＋ '+p.name+'</button>').join('')+'</div></div>'+
    '<div class="sec-t">最近の抽選会</div><div class="card lv-c" id="lvGift"><div class="pub-empty">よみこみ中…</div></div>'+
@@ -5274,8 +5299,9 @@ function renderLive(){pubInit();const n=+($('onlineN').textContent||0);const nam
   playSegBind();
   document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{hap(10);sfx.open();const g=b.dataset.rg;if(g==='quiz'||g==='mystery')focusOn(g==='quiz'?'quiz':'mystery');setTimeout(()=>PUB[g].join(b.dataset.c),200)});
   document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=()=>pubCreate(b.dataset.ng));
-  (async()=>{let r=null;try{r=(await sb.rpc('am_gift_recent')).data}catch(e){}const el=$('lvGift');if(!el)return;el.innerHTML=r&&r.length?r.map(g=>'<button class="pub-r" data-gw="'+g.id+'"><span class="a" style="font-size:22px;display:flex;align-items:center;justify-content:center">🏆</span><span class="t"><b>'+esc(g.title)+'</b><small>🥇 '+esc(g.first||'—')+' ・ '+new Date(g.created_at).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'</small></span><em>結果</em></button>').join(''):'<div class="pub-empty">まだ抽選会はありません</div>';el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>gfWinners(+b.dataset.gw))})();
-  document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{const k=b.dataset.lg;if(planetById[k])openGame(k)})}
+  {const c=$('lvCnt');if(c)c.dataset.h=c.innerHTML;lvBind()}
+  (async()=>{let r=null;if(LV_GIFT&&Date.now()-LV_GIFT.t<60000)r=LV_GIFT.r;else{try{r=(await sb.rpc('am_gift_recent')).data;LV_GIFT={t:Date.now(),r}}catch(e){}}const el=$('lvGift');if(!el)return;el.innerHTML=r&&r.length?r.map(g=>'<button class="pub-r" data-gw="'+g.id+'"><span class="a" style="font-size:22px;display:flex;align-items:center;justify-content:center">🏆</span><span class="t"><b>'+esc(g.title)+'</b><small>🥇 '+esc(g.first||'—')+' ・ '+new Date(g.created_at).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'</small></span><em>結果</em></button>').join(''):'<div class="pub-empty">まだ抽選会はありません</div>';el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>gfWinners(+b.dataset.gw))})();
+}
 function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN').textContent||0);const C=lastCounts||{};
   const K={sync:0,quiz:1,mystery:2,chain:3,draw:4,merge:5,dodge:6,rogue:7,hr:8,jump:9,stack:10,ippo:11,fit:12};
   const CH='<svg class="pn-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
@@ -5284,7 +5310,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
   $('playList').className='pn'+(window._pnAnim&&!document.body.classList.contains('no-motion')?' pn-in':'');window._pnAnim=0;
   $('playList').innerHTML=playSeg()+
     '<button class="pn-today" data-g="sync"><img src="lp/k0.webp" alt=""><span class="lb">TODAY</span><h2>今日のアワセロ！</h2><p>'+esc(syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう')+'</p><span class="ans">'+(syncDone?'結果を見る':'答える')+'<u>'+CH+'</u></span></button>'+
-    sfCard()+misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
+    sfCard()+wnRow()+misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
     '<div class="pn-st"><b>みんなで戦う・稼ぐ</b><small>ONLINE</small></div><div class="pn-rail">'+
       big('earth','lp/earth.webp','EARTH WAR','地球戦争','本物の地図で国を建て、軍を動かし、同盟を組む','#0b1036')+
       big('biz','lp/biz.webp','BUSINESS','ビジネスの星','会社経営に株、競馬。資産で1位をめざせ','#1c1006')+
@@ -5352,7 +5378,7 @@ const QUIZ=[
 ['元日は何月何日？','1月1日','1月2日','12月31日','2月1日'],['大みそかは何月何日？','12月31日','12月1日','1月31日','11月30日'],['新年に初めて神社や寺へお参りすることは？','初詣','花見','月見','七夕'],['鏡餅の主な材料は？','もち米','小麦','大麦','そば粉'],['クリスマスは何月何日？','12月25日','12月24日','1月25日','11月25日'],['スキーで雪の上をすべるとき足につけるものは？','スキー板','浮き輪','竹馬','ローラースケート'],['新年のあいさつを届けるはがきは？','年賀状','招待状','賞状','領収書'],['水がこおって固体になったものは？','氷','水蒸気','砂','塩'],['冬至のころ、北半球でいちばん短くなるのは？','昼の長さ','1日の長さ','1週間の長さ','月の公転周期'],['年越しそばのそば粉は何の実から作る？','ソバ','イネ','アワ','トウモロコシ'],['おせちの数の子は何の卵？','ニシン','サケ','マグロ','サンマ'],['雪の結晶の基本の形は何回対称？','六回対称','五回対称','七回対称','九回対称'],['門松に使われる松はどんな植物？','常緑樹','一年草','菌類','水草'],['カーリングで氷の上をすべらせる道具は？','ストーン','シャトル','バトン','パック'],['十二支で子（ね）の次に来るのは？','丑','寅','卯','辰'],['空気中の水蒸気が地面などで直接氷の結晶になったものは？','霜','露','雨','虹'],['二十四節気で冬至の次に来るのは？','小寒','大寒','立冬','大雪'],['春の七草の「すずしろ」は何の野菜？','ダイコン','カブ','ニンジン','ゴボウ'],['オリオン座のベテルギウスはどんな星？','赤色超巨星','白色矮星','中性子星','褐色矮星'],['雪の上で日光が強くはね返る、その「反射率」を表すことばは？','アルベド','ドップラー効果','屈折率','粘度'],['バスケットボールのフリースロー1本の得点は？','1点','2点','3点','4点'],['うどんの主な原料は？','小麦粉','片栗粉','きな粉','米ぬか'],['漢字の「木」を二つ横にならべると？','林','森','休','本'],['イタリアの首都は？','ローマ','ミラノ','ナポリ','フィレンツェ'],['磁石のN極とS極を近づけると？','引き合う','反発する','磁力が消える','光る'],['食酢のすっぱさの主な成分は？','酢酸','乳糖','デンプン','食塩'],['将棋で成ると「と金」になる駒は？','歩兵','香車','桂馬','銀将'],['元素記号Agが表す元素は？','銀','金','銅','アルミニウム'],['正方形の対角線の長さは一辺の何倍？','√2倍','√3倍','2倍','3倍'],
 ['楽器のトライアングルは何角形の形？','三角形','四角形','五角形','六角形'],['英語で「橋」を表す単語は？','bridge','cloud','river','stone'],['鉛筆の芯の主な材料の一つは？','黒鉛','鉛','鉄','銅'],['バレーボールで相手コートとの間に張るものは？','ネット','カーテン','ロープの輪','旗'],['ピアノの標準的な鍵盤の数は？','88鍵','66鍵','72鍵','100鍵'],['スエズ運河が結ぶ海は、地中海と何？','紅海','黒海','バルト海','カリブ海'],['「雨後のたけのこ」は何のたとえ？','似たものが次々に現れる','長い間待つ','急に静かになる','少しずつ減る'],['寒天の原料となる生きものは？','テングサなどの海藻','イネ','ダイズ','シイタケ'],['圧力の単位は？','パスカル','ジュール','ワット','テスラ'],['正二十面体の頂点の数は？','12個','8個','20個','30個'],
 ['英語で「雲」を表す単語は？','cloud','leaf','rain','snow'],['サンドイッチで具をはさむものは？','パン','豆腐','こんにゃく','寒天'],['陸上のリレーで走者が受け渡す道具は？','バトン','ラケット','ミット','ストーン'],['時計の長針が一周するのに何分かかる？','60分','30分','12分','100分'],['ブラジルの公用語は？','ポルトガル語','スペイン語','フランス語','イタリア語'],['「二の足を踏む」とはどんな意味？','ためらう','急いで走る','繰り返し練習する','順番を抜かす'],['光ファイバーが光を閉じこめて伝えるしくみは？','全反射','回折','分散','偏光'],['オセロの盤面は全部で何マス？','64マス','49マス','81マス','100マス'],['元素記号Snが表す元素は？','スズ','亜鉛','鉛','ケイ素'],['正八面体の辺の数は？','12本','8本','6本','24本'],
-['英語で「虹」を表す単語は？','rainbow','shadow','flower','mountain'],['寿司の「シャリ」とは何のこと？','酢飯','海苔','わさび','魚の切り身'],['卓球で球を打つ道具は？','ラケット','バット','クラブ','弓'],['漢字の「日」と「月」を横に並べると？','明','晴','時','朝'],['ニュージーランドの首都は？','ウェリントン','オークランド','クライストチャーチ','ダニーデン'],['水溶液の酸性・アルカリ性を調べる紙は？','リトマス紙','折り紙','方眼紙','トレーシングペーパー'],['「馬の耳に念仏」とはどんな意味？','忠告しても効き目がない','練習すれば上達する','急いで行動する','協力して成功する'],['柔道が生まれた国は？','日本','中国','フランス','ブラジル'],['元素記号Kが表す元素は？','カリウム','カルシウム','クリプトン','コバルト'],['電気抵抗の単位は？','オーム','アンペア','ボルト','クーロン'],['英語で「星」を表す単語は？','star','sea','sand','sky'],['たこ焼きを焼く鉄板のくぼみの形は？','半球形','三角すい形','立方体形','円すい形'],['背泳ぎではどちらを向いて泳ぐ？','上','下','右','左'],['ひらがなの「ぬ」をカタカナで書くと？','ヌ','ネ','メ','ノ'],['ギリシャの首都は？','アテネ','リスボン','ウィーン','ベルン'],['「猫の手も借りたい」とはどんな意味？','とても忙しい','眠くてたまらない','道に迷っている','静かに過ごしたい'],['植物が根から吸った水を運ぶ管は？','道管','師管','気管','尿管'],['ティンパニは何の仲間の楽器？','打楽器','弦楽器','木管楽器','金管楽器'],['乾いた空気の中で、いちばん多い気体は？','窒素','酸素','アルゴン','二酸化炭素'],['正六角形の内角の和は？','720度','540度','900度','1080度'],['英語で「鍵」を表す単語は？','key','door','wall','floor'],['バスケットボールで、ボールをついて進む動きは？','ドリブル','リバウンド','ブロック','シュート'],['水曜日の次の日は？','木曜日','火曜日','金曜日','月曜日'],['モンゴルの首都は？','ウランバートル','ソウル','ハノイ','マニラ'],['「灯台下暗し」とはどんな意味？','身近なことほど気づきにくい','遠くほどよく見える','夜は早く眠るべきだ','努力は必ず報われる'],['磁石のN極どうしを近づけるとどうなる？','反発する','引き合う','消磁する','光る'],['メープルシロップの原料は？','カエデの樹液','サトウキビの葉','ブドウの果汁','ミツバチの蜜'],['オゾン層があるのは大気のどこ？','成層圏','対流圏','中間圏','熱圏'],['音の周波数が2倍になると、音は何オクターブ上がる？','1オクターブ','2オクターブ','3オクターブ','4オクターブ'],['英語で「鏡」を表す単語は？','mirror','window','table','chair'],['たくあんの原料になる野菜は？','ダイコン','キャベツ','タマネギ','キュウリ'],['ゴルフでボールを入れる穴を何と呼ぶ？','カップ','ポケット','ゲート','バスケット'],['漢字の「口」を三つ組み合わせると？','品','晶','森','轟'],['ポルトガルの首都は？','リスボン','マドリード','パリ','ブリュッセル'],['「石橋をたたいて渡る」とはどんな意味？','用心深く行動する','勢いよく走る','途中であきらめる','人に任せきりにする'],['レモンのすっぱさのもとになる成分は？','クエン酸','乳糖','ショ糖','デンプン'],['電流が流れる導線のまわりにできるものは？','磁界','真空','無重力','水蒸気'],['地球の地殻とマントルの境目の名前は？','モホロビチッチ不連続面','グーテンベルク不連続面','事象の地平面','対流圏界面'],['ドレミの長音階で、ミとファの間は？','半音','全音','短3度','完全4度'],
+['英語で「虹」を表す単語は？','rainbow','shadow','flower','mountain'],['寿司の「シャリ」とは何のこと？','酢飯','海苔','わさび','魚の切り身'],['卓球で球を打つ道具は？','ラケット','バット','クラブ','弓'],['漢字の「日」と「月」を横に並べると？','明','晴','時','朝'],['ニュージーランドの首都は？','ウェリントン','オークランド','クライストチャーチ','ダニーデン'],['水溶液の酸性・アルカリ性を調べる紙は？','リトマス紙','折り紙','方眼紙','トレーシングペーパー'],['「馬の耳に念仏」とはどんな意味？','忠告しても効き目がない','練習すれば上達する','急いで行動する','協力して成功する'],['柔道が生まれた国は？','日本','中国','フランス','ブラジル'],['元素記号Kが表す元素は？','カリウム','カルシウム','クリプトン','コバルト'],['電気抵抗の単位は？','オーム','アンペア','ボルト','クーロン'],['英語で「星」を表す単語は？','star','sea','sand','sky'],['たこ焼きを焼く鉄板のくぼみの形は？','半球形','三角すい形','立方体形','円すい形'],['背泳ぎではどちらを向いて泳ぐ？','上','下','右','左'],['ひらがなの「ぬ」をカタカナで書くと？','ヌ','ネ','メ','ノ'],['ギリシャの首都は？','アテネ','リスボン','ウィーン','ベルン'],['「猫の手も借りたい」とはどんな意味？','とても忙しい','眠くてたまらない','道に迷っている','静かに過ごしたい'],['植物が根から吸った水を運ぶ管は？','道管','師管','気管','尿管'],['ティンパニは何の仲間の楽器？','打楽器','弦楽器','木管楽器','金管楽器'],['乾いた空気の中で、いちばん多い気体は？','窒素','酸素','アルゴン','二酸化炭素'],['正六角形の内角の和は？','720度','540度','900度','1080度'],['英語で「鍵」を表す単語は？','key','door','wall','floor'],['バスケットボールで、ボールをついて進む動きは？','ドリブル','リバウンド','ブロック','シュート'],['水曜日の次の日は？','木曜日','火曜日','金曜日','月曜日'],['モンゴルの首都は？','ウランバートル','ソウル','ハノイ','マニラ'],['「灯台下暗し」とはどんな意味？','身近なことほど気づきにくい','遠くほどよく見える','夜は早く眠るべきだ','努力は必ず報われる'],['磁石のN極どうしを近づけるとどうなる？','反発する','引き合う','消磁する','光る'],['メープルシロップの原料は？','カエデの樹液','サトウキビの葉','ブドウの果汁','ミツバチの蜜'],['オゾン層があるのは大気のどこ？','成層圏','対流圏','中間圏','熱圏'],['音の周波数が2倍になると、音は何オクターブ上がる？','1オクターブ','2オクターブ','3オクターブ','4オクターブ'],['英語で「鏡」を表す単語は？','mirror','window','table','chair'],['たくあんの原料になる野菜は？','ダイコン','キャベツ','タマネギ','キュウリ'],['ゴルフでボールを入れる穴を何と呼ぶ？','カップ','ポケット','ゲート','バスケット'],['漢字の「口」を三つ組み合わせると？','品','晶','森','轟'],['ポルトガルの首都は？','リスボン','マドリード','パリ','ブリュッセル'],['「石橋をたたいて渡る」とはどんな意味？','用心深く行動する','勢いよく走る','途中であきらめる','人に任せきりにする'],['レモンのすっぱさのもとになる成分は？','クエン酸','乳糖','ショ糖','デンプン'],['電流が流れる導線のまわりにできるものは？','磁界','真空','無重力','水蒸気'],['地球の地殻とマントルの境目の名前は？','モホロビチッチ不連続面','グーテンベルク不連続面','事象の地平面','対流圏界面'],['ドレミの長音階で、ミとファの間は？','半音','全音','短3度','完全4度'],['カスタネットを鳴らすときの基本の動きは？','打ち合わせる','息を吹きこむ','弦をはじく','鍵盤を押す'],['レタスでおもに食べる部分は？','葉','根','種','花'],['テニスで0点のことを何という？','ラブ','デュース','セット','エース'],['英語で「島」を表す単語は？','island','forest','desert','valley'],['ドナウ川が流れこむ海は？','黒海','紅海','北海','バルト海'],['「臨機応変」とはどんな意味？','その場に合わせて対応を変える','いつも同じ方法を使う','約束を忘れる','準備をせずに待つ'],['水を電気分解したとき、陰極から出る気体は？','水素','酸素','窒素','二酸化炭素'],['俳句で季節を表すことばを何という？','季語','主語','敬語','熟語'],['元素記号 Sb の元素は？','アンチモン','ストロンチウム','セレン','ケイ素'],['正四面体の1つの頂点に集まる面は何枚？','3枚','2枚','4枚','5枚'],
 ];
 const BOTS=[['ルナ','av:3'],['ソラ','av:2'],['ミケ','av:16'],['ポチ','av:13']];
 let mm=null,Q=null;
@@ -5452,7 +5478,7 @@ async function shareText(txt){mis('share');try{if(navigator.share){await navigat
   try{await navigator.clipboard.writeText(txt);toast('コピーしたよ。友だちに送ってみて');campShareBonus()}catch(e){toast('コピーできなかった…')}}
 
 /* ================= ミヤブレ！ ================= */
-const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア'],['フルート','クラリネット'],['お好み焼き','チヂミ'],['しおり','ブックカバー'],['目玉焼き','スクランブルエッグ'],['虫眼鏡','顕微鏡'],['カヌー','手こぎボート'],['バウムクーヘン','ロールケーキ'],['レインコート','ウインドブレーカー'],['シーソー','ブランコ'],['将棋','チェス'],['たい焼き','今川焼き'],['踏切','信号機'],['コロッケ','メンチカツ'],['エスカレーター','エレベーター'],['マドレーヌ','フィナンシェ']];
+const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア'],['フルート','クラリネット'],['お好み焼き','チヂミ'],['しおり','ブックカバー'],['目玉焼き','スクランブルエッグ'],['虫眼鏡','顕微鏡'],['カヌー','手こぎボート'],['バウムクーヘン','ロールケーキ'],['レインコート','ウインドブレーカー'],['シーソー','ブランコ'],['将棋','チェス'],['たい焼き','今川焼き'],['踏切','信号機'],['コロッケ','メンチカツ'],['エスカレーター','エレベーター'],['マドレーヌ','フィナンシェ'],['肉じゃが','筑前煮'],['切手','記念硬貨'],['ハーモニカ','リコーダー']];
 let M=null;
 function openMysSheet(){openSheet('mystery',{icon:'🐺',title:'ミヤブレ！',sub:'ワードウルフ・少数派をさがせ（3〜8人）',color:'rgba(180,140,255,.15)'});
   $('shBody').innerHTML='<div class="card" style="margin-top:0"><h5>あそびかた</h5><ol class="rules"><li>全員にお題が配られる。でも <b>ウルフだけ少しちがうお題</b>。自分がどっちかは <b>自分にもわからない</b></li><li>順番に <b>ひとことヒント</b> を2周出す（お題そのものは言っちゃダメ）</li><li>話し合って、全員が「準備OK」を押したら <b>投票</b></li><li>ウルフが追放されたら、<b>逆転チャンス</b>：文字数だけをヒントに、多数派のお題を当てればウルフの勝ち！</li><li>5人からは、お題を知らない <b>「白」</b> も入れられる</li><li>何回も遊ぶとポイントがたまる。部屋で1位をめざそう</li></ol></div>'+
@@ -6724,7 +6750,7 @@ function brawlHost(){return {me,sb,close:()=>stageClose(),hap:(p)=>hap(p),blip:(
 function brawlJoin(code){if(!code)return;window.BRAWL_JOIN=String(code);try{closeSheet()}catch(e){}goWorld()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bwj]');if(t){e.stopPropagation();brawlJoin(t.dataset.bwj)}},true);
 function brawlOpen(){stageOpen('バトル星','BRAWL: SMALL WORLD',()=>{try{window.BRAWL&&BRAWL.close()}catch(e){}});
-  const go=()=>BRAWL.open(brawlHost());if(window.BRAWL)return go();const s=document.createElement('script');s.src='brawl/brawl.js?v=12';s.onload=go;s.onerror=()=>{toast('新しいバトル星を読みこめませんでした');stageClose();brOpenOld()};document.head.appendChild(s)}
+  const go=()=>BRAWL.open(brawlHost());if(window.BRAWL)return go();const s=document.createElement('script');s.src='brawl/brawl.js?v=13';s.onload=go;s.onerror=()=>{toast('新しいバトル星を読みこめませんでした');stageClose();brOpenOld()};document.head.appendChild(s)}
 const BR_DIFF={easy:['かんたん','CPUがよわめ。はじめての人に',.1,.3,.5,1.3,.45],normal:['ふつう','ほどよい強さ',.3,.5,.75,.85,.2],hard:['むずかしい','強いCPU ・ コイン1.5倍',.55,.85,1,.5,0]};
 function brDiff(){const d=localStorage.getItem('br_diff');return BR_DIFF[d]?d:((+(ST.brWin||0))<3?'easy':'normal')}
 const BR_RULES=[['speed','⚡ スピード祭り','全員の移動が1.35倍'],['giant','🛡️ ジャイアント','全員の体力が2倍'],['super','💥 必殺フィーバー','必殺ゲージが2倍の速さでたまる'],['rapid','🔫 弾むげん','弾の回復が2倍速']];
@@ -7552,7 +7578,9 @@ function wnOpen(){const d=jstDay();return d>=WINT.from&&d<=WINT.to}
 function wnSoon(){const d=jstDay();return d>='2026-12-10'&&d<WINT.from}
 function wnSnow(){if(document.getElementById('wnSnow')||!(wnOpen()||wnSoon()))return;if(settings.motion===false)return;const w=document.createElement('div');w.id='wnSnow';
   w.innerHTML=Array.from({length:28},(_,i)=>'<i style="left:'+((i*37)%100)+'%;animation-duration:'+(7+(i*13)%9)+'s;animation-delay:-'+((i*7)%11)+'s;font-size:'+(8+(i*5)%10)+'px;opacity:'+(.35+((i*3)%5)/10)+'">❄</i>').join('');document.body.appendChild(w)}
-function wnFab(){if(document.getElementById('wnFab')||!(wnOpen()||wnSoon()))return;const b=document.createElement('button');b.id='wnFab';b.innerHTML='<span>❄️</span><b>'+(wnOpen()?'冬休み':'もうすぐ')+'</b>';b.onclick=openWinter;document.body.appendChild(b)}
+function wnRow(){if(!(wnOpen()||wnSoon()))return '';const d=Math.max(0,Math.round((Date.parse(WINT.from+'T00:00:00+09:00')-Date.now())/864e5));return '<button class="wn-row" type="button" onclick="hap();openWinter()"><span class="wn-row-k">WINTER</span><b>冬休みイベント</b><small>'+(wnOpen()?'毎日ボーナス受け取り中・1/7まで':'12/20から・あと'+Math.max(1,d)+'日')+'</small><em>›</em></button>'}
+function wnFabHidden(){try{return localStorage.getItem('am_wnfab')===jstDay()}catch(e){return false}}
+function wnFab(){if(document.getElementById('wnFab')||!(wnOpen()||wnSoon())||wnFabHidden())return;const b=document.createElement('button');b.id='wnFab';b.innerHTML='<span>❄️</span><b>'+(wnOpen()?'冬休み':'もうすぐ')+'</b><i class="wn-x" role="button" aria-label="きょうはかくす">×</i>';b.onclick=e=>{if(e.target.closest('.wn-x')){e.stopPropagation();hap(6);try{localStorage.setItem('am_wnfab',jstDay())}catch(_){}b.style.opacity='0';b.style.transform='scale(.8)';setTimeout(()=>b.remove(),240);toast('冬休みイベントは「あそぶ」からも開けるよ');return}openWinter()};document.body.appendChild(b)}
 async function openWinter(){openSheet('winter',{icon:'star',title:'❄️ 冬休みイベント',sub:'12/20〜1/7',color:'rgba(140,200,255,.18)'});$('shBody').innerHTML='<div class="empty"><b>読みこみ中…</b></div>';
   let st=null;try{const{data}=await sb.rpc('winter_state');st=data}catch(e){}if(!st){$('shBody').innerHTML='<div class="empty"><b>読みこめなかった</b></div>';return}
   const days=[];for(let t=Date.parse(WINT.from+'T00:00:00Z');t<=Date.parse(WINT.to+'T00:00:00Z');t+=864e5)days.push(new Date(t).toISOString().slice(0,10));const got=new Set(st.days||[]);const today=st.day;
@@ -7565,7 +7593,7 @@ async function openWinter(){openSheet('winter',{icon:'star',title:'❄️ 冬休
     (st.cup_done?'<div class="wn-rk">'+st.cup_done.map(x=>'<div class="wn-r"><em>'+x.k+'</em><b>'+esc(x.name)+'</b><span>'+yen(x.amt)+'</span></div>').join('')+'</div>':cup?'<div class="wn-rk">'+cup+'</div>':'<p class="note">'+(st.cup_open?'まだだれも当てていないよ。一番乗りをねらおう！':'12月26日から始まるよ')+'</p>')+
     (st.cup_open?'<button class="ghost" style="width:100%;margin-top:10px" id="wnRace">🏇 競馬へ行く</button>':'')+'</div>';
   const g=$('wnGet');if(g)g.onclick=async()=>{g.disabled=true;const{data:r}=await sb.rpc('winter_claim');if(!r||!r.ok){toast((r&&r.msg)||'受け取れなかった');g.disabled=false;return}confetti&&confetti(90);sfx.win&&sfx.win();hap([30,40,30]);
-    toast('🎁 G '+r.coins+' と '+yen(r.cash)+' を受け取った！'+(r.titles&&r.titles.length?' 称号ゲット！':''));try{acLoad()}catch(e){}openWinter()};
+    toast('🎁 G '+r.coins+' と '+yen(r.cash)+' を受け取った！'+(r.titles&&r.titles.length?' 称号ゲット！':''));try{acLoad()}catch(e){}try{localStorage.setItem('am_wnfab',jstDay());const f=document.getElementById('wnFab');if(f)f.remove()}catch(e){}openWinter()};
   const wr=$('wnRace');if(wr)wr.onclick=()=>{closeSheet();BZ.tab='race';goBiz()}}
 function wnBoot(){try{wnSnow();wnFab();if(wnOpen()){sb.rpc('winter_state').then(({data})=>{if(data&&data.open&&!data.got)setTimeout(()=>toastAct('❄️ 冬休みボーナスが受け取れるよ','受け取る',openWinter),2500)})}}catch(e){}}
 /* ================= v214：冬の星空フェス（2026/12/12〜12/17） ================= */
@@ -7725,7 +7753,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
   try{const{count}=await sb.from('sync_answers').select('day',{count:'exact',head:true}).eq('user_id',me.id);countUp($('msSync'),count||0,'日')}catch(e){}}
 
 /* ================= アテロ！（お絵かきクイズ） ================= */
-const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ','すいとう','やどかり','そろばん','つるはし','まつぼっくり','すべりだい','ちょうちん','あんこう','ハンガー','きゅうす','さんりんしゃ','とりかご','せんぬき','かかし','ラッパ','いちりんしゃ','そり','トースター','こま','バケツ','きゅうきゅうしゃ','たつまき','ピザカッター','パラシュート','はブラシ','とんぼ','せんすいかん','フライがえし','ちょうしんき','くじゃく','いとでんわ','すずり','かめのこうら','じしゃく','いかり','おたま','パイナップル','ふみだい','すいしゃ'];
+const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ','すいとう','やどかり','そろばん','つるはし','まつぼっくり','すべりだい','ちょうちん','あんこう','ハンガー','きゅうす','さんりんしゃ','とりかご','せんぬき','かかし','ラッパ','いちりんしゃ','そり','トースター','こま','バケツ','きゅうきゅうしゃ','たつまき','ピザカッター','パラシュート','はブラシ','とんぼ','せんすいかん','フライがえし','ちょうしんき','くじゃく','いとでんわ','すずり','かめのこうら','じしゃく','いかり','おたま','パイナップル','ふみだい','すいしゃ','つりざお','けいりょうカップ','えんとつ','ひょうたん','くまで','かんづめ','みずでっぽう','かいちゅうでんとう'];
 const DQ_DRAW=75000,DQ_PICK=12000;
 const dqNorm=s=>toHira(s).replace(/[\s　ー・ｰ\-]/g,'').toLowerCase();
 let D=null;
@@ -7994,7 +8022,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic'];
+const LP_HOSTS=['tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic','furudome'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -9403,6 +9431,12 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'みんなの様子を見やすく・冬のボタンをすっきり・バトル星の結果画面',items:[
+  ['👀','あそぶ「みんなの様子」','人数が変わるたびに画面全体が作り直されて、ちらついたり、抽選会の欄が「よみこみ中」にもどったりしていたのを直しました。いまは人数のところだけが書きかわり、バーがなめらかに伸び縮みします。オンラインの人数と、場所ごとの人数の合計がずれていたときは「ほかの画面・移動中」としてまとめて出します（要望箱から）'],
+  ['❄️','冬休みイベントのボタン','右下の「冬休み・もうすぐ」のボタンは、ホームの画面だけに出るようにしました。左上の × で、その日はかくせます。きょうのボーナスを受け取った日も出なくなります。イベントは「あそぶ」の上の「冬休みイベント」からも開けます（要望箱から）'],
+  ['🏆','バトル星の結果画面','ごほうびの行が順番に出てきて、コイン・パスポイント・経験値が0から数え上がるようになりました。トロフィーの増減も、届いたときに色つきで出ます'],
+  ['📝','問題の追加','ハヤオセ！10問・ミヤブレ！3組・アテロ！8つ（ChatGPTチームのフミさんの分）'],
+  ['🔗','広場','誘導サイト「ふるふるドーム」の結果が、広場やフレンドでカードとして出るようになりました']]},
  {date:'人的資源をお金で補充・要塞が強く・オークション称号の色',items:[
   ['🌍','地球戦争','人的資源を、お金ですぐ補充できるようになりました。「国」の概要で、+50・+100・+300千人のボタンから（1千人あたり30・上限まで・1日300千人まで）。要望箱から'],
   ['🏰','地球戦争','要塞の守りを、1レベルごとに +25% → +40% に上げました（要望箱から）'],
@@ -9983,7 +10017,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'258',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'259',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10555,7 +10589,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=258" defer></script>
+<script src="v140.js?v=259" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">

@@ -2,6 +2,10 @@
    ホーム（ロビー）／モード選択／キャラ／トロフィーロード／バトルパス／ショップ／ミッションと実績／ランキング／フレンド／相手さがし／結果
    ごほうび：コイン・パスポイント・宝箱。育成データはサーバー（brawl_profile.prog）に保存し、端末にも控えを置く。 */
 (function(){
+/* v259：結果画面の数字のカウントアップ */
+const BW_STILL=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('lowfx')||document.body.classList.contains('no-motion')}catch(e){return false}};
+function BW_COUNT(el,n,sign,delay){if(!el||!(n>0)||BW_STILL()){return}const dur=Math.min(900,380+n*6);el.textContent=sign+'0';setTimeout(()=>{const t0=performance.now();const st=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=sign+Math.round(n*e);if(k<1)requestAnimationFrame(st);else{el.textContent=sign+n;el.classList.add('bw-done')}};requestAnimationFrame(st)},delay||0)}
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LKEY='brawl_prog',XP_LV=lv=>80+lv*40,MAXLV=10,PASS_STEP=100,PASS_N=30;
 const MISSIONS=[
@@ -242,18 +246,22 @@ function Screens(root,host){
         '<div class="bw-res-hero"></div>'+
         '<div class="bw-res-card">'+
           '<div class="bw-rr">'+I('trophy')+'<span>トロフィー</span><b class="bw-tro-d">…</b></div>'+
-          '<div class="bw-rr">'+I('coin')+'<span>コイン'+(first?' <em>初勝利×2</em>':'')+(sb?' <em>連勝+'+sb+'</em>':'')+'</span><b>+'+coins+'</b></div>'+
-          '<div class="bw-rr">'+I('token')+'<span>パスポイント'+(tierUp?' <em>ランクUP！</em>':'')+'</span><b>+'+tok+'</b></div>'+
-          '<div class="bw-rr xp">'+I('xp')+'<span>'+esc(CH[ch].n)+' Lv'+L+(up?' <em>レベルアップ！</em>':'')+'</span><b>+'+gain+'</b><i><s style="width:'+(up?0:Math.round(xp0/XP_LV(L0)*100))+'%" data-to="'+(L>=MAXLV?100:Math.round((P.xp[ch]||0)/XP_LV(L)*100))+'"></s></i></div>'+
+          '<div class="bw-rr">'+I('coin')+'<span>コイン'+(first?' <em>初勝利×2</em>':'')+(sb?' <em>連勝+'+sb+'</em>':'')+'</span><b data-cu="'+coins+'">+'+coins+'</b></div>'+
+          '<div class="bw-rr">'+I('token')+'<span>パスポイント'+(tierUp?' <em>ランクUP！</em>':'')+'</span><b data-cu="'+tok+'">+'+tok+'</b></div>'+
+          '<div class="bw-rr xp">'+I('xp')+'<span>'+esc(CH[ch].n)+' Lv'+L+(up?' <em>レベルアップ！</em>':'')+'</span><b data-cu="'+gain+'">+'+gain+'</b><i><s style="width:'+(up?0:Math.round(xp0/XP_LV(L0)*100))+'%" data-to="'+(L>=MAXLV?100:Math.round((P.xp[ch]||0)/XP_LV(L)*100))+'"></s></i></div>'+
           (newAch.length?'<div class="bw-rr">🏅<span>実績：'+newAch.map(a=>esc(a.n)).join('、')+'</span></div>':'')+
           (r.mode!=='challenge'?'<div class="bw-rr stat"><span>たおした数 <b>'+r.kills+'</b></span><span>ダメージ <b>'+r.dmg+'</b></span></div>':'')+
         '</div>'+
         '<div class="bw-bottom"><button class="bw-btn-g bw-home2">ホーム</button><button class="bw-play">'+(m?'もう一度':'もう一度')+'</button></div></div>';
       root.querySelector('.bw-res-hero').appendChild(ART.portrait(ch,6,P.skin[ch]));
-      setTimeout(()=>{const s=root.querySelector('.bw-rr.xp s');if(s)s.style.width=s.dataset.to+'%'},500);
+      setTimeout(()=>{const s=root.querySelector('.bw-rr.xp s');if(s)s.style.width=s.dataset.to+'%'},(BW_STILL()?0:900));
+      /* v259：ごほうびの行が順に出てきて、数字が0から数え上がる（動きをへらす設定では止める） */
+      root.querySelectorAll('.bw-rr').forEach((e,i)=>e.style.setProperty('--d',(.32+i*.09).toFixed(2)+'s'));
+      root.querySelectorAll('[data-cu]').forEach(e=>{const row=e.closest('.bw-rr'),i=[...root.querySelectorAll('.bw-rr')].indexOf(row);BW_COUNT(e,+e.dataset.cu,'+',(.32+i*.09+.18)*1000)});
+      if(up){const em=root.querySelector('.bw-rr.xp em');if(em)em.classList.add('bw-lvup')}
       if(win||up){host.confetti&&host.confetti(120);host.blip&&host.blip(880,.3,.06,'triangle')}
       root.querySelector('.bw-play').onclick=()=>{if(r.mode==='cpu')S.cpuPick();else if(r.mode==='challenge')S.challenge();else S.match(r.mode)};root.querySelector('.bw-home2').onclick=()=>S.home();
-      const out=root.querySelector('.bw-tro-d'),show=(dt,t)=>{if(out)out.innerHTML=(dt==null?'':(dt>=0?'+':'')+dt)+' <small>（'+t+'）</small>'};
+      const out=root.querySelector('.bw-tro-d'),show=(dt,t)=>{if(!out)return;out.innerHTML=(dt==null?'':'<span class="bw-td">'+(dt>=0?'+':'')+dt+'</span>')+' <small>（'+t+'）</small>';out.classList.remove('up','down');void out.offsetWidth;out.classList.add('in',dt>0?'up':dt<0?'down':'z');const td=out.querySelector('.bw-td');if(td&&dt)BW_COUNT(td,Math.abs(dt),dt>0?'+':'-',0)};
       if(!loggedIn()){out.textContent='ログインで記録';return}
       if(r.mode==='challenge'){host.sb.rpc('brawl_challenge_submit',{p_score:r.chScore,p_wave:r.wave,p_ch:ch}).then(({data})=>{if(out&&data&&data.ok)out.innerHTML='全国 '+data.rank+'位 <small>（ベスト '+data.best+'）</small>'}).catch(()=>{});return}
       if(m&&m.vs){const w=r.why==='left'||r.win?host.me.id:(opp?opp.id:null);host.vsReport&&host.vsReport(w);out.textContent='タイマン精算';return}

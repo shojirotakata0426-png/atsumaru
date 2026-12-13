@@ -3,7 +3,7 @@
    host（橋渡し）：me, sb, close, hap, blip, toast, confirm, confetti, started, win, kill
    新しいバトル星は host 以外のアプリ本体のものに直接さわらない。 */
 (function(){
-const V='12';const BASE='brawl/';
+const V='13';const BASE='brawl/';
 const FILES=['net/online.js','data/chars.js','data/art_manifest.js','game/rules.js','data/maps.js','game/art.js','game/controls.js','game/cpu.js','game/battle.js','ui/screens.js'];
 const loaded={};
 function js(src){if(loaded[src])return loaded[src];return loaded[src]=new Promise((ok,ng)=>{const s=document.createElement('script');s.src=BASE+src+'?v='+V;s.onload=ok;s.onerror=()=>{delete loaded[src];ng(new Error('load '+src))};document.head.appendChild(s)})}
