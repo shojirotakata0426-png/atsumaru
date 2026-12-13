@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ふるふるドーム ｜ 小さな雪の町をつくって、ふって、送るスノードーム</title>
+<meta name="description" content="ガラスの中に小さな雪の町をつくるスノードーム。ドラッグやスマホをふると雪が舞い、屋根や木にほんとうに積もります。年越しまで毎日ひとつパーツが届く。できたドームはリンクで友だちに送れます。無料・登録不要。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#0f2229">
+<link rel="canonical" href="https://furudome.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ふるふるドーム">
+<meta property="og:title" content="ふるふるドーム ｜ 雪の町をつくって、ふって、送る">
+<meta property="og:description" content="ガラスの中に小さな町。ふると雪が舞って、屋根に積もる。年越しまで毎日パーツが届くスノードーム。">
+<meta property="og:image" content="https://furudome.pages.dev/og.png">
+<meta property="og:url" content="https://furudome.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ふるふるドーム ｜ 雪の町をつくって、ふって、送る">
+<meta name="twitter:description" content="ガラスの中に小さな町。ふると雪が舞って、屋根に積もる。">
+<meta name="twitter:image" content="https://furudome.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f2229;--bg2:#163039;--card:#f6efe3;--ink:#23323a;--sub:#6a7a80;--cu:#e39a5a;--cu2:#c9783a;--mint:#8fd3c8;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#eef4f3;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:500}
+body{background:radial-gradient(120% 60% at 50% 0%,#1f4450 0%,var(--bg) 60%) fixed;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.scr[hidden]{display:none}
+.mag{font-family:"Yusei Magic","Zen Kaku Gothic New",sans-serif;font-weight:400}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Yusei Magic",sans-serif;font-size:19px;letter-spacing:.04em}
+.brand svg{width:28px;height:28px}
+.ic-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.ic-btn svg{width:20px;height:20px;fill:none;stroke:#eef4f3;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cv-wrap{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.cv-wrap[hidden],.hint[hidden]{display:none}
+.cv-wrap canvas{display:block;width:100%;height:auto;touch-action:none}
+.hint{font-size:12px;color:#a9bcbf;text-align:center;margin:2px 0 10px}
+h1{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:28px;line-height:1.35;margin:6px 0 8px;letter-spacing:.03em}
+.lead{color:#c9d8d8;font-size:14px;line-height:1.8;margin:0 0 16px}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:18px;font-weight:900;font-size:17px;background:var(--cu);color:#2a1606;box-shadow:0 6px 0 var(--cu2);transition:transform .15s}
+.big-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--cu2)}
+.big-btn.ghost{background:rgba(255,255,255,.08);color:#eef4f3;box-shadow:none;font-weight:700}
+.big-btn+.big-btn{margin-top:12px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;margin:16px 0}
+.sec{margin:22px 0}
+.sec h3{font-size:15px;margin:0 0 10px;color:#f3e2c9;display:flex;align-items:center;gap:8px}
+.sec h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cu)}
+.cd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.cd .l{font-size:13px;color:var(--sub);font-weight:700}
+.cd .n{font-family:"Yusei Magic",sans-serif;font-size:38px;line-height:1;color:#1d3a44}
+.cd .n small{font-size:16px;margin-left:2px}
+.cd .t{font-variant-numeric:tabular-nums;font-weight:900;font-size:18px;color:#c9783a}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+.slot{aspect-ratio:1/1.12;border-radius:12px;background:#ebe1cf;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:#7a6a55;font-weight:700;position:relative;overflow:hidden;padding:2px}
+.slot canvas{width:78%;height:auto}
+.slot .d{position:absolute;top:3px;left:5px;font-size:9.5px}
+.slot.lock{background:#e3dccf;color:#a89c88}
+.slot.lock .lk{font-size:10px;margin-top:10px}
+.slot.avail{background:#fff5e3;box-shadow:inset 0 0 0 2px var(--cu)}
+.slot.avail svg{width:62%;animation:bob 1.6s ease-in-out infinite}
+.slot.today .d{color:#c9783a}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+.vsbox{background:linear-gradient(160deg,#28505c,#173640);border-radius:22px;padding:14px;margin:14px 0;border:1px solid var(--line)}
+.vsbox .t{font-weight:900;font-size:16px;margin:0 0 4px}
+.vsbox p{margin:0 0 8px;font-size:13px;color:#cfe0df}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.06);border-radius:16px;padding:12px 14px 12px 46px;position:relative;font-size:13.5px;line-height:1.7;color:#d7e3e2}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--mint);color:#123;font-weight:900;display:grid;place-items:center;font-size:13px}
+.steps b{color:#fff}
+/* edit */
+.ed-top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,transparent);padding-bottom:4px}
+.done-btn{padding:9px 14px;border-radius:12px;background:var(--cu);color:#2a1606;font-weight:900;font-size:14px}
+.selbar{display:flex;gap:6px;justify-content:center;margin:0 0 8px;min-height:40px}
+.selbar button{padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.1);font-size:13px;font-weight:700}
+.selbar button.del{background:rgba(224,80,58,.25)}
+.selbar .nm{align-self:center;font-size:12px;color:#a9bcbf}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:14px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px 0;border-radius:10px;font-size:13px;font-weight:700;color:#bcd0d0}
+.tabs button.on{background:var(--card);color:var(--ink)}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.pi{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;color:#c9d8d8;gap:1px;position:relative;padding:3px;transition:transform .15s}
+.pi:active{transform:scale(.93)}
+.pi canvas{width:70%;height:auto;min-width:0}
+.pi.lock{opacity:.45}
+.pi.gift{background:rgba(227,154,90,.18);box-shadow:inset 0 0 0 1.5px var(--cu)}
+.pi.gift svg{width:56%}
+.pi .cnt{position:absolute;top:3px;right:5px;font-size:9px;color:var(--cu);font-weight:900}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.op{border-radius:14px;padding:6px 2px 7px;background:rgba(255,255,255,.06);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#d4e2e1}
+.op i{width:36px;height:36px;border-radius:50%;display:block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.op.on{background:rgba(143,211,200,.2);box-shadow:inset 0 0 0 2px var(--mint)}
+.lbl2{font-size:12.5px;color:#a9bcbf;margin:14px 0 8px;font-weight:700}
+.txt{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px}
+.cnt-note{font-size:12px;color:#a9bcbf;text-align:right;margin-top:6px}
+/* result */
+.res-title{text-align:center;margin:4px 0 0}
+.res-title .s{font-size:12px;color:var(--cu);font-weight:900;letter-spacing:.1em}
+.res-title h2{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:26px;margin:4px 0 0}
+.row-btns{display:flex;gap:8px;margin:6px 0 4px}
+.row-btns button{flex:1;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+.row-btns button.pri{background:var(--mint);color:#123}
+.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 0}
+.meta span{font-size:11.5px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:#cfe0df}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp .who{text-align:center;font-size:12px;font-weight:900;color:#f3e2c9;margin-top:2px}
+.cmp-say{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8;margin-top:10px}
+.shbtns{display:grid;gap:8px}
+.shbtns a,.shbtns button{display:block;text-align:center;padding:13px;border-radius:14px;font-weight:700;font-size:14.5px;text-decoration:none}
+.sh-am{background:#f0b429;color:#2c1d00}
+.sh-amf{background:#2f5fb0;color:#fff}
+.sh-tg{background:#17a589;color:#fff}
+.sh-x{background:#111;color:#fff}
+.sh-line{background:#06c755;color:#fff}
+.sh-cp{background:rgba(255,255,255,.1)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiny{font-size:11.5px;color:#9fb3b5;line-height:1.7;margin:8px 0 0}
+.nm-row input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px}
+.img-btn{width:100%;margin-top:8px;padding:13px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:900}
+.img-btn:disabled{opacity:.6}
+.hist{display:grid;gap:6px}
+.hist a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);text-decoration:none;font-size:13.5px}
+.hist a span{color:#a9bcbf;font-size:12px}
+.hist .em{font-size:13px;color:#9fb3b5;padding:6px 2px}
+.atm{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#f6efe3,#ffe2c2);color:#2a1a0c;text-decoration:none;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.atm svg{width:44px;height:44px;flex:none}
+.atm b{display:block;font-size:16px}
+.atm span{display:block;font-size:12px;color:#7a5a3a;margin-top:2px}
+.atm em{margin-left:auto;font-style:normal;font-size:24px;color:var(--cu2)}
+.ft{border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+.ft-links{display:grid;gap:8px}
+.ft-links a{display:block;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);text-decoration:none;font-weight:700}
+.ft-links a span{display:block;font-weight:500;font-size:12px;color:#9fb3b5;margin-top:2px}
+.ft p{font-size:11.5px;color:#89a0a3;line-height:1.8;text-align:center;margin:14px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#f6efe3;color:#23323a;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* gift modal */
+.modal{position:fixed;inset:0;background:rgba(5,15,20,.78);z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}
+.modal.show{opacity:1}
+.modal[hidden]{display:none}
+.gbox{background:var(--card);color:var(--ink);border-radius:26px;padding:22px 18px 18px;width:100%;max-width:340px;text-align:center}
+.gbox .d{font-size:12px;color:var(--cu2);font-weight:900;letter-spacing:.08em}
+.gbox h4{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:22px;margin:6px 0 4px}
+.gbox p{font-size:13px;color:var(--sub);margin:0 0 10px;line-height:1.7}
+.gstage{position:relative;width:200px;height:200px;margin:4px auto 10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.gstage svg.box{position:absolute;inset:0;width:100%;height:100%}
+.gstage .lid{transform-origin:50% 40%;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.gstage.open .lid{transform:translate(40px,-90px) rotate(28deg);opacity:0}
+.gstage.open .body{opacity:0;transition:opacity .4s .2s}
+.gstage canvas{position:absolute;left:25px;top:25px;width:150px;height:150px;transform:scale(.2);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s,opacity .3s .15s}
+.gstage.open canvas{transform:scale(1);opacity:1}
+.ring{position:absolute;inset:-6px;width:212px;height:212px;pointer-events:none}
+.ring circle{fill:none;stroke:var(--cu);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.gstage.open .ring{opacity:0}
+.gbtn{width:100%;padding:13px;border-radius:14px;background:var(--cu);color:#2a1606;font-weight:900;margin-top:4px}
+.gbtn.sub{background:transparent;color:var(--sub);font-weight:700;margin-top:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== ホーム ===== -->
+<section id="s-home" class="scr">
+  <div class="top-bar"><div class="brand"><svg viewBox="0 0 64 64"><circle cx="32" cy="28" r="22" fill="#cfe9f0"/><path d="M12 34c6-4 14-6 20-6s14 2 20 6v4H12z" fill="#fff"/><path d="M27 30l5-8 5 8z" fill="#c9443a"/><rect x="28" y="30" width="8" height="5" fill="#f6efe3"/><path d="M14 46h36l3 12H11z" fill="#c9783a"/></svg>ふるふるドーム</div><span></span></div>
+  <div class="vsbox" id="vsBox" hidden>
+    <div class="t">友だちのスノードームが届きました</div>
+    <p id="vsMsg">ドラッグしてふってみて。あなたも作って、送りかえす？</p>
+    <div class="cv-wrap" style="width:72%"><canvas id="vsCv"></canvas></div>
+    <button class="big-btn" id="vsGo" style="margin-top:10px">わたしのドームを作る</button>
+  </div>
+  <div class="cv-wrap" id="heroWrap" style="width:86%"><canvas id="heroCv"></canvas></div>
+  <div class="hint" id="heroHint">ドームをドラッグしてふってみて。雪が屋根につもります</div>
+  <h1>ガラスの中に、<br>小さな雪の町をつくる。</h1>
+  <p class="lead">家や木や動物をならべて、空と雪をえらんで、ふる。舞った雪は屋根や木の上にほんとうに積もります。できたドームはリンクにして、友だちの手のひらへ。</p>
+  <button class="big-btn" id="newBtn">ドームをつくる</button>
+  <button class="big-btn ghost" id="contBtn" hidden>つくりかけをつづける</button>
+  <div class="card">
+    <div class="cd"><div><div class="l" id="cdL">2027年まで</div><div class="n" id="cdN">--<small>日</small></div></div><div class="t" id="cdT">--:--:--</div></div>
+    <div style="font-size:13px;color:var(--sub);margin-top:10px;line-height:1.7">年越しまで、毎日ひとつパーツが届きます。箱を長おしして、リボンをほどいてね。</div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="sec" id="homeHistSec" hidden><h3>これまでのドーム</h3><div class="hist" id="histHome"></div></div>
+  <div class="sec"><h3>あそびかた</h3>
+    <div class="steps">
+      <div><b>パーツをならべる。</b>タップで置いて、ドラッグで動かす。上へ動かすと奥、下へ動かすと手前に。</div>
+      <div><b>ふる。</b>ドームをドラッグするか、スマホのセンサーでふる。かたむけると雪もそっちへ流れます。</div>
+      <div><b>送る。</b>リンクにはドームの中身がまるごと入ります。友だちもふれるし、作って送りかえせます。</div>
+    </div>
+  </div>
+  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== つくる ===== -->
+<section id="s-edit" class="scr" hidden>
+  <div class="ed-top">
+    <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand" style="font-size:17px">ドームをつくる</div><button class="done-btn" id="doneBtn">できあがり</button></div>
+    <div class="cv-wrap" style="width:78%"><canvas id="edCv"></canvas></div>
+  </div>
+  <div class="selbar" id="selBar"><span class="nm" id="selHint">パーツをタップで置く・ドラッグで動かす</span></div>
+  <div class="tabs" id="tabs"><button data-t="parts" class="on">パーツ</button><button data-t="sky">空と水</button><button data-t="snow">雪</button><button data-t="base">台座</button></div>
+  <div id="tp-parts"><div class="pal" id="pal"></div><div class="cnt-note" id="pcount"></div></div>
+  <div id="tp-sky" hidden><div class="lbl2">空</div><div class="opts" id="opSky"></div><div class="lbl2">水の色</div><div class="opts" id="opWater"></div></div>
+  <div id="tp-snow" hidden><div class="lbl2">ふるもの</div><div class="opts" id="opSnow"></div><button class="big-btn ghost" id="edShake" style="margin-top:14px">ふってみる</button></div>
+  <div id="tp-base" hidden><div class="lbl2">台座の色</div><div class="opts" id="opBase"></div><div class="lbl2">台座の文字（8文字まで・なしなら年越しまでの日数）</div><input class="txt" id="plateIn" maxlength="8" placeholder="たとえば「ふゆのまち」" autocomplete="off"></div>
+  <div style="height:30px"></div>
+</section>
+
+<!-- ===== できあがり ===== -->
+<section id="s-done" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand" style="font-size:17px">できあがり</div><span style="width:38px"></span></div>
+  <div class="res-title"><div class="s" id="dnNo"></div><h2 id="dnTitle">スノードーム</h2></div>
+  <div class="cv-wrap" style="width:92%"><canvas id="dnCv"></canvas></div>
+  <div class="row-btns"><button class="pri" id="dnShake">ふる</button><button id="dnSensor">センサーでふる</button><button id="dnEdit">なおす</button></div>
+  <div class="meta" id="dnMeta"></div>
+  <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="cmp"><div><div class="cv-wrap"><canvas id="cmpA"></canvas></div><div class="who">あなた</div></div><div><div class="cv-wrap"><canvas id="cmpB"></canvas></div><div class="who">友だち</div></div></div><div class="cmp-say" id="cmpSay"></div></div>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <div class="sec">
+    <h3>アツマルのみんなに見せる</h3>
+    <div class="shbtns">
+      <a class="sh-am" id="amP" href="#" target="_blank" rel="noopener">アツマルの広場に投稿</a>
+      <a class="sh-amf" id="amF" href="#" target="_blank" rel="noopener">アツマルのフレンドに送る</a>
+      <a class="sh-tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>友だちに送る</h3>
+    <div class="shbtns">
+      <button class="sh-sh" id="shNative" style="background:var(--cu);color:#2a1606">友だちにもやってもらう</button>
+      <div class="row2"><a class="sh-x" id="shX" href="#" target="_blank" rel="noopener">Xでシェア</a><a class="sh-line" id="shL" href="#" target="_blank" rel="noopener">LINEで送る</a></div>
+      <button class="sh-cp" id="shCopy">ドームのリンクをコピー</button>
+    </div>
+    <p class="tiny">リンクにはドームの中身が入っています（どこにも保存しません）。ひらいた友だちはドームをふれて、自分のドームを作るとふたつ並べてくらべられます。</p>
+  </div>
+  <div class="sec">
+    <h3>ドームを画像にする</h3>
+    <div class="nm-row"><input id="nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off"></div>
+    <button class="img-btn" id="imgBtn">名前入りの画像を作る</button>
+    <p class="tiny">いまの雪のようすがそのまま画像になります。名前はこの端末の中だけで使います（どこにも送りません）。</p>
+  </div>
+  <div class="sec"><h3>これまでのドーム</h3><div class="hist" id="histRes"></div></div>
+  <button class="big-btn ghost" id="againBtn">新しいドームをつくる</button>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 見るだけ ===== -->
+<section id="s-view" class="scr" hidden>
+  <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand" style="font-size:17px">スノードーム</div><span style="width:38px"></span></div>
+  <div class="res-title"><div class="s" id="vwNo"></div><h2 id="vwTitle">スノードーム</h2></div>
+  <div class="cv-wrap" style="width:92%"><canvas id="vwCv"></canvas></div>
+  <div class="row-btns"><button class="pri" id="vwShake">ふる</button><button id="vwSensor">センサーでふる</button></div>
+  <div class="meta" id="vwMeta"></div>
+  <button class="big-btn" id="vwGo" style="margin-top:16px">わたしもドームを作る</button>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <div class="ftbox"></div>
+</section>
+
+</div>
+
+<div class="modal" id="gModal" hidden>
+  <div class="gbox">
+    <div class="d" id="gDate"></div>
+    <h4 id="gTitle">届きもの</h4>
+    <p id="gMsg">箱を長おしして、リボンをほどいてね</p>
+    <div class="gstage" id="gStage">
+      <svg class="ring" viewBox="0 0 212 212"><circle id="gRing" cx="106" cy="106" r="100" stroke-dasharray="628.3" stroke-dashoffset="628.3"/></svg>
+      <svg class="box" viewBox="0 0 200 200"><g class="body"><rect x="38" y="88" width="124" height="92" rx="8" fill="#c9443a"/><rect x="38" y="88" width="124" height="14" fill="#a8322d"/><rect x="91" y="88" width="18" height="92" fill="#f2c94c"/></g><g class="lid"><rect x="30" y="66" width="140" height="28" rx="7" fill="#d8524a"/><rect x="91" y="66" width="18" height="28" fill="#f7d76a"/><path d="M100 66c-14-26-46-22-36-4 6 9 24 6 36 4zM100 66c14-26 46-22 36-4-6 9-24 6-36 4z" fill="#f2c94c" stroke="#d9a92e" stroke-width="2"/></g></svg>
+      <canvas id="gCv" width="300" height="300"></canvas>
+    </div>
+    <button class="gbtn" id="gOk" hidden>パレットに入れる</button>
+    <button class="gbtn sub" id="gClose">あとで</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var SITE="https://furudome.pages.dev/", PROJECT="furudome", SITE_NAME="ふるふるドーム", ATSU="https://atsumaru-7sn.pages.dev/", TGR="https://tsunagaru-578.pages.dev/", MATOME="https://matome-2f7.pages.dev/";
+var $=function(id){ return document.getElementById(id); };
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove("show"); },2200); }
+function atsuUrl(tag){ return ATSU+"?from="+PROJECT+(tag?"_"+tag:""); }
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ var a=seed>>>0||1; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+/* ===== 日付（日本時間） ===== */
+var NEWYEAR=Date.UTC(2026,11,31,15,0,0); /* 2027-01-01 00:00 JST */
+var GIFT0=Date.UTC(2026,11,12,15,0,0);  /* 2026-12-13 00:00 JST */
+function jstDayIdx(t){ return Math.floor((t-GIFT0)/86400000); }
+function todayIdx(){ return jstDayIdx(Date.now()); }
+function daysLeft(){ var ms=NEWYEAR-Date.now(); return ms<=0?-1:Math.floor(ms/86400000); }
+function jstDateStr(t){ var d=new Date(t+9*3600000); return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2); }
+function giftDateLabel(i){ var d=new Date(GIFT0+9*3600000+i*86400000); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }
+
+/* ===== 描画の道具 ===== */
+function P(x,c,a){ x.fillStyle=c; x.beginPath(); x.moveTo(a[0],a[1]); for(var i=2;i<a.length;i+=2) x.lineTo(a[i],a[i+1]); x.closePath(); x.fill(); }
+function Rc(x,c,a,b,w,h){ x.fillStyle=c; x.fillRect(a,b,w,h); }
+function Ci(x,c,a,b,r){ x.fillStyle=c; x.beginPath(); x.arc(a,b,r,0,Math.PI*2); x.fill(); }
+function El(x,c,a,b,rx,ry,rot){ x.fillStyle=c; x.beginPath(); x.ellipse(a,b,rx,ry,rot||0,0,Math.PI*2); x.fill(); }
+function RR(x,c,a,b,w,h,r){ x.fillStyle=c; x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); x.fill(); }
+function L(x,c,w,a){ x.strokeStyle=c; x.lineWidth=w; x.lineCap="round"; x.lineJoin="round"; x.beginPath(); x.moveTo(a[0],a[1]); for(var i=2;i<a.length;i+=2) x.lineTo(a[i],a[i+1]); x.stroke(); }
+function fir(x,cx,h,c1,c2){ var w=h*.36; Rc(x,"#5b3b28",cx-h*.045,-h*.13,h*.09,h*.13);
+  [[.11,.55,1],[.36,.80,.82],[.6,1,.62]].forEach(function(t){ var b=-h*t[0], tp=-h*t[1], ww=w*t[2]; P(x,c1,[cx-ww,b,cx,tp,cx+ww,b]); P(x,c2,[cx-ww,b,cx,tp,cx-ww*.15,b]); }); }
+function star(x,c,cx,cy,r){ var a=[]; for(var i=0;i<10;i++){ var rr=i%2?r*.45:r, an=-Math.PI/2+i*Math.PI/5; a.push(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr); } P(x,c,a); }
+function flame(x,cx,by,h,c){ x.fillStyle=c; x.beginPath(); x.moveTo(cx,by-h); x.bezierCurveTo(cx+h*.45,by-h*.45,cx+h*.38,by,cx,by); x.bezierCurveTo(cx-h*.38,by,cx-h*.45,by-h*.45,cx,by-h); x.fill(); }
+function win(x,a,b,w,h){ RR(x,"#ffd77a",a,b,w,h,Math.min(w,h)*.12); x.fillStyle="rgba(140,90,40,.55)"; x.fillRect(a+w/2-w*.05,b,w*.1,h); x.fillRect(a,b+h/2-h*.06,w,h*.12); }
+
+/* パーツ：w=横の半分, h=高さ（単位はパーツの高さ） g=夜に光る場所 */
+var PARTS=[
+ {n:"赤い屋根の家",w:.52,h:.96,g:[[.17,-.31,.32],[0,-.66,.18]],d:function(x){ Rc(x,"#7a3a33",.2,-.88,.1,.24); Rc(x,"#efe3cf",-.4,-.56,.8,.56); Rc(x,"#dccbb1",.18,-.56,.22,.56); P(x,"#b4443a",[-.53,-.5,0,-.96,.53,-.5]); P(x,"#93352d",[0,-.96,.53,-.5,.36,-.5]); Rc(x,"rgba(0,0,0,.14)",-.4,-.5,.8,.05); RR(x,"#6b4630",-.3,-.33,.18,.33,.03); Ci(x,"#e6c36a",-.15,-.17,.015); win(x,.06,-.4,.22,.17); Ci(x,"#ffd77a",0,-.66,.07); }},
+ {n:"丸太の小屋",w:.58,h:.8,g:[[-.2,-.26,.3]],d:function(x){ Rc(x,"#8b5a3c",-.45,-.48,.9,.48); for(var y=-.44;y<0;y+=.08){ L(x,"#6e4630",.012,[-.45,y,.45,y]); Ci(x,"#b07a52",-.45,y+.04,.035); Ci(x,"#b07a52",.45,y+.04,.035); } P(x,"#2e4a42",[-.58,-.44,-.2,-.8,.2,-.8,.58,-.44]); P(x,"#24392f",[.2,-.8,.58,-.44,.3,-.44]); win(x,-.3,-.34,.2,.16); RR(x,"#4a2f20",.08,-.36,.2,.36,.02); }},
+ {n:"時計塔",w:.26,h:1.55,g:[[0,-.53,.2],[0,-.92,.2]],d:function(x){ Rc(x,"#d9cfbd",-.17,-1.15,.34,1.15); Rc(x,"#c4b8a2",.06,-1.15,.11,1.15); Rc(x,"#a99c86",-.21,-.16,.42,.16); P(x,"#355a7c",[-.24,-1.13,0,-1.55,.24,-1.13]); P(x,"#294660",[0,-1.55,.24,-1.13,.08,-1.13]); Ci(x,"#fdf9ee",0,-.92,.12); x.strokeStyle="#6b5b45"; x.lineWidth=.02; x.beginPath(); x.arc(0,-.92,.12,0,7); x.stroke(); L(x,"#3a3128",.02,[0,-.92,0,-1.0]); L(x,"#3a3128",.02,[0,-.92,.06,-.9]); RR(x,"#ffd77a",-.06,-.62,.12,.18,.05); RR(x,"#5a4130",-.08,-.3,.16,.3,.06); }},
+ {n:"灯台",w:.24,h:1.45,g:[[0,-1.19,.45]],d:function(x){ function hw(y){ return .2-.07*(-y/1.05); } P(x,"#f4f1ea",[-.2,0,-.13,-1.05,.13,-1.05,.2,0]); [[-.25,-.45],[-.65,-.85]].forEach(function(b){ P(x,"#c03b35",[-hw(b[0]),b[0],-hw(b[1]),b[1],hw(b[1]),b[1],hw(b[0]),b[0]]); }); P(x,"rgba(0,0,0,.08)",[.05,0,.04,-1.05,.13,-1.05,.2,0]); Rc(x,"#2d3440",-.19,-1.1,.38,.05); Rc(x,"#ffe48a",-.1,-1.28,.2,.18); L(x,"#2d3440",.015,[-.03,-1.28,-.03,-1.1]); L(x,"#2d3440",.015,[.03,-1.28,.03,-1.1]); P(x,"#b33b35",[-.14,-1.27,0,-1.45,.14,-1.27]); RR(x,"#4a3a30",-.05,-.18,.1,.18,.04); }},
+ {n:"かまくら",w:.5,h:.55,g:[[0,-.12,.38]],d:function(x){ var g=x.createLinearGradient(-.5,0,.5,0); g.addColorStop(0,"#ffffff"); g.addColorStop(1,"#cdd7e8"); x.fillStyle=g; x.beginPath(); x.ellipse(0,0,.5,.55,0,Math.PI,Math.PI*2); x.fill(); x.fillStyle="#2b2a3a"; x.beginPath(); x.ellipse(-.02,0,.18,.28,0,Math.PI,Math.PI*2); x.fill(); x.fillStyle="rgba(255,170,80,.75)"; x.beginPath(); x.ellipse(-.02,0,.12,.18,0,Math.PI,Math.PI*2); x.fill(); }},
+ {n:"もみの木",w:.4,h:1.15,d:function(x){ fir(x,0,1.15,"#2c5a47","#3a7058"); }},
+ {n:"まるい木",w:.4,h:.95,d:function(x){ Rc(x,"#6b4a33",-.05,-.45,.1,.45); Ci(x,"#3f6e57",-.18,-.5,.2); Ci(x,"#3f6e57",.18,-.52,.2); Ci(x,"#3f6e57",0,-.66,.28); Ci(x,"#4f8569",-.08,-.72,.15); Ci(x,"#4f8569",-.2,-.54,.1); }},
+ {n:"白樺",w:.3,h:1.2,d:function(x){ L(x,"#7a6a5a",.018,[-.08,-.7,-.26,-.95]); L(x,"#7a6a5a",.015,[-.08,-.5,.08,-.75]); L(x,"#7a6a5a",.018,[.09,-.6,.25,-.82]); L(x,"#7a6a5a",.012,[-.18,-.82,-.2,-1.0]); Rc(x,"#f1eee6",-.12,-1.15,.075,1.15); Rc(x,"#f1eee6",.06,-.9,.06,.9); [[-.12,-.9,.05],[-.1,-.55,.04],[-.12,-.3,.06],[.06,-.7,.04],[.08,-.4,.03],[.06,-.2,.05]].forEach(function(m){ Rc(x,"#2b2b2b",m[0],m[1],m[2],.022); }); }},
+ {n:"小さな松",w:.4,h:.7,d:function(x){ fir(x,.2,.5,"#24513f","#2f6550"); fir(x,-.15,.7,"#24513f","#2f6550"); }},
+ {n:"雪だるま",w:.28,h:.88,d:function(x){ Ci(x,"#fbfcff",0,-.24,.25); El(x,"#dfe6f2",.08,-.2,.15,.18); Ci(x,"#fbfcff",-.02,-.26,.21); Ci(x,"#fbfcff",0,-.6,.17); El(x,"#e3e9f4",.07,-.58,.09,.12); Ci(x,"#fbfcff",-.02,-.61,.14); Ci(x,"#222",-.06,-.64,.02); Ci(x,"#222",.05,-.64,.02); P(x,"#ee8a2a",[0,-.6,.13,-.575,0,-.555]); RR(x,"#c8433c",-.17,-.47,.34,.07,.03); Rc(x,"#a8322d",.06,-.46,.07,.18); Ci(x,"#333",0,-.3,.018); Ci(x,"#333",0,-.2,.018); Rc(x,"#2a2d3a",-.17,-.77,.34,.035); Rc(x,"#2a2d3a",-.11,-.88,.22,.12); }},
+ {n:"きつね",w:.32,h:.68,d:function(x){ El(x,"#d9772f",.2,-.09,.18,.07,-.35); El(x,"#fbf2e6",.34,-.16,.05,.04,-.35); El(x,"#e0843a",0,-.22,.15,.22); El(x,"#fbf2e6",-.04,-.22,.07,.14); P(x,"#c9662a",[-.11,-.53,-.08,-.68,-.02,-.56]); P(x,"#c9662a",[.02,-.56,.07,-.68,.09,-.52]); Ci(x,"#e0843a",-.02,-.48,.11); P(x,"#e0843a",[-.06,-.5,-.21,-.44,-.06,-.4]); P(x,"#fbf2e6",[-.08,-.45,-.21,-.44,-.08,-.4]); Ci(x,"#222",-.21,-.44,.017); Ci(x,"#222",-.07,-.51,.016); }},
+ {n:"しか",w:.42,h:1.0,d:function(x){ [[-.16,-.38],[-.08,-.36],[.16,-.36],[.24,-.38]].forEach(function(l){ Rc(x,"#7a5232",l[0],l[1],.045,-l[1]); }); El(x,"#9a6a42",.05,-.44,.28,.13); P(x,"#9a6a42",[-.18,-.48,-.08,-.5,-.22,-.74,-.3,-.7]); El(x,"#9a6a42",-.32,-.74,.1,.06,-.2); El(x,"#7a5232",-.25,-.81,.05,.02,-.6); Ci(x,"#222",-.41,-.72,.016); El(x,"#fbf2e6",.32,-.48,.04,.03); [[-.0,-.45],[.12,-.5],[.2,-.42]].forEach(function(s){ Ci(x,"#f2e3cc",s[0],s[1],.02); }); L(x,"#e8dcc4",.025,[-.3,-.8,-.26,-.98,-.18,-1.0]); L(x,"#e8dcc4",.02,[-.27,-.92,-.36,-.98]); L(x,"#e8dcc4",.025,[-.34,-.79,-.42,-.95,-.5,-.96]); }},
+ {n:"うさぎ",w:.24,h:.56,d:function(x){ El(x,"#f7f7f5",0,-.14,.17,.14); El(x,"#e6e6ea",.06,-.1,.1,.08); Ci(x,"#f7f7f5",.17,-.16,.04); El(x,"#f7f7f5",-.15,-.44,.035,.12,-.15); El(x,"#f7f7f5",-.07,-.44,.035,.12,.18); El(x,"#f3c6cf",-.15,-.44,.015,.08,-.15); El(x,"#f3c6cf",-.07,-.44,.015,.08,.18); Ci(x,"#f7f7f5",-.12,-.28,.1); Ci(x,"#c0303a",-.16,-.3,.017); }},
+ {n:"ペンギン",w:.2,h:.62,d:function(x){ El(x,"#f29a2a",-.06,-.01,.06,.025); El(x,"#f29a2a",.06,-.01,.06,.025); El(x,"#23283a",0,-.3,.16,.3); El(x,"#f4f4f2",0,-.25,.11,.22); El(x,"#f4f4f2",0,-.47,.08,.06); Ci(x,"#222",-.035,-.48,.016); Ci(x,"#222",.035,-.48,.016); P(x,"#f29a2a",[-.03,-.44,.03,-.44,0,-.4]); El(x,"#1a1e2c",-.15,-.28,.04,.14,.2); El(x,"#1a1e2c",.15,-.28,.04,.14,-.2); }},
+ {n:"しろくま",w:.46,h:.5,d:function(x){ [[-.22],[-.08],[.1],[.22]].forEach(function(l){ RR(x,"#e8e2d4",l[0],-.16,.09,.16,.03); }); El(x,"#f3efe4",0,-.26,.34,.17); El(x,"#ddd6c6",.08,-.18,.22,.08); Ci(x,"#f3efe4",-.34,-.3,.12); Ci(x,"#f3efe4",-.32,-.41,.04); El(x,"#f3efe4",-.45,-.27,.07,.05); Ci(x,"#222",-.51,-.28,.02); Ci(x,"#222",-.37,-.33,.015); }},
+ {n:"ねこ",w:.24,h:.56,d:function(x){ L(x,"#6c6f7a",.045,[.1,-.04,.24,-.06,.26,-.2]); El(x,"#6c6f7a",0,-.18,.14,.18); El(x,"#8a8d97",-.03,-.18,.06,.12); P(x,"#6c6f7a",[-.1,-.45,-.09,-.56,-.03,-.5]); P(x,"#6c6f7a",[.03,-.5,.09,-.56,.1,-.45]); Ci(x,"#6c6f7a",0,-.42,.1); Ci(x,"#d9e86a",-.04,-.43,.018); Ci(x,"#d9e86a",.04,-.43,.018); }},
+ {n:"街灯",w:.14,h:1.12,g:[[0,-1.0,.5]],d:function(x){ Rc(x,"#2d3340",-.02,-.95,.04,.95); Rc(x,"#2d3340",-.07,-.08,.14,.08); RR(x,"#ffe39a",-.07,-1.06,.14,.14,.02); L(x,"#2d3340",.015,[-.07,-.99,.07,-.99]); P(x,"#2d3340",[-.1,-1.06,0,-1.12,.1,-1.06]); Rc(x,"#2d3340",-.08,-.93,.16,.02); }},
+ {n:"ベンチ",w:.4,h:.4,d:function(x){ Rc(x,"#2d3340",-.32,-.2,.04,.2); Rc(x,"#2d3340",.28,-.2,.04,.2); Rc(x,"#2d3340",-.32,-.4,.03,.2); Rc(x,"#2d3340",.29,-.4,.03,.2); Rc(x,"#9a6a42",-.38,-.22,.76,.05); Rc(x,"#9a6a42",-.38,-.38,.76,.05); Rc(x,"#9a6a42",-.38,-.3,.76,.05); }},
+ {n:"そり",w:.4,h:.3,d:function(x){ L(x,"#c9a25a",.03,[-.36,-.02,.3,-.02,.38,-.08,.36,-.14]); L(x,"#c9a25a",.02,[-.2,-.02,-.2,-.12]); L(x,"#c9a25a",.02,[.16,-.02,.16,-.12]); RR(x,"#c03a34",-.32,-.26,.62,.14,.03); Rc(x,"#a02e29",-.32,-.18,.62,.03); }},
+ {n:"ポスト",w:.16,h:.66,d:function(x){ Rc(x,"#2d3340",-.16,-.05,.32,.05); Rc(x,"#c8372f",-.14,-.52,.28,.47); El(x,"#c8372f",0,-.52,.14,.1); El(x,"#a92b25",0,-.6,.1,.03); Rc(x,"#3a1b18",-.08,-.43,.16,.025); Rc(x,"rgba(255,255,255,.18)",-.1,-.52,.04,.4); Rc(x,"#fff",-.06,-.3,.12,.08); }},
+ {n:"風車",w:.46,h:1.25,d:function(x){ P(x,"#e9dcc4",[-.16,0,-.1,-.75,.1,-.75,.16,0]); P(x,"#d6c6aa",[.04,0,.04,-.75,.1,-.75,.16,0]); P(x,"#7a4a33",[-.13,-.74,0,-.9,.13,-.74]); RR(x,"#5a3d2b",-.05,-.2,.1,.2,.04); for(var k=0;k<4;k++){ x.save(); x.translate(0,-.8); x.rotate(.35+k*Math.PI/2); RR(x,"#f6f1e6",.03,-.05,.42,.1,.01); L(x,"#9a8a70",.008,[.03,0,.45,0]); x.restore(); } Ci(x,"#5a3d2b",0,-.8,.035); }},
+ {n:"観覧車",w:.58,h:1.25,g:[[-.3,-.85,.12],[.32,-.6,.12]],d:function(x){ var cy=-.68,r=.52,cols=["#e05a4a","#f0b429","#3a8fd0","#5bbf8a","#e07aa8","#f08a3a","#7a6ad0","#40b0b0"]; L(x,"#7d8796",.035,[-.32,0,0,cy,.32,0]); x.strokeStyle="#d9dee6"; x.lineWidth=.03; x.beginPath(); x.arc(0,cy,r,0,7); x.stroke(); for(var k=0;k<8;k++){ var a=k*Math.PI/4+.2; L(x,"rgba(217,222,230,.8)",.01,[0,cy,Math.cos(a)*r,cy+Math.sin(a)*r]); RR(x,cols[k],Math.cos(a)*r-.05,cy+Math.sin(a)*r,.1,.09,.025); } Ci(x,"#7d8796",0,cy,.04); }},
+ /* ---- 毎日の届きもの（12/13〜1/1） ---- */
+ {n:"ランタン",w:.22,h:.9,g:[[.16,-.66,.36]],d:function(x){ Rc(x,"#5a3d2b",-.03,-.88,.05,.88); Rc(x,"#5a3d2b",-.03,-.88,.22,.03); L(x,"#2d3340",.01,[.16,-.85,.16,-.76]); RR(x,"#2d3340",.1,-.77,.12,.03,.01); RR(x,"#ffd27a",.11,-.74,.1,.14,.02); L(x,"#2d3340",.012,[.16,-.74,.16,-.6]); RR(x,"#2d3340",.1,-.61,.12,.025,.01); }},
+ {n:"ゆきうさぎ",w:.25,h:.34,d:function(x){ El(x,"#fbfcff",0,-.11,.23,.11); El(x,"#e2e8f2",.06,-.07,.15,.05); El(x,"#3f8a4a",-.07,-.26,.04,.1,-.45); El(x,"#3f8a4a",.03,-.27,.04,.1,.3); L(x,"rgba(255,255,255,.5)",.008,[-.07,-.18,-.11,-.33]); Ci(x,"#d8333a",-.13,-.14,.022); Ci(x,"#d8333a",-.04,-.15,.022); }},
+ {n:"ふくろう",w:.2,h:.66,d:function(x){ Rc(x,"#7a5236",-.14,-.25,.28,.25); El(x,"#b8895a",0,-.25,.14,.04); El(x,"#8a6a4a",0,-.42,.12,.16); El(x,"#a3845f",0,-.38,.07,.1); P(x,"#8a6a4a",[-.11,-.5,-.1,-.64,-.04,-.54]); P(x,"#8a6a4a",[.04,-.54,.1,-.64,.11,-.5]); Ci(x,"#f5e6c0",-.05,-.48,.045); Ci(x,"#f5e6c0",.05,-.48,.045); Ci(x,"#2a1d10",-.05,-.48,.022); Ci(x,"#2a1d10",.05,-.48,.022); P(x,"#e0a33a",[-.02,-.45,.02,-.45,0,-.4]); }},
+ {n:"汽車",w:.46,h:.6,g:[[.2,-.36,.2],[-.42,-.24,.18]],d:function(x){ Rc(x,"#2d3440",-.32,-.52,.08,.18); Rc(x,"#1e2430",-.34,-.56,.12,.04); RR(x,"#2a3f5c",-.4,-.34,.52,.22,.04); RR(x,"#b83a33",.08,-.5,.28,.4,.03); Rc(x,"#8f2c27",.05,-.54,.34,.05); RR(x,"#ffd77a",.14,-.43,.14,.12,.02); Rc(x,"#c9a25a",-.4,-.26,.52,.02); Ci(x,"#ffe48a",-.41,-.24,.035); [[-.26,.08],[-.04,.08],[.22,.1]].forEach(function(w){ Ci(x,"#1e2430",w[0],-w[1],w[1]); Ci(x,"#6a7383",w[0],-w[1],w[1]*.4); }); }},
+ {n:"雪のアーチ",w:.46,h:.72,d:function(x){ for(var k=0;k<=8;k++){ var a=Math.PI+k*Math.PI/8; x.save(); x.translate(Math.cos(a)*.36,-.3+Math.sin(a)*.36); x.rotate(a+Math.PI/2); RR(x,"#e4eef9",-.07,-.06,.14,.12,.02); x.strokeStyle="#b8cbe3"; x.lineWidth=.01; x.strokeRect(-.07,-.06,.14,.12); x.restore(); } RR(x,"#e4eef9",-.43,-.3,.14,.3,.02); RR(x,"#e4eef9",.29,-.3,.14,.3,.02); RR(x,"#d0deef",.29,-.3,.05,.3,.0); }},
+ {n:"星のポール",w:.16,h:1.18,g:[[0,-1.03,.4]],d:function(x){ Rc(x,"#f4f1ea",-.025,-.95,.05,.95); for(var y=-.9;y<0;y+=.12) P(x,"#c0392b",[-.025,y,.025,y-.05,.025,y-.01,-.025,y+.04]); star(x,"#f5c84a",0,-1.03,.14); star(x,"#ffe38a",0,-1.03,.07); }},
+ {n:"たき火",w:.3,h:.48,g:[[0,-.18,.6]],d:function(x){ Ci(x,"#8a9099",-.24,-.03,.05); Ci(x,"#8a9099",.24,-.03,.05); Ci(x,"#7a8089",-.12,-.03,.045); Ci(x,"#7a8089",.12,-.03,.045); x.save(); x.rotate(.25); RR(x,"#6b4630",-.25,-.08,.5,.06,.03); x.restore(); x.save(); x.rotate(-.25); RR(x,"#7a5236",-.25,-.06,.5,.06,.03); x.restore(); flame(x,0,-.06,.42,"#ff7a2a"); flame(x,-.08,-.06,.28,"#ff9a3a"); flame(x,.08,-.06,.3,"#ff9a3a"); flame(x,0,-.06,.24,"#ffd35a"); }},
+ {n:"ゆずのおけ",w:.3,h:.42,d:function(x){ P(x,"#b98a55",[-.28,-.3,.28,-.3,.22,0,-.22,0]); Rc(x,"#6b5a40",-.27,-.24,.54,.03); Rc(x,"#6b5a40",-.24,-.08,.48,.03); El(x,"#bfe2e8",0,-.3,.28,.05); [[-.15,-.33],[.0,-.35],[.14,-.33],[-.06,-.38],[.08,-.39]].forEach(function(y){ Ci(x,"#f2c331",y[0],y[1],.06); Ci(x,"#ffe38a",y[0]-.02,y[1]-.02,.018); }); }},
+ {n:"かざりの木",w:.42,h:1.3,g:[[0,-1.25,.3],[-.15,-.4,.12],[.14,-.7,.12]],d:function(x){ fir(x,0,1.2,"#215242","#2c6a54"); var c=["#e05a4a","#f0c040","#4aa0e0","#f08ad0","#ffffff"]; [[-.2,-.22],[.18,-.25],[-.05,-.45],[.14,-.55],[-.15,-.62],[.04,-.78],[-.08,-.9],[.08,-1.0],[-.28,-.18],[.26,-.2]].forEach(function(o,i){ Ci(x,c[i%5],o[0],o[1],.035); }); star(x,"#f5c84a",0,-1.24,.1); }},
+ {n:"こおった池",w:.55,h:.14,d:function(x){ El(x,"#e8f2fa",0,-.05,.56,.1); El(x,"#a9d4ea",0,-.05,.5,.075); L(x,"rgba(255,255,255,.8)",.012,[-.3,-.07,-.12,-.05]); L(x,"rgba(255,255,255,.6)",.01,[.1,-.03,.28,-.06]); }},
+ {n:"プレゼントの山",w:.4,h:.52,d:function(x){ function bx(a,b,w,h,c,r){ RR(x,c,a,b,w,h,.02); Rc(x,r,a+w/2-.02,b,.04,h); Rc(x,r,a,b+h*.35,w,.035); El(x,r,a+w/2-.04,b-.02,.045,.025,.4); El(x,r,a+w/2+.04,b-.02,.045,.025,-.4); } bx(-.36,-.26,.3,.26,"#c9443a","#f2c94c"); bx(-.04,-.22,.3,.22,"#2f7a5a","#f6efe3"); bx(-.2,-.47,.22,.21,"#3a6ac0","#f0a0c0"); }},
+ {n:"キャンドル",w:.3,h:.58,g:[[-.18,-.36,.22],[0,-.53,.22],[.18,-.3,.2]],d:function(x){ [[-.18,.3],[0,.45],[.18,.24]].forEach(function(c){ RR(x,"#f4ecd8",c[0]-.06,-c[1],.12,c[1],.02); Rc(x,"#e3d8bf",c[0]+.02,-c[1],.04,c[1]); L(x,"#333",.01,[c[0],-c[1],c[0],-c[1]-.03]); flame(x,c[0],-c[1]-.02,.1,"#ffc84a"); flame(x,c[0],-c[1]-.02,.05,"#fff3c0"); }); RR(x,"#c9a24a",-.3,-.03,.6,.03,.01); }},
+ {n:"ベルのアーチ",w:.36,h:1.0,d:function(x){ Rc(x,"#5a3d2b",-.32,-.95,.06,.95); Rc(x,"#5a3d2b",.26,-.95,.06,.95); Rc(x,"#6b4a33",-.36,-.98,.72,.06); L(x,"#c0392b",.015,[0,-.92,0,-.82]); x.fillStyle="#e2b24a"; x.beginPath(); x.moveTo(-.04,-.82); x.quadraticCurveTo(-.06,-.66,-.14,-.58); x.lineTo(.14,-.58); x.quadraticCurveTo(.06,-.66,.04,-.82); x.closePath(); x.fill(); Ci(x,"#b98a2a",0,-.56,.03); El(x,"#c0392b",-.07,-.86,.06,.03,.4); El(x,"#c0392b",.07,-.86,.06,.03,-.4); El(x,"#2f6a4a",-.3,-1.0,.06,.03,.3); El(x,"#2f6a4a",.3,-1.0,.06,.03,-.3); Ci(x,"#c0392b",-.27,-1.0,.02); Ci(x,"#c0392b",.27,-1.0,.02); }},
+ {n:"こたつ",w:.5,h:.46,d:function(x){ P(x,"#c6463e",[-.5,0,-.42,-.32,.42,-.32,.5,0]); for(var i=0;i<6;i++) for(var j=0;j<2;j++) Ci(x,"#e8b04a",-.36+i*.145+j*.07,-.22+j*.12,.022); Rc(x,"#a36d42",-.47,-.38,.94,.06); Rc(x,"#8a5a35",-.47,-.33,.94,.015); Ci(x,"#f39a2a",.15,-.43,.05); Ci(x,"#f39a2a",.26,-.42,.045); Ci(x,"#f39a2a",.2,-.5,.045); El(x,"#3f8a4a",.2,-.55,.02,.01); }},
+ {n:"みかんのかご",w:.3,h:.4,d:function(x){ [[-.14,-.2],[.0,-.22],[.14,-.2],[-.07,-.3],[.08,-.31],[0,-.38]].forEach(function(o){ Ci(x,"#f39a2a",o[0],o[1],.075); Ci(x,"#ffbf5a",o[0]-.025,o[1]-.025,.02); }); El(x,"#3f8a4a",.03,-.45,.04,.015,-.3); P(x,"#b98450",[-.28,-.17,.28,-.17,.22,0,-.22,0]); for(var i=-.2;i<.22;i+=.08) L(x,"#8a5f35",.01,[i,-.17,i*.8,0]); }},
+ {n:"鏡もち",w:.26,h:.56,d:function(x){ Rc(x,"#d8b46a",-.24,-.12,.48,.12); Rc(x,"#b8944a",-.2,-.04,.4,.04); P(x,"#ffffff",[-.24,-.12,0,-.22,.24,-.12]); El(x,"#fbf8ef",0,-.2,.2,.085); El(x,"#ece6d4",0,-.17,.2,.04); El(x,"#fbf8ef",0,-.31,.15,.075); Ci(x,"#f08a2a",0,-.43,.07); El(x,"#3f8a4a",.05,-.5,.05,.018,-.3); }},
+ {n:"だるま",w:.22,h:.5,d:function(x){ El(x,"#c9302c",0,-.24,.22,.24); El(x,"#fbf3e6",0,-.31,.12,.1); Ci(x,"#222",-.05,-.32,.028); x.strokeStyle="#222"; x.lineWidth=.012; x.beginPath(); x.arc(.05,-.32,.028,0,7); x.stroke(); L(x,"#222",.012,[-.08,-.38,-.02,-.37]); L(x,"#222",.012,[.02,-.37,.08,-.38]); x.strokeStyle="#f2c94c"; x.lineWidth=.02; x.beginPath(); x.arc(0,-.12,.1,.3,Math.PI-.3); x.stroke(); }},
+ {n:"門松",w:.3,h:1.0,d:function(x){ [[-.08,1.0],[.06,.85],[-.18,.75]].forEach(function(b){ Rc(x,"#5b8c4a",b[0],-b[1]+.08,.11,b[1]-.08); P(x,"#7bb05a",[b[0],-b[1]+.08,b[0]+.11,-b[1]+.16,b[0]+.11,-b[1]+.1,b[0],-b[1]+.02]); L(x,"#47703a",.008,[b[0]+.01,-b[1]*.5,b[0]+.1,-b[1]*.5]); }); Ci(x,"#2f6a4a",-.2,-.3,.09); Ci(x,"#2f6a4a",.18,-.32,.08); P(x,"#c9a46a",[-.26,0,-.24,-.28,.24,-.28,.26,0]); L(x,"#8a6a3a",.015,[-.25,-.09,.25,-.09]); L(x,"#8a6a3a",.015,[-.25,-.19,.25,-.19]); }},
+ {n:"除夜の鐘",w:.5,h:1.06,d:function(x){ Rc(x,"#9aa0a8",-.42,-.08,.84,.08); Rc(x,"#6b3f2a",-.36,-.82,.06,.74); Rc(x,"#6b3f2a",.3,-.82,.06,.74); x.fillStyle="#3c3f47"; x.beginPath(); x.moveTo(-.52,-.78); x.quadraticCurveTo(-.36,-.82,-.32,-1.02); x.lineTo(.32,-1.02); x.quadraticCurveTo(.36,-.82,.52,-.78); x.closePath(); x.fill(); Rc(x,"#55301f",-.38,-.84,.76,.04); L(x,"#55301f",.02,[0,-.82,0,-.74]); x.fillStyle="#7a6a4a"; x.beginPath(); x.moveTo(-.1,-.74); x.quadraticCurveTo(-.15,-.74,-.15,-.6); x.lineTo(-.17,-.36); x.lineTo(.17,-.36); x.lineTo(.15,-.6); x.quadraticCurveTo(.15,-.74,.1,-.74); x.closePath(); x.fill(); for(var i=0;i<3;i++) for(var j=0;j<3;j++) Ci(x,"#94845e",-.07+i*.07,-.66+j*.05,.012); L(x,"#c9a24a",.012,[-.17,-.42,.17,-.42]); RR(x,"#b98a55",.2,-.56,.26,.05,.02); }},
+ {n:"ひつじ",w:.36,h:.52,d:function(x){ [[-.16],[-.06],[.08],[.18]].forEach(function(l){ Rc(x,"#3a3a44",l[0],-.16,.04,.16); }); [[-.18,-.3,.1],[-.06,-.36,.11],[.08,-.36,.11],[.19,-.3,.1],[-.12,-.22,.1],[.02,-.22,.11],[.15,-.21,.1],[0,-.3,.12]].forEach(function(c){ Ci(x,"#f7f2e6",c[0],c[1],c[2]); }); Ci(x,"#e8e0cc",.14,-.24,.06); El(x,"#3a3a44",-.29,-.32,.08,.09); El(x,"#3a3a44",-.33,-.38,.05,.02,.5); El(x,"#3a3a44",-.22,-.39,.05,.02,-.5); Ci(x,"#f7f2e6",-.25,-.42,.05); Ci(x,"#fff",-.31,-.33,.012); }}
+];
+var NBASE=22, NGIFT=20;
+
+/* ===== 空・水・雪・台座 ===== */
+var SKY=[
+ {n:"夜",c:["#0b1838","#24386b"],tint:"rgba(20,32,80,.28)",glow:1,ground:["#dfe7f5","#b9c7e0"],stars:1,moon:1},
+ {n:"夕やけ",c:["#3a2a5e","#c9637a","#f3a86b"],tint:"rgba(90,30,70,.22)",glow:.75,ground:["#f6e7ea","#d9c3cf"],stars:.3},
+ {n:"朝",c:["#8fb7e8","#f6d2d8"],tint:"rgba(255,170,160,.07)",glow:.2,ground:["#fbf8fa","#e4dfe8"]},
+ {n:"昼",c:["#5ea9e6","#cfe8f7"],tint:null,glow:0,ground:["#ffffff","#e3ebf4"]},
+ {n:"オーロラ",c:["#050f1c","#123049"],tint:"rgba(8,28,48,.30)",glow:1,ground:["#d9e8ef","#aac2cf"],stars:1,aurora:1}
+];
+var WATER=[{n:"とうめい",c:null,sw:"#dfeef2"},{n:"青",c:"rgba(70,140,220,.12)",sw:"#6aa6e6"},{n:"金",c:"rgba(230,180,80,.13)",sw:"#e8c060"},{n:"ばら",c:"rgba(235,120,150,.12)",sw:"#ec8aa6"},{n:"みどり",c:"rgba(80,190,150,.11)",sw:"#6ccaa4"}];
+var SNOW=[
+ {n:"ゆき",col:"#ffffff",acc:"#f7f9fd",sink:.085,sz:[.008,.016]},
+ {n:"結晶",col:"#eaf4ff",acc:"#eaf2ff",sink:.075,sz:[.012,.02]},
+ {n:"金のラメ",col:"#ffd970",acc:"#f0d48a",sink:.12,sz:[.007,.013]},
+ {n:"花びら",col:"#ffc4d2",acc:"#f8d3dc",sink:.06,sz:[.011,.018]},
+ {n:"星くず",col:"#fff3b0",acc:"#fbf0c4",sink:.09,sz:[.01,.017]}
+];
+var BASE=[
+ {n:"木",c:"#8a5a3a",d:"#6b432a",p:"#ecdcb8",t:"#4a3020"},
+ {n:"赤",c:"#a8322d",d:"#7f2420",p:"#f3e3c3",t:"#7a2a1a"},
+ {n:"こん",c:"#24345a",d:"#18233f",p:"#d9c38a",t:"#1c2540"},
+ {n:"しろ",c:"#ece8df",d:"#c9c1b2",p:"#ffffff",t:"#5a5a5a"},
+ {n:"金",c:"#c9a24a",d:"#9c7a2e",p:"#fbf3dc",t:"#6a4f1a"}
+];
+var SZ=[.6,.72,.84,.96,1.08,1.2,1.32,1.44,1.56], MAXP=14;
+
+/* ===== シーンの符号（URLに入れる） ===== */
+function b36(n,len){ var s=n.toString(36); while(s.length<len) s="0"+s; return s; }
+function encode(sc){ var s="a"+sc.sky.toString(36)+sc.water.toString(36)+sc.snow.toString(36)+sc.base.toString(36);
+  sc.parts.forEach(function(p){ s+=b36(p.id,2)+b36(Math.round((p.x+1)/2*1295),2)+Math.round(p.d*35).toString(36)+(p.s+(p.f?9:0)).toString(36); }); return s; }
+function decode(s){ if(!s||typeof s!=="string"||s.length>5+MAXP*6||!/^a[0-9a-z]+$/.test(s)||(s.length-5)%6) return null;
+  var v=function(c){ return parseInt(c,36); }, sc={sky:v(s[1]),water:v(s[2]),snow:v(s[3]),base:v(s[4]),parts:[],n:""};
+  if(sc.sky>=SKY.length||sc.water>=WATER.length||sc.snow>=SNOW.length||sc.base>=BASE.length) return null;
+  for(var i=5;i<s.length;i+=6){ var id=v(s.substr(i,2)), xx=v(s.substr(i+2,2)), d=v(s[i+4]), sf=v(s[i+5]); if(id>=PARTS.length||xx>1295||sf>17) return null; sc.parts.push({id:id,x:xx/1295*2-1,d:d/35,s:sf%9,f:sf>=9}); }
+  return sc; }
+function cleanName(s){ return String(s||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,8); }
+function sceneUrl(sc,key){ return SITE+"?"+(key||"vs")+"="+encode(sc)+(sc.n?"&n="+encodeURIComponent(sc.n):""); }
+function domeNo(sc){ return ("000"+(hash(encode(sc))%9000+1000)).slice(-4); }
+function partsLine(sc){ var names=[]; sc.parts.forEach(function(p){ var n=PARTS[p.id].n; if(names.indexOf(n)<0) names.push(n); }); return names; }
+
+/* ===== パーツの位置 ===== */
+function place(p){ var by=.33+.33*p.d, u=.40*SZ[p.s]*(.7+.45*p.d); return {bx:p.x,by:by,u:u}; }
+function sortedParts(sc){ return sc.parts.map(function(p,i){ return {p:p,i:i}; }).sort(function(a,b){ return a.p.d-b.p.d||a.i-b.i; }); }
+function clampPart(p){ var pl=place(p), w=PARTS[p.id].w*pl.u, lim=Math.sqrt(Math.max(0,.93*.93-pl.by*pl.by))-w*.5; lim=Math.max(.05,Math.min(.9,lim)); p.x=Math.max(-lim,Math.min(lim,p.x)); p.d=Math.max(0,Math.min(1,p.d)); }
+
+/* ===== キャッシュをつくる ===== */
+function mk(w,h){ var c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
+function buildBack(sc,Rp){ var c=mk(2*Rp,2*Rp), x=c.getContext("2d"), S=SKY[sc.sky]; x.setTransform(Rp,0,0,Rp,Rp,Rp);
+  var g=x.createLinearGradient(0,-1,0,.6); S.c.forEach(function(col,i){ g.addColorStop(i/(S.c.length-1),col); }); x.fillStyle=g; x.fillRect(-1,-1,2,2);
+  var R=rng(7+sc.sky);
+  if(S.aurora){ for(var k=0;k<3;k++){ var gg=x.createLinearGradient(0,-.9,0,.1); gg.addColorStop(0,"rgba(120,255,190,0)"); gg.addColorStop(.5,k==1?"rgba(170,120,255,.28)":"rgba(110,255,180,.32)"); gg.addColorStop(1,"rgba(110,255,180,0)"); x.fillStyle=gg; x.beginPath(); x.moveTo(-1,-.2+k*.1); for(var t=0;t<=20;t++){ var xx=-1+t*.1; x.lineTo(xx,-.55+k*.12+Math.sin(xx*3+k*2)*.12); } for(t=20;t>=0;t--){ xx=-1+t*.1; x.lineTo(xx,-.15+k*.12+Math.sin(xx*3+k*2)*.1); } x.closePath(); x.fill(); } }
+  if(S.stars){ for(var i=0;i<70*S.stars;i++){ x.globalAlpha=.3+R()*.7; Ci(x,"#fff",R()*2-1,R()*1.2-1,R()*.006+.002); } x.globalAlpha=1; }
+  if(S.moon){ Ci(x,"rgba(255,245,210,.18)",.45,-.55,.16); Ci(x,"#fff4cf",.45,-.55,.1); Ci(x,S.c[0],.49,-.58,.085); }
+  if(sc.sky===3){ Ci(x,"rgba(255,255,255,.5)",-.4,-.5,.12); Ci(x,"rgba(255,255,255,.5)",-.28,-.52,.09); Ci(x,"rgba(255,255,255,.5)",.35,-.35,.08); Ci(x,"rgba(255,255,255,.45)",.45,-.36,.06); }
+  return c; }
+function drawGround(x,sc){ var S=SKY[sc.sky], g=x.createLinearGradient(0,.25,0,.9); g.addColorStop(0,S.ground[0]); g.addColorStop(1,S.ground[1]); x.fillStyle=g; x.beginPath(); x.ellipse(0,.78,1.12,.5,0,0,Math.PI*2); x.fill();
+  x.fillStyle="rgba(255,255,255,.35)"; x.beginPath(); x.ellipse(-.35,.4,.45,.08,0,0,Math.PI*2); x.fill(); }
+function drawParts(x,sc,sel){ sortedParts(sc).forEach(function(o){ var p=o.p, pl=place(p); x.save(); x.translate(pl.bx,pl.by); x.scale(p.f?-pl.u:pl.u,pl.u);
+  x.fillStyle="rgba(40,60,90,.16)"; x.beginPath(); x.ellipse(0,0,PARTS[p.id].w*1.05,.05,0,0,Math.PI*2); x.fill(); PARTS[p.id].d(x); x.restore(); }); }
+function buildFg(sc,Rp){ var c=mk(2*Rp,2*Rp), x=c.getContext("2d"), S=SKY[sc.sky]; x.setTransform(Rp,0,0,Rp,Rp,Rp);
+  x.save(); x.beginPath(); x.arc(0,0,1,0,7); x.clip(); drawGround(x,sc); drawParts(x,sc); x.restore();
+  if(S.tint){ x.globalCompositeOperation="source-atop"; x.fillStyle=S.tint; x.fillRect(-1,-1,2,2); }
+  if(S.glow){ x.globalCompositeOperation="lighter"; sortedParts(sc).forEach(function(o){ var p=o.p, df=PARTS[p.id]; if(!df.g) return; var pl=place(p); df.g.forEach(function(gl){ var gx=pl.bx+(p.f?-gl[0]:gl[0])*pl.u, gy=pl.by+gl[1]*pl.u, r=gl[2]*pl.u*1.6; var rg=x.createRadialGradient(gx,gy,0,gx,gy,r); rg.addColorStop(0,"rgba(255,200,110,"+(.55*S.glow)+")"); rg.addColorStop(1,"rgba(255,170,80,0)"); x.fillStyle=rg; x.fillRect(gx-r,gy-r,2*r,2*r); }); }); }
+  x.globalCompositeOperation="source-over"; return c; }
+var NC=160, CW=2/NC;
+function buildSurf(sc){ var N=320, c=mk(N,N), x=c.getContext("2d"); x.setTransform(N/2,0,0,N/2,N/2,N/2); drawGround(x,sc); drawParts(x,sc);
+  var d=x.getImageData(0,0,N,N).data, s=new Float32Array(NC);
+  for(var i=0;i<NC;i++){ var px=i*2+1, xn=px/(N/2)-1, cb=Math.min(.78,Math.sqrt(Math.max(0,1-xn*xn))*.97), y=cb;
+    for(var py=0;py<N;py++){ var yn=py/(N/2)-1; if(xn*xn+yn*yn>.94) continue; if(d[(py*N+px)*4+3]>110){ y=Math.min(cb,yn); break; } } s[i]=y; }
+  return s; }
+function plateText(sc){ if(sc.n) return sc.n; var dl=daysLeft(); return dl>0?"2027まで あと"+dl+"日":(dl===0?"もうすぐ 2027":"2027"); }
+function buildFront(sc,Rp,dpr){ var W=2.4*Rp, H=2.5*Rp, c=mk(W*dpr,H*dpr), x=c.getContext("2d"), B=BASE[sc.base], ox=1.2*Rp, oy=1.12*Rp; x.setTransform(Rp*dpr,0,0,Rp*dpr,ox*dpr,oy*dpr);
+  /* ガラスのかげとハイライト */
+  var rg=x.createRadialGradient(-.2,-.25,.2,0,0,1); rg.addColorStop(0,"rgba(255,255,255,0)"); rg.addColorStop(.82,"rgba(255,255,255,.02)"); rg.addColorStop(1,"rgba(200,230,255,.22)"); x.fillStyle=rg; x.beginPath(); x.arc(0,0,1,0,7); x.fill();
+  if(WATER[sc.water].c){ x.fillStyle=WATER[sc.water].c; x.beginPath(); x.arc(0,0,1,0,7); x.fill(); }
+  x.strokeStyle="rgba(255,255,255,.55)"; x.lineWidth=.018; x.beginPath(); x.arc(0,0,.995,0,7); x.stroke();
+  x.strokeStyle="rgba(255,255,255,.5)"; x.lineWidth=.035; x.lineCap="round"; x.beginPath(); x.arc(0,0,.88,Math.PI*1.08,Math.PI*1.38); x.stroke();
+  x.strokeStyle="rgba(255,255,255,.25)"; x.lineWidth=.02; x.beginPath(); x.arc(0,0,.88,Math.PI*1.43,Math.PI*1.5); x.stroke();
+  El(x,"rgba(255,255,255,.22)",.52,-.6,.08,.035,-.8);
+  /* 台座 */
+  var g=x.createLinearGradient(-.95,0,.95,0); g.addColorStop(0,B.d); g.addColorStop(.35,B.c); g.addColorStop(.7,B.c); g.addColorStop(1,B.d);
+  x.fillStyle=g; x.beginPath(); x.moveTo(-.8,.8); x.lineTo(-.94,1.18); x.ellipse(0,1.18,.94,.1,0,Math.PI,0,true); x.lineTo(.8,.8); x.closePath(); x.fill();
+  El(x,B.d,0,.8,.8,.085); x.fillStyle=g; x.beginPath(); x.ellipse(0,.8,.8,.085,0,0,Math.PI); x.lineTo(-.8,.8); x.fill();
+  x.strokeStyle="rgba(255,255,255,.18)"; x.lineWidth=.012; x.beginPath(); x.ellipse(0,.8,.8,.085,0,.1,Math.PI-.1); x.stroke();
+  RR(x,"rgba(0,0,0,.18)",-.43,.935,.86,.19,.04); RR(x,B.p,-.43,.92,.86,.19,.04);
+  x.setTransform(dpr,0,0,dpr,ox*dpr,oy*dpr); var t=plateText(sc), fs=Math.round(Rp*.105); x.fillStyle=B.t; x.textAlign="center"; x.textBaseline="middle"; x.font="400 "+fs+"px 'Yusei Magic','Zen Kaku Gothic New',sans-serif"; while(x.measureText(t).width>Rp*.78&&fs>8){ fs--; x.font="400 "+fs+"px 'Yusei Magic','Zen Kaku Gothic New',sans-serif"; } x.fillText(t,0,Rp*1.018);
+  return c; }
+
+/* ===== スノードーム（雪のうごき） ===== */
+var GL=[];
+function Globe(cv,o){ this.cv=cv; this.o=o||{}; this.sc=null; this.ps=[]; this.acc=new Float32Array(NC); this.surf=new Float32Array(NC).fill(.7);
+  this.fx=0; this.fy=0; this.om=0; this.off=[0,0]; this.ov=[0,0]; this.lastOff=[0,0]; this.lastV=[0,0]; this.drag=null; this.sel=-1; this.tilt=0; this.need=true; this.kick=[]; this.t=0; GL.push(this); this.bind(); }
+Globe.prototype.setScene=function(sc,keep){ var old=this.sc; this.sc=sc; this.need=true; this.surfOld=this.surf; this.surf=buildSurf(sc);
+  if(!keep||!old||old.snow!==sc.snow){ this.initSnow(); } else this.reflow(); };
+Globe.prototype.initSnow=function(){ var S=SNOW[this.sc.snow], R=Math.random; this.ps=[]; this.acc=new Float32Array(NC);
+  for(var i=0;i<380;i++){ var a=R()*Math.PI*2, r=Math.sqrt(R())*.9, p={x:Math.cos(a)*r,y:Math.sin(a)*r*.9-.1,vx:0,vy:0,s:S.sz[0]+R()*(S.sz[1]-S.sz[0]),ph:R()*6.28,rot:R()*6.28,st:0,c:0,a:0}; this.ps.push(p); if(R()<.8) this.settle(p,true); } };
+Globe.prototype.top=function(c){ return this.surf[c]-this.acc[c]; };
+Globe.prototype.settle=function(p,init){ var c=Math.max(0,Math.min(NC-1,Math.floor((p.x+1)/CW)));
+  for(var k=0;k<14;k++){ var t0=this.top(c), l=c>0?this.top(c-1):-9, r=c<NC-1?this.top(c+1):-9, dl=l-t0, dr=r-t0, n=-1;
+    if(dl>.013&&dr>.013) n=Math.random()<.5?c-1:c+1; else if(dl>.013) n=c-1; else if(dr>.013) n=c+1;
+    if(n<0) break;
+    if(this.top(n)-t0>.06&&!init){ p.st=0; p.x=-1+(n+.5)*CW; p.y=t0+.004; p.vx=(n-c)*.05; p.vy=.02; return; }
+    c=n; }
+  var amt=p.s*.42; if(this.acc[c]>.065) amt=0; p.st=1; p.c=c; p.a=amt; this.acc[c]+=amt; p.x=-1+(c+.5)*CW; p.y=this.top(c); };
+Globe.prototype.unsettle=function(p,I){ this.acc[p.c]=Math.max(0,this.acc[p.c]-p.a); p.st=0; p.x=-1+(p.c+Math.random())*CW; p.y=this.top(p.c)-.012; p.vy=-(.1+Math.random()*.55)*I; p.vx=(Math.random()-.5)*2*I; };
+Globe.prototype.reflow=function(){ var self=this; this.acc=new Float32Array(NC); this.ps.forEach(function(p){ if(p.st){ var d=self.surf[p.c]-self.surfOld[p.c]; if(Math.abs(d)>.01){ p.st=0; p.x=-1+(p.c+.5)*CW; p.y=Math.min(self.surf[p.c],self.surfOld[p.c])-.02; p.vy=0; p.vx=0; } else { self.acc[p.c]+=p.a; } } }); };
+Globe.prototype.lift=function(fr,I){ if(fr<=0) return; for(var i=0;i<this.ps.length;i++){ var p=this.ps[i]; if(p.st&&Math.random()<fr) this.unsettle(p,I); } };
+Globe.prototype.shake=function(){ var self=this; [0,120,240,360,480,600].forEach(function(t,i){ self.kick.push({t:self.t+t/1000,vx:(i%2?-1:1)*(i<5?2.4:1.4),vy:(i%3-1)*.7}); }); };
+Globe.prototype.layout=function(){ var W=this.cv.clientWidth; if(!W) return false; var dpr=Math.min(2.5,window.devicePixelRatio||1);
+  if(W!==this.W||dpr!==this.dpr){ this.W=W; this.dpr=dpr; this.H=Math.round(W*1.04); this.cv.width=Math.round(W*dpr); this.cv.height=Math.round(this.H*dpr); this.cv.style.height=this.H+"px"; this.need=true; }
+  this.Rp=W/2.4; this.cx=W/2; this.cy=this.Rp*1.12; return true; };
+Globe.prototype.rebuild=function(){ var Rq=this.Rp*this.dpr; this.back=buildBack(this.sc,Rq); this.fg=buildFg(this.sc,Rq); this.front=buildFront(this.sc,this.Rp,this.dpr); this.need=false; };
+Globe.prototype.step=function(dt){ this.t+=dt; var o=this.off, v=this.ov;
+  while(this.kick.length&&this.kick[0].t<=this.t){ var k=this.kick.shift(); v[0]+=k.vx; v[1]+=k.vy; }
+  if(!this.drag||this.drag.mode!=="shake"){ v[0]+=(-110*o[0]-11*v[0])*dt; v[1]+=(-110*o[1]-11*v[1])*dt; o[0]+=v[0]*dt; o[1]+=v[1]*dt; }
+  var vel=[(o[0]-this.lastOff[0])/dt,(o[1]-this.lastOff[1])/dt], dv=[vel[0]-this.lastV[0],vel[1]-this.lastV[1]]; this.lastOff=[o[0],o[1]]; this.lastV=vel;
+  this.impulse(dv[0],dv[1]);
+  var ef=Math.exp(-dt*1.1), eo=Math.exp(-dt*.8); this.fx*=ef; this.fy*=ef; this.om*=eo;
+  var S=SNOW[this.sc.snow], gx=Math.sin(this.tilt)*.7, E=Math.min(1,Math.hypot(this.fx,this.fy)+Math.abs(this.om)), t=this.t, k2=Math.min(1,dt*2.6);
+  for(var i=0;i<this.ps.length;i++){ var p=this.ps[i]; if(p.st) continue;
+    var tx=this.fx-this.om*p.y+Math.sin(t*1.3+p.ph)*.03*(.3+E)+gx*S.sink, ty=this.fy+this.om*p.x+S.sink*(.7+p.s*30)*(1-Math.abs(gx)*.3)+Math.cos(t*1.1+p.ph*1.3)*.015;
+    p.vx+=(tx-p.vx)*k2; p.vy+=(ty-p.vy)*k2; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=dt*(1+Math.abs(p.vx)*6);
+    var d=Math.hypot(p.x,p.y); if(d>.965){ p.x*=.965/d; p.y*=.965/d; var nx=p.x/d, ny=p.y/d, vn=p.vx*nx+p.vy*ny; if(vn>0){ p.vx-=1.4*vn*nx; p.vy-=1.4*vn*ny; } }
+    if(p.x<=-1) p.x=-.999; if(p.x>=1) p.x=.999;
+    var c=Math.floor((p.x+1)/CW); if(c>=0&&c<NC&&p.y>=this.top(c)) this.settle(p); } };
+Globe.prototype.impulse=function(ax,ay){ var m=Math.hypot(ax,ay); if(m<.002) return; var k=.5; this.fx=Math.max(-1.6,Math.min(1.6,this.fx-ax*k)); this.fy=Math.max(-1.6,Math.min(1.6,this.fy-ay*k));
+  this.om=Math.max(-3,Math.min(3,this.om+(this.om>=0?1:-1)*m*.35+(Math.random()-.5)*m*.2)); this.lift(Math.min(.3,m*.22),Math.min(1.6,m*.9)); };
+Globe.prototype.render=function(){ if(!this.layout()||!this.sc) return; if(this.need) this.rebuild(); var x=this.cv.getContext("2d"); x.setTransform(this.dpr,0,0,this.dpr,0,0); x.clearRect(0,0,this.W,this.H);
+  drawGlobe(x,this,this.cx,this.cy,this.Rp,this.off[0]*this.Rp,this.off[1]*this.Rp,this.o.edit?this.sel:-1); };
+function drawGlobe(x,g,cx,cy,Rp,ox,oy,sel){ var sc=g.sc;
+  var sh=x.createRadialGradient(cx,cy+1.2*Rp,0,cx,cy+1.2*Rp,Rp*1.1); sh.addColorStop(0,"rgba(0,0,0,.35)"); sh.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=sh; x.save(); x.translate(cx,cy+1.22*Rp); x.scale(1,.16); x.beginPath(); x.arc(0,0,Rp*1.1,0,7); x.fill(); x.restore();
+  x.save(); x.translate(cx+ox,cy+oy); x.save(); x.beginPath(); x.arc(0,0,Rp,0,7); x.clip(); x.drawImage(g.back,-Rp,-Rp,2*Rp,2*Rp); x.drawImage(g.fg,-Rp,-Rp,2*Rp,2*Rp);
+  x.scale(Rp,Rp); var S=SNOW[sc.snow];
+  /* つもった雪 */
+  var h=new Float32Array(NC), A=g.acc; for(var i=0;i<NC;i++){ h[i]=(A[Math.max(0,i-2)]+2*A[Math.max(0,i-1)]+3*A[i]+2*A[Math.min(NC-1,i+1)]+A[Math.min(NC-1,i+2)])/9; }
+  x.fillStyle=S.acc; var run=false, st=0;
+  for(i=0;i<=NC;i++){ var on=i<NC&&h[i]>.0025; if(on&&!run){ run=true; st=i; } else if(!on&&run){ run=false; x.beginPath(); x.moveTo(-1+st*CW,g.surf[st]+.006); for(var j=st;j<i;j++){ x.lineTo(-1+(j+.5)*CW,g.surf[j]-h[j]); } x.lineTo(-1+i*CW,g.surf[i-1]+.006); for(j=i-1;j>=st;j--) x.lineTo(-1+(j+.5)*CW,g.surf[j]+.006); x.closePath(); x.fill(); } }
+  /* 舞う雪 */
+  var tp=sc.snow; x.fillStyle=S.col; x.strokeStyle=S.col;
+  for(i=0;i<g.ps.length;i++){ var p=g.ps[i]; if(p.st) continue;
+    if(tp===0){ x.globalAlpha=.85; x.beginPath(); x.arc(p.x,p.y,p.s,0,7); x.fill(); }
+    else if(tp===1){ x.globalAlpha=.9; x.lineWidth=p.s*.22; x.beginPath(); for(var k=0;k<3;k++){ var a=p.rot+k*Math.PI/3; x.moveTo(p.x-Math.cos(a)*p.s,p.y-Math.sin(a)*p.s); x.lineTo(p.x+Math.cos(a)*p.s,p.y+Math.sin(a)*p.s); } x.stroke(); }
+    else if(tp===2){ var cs=Math.cos(p.rot*2); x.globalAlpha=.5+.5*Math.abs(cs); x.fillRect(p.x-p.s*Math.abs(cs)*.8,p.y-p.s*.8,p.s*1.6*Math.abs(cs)+.002,p.s*1.6); }
+    else if(tp===3){ x.globalAlpha=.9; x.beginPath(); x.ellipse(p.x,p.y,p.s,p.s*.55*Math.abs(Math.cos(p.rot))+p.s*.15,p.rot,0,7); x.fill(); }
+    else { x.globalAlpha=.6+.4*Math.abs(Math.sin(p.rot*1.5)); var r=p.s; x.beginPath(); x.moveTo(p.x,p.y-r); x.lineTo(p.x+r*.25,p.y-r*.25); x.lineTo(p.x+r,p.y); x.lineTo(p.x+r*.25,p.y+r*.25); x.lineTo(p.x,p.y+r); x.lineTo(p.x-r*.25,p.y+r*.25); x.lineTo(p.x-r,p.y); x.lineTo(p.x-r*.25,p.y-r*.25); x.closePath(); x.fill(); } }
+  x.globalAlpha=1;
+  if(sel>=0&&sc.parts[sel]){ var q=sc.parts[sel], pl=place(q), w=PARTS[q.id].w*pl.u, hh=PARTS[q.id].h*pl.u; x.strokeStyle="rgba(143,211,200,.95)"; x.lineWidth=.008; x.setLineDash([.025,.018]); x.strokeRect(pl.bx-w-.02,pl.by-hh-.02,2*w+.04,hh+.04); x.setLineDash([]); }
+  x.restore(); x.drawImage(g.front,-1.2*Rp,-1.12*Rp,2.4*Rp,2.5*Rp); x.restore(); }
+
+/* 操作：ドラッグでふる・パーツを動かす */
+Globe.prototype.norm=function(e){ var r=this.cv.getBoundingClientRect(); return [(e.clientX-r.left-this.cx)/this.Rp-this.off[0],(e.clientY-r.top-this.cy)/this.Rp-this.off[1]]; };
+Globe.prototype.hit=function(q){ var sc=this.sc, arr=sortedParts(sc).reverse(); for(var i=0;i<arr.length;i++){ var p=arr[i].p, pl=place(p), w=PARTS[p.id].w*pl.u, h=PARTS[p.id].h*pl.u; if(q[0]>pl.bx-w-.03&&q[0]<pl.bx+w+.03&&q[1]>pl.by-h-.03&&q[1]<pl.by+.04) return arr[i].i; } return -1; };
+Globe.prototype.bind=function(){ var self=this, cv=this.cv;
+  cv.addEventListener("pointerdown",function(e){ if(!self.sc) return; cv.setPointerCapture&&cv.setPointerCapture(e.pointerId); var q=self.norm(e);
+    if(self.o.edit){ var h=self.hit(q); if(h>=0){ self.sel=h; var p=self.sc.parts[h]; self.drag={mode:"part",dx:p.x-q[0],dy:place(p).by-q[1],moved:false}; self.o.onSel&&self.o.onSel(h); return; } }
+    if(Math.hypot(q[0],q[1])>1.35) return;
+    self.drag={mode:"shake",sx:e.clientX,sy:e.clientY,o0:[self.off[0],self.off[1]]}; e.preventDefault(); });
+  cv.addEventListener("pointermove",function(e){ var d=self.drag; if(!d) return; e.preventDefault();
+    if(d.mode==="part"){ var q=self.norm(e), p=self.sc.parts[self.sel]; if(!p) return; p.x=q[0]+d.dx; var by=q[1]+d.dy; p.d=(by-.33)/.33; clampPart(p); d.moved=true; self.fg=buildFg(self.sc,self.Rp*self.dpr); return; }
+    var k=1/self.Rp, nx=d.o0[0]+(e.clientX-d.sx)*k*.35, ny=d.o0[1]+(e.clientY-d.sy)*k*.35; self.off[0]=Math.max(-.16,Math.min(.16,nx)); self.off[1]=Math.max(-.12,Math.min(.12,ny)); });
+  var up=function(){ var d=self.drag; if(!d) return; self.drag=null; if(d.mode==="part"){ if(d.moved){ self.setScene(self.sc,true); self.o.onChange&&self.o.onChange(); } } else { self.ov=[self.lastV[0]*.6,self.lastV[1]*.6]; } };
+  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up); };
+
+/* センサー */
+var sensorOn=false;
+function enableSensor(){ var go=function(){ if(sensorOn){ toast("スマホをふってみて"); return; } sensorOn=true;
+    window.addEventListener("devicemotion",function(e){ var a=e.acceleration; if(!a||a.x==null) return; var m=Math.hypot(a.x,a.y||0); if(m<2.5) return; GL.forEach(function(g){ if(g.visible) g.impulse(-(a.x||0)*.035,(a.y||0)*.035); }); });
+    window.addEventListener("deviceorientation",function(e){ if(e.gamma==null) return; var t=Math.max(-1,Math.min(1,e.gamma/45)); GL.forEach(function(g){ g.tilt=t; }); });
+    toast("スマホをふってみて。かたむけると雪が流れます"); };
+  if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){ DeviceMotionEvent.requestPermission().then(function(s){ if(s==="granted"){ if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(function(){}); go(); } else toast("センサーが使えませんでした。ドラッグでふってね"); }).catch(function(){ toast("センサーが使えませんでした。ドラッグでふってね"); }); }
+  else if(typeof DeviceMotionEvent!=="undefined"&&("ontouchstart" in window)) go(); else toast("この端末ではドラッグでふってね"); }
+
+/* ループ */
+var lastT=0;
+function frame(ts){ var dt=Math.min(.04,(ts-lastT)/1000||.016); lastT=ts;
+  GL.forEach(function(g){ if(!g.sc) return; var r=g.cv.getBoundingClientRect(); g.visible=g.cv.offsetParent!==null&&r.bottom>0&&r.top<innerHeight; if(!g.visible) return; g.step(dt); g.render(); });
+  requestAnimationFrame(frame); }
+
+/* ===== 届きもの ===== */
+var opened=lsGet("furudome_open",[]); if(!Array.isArray(opened)) opened=[];
+function giftAvail(i){ return todayIdx()>=i; }
+function partUsable(id){ return id<NBASE||opened.indexOf(id-NBASE)>=0; }
+function thumb(cv,id,px){ var dpr=Math.min(2,window.devicePixelRatio||1); px=px||52; cv.width=px*dpr; cv.height=px*dpr; var x=cv.getContext("2d"), P0=PARTS[id], s=Math.min(px*.88/P0.h,px*.88/(2*P0.w+.05)); x.setTransform(dpr*s,0,0,dpr*s,dpr*px/2,dpr*(px/2+P0.h*s/2)); P0.d(x); }
+var BOXSVG='<svg viewBox="0 0 60 60"><rect x="10" y="26" width="40" height="28" rx="3" fill="#c9443a"/><rect x="7" y="19" width="46" height="10" rx="3" fill="#d8524a"/><rect x="27" y="19" width="6" height="35" fill="#f2c94c"/><path d="M30 19c-5-9-16-8-12-1 2 3 8 2 12 1zM30 19c5-9 16-8 12-1-2 3-8 2-12 1z" fill="#f2c94c"/></svg>';
+function renderCal(){ var el=$("cal"), ti=todayIdx(), h="";
+  for(var i=0;i<NGIFT;i++){ var lab=giftDateLabel(i), op=opened.indexOf(i)>=0;
+    if(op) h+='<div class="slot'+(i===ti?' today':'')+'"><span class="d">'+lab+'</span><canvas data-p="'+(NBASE+i)+'"></canvas></div>';
+    else if(i<=ti) h+='<button class="slot avail'+(i===ti?' today':'')+'" data-g="'+i+'"><span class="d">'+lab+'</span>'+BOXSVG+'</button>';
+    else h+='<div class="slot lock"><span class="d">'+lab+'</span><span class="lk">あと'+(i-ti)+'日</span></div>'; }
+  el.innerHTML=h; el.querySelectorAll("canvas[data-p]").forEach(function(c){ thumb(c,+c.getAttribute("data-p"),40); });
+  el.querySelectorAll("[data-g]").forEach(function(b){ b.addEventListener("click",function(){ openGift(+b.getAttribute("data-g")); }); }); }
+var gCur=-1, gHold=null;
+function openGift(i){ gCur=i; var m=$("gModal"), st=$("gStage"); st.classList.remove("open"); $("gRing").style.strokeDashoffset=628.3; $("gOk").hidden=true; $("gClose").hidden=false;
+  $("gDate").textContent=giftDateLabel(i)+" の届きもの"; $("gTitle").textContent="なにが入っているかな"; $("gMsg").textContent="箱を長おしして、リボンをほどいてね";
+  thumb($("gCv"),NBASE+i,150); $("gCv").style.width="150px"; $("gCv").style.height="150px"; m.hidden=false; requestAnimationFrame(function(){ m.classList.add("show"); }); }
+function closeGift(){ var m=$("gModal"); m.classList.remove("show"); setTimeout(function(){ m.hidden=true; },250); }
+(function(){ var st=$("gStage"), t0=0, raf=0;
+  function tick(){ var p=Math.min(1,(performance.now()-t0)/(RM?200:850)); $("gRing").style.strokeDashoffset=628.3*(1-p); if(p>=1){ gHold=null; reveal(); return; } raf=requestAnimationFrame(tick); }
+  st.addEventListener("pointerdown",function(e){ if(st.classList.contains("open")) return; e.preventDefault(); t0=performance.now(); gHold=1; raf=requestAnimationFrame(tick); });
+  var stop=function(){ if(!gHold) return; gHold=null; cancelAnimationFrame(raf); $("gRing").style.strokeDashoffset=628.3; };
+  st.addEventListener("pointerup",stop); st.addEventListener("pointerleave",stop); st.addEventListener("pointercancel",stop);
+  st.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+  function reveal(){ st.classList.add("open"); if(opened.indexOf(gCur)<0){ opened.push(gCur); lsSet("furudome_open",opened); } $("gTitle").textContent=PARTS[NBASE+gCur].n+"が届きました"; $("gMsg").textContent="パレットに入りました。ドームに置いてみてね"; $("gOk").hidden=false; $("gClose").hidden=true; renderCal(); renderPal(); if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} }
+  $("gOk").addEventListener("click",function(){ var id=NBASE+gCur; closeGift(); if(!$("s-edit").hidden){ addPart(id); } });
+  $("gClose").addEventListener("click",closeGift); })();
+
+/* ===== 画面 ===== */
+function show(id){ document.querySelectorAll(".scr").forEach(function(s){ s.hidden=s.id!==id; }); window.scrollTo(0,0); }
+document.querySelectorAll("[data-home]").forEach(function(b){ b.addEventListener("click",goHome); });
+function goHome(){ try{ history.replaceState(null,"",VS?"?vs="+encode(VS)+(VS.n?"&n="+encodeURIComponent(VS.n):""):location.pathname); }catch(e){} renderHome(); show("s-home"); }
+
+/* ヒーロー */
+var DEMO={sky:0,water:0,snow:0,base:0,n:"",parts:[{id:5,x:-.55,d:.15,s:4,f:false},{id:0,x:-.12,d:.2,s:4,f:false},{id:2,x:.42,d:.05,s:3,f:false},{id:6,x:.62,d:.55,s:2,f:false},{id:16,x:.28,d:.62,s:2,f:false},{id:9,x:-.36,d:.85,s:2,f:false},{id:10,x:.08,d:.9,s:2,f:true}]};
+var heroG=new Globe($("heroCv")); var vsG=new Globe($("vsCv"));
+function renderHome(){ renderCal(); var dr=lsGet("furudome_draft",null); $("contBtn").hidden=!(dr&&decode(dr.c)); renderHist($("histHome")); $("homeHistSec").hidden=!histList().length;
+  $("heroWrap").hidden=!!VS; $("heroHint").hidden=!!VS;
+  if(VS){ $("vsBox").hidden=false; if(vsG.sc!==VS) vsG.setScene(VS); $("vsMsg").textContent=(VS.n?"「"+VS.n+"」というドーム。":"")+"ドラッグしてふってみて。あなたも作って、送りかえす？"; } else $("vsBox").hidden=true; }
+function tickCd(){ var ms=NEWYEAR-Date.now(); if(ms<=0){ $("cdL").textContent="2027年"; $("cdN").innerHTML="あけまして<small>おめでとう</small>"; $("cdT").textContent=""; return; }
+  var d=Math.floor(ms/86400000), h=Math.floor(ms/3600000)%24, m=Math.floor(ms/60000)%60, s=Math.floor(ms/1000)%60; $("cdN").innerHTML=d+"<small>日</small>"; $("cdT").textContent=("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s).slice(-2); }
+setInterval(tickCd,1000);
+
+/* ===== つくる ===== */
+var cur=null, edG=new Globe($("edCv"),{edit:true,onSel:function(){ renderSel(); },onChange:function(){ saveDraft(); }});
+function newScene(){ return {sky:0,water:0,snow:0,base:0,n:"",parts:[{id:0,x:-.2,d:.3,s:4,f:false},{id:5,x:.4,d:.2,s:3,f:false},{id:9,x:.1,d:.8,s:3,f:false}]}; }
+function startEdit(sc){ cur=sc; edG.sel=-1; show("s-edit"); requestAnimationFrame(function(){ edG.setScene(cur); }); renderPal(); renderOpts(); renderSel(); $("plateIn").value=cur.n||""; setTab("parts"); saveDraft(); }
+function saveDraft(){ if(cur) lsSet("furudome_draft",{c:encode(cur),n:cur.n||""}); }
+function addPart(id){ if(!partUsable(id)) return; if(cur.parts.length>=MAXP){ toast("パーツは"+MAXP+"個までです"); return; }
+  var best=null,bs=-1; for(var k=0;k<24;k++){ var cx=(Math.random()-.5)*1.5, cd=.15+Math.random()*.75, m=9; cur.parts.forEach(function(q){ m=Math.min(m,Math.hypot(q.x-cx,(q.d-cd)*.5)); }); if(m>bs){ bs=m; best=[cx,cd]; } } var p={id:id,x:best[0],d:best[1],s:3,f:Math.random()<.3}; clampPart(p); cur.parts.push(p); edG.sel=cur.parts.length-1; edG.setScene(cur,true); edG.lift(.15,.4); renderSel(); renderPal(); saveDraft(); }
+function renderPal(){ if(!cur) return; var ti=todayIdx(), h="";
+  for(var id=0;id<PARTS.length;id++){ var gi=id-NBASE, use=partUsable(id), cnt=cur.parts.filter(function(p){ return p.id===id; }).length;
+    if(use) h+='<button class="pi" data-id="'+id+'">'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'<canvas data-p="'+id+'"></canvas>'+esc(PARTS[id].n)+'</button>';
+    else if(gi<=ti) h+='<button class="pi gift" data-g="'+gi+'">'+BOXSVG+giftDateLabel(gi)+'の箱</button>';
+    else h+='<div class="pi lock">'+BOXSVG.replace('#c9443a','#8a8f96').replace('#d8524a','#9aa0a8')+'あと'+(gi-ti)+'日</div>'; }
+  var el=$("pal"); el.innerHTML=h; el.querySelectorAll("canvas[data-p]").forEach(function(c){ thumb(c,+c.getAttribute("data-p"),44); });
+  el.querySelectorAll("[data-id]").forEach(function(b){ b.addEventListener("click",function(){ addPart(+b.getAttribute("data-id")); }); });
+  el.querySelectorAll("[data-g]").forEach(function(b){ b.addEventListener("click",function(){ openGift(+b.getAttribute("data-g")); }); });
+  $("pcount").textContent=cur.parts.length+" / "+MAXP+" 個"; }
+function renderSel(){ var b=$("selBar"), i=edG.sel; if(i<0||!cur.parts[i]){ b.innerHTML='<span class="nm">パーツをタップで置く・ドラッグで動かす</span>'; return; }
+  var p=cur.parts[i]; b.innerHTML='<span class="nm">'+esc(PARTS[p.id].n)+'</span><button data-a="sm">小さく</button><button data-a="lg">大きく</button><button data-a="fl">反転</button><button data-a="cp">ふやす</button><button data-a="rm" class="del">けす</button>';
+  b.querySelectorAll("button").forEach(function(btn){ btn.addEventListener("click",function(){ var a=btn.getAttribute("data-a"), p=cur.parts[edG.sel]; if(!p) return;
+    if(a==="sm") p.s=Math.max(0,p.s-1); else if(a==="lg") p.s=Math.min(8,p.s+1); else if(a==="fl") p.f=!p.f;
+    else if(a==="cp"){ if(cur.parts.length>=MAXP){ toast("パーツは"+MAXP+"個までです"); return; } var q={id:p.id,x:p.x+.18,d:Math.min(1,p.d+.1),s:p.s,f:!p.f}; clampPart(q); cur.parts.push(q); edG.sel=cur.parts.length-1; }
+    else if(a==="rm"){ cur.parts.splice(edG.sel,1); edG.sel=-1; }
+    if(p) clampPart(p); edG.setScene(cur,true); renderSel(); renderPal(); saveDraft(); }); }); }
+function opt(el,list,key,sw){ el.innerHTML=list.map(function(o,i){ return '<button class="op'+(cur[key]===i?' on':'')+'" data-i="'+i+'"><i style="background:'+sw(o,i)+'"></i>'+o.n+'</button>'; }).join("");
+  el.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ var v=+b.getAttribute("data-i"); var chg=cur[key]!==v; cur[key]=v; edG.setScene(cur,key!=="snow"); if(key==="snow"&&chg){ edG.lift(1,.5); } renderOpts(); saveDraft(); }); }); }
+function renderOpts(){ opt($("opSky"),SKY,"sky",function(o){ return "linear-gradient("+o.c.join(",")+")"; }); opt($("opWater"),WATER,"water",function(o){ return o.sw; });
+  opt($("opSnow"),SNOW,"snow",function(o){ return "radial-gradient(circle at 35% 35%,"+o.col+" 0 18%,#2a4a58 20%)"; }); opt($("opBase"),BASE,"base",function(o){ return "linear-gradient(90deg,"+o.d+","+o.c+","+o.d+")"; }); }
+function setTab(t){ document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-t")===t); }); ["parts","sky","snow","base"].forEach(function(k){ $("tp-"+k).hidden=k!==t; }); }
+document.querySelectorAll("#tabs button").forEach(function(b){ b.addEventListener("click",function(){ setTab(b.getAttribute("data-t")); }); });
+$("plateIn").addEventListener("input",function(){ cur.n=cleanName($("plateIn").value); edG.need=true; saveDraft(); });
+$("edShake").addEventListener("click",function(){ edG.shake(); });
+$("newBtn").addEventListener("click",function(){ startEdit(newScene()); });
+$("contBtn").addEventListener("click",function(){ var dr=lsGet("furudome_draft",null), sc=dr&&decode(dr.c); if(!sc) return; sc.n=cleanName(dr.n); startEdit(sc); });
+$("vsGo").addEventListener("click",function(){ startEdit(newScene()); });
+$("doneBtn").addEventListener("click",function(){ if(!cur.parts.length){ toast("パーツをひとつ以上置いてね"); return; } addHist(cur); showDone(cur); });
+
+/* ===== できあがり ===== */
+var dnG=new Globe($("dnCv")), cmpA=new Globe($("cmpA")), cmpB=new Globe($("cmpB")), vwG=new Globe($("vwCv")), curDone=null;
+function copyScene(sc){ return decode(encode(sc))&&Object.assign(decode(encode(sc)),{n:sc.n||""}); }
+function oneLine(sc){ var ns=partsLine(sc); return (sc.n?"「"+sc.n+"」":"")+SKY[sc.sky].n+"の空に"+SNOW[sc.snow].n+"がふるドーム："+ns.slice(0,3).join("・")+(ns.length>3?"ほか":"")+"（パーツ"+sc.parts.length+"個）"; }
+function shareText(sc){ return "ふるふるドームで、小さな雪の町をつくったよ。ふってみて。あなたのドームは？"; }
+function metaHtml(sc){ return '<span>空：'+SKY[sc.sky].n+'</span><span>ふるもの：'+SNOW[sc.snow].n+'</span><span>パーツ '+sc.parts.length+'個</span><span>'+esc(partsLine(sc).slice(0,4).join("・"))+(partsLine(sc).length>4?" ほか":"")+'</span>'; }
+function showDone(sc){ curDone=copyScene(sc); show("s-done"); requestAnimationFrame(function(){ dnG.setScene(curDone); setTimeout(function(){ if(!RM) dnG.shake(); },350); });
+  $("dnNo").textContent="No."+domeNo(curDone)+"　"+jstDateStr(Date.now()).replace(/-/g,"."); $("dnTitle").textContent=curDone.n?"「"+curDone.n+"」":"わたしのスノードーム"; $("dnMeta").innerHTML=metaHtml(curDone);
+  if(VS){ $("cmpSec").hidden=false; requestAnimationFrame(function(){ cmpA.setScene(curDone); cmpB.setScene(VS); }); $("cmpSay").textContent=compareSay(curDone,VS); } else $("cmpSec").hidden=true;
+  var url=sceneUrl(curDone,"vs"), txt=shareText(curDone);
+  $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+"\n")+"&url="+encodeURIComponent(url)+"&hashtags="+encodeURIComponent("ふるふるドーム,アツマル");
+  $("shL").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+  var am=ATSU+"?lpshare=1&t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(oneLine(curDone).replace(/[\r\n]/g," ").slice(0,90))+"&u="+encodeURIComponent(url)+"&c="+encodeURIComponent(SKY[curDone.sky].c[SKY[curDone.sky].c.length-1]);
+  $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace(ATSU+"?lpshare=1",TGR+"?share=1");
+  $("atm1").href=atsuUrl("result"); renderHist($("histRes"));
+  try{ history.replaceState(null,"","?k="+encode(curDone)+(curDone.n?"&n="+encodeURIComponent(curDone.n):"")); }catch(e){} }
+function compareSay(a,b){ var ia=a.parts.map(function(p){ return p.id; }), ib=b.parts.map(function(p){ return p.id; }), com=[];
+  ia.forEach(function(id){ if(ib.indexOf(id)>=0&&com.indexOf(id)<0) com.push(id); }); var s=[];
+  if(com.length) s.push("ふたりとも「"+PARTS[com[0]].n+"」"+(com.length>1?"と「"+PARTS[com[1]].n+"」":"")+"を置いています。"+(com.length>2?"ほかにも"+(com.length-2)+"つおそろい。":""));
+  else s.push("おそろいのパーツはひとつもなし。ぜんぜんちがう町ができました。");
+  if(a.sky===b.sky) s.push("空も同じ「"+SKY[a.sky].n+"」。"); else s.push("あなたは「"+SKY[a.sky].n+"」、友だちは「"+SKY[b.sky].n+"」の空。");
+  if(a.snow===b.snow) s.push("ふるものまでいっしょなのは、気が合うしるし（お遊びです）。"); else s.push("ふるものは"+SNOW[a.snow].n+"と"+SNOW[b.snow].n+"。");
+  var na=a.parts.length, nb=b.parts.length; s.push(na===nb?"パーツの数もぴったり"+na+"個ずつ。":(na>nb?"にぎやかさはあなたの勝ち（"+na+"個 対 "+nb+"個）。":"にぎやかさは友だちの勝ち（"+na+"個 対 "+nb+"個）。"));
+  s.push("ふたつ並べると、となりどうしの町みたい。リンクを送りかえして見せよう。"); return s.join(""); }
+$("dnShake").addEventListener("click",function(){ dnG.shake(); }); $("dnSensor").addEventListener("click",enableSensor); $("dnEdit").addEventListener("click",function(){ startEdit(copyScene(curDone)); });
+$("againBtn").addEventListener("click",function(){ startEdit(newScene()); });
+$("shCopy").addEventListener("click",function(){ copy(shareText(curDone)+" "+sceneUrl(curDone,"vs")); });
+$("shNative").addEventListener("click",function(){ var u=sceneUrl(curDone,"vs"), t=shareText(curDone); if(navigator.share) navigator.share({title:SITE_NAME,text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
+function copy(text){ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ toast("コピーしました"); },function(){ fb(text); }); else fb(text); }
+function fb(text){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("コピーしました"); }catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
+
+/* これまで */
+function histList(){ var h=lsGet("furudome_hist",[]); return Array.isArray(h)?h.filter(function(o){ return o&&decode(o.c); }):[]; }
+function addHist(sc){ var c=encode(sc), h=histList().filter(function(o){ return !(o.c===c&&o.n===(sc.n||"")); }); h.unshift({c:c,n:sc.n||"",t:jstDateStr(Date.now())}); lsSet("furudome_hist",h.slice(0,30)); }
+function renderHist(el){ var h=histList(); el.innerHTML=h.length?h.map(function(o){ var sc=decode(o.c); return '<a href="?k='+o.c+(o.n?'&n='+encodeURIComponent(o.n):'')+'"><span>'+esc(o.t.replace(/-/g,"."))+'</span><b>'+esc(o.n?"「"+o.n+"」":SKY[sc.sky].n+"の空・パーツ"+sc.parts.length+"個")+'</b></a>'; }).join(""):'<div class="em">まだありません</div>'; }
+
+/* ===== 名前入りの画像 ===== */
+function nmGet(){ var v=($("nm").value||"").replace(/[\r\n]/g,"").trim().slice(0,10); try{ localStorage.setItem("lp_nm",v); }catch(e){} return v; }
+try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
+$("imgBtn").addEventListener("click",function(){ var nm=nmGet(), btn=$("imgBtn"); btn.disabled=true; btn.textContent="作っています…";
+  var done=function(){ btn.disabled=false; btn.textContent="名前入りの画像を作る"; };
+  var fl=document.fonts&&document.fonts.load?Promise.all(['400 40px "Yusei Magic"','700 40px "Zen Kaku Gothic New"','900 40px "Zen Kaku Gothic New"'].map(function(f){ return document.fonts.load(f,"スノードーム0123あ"); })):Promise.resolve();
+  Promise.race([fl,new Promise(function(r){ setTimeout(r,2500); })]).then(function(){ var c=makeImage(curDone,nm); c.toBlob(function(b){ done(); if(!b){ toast("画像を作れませんでした"); return; } var f=new File([b],"furudome-"+domeNo(curDone)+".png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:SITE_NAME,text:shareText(curDone)}).catch(function(){ dl(b,f.name); }); else dl(b,f.name); },"image/png"); }).catch(function(){ done(); toast("画像を作れませんでした"); }); });
+function dl(b,name){ var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); toast("画像を保存しました"); }
+function fitFont(x,s,maxW,base,font){ var sz=base; x.font=font(sz); while(x.measureText(s).width>maxW&&sz>12){ sz-=2; x.font=font(sz); } return sz; }
+function makeImage(sc,nm){ var W=1080,H=1500,c=mk(W,H),x=c.getContext("2d"), T='"Yusei Magic","Zen Kaku Gothic New",sans-serif', S='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+  var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1f4450"); g.addColorStop(.6,"#132d35"); g.addColorStop(1,"#0c1d23"); x.fillStyle=g; x.fillRect(0,0,W,H);
+  var R=rng(hash(encode(sc))); for(var i=0;i<120;i++){ x.globalAlpha=.08+R()*.35; Ci(x,"#fff",R()*W,R()*H,R()*3+1); } x.globalAlpha=1;
+  x.strokeStyle="rgba(246,239,227,.25)"; x.lineWidth=3; x.strokeRect(40,40,W-80,H-80);
+  x.textAlign="center"; x.textBaseline="alphabetic";
+  x.fillStyle="#e39a5a"; x.font="700 32px "+S; x.fillText("ふるふるドーム　No."+domeNo(sc)+"　"+jstDateStr(Date.now()).replace(/-/g,"."),W/2,118);
+  var title=(nm?nm+"の":"わたしの")+"スノードーム"; x.fillStyle="#f6efe3"; fitFont(x,title,W-160,84,function(z){ return "400 "+z+"px "+T; }); x.fillText(title,W/2,222);
+  if(sc.n){ x.fillStyle="#cfe0df"; x.font="700 36px "+S; x.fillText("「"+sc.n+"」",W/2,282); }
+  /* ドーム本体（いまの雪のようす） */
+  var Rp=300, g2={sc:sc,ps:dnG.ps,acc:dnG.acc,surf:dnG.surf,back:buildBack(sc,Rp),fg:buildFg(sc,Rp),front:buildFront(sc,Rp,1)};
+  drawGlobe(x,g2,W/2,310+Rp*1.12,Rp,0,0,-1);
+  var y0=310+Rp*2.42+30;
+  x.fillStyle="#f6efe3"; RR(x,"#f6efe3",90,y0,W-180,190,30);
+  x.fillStyle="#6a7a80"; x.font="700 28px "+S; x.fillText("空 "+SKY[sc.sky].n+"　/　ふるもの "+SNOW[sc.snow].n+"　/　パーツ "+sc.parts.length+"個",W/2,y0+58);
+  var ns=partsLine(sc), line=ns.slice(0,5).join("・")+(ns.length>5?" ほか":""); x.fillStyle="#23323a"; fitFont(x,line,W-240,40,function(z){ return "900 "+z+"px "+S; }); x.fillText(line,W/2,y0+118);
+  x.fillStyle="#c9783a"; x.font="700 28px "+S; var dl2=daysLeft(); x.fillText(dl2>0?"2027年まで あと"+dl2+"日":(dl2===0?"もうすぐ 2027年":"2027年 あけましておめでとう"),W/2,y0+165);
+  x.fillStyle="#f6efe3"; x.font="700 34px "+S; x.fillText("ふってみて。あなたのドームは？",W/2,H-150);
+  x.fillStyle="#8fd3c8"; x.font="700 28px "+S; x.fillText("#ふるふるドーム　#アツマル",W/2,H-102);
+  x.fillStyle="#7d989b"; x.font="500 24px "+S; x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,""),W/2,H-62);
+  return c; }
+
+/* ===== 見るだけ ===== */
+function showView(sc){ curDone=sc; show("s-view"); requestAnimationFrame(function(){ vwG.setScene(sc); setTimeout(function(){ if(!RM) vwG.shake(); },400); });
+  $("vwNo").textContent="No."+domeNo(sc); $("vwTitle").textContent=sc.n?"「"+sc.n+"」":"スノードーム"; $("vwMeta").innerHTML=metaHtml(sc); $("atm2").href=atsuUrl("view"); }
+$("vwShake").addEventListener("click",function(){ vwG.shake(); }); $("vwSensor").addEventListener("click",enableSensor);
+$("vwGo").addEventListener("click",function(){ VS=curDone; startEdit(newScene()); });
+
+/* フッター */
+document.querySelectorAll(".ftbox").forEach(function(b){ b.innerHTML='<div class="ft"><div class="ft-links"><a href="'+atsuUrl("footer")+'">アツマルで遊ぶ<span>友だちとオンラインで遊べるミニゲーム集</span></a><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a></div><p>ふるふるドーム は アツマル の仲間のサイトです<br>無料・登録不要。ドームはリンクの中に入っていて、どこにも保存しません。</p></div>'; });
+$("atm0").href=atsuUrl("home");
+
+/* ===== はじまり ===== */
+var Q=new URLSearchParams(location.search), VS=decode(Q.get("vs")), KV=decode(Q.get("k"));
+if(VS) VS.n=cleanName(Q.get("n")); if(KV) KV.n=cleanName(Q.get("n"));
+heroG.setScene(DEMO); tickCd();
+if(KV&&!VS){ showView(KV); } else { renderHome(); show("s-home"); if(!RM) setTimeout(function(){ heroG.shake(); },700); }
+window.__fd={GL:GL,encode:encode,decode:decode,PARTS:PARTS,edG:edG,dnG:dnG,cur:function(){ return cur; },makeImage:function(n){ return makeImage(curDone,n); },openGift:openGift};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
