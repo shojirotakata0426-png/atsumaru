@@ -135,6 +135,13 @@ a{color:inherit}
 .cm .bd small{color:var(--sub);font-size:11.5px}
 .cbar{position:fixed;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:25;background:rgba(244,239,228,.98);border-top:1px solid var(--line)}
 .cbar .in{max-width:560px;margin:0 auto;display:flex;gap:8px;padding:8px 12px;align-items:flex-end}
+.cbar .rto{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:7px 16px 0;font-size:12.5px;color:var(--sub);animation:rtoIn .22s ease both}.cbar .rto b{color:var(--ai);font-family:var(--min)}.cbar .rto button{margin-left:auto;border:0;background:none;color:var(--sub);font-size:12px;padding:2px 4px}
+@keyframes rtoIn{from{opacity:0;transform:translateY(6px)}}
+.cm .cacts{margin-top:2px;display:flex;gap:14px}.cm .cacts button{border:0;background:none;padding:2px 0;min-height:0;height:auto;line-height:1.5;color:var(--sub);font-size:12px;font-weight:700;display:inline-block}.cm .cacts button:active{color:var(--ai)}
+.cm.rp{padding-left:58px;border-bottom:0;position:relative}.cm.rp::before{content:"";position:absolute;left:32px;top:0;bottom:12px;width:14px;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-bottom-left-radius:10px;height:22px}
+.cm.rp + .cm:not(.rp){border-top:1px solid var(--line2)}
+.cm .to{font-size:11.5px;color:var(--sub);margin-left:4px}
+.cm.fresh{animation:cmFresh 1.4s ease both}@keyframes cmFresh{0%{opacity:0;transform:translateY(8px);background:rgba(43,74,138,.10)}25%{opacity:1;transform:none}100%{background:transparent}}
 .cbar textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 15px;border-radius:20px;border:1px solid var(--line);background:#fffdf8;outline:none}
 .send{height:40px;padding:0 17px;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:800;flex:0 0 auto;letter-spacing:.08em}
 .send:disabled{opacity:.3}
@@ -695,10 +702,18 @@ async function vPost(id){setNav("");APP.innerHTML=topbar("投稿",1)+'<div id="p
     $("pd").innerHTML="";$("pd").appendChild(postEl(p,true));loadCmts(p)}catch(e){err(e)}
   var bar=document.createElement("div");bar.className="cbar";bar.innerHTML='<div class="in">'+(ME?avatar(ME,32):'')+'<textarea id="cIn" rows="1" maxlength="300" placeholder="'+(ME?"コメントを書く…":"ログインするとコメントできます")+'"></textarea><button class="send" id="cGo" disabled>送信</button></div>';document.body.appendChild(bar);
   var ta=$("cIn"),go=$("cGo");ta.oninput=function(){go.disabled=!ta.value.trim();ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"};if(ME)mentionSug(ta,true);ta.onfocus=function(){if(!ME){ta.blur();needLogin()}};
-  go.onclick=async function(){go.disabled=true;try{var r=await rpc("tg_comment_add",{p_id:id,p_body:ta.value});ta.value="";ta.style.height="";renderCmts(r,id);var s=document.querySelector(".post [data-k=cmt] span");if(s)s.textContent=r.length;hap(12)}catch(e){err(e);go.disabled=false}}}
+  CREPLY=null;go.onclick=async function(){go.disabled=true;try{var rp=CREPLY,r=await rpc("tg_comment_add",rp?{p_id:id,p_body:ta.value,p_reply:rp.id}:{p_id:id,p_body:ta.value});ta.value="";ta.style.height="";setReply(null);var mx=0;r.forEach(function(c){if(c.mine&&c.id>mx)mx=c.id});renderCmts(r,id,null,mx);var s=document.querySelector(".post [data-k=cmt] span");if(s)s.textContent=r.length;hap(12)}catch(e){err(e);go.disabled=false}}}
 async function loadCmts(p){try{renderCmts(await rpc("tg_comments",{p_id:p.id}),p.id,p)}catch(e){err(e)}}
-function renderCmts(list,pid,p){var box=$("cms");if(!box)return;
-  box.innerHTML=list.length?list.map(function(c){return '<div class="cm" data-id="'+c.id+'"><a href="#/u/'+esc(c.user.id)+'">'+avatar(c.user,32)+'</a><div class="bd"><b>'+esc(c.user.name)+'</b><small>'+ago(c.at)+'</small><p>'+richText(c.body)+'</p></div><button class="dots" data-c="'+c.id+'" data-mine="'+(c.mine?1:0)+'">'+I.dots+'</button></div>'}).join(""):'<div class="empty" style="padding:30px">まだコメントはありません。最初のひとことを</div>';
+/* v261：コメントへの返信（1段だけ字下げ・返信先に通知） */
+var CREPLY=null,CPOST=null;
+function setReply(c){CREPLY=c;var bar=document.querySelector(".cbar");if(!bar)return;var o=bar.querySelector(".rto");if(o)o.remove();if(!c)return;
+  o=document.createElement("div");o.className="rto";o.innerHTML='<span><b>'+esc(c.name)+'</b>さんへ返信</span><button type="button">やめる</button>';bar.insertBefore(o,bar.firstChild);o.querySelector("button").onclick=function(){setReply(null)};var ta=$("cIn");if(ta)ta.focus()}
+function threadCmts(list){var ids={},top=[],kids={};list.forEach(function(c){ids[c.id]=1});list.forEach(function(c){if(c.reply_to&&ids[c.reply_to])(kids[c.reply_to]=kids[c.reply_to]||[]).push(c);else top.push(c)});var out=[];top.forEach(function(c){out.push(c);(kids[c.id]||[]).forEach(function(k){k._rp=1;out.push(k)})});return out}
+function renderCmts(list,pid,p,fresh){var box=$("cms");if(!box)return;if(p)CPOST=p;var byId={};list.forEach(function(c){byId[c.id]=c});
+  box.innerHTML=list.length?threadCmts(list).map(function(c){return '<div class="cm'+(c._rp?' rp':'')+(fresh&&c.id===fresh?' fresh':'')+'" data-id="'+c.id+'"><a href="#/u/'+esc(c.user.id)+'">'+avatar(c.user,c._rp?26:32)+'</a><div class="bd"><b>'+esc(c.user.name)+'</b><small>'+ago(c.at)+'</small><p>'+richText(c.body)+'</p>'+(ME?'<div class="cacts"><button type="button" data-rp="'+c.id+'">返信</button></div>':'')+'</div><button class="dots" data-c="'+c.id+'" data-mine="'+(c.mine?1:0)+'">'+I.dots+'</button></div>'}).join(""):'<div class="empty" style="padding:30px">まだコメントはありません。最初のひとことを</div>';
+  if(fresh){var f=box.querySelector('.cm[data-id="'+fresh+'"]');if(f)setTimeout(function(){f.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},60)}
+  box.querySelectorAll("[data-rp]").forEach(function(b){b.onclick=function(){var c=byId[+b.dataset.rp];if(c){hap(8);setReply({id:c.id,name:c.user.name})}}});
+  p=p||CPOST;
   box.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var cid=b.dataset.c,mine=b.dataset.mine==="1";
     sheet('<div class="menu">'+(mine||(p&&p.mine)||(ME&&ME.admin)?'<button class="dan" data-a="del">コメントを削除</button>':'')+(!mine?'<button data-a="rep">コメントを通報</button>':'')+'<button data-x>とじる</button></div>',function(ov,close){
       ov.querySelectorAll("[data-a]").forEach(function(x){x.onclick=async function(){close();if(x.dataset.a==="del"){try{await rpc("tg_comment_delete",{p_cid:+cid});b.closest(".cm").remove();toast("削除しました")}catch(e){err(e)}}else report("comment",cid)}})})}})}
@@ -864,7 +879,7 @@ async function popTags(){try{var L=await rpc("tg_feed",{p_mode:"new",p_user:null
   box.innerHTML='<div class="sec">よく使われているタグ</div><div class="ptags">'+T.map(function(t,i){return '<a href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+(C[t]>1?'<small>'+C[t]+'</small>':'')+'</a>'}).join("")+'</div>'}catch(e){}}
 /* ---------- 通知 ---------- */
 async function vNotifs(){setNav("notifs");if(!ME){vHome();return}APP.innerHTML=topbar()+'<div class="sec">通知</div><div id="nl"><div class="spin"></div></div>';
-  try{var l=await rpc("tg_notifs_get");$("bN").hidden=true;var T={like:"があなたの投稿にいいねしました",react:"があなたの投稿にスタンプを送りました",comment:"がコメントしました",follow:"があなたをフォローしました",join:"がツナガルに来ました。あいさつしに行こう",meet:"が集合をかけました",meet_join:"があなたの集合に参加します",meet_soon:"の集合まで、あと10分です",meet_now:"の集合の時間です！",mention:"があなたを呼んでいます"};
+  try{var l=await rpc("tg_notifs_get");$("bN").hidden=true;var T={like:"があなたの投稿にいいねしました",react:"があなたの投稿にスタンプを送りました",comment:"がコメントしました",reply:"があなたのコメントに返信しました",follow:"があなたをフォローしました",join:"がツナガルに来ました。あいさつしに行こう",meet:"が集合をかけました",meet_join:"があなたの集合に参加します",meet_soon:"の集合まで、あと10分です",meet_now:"の集合の時間です！",mention:"があなたを呼んでいます"};
     var GK="";var grp=function(t){var d=new Date(t),n0=new Date(),td=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()).getTime(),x=d.getTime();return x>=td?"きょう":x>=td-864e5?"きのう":x>=td-6*864e5?"この1週間":"それより前"};var NI=0;
     $("nl").innerHTML=l.length?l.map(function(n){var g=grp(n.at),hd=g!==GK?'<div class="ngrp">'+g+'</div>':"";GK=g;NI++;var href=(n.kind==="follow"||n.kind==="join")?"#/u/"+n.actor.id:"#/p/"+n.post_id;return hd+'<a class="row'+(n.read?"":" unread")+'" href="'+href+'" style="text-decoration:none;animation-delay:'+Math.min(NI*.035,.42).toFixed(3)+'s">'+avatar(n.actor,44)+'<span class="tx" style="white-space:normal"><span style="font-size:14px"><b style="display:inline">'+esc(n.actor.name)+'</b>さん'+esc(T[n.kind]||"")+(n.body?"：「"+esc(n.body)+"」":"")+'</span><small>'+ago(n.at)+'</small></span>'+(n.thumb?'<span class="th" style="background-image:url(\''+esc(pub(n.thumb))+'\')"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">まだ通知はありません。<br>投稿したり、お題に答えたりしてみよう</div>'}catch(e){err(e)}}
 /* ---------- メッセージ ---------- */
