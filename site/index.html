@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v262',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v263',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3079,7 +3079,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=262';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=263';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5541,7 +5541,7 @@ function mysLeave(){if(!M)return;clearTimeout(M.h&&M.h.t);const ch=M.ch;M=null;s
 function mysPresence(){if(!M)return;const st=M.ch.presenceState();const wasHost=M.host;
   M.members=Object.entries(st).map(([id,a])=>({id,...a[a.length-1]})).filter(m=>m.joined).sort((a,b)=>a.joined-b.joined||(a.id<b.id?-1:1));
   if(M.g&&M.phase!=='lobby'&&M.phase!=='result'&&M.g.host&&!st[M.g.host]){M.phase='lobby';M.g=null;M.h=null;stageGuard=null;toast('ホストが抜けたのでロビーにもどりました')}
-  M.host=M.members[0]?M.members[0].id:null;if(M.host===me.id&&wasHost!==me.id&&M.phase==='lobby')msend({t:'set',talk:M.talk,genre:M.genre,white:M.white});
+  M.host=M.members[0]?M.members[0].id:null;if(M.host===me.id&&wasHost!==me.id&&M.phase==='lobby')msend({t:'set',talk:M.talk,genre:M.genre,white:M.white,theme:M.theme||''});
   if(M.phase==='lobby')mysRender()}
 const isMysHost=()=>M&&M.host===me.id;
 const pl=id=>(M.g&&M.g.players.find(x=>x.id===id))||M.members.find(x=>x.id===id)||{name:'？',avatar:''};
@@ -5551,14 +5551,24 @@ const MYS_G={
  animal:[['犬','ねこ'],['ライオン','トラ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['イルカ','クジラ'],['カブトムシ','クワガタ'],['パンダ','コアラ'],['キリン','ゾウ'],['カラス','ハト'],['金魚','メダカ'],['サル','ゴリラ'],['ヘビ','トカゲ'],['フクロウ','ワシ'],['羊','ヤギ'],['アザラシ','アシカ'],['ワニ','トカゲ'],['ハムスター','モルモット']],
  school:[['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['体育祭','文化祭'],['給食','お弁当'],['数学','理科'],['宿題','テスト'],['修学旅行','遠足'],['部活','委員会'],['黒板','ホワイトボード'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','バレー'],['水泳','ダイビング'],['マラソン','ジョギング'],['消しゴム','修正テープ'],['音楽室','理科室'],['定規','三角定規'],['卓球','テニス'],['走り幅跳び','走り高跳び']],
  place:[['海','プール'],['山','キャンプ場'],['遊園地','水族館'],['コンビニ','スーパー'],['温泉','銭湯'],['映画館','カラオケ'],['夏祭り','花火大会'],['図書館','本屋'],['空港','駅'],['動物園','牧場'],['クリスマス','お正月'],['誕生日','結婚式'],['病院','歯医者'],['ゲームセンター','ボウリング場'],['水族館','動物園'],['映画館','劇場'],['ホテル','旅館']]};
-const MYS_GN={all:'なんでも',food:'食べもの',animal:'生きもの',school:'学校・スポーツ',place:'場所・イベント'};
+const MYS_GN={all:'なんでも',food:'食べもの',animal:'生きもの',school:'学校・スポーツ',place:'場所・イベント',ai:'AIおまかせ'};
+/* AI（Gemini）の共通窓口。混雑などで失敗したら null を返す */
+async function aiAsk(task,vars,ms){try{const call=sb.functions.invoke('ai',{body:{task,vars:vars||{}}});const r=await Promise.race([call,new Promise(res=>setTimeout(()=>res({timeout:1}),ms||25000))]);if(!r||r.timeout)return null;if(r.error){try{return await r.error.context.json()}catch(e){return null}}return r.data}catch(e){return null}}
 const VOTE_MS=25000,HINT_MS=20000,GUESS_MS=20000;
 function mysPool(g){return g==='all'?PAIRS.concat(...Object.values(MYS_G)):MYS_G[g]||PAIRS}
-function mysStart(){const ps=M.members.map(m=>({id:m.id,name:m.name,avatar:m.avatar}));if(ps.length<3){toast('3人から遊べるよ');return}if(ps.length>8){toast('8人までだよ');return}
-  const pool=mysPool(M.genre||'all'),pair=pool[Math.floor(Math.random()*pool.length)];const flip=Math.random()<.5;const maj=pair[flip?0:1],min=pair[flip?1:0];
+async function mysStart(){if(M.starting)return;let ps=M.members.map(m=>({id:m.id,name:m.name,avatar:m.avatar}));if(ps.length<3){toast('3人から遊べるよ');return}if(ps.length>8){toast('8人までだよ');return}
+  let aiPair=null,aiDecoys=null;
+  if((M.genre||'all')==='ai'){M.starting=1;const sb_=$('myStart');if(sb_){sb_.disabled=true;sb_.textContent='AIがお題を考えています…'}
+    const r=await aiAsk('wolf_pair',{theme:M.theme||''});M.starting=0;
+    const ok=w=>typeof w==='string'&&w.trim().length>0&&w.trim().length<=14;
+    if(r&&r.ok&&r.out&&ok(r.out.maj)&&ok(r.out.min)&&r.out.maj.trim()!==r.out.min.trim()){aiPair=[r.out.maj.trim(),r.out.min.trim()];const d=(Array.isArray(r.out.decoys)?r.out.decoys:[]).map(x=>String(x).trim()).filter(x=>ok(x)&&!aiPair.includes(x));if(d.length>=2)aiDecoys=d.slice(0,2)}
+    else toast('AIがいそがしいので、いつものお題にするね');
+    if(!M||M.phase!=='lobby'){return}if(sb_){sb_.disabled=false}
+    ps=M.members.map(m=>({id:m.id,name:m.name,avatar:m.avatar}));if(ps.length<3){toast('3人から遊べるよ');mysRender();return}}
+  const pool=mysPool(M.genre||'all'),pair=aiPair||pool[Math.floor(Math.random()*pool.length)];const flip=Math.random()<.5;const maj=pair[flip?0:1],min=pair[flip?1:0];
   const ids=shuffle(ps.map(p=>p.id)),wolves=ids.slice(0,ps.length>=6?2:1),white=M.white&&ps.length>=5?ids[wolves.length]:null;
   const words={};ps.forEach(p=>words[p.id]=p.id===white?'':wolves.includes(p.id)?min:maj);
-  const decoys=shuffle(pool.flat().filter(w=>w!==maj&&w!==min)).slice(0,2);const opts=shuffle([maj,min,...decoys]);
+  const decoys=aiDecoys||shuffle(pool.flat().filter(w=>w!==maj&&w!==min)).slice(0,2);const opts=shuffle([maj,min,...decoys]);
   M.h={wolves,white,maj,min,opts,order:shuffle(ps.map(p=>p.id)),round:1,hr:0,hi:0,votes:{},t:null,score:Object.assign({},M.score||{})};
   msend({t:'start',host:me.id,players:ps,words,white:!!white,genre:M.genre||'all',talk:M.talk*1000,order:M.h.order});M.h.t=setTimeout(()=>hostHint(0,0),4500)}
 function hostHint(r,i){const h=M&&M.h;if(!h)return;clearTimeout(h.t);if(i>=h.order.length){if(r===0){h.t=setTimeout(()=>hostHint(1,0),1200)}else{h.t=setTimeout(hostTalk,1500)}return}
@@ -5578,7 +5588,7 @@ function hostResult(ex,guess){const h=M.h;if(h.done)return;h.done=true;clearTime
   M.g.players.forEach(p=>{if(winner==='village'&&!team(p.id)){add(p.id,1);if(h.votes[p.id]&&team(h.votes[p.id]))add(p.id,1)}if(winner==='wolf'&&team(p.id))add(p.id,guess&&guess.ok&&guess.pid===p.id?4:3)});
   msend({t:'result',executed:ex,tally:h.tally||{},wolves:h.wolves,white:h.white,maj:h.maj,min:h.min,winner,guess,score:sc})}
 function mysMsg(p){if(!M)return;const g=M.g;
-  if(p.t==='set'){if(p.from===M.host||M.phase==='lobby'){if(p.talk)M.talk=p.talk;if(p.genre)M.genre=p.genre;if(p.white!=null)M.white=p.white;if(M.phase==='lobby')mysRender()}}
+  if(p.t==='set'){if(p.from===M.host||M.phase==='lobby'){if(p.talk)M.talk=p.talk;if(p.genre)M.genre=p.genre;if(p.theme!=null)M.theme=String(p.theme).slice(0,20);if(p.white!=null)M.white=p.white;if(M.phase==='lobby')mysRender()}}
   else if(p.t==='start'){M.g={host:p.host,players:p.players,words:p.words,myWord:p.words[me.id],white:p.white,genre:p.genre,order:p.order,hints:[{},{}],end:0};M.phase='intro';M.chat=[];
     stageGuard=()=>{if(M&&M.phase!=='lobby'&&M.phase!=='result'){dialog('ゲームをぬける？','とちゅうでぬけると、みんなのゲームが止まるかも',[{label:'ぬける',danger:true,fn:()=>{stageGuard=null;stageClose()}}]);return false}return true};
     warpThen(mysRender)}
@@ -5607,13 +5617,13 @@ function mysRender(){if(!M)return;const b=SB();const g=M.g;
   if(M.phase==='lobby'){const host=isMysHost();const link=appLink('room',M.code);
     morph(b,'<div class="center subt" style="margin-top:10px">あいことば</div><div class="code">'+esc(M.code)+'</div><div class="btns" style="margin-top:8px;flex-direction:row"><button class="ghost" id="myInvite" style="margin-top:0;flex:1">リンクで招待</button><button class="ghost" id="myFr" style="margin-top:0;flex:1">みんなをさそう</button></div>'+
       '<div class="card"><h5>参加者 '+M.members.length+'/8'+(M.members.length>=6?'（ウルフ2人）':'（ウルフ1人）')+'</h5><div class="mems">'+M.members.map(m=>'<div class="mem'+(m.id===M.host?' host':'')+'">'+avH(m.avatar,'',m.id)+' '+esc(m.name)+ttlB(m.id)+(m.id===M.host?' <em class="hostb">ホスト</em>':'')+'</div>').join('')+'</div></div>'+
-      '<div class="card"><h5>お題のジャンル</h5><div class="vote" style="grid-template-columns:repeat(3,1fr);margin-top:0">'+Object.entries(MYS_GN).map(([k,l])=>'<button data-gn="'+k+'" class="'+((M.genre||'all')===k?'sel':'')+'" '+(host?'':'disabled')+'>'+l+'</button>').join('')+'</div></div>'+
+      '<div class="card"><h5>お題のジャンル</h5><div class="vote" style="grid-template-columns:repeat(3,1fr);margin-top:0">'+Object.entries(MYS_GN).map(([k,l])=>'<button data-gn="'+k+'" class="'+((M.genre||'all')===k?'sel':'')+'" '+(host?'':'disabled')+'>'+l+'</button>').join('')+'</div>'+((M.genre||'all')==='ai'?'<h5 style="margin-top:14px">テーマ <small style="font-weight:400;opacity:.7">なくてもOK・AIが毎回ちがうお題を作るよ</small></h5>'+(host?'<input id="myTheme" maxlength="20" placeholder="例：推し活、ゲーム、職場、冬" value="'+esc(M.theme||'')+'" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit">':'<div class="note" style="margin-top:0">'+(M.theme?'テーマ：'+esc(M.theme):'テーマはAIにおまかせ')+'</div>'):'')+'</div>'+
       '<div class="card"><h5>話し合いの時間</h5><div class="vote" style="grid-template-columns:repeat(3,1fr);margin-top:0">'+[90,180,300].map(s=>'<button data-s="'+s+'" class="'+(M.talk===s?'sel':'')+'" '+(host?'':'disabled')+'>'+(s<120?'1分半':(s/60)+'分')+'</button>').join('')+'</div>'+
       '<h5 style="margin-top:14px">「白（お題なし）」を入れる <small style="font-weight:400;opacity:.7">5人から</small></h5><div class="vote" style="grid-template-columns:1fr 1fr;margin-top:0"><button data-w="0" class="'+(!M.white?'sel':'')+'" '+(host?'':'disabled')+'>なし</button><button data-w="1" class="'+(M.white?'sel':'')+'" '+(host?'':'disabled')+'>あり</button></div>'+(host?'':'<div class="note" style="margin-top:8px">ホストが決めます</div>')+'</div>'+
       scoreBoard()+(host?'<div class="btns"><button class="cta" id="myStart" '+(M.members.length<3?'disabled':'')+'>'+(M.members.length<3?'あと'+(3-M.members.length)+'人で開始できる':'ゲームスタート')+'</button></div>':'<div class="note">ホストがスタートするのを待っています</div>')+chatBox());
     $('myFr').onclick=()=>inviteFriendsDialog('wolf',M.code);
     $('myInvite').onclick=()=>shareText('アツマルでミヤブレ！やろう！\nあいことば：'+M.code+'\n👇ここから入れるよ\n'+link);
-    if(host){$('myStart').onclick=mysStart;document.querySelectorAll('[data-s]').forEach(bt=>bt.onclick=()=>msend({t:'set',talk:+bt.dataset.s}));document.querySelectorAll('[data-gn]').forEach(bt=>bt.onclick=()=>msend({t:'set',genre:bt.dataset.gn}));document.querySelectorAll('[data-w]').forEach(bt=>bt.onclick=()=>msend({t:'set',white:bt.dataset.w==='1'}))}bindChat();return}
+    if(host){$('myStart').onclick=mysStart;document.querySelectorAll('[data-s]').forEach(bt=>bt.onclick=()=>msend({t:'set',talk:+bt.dataset.s}));document.querySelectorAll('[data-gn]').forEach(bt=>bt.onclick=()=>msend({t:'set',genre:bt.dataset.gn}));const th=$('myTheme');if(th)th.onchange=()=>msend({t:'set',theme:th.value.trim().slice(0,20)});document.querySelectorAll('[data-w]').forEach(bt=>bt.onclick=()=>msend({t:'set',white:bt.dataset.w==='1'}))}bindChat();return}
   if(M.phase==='intro'){morph(b,'<div style="margin-top:12vh">'+wordCard()+'</div><div class="note">ジャンル：'+MYS_GN[g.genre||'all']+'<br>まもなく「ひとことヒント」タイム</div>');return}
   if(M.phase==='hint'){const mine=g.turn===me.id,done=(g.hints[g.hr]||{})[me.id];
     morph(b,timerRow('ひとことヒント '+(g.hr+1)+'周目 ・ '+(mine?'<b style="color:var(--gold,#ffd23a)">あなたの番！</b>':esc(pl(g.turn).name)+' さんの番'))+wordCard(true)+
@@ -9482,6 +9492,9 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'AIがやってきた：ミヤブレ！のAIお題・参謀ミナト',items:[
+ ['🐺','ミヤブレ！に「AIおまかせ」','ジャンルで「AIおまかせ」を選ぶと、AIが毎回ちがうお題を作るよ。テーマ（例：推し活・冬）も入れられる'],
+ ['🌍','参謀ミナトが話せるように','地球戦争で、文章で命令するとミナトが動いてくれるよ']]},
  {date:'冬休みイベントと星空フェスに新しい絵',items:[
   ['❄️','冬休みイベント','入口とイベントの画面に、スノードームの絵がつきました。もらえる称号には、それぞれ小さな絵（手ぶくろ・雪だるまトロフィー・勲章・プレゼント・雪の結晶）'],
   ['🌠','冬の星空フェス','「集めた星のかけら」に星の入ったびん、もらえる称号に望遠鏡と星をつかまえる網の絵。手に入れた称号は色がつきます']]},
@@ -10083,7 +10096,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'262',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'263',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10655,7 +10668,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=262" defer></script>
+<script src="v140.js?v=263" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">

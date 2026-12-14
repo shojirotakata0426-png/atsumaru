@@ -56,6 +56,11 @@ td.num{font-family:var(--en);text-align:right;white-space:nowrap}
 .req p{font-size:13.5px;font-weight:700;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .req .rp{margin-top:8px;font-size:12px;color:var(--cy);font-weight:700;background:rgba(91,227,255,.07);border-radius:10px;padding:7px 9px}
 .req .act{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.aibar{display:flex;gap:8px;align-items:center;margin:2px 0 10px}.aibar button{border:1px solid rgba(190,150,255,.45);background:rgba(160,120,255,.14);color:#e7dcff;font:inherit;font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 13px}
+.aibar span{font-size:11px;opacity:.6}
+.aidg{margin:0 0 12px;padding:12px 13px;border-radius:14px;background:rgba(160,120,255,.09);border:1px solid rgba(190,150,255,.28);font-size:13px;line-height:1.7}
+.aidg b{display:block;margin-top:6px;color:#e7dcff}.aidg b:first-child{margin-top:0}.aidg .muted{font-size:11px}
+.req .act button.ai{border-color:rgba(190,150,255,.45);color:#e7dcff}
 .req button{font-family:inherit;font-weight:800;font-size:12px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff}
 .req button.ok{background:linear-gradient(135deg,var(--or),var(--pk));border:0}
 .req textarea{width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:13px;padding:9px;min-height:70px}
@@ -88,7 +93,9 @@ const md=d=>{const x=new Date(d);return (x.getMonth()+1)+'/'+x.getDate()};
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<3600?Math.round(s/60)+'分前':s<86400?Math.round(s/3600)+'時間前':Math.round(s/86400)+'日前'};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
 const EVN={open:'アプリを開く',warp_biz:'ビジネスの星へ',warp_galaxy:'銀河へ',warp_earth:'地球戦争へ',warp_system:'太陽系へ',biz_co:'会社',biz_stock:'株',biz_home:'ビジネス ホーム',biz_vs:'企業対抗戦',biz_friends:'フレンド',biz_pachi:'パチンコ',biz_race:'競馬',biz_prop:'不動産',biz_rank:'ランキング',biz_fx:'FX',biz_shop:'ショップ',biz_kuji:'くじ',biz_work:'お仕事',biz_hl:'ハイ&ロー',biz_roul:'ルーレット',dau_web:'Web版の利用',game_plaza:'ひろば',game_ippo:'イッポ',game_sync:'アワセロ',ippo_open:'イッポを開く'};
-let D=null,reqFilter='new';
+let D=null,reqFilter='new',AIDG=null;const AIDRAFT={};
+async function aiAsk(task,vars){try{const call=sb.functions.invoke('ai',{body:{task,vars:vars||{}}});const r=await Promise.race([call,new Promise(res=>setTimeout(()=>res({timeout:1}),40000))]);if(!r||r.timeout)return{ok:false,msg:'時間がかかりすぎたので止めました'};if(r.error){try{return await r.error.context.json()}catch(e){return null}}return r.data}catch(e){return null}}
+function aidgHTML(g){return '<div class="aidg">'+esc(g.t).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith('■')?'<b>'+l.replace(/^■\s*/,'')+'</b>':'<div>'+l+'</div>').join('')+'<div class="muted" style="margin-top:6px">AIのまとめ・'+new Date(g.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+'</div></div>'}
 function bars(arr){const mx=Math.max(1,...arr.map(x=>x.n));return '<div class="bars">'+arr.map(x=>'<div class="b"><s>'+x.n+'</s><i style="height:'+(x.n/mx*80+2)+'%"></i><em>'+md(x.d)+'</em></div>').join('')+'</div>'}
 function hbars(obj,limit){const e=Array.isArray(obj)?obj:Object.entries(obj||{}).map(([k,n])=>({k,n}));e.sort((a,b)=>b.n-a.n);const list=e.slice(0,limit||12);const mx=Math.max(1,...list.map(x=>x.n));
   return '<div class="hb">'+list.map(x=>'<span class="l">'+esc(EVN[x.k]||x.k)+'</span><span class="t"><i style="width:'+(x.n/mx*100)+'%"></i></span><span class="n">'+x.n+'</span>').join('')+'</div>'}
@@ -105,10 +112,11 @@ function render(){const d=D,u=d.users,e=d.earth,bz=d.biz,sv=d.survey||{},rq=d.re
     '<div class="card"><h2>新しく来た人 <span class="tg">7 DAYS</span></h2>'+bars(u.new7)+'</div></div>'+
   '<div class="card"><h2>よく使われている所 <span class="tg">7 DAYS</span></h2>'+hbars(d.events,16)+'</div>'+
   '<div class="card"><h2>要望箱 <span class="tg">'+rq.new+' 件 未対応</span></h2>'+
+    '<div class="aibar"><button id="aiDigest">AIで未対応をまとめる</button><span>要望とバグ報告から、急ぎ・多い声・すぐ直せそうなものを整理</span></div><div id="aiDg">'+(AIDG?aidgHTML(AIDG):'')+'</div>'+
     '<div class="seg">'+[['new','未対応'],['done','対応済み'],['skip','見送り'],['all','すべて']].map(x=>'<button data-f="'+x[0]+'" class="'+(reqFilter===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
     (reqs.length?reqs.map(r=>'<div class="req" data-id="'+r.id+'"><div class="top"><span class="pill '+esc(r.status)+'">'+({new:'未対応',done:'対応済み',skip:'見送り',doing:'対応中'}[r.status]||esc(r.status))+'</span><span class="pill">'+esc(r.cat||'')+'</span><span class="muted">'+esc(r.name||'')+'・'+ago(r.created_at)+'</span><span class="v">▲'+(r.votes|0)+'</span></div>'+
       '<p>'+esc(r.body)+'</p>'+(r.reply?'<div class="rp">返信：'+esc(r.reply)+'</div>':'')+
-      '<div class="act">'+(r.status!=='done'?'<button class="ok" data-a="done">対応済みにする</button>':'')+(r.status!=='doing'?'<button data-a="doing">対応中</button>':'')+(r.status!=='skip'?'<button data-a="skip">見送り</button>':'')+'<button data-a="reply">返信を書く</button>'+(r.status!=='new'?'<button data-a="new">未対応に戻す</button>':'')+'</div></div>').join(''):'<div class="muted">この条件の要望はありません</div>')+'</div>'+
+      '<div class="act">'+(r.status!=='done'?'<button class="ok" data-a="done">対応済みにする</button>':'')+(r.status!=='doing'?'<button data-a="doing">対応中</button>':'')+(r.status!=='skip'?'<button data-a="skip">見送り</button>':'')+'<button data-a="reply">返信を書く</button><button class="ai" data-a="aireply">AIで返信案</button>'+(r.status!=='new'?'<button data-a="new">未対応に戻す</button>':'')+'</div></div>').join(''):'<div class="muted">この条件の要望はありません</div>')+'</div>'+
   '<div class="card"><h2>地球戦争 <span class="tg">EARTH</span></h2><div class="tiles">'+
     '<div class="tile"><b>'+e.nations+'</b><span>生きている国</span></div><div class="tile"><b>'+e.battles+'</b><span>いま戦闘中</span></div>'+
     '<div class="tile"><b>'+e.moving+'</b><span>行軍中の部隊</span></div><div class="tile"><b>'+e.allis+'</b><span>連合軍</span></div></div>'+
@@ -125,12 +133,16 @@ function render(){const d=D,u=d.users,e=d.earth,bz=d.biz,sv=d.survey||{},rq=d.re
     ((sv.msgs||[]).filter(m=>m&&m.trim()).length?'<div class="muted" style="margin:12px 0 4px">ひとこと・変えてほしいこと</div>'+sv.msgs.filter(m=>m&&m.trim()).map(m=>'<div class="msg">'+esc(m.replace(/^ \/ /,''))+'</div>').join(''):'')+'</div>'+
   '<div class="card"><h2>ご意見（旧窓口） <span class="tg">FEEDBACK</span></h2>'+(d.fb.length?d.fb.map(f=>'<div class="msg"><span class="pill '+esc(f.status==='done'?'done':'new')+'">'+esc(f.status||'new')+'</span> '+esc(f.body)+' <span class="muted">'+esc(f.name||'')+'・'+ago(f.created_at)+'</span></div>').join(''):'<div class="muted">まだありません</div>')+'</div>';
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{reqFilter=b.dataset.f;render()});
+  const dg=$('aiDigest');if(dg)dg.onclick=async()=>{dg.disabled=true;dg.textContent='AIがまとめています…';const r=await aiAsk('admin_digest',{});dg.disabled=false;dg.textContent='AIで未対応をまとめる';
+    if(r&&r.ok){AIDG={t:String(r.out),at:Date.now()};$('aiDg').innerHTML=aidgHTML(AIDG)}else toast((r&&r.msg)||'AIにつながりませんでした')};
   document.querySelectorAll('.req').forEach(el=>{const id=+el.dataset.id;el.querySelectorAll('button[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
+    if(a==='aireply'){if(el.querySelector('textarea'))return;b.disabled=true;b.textContent='考え中…';const r0=D.req.list.find(x=>x.id===id);const ans=await aiAsk('admin_reply',{id,status:r0?r0.status:'new'});b.disabled=false;b.textContent='AIで返信案';
+      if(!ans||!ans.ok){toast((ans&&ans.msg)||'AIにつながりませんでした');return}AIDRAFT[id]=String(ans.out).trim();el.querySelector('button[data-a="reply"]').click();return}
     if(a==='reply'){if(el.querySelector('textarea'))return;const r=D.req.list.find(x=>x.id===id);const box=document.createElement('div');
-      box.innerHTML='<textarea maxlength="500" placeholder="要望箱ページで本人やみんなに見える返信です">'+esc(r.reply||'')+'</textarea><div class="act"><button class="ok" data-s="done">返信して対応済み</button><button data-s="keep">返信だけ保存</button></div>';
+      box.innerHTML='<textarea maxlength="500" placeholder="要望箱ページで本人やみんなに見える返信です">'+esc(AIDRAFT[id]||r.reply||'')+'</textarea>'+(AIDRAFT[id]?'<div class="muted" style="font-size:11px;margin:4px 0 0">AIの下書きです。直してから保存してね</div>':'')+'<div class="act"><button class="ok" data-s="done">返信して対応済み</button><button data-s="keep">返信だけ保存</button></div>';
       el.appendChild(box);box.querySelectorAll('button').forEach(x=>x.onclick=()=>save(id,x.dataset.s==='done'?'done':r.status,box.querySelector('textarea').value));return}
     save(id,a,null)})})}
-async function save(id,status,reply){const{data,error}=await sb.rpc('admin_req_set',{p_id:id,p_status:status,p_reply:reply});
+async function save(id,status,reply){delete AIDRAFT[id];const{data,error}=await sb.rpc('admin_req_set',{p_id:id,p_status:status,p_reply:reply});
   if(error||!data||!data.ok){toast('保存できませんでした');return}toast('保存しました');const r=D.req.list.find(x=>x.id===id);if(r){if(r.status==='new'&&status!=='new')D.req.new--;else if(r.status!=='new'&&status==='new')D.req.new++;r.status=status;if(reply!=null)r.reply=reply.trim()}render()}
 async function load(){const{data:s}=await sb.auth.getSession();if(!s.session){$('app').innerHTML='<div class="gate"><b>運営専用です</b><span>アツマルにログインした端末で開いてください</span></div>';$('upd').textContent='';return}
   const{data,error}=await sb.rpc('admin_dash');
