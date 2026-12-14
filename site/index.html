@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v265',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v266',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -254,7 +254,7 @@ button.w:active{transform:scale(.96)}
 .ip-stage{position:relative;height:min(46vh,380px);margin:8px -16px 0}
 #ipCv{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
 .ip-title{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:'Zen Maru Gothic';font-weight:900;font-size:15px;letter-spacing:.06em;color:#ffd6e0;text-shadow:0 2px 14px rgba(0,0,0,.8);pointer-events:none}
-.ip-hint{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12px;color:var(--sub);pointer-events:none;transition:opacity .6s;animation:bob 1.6s ease-in-out infinite}
+.ip-hint{position:absolute;left:12px;right:12px;top:10px;text-align:center;font-size:14px;line-height:1.35;color:var(--sub);pointer-events:none;transition:opacity .6s;animation:ipHintIn .45s cubic-bezier(.2,.9,.3,1) both}@keyframes ipHintIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes bob{50%{transform:translateY(4px)}}
 .ip-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 .ip-tabs button{height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;font-weight:700;color:var(--sub)}
@@ -2699,6 +2699,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 .yr-hint{text-align:center;font-size:11px;letter-spacing:.14em;color:rgba(244,239,230,.4)}
 .yr-note{font-size:11px;color:rgba(244,239,230,.45)}
 @media (prefers-reduced-motion:reduce){.yr-sl>*{opacity:1;transform:none}.yr-card::after{display:none}}
+.q-res-ic{display:block;width:88px;height:88px;margin:2px auto -6px;object-fit:contain;animation:qResIc .62s cubic-bezier(.2,1.3,.4,1) both}@keyframes qResIc{from{opacity:0;transform:translateY(-14px) scale(.86)}to{opacity:1;transform:none}}.q-hg{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-right:4px}body.lowfx .q-res-ic{animation-duration:.01s}@media (prefers-reduced-motion:reduce){.q-res-ic{animation:none}}
 </style>
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -3089,7 +3090,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=265';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=266';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -4677,7 +4678,7 @@ async function bzStable(keep){const el=$('bzStable');if(!el)return;const bb=$('b
      '<div class="hs-btns"><button data-ht="spd" data-h="'+h.id+'">🏃 スピード<small>10万</small></button><button data-ht="sta" data-h="'+h.id+'">🫀 スタミナ<small>10万</small></button><button data-ht="pow" data-h="'+h.id+'">💪 パワー<small>10万</small></button><button data-ht="rest" data-h="'+h.id+'">💤 休ませる<small>無料</small></button></div>'+
      '<div class="hs-btns sm">'+(h.status==='hungry'?'<button data-hf="'+h.id+'">🥕 飼い葉代をはらう</button>':'')+'<button data-htg="'+h.id+'">📅 出走：'+(h.target_race?esc(rcInfo(h.target_race).short+' '+rcInfo(h.target_race).time):'おまかせ')+'</button><button data-hi="shoe" data-h="'+h.id+'">🧲 勝負蹄鉄'+(h.shoe?'（あと'+h.shoe+'戦）':'')+'</button><button data-hi="carrot" data-h="'+h.id+'">🥕 回復ニンジン</button>'+'<button data-hj="'+h.id+'">🏇 騎手：'+(jk?esc(jk.name)+' '+'★'.repeat(jk.skill):'おまかせ')+'</button><button data-hs="'+h.id+'">🎯 作戦：'+esc(h.style)+'</button>'+(lg==='local'?'<button data-hm="'+h.id+'">⬆️ 中央へ移籍</button>':'')+'<button data-hr="'+h.id+'">👋 引退</button></div></div>'};
   const SCH='<div class="hs-sch"><b>🏇 レースの時間割（1日20レース）</b>'+Object.entries(RC_LG).map(([k,v])=>'<div class="rc-tt '+k+'"><em>'+v.n+'</em>'+rcDay(k).map(r=>{const ri=rcInfo(r);return '<span class="'+(r*60<=bzSec()?'done':'')+(ri.big?' big':'')+'">'+ri.time+'</span>'}).join('')+'</div>').join('')+'<small>👑 18Rは賞金5倍。中央は賞金1.5倍だけど相手も強い</small></div>';el.innerHTML='<div class="hs-head"><b>🐴 マイ厩舎</b><small>所持金 '+yen(d.cash||0)+'</small></div>'+SCH+(H.length?H.map(card).join(''):'<div class="hs-empty"><canvas width="300" height="170" data-hl=\''+esc(JSON.stringify(hrNpcLook(7)))+'\' data-n=""></canvas><h4>馬主になろう！</h4><p class="bz-p">地方は500万円・中央は2000万円で子馬を買って、名前と見た目を決めよう。トレーニングでデビューさせると、<b>自動でレースに出走</b>して、3着以内に入ると賞金がもらえる（アプリを閉じていてもOK）。</p></div>')+
-   (H.length<3?'<button class="cta" style="width:100%" id="hsBuy">🐴 馬を買う（地方500万円・中央2000万円）</button>':'')+
+   (H.length<5?'<button class="cta" style="width:100%" id="hsBuy">🐴 馬を買う（地方500万円・中央2000万円）</button>':'')+
    '<div class="hs-rule"><b>しくみ</b><ul><li>飼い葉代：1頭 <b>15万円/日</b>（毎日自動で引かれる。足りないとレースに出られない）</li><li>トレーニング：1回10万円・1日4回まで。3回でデビュー</li><li>レース：地方・中央それぞれ1日20レース（45分ごと）。自分の馬のリーグに自動で出走（2レースに1回・1日6回まで）</li><li>賞金（地方）：1着40万・2着17万・3着8万・4着4万・5着2万。<b>中央は1.5倍</b>、<b>18Rは5倍</b></li><li>騎手：★が多いほど馬が強くなる。契約金は1回だけ（★5は1000万）</li><li>疲れがたまると調子が下がる。休ませると回復（時間でも回復）</li><li>📅 出走レースを指名できる（18Rをねらおう）</li><li>🧲 勝負蹄鉄：3戦のあいだ力+5%（300万）・🥕 ニンジン：疲れ-40（50万）</li><li>🍼 3勝以上で引退した馬から子馬が作れる（1000万・力を受けつぐ）</li></ul></div>'+
    ((d.retired||[]).length?'<div class="hs-top10"><b>🌾 引退した馬（牧場）</b>'+d.retired.map(p=>'<div class="hs-tr"><em>'+(p.gen>1?p.gen+'代':'🐴')+'</em><span>'+esc(p.name)+'</span><small>'+p.races+'戦'+p.wins+'勝</small>'+(p.wins>=3&&p.bred_n<3?'<button class="hs-brb" data-hbr="'+p.id+'">🍼 子ども '+p.bred_n+'/3</button>':'<b>'+coMan(p.earnings)+'</b>')+'</div>').join('')+'</div>':'')+
    ((d.top||[]).length?'<div class="hs-top10"><b>🏆 賞金ランキング</b>'+d.top.map((t,i)=>'<div class="hs-tr"><em>'+(i+1)+'</em><span>'+esc(t.name)+'</span><small>'+esc(t.owner)+'</small><b>'+coMan(t.earnings)+'</b></div>').join('')+'<button class="hs-more" id="hsRank">30位まで見る<i>›</i></button></div>':'');
@@ -4706,7 +4707,7 @@ function hrTarget(h,done){if(!h)return;const lg=h.league||'local',s=bzSec();cons
   bzModal('<h4>📅 '+esc(h.name)+' の出走レース</h4><p class="bz-note">えらんだレースに優先して出走するよ（発走80分前に出馬表が決まる）。おまかせだと、2レースに1回くらい自動で出る。</p><div class="jk-list"><button data-tr="0" class="'+(!h.target_race?'on':'')+'"><b>おまかせ（自動）</b><span></span><em></em></button>'+
     L.map(r=>{const ri=rcInfo(r);return '<button data-tr="'+r+'" class="'+(h.target_race===r?'on':'')+'"><b>'+esc(ri.name)+'</b><span class="jk-s">'+(ri.big?'👑 賞金5倍':'')+'</span><em>'+(new Date(r*60e3).getDate()!==new Date(s*1e3).getDate()?'あした ':'')+ri.time+'</em></button>'}).join('')+'</div><div class="bz-btns"><button class="ghost" onclick="bzClose()">とじる</button></div>');
   document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=async()=>{const r=+b.dataset.tr;const x=await bzRpc('biz_horse_target',{p_id:h.id,p_race:r||null});if(x&&x.ok){bzClose();toast(r?'📅 '+rcInfo(r).name+' に出走予定！':'おまかせにした');hap(8);done()}else toast((x&&x.msg)||'できなかった')})}
-function hrBreed(p,done){if(!p)return;bzModal('<h4>🍼 '+esc(p.name)+' の子ども</h4><p class="bz-p">'+p.wins+'勝した '+esc(p.name)+' の力を少し受けついだ子馬が生まれるよ（1000万円・1頭の親から3頭まで）。</p><p class="bz-lbl">子馬の名前（2〜9文字）</p><input class="bz-in" id="brNm" maxlength="9" placeholder="例：'+esc(p.name.slice(0,4))+'ジュニア"><div class="bz-btns"><button class="cta" id="brGo">🍼 1000万円で生まれる</button><button class="ghost" onclick="bzClose()">やめる</button></div>');
+function hrBreed(p,done){if(!p)return;bzModal('<h4>🍼 '+esc(p.name)+' の子ども</h4><p class="bz-p">'+p.wins+'勝した '+esc(p.name)+' の力を少し受けついだ子馬が生まれるよ（1000万円・1頭の親から3頭まで）。</p><p class="bz-lbl">子馬の名前（2〜12文字）</p><input class="bz-in" id="brNm" maxlength="12" placeholder="例：'+esc(p.name.slice(0,4))+'ジュニア"><div class="bz-btns"><button class="cta" id="brGo">🍼 1000万円で生まれる</button><button class="ghost" onclick="bzClose()">やめる</button></div>');
   $('brGo').onclick=async()=>{const nm=$('brNm').value.trim();if(nm.length<2){toast('名前は2文字以上だよ');return}$('brGo').disabled=true;const r=await bzRpc('biz_horse_breed',{p_parent:p.id,p_name:nm});if(r&&r.ok){bzClose();confetti&&confetti(100);toast('🍼 '+nm+' が生まれた！');await bizLoad();done()}else{toast((r&&r.msg)||'できなかった');$('brGo').disabled=false}}}
 function hrJockey(h,JK,done){if(!h)return;const cur=JK.find(j=>j.id===h.jockey);
   bzModal('<h4>🏇 '+esc(h.name)+' の騎手</h4><p class="bz-note">★が多い騎手ほど馬の力を引き出す（★5で約7%強くなる）。契約金は1回だけ。おまかせだと★1〜2のフリー騎手が乗るよ</p><div class="jk-list"><button data-jk="0" class="'+(!cur?'on':'')+'"><b>おまかせ</b><span class="jk-s">'+JK_STAR(1)+'</span><em>無料</em></button>'+JK.slice().sort((a,b)=>b.skill-a.skill).map(j=>'<button data-jk="'+j.id+'" class="'+(cur&&cur.id===j.id?'on':'')+'"><b>'+esc(j.name)+'</b><span class="jk-s">'+JK_STAR(j.skill)+'</span><em>'+(cur&&cur.id===j.id?'契約中':j.fee?yen(j.fee):'無料')+'</em></button>').join('')+'</div><div class="bz-btns"><button class="ghost" onclick="bzClose()">とじる</button></div>');
@@ -4716,7 +4717,7 @@ function hrJockey(h,JK,done){if(!h)return;const cur=JK.find(j=>j.id===h.jockey);
 function hrBuyForm(){const F=HRV.form={name:'',coat:0,blaze:1,sock:0,cloth:0,style:'先行',league:'local'};const look=()=>({coat:HR_COATS[F.coat][1],mane:HR_COATS[F.coat][2],blaze:F.blaze,sock:F.sock,cloth:HR_CLOTH[F.cloth]});
   const draw=()=>{bzModal('<h4>🐴 子馬をえらぶ</h4><canvas class="hb-pv" width="300" height="180" data-hl=\''+esc(JSON.stringify(look()))+'\' data-n=""></canvas>'+
     '<p class="bz-lbl">どこで走らせる？</p><div class="hb-lg">'+[['local','地方','500万円','いまのレース。はじめての人に'],['central','中央','2000万円','賞金1.5倍・相手も強い。子馬も少し強い']].map(x=>'<button data-hlg="'+x[0]+'" class="'+x[0]+(F.league===x[0]?' on':'')+'"><b>'+x[1]+'</b><em>'+x[2]+'</em><small>'+x[3]+'</small></button>').join('')+'</div>'+
-    '<p class="bz-lbl">名前（2〜9文字）</p><input class="bz-in" id="hbName" maxlength="9" placeholder="例：イッポノユメ" value="'+esc(F.name)+'">'+
+    '<p class="bz-lbl">名前（2〜12文字）</p><input class="bz-in" id="hbName" maxlength="12" placeholder="例：イッポノユメ" value="'+esc(F.name)+'">'+
     '<p class="bz-lbl">毛色</p><div class="hb-sw">'+HR_COATS.map((c,i)=>'<button data-hc="'+i+'" class="'+(F.coat===i?'on':'')+'"><i style="background:'+c[1]+';box-shadow:inset -6px -6px 0 '+c[2]+'"></i><small>'+c[0]+'</small></button>').join('')+'</div>'+
     '<p class="bz-lbl">顔の白いもよう</p><div class="hb-opt">'+['なし','星','流星','大流星'].map((t,i)=>'<button data-hbz="'+i+'" class="'+(F.blaze===i?'on':'')+'">'+t+'</button>').join('')+'</div>'+
     '<p class="bz-lbl">足の白いもよう</p><div class="hb-opt">'+['なし','前足','後ろ足','4本'].map((t,i)=>'<button data-hsk="'+i+'" class="'+(F.sock===i?'on':'')+'">'+t+'</button>').join('')+'</div>'+
@@ -5526,10 +5527,10 @@ function quizMsg(p){if(!Q)return;
       b.querySelector('.who').innerHTML=Object.entries(p.ans).filter(([,a])=>a.c===i).map(([id])=>avH((Q.players.find(x=>x.id===id)||{}).avatar)).join('')});
     document.querySelectorAll('.cd[data-end],.tbar i[data-end]').forEach(el=>el.removeAttribute('data-end'));
     renderRoster(p.gains);const mine=p.gains[me.id];const f=$('qFlash');
-    if(mine){f.textContent=(p.first===me.id?'いちばん早い！ ':'正解！ ')+'+'+mine;f.style.color='#7dffb2';sfx.win()}else{f.textContent=Q.picked===null?'時間切れ':'ざんねん';f.style.color='#ff9a8a';blip(200,.25,.05,'sawtooth')}}
+    if(mine){f.textContent=(p.first===me.id?'いちばん早い！ ':'正解！ ')+'+'+mine;f.style.color='#7dffb2';sfx.win()}else{if(Q.picked===null)f.innerHTML='<img class="q-hg" src="img/hourglass.webp" alt="" width="26" height="26">時間切れ';else f.textContent='ざんねん';f.style.color='#ff9a8a';blip(200,.25,.05,'sawtooth')}}
   else if(p.t==='end'){Q.over=true;Q.scores=p.scores;stageGuard=null;const arr=Q.players.map(pl=>({...pl,s:p.scores[pl.id]||0})).sort((a,b)=>b.s-a.s);const medal=['1','2','3','4'];
     const myRank=arr.findIndex(x=>x.id===me.id)+1;
-    SB().innerHTML='<div class="win">'+(myRank===1?'優勝！':myRank+'位')+'</div><div class="center subt">おつかれさま！</div>'+
+    SB().innerHTML='<img class="q-res-ic" src="img/'+(myRank===1?'meteor_medal':'buzzer')+'.webp" alt="" width="88" height="88"><div class="win">'+(myRank===1?'優勝！':myRank+'位')+'</div><div class="center subt">おつかれさま！</div>'+
       arr.map((x,i)=>'<div class="rk'+(i===0?' first':'')+(me&&x.id===me.id?' mine':'')+'" style="animation-delay:'+(i*.12)+'s"><div class="m">'+medal[i]+'</div><div class="a">'+avH(x.avatar)+'</div><div class="n">'+esc(x.name)+(x.bot?' <small class="cpu-t">CPU</small>':'')+(x.id===me.id?' <small style="color:var(--cyan)">きみ</small>':'')+'</div><div class="p">'+x.s+'</div></div>').join('')+
       '<div class="btns"><button class="cta" id="qAgain">もう一度マッチ</button><button class="ghost" id="qShare">結果をシェア</button><button class="ghost" id="qBack">惑星にもどる</button></div>';
     bindQuizEnd();try{SB().querySelectorAll('.rk .p').forEach((e,i)=>{const v=+e.textContent||0;if(!v||typeof moCount!=='function')return;e.textContent='0';setTimeout(()=>moCount(e,0,v,{dur:700}),250+i*120)})}catch(e){}mis('games');sfHit('quiz');if(myRank===1){sfx.win();confetti(90);bump('quizWin'),acClaim('win')}
@@ -9519,6 +9520,10 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'地球戦争で範囲をなぞって軍をえらべる・馬は5頭まで',items:[
+ ['🎯','範囲をなぞって軍をえらぶ','地球戦争の「軍」の一覧に「範囲をなぞってえらぶ」。地図を指で四角になぞると、その中の待機中の自分の軍をまとめてえらべて、行き先の州をタップすると、いつもの「軍を送る」画面がチェック済みで開きます'],
+ ['🐴','馬は5頭まで','ビジネスの星の馬主で、同時に飼える馬が3頭→5頭に。馬の名前も12文字まで使えます（飼い葉代は1頭ごとにかかります）'],
+ ['❓','ハヤオセ！の結果','結果の画面に、優勝したときは流星メダル、それ以外は早押しボタンの絵が出ます。時間切れのときは砂時計']]},
  {date:'あそびばに3Dレースと星止め',items:[
  ['🏁','ORRIVAEQ Q47','夕暮れの海岸を走る3Dレースが、あそびばに登場。今日と歴代のランキングつき。アツマルとつなぐと、完走するたびに10G（1日50Gまで）'],
  ['⭐','星止め','見えなくなった星を、ゲートでぴったり止めるゲーム。スマホ1台で1〜3人']]},
@@ -10131,7 +10136,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'265',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'266',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10703,7 +10708,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=265" defer></script>
+<script src="v140.js?v=266" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
