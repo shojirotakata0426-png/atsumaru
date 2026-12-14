@@ -10,6 +10,8 @@ const CONTACT_EMAIL='';                              // 問い合わせ用メー
 const LEGAL_DATE='2026年11月9日';                     // 規約・ポリシーの制定日
 const HUB_URL='https://matome-2f7.pages.dev/';                                 // まとめページのURL
 const SITE_LIST=[                                    // 仲間サイトのURL（独立させたら書きかえ）
+  ['orrivaeq','ORRIVAEQ Q47','夕暮れの海岸を走る3Dレース。ランキングつき','https://orrivaeq.pages.dev/'],
+  ['hoshidome','星止め','見えなくなった星をぴったり止める（1〜3人）','https://hoshidome.pages.dev/'],
   ['yukikoro','ゆきころ','雪玉をころがして大きくする、ふたりの読み合い勝負','https://yukikoro.pages.dev/'],
   ['furudome','ふるふるドーム','雪の町のスノードームをつくって、ふって、送る','https://furudome.pages.dev/'],
   ['posemosaic','ポーズモザイク','みんなのポーズで1まいの絵をつくる（4〜16人）','https://posemosaic.pages.dev/'],
