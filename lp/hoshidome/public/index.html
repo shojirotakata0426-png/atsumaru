@@ -23,7 +23,7 @@ c.beginPath();c.ellipse(0,0,124,26,0,-.78,Math.PI+.78);c.strokeStyle='#ffe8ba';c
 dot(-24,-11,6,'#312442');dot(24,-11,6,'#312442');arc(9,.2,2.94,'#312442',4);c.restore()
 if(visible){c.rotate(t);for(let i=17;i>0;i--)dot(155*Math.cos(i*.025),-155*Math.sin(i*.025),9-i*.5,'#ffd57288')
 c.translate(155,0);c.beginPath();for(let j=0;j<10;j++){let a=j*tau/10-Math.PI/2,q=j%2?9:20;c.lineTo(q*Math.cos(a),q*Math.sin(a))}c.closePath();c.strokeStyle='#573638';c.lineWidth=4;c.stroke();c.fillStyle='#fff6aa';c.fill();c.setTransform(2,0,0,2,420,420)}}
-function ui(a,b,d,e){$('links').hidden=state!=='end'&&state!=='home';$('title').textContent=a;$('msg').innerHTML=b;g.textContent=d;$('foot').textContent=e}
+function ui(a,b,d,e){$('links').querySelector('a').href='https://atsumaru-7sn.pages.dev/?from=hoshidome_'+(state==='home'?'home':'result');$('links').hidden=state!=='end'&&state!=='home';$('title').textContent=a;$('msg').innerHTML=b;g.textContent=d;$('foot').textContent=e}
 function home(){cancelAnimationFrame(frame);state='home';k=r=0;score=Array(n).fill(0);draw(-1.12);ui('星止め','星が消えても、同じ速さで回り続ける。<br>右の<b>ミント色のゲート</b>に来たら止めよう！','スタート','スマホ1台 ・ 交代制 ・ 全3回戦');$('players').innerHTML=[1,2,3].map(i=>'<button class="'+(i===n?'on':'')+'" onclick="n='+i+';home()">'+i+'人</button>').join('')}
 function board(){$('players').innerHTML=score.map((v,i)=>'<span>P'+(i+1)+'　<b>'+v+'</b></span>').join('')}
 function ready(){state='ready';draw(-1.12);board();ui('P'+(k+1)+' の番','スマホを持ったらスタート。<br>星は時計回り。<b>最初の通過</b>を狙おう。','スタート', 'ROUND '+(r+1)+' / 3')}
