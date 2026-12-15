@@ -164,7 +164,21 @@ h2.display{font-size:min(8vh,15vw)}.kicker{font-size:11px}
 .modes button{height:25px}.details{height:27px}.action{height:33px}
 h1.display{font-size:18vh}
 }
-body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.panel *{touch-action:pan-y}.sheet footer{grid-column:1/-1}#reload{padding:14px;color:#ffc29a}</style>
+body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.panel *{touch-action:pan-y}.sheet footer{grid-column:1/-1}#reload{padding:14px;color:#ffc29a}
+body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#paused,#result){display:none!important}
+#city{display:flex;align-items:center;justify-content:space-between;width:100%;background:#112735e6;border:1px solid #79dbdf85;color:white;padding:0 15px;border-radius:4px;height:44px;font-size:14px;font-weight:800;margin-top:9px;flex-shrink:0}#city b{font:600 11px var(--num);color:#7bf4ed}
+.modes button{white-space:nowrap;font-size:clamp(10px,1.2vw,12px)}.modes button:first-child{flex:1.38}
+#condition{position:absolute;top:calc(var(--top) + 93px);left:var(--pad);font:600 13px var(--ui);padding:5px 8px;background:#07131ec9;border-radius:4px}
+#condition i{display:block;background:#fff3;width:112px;margin-top:4px}#hpbar{display:block;height:4px}
+#touch button[data-drive=drift]{position:absolute;right:0;bottom:calc(100% + 8px);height:54px;color:#88fff3;border-color:#88fff3;background:#042228c9}
+#touch button[data-drive=drift].pressed{background:#17a0a0;color:white}
+#home>*{flex-shrink:0}#home .subtitle{margin-bottom:clamp(6px,2.5vh,22px)}
+#result{max-height:84dvh}#stats div{padding:6px 0}#result .display{font-size:clamp(33px,7.5vh,64px)}
+@media(orientation:portrait){#advice{top:28%}#touch button[data-drive=drift]{height:49px}#home .subtitle{margin-bottom:auto}}
+@media(max-height:540px) and (orientation:landscape){#home{top:51%;max-height:94dvh}#home .display{font-size:14vh}#home .subtitle{font-size:12px;margin:0 0 4px}#city{height:33px;font-size:12px;margin-top:5px;padding:0 8px}#city b{font-size:9px}#condition{top:calc(var(--top) + 67px);font-size:11px}#touch button[data-drive=drift]{right:calc(100% - min(12vw,105px,21vh));bottom:calc(min(13vw,90px,19vh) + 6px);height:40px;right:calc(min(12vw,105px,21vh) + 7px)}.sheet{display:block}#result{top:50%;max-height:92dvh}#home .modes button{font-size:10px}}
+.modes{background:#09131dc9}#garage{display:flex;justify-content:space-between;align-items:center;border-radius:6px;background:#090f19c9;border:1px solid #ffffff38;font-size:13px}#garage button{font:26px/38px system-ui;width:44px;color:#ffb891}#home .subtitle{font-size:0}#home .subtitle:before{content:'DRIVING CLUB';font-size:13px;letter-spacing:.23em}
+@media(max-height:540px) and (orientation:landscape){#home .subtitle,#home .kicker{display:none}#home h1{font-size:12vh!important;margin:0}#home{width: min(38vw,330px);top:50%;max-height:97dvh}#garage button{line-height:29px}#garage{font-size:11px}#home .action{height:36px}#home .plain{height:26px}#amx-row{margin-top:3px!important}#home .details{height:25px}}
+</style>
 <link rel="icon" href="/favicon.svg"><meta name="description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:title" content="ORRIVAEQ Q47｜アツマルのあそびば"><meta property="og:description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:image" content="https://orrivaeq.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body data-state="loading">
 <canvas id="world"></canvas>
@@ -188,15 +202,15 @@ body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.pan
 <div class="kicker">CALA VIREZZIA <i></i> <span id="km"></span></div>
 <h1 class="display">Q47<span>.</span></h1>
 <div class="subtitle">TIME ATTACK</div>
-<div class="modes"><button id="solo" class="chosen">タイムアタック</button><button id="race">CPUレース</button></div>
+<div id="garage"><button id="prevCar" aria-label="前の車">‹</button><strong id="vehicle"></strong><button id="nextCar" aria-label="次の車">›</button></div><div class="modes"><button id="solo" class="chosen">タイムアタック</button><button id="race">CPUレース</button><button id="trial">ドリフト</button></div>
 <div class="details"><span id="format"></span><span id="best"></span></div>
 <button class="action" id="start">スタート <svg><use href="#arrow"/></svg></button>
-<button class="plain" id="settings">操作方法・ドライブ設定</button>
+<button id="city">街を自由に走る <b>FREE DRIVE ↗</b></button><button class="plain" id="settings">操作方法・ドライブ設定</button>
 </div>
 <div id="keyhelp"><b>←</b><b>→</b> ステア <b>↑</b> 加速 <b>↓</b> ブレーキ <b>C</b> 視点</div>
 <div id="hud">
 <div id="clock"><div class="kicker" id="event"></div><div id="elapsed">0:00.000</div><div id="sectorline"><span id="split"></span><span id="delta"></span></div></div>
-<div id="progress"><div></div></div>
+<div id="condition"><span id="armor"></span><i><b id="hpbar"></b></i></div><div id="progress"><div></div></div>
 <div id="map"><canvas width="460" height="320"></canvas></div>
 <div id="instruments">
 <div class="bar"><div id="rev"></div></div>
@@ -207,7 +221,7 @@ body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.pan
 <div id="count" class="display"></div>
 <div id="touch">
 <div><button data-drive="left" aria-label="左"><svg><path d="M16 4 7 12l9 8"/></svg></button><button data-drive="right" aria-label="右"><svg><path d="M8 4l9 8-9 8"/></svg></button></div>
-<div><button data-drive="brake">BRAKE</button><button data-drive="throttle">GAS</button></div>
+<div><button data-drive="drift">DRIFT</button><button data-drive="brake">BRAKE</button><button data-drive="throttle">GAS</button></div>
 </div>
 </div>
 <div class="panel" id="paused"><div class="kicker">CALA VIREZZIA</div><h2 class="display">PAUSE</h2>
@@ -222,7 +236,7 @@ body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.pan
 <div id="replayUI"><div class="kicker">REPLAY</div><button class="sub" id="return">結果に戻る</button></div>
 <div id="prefs"><div class="sheet">
 <div class="kicker">DRIVE SETTINGS</div><h3>操作方法・ドライブ設定</h3>
-<p id="help"></p>
+<p id="help"></p><p>曲がる方向を押しながら DRIFT（スペース）を長押し。1回は最長4.6秒。連続で最大4倍。壁に当たる前に離し、1.15秒走って得点確定。耐久ゼロで爆発、約2秒後に復帰。</p><p id="personal"></p>
 <p>コーナー手前の赤い表示が減速の合図。コースの外側に膨らむ前に速度を落とそう。</p>
 <label>ステアリング補助<input type="checkbox" id="assist" checked></label>
 <label>自動ブレーキ<input type="checkbox" id="autobrake"></label>
@@ -230,5 +244,5 @@ body{height:100dvh}.panel{max-height:88dvh;overflow:auto;touch-action:pan-y}.pan
 <label>軽い画質<input type="checkbox" id="light"></label><button class="action" id="save">決定 <svg><use href="#arrow"/></svg></button>
 <footer id="amx-foot">ORRIVAEQ Q47 は <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_footer" target="_blank" rel="noopener">アツマル</a> の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営 ／ <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_contact" target="_blank" rel="noopener">お問い合わせ</a> ／ <a href="./licenses.txt" target="_blank" rel="noopener">ライセンス</a></footer>
 </div></div>
-<script src="./assets/coast-1.js"></script><script src="./assets/q47-r170-2.js"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./assets/coast-1.js"></script><script src="./assets/city-1.js"></script><script src="./assets/q47-r170-3.js"></script><script src="./assets/atsumaru-1.js" defer></script>
 </body></html>

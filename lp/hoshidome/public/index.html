@@ -1,36 +1,393 @@
 <!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/favicon.svg"><meta name="description" content="見えなくなった星をぴったり止めよう。スマホ1台で1〜3人、全3回戦。"><meta property="og:title" content="星止め｜アツマルのあそびば"><meta property="og:description" content="見えなくなった星をぴったり止めよう。スマホ1台で1〜3人、全3回戦。"><meta property="og:image" content="https://hoshidome.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>星止め | アツマル</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#23345c,#090e20 69%);color:#faf6e9;font:15px system-ui;text-align:center;min-height:100svh;user-select:none}main{margin:auto;width:min(92%,440px);padding:3vh 0}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font: bold 12px monospace;letter-spacing:2px;color:#96e9df}button{font:inherit;color:inherit;background:#19243e;border:1px solid #45506a;border-radius:15px;padding:12px;cursor:pointer;touch-action:manipulation}header button{font:12px system-ui;padding:6px 12px}h1{margin:15px 0 0;font-size:32px;letter-spacing:4px}canvas{display:block;width:min(100%,45svh);margin:auto}p{line-height:1.8;color:#cdd9ed;margin:0 0 18px;min-height:54px}nav>*{flex:1}#go{display:block;width:100%;font-size:20px;font-weight:900;background:#ffcb72;color:#241c24;border:none;padding:18px;box-shadow:0 5px #b66542;margin:15px 0}#go:active{transform:translateY(3px)}.on{border-color:#91f4dd;color:#91f4dd;background:#173442}small{color:#9daccc;letter-spacing:2px}b{color:#ffd186}
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}@media(prefers-reduced-motion:reduce){#go:active{transform:none}}@media(max-height:480px){main{padding:0}canvas{width:35dvh}h1{font-size:20px;margin:0}p{margin:0;line-height:1.3;min-height:38px}button,#go{padding:7px;margin:4px 0}}</style>
-<main><header>✦ ATSUMARU / 01<button id=reset>最初から</button></header><h1 id=title>星止め</h1><canvas width=840 height=840></canvas><p id=msg></p><nav id=players></nav><button id=go></button><small id=foot></small><div id="links"><a style="display:block;color:#ffd188;text-align:center;font:600 13px system-ui;padding:9px" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer style="color:#d5dae5;font:12px/1.6 system-ui;text-align:center;padding:10px 0">星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#66ffe0;--gold:#ffda6f;--muted:#aec3ec}
+body{margin:0;background:radial-gradient(ellipse at 30% 40%,#252770,transparent 56%),radial-gradient(ellipse at 90% 100%,#112856,transparent 70%),#080c29;color:#f6f6ff;text-align:center;font:600 15px/1.5 system-ui,sans-serif;min-height:100svh;user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+main{max-width:1040px;margin:auto;width:92%;padding:18px 0;display:flex;min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));flex-direction:column}
+header,nav,section,.label,.scores{display:flex;align-items:center;gap:8px}
+header{font:bold 12px monospace;letter-spacing:1.7px;color:#c5d5ff}
+header span{margin-right:auto}header span i{font:20px system-ui;color:var(--mint);vertical-align:middle}
+button{font:inherit;color:inherit;cursor:pointer;padding:10px 4px;border:1px solid #8295d35e;border-radius:14px;background:#17204bc9;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid white;outline-offset:3px}
+button:active{transform:translateY(2px)}
+header button{padding:6px 12px;font-size:12px;font-family:system-ui;border-radius:20px;height:36px}
+#sound{width:40px;padding:5px}
+#sound svg{height:21px;display:block;margin:auto}
+section{justify-content:center;gap:3%;margin:auto 0;padding:22px 0}
+#field{width:min(54%,68svh);display:block;aspect-ratio:1;touch-action:manipulation;flex-shrink:0}
+body[data-state=run] #field{cursor:pointer}
+@media(hover:hover){button:hover{filter:brightness(1.14)}}
+@media(max-height:620px) and (orientation:portrait){
+ #field{max-width:34svh}
+ body:not([data-state=home]) #field{max-width:41svh}
+}
+.panel{width:min(42%,400px)}
+h1{font-size:44px;line-height:1.22;letter-spacing:2px;margin:0;font-weight:1000;text-shadow:0 3px #4243ac,0 5px #0d1034}
+body[data-state=home] h1{font-size:clamp(46px,6.7vw,76px);transform:rotate(-5deg) skew(-6deg);color:#fff4ae;text-shadow:0 3px #ffba3c,0 6px #d7612e,0 8px #462562,0 12px 20px #120e49;letter-spacing:4px}
+body[data-state=home] h1:before,body[data-state=home] h1:after{content:"✦";font-size:.45em;display:inline-block;vertical-align:middle;color:var(--mint);text-shadow:0 2px #138fbc;transform:translate(-.28em,.37em)}
+body[data-state=home] h1:after{transform:translate(.2em,-.64em)}
+p{font-size:clamp(14px,1.5vw,17px);line-height:1.68;margin:20px 0;color:#e2e8ff;min-height:3.36em}
+b{color:var(--mint)}strong{color:var(--gold)}
+nav>*{flex:1}
+.label{justify-content:space-between;margin:15px 0 7px;font-size:12px;color:var(--muted)}
+#best{color:var(--gold);font-variant-numeric:tabular-nums}
+.on{background:#244962;border-color:var(--mint);color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+#go{display:block;width:100%;font-size:22px;font-weight:1000;color:#331937;background:linear-gradient(#ffe88b,#ffc451);border:2px solid #ffefb5;border-radius:18px;padding:14px;letter-spacing:2px;box-shadow:0 5px #b55d32,0 10px 26px #0b092c9c;margin:21px 0 17px}
+body[data-state=run] #go{background:linear-gradient(#99ffed,#44e6d0);border-color:#c1ffef;box-shadow:0 5px #1b8799}
+#go:active{transform:translateY(4px);box-shadow:none}
+small{color:#bdcaec;font-size:13px;letter-spacing:1px}
+#links{padding-top:2px;margin:0 auto}
+#links>a{display:inline-block;padding:7px 16px;color:var(--gold);font-size:14px}
+footer{color:#adbcdf;font:12px/1.8 system-ui;padding-top:8px}
+footer a{color:#b3e4ff}
+.scores{justify-content:center}
+.scores>div{flex:1;border-radius:14px;background:#111837;border:1px solid #374779;padding:11px 1px;font-size:13px;color:var(--muted)}
+.scores .active{border-color:var(--mint);background:#173754}
+.scores strong{display:block;font:900 25px/1.3 system-ui;font-variant-numeric:tabular-nums}
+.scores span{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ main{max-width:440px;padding:10px 0}
+ section{display:grid;grid-template-columns:100%;gap:0;padding:6px 0}
+ .panel{display:contents}
+ h1{grid-row:1;font-size:clamp(29px,4.5svh,38px);margin-top:3px}
+ body[data-state=home] h1{font-size:clamp(34px,5.6svh,54px);margin-top:14px}
+ #field{margin:auto;width:min(100%,43svh);grid-row:2}
+ body:not([data-state=home]) #field{width:min(100%,48svh)}
+ p{margin:0 0 3px;font-size:clamp(13px,3.8vw,16px)}
+ .label{margin:8px 0 4px}
+ nav button{padding:9px 0}
+ #go{margin:15px 0 13px;padding:12px;font-size:20px}
+ .scores{margin-top:10px}
+}
+@media(max-width:760px) and (max-height:740px){
+ #field{width:min(100%,39svh)}.label{margin:4px 0 2px;font-size:11px}
+ nav button{padding:7px 0;font-size:14px}#go{margin:12px 0;padding:9px}
+ header{font-size:11px}main{padding:5px 0}p{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ main{padding:5px 0;max-width:850px}section{display:flex;gap:4%;padding:4px 0}
+ #field,body:not([data-state=home]) #field{width:min(43%,80svh);margin:0}
+ .panel{display:block;width:50%}
+ h1,body[data-state=home] h1{font-size:26px;margin:0}
+ p{margin:6px 0 0;font-size:12px;line-height:1.4;min-height:2.8em}
+ .label{margin:4px 0 2px;font-size:10px}nav button{padding:5px 0;font-size:13px}
+ #go{padding:7px;margin:9px 0;font-size:16px}small{font-size:11px}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><span><i>✦</i> ATSUMARU / 01</span>
+<button id="sound" aria-label="効果音" aria-pressed="false" title="効果音">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="mute" d="M16 10l5 5m0-5-5 5"/></svg></button>
+<button id="reset">最初から</button></header>
+<section>
+<canvas id="field" width="840" height="840" aria-label="軌道上を進む星とミント色のゲート"></canvas>
+<div class="panel">
+<h1 id="title">星止め</h1>
+<p id="msg" aria-live="polite"></p>
+<div id="options">
+<div class="label">モード<span id="best"></span></div>
+<nav id="modes" aria-label="モード"><button>きほん</button><button>逆回転</button><button>２周目</button></nav>
+<div class="label">プレイヤー<span>スマホ1台で交代</span></div>
+<nav id="players" aria-label="プレイヤー人数"><button>1人</button><button>2人</button><button>3人</button></nav>
+</div>
+<div id="scores" class="scores"></div>
+<button id="go"></button>
+<small id="foot"></small>
+</div></section>
+<div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
 <script>
-const $=id=>document.getElementById(id),g=$('go'),c=document.querySelector('canvas').getContext('2d'),tau=2*Math.PI
-c.scale(2,2);c.translate(210,210)
-let n=2,k,r,state,score,start,period,angle,frame
-function dot(x,y,q,f){c.beginPath();c.arc(x,y,q,0,tau);c.fillStyle=f;c.fill()}
-function arc(q,a,b,f,w){c.beginPath();c.arc(0,0,q,a,b);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
-function draw(t,visible=true){
-c.clearRect(-210,-210,420,420)
-for(let i=1;i<95;i++)dot(Math.sin(i*431)*195,Math.cos(i*73)*190,i%4*.48,'#b2dfff88')
-arc(155,0,tau,'#607098',2)
-for(let i=0;i<60;i++)arc(167,i*tau/60,i*tau/60+.009,'#99b0d1',i%5?4:10)
-arc(155,-.15,.15,'#72f6df',13)
-c.save();c.rotate(-.32)
-let grad=c.createRadialGradient(-38,-55,4,0,0,90);grad.addColorStop(0,'#fff6c5');grad.addColorStop(.52,'#ffab66');grad.addColorStop(1,'#a64763')
-dot(0,0,86,grad);c.save();c.clip()
-for(let i=0;i<7;i++){c.beginPath();c.ellipse(0,i*27-103,95,21,0,0,Math.PI);c.strokeStyle='#a2324a33';c.lineWidth=12;c.stroke()}c.restore()
-c.beginPath();c.ellipse(0,0,124,26,0,-.78,Math.PI+.78);c.strokeStyle='#ffe8ba';c.lineWidth=9;c.stroke()
-dot(-24,-11,6,'#312442');dot(24,-11,6,'#312442');arc(9,.2,2.94,'#312442',4);c.restore()
-if(visible){c.rotate(t);for(let i=17;i>0;i--)dot(155*Math.cos(i*.025),-155*Math.sin(i*.025),9-i*.5,'#ffd57288')
-c.translate(155,0);c.beginPath();for(let j=0;j<10;j++){let a=j*tau/10-Math.PI/2,q=j%2?9:20;c.lineTo(q*Math.cos(a),q*Math.sin(a))}c.closePath();c.strokeStyle='#573638';c.lineWidth=4;c.stroke();c.fillStyle='#fff6aa';c.fill();c.setTransform(2,0,0,2,420,420)}}
-function ui(a,b,d,e){$('links').querySelector('a').href='https://atsumaru-7sn.pages.dev/?from=hoshidome_'+(state==='home'?'home':'result');$('links').hidden=state!=='end'&&state!=='home';$('title').textContent=a;$('msg').innerHTML=b;g.textContent=d;$('foot').textContent=e}
-function home(){cancelAnimationFrame(frame);state='home';k=r=0;score=Array(n).fill(0);draw(-1.12);ui('星止め','星が消えても、同じ速さで回り続ける。<br>右の<b>ミント色のゲート</b>に来たら止めよう！','スタート','スマホ1台 ・ 交代制 ・ 全3回戦');$('players').innerHTML=[1,2,3].map(i=>'<button class="'+(i===n?'on':'')+'" onclick="n='+i+';home()">'+i+'人</button>').join('')}
-function board(){$('players').innerHTML=score.map((v,i)=>'<span>P'+(i+1)+'　<b>'+v+'</b></span>').join('')}
-function ready(){state='ready';draw(-1.12);board();ui('P'+(k+1)+' の番','スマホを持ったらスタート。<br>星は時計回り。<b>最初の通過</b>を狙おう。','スタート', 'ROUND '+(r+1)+' / 3')}
-function run(){state='run';board();period=[3100,2600,2150][r];angle=-4.9-Math.random()*.95;start=performance.now();ui('P'+(k+1)+' の番','星の速さを覚えよう。<br>消えたら、頭の中で続きを追って！','止める','ROUND '+(r+1)+' / 3');tick()}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&state==="run"){cancelAnimationFrame(frame);ready()}});function pos(){return angle+(performance.now()-start)*tau/period}
-function tick(){let t=pos();if(t>=Math.PI)return stopGame(Math.PI);draw(t,t< -[1.1,1.85,2.6][r]);frame=requestAnimationFrame(tick)}
-function stopGame(t){cancelAnimationFrame(frame);state='result';let v=Math.max(0,100-Math.round(Math.abs(t)*49));score[k]+=v;draw(t);board();let last=k===n-1&&r===2;ui('＋'+v+' 点',t>=Math.PI?'時間切れ！<br>次はもう少し早めに。':(Math.abs(t)<.15?'ぴったり！':t<0?'早かった！':'遅かった！')+'<br>ゲートの中心まで <b>'+Math.round(Math.abs(t)*period/tau)+' ミリ秒</b>',last?'結果を見る':'次の番へ','ROUND '+(r+1)+' / 3')}
-g.onclick=()=>{if(state==='run')return stopGame(Math.min(Math.PI,pos()));if(state==='home'||state==='ready')return run();if(state==='end')return home();if(++k===n){k=0;r++}if(r<3)return ready();state='end';let m=Math.max(...score),w=score.flatMap((v,i)=>v===m?['P'+(i+1)]:[]);draw(0);ui(n===1?'記録':w.length>1?'引き分け！':w[0]+' 優勝！',w.join('・')+'<br><b>'+m+' / 300 点</b>','もう一度','FINAL SCORE')}
-$('reset').onclick=home;home()
+'use strict'
+const $=id=>document.getElementById(id),field=$('field'),c=field.getContext('2d'),tau=2*Math.PI,go=$('go'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const modes=['きほん','逆回転','２周目'],gold='#ffdd68',mint='#67ffe1',ink='#291845'
+let mode=0,n=2,k,r,state,rounds,scores,start,frame,last,points,delay,expired,saved=false
+const get=key=>{try{return localStorage.getItem('hoshidome.'+key)}catch{}}
+const put=(key,value)=>{try{localStorage.setItem('hoshidome.'+key,value);return true}catch{return false}}
+let audio,sound=get('sound')==='1'
+function soundUI(){
+ $('sound').setAttribute('aria-pressed',sound)
+ $('waves').style.display=sound?'':'none'
+ $('mute').style.display=sound?'none':''
+}
+function chime(notes,len=.15){
+ if(!sound)return
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)()
+ if(audio.state==='suspended')audio.resume()
+ notes.forEach((pitch,i)=>{
+ let osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*.075
+ osc.frequency.value=pitch;osc.type='sine'
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(.1,t+.01)
+ gain.gain.exponentialRampToValueAtTime(.0001,t+len)
+ osc.connect(gain).connect(audio.destination)
+ osc.start(t);osc.stop(t+len)
+ })
+ }catch{}
+}
+$('sound').onclick=()=>{sound=!sound;put('sound',+sound);soundUI();chime([659,988])}
+soundUI()
+function sky(){
+ const el=$('sky'),a=el.getContext('2d'),w=innerWidth,h=innerHeight
+ el.width=w;el.height=h
+ let seed=72
+ const rng=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<Math.min(w*h/2350,750);i++){
+ let x=rng()*w,y=rng()*h,q=rng()*1.3+.22
+ a.fillStyle=['#c8e8ff88','#c5c4ff66','#ffeec788'][i%3]
+ a.beginPath();a.arc(x,y,q,0,tau);a.fill()
+ if(i%13===0){a.fillRect(x-.6,y-4,1.2,8);a.fillRect(x-3,y-.6,6,1.2)}
+ }
+ for(let i=0;i<5;i++){
+ let x=rng()*w,y=rng()*h
+ let grad=a.createLinearGradient(x,y,x+120,y-48)
+ grad.addColorStop(0,'#9affff77');grad.addColorStop(1,'#9affff00')
+ a.beginPath();a.moveTo(x,y);a.lineTo(x+120,y-48);a.strokeStyle=grad;a.stroke()
+ }
+}
+window.addEventListener('resize',sky);sky()
+c.scale(2,2);c.translate(210,210);c.lineCap='round';c.lineJoin='round'
+function paint(fill,stroke,width){
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function oval(x,y,a,b,f,s,w){
+ c.beginPath();c.ellipse(x,y,a,b,0,0,tau);paint(f,s,w)
+}
+function dot(x,y,q,f){oval(x,y,q,q,f)}
+function arc(q,a,b,f,w){c.beginPath();c.arc(0,0,q,a,b);paint(null,f,w)}
+function path(d,f,s,w){
+ const p=new Path2D(d)
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}
+}
+function gradient(g,...colors){
+ colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g
+}
+function glow(x,y,q,color){
+ dot(x,y,q,gradient(c.createRadialGradient(x,y,0,x,y,q),color,color.slice(0,7)+'00'))
+}
+function spark(x,y,size,color){
+ c.save();c.translate(x,y);c.scale(size,size)
+ path('M0 -1 Q.1 -.1 .8 0 Q.1 .1 0 1 Q-.1 .1 -.8 0 Q-.1 -.1 0 -1',color);c.restore()
+}
+function mascot(t,hidden,win){
+ c.save()
+ c.translate(0,4*Math.sin(t*1.7))
+ c.rotate(-.18+.055*Math.sin(t*1.8))
+ // Saturn's outer ring and the kitten's crescent tail
+ oval(0,20,127,32,'#776efa',ink,5)
+ oval(0,20,126,31,null,'#c4d9ff',3)
+ oval(0,20,107,21,'#282267',ink,3)
+ path('M58 1 C111 14 82 -68 105 -52 C130 -33 109 23 78 26','#ff9b51',ink,5)
+ path('M89 -33 Q104 -25 112 -30 Q112 -54 100 -52 Q93 -52 89 -33','#ffe8b2')
+ const fur=gradient(c.createLinearGradient(-8,-83,10,77),'#fff5b3','#ffb055','#ff7c53','#d84368')
+ path('M-75 -24 Q-83 -106 -63 -96 L-26 -73 Q0 -81 26 -73 L63 -96 Q83 -106 75 -24 C104 49 47 76 0 76 C-47 76 -104 49 -75 -24Z',fur,ink,5)
+ for(const side of [-1,1]){
+ c.save();c.scale(side,1)
+ path('M42 -65 L63 -83 Q69 -82 67 -43Z','#ff8277','#fa8d55',3)
+ path('M59 -9 L80 -16 L80 -4Z M61 2 L81 0 L78 12Z','#e26348')
+ c.restore()
+ }
+ path('M-23 -72 Q-20 -43 -11 -72 M-7 -75 Q0 -34 7 -75 M11 -72 Q20 -43 23 -72','#ff9a46')
+ path('M-60 19 C-62 -9 -26 7 -11 -9 Q0 -18 11 -9 C26 7 62 -9 60 19 Q56 66 0 63 Q-56 66 -60 19','#fff3c9')
+ for(const side of [-1,1]){
+ c.save();c.scale(side,1)
+ oval(43,0,11,6,'#ff847c')
+ if(hidden||t%4.3>4.14)path('M18 -15 Q26 -9 35 -15',null,ink,4)
+ else if(win)path('M17 -11 Q25 -27 35 -11',null,ink,5)
+ else{
+ oval(26,-15,7.6,10,ink)
+ dot(24,-19,3,'white');dot(29,-11,1.5,'#aaaaff')
+ }
+ path('M58 -3 L83 -7 M59 5 L82 10',null,ink,2.6)
+ c.restore()
+ }
+ if(win)path('M-11 0 Q0 25 11 0Z','#f57385',ink,3)
+ else path('M-12 -2 Q-8 7 0 -1 Q8 7 12 -2',null,ink,3.5)
+ path('M-4 -6 Q0 -8 4 -6 L0 -2Z',ink,ink,2)
+ // Faceted glass rim
+ path('M-126 19 C-120 65 120 65 126 19 L125 31 C114 81 -114 81 -125 31Z','#7563ed',ink,4)
+ path('M-126 19 C-113 62 113 62 126 19 Q123 33 104 41 C59 68 -103 67 -126 19',gradient(c.createLinearGradient(-124,29,116,31),'#5fe2ff','#e8fffd','#71ffe2','#5baeff'),ink,2)
+ path('M-103 37 Q-73 52 -18 53',null,'white',3)
+ for(const side of [-1,1]){
+ c.save();c.scale(side,1)
+ oval(42,38,14,12,'#fff2bf',ink,3.5)
+ path('M39 43 L39 48 M45 43 L45 48',null,'#e4a45a',2.5)
+ c.restore()
+ }
+ spark(3,52,13,gold);spark(3,52,7,'#fff')
+ c.restore()
+}
+function comet(angle,dir,t,still){
+ c.save();c.rotate(angle);c.scale(1,dir)
+ if(!still) {
+ for(let j=45;j>0;j--){
+  const a=-j*.024
+  c.globalAlpha=1-j/46
+  arc(158,a,a+.028,j>20?'#f37587':'#ffb537',19-j*.39)
+  arc(158,a,a+.028,'#fff7a6',7-j*.14)
+  if(j%7===0)spark((158+(j%2?16:-16))*Math.cos(a),158*Math.sin(a),5+2*Math.sin(t*4+j),'#ffe698')
+ }
+ c.globalAlpha=1
+ }
+ c.translate(158,0);c.scale(1,dir);c.rotate(-angle+.23*Math.sin(t*3))
+ glow(0,0,50,'#ffb432b0')
+ const star='M0 -24 L8 -9 L25 -6 L13 7 L15 23 L0 15 L-15 23 L-13 7 L-25 -6 L-8 -9Z'
+ path(star,'#ffbe29',ink,7)
+ path(star,gradient(c.createLinearGradient(0,-16,0,20),'#fffca9','#ffda39','#ff9828'),'#fffaad',3)
+ oval(-5,-1,1.9,3,ink);oval(5,-1,1.9,3,ink)
+ path('M-2 4 Q0 7 2 4',null,ink,1.6)
+ c.restore()
+}
+function paintScene(now){
+ const t=reduce?0:now/1000,home=state==='home',run=state==='run',result=state==='result',end=state==='end'
+ let gate=home?(mode===1?-tau/4:0):rounds[r].gate,dir=mode===1?-1:1
+ let diff=run?position(now):result?delay:end?0:home?-1.12+.16*Math.sin(t*1.6):rounds[r].from
+ const hidden=run&&diff>=-rounds[r].hide,win=end||(result&&Math.abs(diff)<=.15)
+ if(run&&diff>=Math.PI){stop(Math.PI);return}
+ c.clearRect(-210,-210,420,420)
+ glow(0,0,202,hidden?'#813770bb':'#6157f5b0')
+ dot(0,0,158,'#13124d8c')
+ for(let i=0;i<52;i++){
+  let a=i*2.4,b=100+i*1.69
+  spark(b*Math.cos(a),b*Math.sin(a),2+i%5+1.5*Math.sin(i+2*t),i%3?'#b4c7ffad':'#ffe496')
+ }
+ arc(158,0,tau,'#5754bf',7);arc(158,0,tau,'#98aaff',2)
+ for(let i=0;i<60;i++)arc(173,i*tau/60,i*tau/60+.003,i%5?'#abb8ecaa':'#ebe5ff',i%5?3:8)
+ c.save();c.rotate(gate)
+ if(result&&Math.abs(diff)<Math.PI)arc(158,Math.min(0,dir*diff),Math.max(0,dir*diff),win?mint:'#ffa77c',6)
+ glow(158,0,50,mint+'80')
+ arc(158,-.15,.15,ink,24);arc(158,-.15,.15,mint,17);arc(158,-.15,.15,'#defff6',6)
+ path('M138 -7 L147 0 L138 7Z',mint,ink,1)
+ c.translate(3*Math.sin(t*4),0)
+ path('M194 -11 L177 0 L194 11Z',mint,ink,3)
+ c.restore()
+ mascot(t,hidden,win)
+ if(mode===2&&(run||state==='ready')){
+  const first=diff < -tau
+  c.save()
+  c.translate(0,104)
+  c.beginPath();c.roundRect(-44,-14,88,28,14)
+  paint('#141339',first?gold:mint,1.5)
+  c.fillStyle=first?gold:mint;c.textAlign='center';c.textBaseline='middle'
+  c.font='bold 15px system-ui';c.fillText(first?'１周目':'２周目',0,-1)
+  c.restore()
+ }
+ if(!hidden)comet(gate+diff*dir,dir,t,result||end)
+ if(win&&!reduce){
+  let q=(now-last)/1100
+  if(q<1){
+   c.globalAlpha=1-q*q
+   for(let i=0;i<48;i++){
+    let a=tau*i/48,d=(i%9*14+105)*Math.sqrt(q)
+    spark(d*Math.cos(a),d*Math.sin(a)+q*q*40,8-i%5,[mint,gold,'#ff829c','#fff'][i%4])
+   }
+   c.globalAlpha=1
+  }
+ }
+ if(run||!reduce)frame=requestAnimationFrame(paintScene)
+}
+function ui(title,msg,button,foot){
+ document.body.dataset.state=state
+ $('title').textContent=title;$('msg').innerHTML=msg
+ go.textContent=button;$('foot').textContent=foot
+ let home=state==='home',end=state==='end'
+ $('links').hidden=!home&&!end
+ $('links').querySelector('a').href='https://atsumaru-7sn.pages.dev/?from=hoshidome_'+(home?'home':'result')
+ $('options').hidden=!home;$('scores').hidden=home
+ if(!home){
+ const max=Math.max(...scores.map(total))
+ $('scores').innerHTML=scores.map((s,i)=>'<div class="'+((end?total(s)===max:i===k)?'active':'')+'">P'+(i+1)+'<strong>'+total(s)+'</strong><span>'+[0,1,2].map(j=>s[j]??'–').join(' · ')+'</span></div>').join('')
+ }
+ cancelAnimationFrame(frame)
+ paintScene(performance.now())
+}
+const total=s=>s.reduce((a,b)=>a+b,0)
+const record=()=>Number(get('best.'+mode))||0
+function home(){
+ state='home';r=k=0
+ for(let id of ['modes','players']){
+ Array.from($(id).children).forEach((el,i)=>{
+ let active=i===(id==='players'?n-1:mode)
+ el.classList.toggle('on',active)
+ el.setAttribute('aria-pressed',active)
+ el.onclick=()=>{if(id==='players')n=i+1;else mode=i;chime([523+110*i]);home()}
+ })
+ }
+ $('best').textContent='端末ベスト　'+(get('best.'+mode)===null?'—':record()+' 点')
+ ui('星止め',[
+ '星は消えても、同じ速さで時計回り。<br>右の<b>ミント色のゲート</b>で止めよう！',
+ '星は反時計回り。ゲートの位置も毎回変化！<br>消えた星を<b>ミント色のゲート</b>で止めよう。',
+ '星は時計回り。最初の通過は見送って、<br><strong>２周目</strong>に右の<b>ゲート</b>で止めよう！'
+ ][mode],'スタート','全3回戦 ・ 合計300点満点')
+}
+function begin(){
+ r=k=0;scores=Array.from({length:n},()=>[])
+ const gates=[-tau/4,tau/4,Math.PI]
+ rounds=[3100,2600,2150].map((period,i)=>({
+  gate:mode===1?gates.splice(Math.floor(Math.random()*gates.length),1)[0]:0,
+  from:-4.9-Math.random()*.95-(mode===2?tau:0),
+  hide:[1.1,1.85,2.6][i]+(mode===2?1.35:0),period
+ }))
+ run()
+}
+const roundLabel=()=>modes[mode]+'　・　第'+(r+1)+'回戦 / 全3回戦'
+function ready(paused=false){
+ state='ready'
+ ui('P'+(k+1)+' の番',(paused?'中断したので、もう一度。':n===1?'次は少し速くなるよ！':'P'+(k+1)+' にスマホを渡そう。')+'<br>'+['時計回り。右の<b>ゲート</b>を狙おう。','反時計回り。<b>ゲートの位置</b>を確認！','時計回り。<strong>２周目</strong>を狙おう。'][mode],'スタート',roundLabel())
+}
+function run(){
+ state='run';start=performance.now()
+ chime([440,659,880])
+ ui('P'+(k+1)+' の番',['時計回り。星が消えても同じ速さ！','反時計回り。星が消えても同じ速さ！','時計回り。<strong>２周目</strong>を狙って！'][mode]+'<br><b>ゲートの中心</b>に来たらタップ！','止める',roundLabel())
+}
+function position(now){return rounds[r].from+(now-start)*tau/rounds[r].period}
+function stop(diff){
+ if(state!=='run')return
+ state='result';last=performance.now();delay=Math.min(Math.PI,diff)
+ expired=delay>=Math.PI
+ points=Math.max(0,100-Math.round(Math.abs(delay)*49))
+ scores[k].push(points)
+ let hit=Math.abs(delay)<=.15,ms=Math.round(Math.abs(delay)*rounds[r].period/tau)
+ chime(hit?[523,659,784,1047,1319]:points>=60?[659,880]:[330,247],.28)
+ let desc=expired?'時間切れ！<br>次はもう少し早めに。':mode===2&&delay<=-tau+.15?'まだ１周目！<br><strong>２周目</strong>の通過を狙おう。':(hit?'<b>ぴったり！</b>':points>=80?'おしい！':'ゲートまであと一歩！')+'<br>'+(ms===0?'ど真ん中！':('<strong>'+ms+' ミリ秒</strong> '+(delay<0?'早かった！':'遅かった！')))
+ ui('＋'+points+' 点',desc,k===n-1&&r===2?'結果を見る':n===1?'次の回へ':'次の番へ',roundLabel())
+}
+function finish(){
+ state='end';last=performance.now()
+ const sums=scores.map(total),m=Math.max(...sums),w=sums.flatMap((v,i)=>v===m?['P'+(i+1)]:[])
+ let old=record(),fresh=m>old
+ saved=put('best.'+mode,Math.max(m,old))
+ chime([523,659,784,1047,784,1047],.32)
+ ui(n===1?'あなたの記録':w.length>1?'引き分け！':w[0]+' 優勝！',(n===1?'':w.join('・')+'　')+'<strong>'+m+' / 300 点</strong><br>'+(saved?(fresh?'<b>端末ベスト更新！</b>':'端末ベスト　'+old+' 点'):'この端末では記録を保存できません'),'もう一度',modes[mode]+'　・　最終結果')
+}
+function advance(){
+ if(state==='run')return stop(position(performance.now()))
+ if(state==='home'||state==='end'){window.scrollTo(0,0);return begin()}
+ if(state==='ready')return run()
+ if(k===n-1&&r===2)return finish()
+ if(++k===n){k=0;r++}
+ ready()
+}
+let pressed=false
+go.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ pressed=state==='run'
+ if(pressed)stop(position(performance.now()))
+}
+go.onclick=e=>{if(!pressed||e.detail===0)advance();pressed=false}
+field.onpointerdown=e=>{if(e.isPrimary&&e.button===0&&state==='run')stop(position(performance.now()))}
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();return}
+ if(e.code==='Space'&&!e.repeat&&(state==='run'||document.activeElement===document.body)){
+ e.preventDefault();advance()
+ }
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')ready(true)})
+$('reset').onclick=home
+home()
 </script></html>
