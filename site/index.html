@@ -2156,10 +2156,10 @@ button:active,.cta:active,.gcard:active,.feat:active,.card:active,.bz-row:active
 #vsOv[data-lf] .pq-rail,#vsOv[data-lf] .pq-felt{inset:0;padding:0;box-shadow:none;background:none;border-radius:0;overflow:visible;pointer-events:none}
 #vsOv[data-lf] .pq-felt:before,#vsOv[data-lf] .pq-logo,#vsOv[data-lf] .pq-stack,#vsOv[data-lf] .pq-hole{display:none}
 #vsOv[data-lf] .pq-board{position:absolute;clip-path:inset(50%)}
-#vsOv[data-lf] .pq-pot{position:absolute;top:36%;transform:translateY(-50%);padding:3px 10px;gap:5px;background:#091715de;color:#f6dda1;font:700 12px system-ui;font-variant-numeric:tabular-nums}
+#vsOv[data-lf] .pq-pot{position:absolute;top:26.6%;transform:translateY(-50%);padding:3px 10px;gap:5px;background:#091715de;color:#f6dda1;font:700 12px system-ui;font-variant-numeric:tabular-nums}
 #vsOv[data-lf] .pq-pot:before{content:"POT";letter-spacing:.09em}
 #vsOv[data-lf] .pq-pot b{font-size:14px;color:#fff7d0}
-#vsOv[data-lf] .pq-log{position:absolute;top:59%;font-size:12px;max-width:66%;min-height:auto;line-height:1.35;background:#071311ca;padding:3px 7px;color:white;border-radius:4px}
+#vsOv[data-lf] .pq-log{position:absolute;top:64%;font-size:12px;max-width:66%;min-height:auto;line-height:1.35;background:#071311ca;padding:3px 7px;color:white;border-radius:4px}
 #vsOv[data-lf] .pq-seat{width:78px;top:clamp(35px,var(--seat-y),calc(100% - 35px))!important;left:clamp(35px,var(--seat-x),calc(100% - 35px))!important}
 #vsOv[data-lf] .pq-avw,#vsOv[data-lf] .pq-ring{width:34px;height:34px}
 #vsOv[data-lf] .pq-av{width:29px;height:29px;font-size:16px}
@@ -4938,7 +4938,7 @@ function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset
   const n=s.seats.length,mi=Math.max(0,s.seats.indexOf(me.id)),pot=Object.values(s.com||{}).reduce((a,b)=>a+b,0),la=s.la||{},bet=s.bet||{};
   const myTurn=s.seats[s.toAct]===me.id&&!s.over,myBet=bet[me.id]||0,toCall=Math.max(0,s.curBet-myBet),myCh=(s.chips||{})[me.id]||0,minR=Math.min(s.curBet+s.minRaise,myCh+myBet),maxR=myCh+myBet;if(!myTurn)PKR_R=0;
   const left=Math.max(1,((s.deadline||0)-Date.now())/1000);
-  const places={2:[[50,93],[50,7]],3:[[50,93],[20,15],[80,15]],4:[[50,93],[15,25],[50,7],[85,25]],5:[[50,93],[15,65],[24,12],[76,12],[85,65]],6:[[50,93],[15,65],[15,25],[50,7],[85,25],[85,65]]};
+  const places={2:[[50,93],[50,7]],3:[[50,93],[20,15],[80,15]],4:[[50,93],[15,16],[50,7],[85,16]],5:[[50,93],[15,78],[24,12],[76,12],[85,78]],6:[[50,93],[15,78],[15,16],[50,7],[85,16],[85,78]]};
   const seat=(u,k)=>{const rel=(k-mi+n)%n,[sx,sy]=places[n]?.[rel]||[50,50],ang=Math.PI/2+rel/n*Math.PI*2,x=50+Math.cos(ang)*40,y=50+Math.sin(ang)*44,bx=50+Math.cos(ang)*27,by=50+Math.sin(ang)*25;
     const act=s.seats[s.toAct]===u&&!s.over,fd=s.folded&&s.folded[u],h=s.holes&&s.holes[u],isMe=u===me.id,shown=s.showdown&&s.show&&s.show[u],win=s.win&&s.win.includes(u);
     return '<div class="pq-seat'+(act?' act':'')+(fd?' fd':'')+(win?' win':'')+(isMe?' me':'')+(y<20?' tp':'')+'" style="left:'+x+'%;top:'+y+'%;--seat-x:'+sx+'%;--seat-y:'+sy+'%">'+
@@ -4946,7 +4946,7 @@ function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset
       '<div class="pq-avw">'+(act?'<svg class="pq-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" style="animation-duration:'+left+'s"/></svg>':'')+pkrAv(u)+(k===s.dealer?'<i class="pq-d">D</i>':'')+
       (h&&!isMe?'<span class="pq-hole'+(shown?' open':'')+(x>58?' l':'')+'">'+h.map(c=>pkCard(c,!shown)).join('')+'</span>':'')+'</div>'+
       '<div class="pq-nm"><b>'+esc(isMe?'あなた':(s.names[u]||'').replace(/^(.+)（CPU）$/,'CPU $1'))+'</b><small>'+(s.allin&&s.allin[u]?'ALL IN':(s.chips[u]||0))+'</small></div>'+(shown?'<em class="pq-hn">'+s.show[u]+'</em>':'')+'</div>'+
-      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%;--bet-x:'+(sx===50?(sy<50?66:33):sx)+'%;--bet-y:'+(sy<50?35:77)+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
+      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%;--bet-x:'+(sx===50?(sy<50?66:33):sx)+'%;--bet-y:'+(sy<50?28:66)+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
   const myH=s.holes&&s.holes[me.id];const pots=[[Math.max(minR,s.curBet+s.minRaise),'最小'],[s.curBet+Math.floor((pot+toCall)/2),'½ポット'],[s.curBet+pot+toCall,'ポット'],[maxR,'オールイン']];
   morph(ov,'<div class="pq2"><div class="pq-top"><b class="pq-ttl">🃏'+(VS&&VS.practice?'<small>練習</small>':'')+'</b><span class="pq-pill">ハンド <b>'+s.hand+'</b>/'+s.maxHand+'</span><span class="pq-pill">BB <b>'+s.bb+'</b></span>'+(VS&&!VS.practice?'<span class="pq-pill gold">賞金 '+yen(Math.floor(VS.stake*n*.95))+'</span>':'')+'<span style="flex:1"></span><button class="pq-ib" id="pkrTh">🎨</button><button class="pq-ib" onclick="vsRules(\'poker\')">？</button><button class="pq-ib" id="pkrX">✕</button></div>'+
    '<div class="pq-tbl"><lf-table aria-hidden="true"></lf-table><div class="pq-rail"><div class="pq-felt"><div class="pq-logo">ATSUMARU</div><div class="pq-board">'+[0,1,2,3,4].map(i=>s.board[i]!=null?'<span class="pq-bc">'+pkCard(s.board[i])+'</span>':'<span class="pq-bc"><i class="pc-c slot"></i></span>').join('')+'</div><div class="pq-pot">'+pkrChips(pot||1)+'<b>'+pot+'</b></div><div class="pq-log">'+esc((s.log||[]).join(' '))+'</div></div></div>'+s.seats.map(seat).join('')+'</div>'+
@@ -4960,7 +4960,7 @@ function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset
   const lf=ov.querySelector('lf-table');
   if(lf&&window.customElements){
     const ticket=lf.ticket=(lf.ticket||0)+1,uid=me.id;
-    import('/lf/board.js?v=lf1').then(({attach})=>{
+    import('/lf/board.js?v=lf2').then(({attach})=>{
       if(lf.isConnected&&lf.ticket===ticket)attach(lf,s,uid,ov.dataset.pth)
     }).catch(()=>{if(lf.isConnected&&lf.ticket===ticket)delete ov.dataset.lf})
   }
