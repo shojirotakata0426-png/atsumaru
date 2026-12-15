@@ -187,6 +187,29 @@ body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#pause
 #skipFinish{position:absolute;bottom:4vh;right:var(--pad);pointer-events:auto;padding:11px 21px;background:#141a24cc;border:1px solid #fff7;border-radius:6px}
 #finishFilm:after{content:'';position:absolute;bottom:-4vh;left:0;height:4px;background:#ff581c;width:100%;transform-origin:left;animation:line 4.6s linear both}
 @keyframes arrival{from{opacity:0;transform:translateX(-45px) skewX(-12deg)}}@keyframes line{from{transform:scaleX(0)}}@media(prefers-reduced-motion:no-preference){[data-state=result] #result>*{animation:arrival .38s ease-out both}[data-state=result] #result #stats{animation-delay:.12s}}
+
+#garage #inspect{flex:1;font:700 12px var(--ui);color:white;display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px}
+#inspect small{font:700 11px var(--ui);color:#a3ebe6}
+#garage button:not(#inspect){font-size:24px;min-width:34px}
+#studio{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(#030811af,transparent 29%,transparent 68%,#020609d6)}
+body.inspecting #studio{display:flex;flex-direction:column;justify-content:space-between;padding:var(--top) var(--pad) var(--bottom)}
+body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
+#studioHead,#studioBar{display:flex;justify-content:space-between;align-items:center}
+#studioHead h2{font:italic 800 clamp(24px,7vh,66px)/1 barlow-condensed,sans-serif;margin:0;text-shadow:0 2px 9px #091322}
+#seq{font:600 12px var(--num);letter-spacing:.17em;color:#abffef}
+#studio button{pointer-events:auto;background:#101724d9;border:1px solid #ffffff57;border-radius:5px;min-width:44px;height:42px;font-size:20px}
+#studio #closeStudio,#studio #autoSpin{font:700 13px var(--ui);padding:0 15px}
+#studio #closeStudio{background:#f43c1b}
+#studio #autoSpin.active{color:#94fff1;border-color:#89e7e3}
+#studioFoot{align-self:center;text-align:center}
+#carFacts{font-size:13px;margin-bottom:10px;text-shadow:0 1px 4px #000,0 0 11px #030b12}
+#studioBar{max-width:420px;gap:6px;margin:auto}
+#studioPrev,#studioNext{flex:1}
+@media(orientation:portrait){#home{pointer-events:none}#home button,#garage,#amx-row{pointer-events:auto}#studioFoot{padding-bottom:4vh}#carFacts{font-size:12px;min-height:3em}}
+@media(orientation:landscape) and (max-height:540px){#garage #inspect{font-size:11px;gap:5px}#garage button:not(#inspect){width:32px}#studio button{height:34px}#carFacts{font-size:11px;margin-bottom:4px}}
+@media(max-width:680px) and (orientation:landscape){#garage #inspect{font-size:10px}#inspect small{font-size:9px}}
+#studio #closeStudio{white-space:nowrap;flex:none}#carFacts{text-wrap:balance}#garage button:not(#inspect){display:grid;place-content:center;line-height:1;height:32px}
+@media(orientation:portrait){#studioHead h2{font-size:min(8.5vw,47px)}#studio #closeStudio{padding:0 12px}}
 </style>
 <link rel="icon" href="/favicon.svg"><meta name="description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:title" content="ORRIVAEQ Q47｜アツマルのあそびば"><meta property="og:description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:image" content="https://orrivaeq.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body data-state="loading">
@@ -207,11 +230,14 @@ body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#pause
 <button class="icon" id="full" aria-label="全画面" title="全画面"><svg><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
 </div>
 <div id="loading"><div class="kicker">ORRIVAEQ</div><div class="display">Q47</div><p id="loadingText">コースを読み込み中…</p><button id="reload" hidden onclick="location.reload()">読みこみ直す</button></div>
-<div id="home" class="panel">
+<section id="studio">
+<div id="studioHead"><div><small id="seq"></small><h2 id="carTitle"></h2></div><button id="closeStudio">決定　✓</button></div>
+<div id="studioFoot"><div id="carFacts"></div><div id="studioBar"><button id="studioPrev" aria-label="前の車">‹</button><button id="farther" aria-label="縮小">−</button><button id="autoSpin">自動回転</button><button id="closer" aria-label="拡大">＋</button><button id="studioNext" aria-label="次の車">›</button></div></div>
+</section><div id="home" class="panel">
 <div class="kicker">CALA VIREZZIA <i></i> <span id="km"></span></div>
 <h1 class="display">Q47<span>.</span></h1>
 <div class="subtitle">TIME ATTACK</div>
-<div id="garage"><button id="prevCar" aria-label="前の車">‹</button><strong id="vehicle"></strong><button id="nextCar" aria-label="次の車">›</button></div><div class="modes"><button id="solo" class="chosen">タイムアタック</button><button id="race">CPUレース</button><button id="trial">ドリフト</button></div>
+<div id="garage"><button id="prevCar" aria-label="前の車">‹</button><button id="inspect" aria-label="車両を拡大して鑑賞"><strong id="vehicle"></strong><small>鑑賞 ⤢</small></button><button id="nextCar" aria-label="次の車">›</button></div><div class="modes"><button id="solo" class="chosen">タイムアタック</button><button id="race">CPUレース</button><button id="trial">ドリフト</button></div>
 <div class="details"><span id="format"></span><span id="best"></span></div>
 <button class="action" id="start">スタート <svg><use href="#arrow"/></svg></button>
 <button id="city">街を自由に走る <b>鬼ごっこ・配達 ↗</b></button><button class="plain" id="settings">操作方法・ドライブ設定</button>
@@ -253,5 +279,5 @@ body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#pause
 <label>軽い画質<input type="checkbox" id="light"></label><button class="action" id="save">決定 <svg><use href="#arrow"/></svg></button>
 <footer id="amx-foot">ORRIVAEQ Q47 は <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_footer" target="_blank" rel="noopener">アツマル</a> の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営 ／ <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_contact" target="_blank" rel="noopener">お問い合わせ</a> ／ <a href="./licenses.txt" target="_blank" rel="noopener">ライセンス</a></footer>
 </div></div>
-<script src="./assets/coast-1.js"></script><script src="./assets/city-2.js"></script><script src="./assets/q47-r170-4.js"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./assets/coast-1.js"></script><script src="./assets/city-3.js"></script><script src="./assets/q47-r170-5.js"></script><script src="./assets/atsumaru-1.js" defer></script>
 </body></html>
