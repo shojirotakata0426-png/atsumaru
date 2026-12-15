@@ -16,7 +16,7 @@ export function project(s, me) {
     return {
       name: String(s.names[id] || '').slice(0, 20), avatar: seat,
       bot: /^cpu\d+$/.test(id) ? 'CPU' : '', stack: s.chips[id] || 0,
-      bet: s.bet?.[id] || 0, folded: !!s.folded?.[id] || !active,
+      paid: s.com?.[id] || 0, bet: s.bet?.[id] || 0, folded: !!s.folded?.[id] || !active,
       hole: active && (own || reveal) ? s.holes[id].map(card) : [],
       wins: 0, bestName: reveal ? s.show[id] : '', last: s.la?.[id] || '',
       allin: !!s.allin?.[id]
@@ -39,7 +39,7 @@ function loadScene() {
   if (window.LunaFelt?.createScene) return Promise.resolve(window.LunaFelt);
   return library ||= new Promise((ok, fail) => {
     const tag = document.createElement('script');
-    tag.src = '/lunafelt.js?v=lf2';
+    tag.src = '/lunafelt.js?v=lf3';
     tag.onload = () => window.LunaFelt?.createScene ? ok(window.LunaFelt) : fail();
     tag.onerror = fail;
     document.head.append(tag);
