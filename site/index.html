@@ -2150,6 +2150,43 @@ button:active,.cta:active,.gcard:active,.feat:active,.card:active,.bz-row:active
 .pq-pill{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);white-space:nowrap;color:#cfe}.pq-pill b{color:#fff}.pq-pill.gold{color:#ffd34d}
 .pq-ib{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800}
 .pq-tbl{position:relative;flex:1;min-height:330px}
+/* ビジネスの星・3D卓だけに適用。既存DOMの手番、入力、役、残り時間はそのまま使う。 */
+.pq-tbl lf-table{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+#vsOv[data-lf] lf-table{opacity:1;border-radius:14px}
+#vsOv[data-lf] .pq-rail,#vsOv[data-lf] .pq-felt{inset:0;padding:0;box-shadow:none;background:none;border-radius:0;overflow:visible;pointer-events:none}
+#vsOv[data-lf] .pq-felt:before,#vsOv[data-lf] .pq-logo,#vsOv[data-lf] .pq-stack,#vsOv[data-lf] .pq-hole{display:none}
+#vsOv[data-lf] .pq-board{position:absolute;clip-path:inset(50%)}
+#vsOv[data-lf] .pq-pot{position:absolute;top:36%;transform:translateY(-50%);padding:3px 10px;gap:5px;background:#091715de;color:#f6dda1;font:700 12px system-ui;font-variant-numeric:tabular-nums}
+#vsOv[data-lf] .pq-pot:before{content:"POT";letter-spacing:.09em}
+#vsOv[data-lf] .pq-pot b{font-size:14px;color:#fff7d0}
+#vsOv[data-lf] .pq-log{position:absolute;top:59%;font-size:12px;max-width:66%;min-height:auto;line-height:1.35;background:#071311ca;padding:3px 7px;color:white;border-radius:4px}
+#vsOv[data-lf] .pq-seat{width:78px;top:clamp(35px,var(--seat-y),calc(100% - 35px))!important;left:clamp(35px,var(--seat-x),calc(100% - 35px))!important}
+#vsOv[data-lf] .pq-avw,#vsOv[data-lf] .pq-ring{width:34px;height:34px}
+#vsOv[data-lf] .pq-av{width:29px;height:29px;font-size:16px}
+#vsOv[data-lf] .pq-nm{max-width:78px;min-width:56px;margin-top:0;padding:2px 4px;background:#091514f2;border:1px solid #b497655e;border-radius:5px}
+#vsOv[data-lf] .pq-nm b,#vsOv[data-lf] .pq-nm small,#vsOv[data-lf] .pq-bet b{font-size:12px;line-height:1.15}
+#vsOv[data-lf] .pq-seat.act .pq-nm{border-color:#ffdf98}
+#vsOv[data-lf] .pq-seat.win .pq-nm{border-color:#72ffcb}
+#vsOv[data-lf] .pq-seat.tp .pq-la{top:5px;left:54px}
+#vsOv[data-lf] .pq-seat.me .pq-won{bottom:33px;left:54px}
+#vsOv[data-lf] .pq-bet{left:var(--bet-x)!important;top:var(--bet-y)!important;padding:2px 6px;z-index:3;background:#0b100ede}
+#vsOv[data-lf] .pq-d{right:-10px}
+#vsOv[data-lf] .pq-me{background:#081513;border-radius:8px}
+#vsOv[data-lf] .pq-b,#vsOv[data-lf] .pq-pre button{min-height:44px;border-radius:8px}
+#vsOv[data-lf] .pq-b.f{background:#343f45}
+#vsOv[data-lf] .pq-b.c{background:#126c57}
+#vsOv[data-lf] .pq-b.r{background:#e9c583}
+#vsOv[data-lf] .pq-ib{min-width:44px;height:44px}
+#vsOv[data-lf] .pq-top{flex-wrap:wrap;gap:3px}
+#vsOv[data-lf] .pq-pill{padding:4px}
+@media (max-width:400px){#vsOv[data-lf] .pq-ttl{display:none}#vsOv[data-lf] .pq-pill.gold{order:2;width:100%;text-align:center;padding:1px}}
+@media (max-height:700px){#vsOv[data-lf] .pq-tbl{min-height:250px}#vsOv[data-lf] .pq-seat:not(.act) .pq-avw{height:21px}#vsOv[data-lf] .pq-me{padding:4px 10px}#vsOv[data-lf] .pq-myi>b{font-size:14px}}
+@media (orientation:landscape) and (min-width:600px) and (max-height:540px){
+ #vsOv[data-lf] .pq2{display:grid;grid-template-columns:minmax(280px,1fr) minmax(265px,38%);grid-template-rows:auto auto 1fr;max-width:980px}
+ #vsOv[data-lf] .pq-tbl{grid-column:1;grid-row:1/-1;min-height:278px}
+ #vsOv[data-lf] .pq-end{grid-column:2;grid-row:2/-1;overflow:auto}
+}
+@media(prefers-reduced-motion:reduce){#vsOv .pq2 *:not(.pq-tm i,.pq-ring circle){animation:none!important;transition:none!important}}
 .pq-rail{position:absolute;left:9%;right:9%;top:9%;bottom:9%;border-radius:140px;padding:11px;background:linear-gradient(160deg,#8a5428,#4a2a10 60%,#3a1e08);box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 6px rgba(0,0,0,.5)}
 .pq-felt{position:relative;width:100%;height:100%;border-radius:130px;background:radial-gradient(ellipse at 50% 45%,#2fa25a 0%,#1a7a3e 55%,#0f5428 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 0 40px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden}
 .pq-felt:before{content:'';position:absolute;inset:14px;border-radius:120px;border:2px solid rgba(255,255,255,.08)}
@@ -4895,29 +4932,38 @@ const PK_PRICE={royal:8,casino:8,neon:10,gold:15,sakura:8,ocean:8};
 function pkOwn(k){return k==='classic'||!ACN.loaded||(ACN.skins||[]).includes('pk_'+k)}
 function pkTh(){const t=localStorage.getItem('pk_th');return PK_TH.some(x=>x[0]===t)&&pkOwn(t)?t:'classic'}
 function pkrAv(u){if(String(u).startsWith('cpu'))return '<span class="pq-av cpu"><img src="img/av_p'+[14,12,13,16][(+String(u).slice(3)||0)%4]+'.webp" alt=""></span>';const p=(VS&&VS.players||[]).find(x=>x.id===u)||(u===me.id?{avatar:me.avatar}:null);return '<span class="pq-av">'+(p&&p.avatar?avH(p.avatar,''):'🙂')+'</span>'}
-function pkrHandName(h,b){if(!h||h.length<2)return '';if(b.length>=3)return PK_HN[pkCat(pkBest(h.concat(b)))];const r=x=>'23456789TJQKA'[x%13].replace('T','10');const a=h[0]%13,c=h[1]%13;return a===c?'ポケットペア（'+r(h[0])+'）':(Math.floor(h[0]/13)===Math.floor(h[1]/13)?'同じマーク ':'')+r(a>c?h[0]:h[1])+'・'+r(a>c?h[1]:h[0])}
+function pkrHandName(h,b){if(!h||h.length<2)return '';if(b.length>=3){const six=h.concat(b),v=six.length===6?Math.max(...six.map((_,i)=>pkEval5(six.filter((_,j)=>i!==j)))):pkBest(six);return PK_HN[pkCat(v)]}const r=x=>'23456789TJQKA'[x%13].replace('T','10');const a=h[0]%13,c=h[1]%13;return a===c?'ポケットペア（'+r(h[0])+'）':(Math.floor(h[0]/13)===Math.floor(h[1]/13)?'同じマーク ':'')+r(a>c?h[0]:h[1])+'・'+r(a>c?h[1]:h[0])}
 function pkrChips(v){const n=Math.min(5,Math.max(1,Math.ceil(Math.log10(v+1))));return '<span class="pq-stack">'+Array.from({length:n},(_,i)=>'<i style="bottom:'+i*3+'px"></i>').join('')+'</span>'}
 function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset.pth=pkTh();if(s.over&&VS&&!VS.practice&&!VS.isHost&&!VS.rep){VS.rep=1;const res={};s.seats.forEach(u=>{if((s.chips||{})[u]>0)res[u]=s.chips[u]});vsReport(res)}
   const n=s.seats.length,mi=Math.max(0,s.seats.indexOf(me.id)),pot=Object.values(s.com||{}).reduce((a,b)=>a+b,0),la=s.la||{},bet=s.bet||{};
   const myTurn=s.seats[s.toAct]===me.id&&!s.over,myBet=bet[me.id]||0,toCall=Math.max(0,s.curBet-myBet),myCh=(s.chips||{})[me.id]||0,minR=Math.min(s.curBet+s.minRaise,myCh+myBet),maxR=myCh+myBet;if(!myTurn)PKR_R=0;
   const left=Math.max(1,((s.deadline||0)-Date.now())/1000);
-  const seat=(u,k)=>{const rel=(k-mi+n)%n,ang=Math.PI/2+rel/n*Math.PI*2,x=50+Math.cos(ang)*40,y=50+Math.sin(ang)*44,bx=50+Math.cos(ang)*27,by=50+Math.sin(ang)*25;
+  const places={2:[[50,93],[50,7]],3:[[50,93],[20,15],[80,15]],4:[[50,93],[15,25],[50,7],[85,25]],5:[[50,93],[15,65],[24,12],[76,12],[85,65]],6:[[50,93],[15,65],[15,25],[50,7],[85,25],[85,65]]};
+  const seat=(u,k)=>{const rel=(k-mi+n)%n,[sx,sy]=places[n]?.[rel]||[50,50],ang=Math.PI/2+rel/n*Math.PI*2,x=50+Math.cos(ang)*40,y=50+Math.sin(ang)*44,bx=50+Math.cos(ang)*27,by=50+Math.sin(ang)*25;
     const act=s.seats[s.toAct]===u&&!s.over,fd=s.folded&&s.folded[u],h=s.holes&&s.holes[u],isMe=u===me.id,shown=s.showdown&&s.show&&s.show[u],win=s.win&&s.win.includes(u);
-    return '<div class="pq-seat'+(act?' act':'')+(fd?' fd':'')+(win?' win':'')+(isMe?' me':'')+(y<20?' tp':'')+'" style="left:'+x+'%;top:'+y+'%">'+
+    return '<div class="pq-seat'+(act?' act':'')+(fd?' fd':'')+(win?' win':'')+(isMe?' me':'')+(y<20?' tp':'')+'" style="left:'+x+'%;top:'+y+'%;--seat-x:'+sx+'%;--seat-y:'+sy+'%">'+
       (la[u]&&!win?'<em class="pq-la'+(la[u]==='フォールド'?' f':/レイズ|オールイン/.test(la[u])?' r':'')+'">'+esc(la[u])+'</em>':'')+(win&&s.wamt&&s.wamt[u]?'<em class="pq-won">+'+s.wamt[u]+'</em>':'')+
       '<div class="pq-avw">'+(act?'<svg class="pq-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" style="animation-duration:'+left+'s"/></svg>':'')+pkrAv(u)+(k===s.dealer?'<i class="pq-d">D</i>':'')+
       (h&&!isMe?'<span class="pq-hole'+(shown?' open':'')+(x>58?' l':'')+'">'+h.map(c=>pkCard(c,!shown)).join('')+'</span>':'')+'</div>'+
-      '<div class="pq-nm"><b>'+esc(isMe?'あなた':(s.names[u]||'').replace('（CPU）',''))+'</b><small>'+(s.allin&&s.allin[u]?'ALL IN':(s.chips[u]||0))+'</small></div>'+(shown?'<em class="pq-hn">'+s.show[u]+'</em>':'')+'</div>'+
-      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
+      '<div class="pq-nm"><b>'+esc(isMe?'あなた':(s.names[u]||'').replace(/^(.+)（CPU）$/,'CPU $1'))+'</b><small>'+(s.allin&&s.allin[u]?'ALL IN':(s.chips[u]||0))+'</small></div>'+(shown?'<em class="pq-hn">'+s.show[u]+'</em>':'')+'</div>'+
+      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%;--bet-x:'+(sx===50?(sy<50?66:33):sx)+'%;--bet-y:'+(sy<50?35:77)+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
   const myH=s.holes&&s.holes[me.id];const pots=[[Math.max(minR,s.curBet+s.minRaise),'最小'],[s.curBet+Math.floor((pot+toCall)/2),'½ポット'],[s.curBet+pot+toCall,'ポット'],[maxR,'オールイン']];
   morph(ov,'<div class="pq2"><div class="pq-top"><b class="pq-ttl">🃏'+(VS&&VS.practice?'<small>練習</small>':'')+'</b><span class="pq-pill">ハンド <b>'+s.hand+'</b>/'+s.maxHand+'</span><span class="pq-pill">BB <b>'+s.bb+'</b></span>'+(VS&&!VS.practice?'<span class="pq-pill gold">賞金 '+yen(Math.floor(VS.stake*n*.95))+'</span>':'')+'<span style="flex:1"></span><button class="pq-ib" id="pkrTh">🎨</button><button class="pq-ib" onclick="vsRules(\'poker\')">？</button><button class="pq-ib" id="pkrX">✕</button></div>'+
-   '<div class="pq-tbl"><div class="pq-rail"><div class="pq-felt"><div class="pq-logo">ATSUMARU</div><div class="pq-board">'+[0,1,2,3,4].map(i=>s.board[i]!=null?'<span class="pq-bc">'+pkCard(s.board[i])+'</span>':'<span class="pq-bc"><i class="pc-c slot"></i></span>').join('')+'</div><div class="pq-pot">'+pkrChips(pot||1)+'<b>'+pot+'</b></div><div class="pq-log">'+esc((s.log||[]).join(' '))+'</div></div></div>'+s.seats.map(seat).join('')+'</div>'+
+   '<div class="pq-tbl"><lf-table aria-hidden="true"></lf-table><div class="pq-rail"><div class="pq-felt"><div class="pq-logo">ATSUMARU</div><div class="pq-board">'+[0,1,2,3,4].map(i=>s.board[i]!=null?'<span class="pq-bc">'+pkCard(s.board[i])+'</span>':'<span class="pq-bc"><i class="pc-c slot"></i></span>').join('')+'</div><div class="pq-pot">'+pkrChips(pot||1)+'<b>'+pot+'</b></div><div class="pq-log">'+esc((s.log||[]).join(' '))+'</div></div></div>'+s.seats.map(seat).join('')+'</div>'+
    (s.over?'<div class="pq-end"><b>ゲーム終了</b><div class="pq-endl">'+s.seats.slice().sort((a,b)=>(s.chips[b]||0)-(s.chips[a]||0)).map((u,i)=>'<div>'+(i===0?'👑':'<i>'+(i+1)+'</i>')+'<span>'+esc(u===me.id?'あなた':s.names[u])+'</span><b>'+(s.chips[u]||0)+'</b></div>').join('')+'</div><small>チップの割合で賞金を分けます</small><button class="cta" id="pkrEnd">ロビーへ</button></div>':
    '<div class="pq-me"><div class="pq-myh">'+(myH?myH.map(c=>'<span class="pq-mc">'+pkCard(c)+'</span>').join(''):'')+'</div><div class="pq-myi"><small>あなたの手</small><b>'+esc(pkrHandName(myH,s.board)||'—')+'</b><span>チップ <b>'+myCh+'</b></span></div></div>'+
    '<div class="pq-ctl">'+(myTurn?'<div class="pq-tm"><i style="animation-duration:'+left+'s"></i></div>'+
      (PKR_R?'<div class="pq-rp"><div class="pq-pre">'+pots.filter((x,i,a)=>x[0]<=maxR&&x[0]>=minR&&a.findIndex(y=>y[0]===x[0])===i).map(x=>'<button data-pre="'+x[0]+'">'+x[1]+'<small>'+x[0]+'</small></button>').join('')+'</div><div class="pq-rs"><input type="range" id="pkrR" min="'+minR+'" max="'+maxR+'" step="'+Math.max(1,s.bb/2)+'" value="'+minR+'"><b id="pkrRv">'+minR+'</b></div><div class="pq-btns"><button class="pq-b f" id="pkrRc">もどる</button><button class="pq-b r" id="pkrRg">レイズ <span id="pkrRgv">'+minR+'</span></button></div></div>':
      '<div class="pq-btns"><button class="pq-b f" data-pa="fold">フォールド<small>おりる</small></button><button class="pq-b c" data-pa="call">'+(toCall<=0?'チェック<small>そのまま</small>':'コール<small>'+Math.min(toCall,myCh)+'</small>')+'</button><button class="pq-b r" id="pkrRo"'+(maxR<=s.curBet?' disabled':'')+'>レイズ<small>上乗せ</small></button></div>'):
      '<div class="pq-wait">'+(s.toAct>=0?'<b>'+esc(s.names[s.seats[s.toAct]]||'')+'</b> が考えています…':'')+'</div>')+'</div>')+'</div>');
+  // 通信や入力を止めない。描画の準備中・失敗時は元のテーブルで続行できる。
+  const lf=ov.querySelector('lf-table');
+  if(lf&&window.customElements){
+    const ticket=lf.ticket=(lf.ticket||0)+1,uid=me.id;
+    import('/lf/board.js?v=lf1').then(({attach})=>{
+      if(lf.isConnected&&lf.ticket===ticket)attach(lf,s,uid,ov.dataset.pth)
+    }).catch(()=>{if(lf.isConnected&&lf.ticket===ticket)delete ov.dataset.lf})
+  }
   const act=(a,amt)=>{hap(8);PKR_R=0;if(VS&&VS.isHost)pkrAct(me.id,a,amt);else vsSend({t:'act',a,amt})};
   const r=$('pkrR');if(r){const sv=v=>{r.value=v;const t=+r.value>=+r.max?'ALL IN '+r.value:r.value;$('pkrRv').textContent=t;$('pkrRgv').textContent=t};r.oninput=()=>sv(r.value);ov.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{hap(5);sv(b.dataset.pre)});$('pkrRg').onclick=()=>act('raise',+r.value);$('pkrRc').onclick=()=>{PKR_R=0;pkrDraw(s)}}
   {const tb=$('pkrTh');if(tb)tb.onclick=()=>{const L=PK_TH.filter(x=>pkOwn(x[0]));if(L.length<2){toast('🎨 テーブルの柄は Gショップで買えるよ');return}const i=L.findIndex(x=>x[0]===pkTh()),n=L[(i+1)%L.length];localStorage.setItem('pk_th',n[0]);hap(6);toast('🎨 テーブル：'+n[1]);pkrDraw(s)}}
