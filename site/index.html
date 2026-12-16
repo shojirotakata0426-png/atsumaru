@@ -2701,6 +2701,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 @media (prefers-reduced-motion:reduce){.yr-sl>*{opacity:1;transform:none}.yr-card::after{display:none}}
 .q-res-ic{display:block;width:88px;height:88px;margin:2px auto -6px;object-fit:contain;animation:qResIc .62s cubic-bezier(.2,1.3,.4,1) both}@keyframes qResIc{from{opacity:0;transform:translateY(-14px) scale(.86)}to{opacity:1;transform:none}}.q-hg{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-right:4px}body.lowfx .q-res-ic{animation-duration:.01s}@media (prefers-reduced-motion:reduce){.q-res-ic{animation:none}}
 </style>
+<link rel="stylesheet" href="orbit.css?v=1">
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
 <noscript><div style="padding:24px;color:#fff;font-family:sans-serif"><h1>アツマル｜友だちと遊べる無料パーティーゲーム</h1><img src="https://atsumaru-7sn.pages.dev/atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" width="1200" height="630" style="max-width:100%;height:auto"><p>アツマルは、スマホやパソコンのブラウザですぐ遊べる無料のオンラインゲームです。アプリのインストールはいりません。</p><h2>遊べるゲーム</h2><ul><li>ミヤブレ！（ワードウルフ）：ひとりだけ違うお題を持つウルフを話し合いで見つける</li><li>ツナゲ！（伝言お絵かき）：お題→絵→答え→絵…と回して、どう変わるか楽しむ</li><li>ハヤオセ！（早押しクイズ）</li><li>お絵かきクイズ</li><li>アワセロ！（毎日のお題でシンクロ）</li><li>一歩の育毛日記（育成ゲーム・ボスバトル）</li><li>ビジネスの星（株・FX・競馬・パチンコの経済ゲーム）</li><li>バトル星（オンライン対戦バトロワ）</li></ul><p>JavaScriptを有効にすると遊べます。</p></div><p><a href="games/">ゲーム一覧</a> ・ <a href="about.html">アツマルとは</a> ・ <a href="terms.html">利用規約</a> ・ <a href="privacy.html">プライバシーポリシー</a></p></noscript>
@@ -2712,7 +2713,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
     <div class="logo"><img class="logo-ic" src="icon-192.png" alt=""><span class="logo-t">アツマル<small>ATSUMARU SYSTEM</small></span></div>
     <div class="grow"></div>
     <div class="pill glass" id="onlinePill"><span class="dot"></span><span id="onlineN">0</span><span class="onl-u">人</span></div>
-    <a class="icb glass req-b" id="reqBtn" href="request.html" aria-label="リクエスト箱">💡<small>要望</small></a>
+    <a class="icb glass req-b" id="reqBtn" href="request.html" aria-label="リクエスト箱"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg><small>要望</small></a>
     <button class="icb glass" id="bellBtn" aria-label="お知らせ"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="bellBadge">0</i></button>
     <button class="icb glass" id="galBtn" aria-label="銀河へ"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.6"/></svg></button>
     <button class="icb glass" id="meChip" aria-label="マイページ"><span id="meAv">🙂</span><span id="meName" hidden></span></button>
@@ -2993,14 +2994,45 @@ let MINI=null;
 function miniInit(){if(MINI)return MINI;const cv=document.createElement('canvas');cv.width=cv.height=160;let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true})}catch(e){return null}r.setPixelRatio(1);r.setSize(160,160,false);
   const cam=new THREE.PerspectiveCamera(30,1,.1,100);MINI={r,cv,cam,sc:{}};return MINI}
 function miniScene(p){const m=miniInit();if(!m)return null;if(m.sc[p.id])return m.sc[p.id];const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.55));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(-3,2,4);sc.add(dl);
-  const pp={...p,size:1};const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshStandardMaterial({map:p.tex||themeTex(pp),roughness:.85}));mesh.rotation.z=.25;sc.add(mesh);const d=themeDeco(pp);mesh.add(d.G);sc.add(d.O);
-  if(p.ring){const rg=new THREE.Mesh(new THREE.RingGeometry(1.4,1.9,64),new THREE.MeshBasicMaterial({color:0xd8c4ff,side:THREE.DoubleSide,transparent:true,opacity:.45}));rg.rotation.x=-1.25;sc.add(rg)}
+  const pp={...p,size:1};const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshStandardMaterial({map:p.tex||themeTex(pp),roughness:.85}));planetRim(mesh,p);mesh.rotation.z=.25;sc.add(mesh);const d=themeDeco(pp);mesh.add(d.G);sc.add(d.O);
+  if(p.ring){const rg=planetRing(1.4,1.9,64,p);rg.rotation.x=-1.25;sc.add(rg)}
   const ext=['ippo','quiz','mystery','stack','chain','draw'].includes(p.id)?1:0;return m.sc[p.id]={sc,mesh,O:d.O,dist:p.ring||d.O.children.length?6.8:5.4+ext*.9,lift:ext*.35}}
 let miniRaf=0;
 function miniLoop(){cancelAnimationFrame(miniRaf);let last=0;const step=t=>{const list=[...document.querySelectorAll('canvas.pa3d')].filter(c=>{const b=c.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight&&b.width>0});if(!document.querySelector('canvas.pa3d')){miniRaf=0;return}
   if(t-last>40){last=t;const m=miniInit();if(!m)return;list.forEach(c=>{const p=PLANETS.find(x=>x.id===c.dataset.pid);if(!p)return;const s=miniScene(p);if(!s)return;s.mesh.rotation.y=t/1000*.6;themeOrbit(s.O,t/1000);m.cam.position.set(0,s.lift,s.dist);m.cam.lookAt(0,s.lift*.9,0);m.r.render(s.sc,m.cam);const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.drawImage(m.cv,0,0,c.width,c.height)})}
   miniRaf=requestAnimationFrame(step)};miniRaf=requestAnimationFrame(step)}
 
+// 惑星の縁にテーマ色を足す。標準マテリアルの照明・影と描画回数は維持する。
+function planetRim(mesh,p){
+  mesh.material.onBeforeCompile=function(shader){
+    const hook='#include <emissivemap_fragment>';
+    if(!shader.fragmentShader.includes(hook))return;
+    shader.uniforms.amRim={value:new THREE.Color(p.c2||p.c1)};
+    shader.fragmentShader='uniform vec3 amRim;\n'+shader.fragmentShader.replace(hook,hook+
+      '\nfloat amEdge=1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);'+
+      '\ntotalEmissiveRadiance+=amRim*(0.46*amEdge*amEdge*amEdge);\n');
+  };
+}
+// ひとつのリングに濃淡とすき間をつける。UVの横軸は内側からの距離。
+let orbitBands;
+function planetRing(inner,outer,segments,p){
+  if(!orbitBands){
+    const bytes=new Uint8Array(256*4);
+    for(let i=0;i<256;i++){
+      const u=i/255;
+      const a=u<.04||u>.98?.12:u<.31?.42:u<.36?.06:u<.74?.72:u<.81?0:u<.93?.52:.2;
+      bytes.set([255,255,255,Math.round(255*a*(.86+.14*Math.sin(i*.63)))],4*i);
+    }
+    orbitBands=new THREE.DataTexture(bytes,256,1,THREE.RGBAFormat);
+    orbitBands.magFilter=THREE.LinearFilter;
+    orbitBands.minFilter=THREE.LinearMipmapLinearFilter;
+    orbitBands.generateMipmaps=true;
+    orbitBands.needsUpdate=true;
+  }
+  const g=new THREE.RingGeometry(inner,outer,segments),v=g.attributes.position;
+  for(let i=0;i<v.count;i++)g.attributes.uv.setXY(i,(Math.hypot(v.getX(i),v.getY(i))-inner)/(outer-inner),.5);
+  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:orbitBands,color:new THREE.Color(p.c2||'#d8c4ff').lerp(new THREE.Color(0xffffff),.35),side:THREE.DoubleSide,transparent:true,depthWrite:false}));
+}
 const PLANETS=[
   {id:'sync',name:'アワセロ！',sub:'毎日のお題でシンクロ',icon:'🌍',orbit:13,size:2.3,speed:.05,c1:'#2b6fd6',c2:'#8fe8ff',glow:'rgba(127,214,255,.9)',glow2:'rgba(80,160,255,.25)',ready:true,seed:11},
   {id:'quiz',name:'ハヤオセ！',sub:'早押しクイズ',icon:'⚡',orbit:19,size:1.8,speed:.034,c1:'#d6532b',c2:'#ffd08a',glow:'rgba(255,150,100,.9)',glow2:'rgba(255,110,60,.22)',ready:true,seed:29},
@@ -3020,9 +3052,9 @@ const pickables=[{id:'plaza',obj:sunCore,group:sunG,size:3.2}];
 PLANETS.forEach((p,i)=>{
   p.group=new THREE.Group();scene.add(p.group);
   p.tex=themeTex(p);p.mesh=new THREE.Mesh(new THREE.SphereGeometry(p.size,64,64),new THREE.MeshStandardMaterial({map:p.tex,roughness:.9,metalness:0,emissive:new THREE.Color(p.c1),emissiveIntensity:.08}));
-  p.mesh.rotation.z=.3;p.group.add(p.mesh);{const d=themeDeco(p);p.mesh.add(d.G);p.group.add(d.O);p.orbs=d.O}
+  planetRim(p.mesh,p);p.mesh.rotation.z=.3;p.group.add(p.mesh);{const d=themeDeco(p);p.mesh.add(d.G);p.group.add(d.O);p.orbs=d.O}
   p.group.add(glow(p.glow,p.glow2,p.size*5.2,.55));
-  if(p.ring){const r=new THREE.Mesh(new THREE.RingGeometry(p.size*1.45,p.size*2.2,96),new THREE.MeshBasicMaterial({color:0xd8c4ff,side:THREE.DoubleSide,transparent:true,opacity:.35}));r.rotation.x=-1.25;r.rotation.y=.2;p.group.add(r)}
+  if(p.ring){const r=planetRing(p.size*1.45,p.size*2.2,96,p);r.rotation.x=-1.25;r.rotation.y=.2;p.group.add(r)}
   const pts=[];for(let k=0;k<=200;k++){const a=k/200*6.2832;pts.push(new THREE.Vector3(Math.cos(a)*p.orbit,0,Math.sin(a)*p.orbit))}
   scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8ea0ff,transparent:true,opacity:.12})));
   p.ang=i*2.1+.6;
@@ -5376,7 +5408,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
     '</div>'+
     '<div class="pn-st"><b>ゲーム</b><small>GAMES</small></div><div class="pn-list">'+
     PLANETS.filter(p=>p.id!=='sync').map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
-      return '<button class="pn-g" data-g="'+p.id+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span><span class="ar">'+CH+'</span></button>'}).join('')+'</div>'+
+      return '<button class="pn-g" data-g="'+p.id+'" style="--planet:'+p.c1+';--rim:'+p.c2+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span><span class="ar">'+CH+'</span></button>'}).join('')+'</div>'+
     '<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru-578.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
   $('playSub').textContent=n>1?'いま '+n+'人がオンライン':'「ひとりでOK」のゲームなら、いつでもすぐ遊べるよ';
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>{hap();const g=b.dataset.g;if(g==='earth'){tab='home';updateChrome();goEarth();return}if(g==='biz'){tab='home';updateChrome();goBiz();return}openGame(g)});playSegBind();bindMis();growMount('play')}

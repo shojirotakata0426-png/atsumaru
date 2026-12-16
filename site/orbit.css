@@ -1,0 +1,150 @@
+/* アツマル本体の共通画面。ゲーム固有の盤面と操作位置は変えない。 */
+:root {
+  --orbit-line: rgba(171,201,255,.19);
+  --orbit-text: #c3cfe8;
+  --orbit-surface: linear-gradient(145deg,#202d4c,#10172f 78%);
+  --orbit-gold: #ffda7d;
+  --orbit-edge: inset 0 1px 0 #ffffff12,0 6px 16px #02061b40;
+}
+
+/* 銀河と星系 */
+#top .glass,#tabbar.glass,#warpDock .wd-track,#warpDock .wd-alts {
+  background:linear-gradient(165deg,#213153ee,#0d132ded 70%);
+  border-color:var(--orbit-line);
+  box-shadow:var(--orbit-edge),0 14px 36px -14px #01041ad9;
+}
+#top #reqBtn svg{width:18px;height:18px;stroke:var(--orbit-gold);fill:none;stroke-linecap:round;stroke-linejoin:round}
+#top #reqBtn small{font-size:9px;color:#fff3cf}
+#warpDock .wd-meta {
+  background:radial-gradient(ellipse closest-side,#080f28dc,transparent);
+  text-shadow:0 2px 5px #040818;
+}
+#warpDock .wd-s{color:#e1eaff}
+#warpDock .wd-k{color:#9aeaff}
+#warpDock .wd-meta b{color:#fff6dc;text-shadow:0 2px 4px #04091e,0 0 22px #80adff70}
+#warpDock .wd-track{border-color:#a9d5ff66}
+#warpDock .wd-lbl{color:white;background:none;animation:none;letter-spacing:.06em;padding-inline:58px 37px}
+#warpDock .wd-knob{background:radial-gradient(circle at 36% 18%,#fff5c2,#ffc650 34%,#ff813b 77%,#c34622)}
+#hud .lbl b {
+  background:linear-gradient(165deg,#223050ed,#090f24ed);
+  border-color:#b3d6ff55;color:#f5f8ff;
+  box-shadow:0 2px 5px #02062480,inset 0 1px 0 #ffffff15;
+  animation:none;
+}
+#hud .lbl.me b{border-color:#ffcf65aa;color:#ffe196}
+#hud .lbl span.live{background:#072a2ee8;color:#96ffda}
+#tabbar.glass{max-width:580px;margin-inline:auto}
+#tabbar button{color:#c6d3ef;font-size:11px;font-weight:800}
+#tabbar button:not(.on) .tbi{filter:saturate(.55);opacity:.86}
+#tabbar button.on{color:#ffe19b}
+#tabbar button.on::before {
+  background:linear-gradient(#ffbc4238,#ff933414);
+  box-shadow:inset 0 0 0 1px #ffd48548,inset 0 2px #ffdd8b6b;
+}
+
+/* 共通の星空。固定ページ内で背景だけを描き、スクロールには追随させない */
+.page[data-tab] {
+  background:
+    radial-gradient(circle at 23px 29px,#defaff66 .7px,transparent 1.3px) 0 0/103px 137px,
+    radial-gradient(circle at 67px 19px,#a7baff4d .8px,transparent 1.5px) 0 0/157px 101px,
+    radial-gradient(ellipse 90% 52% at 95% 0%,#343277,transparent),
+    linear-gradient(158deg,#132643,#0a1026 44%,#0c1229)!important;
+  padding-top:calc(74px + var(--safe-t));
+  scroll-padding-block:calc(78px + var(--safe-t)) calc(112px + var(--safe-b));
+}
+.page .pg-head h1{font:900 26px/1.35 'Zen Maru Gothic',sans-serif;color:#fff;background:none;letter-spacing:.045em}
+.page .pg-head p{color:var(--orbit-text);line-height:1.6}
+.page .pg-head h1::before,.pn-st b::before {
+  content:"";display:inline-block;width:.56em;height:.56em;vertical-align:.09em;
+  margin-right:.4em;transform:rotate(45deg);border-radius:28% 4%;
+  background:linear-gradient(135deg,#fff7c1,#ffad43);box-shadow:0 0 14px #ffad4355;
+}
+#playList .pv-seg{padding:4px;background:#080e24b3;border:1px solid var(--orbit-line);border-radius:17px}
+#playList .pv-seg button{min-height:44px;border:0;background:none;color:var(--orbit-text)}
+#playList .pv-seg button.on,#playList .pn-today .ans {
+  background:linear-gradient(#ffeaa1,#ffc052);color:#341d0c;box-shadow:inset 0 1px #fff8d4,0 2px 0 #aa551c;
+}
+#playList .pn-st small{color:#a5c4f8}
+#playList .pn-st{flex-wrap:wrap;row-gap:3px}
+#playList .pn-today,#playList .pn-big,#playList .pn-plaza {
+  border:1px solid #b6d4ff40;box-shadow:var(--orbit-edge);
+}
+#playList .pn-today {
+  background:radial-gradient(ellipse at 80% 35%,#ffad4d,transparent 52%),linear-gradient(115deg,#2c256a,#b83963);
+  min-height:212px;
+}
+#playList .pn-today img{width:64%;left:auto;right:-5%;object-fit:contain;object-position:right center}
+#playList .pn-today::before {
+  background:linear-gradient(90deg,#19163bf5,transparent 90%),linear-gradient(0deg,#0c102cf5,transparent 74%);
+}
+#playList .pn-today h2,#playList .pn-big b{font:900 clamp(20px,5.6vw,24px)/1.3 'Zen Maru Gothic',sans-serif;text-shadow:0 2px 4px #050b23}
+#playList .pn-today p{line-height:1.5;overflow-wrap:anywhere;max-width:32em}
+#playList .pn-today .lb{background:#141735ce;color:#ffe59b;border:1px solid #ffe59b70}
+#playList .pn-today .ans u{background:#62380e}
+#playList .pn-rail{padding-bottom:10px}
+#playList .pn-big{flex-basis:min(86%,390px);height:auto;min-height:214px;padding:16px;justify-content:flex-start;background:var(--sh)}
+/* 地球・ビジネスの原画は約3.6:1。横方向は切らず、本文を下に分離 */
+#playList .pn-big:not(.bt) img{position:relative;inset:auto;display:block;width:calc(100% + 32px);height:auto;aspect-ratio:3.58;object-fit:contain;margin:-16px -16px 12px;flex:none;mask-image:linear-gradient(#000 76%,transparent);-webkit-mask-image:linear-gradient(#000 76%,transparent)}
+#playList .pn-big::before{background:radial-gradient(ellipse at 90% 0%,#cadaff26,transparent 80%)}
+#playList .pn-big.bt{background:radial-gradient(ellipse at 75% 15%,#e36240,transparent 65%),#300f23;justify-content:flex-end}
+#playList .pn-big.bt img{height:66%;top:0;right:0}
+#playList .pn-big.bt::before{background:linear-gradient(transparent 20%,#210c1d 74%)}
+#playList .pn-big .en{opacity:1;color:#ffe5ac}
+#playList .pn-big .d{font-size:13px}
+#playList .pn-live{background:#06172ae6}
+#playList .pn-list{grid-template-columns:minmax(0,1fr)}
+#playList .pn-g {
+  min-width:0;gap:12px;padding:10px;color:#fff;
+  background:var(--orbit-surface);border:1px solid var(--orbit-line);box-shadow:var(--orbit-edge);
+}
+#playList .pn-g .art {
+  width:clamp(68px,21vw,88px);height:auto;aspect-ratio:1;
+  background:radial-gradient(ellipse at 55% 35%,var(--rim),var(--planet) 65%,#0a142d);
+  box-shadow:inset 0 1px 2px #fff8,0 3px 8px #03061d80;
+}
+#playList .pn-g .art img{object-fit:contain}
+#playList .pn-g .tg em{color:#d1e6ff;background:#9ac8ff1c;padding:2px 6px;font-size:11px}
+#playList .pn-g .tg em.on{color:#8fffd1;background:#14453c}
+#playList .pn-g b{font-size:17px;line-height:1.35}
+#playList .pn-g .ds{display:block;color:var(--orbit-text);font-size:12.5px;overflow-wrap:anywhere}
+#playList .pn-g .ar,#playList .pn-plaza .ar{width:26px;height:26px;background:#ffffff12;box-shadow:none}
+#playList .pn-g .ar svg{stroke:var(--rim)}
+#playList .pn-plaza{background:var(--orbit-surface);color:white}
+
+/* なかま・プロフィール・広場・ゲーム共通ヘッダー */
+#frBody .idcard,#meBody .me-card {
+  background:radial-gradient(ellipse at 95% 0%,#424489,transparent 70%),var(--orbit-surface);
+  border-color:#ffd37b70;box-shadow:var(--orbit-edge);
+}
+.page :is(.list,.me-stats>div){background:#18233ee8;border:1px solid var(--orbit-line);box-shadow:var(--orbit-edge)}
+.page :is(.fr-t,.me-info,.idc-r){min-width:0;overflow-wrap:anywhere}
+.page .sec-t{color:#e4edff;letter-spacing:.04em}
+.page :is(.rs,.fr-t span,.me-bio,.me-stats span){color:var(--orbit-text)}
+#sheet>.sh-head,#stage>.st-head{background:linear-gradient(105deg,#192748ed,#131833eb);border-bottom:1px solid var(--orbit-line);color:white}
+/* ショップ側の同名クラスによる半透明・二重枠を解除 */
+#sheet>.sh-head>.sh-t{opacity:1;border:0;padding:0;margin:0;min-width:0;overflow-wrap:anywhere}
+#sheet>.sh-head>.sh-t span,#stage>.st-head span{color:var(--orbit-text);opacity:1;font-size:12px}
+#sheet .sh-head .sh-x,#stage>.st-head #stX{flex:none;width:44px;height:44px;border-radius:15px;background:#ffffff10;color:white;border:1px solid var(--orbit-line)}
+#composer #chatIn{background:#080e23aa;border:1px solid var(--orbit-line);color:white}
+#composer #chatIn::placeholder{color:var(--orbit-text)}
+#composer #chatSend{background:var(--orbit-gold);color:#321b09}
+:is(#hud,#tabbar,.page,#sheet,#stage,#onb) :focus-visible{outline:3px solid #84eeff;outline-offset:-3px}
+@media(max-width:360px){
+  .page[data-tab]{padding-inline:12px}
+  #playList .pn-rail{margin-inline:-12px;padding-inline:12px;scroll-padding-inline:12px}
+  #playList .pn-g{gap:8px;padding:8px}
+  #playList .pn-g .ar{width:18px;background:none}
+  #playList .pn-g b{font-size:16px}
+  #warpDock .wd-lbl{letter-spacing:0;font-size:13px}
+  #tabbar button{font-size:10px}
+}
+@media(min-width:700px){
+  .page[data-tab]>.pg-head,.page[data-tab]>:is(#playList,#frBody,#meBody){max-width:980px;margin-inline:auto}
+  #playList .pn-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #playList .pn-big{flex-basis:calc((100% - 24px)/3)}
+  #playList .pn-today img{right:4%;width:44%;object-position:center}
+}
+@media(prefers-reduced-motion:reduce){
+  #warpDock * ,#tabbar button,#tabbar button::before,#tabbar .tbi,#playList.pn-in *,.page.on .stg>*{animation:none!important;transition:none!important}
+}
+body.no-motion :is(#warpDock *,#playList.pn-in *,.page.on .stg>*){animation:none!important;transition:none!important}
