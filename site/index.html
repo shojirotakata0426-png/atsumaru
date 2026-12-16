@@ -7432,10 +7432,39 @@ addEventListener('visibilitychange',()=>{if(!me||!sb)return;if(document.hidden){
 /* オンライン人数は「サーバーの最終アクセス」＋「いまつながった人」で数える（ゴースト・取りこぼし対策） */
 var ONL=null;async function onlineFetch(){if(!me||!sb||document.hidden)return;try{const{data,error}=await sb.rpc('am_online');if(error||!data||!Array.isArray(data.ids))return;ONL={set:new Set(data.ids),at:Date.now()};if(plaza){try{syncPlayers()}catch(e){onlineShow()}}else onlineShow()}catch(e){}}function onlineShow(){if(!ONL)return;const u=new Set(ONL.set);if(me&&!document.hidden)u.add(me.id);const n=u.size;try{$('onlineN').textContent=n;$('wdOn').textContent=n;galLabel.querySelector('span').textContent=n+'人がオンライン'}catch(e){}}setInterval(onlineFetch,45000);
 /* メンテナンス告知バー */
-async function maintPoll(){try{const{data}=await sb.rpc('sys_maint');let b=document.getElementById('maintBar');const on=data&&data.on;
-  if(on){if(!b){b=document.createElement('div');b.id='maintBar';b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483646;background:linear-gradient(90deg,#b26a00,#e08a00);color:#fff;font-weight:800;font-size:12.5px;text-align:center;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;box-shadow:0 2px 10px rgba(0,0,0,.4)';document.body.appendChild(b)}
-    b.textContent='🛠 '+((data&&data.msg)||'メンテナンス中です。エラーが出ることがあります')}
-  else if(b){b.remove()}}catch(e){}}
+let dismissedMaint=null;
+async function maintPoll(){
+  try{
+    const {data,error}=await sb.rpc('sys_maint');
+    if(error||!data)return;
+    let bar=document.getElementById('maintBar');
+    if(!data.on){
+      dismissedMaint=null;
+      if(bar)bar.remove();
+      return;
+    }
+    const message=String(data.msg||'メンテナンス中です。エラーが出ることがあります');
+    if(message===dismissedMaint)return;
+    dismissedMaint=null;
+    if(!bar){
+      bar=document.createElement('div');
+      bar.id='maintBar';
+      bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483646;display:flex;align-items:center;background:linear-gradient(90deg,#975500,#aa5900);color:#fff;font-weight:800;font-size:12.5px;text-align:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 calc(12px + env(safe-area-inset-left,0px));box-shadow:0 2px 10px rgba(0,0,0,.4)';
+      const label=document.createElement('span');
+      label.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere;padding:5px 0';
+      label.setAttribute('role','status');
+      const close=document.createElement('button');
+      close.type='button';
+      close.textContent='×';
+      close.setAttribute('aria-label','お知らせを閉じる');
+      close.style.cssText='flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:24px;line-height:1;padding:0;cursor:pointer';
+      close.onclick=()=>{dismissedMaint=label.textContent;bar.remove()};
+      bar.append(label,close);
+      document.body.appendChild(bar);
+    }
+    if(bar.firstElementChild.textContent!==message)bar.firstElementChild.textContent=message;
+  }catch(e){}
+}
 setTimeout(maintPoll,1500);setInterval(maintPoll,30000);
 /* LINEなどアプリ内ブラウザの案内（ログインが消えやすい） */
 (function(){try{const ua=navigator.userAgent||'';if(!/ Line\/|FBAN|FBAV|Instagram/i.test(ua))return;if(sessionStorage.getItem('am_inapp'))return;
