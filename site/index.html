@@ -2899,7 +2899,27 @@ let AC=null;function blip(f=660,d=.08,v=.05,type='sine'){if(!settings.sound)retu
 const sfx={tap:()=>{blip(720,.06);if(window.hap)hap(6)},open:()=>{blip(520,.12,.04);setTimeout(()=>blip(780,.14,.04),70)},msg:()=>blip(980,.07,.03,'triangle'),win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.18,.05),i*90))};
 
 /* ================= 3D ================= */
-const renderer=new THREE.WebGLRenderer({canvas:$('bg'),antialias:true});
+const renderer=(()=>{
+  const canvas=$('bg');
+  try{return new THREE.WebGLRenderer({canvas,antialias:true})}
+  catch(first){
+    try{return new THREE.WebGLRenderer({canvas,antialias:false})}
+    catch(error){
+      const splash=$('splash');
+      splash.style.cssText='display:block;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#20304b,transparent 65%),#0b101c';
+      splash.innerHTML=`<div style="min-height:100%;display:grid;place-items:center;padding:48px 22px 88px">
+        <div style="width:min(100%,340px);text-align:center;color:#f7f8fc">
+          <img src="icon-192.png" width="70" height="70" style="border-radius:18px" alt="アツマル">
+          <h1 style="font-size:21px;margin:24px 0 12px">3D画面を開けませんでした</h1>
+          <p role="alert" style="font-size:14px;line-height:1.9;color:#bec9de;margin:0 0 24px">もう一度試すか、ChromeやSafariで開いてみてね。遊び場からもゲームを選べるよ。</p>
+          <button type="button" style="width:100%;padding:15px;border:0;border-radius:16px;background:#efd7a5;color:#201a11;font-size:15px;font-weight:800">もう一度試す</button>
+          <a href="https://matome-2f7.pages.dev/" style="display:block;margin-top:10px;padding:14px;border:1px solid #52617a;border-radius:16px;color:#f2f5ff;text-decoration:none;font-size:15px;font-weight:800">遊び場を開く</a>
+        </div></div>`;
+      splash.querySelector('button').onclick=()=>location.reload();
+      throw error;
+    }
+  }
+})();
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 const PR=renderer.getPixelRatio();
 const scene=new THREE.Scene();
