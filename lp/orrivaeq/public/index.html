@@ -181,10 +181,19 @@ body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#pause
 #finishFilm{display:none;position:absolute;inset:0;z-index:6;background:linear-gradient(#061120a8,transparent 47%,transparent 75%,#040814bb);border-block:4vh solid #070a0ed9;pointer-events:none;text-align:center}
 [data-state=finish] #finishFilm{display:block}[data-state=finish] :is(#tools,header){display:none}
 #finishFilm div{margin:4vh auto 0;animation:arrival .62s cubic-bezier(.17,.8,.22,1) both;width:fit-content;text-shadow:0 2px 11px #080c14}
-#photoTitle{font:italic 800 min(17vh,19vw)/1 barlow-condensed,sans-serif;display:block;letter-spacing:-.02em}
+#photoTitle{font:italic 800 min(13vh,15vw)/1 barlow-condensed,sans-serif;display:block;letter-spacing:-.02em}
 #photoLine{font:600 clamp(10px,2vh,17px) var(--num);letter-spacing:.18em;color:#ffdb95}
 #photoTime{font:600 clamp(18px,4.3vh,34px) var(--num);padding-inline:16px;border-inline:4px solid #ff541f;background:#0b101bd9}
 #skipFinish{position:absolute;bottom:4vh;right:var(--pad);pointer-events:auto;padding:11px 21px;background:#141a24cc;border:1px solid #fff7;border-radius:6px}
+[data-state=waiting] #finishFilm{display:block}
+[data-state=waiting] #finishFilm:after{display:none}
+[data-state=waiting] #photoTitle{font-size:clamp(23px,9vh,52px)}
+[data-state=waiting] #photoLine{color:white}
+#finishFilm:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 27%,#fff6 48%,transparent 65%);animation:flashPass .54s ease-out both}
+@keyframes flashPass{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#photoTitle:before,#photoTitle:after{content:'';display:inline-block;width:.62em;height:.31em;vertical-align:.2em;margin:0 .2em;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/.155em .155em;transform:skewX(-13deg);filter:drop-shadow(0 2px 5px #0008)}
+#photoTime{display:inline-block;animation:arrival .42s .24s both}
+@media(prefers-reduced-motion:reduce){#finishFilm:before,#finishFilm div,#photoTime{animation:none}}
 #finishFilm:after{content:'';position:absolute;bottom:-4vh;left:0;height:4px;background:#ff581c;width:100%;transform-origin:left;animation:line 4.6s linear both}
 @keyframes arrival{from{opacity:0;transform:translateX(-45px) skewX(-12deg)}}@keyframes line{from{transform:scaleX(0)}}@media(prefers-reduced-motion:no-preference){[data-state=result] #result>*{animation:arrival .38s ease-out both}[data-state=result] #result #stats{animation-delay:.12s}}
 
@@ -341,5 +350,5 @@ body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
 <label>軽い画質<input type="checkbox" id="light"></label><button class="action" id="save">決定 <svg><use href="#arrow"/></svg></button>
 <footer id="amx-foot">ORRIVAEQ Q47 は <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_footer" target="_blank" rel="noopener">アツマル</a> の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営 ／ <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_contact" target="_blank" rel="noopener">お問い合わせ</a> ／ <a href="./licenses.txt" target="_blank" rel="noopener">ライセンス</a></footer>
 </div></div>
-<script src="./assets/coast-2.js"></script><script src="./assets/city-4.js"></script><script src="./assets/q47-r170-6.js"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./assets/coast-2.js"></script><script src="./assets/city-4.js"></script><script src="./assets/q47-r170-7.js"></script><script src="./assets/atsumaru-1.js" defer></script>
 </body></html>
