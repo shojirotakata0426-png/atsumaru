@@ -1,4 +1,4 @@
-const cache="felt-3548b4acab8f",files=["/","/style.css","/app.js","/lunafelt.js","/lf/cast.glb","/lf/cpu.webp","/lf/lounge.glb","/lf/mark.svg","/lf/p0.webp","/lf/p1.webp","/lf/p2.webp","/lf/share.jpg"];
+const cache="felt-a794e402ed0d",files=["/","/style.css","/app.js","/lunafelt.js","/lf/cast.glb","/lf/cpu.webp","/lf/lounge.glb","/lf/mark.svg","/lf/p0.webp","/lf/p1.webp","/lf/p2.webp","/lf/share.jpg"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache);
  await c.addAll(files.map(path=>new Request(path,{cache:'reload',redirect:'error'})));
