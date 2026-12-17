@@ -14,13 +14,19 @@ const nightVerses=[
  '秋風が、舟を押してゆく。','月がふたつ、空と湖に。','とんぼが眠る、紅い枝。','山の錦に、灯りをひとつ。','ひらりと舟に、秋が乗る。','朝を待つ葉の、ふちが光る。',
  '初雪が、灯りに染まる。','白い岸辺に、舟を待つ。','星をひとつ、水に預ける。','白い山に、青い静けさ。','晴れた夜にも、雪は舞う。','雪の下で、もう春が動く。'
 ];
+titles.push(...trickTitle);
+verses.push(...byDay);
+nightVerses.push(...byNight);
 let data={};
 try{data=JSON.parse(localStorage.getItem('atm-shiki-v1'))||{}}catch{}
 let stage=levels[data.stage]?Number(data.stage):0,done=new Set(Array.isArray(data.done)?data.done:[]),sound=!!data.sound;
 let level,path=[],audio,drag=null,won=false,timer,finishTimer,usedHint=false;
-let resume=data.resume;
+const saves={...data.saves};
+const seen=new Set(Array.isArray(data.seen)?data.seen:[]);
+if(data.resume&&levels[data.resume.stage])saves[data.resume.stage]=data.resume;
+let resume=saves[stage];
 function save(){
- try{localStorage.setItem('atm-shiki-v1',JSON.stringify({stage,done:[...done],sound,resume}))}catch{}
+ try{localStorage.setItem('atm-shiki-v1',JSON.stringify({stage,done:[...done],sound,resume:saves[stage],saves,seen:[...seen]}))}catch{}
 }
 function note(n,delay=0){
  if(!sound)return;
@@ -35,6 +41,7 @@ function note(n,delay=0){
  }catch{}
 }
 const art={
+ challenge:'M12 2 15 8 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 8ZM12 9v4m0 2v.2',
  back:'M20 12H4m7-7-7 7 7 7',
  mute:'M4 9H2v6h4l6 5V4L6 9H4m12 1 5 5m0-5-5 5',
  sound:'M4 9H2v6h4l6 5V4L6 9H4m12-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
@@ -86,16 +93,25 @@ function screen(mode){
  for(const id of ['home','play','result','postcard'])$(id).hidden=id!==mode;
  $('back').setAttribute('aria-label',mode==='home'?'遊び場へ':'タイトルへ');
 }
+function unfinished(i){
+ const start=i>=standardCount?standardCount:0;
+ for(let k=1;k<=standardCount;k++){
+  const j=start+(i+k)%standardCount;
+  if(!done.has(j))return j;
+ }
+ return levels.findIndex((_,j)=>!done.has(j));
+}
 function home(){
  window.Asobi?.cancel?.();
  clearTimeout(finishTimer);clearTimeout(timer);$('panel').close();drag=null;
  screen('home');
- if(done.has(stage)&&done.size<24)stage=levels.findIndex((_,i)=>!done.has(i));
- $('start').textContent=done.size===24?'もう一度遊ぶ':resume?.path?.length>1||stage||done.size?'続きから　'+(stage+1):'はじめる';
- scene(Math.floor(stage/6));
+ if(done.has(stage)&&!saves[stage]&&done.size<levels.length)stage=unfinished(stage);
+ resume=saves[stage];
+ $('start').textContent=done.size===levels.length&&!resume?'もう一度遊ぶ':resume?.path?.length>1||stage||done.size?'続きから　'+(stage+1):'はじめる';
+ scene(chapterOf(stage));
 }
 $('back').onclick=()=>{if(!$('home').hidden)location.href=hub;else home()};
-$('start').onclick=()=>begin(done.size===24?0:stage);
+$('start').onclick=()=>begin(done.size===levels.length&&!resume?0:stage);
 function legend(n=0){
  return labels.map((s,i)=>(i?'<i class="join '+(i<n?'lit':'')+'"></i>':'')+'<span class="em '+(i<n?'met':'')+'">'+icons[i]+seasons[i]+'</span>').join('');
 }
@@ -108,13 +124,17 @@ $('rules').onclick=()=>{
  modal('遊び方','ひと筆の旅','<div class="legend">'+legend()+'</div><p>桜から光の道をなぞって、<br>若葉、紅葉、雪の順に結ぼう。<br><b>舟も季節の印も一度ずつ</b>通れば完成！</p><p>指を離しても、続きから遊べるよ。<br>光の道の先をタップしてもOK。<br>線を逆になぞると戻れるよ。</p><button class="primary" id="ok">わかった</button>');
  $('ok').onclick=()=>$('panel').close();
 };
-function choose(album=false){
- let html='<div id="pick">';
- levels.forEach((_,i)=>{
-  if(i%6===0)html+='<label>'+icons[i/6]+seasons[i/6]+'の章<span>'+[...done].filter(x=>x>=i&&x<i+6).length+' / 6</span></label>';
+function choose(album=false,hard=stage>=standardCount){
+ const offset=hard?standardCount:0;
+ let html='<div class="books"><button id="normalTab" aria-pressed="'+!hard+'">通常編</button><button id="hardTab" aria-pressed="'+hard+'">難問編</button></div><div id="pick">';
+ for(let i=offset;i<offset+standardCount;i++){
+  const ch=chapterOf(i);
+  if(i%6===0)html+='<label>'+icons[ch]+(hard?['鍵と風','双子の渦','曲がり角','氷と五つの仕掛け'][ch]:seasons[ch]+'の章')+'<span>'+[...done].filter(x=>x>=i&&x<i+6).length+' / 6</span></label>';
   html+='<button class="'+(done.has(i)?'done ':'')+(i===stage&&!album?'current':'')+'" data-id="'+i+'" aria-label="'+(i+1)+' '+titles[i]+(done.has(i)?' 完成':'')+'" '+(album&&!done.has(i)?'disabled':'')+'>'+(i+1)+'</button>';
- });
- modal(album?'絵はがき':'問題一覧',done.size+' / 24　完成',html+'</div>'+(album?'<p>解いた問題の絵はがきを開けます。</p>':''));
+ }
+ modal(album?'絵はがき':'問題一覧',done.size+' / '+levels.length+'　完成',html+'</div>'+(album?'<p>解いた問題の絵はがきを開けます。</p>':hard?'<small class="private">難問編は端末に記録。ランキング対象外</small>':''));
+ $('normalTab').onclick=()=>choose(album,false);
+ $('hardTab').onclick=()=>choose(album,true);
  $('pick').onclick=e=>{
   if(e.target.dataset.id==null)return;
   const i=+e.target.dataset.id;
@@ -123,33 +143,51 @@ function choose(album=false){
  };
 }
 $('choose').onclick=()=>choose();$('album').onclick=()=>choose(true);
+$('challenge').onclick=()=>choose(false,true);
+function explain(){
+ const kinds=Object.keys(trickInfo).filter(key=>level[key]);
+ const rows=kinds.map(kind=>{
+  const [name,desc]=trickInfo[kind];
+  return '<li><span>'+charm(kind)+(kind==='key'?charm('lock'):'')+'</span><div><b>'+name+'</b><br>'+desc+'</div></li>';
+ }).join('');
+ modal('この湖の仕掛け','難問編　・　第'+(stage+1)+'問','<ul class="guide">'+rows+'</ul><p>桜 → 若葉 → 紅葉 → 雪の順に、<br>すべての灯りを一度ずつ通ろう。</p><button class="primary" id="go">湖に戻る</button>');
+ const dismiss=()=>{kinds.forEach(k=>seen.add(k));save();$('panel').close()};
+ $('go').onclick=$('close').onclick=dismiss;
+}
+$('guide').onclick=explain;
 const tile=i=>$('t'+i);
 function begin(i,fresh=false){
  clearTimeout(finishTimer);$('panel').close();stage=i;level=levels[i];won=false;usedHint=false;drag=null;
  screen('play');
  $('asobiResult').replaceChildren();
- window.Asobi?.start('shiki',{stage});
- $('chapter').textContent=seasons[Math.floor(i/6)]+'の章　・　第'+(i+1)+'問';
+ if(stage<standardCount)window.Asobi?.start('shiki',{stage});
+ $('guide').hidden=stage<standardCount;
+ $('progress').classList.toggle('advanced',stage>=standardCount);
+ $('chapter').textContent=(i>=standardCount?'難問編':seasons[chapterOf(i)]+'の章')+'　・　第'+(i+1)+'問';
  $('number').textContent=titles[i];
  const {marks}=level;
  layLake();
- path=[marks[0]];
- if(!fresh&&resume?.stage===i&&Array.isArray(resume.path)&&resume.path.length<level.path.length){
-  for(const j of resume.path.slice(1)){
-   if(!level.path.includes(j)||path.includes(j)||j===marks[3]||(marks.includes(j)&&j!==marks[passed()]))break;
-   const [x,y]=xy(j),[a,b]=xy(path.at(-1));
-   if(Math.abs(x-a)+Math.abs(y-b)!==1)break;
-   path.push(j);
-  }
-  usedHint=!!resume.hint;
- }
+ resume=fresh?null:saves[i];
+ path=resume&&Array.isArray(resume.path)?recover(level,resume.path):[marks[0]];
+ usedHint=!!resume?.hint;
  draw();note(0);
+ if(i>=standardCount&&!done.has(i)&&path.length===1){
+  const kinds=Object.keys(trickInfo).filter(k=>level[k]);
+  if(kinds.some(k=>!seen.has(k)))explain();
+ }
 }
 function message(t){
  clearTimeout(timer);$('message').textContent=t;timer=setTimeout(promptMove,1800);
 }
-function promptMove(){
+function promptMove(hasExit=false){
  const left=level.path.length-path.length;
+ if(!hasExit&&!won&&!level.path.some(id=>action(level,path,id).add)){
+  $('message').textContent='行き止まり。金の糸を戻してみよう';return;
+ }
+ const type=trickAt(level,path.at(-1));
+ if(!won&&trickInfo[type]&&type!=='key'){
+  $('message').textContent={portal:'光る渦から、もう一度なぞろう',ice:'氷の上はまっすぐ進もう',turn:'この印では必ず曲がろう',wind:'矢印が指す先へ進もう'}[type];return;
+ }
  $('message').textContent=won?'四季がつながった！':path.length===1?'桜から、すべての灯りを一度ずつ':left===1?'最後は雪へ！':'次は'+labels[passed()]+'へ　あと'+left+'つ';
 }
 function passed(){return level.marks.filter(x=>path.includes(x)).length}
@@ -162,6 +200,7 @@ window.addEventListener('pagehide',()=>{if(drag)flush()});
 document.addEventListener('visibilitychange',()=>{if(drag&&document.hidden)flush()});
 function checkpoint(){
  resume=won?null:{stage,path:[...path],hint:usedHint};
+ if(resume)saves[stage]=resume;else delete saves[stage];
  clearTimeout(saveTimer);
  if(drag&&!won)saveTimer=setTimeout(flush,160);else save();
 }
@@ -196,7 +235,11 @@ function layLake(){
  for(let i=0;i<w*h;i++){
   if(!level.path.includes(i))continue;
   const k=marks.indexOf(i),[x,y]=places[i];
-  nodes.push('<button id="t'+i+'" class="float" data-cell="'+i+'" style="left:'+x/w+'%;top:'+y/h+'%;--phase:-'+(i%9)*.36+'s" aria-label="'+(Math.floor(i/w)+1)+'行'+(i%w+1)+'列 '+(labels[k]||'舟')+'"><span class="wake"></span><span class="object">'+(icons[k]||boat)+'</span></button>');
+  const kind=trickAt(level,i);
+  const target=level.wind?.find(pair=>pair[0]===i)?.[1];
+  const angle=target==null?0:Math.atan2(places[target][1]-y,places[target][0]-x)*180/Math.PI;
+  const name=kind==='lock'?'錠':trickInfo[kind]?.[0];
+  nodes.push('<button id="t'+i+'" class="float" data-cell="'+i+'" style="left:'+x/w+'%;top:'+y/h+'%;--phase:-'+(i%9)*.36+'s" aria-label="'+(Math.floor(i/w)+1)+'行'+(i%w+1)+'列 '+(labels[k]||name||'舟')+'"><span class="wake"></span><span class="object">'+(icons[k]||(kind?charm(kind,angle):boat))+'</span></button>');
   for(const j of [i+1,i+w]){
    if(!level.path.includes(j)||(j===i+1&&j%w===0))continue;
    const [u,v]=places[j],bend=.10*Math.sin(i*1.73+j*2.47+stage)+.035;
@@ -213,14 +256,14 @@ function silk(){
  for(let n=1;n<path.length;n++){
   const a=path[n-1],b=path[n];
   const edge=links.find(o=>o.i===Math.min(a,b)&&o.j===Math.max(a,b));
-  d+=edge.curve+places[b];
+  d+=isJump(level,a,b)?' M'+places[b]:edge.curve+places[b];
  }
- const next=level.marks[passed()];
+
  $('trailing').removeAttribute('d');
  const available=[];
  links.forEach(({i,j},k)=>{
   const other=i===tip?j:j===tip?i:-1;
-  const enabled=other>=0&&!path.includes(other)&&(!level.marks.includes(other)||(other===next&&(next!==level.marks[3]||path.length===level.path.length-1)));
+  const enabled=other>=0&&!action(level,path,other).reason;
   if(enabled)available.push(other);
   const line=$('channels').children[k];
   line.setAttribute('class',enabled?(i===tip?'open':'open reverse'):path.includes(i)||path.includes(j)?'closed':'');
@@ -238,14 +281,28 @@ function draw(){
  }
  $('count').textContent='灯り　'+path.length+' / '+level.path.length;
  const available=silk();
- if(!won&&!available.length)message('行き止まり。金の糸を戻してみよう');
+ if(!won&&!available.length){clearTimeout(timer);$('message').textContent='行き止まり。金の糸を戻してみよう'}
  for(const j of level.path){
-  const c='float'+(available.includes(j)?' near':'')+(level.marks.includes(j)?' crest':'')+(path.includes(j)?' used':'')+(j===tip?' tip':'');
+  const kind=trickAt(level,j);
+  if(kind==='turn'){
+   const dir=j===tip?path.at(-1)-path.at(-2):-level.w;
+   const angle=dir===1?90:dir===-1?-90:dir===level.w?180:0;
+   tile(j).querySelector('.object').style.transform='rotate('+angle+'deg)';
+  }
+  if(kind==='lock'){
+   const el=tile(j),open=path.includes(level.key[0]);
+   if(el.dataset.open!==String(open)){
+    el.querySelector('.object').innerHTML=charm(open?'open':'lock');
+    el.dataset.open=String(open);
+    el.setAttribute('aria-label',open?'開いた錠':'閉じた錠');
+   }
+  }
+  const c='float'+(kind?' special crest '+kind:'')+(available.includes(j)?' near':'')+(level.marks.includes(j)?' crest':'')+(path.includes(j)?' used':'')+(j===tip?' tip':'');
   if(tile(j).className!==c)tile(j).className=c;
  }
 
  $('undo').disabled=path.length===1||won;$('hint').disabled=$('reset').disabled=won;
- if(won||available.length){clearTimeout(timer);promptMove()}
+ if(won||available.length){clearTimeout(timer);promptMove(true)}
 }
 function bloom(j){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -256,29 +313,34 @@ function bloom(j){
 }
 function step(j){
  if(won||!level.path.includes(j)||j===path.at(-1))return;
- const [x,y]=xy(j),[a,b]=xy(path.at(-1));
- if(Math.abs(x-a)+Math.abs(y-b)!==1)return message('光の道でつながった先へ進もう');
- if(j===path.at(-2))return undo();
- if(path.includes(j))return message('通った灯りは一度だけ。線を戻そう');
+ const tip=path.at(-1);
+ if(j===path.at(-2)||isJump(level,tip,path.at(-2))&&j===path.at(-3))return undo();
+ const {add,reason}=action(level,path,j);
+ if(!add)return message(reason);
+ path.push(...add);note((path.length-1)%8);
  const mark=level.marks.indexOf(j);
- if(mark>=0&&mark!==passed())return message('先に'+labels[passed()]+'を通ろう');
- if(mark===3&&path.length+1!==level.path.length)return message('雪は最後。ほかの灯りを先に通ろう');
- path.push(j);note((path.length-1)%8);
- if(mark>0){note(7,.13);bloom(j)}
+ if(mark>0||trickAt(level,j)){note(7,.13);bloom(j)}
+ if(add.length===2){
+  // End this stroke so a finger at the entrance cannot move the exit by accident.
+  drag=null;bloom(add[1]);note(3,.24);
+ }
  won=path.length===level.path.length;draw();
+ if(add.length===2)message('光る渦から、もう一度なぞろう');
+ if(level.key?.[0]===j){bloom(level.key[1]);message('鍵を入手。緑の錠が開いたよ')}
  if(won){
   done.add(stage);save();drag=null;
   [0,2,3,5,7].forEach((v,i)=>note(v,.18+i*.11));
   finishTimer=setTimeout(result,950);
-  // 絵はがきから結果に戻っても二重送信しない。
-  const slot=document.createElement('div');
-  $('asobiResult').replaceChildren(slot);
-  window.Asobi?.finish({path:[...path],hint:usedHint},slot);
+  if(stage<standardCount){
+   const slot=document.createElement('div');
+   $('asobiResult').replaceChildren(slot);
+   window.Asobi?.finish({path:[...path],hint:usedHint},slot);
+  }
  }
 }
 function postcard(i,album=false){
  $('panel').close();screen('postcard');
- $('verse').textContent=nightVerses[i];scene(Math.floor(i/6));
+ $('verse').textContent=nightVerses[i];scene(chapterOf(i));
  $('light').textContent='昼の景色';
  $('light').onclick=()=>{
   const day=$('app').classList.toggle('day');
@@ -286,22 +348,22 @@ function postcard(i,album=false){
   $('light').textContent=day?'夜の景色':'昼の景色';
  };
  $('return').textContent=album?'一覧に戻る':'結果に戻る';
- $('return').onclick=()=>{if(album){home();choose(true)}else result()};
+ $('return').onclick=()=>{if(album){home();choose(true,i>=standardCount)}else result()};
 }
 function result(){
- const next=done.size===24?-1:stage===23?levels.findIndex((_,i)=>!done.has(i)):stage+1;
- const ch=Math.floor(stage/6);
+ const next=done.size===levels.length?-1:stage===levels.length-1?unfinished(stage):stage+1;
+ const ch=chapterOf(stage);
  screen('result');scene(ch);
- $('resultChapter').textContent=seasons[ch]+'の章　・　第'+(stage+1)+'問　完成';
+ $('resultChapter').textContent=(stage>=standardCount?'難問編':seasons[ch]+'の章')+'　・　第'+(stage+1)+'問　完成';
  $('seal').innerHTML=icons[ch];
- $('resultTitle').textContent=done.size===24?'全24問 完成':titles[stage];
+ $('resultTitle').textContent=done.size===levels.length?'全48問 完成':titles[stage];
  $('record').textContent=(usedHint?'四季を結びました':'ヒントなし')+'　／　'+done.size+' 問クリア';
- $('next').textContent=next<0?'タイトルへ':'次の問題へ';
+ $('next').textContent=next<0?'タイトルへ':stage===standardCount-1?'難問編へ':stage===levels.length-1?'未クリアの第'+(next+1)+'問へ':'次の問題へ';
  $('next').onclick=()=>next<0?home():begin(next);
  $('view').onclick=()=>postcard(stage);
  $('again').onclick=()=>begin(stage,true);$('list').onclick=()=>choose();
 }
-function undo(){if(!won&&path.length>1){path.pop();draw();note(0)}}
+function undo(){if(!won&&path.length>1){const b=path.pop();if(isJump(level,b,path.at(-1)))path.pop();draw();note(0)}}
 $('undo').onclick=undo;
 $('reset').onclick=()=>{path.length=1;draw()};
 $('hint').onclick=()=>{
@@ -338,8 +400,8 @@ board.onpointermove=e=>{
  const [x,y]=xy(path.at(-1)),[a,b]=xy(j);
  if(a!==x&&b!==y)return;
  const d=Math.sign(a-x)+level.w*Math.sign(b-y);
- while(d&&!won&&path.at(-1)!==j){
-  const old=path.at(-1);step(old+d);if(old===path.at(-1))break;
+ while(d&&drag&&!won&&path.at(-1)!==j){
+  const old=path.at(-1);step(old+d);if(path.at(-1)!==old+d)break;
  }
 };
 board.onlostpointercapture=board.onpointercancel=board.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;$('trailing').removeAttribute('d');flush()}};
