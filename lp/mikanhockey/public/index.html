@@ -79,7 +79,8 @@ a{color:inherit}
 .mode{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 12px;border-radius:8px;background:var(--paper2);border:2px solid transparent;color:var(--ink);transition:transform .15s ease,background .2s ease}
 .mode:active{transform:scale(.97)}
 .mode svg{width:64px;height:64px}
-.mode b{font-family:var(--fd);font-weight:400;font-size:16px}
+.mode b{font-family:var(--fd);font-weight:400;font-size:clamp(12px,3.9vw,16px)}
+#asobiHint b{color:var(--futon);font-size:14px}
 .mode small{font-size:11.5px;color:var(--ink2);line-height:1.4}
 .mode.on{background:var(--futon);color:#fff3e0;border-color:#5c1621;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 .mode.on small{color:#f3cfc8}
@@ -88,6 +89,10 @@ a{color:inherit}
 .lv:active{transform:scale(.97)}
 .lv b{display:block;font-family:var(--fd);font-weight:400;font-size:16px}
 .lv small{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+@media(max-width:380px){
+  .mode,.lv{padding-inline:1px}.modes{gap:6px}.mode small{font-size:11px}
+  .lv b{font-size:14px}.lv small{font-size:10px}.lvs{gap:4px}
+}
 .lv i{display:flex;justify-content:center;gap:3px;margin-top:6px}
 .lv i:before,.lv i:after,.lv i span{content:"";width:9px;height:9px;border-radius:50%;background:#dccbab}
 .lv[data-l="0"] i span,.lv[data-l="0"] i:after{display:none}
@@ -281,10 +286,11 @@ body.playing .app{display:none}
       <p class="lab">CPUのつよさ</p>
       <div class="lvs">
         <button class="lv" data-l="0" type="button"><b>よわい</b><small>のんびり</small><i><span></span></i></button>
-        <button class="lv" data-l="1" type="button"><b>ふつう</b><small>しっかり守る</small><i><span></span></i></button>
+        <button class="lv" data-l="1" type="button"><b>ふつう</b><small>守りが得意</small><i><span></span></i></button>
         <button class="lv" data-l="2" type="button"><b>つよい</b><small>先を読む</small><i><span></span></i></button>
         <button class="lv" data-l="3" type="button"><b>おに</b><small>本気</small><i><span></span></i></button>
       </div>
+      <p class="tip" id="asobiHint"></p>
       <details class="tune" id="tune"><summary>くわしく調整する<span id="tuneSum"></span></summary>
         <label class="rg"><b>はやさ</b><input type="range" min="1" max="10" step="1" id="tSp"><output id="oSp"></output><small>湯のみを動かす速さ</small></label>
         <label class="rg"><b>よみ</b><input type="range" min="1" max="10" step="1" id="tRd"><output id="oRd"></output><small>みかんの先を読む力と、反応の速さ</small></label>
@@ -363,6 +369,7 @@ body.playing .app{display:none}
       <table class="rec" id="rRec"></table>
     </div>
   </div>
+  <div id="asobiPoints" aria-live="polite"></div>
   <div id="cmp"></div>
   <div class="rbtns">
     <button class="btn btn-mikan" id="again" type="button" style="font-size:17px">もう一回</button>
@@ -411,7 +418,7 @@ body.playing .app{display:none}
     <a class="go" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
     <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
   </nav>
-  <p>こたつホッケー ／ 1台のスマホでも、オンラインでも遊べる冬の対戦ゲームです。<br>名前や記録はこの端末の中だけに保存されます。オンライン対戦のときだけ、あなたが入れた名前と湯のみ・みかんの動きが対戦相手に送られます（保存はしません）。</p>
+  <p>こたつホッケー ／ 1台のスマホでも、オンラインでも遊べる冬の対戦ゲームです。<br>試合の履歴はこの端末に保存します。CPU戦では、あそびばポイントの判定に試合設定と勝利時の記録を送ります。名前は送りません。オンライン対戦では、あなたが入れた名前と湯のみ・みかんの動きが対戦相手に送られます（保存はしません）。</p>
 </footer>
 </div>
 
@@ -431,6 +438,7 @@ body.playing .app{display:none}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="./asobi.js" defer></script>
 <script>
 /*CORE*/
 var CORE=(function(){
@@ -1057,6 +1065,8 @@ function applyCfgUI(){
   [].forEach.call(document.querySelectorAll("#ptsC button"),function(b){var on=+b.getAttribute("data-p")===CFG.pts;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
   var c=CFG.cpu;$("tSp").value=c[0];$("tRd").value=c[1];$("tAt").value=c[2];$("oSp").textContent=c[0];$("oRd").textContent=c[1];$("oAt").textContent=c[2];
   $("tuneSum").textContent=(CFG.lv>=0?LVN[CFG.lv]:"カスタム")+"（"+c.join("・")+"）";
+  $("asobiHint").hidden=TEST;
+  $("asobiHint").innerHTML=CFG.lv<0?"カスタムは、あそびばポイントの対象外です。":"<b>"+LN(CFG)+"CPUに勝つと、あそびばで"+[5,10,25,50][CFG.lv]+"pt</b><br>今日の最高をこえた分をプラス！";
   $("cpuOpt").hidden=CFG.mode!=="cpu";$("pOpt").hidden=CFG.mode!=="2p";$("onOpt").hidden=CFG.mode!=="online";
   $("mochiSw").checked=CFG.mochi;$("catSw").checked=CFG.cat;
   $("start").hidden=$("startNote").hidden=CFG.mode==="online";
@@ -1097,6 +1107,10 @@ function startMatch(opt){
   M.lv=CFG.lv;M.cpu=CFG.cpu.slice();
   if(OL){M=CORE.create({mode:"online",pts:OL.pts,mochi:OL.mochi,cat:OL.cat,seed:OL.seed});M.lv=-1;M.cpu=null;}
   INFO=OL?{online:true,side:OL.side,n0:OL.names[0],n1:OL.names[1],cpu:false}:CFG.mode==="cpu"?{n0:"あなた",n1:"CPU（"+LN(CFG)+"）",cpu:true}:{n0:n1||"てまえ",n1:n2||"むこう",cpu:false,r0:n1,r1:n2};
+  if(!TEST&&M.mode==="cpu"&&M.lv>=0&&M.lv===lvOf(M.cpu)&&[3,5,7,11].includes(M.pts)){
+    M.asobiGoals=[];
+    window.Asobi?.start("hockey",{lv:M.lv,pts:M.pts,mochi:M.mochiOn,cat:M.catOn});
+  }
   $("game").hidden=false;document.documentElement.classList.add("playing");document.body.classList.add("playing");
   if(!R)R=new Renderer($("cv"),false);
   R.flip=!!(OL&&OL.side===1);
@@ -1131,6 +1145,7 @@ function handleEvents(){
       case "hit":sfx.hit(e.v);R.rip[e.i]=0;if(e.v>500)R.burst(e.x,e.y,Math.round(4+e.v/400),"spark","#fff6dd",e.v*0.3);break;
       case "wall":sfx.wall(e.v);if(e.v>1200)R.burst(e.x,e.y,4,"dust","#f6e2bf",200);break;
       case "goal":{
+        if(M.asobiGoals)M.asobiGoals.push(Math.round(M.time*1000)/1000);
         var good=INFO.online?e.i===INFO.side:(INFO.cpu?e.i===0:true);sfx.goal(good);R.shk=0.35;
         var gy=e.i===0?0:TH;R.burst(TW/2,gy,22,"peel","#f39219",700);R.burst(TW/2,gy,12,"dust","#ffd27a",500);R.ring(TW/2,gy,20,170,e.i===0?COL[0].b:COL[1].b,0.6);
         try{if(navigator.vibrate)navigator.vibrate(30);}catch(er){}
@@ -1419,6 +1434,11 @@ function finish(){
   stopGame();
   hsAdd(rec);bestAdd(rec);
   openResult(rec,true);
+  if(M.asobiGoals&&M.winner===0&&rec.a===rec.pts&&rec.b<rec.a){
+    var entry=document.createElement("div");
+    $("asobiPoints").appendChild(entry);
+    window.Asobi?.finish({a:rec.a,b:rec.b,flow:rec.flow,dur:rec.dur,hits:rec.hits,goals:M.asobiGoals},entry);
+  }
 }
 var RES=null,RESMINE=true;
 function nameOf(rec,i){if(rec.m==="cpu")return i===0?"あなた":LN(rec)+"CPU";if(rec.m==="online")return i===0?(rec.n1||"あなた"):(rec.n2||"あいて");return i===0?(rec.n1||"てまえ"):(rec.n2||"むこう");}
@@ -1435,6 +1455,7 @@ function oneLine(rec){
 }
 function durText(s){return Math.floor(s/60)+"分"+("0"+(s%60)).slice(-2)+"秒";}
 function openResult(rec,mine){
+  $("asobiPoints").textContent="";
   RES=rec;RESMINE=mine;
   var cpu=rec.m==="cpu",w0=rec.a>rec.b;
   var onl=rec.m==="online";

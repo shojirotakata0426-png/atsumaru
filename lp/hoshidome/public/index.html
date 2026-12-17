@@ -75,6 +75,12 @@ footer a{color:#b3e4ff}
  .label{margin:4px 0 2px;font-size:10px}nav button{padding:5px 0;font-size:13px}
  #go{padding:7px;margin:9px 0;font-size:16px}small{font-size:11px}
 }
+@media(max-height:740px) and (orientation:portrait){
+ body[data-state=end] #field{width:min(100%,33svh)}
+}
+@media(max-height:740px){
+ body[data-state=end] .scores>div{padding:5px 1px}
+}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
@@ -91,19 +97,22 @@ footer a{color:#b3e4ff}
 <div id="options">
 <div class="label">モード<span id="best"></span></div>
 <nav id="modes" aria-label="モード"><button>きほん</button><button>逆回転</button><button>２周目</button></nav>
-<div class="label">プレイヤー<span>スマホ1台で交代</span></div>
+<div class="label">プレイヤー<span>1人ならあそびばポイント対象</span></div>
 <nav id="players" aria-label="プレイヤー人数"><button>1人</button><button>2人</button><button>3人</button></nav>
 </div>
 <div id="scores" class="scores"></div>
+<div id="asobiResult"></div>
 <button id="go"></button>
 <small id="foot"></small>
 </div></section>
 <div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
+<script src="./asobi.js" defer></script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),field=$('field'),c=field.getContext('2d'),tau=2*Math.PI,go=$('go'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const modes=['きほん','逆回転','２周目'],gold='#ffdd68',mint='#67ffe1',ink='#291845'
 let mode=0,n=2,k,r,state,rounds,scores,start,frame,last,points,delay,expired,saved=false
+if(new URLSearchParams(location.search).get('asobi')==='star')n=1
 const get=key=>{try{return localStorage.getItem('hoshidome.'+key)}catch{}}
 const put=(key,value)=>{try{localStorage.setItem('hoshidome.'+key,value);return true}catch{return false}}
 let audio,sound=get('sound')==='1'
@@ -296,6 +305,7 @@ function ui(title,msg,button,foot){
  $('title').textContent=title;$('msg').innerHTML=msg
  go.textContent=button;$('foot').textContent=foot
  let home=state==='home',end=state==='end'
+ if(!end)$('asobiResult').replaceChildren()
  $('links').hidden=!home&&!end
  $('links').querySelector('a').href='https://atsumaru-7sn.pages.dev/?from=hoshidome_'+(home?'home':'result')
  $('options').hidden=!home;$('scores').hidden=home
@@ -326,6 +336,7 @@ function home(){
  ][mode],'スタート','全3回戦 ・ 合計300点満点')
 }
 function begin(){
+ if(n===1)window.Asobi?.start('star',{mode})
  r=k=0;scores=Array.from({length:n},()=>[])
  const gates=[-tau/4,tau/4,Math.PI]
  rounds=[3100,2600,2150].map((period,i)=>({
@@ -364,6 +375,11 @@ function finish(){
  saved=put('best.'+mode,Math.max(m,old))
  chime([523,659,784,1047,784,1047],.32)
  ui(n===1?'あなたの記録':w.length>1?'引き分け！':w[0]+' 優勝！',(n===1?'':w.join('・')+'　')+'<strong>'+m+' / 300 点</strong><br>'+(saved?(fresh?'<b>端末ベスト更新！</b>':'端末ベスト　'+old+' 点'):'この端末では記録を保存できません'),'もう一度',modes[mode]+'　・　最終結果')
+ if(n===1){
+  const slot=document.createElement('div')
+  $('asobiResult').replaceChildren(slot)
+  window.Asobi?.finish({scores:[...scores[0]]},slot)
+ }
 }
 function advance(){
  if(state==='run')return stop(position(performance.now()))

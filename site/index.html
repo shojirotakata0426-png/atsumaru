@@ -620,6 +620,12 @@ textarea:focus{border-color:var(--cyan)}
 .jp-hud small{display:block;font-size:9px;color:var(--sub)}.jp-hud b{font-family:'Zen Maru Gothic';font-weight:900;font-size:26px}
 .jp-hud div:last-child{text-align:right}.jp-hud div:last-child b{font-size:16px;color:var(--cyan)}
 .jp-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,12,24,.55);transition:opacity .3s}
+.gz-stack #arOv{overflow-y:auto;justify-content:flex-start;padding:12px 0 calc(12px + var(--safe-b))}
+.gz-stack #arOv>*{flex-shrink:0}
+.gz-stack #arOv>:first-child{margin-top:auto}
+.gz-stack #arOv>:last-child{margin-bottom:auto}
+.gz-stack .stack-points{width:min(94%,350px);font-size:13px;text-align:center;color:var(--cyan)}
+.gz-stack .stack-points:empty{display:none}
 .jp-ov.hide{opacity:0;pointer-events:none}.jp-t{font-family:'Zen Maru Gothic';font-weight:900;font-size:34px}.jp-s{font-size:13px;color:var(--sub)}
 .jp-ov .cta{width:220px;height:54px;margin-top:8px}.jp-k{font-size:11px;color:var(--acc)}.jp-sc{font-family:'Zen Maru Gothic';font-weight:900;font-size:64px;line-height:1;animation:pop2 .6s cubic-bezier(.2,1.4,.4,1)}
 .jp-new{color:var(--cyan);font-weight:700;animation:bob 1s infinite}.jp-rank{font-size:12px;color:var(--sub)}.jp-btns{display:flex;flex-direction:column;gap:8px;width:220px}.jp-btns .cta{width:100%;margin:0}
@@ -2837,6 +2843,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 (function(){var E=window.__amErrs=[];function add(m,s,l){try{E.push({m:String(m||'').slice(0,200),s:String(s||'').split('/').pop().slice(0,60),l:l||0,t:Date.now()});if(E.length>8)E.shift()}catch(e){}}
 addEventListener('error',function(e){if(e&&e.target&&e.target!==window&&e.target.src){add('load fail',e.target.src,0);return}add(e&&e.message,e&&e.filename,e&&e.lineno)},true);
 addEventListener('unhandledrejection',function(e){var r=e&&e.reason;add('promise: '+(r&&r.message||r),'',0)})})();</script>
+<script src="/asobi.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -5628,7 +5635,21 @@ function lostAcct(c){const ov=document.createElement('div');ov.id='lostOv';ov.in
 function bootErr(on){let b=$('bootErr');if(!on){if(b)b.remove();return}if(me)return;if(!b){b=document.createElement('div');b.id='bootErr';b.className='boot-err';b.innerHTML='<b>つながりにくいみたい…</b><small>電波のいいところで、もう一度ためしてね</small><button id="bootRe">もう一度つなぐ</button>';document.body.appendChild(b);b.querySelector('#bootRe').onclick=()=>{try{hap(8)}catch(e){}b.querySelector('#bootRe').textContent='つないでいます…';boot(3)}}else{const r=b.querySelector('#bootRe');if(r)r.textContent='もう一度つなぐ'}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!me&&$('bootErr'))boot(3)});
 window.addEventListener('online',()=>{if(!me&&$('bootErr'))boot(3)});
-function afterArrive(){const q=new URLSearchParams(location.search);{const bv=q.get('bvs');if(bv){history.replaceState(null,'',location.pathname);setTimeout(()=>vsJoinInvite(+bv),600);return}}const dc=q.get('dq');if(dc){history.replaceState(null,'',location.pathname);focusOn('draw');setTimeout(()=>dqJoin(dc),400);return}const qc=q.get('quiz');if(qc){history.replaceState(null,'',location.pathname);focusOn('quiz');setTimeout(()=>qrJoin(qc),400);return}const ec=q.get('es');if(ec){history.replaceState(null,'',location.pathname);focusOn('chain');setTimeout(()=>esJoin(ec),400);return}const code=q.get('room');if(code){history.replaceState(null,'',location.pathname);focusOn('mystery');setTimeout(()=>mysJoin(code),400)}}
+// あそびば経由でも、通常どおりパスポートとワープを済ませてから開く。
+function stackInvite(q){
+  return q.get('asobi')==='stack'&&!['bvs','dq','quiz','es','room'].some(k=>q.get(k))
+}
+function stackWarpLabel(text){
+  const el=$('galBack');el.querySelector('.wd-lbl').textContent=text;el.setAttribute('aria-label',text)
+}
+if(stackInvite(new URLSearchParams(location.search)))stackWarpLabel('ツミアゲ！へワープ');
+function afterArrive(){const q=new URLSearchParams(location.search);
+  if(stackInvite(q)){
+    stackWarpLabel('スライドしてワープ');
+    const u=new URL(location.href);u.searchParams.delete('asobi');history.replaceState(history.state,'',u);
+    focusOn('stack');return
+  }
+  {const bv=q.get('bvs');if(bv){history.replaceState(null,'',location.pathname);setTimeout(()=>vsJoinInvite(+bv),600);return}}const dc=q.get('dq');if(dc){history.replaceState(null,'',location.pathname);focusOn('draw');setTimeout(()=>dqJoin(dc),400);return}const qc=q.get('quiz');if(qc){history.replaceState(null,'',location.pathname);focusOn('quiz');setTimeout(()=>qrJoin(qc),400);return}const ec=q.get('es');if(ec){history.replaceState(null,'',location.pathname);focusOn('chain');setTimeout(()=>esJoin(ec),400);return}const code=q.get('room');if(code){history.replaceState(null,'',location.pathname);focusOn('mystery');setTimeout(()=>mysJoin(code),400)}}
 
 /* ================= プレゼンス（いまいる人） ================= */
 let plaza=null;
@@ -9028,7 +9049,9 @@ function arcOpen(id,mode){const d=ARC[id];const key=mode==='daily'?'fitd'+jstDay
     const se=$('arScore');if(se&&AR.run)se.textContent=AR.S.score|0;
     requestAnimationFrame(f)})(last)}
 function arcClose(){if(AR)AR.dead=true;AR=null;SB().style.padding='';onkeydown=null}
-function arcStart(){const cv=$('arCv');$('arOv').classList.add('hide');AR.run=true;AR.over=false;AR.S={W:cv.clientWidth,H:cv.clientHeight,score:0,t:0};AR.d.init(AR.S);sfx.open()}
+function arcStart(){const cv=$('arCv');$('arOv').classList.add('hide');AR.run=true;AR.over=false;AR.S={W:cv.clientWidth,H:cv.clientHeight,score:0,t:0};AR.d.init(AR.S);sfx.open();
+  if(AR.id==='stack')try{window.Asobi?.start('stack',{})}catch(e){}
+}
 try{if(!localStorage.getItem('dg_rs1')){localStorage.setItem('dg_rs1','1');localStorage.removeItem('dodge_best')}}catch(e){}
 async function arcOver(){if(!AR||AR.over)return;AR.over=true;instNudgeGame();const id=AR.id,d=AR.d,score=Math.floor(AR.S.score);blip(220,.4,.05,'sawtooth');hap(40);
   const hinted=!!(AR.S&&AR.S.hinted),key=(AR.key||id)+(hinted?'_hint':''),daily=AR.mode==='daily';const prev=+(localStorage.getItem(key+'_best')||0),isBest=score>prev;try{if(!daily&&!hinted)bump(id+'Best',score,'max')}catch(e){}if(isBest)localStorage.setItem(key+'_best',score);let first=null;if(daily){try{first=localStorage.getItem(key+'_first');if(first==null){localStorage.setItem(key+'_first',score);first=score}else first=+first}catch(e){first=null}}mis('games');sfHit(id);
@@ -9038,6 +9061,14 @@ async function arcOver(){if(!AR||AR.over)return;AR.over=true;instNudgeGame();con
   setTimeout(()=>tgNudge('arShare'),0);$('arShare').onclick=e=>{e.stopPropagation();shareResult({kicker:d.kick,title:d.name+(daily?' きょうのチャレンジで':'で'),big:score+(d.unit||'点'),sub:daily?'同じブロックで勝負しよう':'きみはこえられる？',av:me.avatar},d.name+(daily?' きょうのチャレンジ（60秒・全員同じブロック）で ':'で ')+score+(d.unit||'点')+'！\n'+(daily?'同じ条件で勝負しよう':'きみはこえられる？')+'\n'+appLink())};
   try{if(!isStandalone()&&!localStorage.getItem('am_inst_nudge')){localStorage.setItem('am_inst_nudge','1');setTimeout(()=>toastAct('アプリにすると、次からワンタップで遊べるよ','入れる',installApp),1800)}}catch(e){}
   if(hinted){const el=$('arRk');if(el)el.textContent='ヒントありの記録（ランキングには入りません）';return}
+  if(id==='stack'){
+    const entry=document.createElement('div');entry.className='stack-points';
+    ov.querySelector('.jp-btns').before(entry);
+    if(score<10)entry.textContent='あと'+(10-score)+'段で、あそびばポイントの対象！';
+    else try{
+      window.Asobi?.finish({score,blocks:AR.S.blocks.length-1,bonus:AR.S.bonus,duration:AR.S.t},entry)
+    }catch(e){entry.textContent='あそびばにつながりませんでした'}
+  }
   try{await subScore(key,score);const{data}=await sb.rpc('game_ranking',{g:key});const el=$('arRk');if(el&&data)el.textContent=(daily?'きょう ':'せかい ')+(data.rank||'–')+'位 / '+data.total+'人'}catch(e){const el=$('arRk');if(el)el.textContent=''}}
 function arcBg(c,W,H,a,b){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
 const ARSTARS=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.4+.3,p:Math.random()*6}));
@@ -9045,7 +9076,7 @@ function arcStars(c,W,H,t,off){c.fillStyle='#fff';ARSTARS.forEach(s=>{c.globalAl
 
 /* ---- ツミアゲ！ ---- */
 ARC.stack={name:'ツミアゲ！',sub:'縦と横からくるブロックを積むタワー',icon:'🧱',col:'rgba(255,170,110,.15)',kick:'TSUMIAGE!',unit:'段',hint:'タップでブロックを止めよう',
-  rules:['ブロックが <b>横から・奥から</b> 交互にすべってくる。<b>タップで止める</b>','はみ出た部分は切れて落ちる。<b>ぴったり</b>なら大きさそのまま、3連続で<b>少し広がる</b>','<b>金のブロック</b>をぴったり止めると +5段ボーナス','10段ごとに<b>スピードが変わる</b>。50段からは<b>フェイント</b>（とちゅうで速さが変わる）も'],
+  rules:['ブロックが <b>横から・奥から</b> 交互にすべってくる。<b>タップで止める</b>','はみ出た部分は切れて落ちる。<b>ぴったり</b>なら大きさそのまま、3連続で<b>少し広がる</b>','<b>金のブロック</b>をぴったり止めると +5段ボーナス','10段ごとに<b>スピードが変わる</b>。50段からは<b>フェイント</b>（とちゅうで速さが変わる）も','<b>あそびばポイント</b>は10段ごとに1pt。結果画面で受け取ろう。今日のベストを更新すると差の分がもらえるよ（1日50ptまで）'],
   bh:16,
   init(S){S.blocks=[{x:-70,z:-70,w:140,d:140}];S.speed=150;S.cam=0;S.camT=0;S.chips=[];S.combo=0;S.flash=0;S.hue=Math.random()*360;S.bonus=0;S.popT=0;S.pops=[];this.next(S)},
   next(S){const top=S.blocks[S.blocks.length-1],n=S.blocks.length,ax=n%2?'x':'z';const gold=n>4&&Math.random()<.12;

@@ -126,6 +126,8 @@ const tile=i=>$('t'+i);
 function begin(i,fresh=false){
  clearTimeout(finishTimer);$('panel').close();stage=i;level=levels[i];won=false;usedHint=false;drag=null;
  screen('play');
+ $('asobiResult').replaceChildren();
+ window.Asobi?.start('shiki',{stage});
  $('chapter').textContent=seasons[Math.floor(i/6)]+'の章　・　第'+(i+1)+'問';
  $('number').textContent=titles[i];
  const {marks}=level;
@@ -267,6 +269,10 @@ function step(j){
   done.add(stage);save();drag=null;
   [0,2,3,5,7].forEach((v,i)=>note(v,.18+i*.11));
   finishTimer=setTimeout(result,950);
+  // 絵はがきから結果に戻っても二重送信しない。
+  const slot=document.createElement('div');
+  $('asobiResult').replaceChildren(slot);
+  window.Asobi?.finish({path:[...path],hint:usedHint},slot);
  }
 }
 function postcard(i,album=false){
