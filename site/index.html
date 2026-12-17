@@ -5178,7 +5178,7 @@ function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset
       '<div class="pq-avw">'+(act?'<svg class="pq-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" style="animation-duration:'+left+'s"/></svg>':'')+pkrAv(u)+(k===s.dealer?'<i class="pq-d">D</i>':'')+
       (h&&!isMe?'<span class="pq-hole'+(shown?' open':'')+(x>58?' l':'')+'">'+h.map(c=>pkCard(c,!shown)).join('')+'</span>':'')+'</div>'+
       '<div class="pq-nm"><b>'+esc(isMe?'あなた':(s.names[u]||'').replace(/^(.+)（CPU）$/,'CPU $1'))+'</b><small>'+(s.allin&&s.allin[u]?'ALL IN':(s.chips[u]||0))+'</small></div>'+(shown?'<em class="pq-hn">'+s.show[u]+'</em>':'')+'</div>'+
-      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%;--bet-x:'+(sx===50?(sy<50?66:33):sx)+'%;--bet-y:'+(sy<50?28:66)+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
+      (bet[u]?'<div class="pq-bet" style="left:'+bx+'%;top:'+by+'%;--bet-x:'+(sx===50?(sy<50?66:33):sx)+'%;--bet-y:'+(sy<50?22:69)+'%">'+pkrChips(bet[u])+'<b>'+bet[u]+'</b></div>':'')};
   const myH=s.holes&&s.holes[me.id];const pots=[[Math.max(minR,s.curBet+s.minRaise),'最小'],[s.curBet+Math.floor((pot+toCall)/2),'½ポット'],[s.curBet+pot+toCall,'ポット'],[maxR,'オールイン']];
   morph(ov,'<div class="pq2"><div class="pq-top"><b class="pq-ttl">🃏'+(VS&&VS.practice?'<small>練習</small>':'')+'</b><span class="pq-pill">ハンド <b>'+s.hand+'</b>/'+s.maxHand+'</span><span class="pq-pill">BB <b>'+s.bb+'</b></span>'+(VS&&!VS.practice?'<span class="pq-pill gold">賞金 '+yen(Math.floor(VS.stake*n*.95))+'</span>':'')+'<span style="flex:1"></span><button class="pq-ib" id="pkrTh">🎨</button><button class="pq-ib" onclick="vsRules(\'poker\')">？</button><button class="pq-ib" id="pkrX">✕</button></div>'+
    '<div class="pq-tbl"><lf-table aria-hidden="true"></lf-table><div class="pq-rail"><div class="pq-felt"><div class="pq-logo">ATSUMARU</div><div class="pq-board">'+[0,1,2,3,4].map(i=>s.board[i]!=null?'<span class="pq-bc">'+pkCard(s.board[i])+'</span>':'<span class="pq-bc"><i class="pc-c slot"></i></span>').join('')+'</div><div class="pq-pot">'+pkrChips(pot||1)+'<b>'+pot+'</b></div><div class="pq-log">'+esc((s.log||[]).join(' '))+'</div></div></div>'+s.seats.map(seat).join('')+'</div>'+
@@ -5192,7 +5192,7 @@ function pkrDraw(s){const ov=$('vsOv');if(!ov)return;VS&&(VS.lastS=s);ov.dataset
   const lf=ov.querySelector('lf-table');
   if(lf&&window.customElements){
     const ticket=lf.ticket=(lf.ticket||0)+1,uid=me.id;
-    import('/lf/board.js?v=lf4').then(({attach})=>{
+    import('/lf/board.js?v=lf5').then(({attach})=>{
       if(lf.isConnected&&lf.ticket===ticket)attach(lf,s,uid,ov.dataset.pth)
     }).catch(()=>{if(lf.isConnected&&lf.ticket===ticket)delete ov.dataset.lf})
   }
