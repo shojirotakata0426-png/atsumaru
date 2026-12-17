@@ -1,7 +1,4 @@
-// Pages redirects /index.html to /. A cached redirected response cannot
-// satisfy a browser navigation with redirect mode "manual".
-const cache="felt-02a8fdbec115-root1";
-const files=["/","/style.css","/app.js","/lunafelt.js","/lf/automaton.glb","/lf/lounge.glb","/lf/mark.svg","/lf/share.jpg"];
+const cache="felt-3548b4acab8f",files=["/","/style.css","/app.js","/lunafelt.js","/lf/cast.glb","/lf/cpu.webp","/lf/lounge.glb","/lf/mark.svg","/lf/p0.webp","/lf/p1.webp","/lf/p2.webp","/lf/share.jpg"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache);
  await c.addAll(files.map(path=>new Request(path,{cache:'reload',redirect:'error'})));
