@@ -128,7 +128,10 @@ async function earlyAPI(req,kv,c){
  const pass=async()=>reply({allowed:true},200,{'Set-Cookie':'__Host-amEarly='+await signed(c,'play',id)+'; Path=/; Max-Age='+Math.max(1,Math.floor((end-Date.now())/1000))+'; Secure; HttpOnly; SameSite=Lax'});
  let p=await profile(id);
  if(p&&await kv.get(key('ok',id)))return pass();
- if(p&&!p.handle&&action==='setHandle'&&handleRE.test(handle)){
+ if((!p&&action==='register')||(p&&!p.handle&&action==='setHandle')){
+   if(typeof handle!=='string'||!handleRE.test(handle)||!await db('/rest/v1/rpc/handle_available',{h:handle}))return reply({taken:true});
+ }
+ if(p&&!p.handle&&action==='setHandle'){
    const res=await fetch(SB+'/rest/v1/profiles?id=eq.'+id+'&handle=is.null',{method:'PATCH',headers,body:JSON.stringify({handle})});
    if(res.status===409)return reply({taken:true});
    if(!res.ok)throw Error('db');
