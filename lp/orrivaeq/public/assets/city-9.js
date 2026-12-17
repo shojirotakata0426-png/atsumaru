@@ -407,6 +407,16 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
  #bay .gas [data-key=Space]{width:100%}
  }
  @media(max-height:340px){#bay.touch .speed strong{font-size:30px}#bay #b-nav{font-size:10px;padding:4px}#bay .baytop{line-height:1.2}}
+ #bay .gas [data-key=Space]{grid-area:1/2;font-size:clamp(10px,2.7vw,14px);letter-spacing:0}
+ #bay.touch #b-auto{grid-area:1/1;padding:0;min-height:42px;font:800 11px/1.15 var(--num);touch-action:none}
+ #bay #b-auto[aria-pressed=true]{color:#fff1dc;background:#732613eb;border-color:#ff906d}
+ #bay .gas [data-key=ArrowDown]{font-size:clamp(11px,3vw,14px)}
+ #bay .steer{touch-action:none}
+ #bay .steer button{width:clamp(55px,20vw,110px);font-size:40px}
+ #bay .gas [data-key=ArrowUp].cruise{background:#10232bd9;border-color:#79ebce;color:#98ffdf}
+ #bay .gas [data-key=ArrowUp].on{background:#ff512b;color:white}
+ #bay:not(.touch) #b-auto{position:absolute;left:var(--pad);bottom:calc(4vh + clamp(130px,21vh,204px) + 10px);padding:4px 12px;min-width:72px;line-height:1.15}
+ @media(max-height:450px){#bay:not(.touch) #b-auto{left:calc(var(--pad) + 142px);bottom:calc(4vh + 60px)}}
  </style>
  <div id="b-heat"></div>
  <div id="b-nav" hidden><span>↑</span><b></b></div>
@@ -415,20 +425,20 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
  <div class="baymap"><canvas width="336" height="336"></canvas></div>
  <div class="speed"><strong id="b-v">0</strong> KM/H<div class="bar"><div></div></div><div id="b-hp"></div></div>
  <div id="b-cpu" class="tag-label" hidden></div>
- <div id="b-rules" hidden><strong>加速で開始　／　まずは鬼！</strong><br>CPUの10 m以内に0.5秒で鬼が交代。交代後3秒は無敵。<br>60秒後に逃げている方が勝ち！</div>
+ <div id="b-rules" hidden><strong>発進で開始　／　まずは鬼！</strong><br>CPUの10 m以内に0.5秒で鬼が交代。交代後3秒は無敵。<br>60秒後に逃げている方が勝ち！</div>
  <div class="toast"></div><div class="tip">WASD / 矢印　運転　　Space　ドリフト　　Shift　ブースト　　R　復帰　　Esc　メニュー</div>
- <div class="steer"><button data-key="ArrowLeft">‹</button><button data-key="ArrowRight">›</button></div>
- <div class="gas"><button data-key="ShiftLeft">BOOST<br><span id="b-charge">100%</span></button><button data-key="Space">DRIFT</button><button data-key="ArrowDown">停止<br>後退</button><button data-key="ArrowUp">加速</button></div>
+ <div class="steer"><button aria-label="左へ" data-key="ArrowLeft">‹</button><button aria-label="右へ" data-key="ArrowRight">›</button></div>
+ <div class="gas"><button id="b-auto" aria-label="自動アクセル"></button><button data-key="ShiftLeft">BOOST<br><span id="b-charge">100%</span></button><button data-key="Space">DRIFT</button><button data-key="ArrowDown">減速</button><button data-key="ArrowUp">加速</button></div>
  <div class="cover" hidden><div class="dialog"><b>BAY DISTRICT</b>
  <p id="b-help">金色のリングを集めて街を探索しよう。<br>緑の円を通過してミッションを進めよう。<br>ドリフトでブーストを充電。満タンで発動！<br>急なカーブは減速してドリフト！</p>
  <p id="b-help-tag" hidden>10 m以内を0.5秒キープすると鬼が交代。<br>交代後3秒は無敵。大破すると鬼に。終了時に逃げていれば勝ち！<br>オレンジの丸がCPU、白い矢印が自分。</p>
- <p id="b-record"></p><button class="on" id="b-resume">再開</button><button id="b-repair">復帰</button><button id="b-sound"></button><button id="b-home">タイトルへ</button>
+ <p id="b-drive-help" hidden></p><p id="b-record"></p><button class="on" id="b-resume">再開</button><button id="b-repair">復帰</button><button id="b-sound"></button><button id="b-home">タイトルへ</button>
  </div></div>
  <div id="b-result" class="cover" hidden><div class="dialog"><b id="b-verdict"></b><p id="b-summary"></p><p id="b-credit" role="status"></p><button id="b-again" class="on">もう一度</button><button id="b-free">フリードライブへ</button></div></div>
  <div id="b-list" class="cover" hidden><div id="b-sheet">
  <header><strong>BAY / MISSIONS</strong><button aria-label="閉じる" id="b-back">×</button></header>
  <div id="b-options"></div>
- <footer>選択で現在の挑戦を終了。ドリフトでブーストを充電。</footer>
+ <footer>選ぶと今の挑戦は終了します。</footer>
  </div></div>`;
  document.body.append(hud);if(mobile)hud.classList.add('touch');
  const $=q=>hud.querySelector(q),ctx=$('canvas').getContext('2d'),cover=$('.cover');
@@ -438,13 +448,41 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
  let clock=0,stamp=0,paused=false,closed=false,raf,notice=0,points=0,drift=0;
  let settled=false,tag=null,police=null,boost=0,charge=100,driftRun=0,damage=0,limitTime=0,escape=0,arrest=0,nearby=false,bestChain=0;
  const list=$('#b-list'),meter=$('[data-key=ShiftLeft]'),flash=$('#b-heat'),nav=$('#b-nav');
+ const autoButton=$('#b-auto'),pedal=$('[data-key=ArrowUp]'),stopButton=$('[data-key=ArrowDown]');
+ const autoPref=mobile?'q47.bay.auto':'q47.bay.keyboardAuto';
+ if(!mobile)hud.insertBefore(autoButton,cover);
+ let auto=mobile,cruise=false,reversing=false;
+ try{auto=(localStorage.getItem(autoPref)??(mobile?'1':'0'))==='1'}catch{}
+ let introAuto=false;
+ try{introAuto=!localStorage.getItem('q47.bay.auto.intro.v1')}catch{introAuto=true}
+ function showPedals(){
+  if(!mobile){
+   autoButton.classList.toggle('on',cruise);
+   return
+  }
+  const forward=auto?(cruise?(brake?'再加速':'走行中'):'発進'):'加速';
+  const down=vel<=0&&!reversing&&held('ArrowDown')?'停止中':reversing||vel<=0?'バック':'減速';
+  if(pedal.textContent!==forward)pedal.textContent=forward;
+  if(stopButton.textContent!==down)stopButton.textContent=down;
+  pedal.classList.toggle('cruise',cruise)
+ }
+ function showAuto(){
+  autoButton.setAttribute('aria-pressed',String(auto));
+  autoButton.innerHTML='AUTO<br>'+(auto?'ON':'OFF');showPedals()
+ }
+ showAuto();
+ autoButton.onclick=()=>{
+  auto=!auto;cruise=auto&&vel>0&&!brake;
+  try{localStorage.setItem(autoPref,auto?'1':'0')}catch{}
+  showAuto();msg(auto?(mobile?'自動アクセル ON':'自動アクセル ON · ↑ / W で発進'):mobile?'手動 · 加速を長押し':'手動 · ↑ / W を長押し',1.4)
+ };
  const modes=[
- ['chase','警察チェイス','追跡車を2台振り切れ。70秒以内に6秒間隠れる。'],
- ['tag','チェイスタグ','CPUと鬼ごっこ。60秒後に鬼なら負け。'],
- ['drift','ドリフトラッシュ','45秒で計160 m。1回65 mまで。接触は減点。'],
- ['job','精密配達','緑の円で集荷。衝撃を避けて届けよう。'],
- ['sprint','湾岸タイム挑戦','7つのゲートを通過して自己記録を更新。'],
- ['','フリードライブ','街中の金色のリングを集めよう。']
+ ['chase','警察チェイス','70秒以内に6秒隠れる'],
+ ['tag','チェイスタグ','60秒後に逃げていれば勝ち'],
+ ['drift','ドリフトラッシュ','45秒で計160 m・接触で減点'],
+ ['job','精密配達','緑の円で集荷して届ける'],
+ ['sprint','湾岸タイム挑戦','7つのゲートを順に通過'],
+ ['','フリードライブ','金のリングを10個集める']
  ];
  function openList(){
   if(dead||friend||paused)return;
@@ -477,6 +515,8 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
    job:'緑の円で集荷すると計時開始。制限時間内に配達しよう。車両大破または荷物の破損で失敗。'
   })[quest]||'金色のリングを集めて街を探索しよう。空地ではドリフトの練習もできる。';
   $('#b-help').textContent+='\nドリフトでBOOSTを充電。100%で走行中に発動！';$('#b-help-tag').hidden=!tag;
+  $('#b-drive-help').hidden=!mobile;$('#b-drive-help').textContent=(auto?'発進をタップで自動加速。':'加速を長押し。')+'減速で停止し、押し直すとバック。';
+  if(v&&friend)cruise=false;
   paused=!friend&&v;clear();cover.hidden=!v;stamp=0;
   if(friend)$('#b-record').textContent='対戦中はメニューを開いても時間が進みます。';
   if(v){audio?.update(null,false);if(!friend)$('#b-record').textContent='ベスト '+(best.time?best.time.toFixed(2)+' 秒':'—')+'　配達 '+best.jobs+' 件　ドリフト '+best.drift+' m';$('#b-sound').textContent=opts.muted?'音をオン':'音をオフ'}
@@ -497,7 +537,7 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
    if(abs(x-nx)<abs(z-nz)){x=nx;yaw=z>260?0:z< -260?PI:cos(yaw)>0?0:PI}
    else{z=nz;yaw=x>260?-PI/2:x< -260?PI/2:sin(yaw)>0?PI/2:-PI/2}
   }
-  hp=100;vel=hit=dead=slip=steer=drift=0;heading=yaw;car.visible=true;clear()
+  cruise=reversing=false;hp=100;vel=hit=dead=slip=steer=drift=0;heading=yaw;car.visible=true;clear()
  }
  function mission(type,restart=false){
   if(dead||paused||friend&&tag)return;
@@ -509,7 +549,7 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
   for(const c of police||[]){c.rival.visible=false;c.label.hidden=true}
   boost=driftRun=damage=limitTime=escape=arrest=bestChain=0;charge=100;nearby=false;flash.style.opacity='0';
   for(const p of prizes)p.visible=!type&&!p.userData.collected;
-  settled=false;$('#b-credit').replaceChildren();quest=type;index=timer=0;started=false;
+  cruise=reversing=false;settled=false;$('#b-credit').replaceChildren();quest=type;index=timer=0;started=false;
   tag=null;rival.visible=type==='tag';
   $('#b-rules').hidden=$('#b-lock').hidden=!rival.visible;$('#b-cpu').hidden=true;
   if(type==='tag'){
@@ -521,14 +561,14 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
    if(type==='chase'){
     if(!police)police=[pursuer(0),pursuer(1)];
     police.forEach((c,i)=>{Object.assign(c,{x:i?-200:-301,z:i?0:299,speed:0,yaw:0,travel:0,steer:0,think:0,goal:null,lastPoint:null});c.rival.visible=true});
-    msg('加速で開始　曲がり角を使って6秒間隠れろ',4)
+    msg('発進で開始　曲がり角を使って6秒間隠れろ',4)
    }else{
     x=-168;z=161;heading=yaw=0;
     msg('広場で加速しながら旋回 ＋ DRIFT',4)
    }
   }else if(type==='sprint'){
    spawn(true);path=[[-300,0],[-300,-200],[0,-200],[0,100],[300,100],[300,300],[-300,300]];
-   msg('加速でスタート  ·  緑の円を順番に通過',3)
+   msg('発進でスタート  ·  緑の円を順番に通過',3)
   }else if(type==='job'){
    const stops=[[-200,300],[200,-300],[300,100],[-300,-100],[0,0],[100,200],[-100,-200]];
    const a=stops.filter(([u,v])=>hypot(x-u,z-v)>130);
@@ -558,12 +598,29 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
   if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','Escape','KeyP','KeyR'].includes(e.code))return;
   e.stopImmediatePropagation();e.preventDefault();
   if(!e.repeat&&(e.code==='Escape'||e.code==='KeyP')){if(!list.hidden)closeList();else pause(cover.hidden)}
-  else if(!paused&&cover.hidden){keys.add(e.code);if(e.code==='KeyR'&&!e.repeat)recover()}
+  else if(!paused&&cover.hidden){
+   if(!e.repeat&&(e.code==='ArrowDown'||e.code==='KeyS')&&!held('ArrowDown')&&!held('KeyS'))reversing=vel<=0;
+   if(auto&&!dead&&(e.code==='ArrowUp'||e.code==='KeyW')&&!held('ArrowDown')&&!held('KeyS'))cruise=true;
+   keys.add(e.code);if(e.code==='KeyR'&&!e.repeat)recover()}
  },true);
  listen(window,'keyup',e=>keys.delete(e.code),true);
  for(const button of hud.querySelectorAll('[data-key]')){
-  listen(button,'pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,button.dataset.key);button.classList.add('on')});
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])listen(button,event,e=>{touches.delete(e.pointerId);button.classList.remove('on')})
+  const key=button.dataset.key;
+  listen(button,'pointerdown',e=>{
+   e.preventDefault();button.setPointerCapture(e.pointerId);
+   if(key==='ArrowDown'&&!held(key))reversing=vel<=0;
+   if(key==='ArrowUp'&&auto&&!held('ArrowDown')&&!dead)cruise=true;
+   touches.set(e.pointerId,key);button.classList.add('on')
+  });
+  if(button.parentElement.matches('.steer'))listen(button,'pointermove',e=>{
+   if(!touches.has(e.pointerId))return;
+   const box=button.parentElement.getBoundingClientRect(),offset=e.clientX-box.left-box.width/2;
+   const next=abs(offset)<6?'':offset<0?'ArrowLeft':'ArrowRight';
+   if(touches.get(e.pointerId)===next)return;
+   touches.set(e.pointerId,next);
+   for(const b of button.parentElement.children)b.classList.toggle('on',held(b.dataset.key))
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])listen(button,event,e=>{if(touches.delete(e.pointerId))for(const b of button.parentElement.querySelectorAll('[data-key]'))b.classList.toggle('on',held(b.dataset.key))})
  }
  const hatch=opts.vehicle==='h3',coupe=opts.vehicle==='s8';
  const truck=opts.vehicle==='t9',roadster=opts.vehicle==='m2',proto=opts.vehicle==='r6';
@@ -832,9 +889,14 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
    }
    return
   }
-  gas=+(held('ArrowUp')||held('KeyW'));brake=+(held('ArrowDown')||held('KeyS'));
+  brake=+(held('ArrowDown')||held('KeyS'));
+  if(!brake)reversing=false;
+  if(auto&&!brake&&(held('ArrowUp')||held('KeyW')))cruise=true;
+  gas=+((!mobile&&!auto||!brake)&&(cruise||held('ArrowUp')||held('KeyW')));
+  const stopping=brake&&!reversing&&(auto||mobile&&!held('KeyS')&&!keys.has('ArrowDown'));
+  if(brake&&(mobile||auto))boost=0;
   if(gas||brake){if(!started)msg('',0);started=true;if(tag)$('#b-rules').hidden=true}
-  if(boost<=0&&charge>=100&&vel>5&&held('ShiftLeft')){
+  if((!mobile&&!auto||!brake)&&boost<=0&&charge>=100&&vel>5&&held('ShiftLeft')){
    boost=1.65;charge=0;beep(385,.27,.22,890);
    if(clock>=notice)msg('BOOST',.8)
   }
@@ -848,6 +910,8 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
   if(boost&&vel>0&&!brake)vel+=dt*16;
   const drag=(gas?1:2.6)+speed*speed*12/(top*top)+(hand?8:0)+abs(steer)*speed*.098;
   vel=Math.sign(vel)*clamp(abs(vel)-dt*drag,0,vel<0?12:boost?min(74,top+13):max(top,speed-dt*12));
+  if(stopping&&vel<=0)vel=0;
+  if(brake&&vel<=0)cruise=false;
   yaw+=dt*steer*turn*clamp(vel/9,-1,1)*(slide?1.35:1)/(1+max(0,speed-17)*.025);
   heading=mix(heading,yaw,1-Math.exp(-dt*(slide?(coupe?2.5:truck?3:proto?4.3:3.5):12)));
   slip=clamp((slide?.38:0)+abs(yaw-heading)*.98,0,1);
@@ -973,7 +1037,7 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
    const nearest=police.reduce((a,b)=>hypot(a.x-x,a.z-z)<hypot(b.x-x,b.z-z)?a:b)
    if(started)guidance(nearest.x,nearest.z,'警察 '+Math.round(hypot(nearest.x-x,nearest.z-z))+' m');
    info='残り '+max(0,70-timer).toFixed(1)+' 秒';
-   $('#b-stats').textContent=!started?'加速で開始':arrest?'確保 '+min(100,Math.floor(arrest/1.8*100))+'%':nearby?'追跡中　視界を切れ':'潜伏 '+escape.toFixed(1)+' / 6 秒';
+   $('#b-stats').textContent=!started?'発進で開始':arrest?'確保 '+min(100,Math.floor(arrest/1.8*100))+'%':nearby?'追跡中　視界を切れ':'潜伏 '+escape.toFixed(1)+' / 6 秒';
   }else if(quest==='drift'){
    info='残り '+max(0,45-timer).toFixed(1)+' 秒';
    $('#b-stats').textContent=Math.floor(driftRun)+' / 160 m　連続 '+Math.floor(min(drift,65))+' m'
@@ -994,7 +1058,17 @@ window.cityGame=async function({T,readGLB,bodywork,renderer,exit,audio,opts={},f
   else if(quest==='job')$('#b-stats').textContent='集荷後に計時開始';
   else if(quest==='sprint')$('#b-stats').textContent='自己ベスト '+(best.time?best.time.toFixed(2)+' 秒':'—');
   else if(!tag&&quest!=='drift'&&quest!=='chase')$('#b-stats').textContent='リング '+points+' / 10　'+(drift?'DRIFT '+Math.floor(drift)+' m':'配達 '+best.jobs+' 件');
-  $('#b-v').textContent=Math.round(abs(vel)*3.6);
+  if(mobile&&auto&&!friend&&!quest&&introAuto){
+   if(!started){
+    $('#b-info').textContent='発進で自動加速';
+    $('#b-stats').textContent='減速長押しで停止';
+   }else if(cruise){
+    introAuto=false;
+    try{localStorage.setItem('q47.bay.auto.intro.v1','1')}catch{}
+   }
+  }
+  if(mobile&&auto&&cruise&&brake&&vel>0&&!friend&&!quest)$('#b-info').textContent='離すと再加速';
+  showPedals();$('#b-v').textContent=(vel<-.15?'R ':'')+Math.round(abs(vel)*3.6);
   $('#b-hp').textContent=(vel<0?'R　':'')+'HP '+hp;
   bar.style.width=hp+'%';bar.style.background=hp<35?'#ff5138':'var(--mint)';
   if(clock>notice)$('.toast').textContent='';

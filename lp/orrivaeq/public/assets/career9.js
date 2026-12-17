@@ -156,7 +156,8 @@
   const weather=e=>cond[+(e.weather==='rain')];
   const conditions=e=>[courses[e.course],weather(e),e.laps+'周',e.mode==='race'?levels[e.difficulty]:''].filter(Boolean).join('　/　');
   const mainBtn=(action,text,disabled=false)=>btn(action,text+'<span aria-hidden="true">›</span>','pitGo',disabled);
-  const gcNote=()=>tip(temporary?'保存できないため、この画面を離れると進行状況が消えます。':'GCはこのブラウザの車庫専用。レース完走や街の課題達成で獲得し、車の購入と強化に使えます。');
+  const details=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>';
+  const gcNote=()=>tip('完走や街の課題でGCを獲得。このブラウザで車の購入と強化に使えます。');
   function buyRow(key,amount,text) {
     if(data.gc<amount)return mainBtn('',gc(amount)+'　あと '+gc(amount-data.gc),true);
     if(pending===key)return '<div class="pitCheck">'+btn('undo','取消')+mainBtn('pay:'+key,gc(amount)+' で確定')+'</div>';
@@ -165,80 +166,79 @@
   function garage(){
     const id=car(), c=profile(), [name,desc,brand]=bridge().specs[id];
     const models=Object.keys(price).map(k=>[k,bridge().specs[k][0]]);
-    let html=tabs(models,id,'vehicle','車両を選択')+'<div class="pitModel"><div>'+small(brand)+'<strong>'+name+'</strong></div><div>'+small(c?'所有車':'レンタル')+desc+'</div></div>';
-    if(!c)return html+tip('レンタルなら無料で走行。購入するとパーツ強化と塗装が解禁されます。')+buyRow('buy',price[id],'購入')+gcNote();
-    html+=tabs([['parts','パーツ強化'],['paint','ボディ塗装']],section,'sub','車庫メニュー');
+    let html=tabs(models,id,'vehicle','車両を選択');
+    const more=details('車の情報・GCの使い方',tip(brand+' '+name+' ｜ '+desc)+gcNote()+tip('強化はソロ走行用。純正に戻してもパーツは残ります。')+tip(ranking));
+    if(!c)return html+label(desc)+tip('無料でレンタル中。購入すると強化・塗装できます。')+buyRow('buy',price[id],'購入')+more;
+    html+=tabs([['parts','強化'],['paint','塗装']],section,'sub','車庫メニュー');
     if(section==='paint'){
-      html+=label('ボディカラー　/　'+pigments[colors.indexOf(c.paint)])+'<div class="pitPaint">'+colors.map((col,i)=>btn('color:'+i,'<span style="--pigment:'+(col||'transparent')+'">'+(!i?'純正':c.paint===col?'✓':'')+'</span>','',false,'aria-label="'+pigments[i]+'" aria-pressed="'+(c.paint===col)+'"')).join('')+'</div>'+tip('色をタップして即時反映。塗り替えは無料です。');
+      html+='<div class="pitPaint">'+colors.map((col,i)=>btn('color:'+i,'<span style="--pigment:'+(col||'transparent')+'">'+(!i?'純正':c.paint===col?'✓':'')+'</span>','',false,'aria-label="'+pigments[i]+'" aria-pressed="'+(c.paint===col)+'"')).join('')+'</div>'+tip(pigments[colors.indexOf(c.paint)]+'　・　塗り替え無料');
     } else {
       html+=parts.map(([k,title,sub])=>{
         const v=c[k],amt=cost[v];
-        const action=v===3?small('MAX'):btn('order:'+k,amt>data.gc?'残高不足':'+ '+gc(amt),'pitBoost',amt>data.gc);
-        return '<div class="pitPart"><div>'+title+small(sub)+'</div><div class="pitLevels" aria-label="レベル'+v+'">'+[1,2,3].map(n=>'<span class="'+(v>=n?'lit':'')+'"></span>').join('')+'</div>'+action+'</div>'+(pending===k?buyRow(k,amt,title):'');
+        const action=v===3?small('MAX'):btn('order:'+k,'＋ '+gc(amt),'pitBoost',amt>data.gc,'aria-label="'+title+'を強化　'+gc(amt)+'"');
+        return '<div class="pitPart"><div>'+title+'</div><div class="pitLevels" role="img" aria-label="レベル'+v+'">'+[1,2,3].map(n=>'<span class="'+(v>=n?'lit':'')+'"></span>').join('')+'</div>'+action+'</div>'+(pending===k?tip('Lv.'+(v+1)+'　'+sub.replace(' / Lv',''))+buyRow(k,amt,title):'');
       }).join('');
-      html+=btn('stock',c.standard?'純正で走行中　/　強化を使う':'強化を適用中　/　純正に戻す','pitLink')+tip('GCで購入した強化はソロ走行で有効。純正に戻してもパーツは残ります。')+tip(ranking);
+      if(c.standard||parts.some(([k])=>c[k]))html+=btn('stock',c.standard?'純正走行中　→　強化を使う':'強化中　→　純正に戻す','pitLink');
     }
-    return html;
+    return html+more;
   }
   function settings(){
     const d=data.settings;
     return label('CPUの強さ')+tabs(levels.map((n,i)=>[i,n]),d.difficulty,'difficulty','CPUの強さ')+
-      tip(['初めてのレースに。まずはコースの形を覚えよう。','基本のペース。ブレーキの位置と追い抜く場所を探ろう。','速いライバルに挑む上級者向け。完走報酬もアップ。'][d.difficulty])+
-      label('路面と天候')+tabs([['dry','晴れ'],['rain','雨']],d.weather,'weather','天候')+
-      tip(d.weather==='rain'?'路面が滑りやすくなります。早めにブレーキを。':'乾いた路面でラインを狙おう。')+
+      label('天気')+tabs([['dry','晴れ'],['rain','雨']],d.weather,'weather','天候')+
       label('周回数')+tabs([1,2,3].map(i=>[i,i+'周']),d.laps,'laps','周回数')+
-      tip('選手権・試験では個別の走行条件を使います。')+tip(ranking)+mainBtn('close','決定');
+      mainBtn('close','決定')+details('大会・ランキングの条件',tip('大会・試験では走行条件が固定されます。')+tip(ranking));
   }
+  const log=(title,score)=>'<div class="pitLog">'+title+'<strong>'+score+'</strong></div>';
+  const row=(action,code,title,badge,done=false,note='')=>btn(action,'<strong>'+code+'</strong><span>'+title+(note?small(note):'')+'</span><b>'+badge+'</b>','pitTest'+(done?' stamped':''));
   function career(){
-    const count=data.placements.length, score=total();
-    let html=tabs([['cup','選手権'],['test','ライセンス'],['journal','走破手帳'],['duo','街×決勝']],section,'sub','キャリア種別');
-    if(section==='cup'){
-      const day=dateIndex()
-      html+=btn('brief:pace','<strong>07</strong><span>ペースセブン'+small(courses[day%4]+'　'+(data.paceDay===day?data.paceBest+' pt':'指定速度に合わせよう'))+'</span><b>'+(data.daily===day?'達成 ✓':'本日 +700')+' ›</b>','pitTest')
-    }
+    const count=data.placements.length, score=total(),clear=data.passes.filter(Boolean).length;
+    let html=tabs([['cup','大会'],['test','試験'],['journal','走破手帳'],['duo','街×決勝']],section,'sub','キャリア種別');
     if(section==='duo'){
       const sum=cityKeys.reduce((v,k)=>v+data.streets[k].relay,0);
-      html+='<div class="pitLog">'+small('CITY × CIRCUIT　/　総合記録')+'<strong>'+sum+' / 600 pt　・　金 '+cityKeys.filter(k=>data.streets[k].relay>=90).length+'/6</strong>'+small('街で成功すると決勝へ。街32点以上で晴れ。')+'</div>';
+      html+=log('街をクリアして決勝へ',sum+' / 600 pt');
       html+=cityKeys.map((k,i)=>{
         const f=relay(k),best=data.streets[k].relay;
-        const note=f?'街 '+f.seed+'/40　'+courses[f.course]+'・'+weather(f):cityModes[k][1];
-        return btn(f?'brief:'+f.id:'street:'+k,'<strong>0'+(i+1)+'</strong><span>'+cityModes[k][0]+small(note)+'<i class="pitMarks" style="--earned:'+best+'%"></i></span><b>'+(best?rank(best)+' '+best:f?'決勝':'街へ')+' ›</b>','pitTest'+(best>=60?' stamped':''));
+        return row(f?'brief:'+f.id:'street:'+k,'0'+(i+1),cityModes[k][0],best?rank(best)+' '+best:f?'決勝へ':'街へ',best>=60);
       }).join('');
-      return html+tip('銅60点で400、銀75点で900、金90点で1,800 GC。昇格時は差額を獲得。街の記録は走破手帳から更新できます。')+btn('sub:journal','走破手帳で街に再挑戦','pitLink');
+      return html+details('得点と報酬',tip('金 '+cityKeys.filter(k=>data.streets[k].relay>=90).length+'/6　街で32点以上なら決勝は晴れ。')+tip('銅60点で400、銀75点で900、金90点で1,800 GC。昇格時は差額を獲得。'))+btn('sub:journal','街の記録を更新する','pitLink');
     }
     if(section==='journal'){
-      const stamps=stampCount(),clear=data.passes.filter(Boolean).length;
+      const stamps=stampCount();
       const title=stamps===6&&clear===6&&data.best>=32?'クラブマスター':stamps===6?'街のエース':stamps>=3?'街の常連':'ルーキー';
-      html+='<div class="pitLog">'+small('DRIVER LOG　/　'+title)+'<strong>街 '+stamps+'/6　試験 '+clear+'/6　選手権 '+data.best+' pt</strong>'+small('街と試験を制覇し、32 ptでクラブマスター')+'</div>';
+      html+=log('街のチャレンジ',stamps+' / 6 達成');
       html+=cityKeys.map((key,i)=>{
         const [name,goal,award,format]=cityModes[key],r=data.streets[key];
-        return btn('street:'+key,'<strong>'+(r.wins?'✓':'0'+(i+1))+'</strong><span>'+name+small(r.wins?format(r.best)+'　'+r.wins+'回達成':goal)+'</span><b>'+(r.wins?'再挑戦':'+'+gc(award+300))+' ›</b>','pitTest'+(r.wins?' stamped':''));
+        return row('street:'+key,r.wins?'✓':'0'+(i+1),name,r.wins?'再挑戦':'+'+gc(award+300),!!r.wins,r.wins?format(r.best)+'　'+r.wins+'回達成':goal);
       }).join('');
-      return html+tip('成功で「街×決勝」が解禁。初回は各300 GCのボーナス込み。全6種達成でさらに1,500 GC。')+btn('goGarage','GCで車両を強化する','pitLink');
+      return html+details('称号・報酬',tip(title+'　試験 '+clear+'/6　大会 '+data.best+' pt')+tip('街と試験を制覇し、大会で32 ptを取るとクラブマスター。')+tip('成功で「街×決勝」が解禁。初回は各300 GCのボーナス込み。全6種達成でさらに1,500 GC。'))+btn('goGarage','車を強化する','pitLink');
     }
     if(section==='test'){
-      html+=tip('合格 '+data.passes.filter(Boolean).length+'/6　好きな課題から挑戦。初回合格でボーナス。');
-      return html+tests.map(([id,title,mode,course,d,w,goal,,award],i)=>btn('brief:'+id,'<strong>'+id+'</strong><span>'+title+small(goal)+'</span><b>'+(data.passes[i]?'合格 ✓':'+'+gc(award))+'</b>','pitTest')).join('');
+      html+=log('ライセンス試験',clear+'/6 合格');
+      return html+tests.map(([id,title,,,,,,,award],i)=>row('brief:'+id,id,title,data.passes[i]?'合格 ✓':'+'+gc(award),data.passes[i])).join('');
     }
-    html+='<div class="pitScore">'+small('CLUB CUP　/　シーズン '+(season()+1))+'<strong>'+score+' <span>/ 40 PT</span></strong><b>'+(count===4?medal(score):'自己最高 '+data.best+' pt')+'</b></div>';
-    html+='<div class="pitScale"><span style="width:'+score*2.5+'%"></span></div>'+small('銅 17 pt　　銀 24 pt　　金 32 pt');
-    html+=rounds().map(([course,difficulty,w,laps],i)=>'<div class="pitLeg '+(i===count?'now':'')+'"><b>0'+(i+1)+'</b><span>'+courses[course]+small(levels[difficulty]+'　'+cond[+(w==='rain')]+'　'+laps+'周')+'</span><b>'+(i===count?'次戦':i<count?data.placements[i]+'位　+'+points[data.placements[i]-1]:'—')+'</b></div>').join('');
-    html+=count===4?mainBtn('newcup','次のシーズンへ'):mainBtn('brief:cup','第'+(count+1)+'戦へ');
-    return html+tip('完走500、銅1,000、銀1,800、金3,000 GC。シーズンごとにコース順と天候が変わります。')+gcNote();
+    const day=dateIndex(), route=rounds(),done=count===4;
+    const [course,d,w,laps]=route[count]||[];
+    html+='<div class="pitNext">'+small('シーズン '+(season()+1)+'　・　'+(done?'最終結果':'第'+(count+1)+'戦 / 全4戦'))+'<strong>'+(done?medal(score):courses[course])+'</strong>'+
+      (done?'自己最高 '+data.best+' pt':levels[d]+'　'+cond[+(w==='rain')]+'　'+laps+'周')+
+      '<div class="pitSteps">'+route.map((_,i)=>'<i class="'+(i<count?'past':i===count?'now':'')+'"></i>').join('')+'</div></div>'+
+      (done?mainBtn('newcup','次のシーズンへ'):mainBtn('brief:cup','第'+(count+1)+'戦へ'));
+    html+=details('大会記録　'+score+' pt',tip('自己最高 '+data.best+' pt')+route.map(([course,difficulty,w,laps],i)=>'<div class="pitLeg '+(i===count?'now':'')+'"><b>0'+(i+1)+'</b><span>'+courses[course]+small(levels[difficulty]+'　'+cond[+(w==='rain')]+'　'+laps+'周')+'</span><b>'+(i===count?'次戦':i<count?data.placements[i]+'位　+'+points[data.placements[i]-1]:'—')+'</b></div>').join('')+tip('完走 500 GC　銅 17 pt で 1,000 GC<br>銀 24 pt で 1,800 GC　金 32 pt で 3,000 GC')+gcNote());
+    return html+row('brief:pace','07','今日の挑戦',data.daily===day?'達成 ✓':'+700 GC',data.daily===day,data.paceDay===day?'ペースセブン　'+data.paceBest+' pt':'ペースセブン');
   }
   function brief(){
     const e=task(eventId);if(!e)return career();
-    return '<div class="pitBrief">'+small(e.mode==='race'?'CPU RACE':e.mode==='trial'?'DRIFT':'TIME ATTACK')+'<strong>'+e.title+'</strong>'+conditions(e)+'</div>'+
-      label(e.goal)+tip(e.hint)+(e.relay?tip('自己最高 '+data.streets[e.relay].relay+' pt　/　銅60　銀75　金90')+btn('street:'+e.relay,'街の記録に再挑戦','pitLink'):e.day?tip('日本時間0時に更新') :e.reward?tip(data.passes[e.i]?'合格済み・再挑戦できます':'初回合格　+'+gc(e.reward)):tip('現在 '+total()+' pt　/　全4戦'))+
-      mainBtn('launch',e.course===bridge().course?'挑戦する':'コースを読み込む')+btn('back','キャリアに戻る','pitLink');
+    return '<div class="pitBrief">'+small(conditions(e))+'<strong>'+e.title+'</strong>'+e.goal+'</div>'+
+      mainBtn('launch',e.course===bridge().course?'挑戦する':'コースを読み込む')+btn('back','一覧へ戻る','pitLink')+
+      details('攻略のヒント・得点',tip(e.hint)+(e.relay?tip('自己最高 '+data.streets[e.relay].relay+' pt　/　銅60　銀75　金90')+btn('street:'+e.relay,'街の記録に再挑戦','pitLink'):e.day?tip('日本時間0時に更新') :e.reward?tip(data.passes[e.i]?'合格済み・再挑戦できます':'初回合格　+'+gc(e.reward)):tip('現在 '+total()+' pt　/　全4戦')));
   }
   const pages={garage9:['GARAGE','ガレージ',garage],events9:['RACE SETUP','走行条件',settings],career9:['DRIVER CLUB','大会・試験',career],brief:['RACE ENTRY','出走確認',brief]};
   function render(reset=false){
     const [en,jp,html]=pages[page], prev=modal.querySelector('.pitBody')?.scrollTop||0;
     const focused=document.activeElement?.dataset?.pit;
     modal.classList.toggle('pitGarage',page==='garage9');
-    modal.innerHTML='<div class="pitPane"><div class="pitHead"><div>'+small(en)+'<h2 id="clubTitle9">'+jp+'</h2></div><div class="pitCash">'+flag+gc(data.gc)+'</div>'+btn('close','×','pitClose',false,'aria-label="閉じる"')+'</div><div class="pitBody">'+
-      (busy?tip('車両を読み込み中…'):html())+'<div class="pitNotice" role="status">'+notice+'</div></div></div>';
+    modal.innerHTML='<div class="pitPane"><div class="pitHead"><div><h2 id="clubTitle9">'+jp+'</h2></div><div class="pitCash">'+flag+gc(data.gc)+'</div>'+btn('close','×','pitClose',false,'aria-label="閉じる"')+'</div><div class="pitBody">'+
+      (busy?tip('車両を読み込み中…'):html())+(temporary?tip('保存できません。この画面を離れると進行状況が消えます。'):'')+'<div class="pitNotice" role="status">'+notice+'</div></div></div>';
     const scroller=modal.querySelector('.pitBody');
     if(page==='events9')scroller.classList.add('setup');
     if(page==='career9')scroller.classList.add(section==='cup'?'series':'exams');
