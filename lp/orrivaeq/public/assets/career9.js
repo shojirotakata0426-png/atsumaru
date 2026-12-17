@@ -55,7 +55,7 @@
     const streets={};
     for(const key of cityKeys){
       const r=a.streets?.[key];
-      streets[key]={wins:int(r?.wins,1e7),tries:int(r?.tries,1e7),best:Number.isFinite(r?.best)&&r.best>=0&&r.best<=1e8?r.best:0};
+      streets[key]={relay:int(r?.relay,100),wins:int(r?.wins,1e7),tries:int(r?.tries,1e7),best:Number.isFinite(r?.best)&&r.best>=0&&r.best<=1e8?r.best:0};
     }
     return {daily:int(a.daily,1e7),paceBest:int(a.paceBest,5000),paceDay:int(a.paceDay,1e7),fleet, streets, gc:int(a.gc,1e9,1800), passes:tests.map((_,i)=>!!a.passes?.[i]),
       settings:{difficulty:int(a.settings?.difficulty,2,1),weather:a.settings?.weather==='rain'?'rain':'dry',laps:int(a.settings?.laps,3)||1},
@@ -97,10 +97,37 @@
       data.gc=Math.min(1e9,data.gc+earned);
     }
     save();
+    if(won&&mode!=='rings'){
+      const leg=relay(mode);
+      queueMicrotask(()=>{
+        const credit=$('b-credit')?.querySelector('span');
+        if(credit)credit.textContent+='　/　街×決勝 '+leg.seed+'/40点';
+      });
+    }
     return {earned,balance:data.gc,first,toString(){return '+'+gc(earned)+'　残高 '+gc(this.balance)}};
+  }
+  // Personal bests seed the second leg. Improving the first leg never costs an entry.
+  const relays={
+    sprint:[0,'solo',v=>100-v,'60秒以内','海岸を70秒以内。超過1秒につき−2点',r=>60-2*Math.max(0,r.time-70)],
+    job:[1,'solo',v=>v*.4,'荷物100%','山岳を100秒以内で無傷完走。損傷1%・超過1秒ごとに−1点',r=>60-(100-r.hp)-Math.max(0,r.time-100)],
+    drift:[3,'trial',v=>v/7,'280 m','峡谷で1,200 pt＋LINK 2回。30 ptで1点、LINKで10点',r=>Math.min(40,r.drift/30)+10*Math.min(2,r.links||0)],
+    chase:[2,'race',v=>60-v,'20秒以内','港で逃げ切ろう。1位60点、以降1つ下がるごとに−15点',r=>60-15*(r.place-1)],
+    tag:[0,'race',v=>20+v*5,'鬼交代4回以上','海岸で接触を避けて首位へ。1位40点、順位ごとに−10点。無傷で＋20点',r=>40-10*(r.place-1)+(r.hp>=100?20:0)],
+    rings:[3,'solo',()=>40,'10個回収','峡谷を90秒以内。超過1秒につき−2点',r=>60-2*Math.max(0,r.time-90)]
+  };
+  const purse=n=>n>=90?1800:n>=75?900:n>=60?400:0;
+  const rank=n=>n>=90?'金':n>=75?'銀':n>=60?'銅':'未達';
+  function relay(key){
+    const rec=data.streets[key];
+    if(!rec?.wins||!cityKeys.includes(key))return null;
+    const [course,mode,score,target,goal,rate]=relays[key];
+    const seed=Math.max(20,Math.min(40,Math.floor(score(rec.best))));
+    return {id:'duo-'+key,relay:key,title:cityModes[key][0]+'　決勝',course,mode,weather:seed>=32?'dry':'rain',difficulty:1,laps:1,seed,rate,goal,
+      hint:'街のベスト '+cityModes[key][3](rec.best)+' で '+seed+'点。'+target+'で満点。決勝は最大60点、爆発で0点。'+(seed<30?'金を狙うには街で30点以上が必要。':'金まであと'+(90-seed)+'点。')};
   }
   const dateIndex=()=>Math.floor((Date.now()+9*3600000)/86400000)
   function task(id) {
+    if(id.startsWith('duo-'))return relay(id.slice(4));
     if(id==='pace'){
       const day=dateIndex()
       return {id,day,course:day%4,difficulty:1,weather:day%3?'dry':'rain',laps:1,mode:'solo',title:'デイリー　ペースセブン',goal:'7つの計測線のうち4つを指定速度 ±15 km/h で通過',hint:'±5 なら200点、±15 なら100点。連続成功で加点。矢印 ↓ は減速、↑ は加速。今日の初達成で700 GC。'}
@@ -164,10 +191,20 @@
   }
   function career(){
     const count=data.placements.length, score=total();
-    let html=tabs([['cup','選手権'],['test','ライセンス'],['journal','走破手帳']],section,'sub','キャリア種別');
+    let html=tabs([['cup','選手権'],['test','ライセンス'],['journal','走破手帳'],['duo','街×決勝']],section,'sub','キャリア種別');
     if(section==='cup'){
       const day=dateIndex()
       html+=btn('brief:pace','<strong>07</strong><span>ペースセブン'+small(courses[day%4]+'　'+(data.paceDay===day?data.paceBest+' pt':'指定速度に合わせよう'))+'</span><b>'+(data.daily===day?'達成 ✓':'本日 +700')+' ›</b>','pitTest')
+    }
+    if(section==='duo'){
+      const sum=cityKeys.reduce((v,k)=>v+data.streets[k].relay,0);
+      html+='<div class="pitLog">'+small('CITY × CIRCUIT　/　総合記録')+'<strong>'+sum+' / 600 pt　・　金 '+cityKeys.filter(k=>data.streets[k].relay>=90).length+'/6</strong>'+small('街で成功すると決勝へ。街32点以上で晴れ。')+'</div>';
+      html+=cityKeys.map((k,i)=>{
+        const f=relay(k),best=data.streets[k].relay;
+        const note=f?'街 '+f.seed+'/40　'+courses[f.course]+'・'+weather(f):cityModes[k][1];
+        return btn(f?'brief:'+f.id:'street:'+k,'<strong>0'+(i+1)+'</strong><span>'+cityModes[k][0]+small(note)+'<i class="pitMarks" style="--earned:'+best+'%"></i></span><b>'+(best?rank(best)+' '+best:f?'決勝':'街へ')+' ›</b>','pitTest'+(best>=60?' stamped':''));
+      }).join('');
+      return html+tip('銅60点で400、銀75点で900、金90点で1,800 GC。昇格時は差額を獲得。街の記録は走破手帳から更新できます。')+btn('sub:journal','走破手帳で街に再挑戦','pitLink');
     }
     if(section==='journal'){
       const stamps=stampCount(),clear=data.passes.filter(Boolean).length;
@@ -177,7 +214,7 @@
         const [name,goal,award,format]=cityModes[key],r=data.streets[key];
         return btn('street:'+key,'<strong>'+(r.wins?'✓':'0'+(i+1))+'</strong><span>'+name+small(r.wins?format(r.best)+'　'+r.wins+'回達成':goal)+'</span><b>'+(r.wins?'再挑戦':'+'+gc(award+300))+' ›</b>','pitTest'+(r.wins?' stamped':''));
       }).join('');
-      return html+tip('タップで街へ。初回は各300 GCのボーナス込み。全6種達成でさらに1,500 GC。')+btn('goGarage','GCで車両を強化する','pitLink');
+      return html+tip('成功で「街×決勝」が解禁。初回は各300 GCのボーナス込み。全6種達成でさらに1,500 GC。')+btn('goGarage','GCで車両を強化する','pitLink');
     }
     if(section==='test'){
       html+=tip('合格 '+data.passes.filter(Boolean).length+'/6　好きな課題から挑戦。初回合格でボーナス。');
@@ -192,7 +229,7 @@
   function brief(){
     const e=task(eventId);if(!e)return career();
     return '<div class="pitBrief">'+small(e.mode==='race'?'CPU RACE':e.mode==='trial'?'DRIFT':'TIME ATTACK')+'<strong>'+e.title+'</strong>'+conditions(e)+'</div>'+
-      label(e.goal)+tip(e.hint)+(e.day?tip('日本時間0時に更新') :e.reward?tip(data.passes[e.i]?'合格済み・再挑戦できます':'初回合格　+'+gc(e.reward)):tip('現在 '+total()+' pt　/　全4戦'))+
+      label(e.goal)+tip(e.hint)+(e.relay?tip('自己最高 '+data.streets[e.relay].relay+' pt　/　銅60　銀75　金90')+btn('street:'+e.relay,'街の記録に再挑戦','pitLink'):e.day?tip('日本時間0時に更新') :e.reward?tip(data.passes[e.i]?'合格済み・再挑戦できます':'初回合格　+'+gc(e.reward)):tip('現在 '+total()+' pt　/　全4戦'))+
       mainBtn('launch',e.course===bridge().course?'挑戦する':'コースを読み込む')+btn('back','キャリアに戻る','pitLink');
   }
   const pages={garage9:['GARAGE','ガレージ',garage],events9:['RACE SETUP','走行条件',settings],career9:['DRIVER CLUB','大会・試験',career],brief:['RACE ENTRY','出走確認',brief]};
@@ -243,7 +280,7 @@
   modal.addEventListener('cancel',e=>{e.preventDefault();close()});
   function openBrief(id){
     const e=task(id);if(!e)return;
-    section=id==='cup'||id==='pace'?'cup':'test'; eventId=id;open('brief');
+    section=e.relay?'duo':id==='cup'||id==='pace'?'cup':'test'; eventId=id;open('brief');
   }
   function launch(){
     const e=task(eventId);if(!e)return;
@@ -261,7 +298,7 @@
     }
   }
   function enterRoute(){
-    const match=location.hash.match(/^#q9=(pace|cup|[BAS][12])$/);
+    const match=location.hash.match(/^#q9=(pace|cup|duo-[a-z]+|[BAS][12])$/);
     if(!match||!bridge())return;
     history.replaceState(null,'',location.pathname+location.search);
     openBrief(match[1]);
@@ -334,7 +371,15 @@
       +(raceSettings.weather==='rain'?120:0)+(r.crashes===0&&r.hp>=90?150:0))*(int(r.laps,3)||1);
     let bonus=0,desc='',next='',go='';
     if(e&&e.course===r.course&&e.mode===r.mode){
-      if(e.day){
+      if(e.relay){
+        const rec=data.streets[e.relay];
+        const track=r.crashes?0:Math.max(0,Math.min(60,Math.floor(e.rate(r)||0)));
+        const score=e.seed+track,previous=rec.relay;
+        rec.relay=Math.max(previous,score);
+        bonus=purse(rec.relay)-purse(previous);
+        desc='街 '+e.seed+' ＋ 決勝 '+track+' ＝ '+score+'点　'+rank(score)+(score>previous?'　新記録':'　最高 '+previous)+(bonus?'　+'+gc(bonus):'');
+        go='duoResults';next='街×決勝へ';
+      }else if(e.day){
         if(r.hits>=4&&data.daily!==e.day){bonus=700;data.daily=e.day}
         data.paceBest=Math.max(data.paceDay===e.day?data.paceBest:0,r.pace);data.paceDay=e.day
         desc='成功 '+r.hits+'/7　自己最高 '+data.paceBest+' pt'+(bonus?'　+700 GC':'')
@@ -368,7 +413,7 @@
     reward.innerHTML='<div><b>+'+gc(earned)+'</b>　残高 '+gc(data.gc)+(desc?small(desc):'')+(temporary?small('端末に保存できませんでした'):'')+'</div>'+(next?btn('next',next):'');
     if(next)reward.querySelector('button').onclick=()=>{
       document.querySelector('#result .back')?.click();
-      if(go==='cupResults'||go==='testResults'){open('career9');section=go==='testResults'?'test':'cup';render(true)}
+      if(go==='cupResults'||go==='testResults'||go==='duoResults'){open('career9');section=go==='duoResults'?'duo':go==='testResults'?'test':'cup';render(true)}
       else openBrief(go);
     };
   }

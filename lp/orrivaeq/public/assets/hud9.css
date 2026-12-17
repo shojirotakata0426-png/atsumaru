@@ -311,3 +311,54 @@ body[data-state=result] #result,body[data-state=paused] #paused{
 }
 
 #hud #tower9 li small{font-size:11px} #hud #tower9{font-size:12px} @media(max-height:360px){#hud #tower9{font-size:11px}}
+/* Thumb reach and tactile preferences. */
+body:not(.mobile) #prefs .padSetting9{display:none}
+#prefs .sheet label{min-height:42px;gap:6px}
+#prefs .sheet label input{flex-shrink:0}
+#hud.mirrorPads9 #touch,#hud.mirrorPads9 #touch>div:last-child{flex-direction:row-reverse}
+#hud.mirrorPads9 #touch [data-drive=drift]{left:auto;right:0}
+#hud.bigPads9 #touch{--drive9:min(15.2vw,125px,25dvh)}
+#hud.bigPads9 #touch [data-drive=drift]{height:clamp(49px,7dvh,63px)}
+#hud #touch button.pressed{outline:2px solid white;outline-offset:-3px;box-shadow:inset 0 0 0 5px #07111e35,0 3px 15px #080c18ad}
+#hud #touch button.pressed:after{content:'';position:absolute;left:30%;right:30%;bottom:8%;height:3px;background:currentColor;border-radius:3px;pointer-events:none}
+#hud.launch9 #touch button[data-drive=throttle].pressed{background:#dafdf5;color:#04261d}
+@media(orientation:portrait){
+ #hud.bigPads9{--drive9:min(22vw,119px,13.4dvh)}
+ #hud.bigPads9 #touch{--drive9:inherit}
+ .mobile #hud.bigPads9 #instruments{bottom:calc(var(--bot9) + var(--drive9) + clamp(49px,7dvh,63px) + 13px)}
+}
+@media(max-height:580px) and (orientation:portrait){
+ .mobile #hud.bigPads9 #instruments{bottom:calc(var(--bot9) + var(--drive9) + 9px)}
+ .mobile #hud.mirrorPads9 #instruments{left:71%}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #prefs .sheet label{font-size:13px}
+ #prefs .sheet .action{position:static;min-height:44px}
+}
+#result #stats.summary9>.timed9{display:none}
+#result #detail9:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;margin:3px 0 6px;
+ width:100%;min-height:43px;font-size:13px;font-weight:700;border:1px solid #ffffff38;color:white;
+ background:#ffffff0e;border-radius:3px
+}
+#result #detail9:after{content:'';display:block;width:8px;height:8px;transform:rotate(45deg);border-bottom:2px solid #ff966a;border-right:2px solid #ff966a;margin:0 3px 4px}
+#result #detail9[aria-expanded=true]:after{transform:rotate(225deg);margin:4px 3px 0}
+#result #stats>div{font-size:13px;line-height:1.32;padding:6px 1px;color:#e5e9f1;overflow-wrap:anywhere}
+#result #stats>div b{font-size:15px;letter-spacing:.01em}
+#result #stats>div.timed9{background:#070c1599;padding:5px 8px;color:#bee1ff}
+#result #runClass9{font-size:12px;color:#dce9f9;line-height:1.4}
+#result #reward9{font-size:13px;flex-wrap:wrap}
+#result #reward9 button{min-height:44px}
+@media(max-width:420px) and (orientation:portrait){
+ body[data-state=result] #result{padding:12px 13px 8px}
+ #result #finishLabel{letter-spacing:.05em;font-size:12px}
+ #result .finishActions9{position:sticky;bottom:-8px;z-index:2;background:linear-gradient(0deg,#09111d 93%,transparent);padding:9px 0 4px;margin:0}
+ #result .finishActions9 a{min-height:33px;padding:4px!important}
+ #result #stats>div{font-size:13px;padding:5px 1px}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #result #stats>div{font-size:13px;padding:4px 1px}
+ #result #stats>div b{font-size:14px}
+ #result #detail9:not([hidden]){margin-bottom:3px}
+ body[data-state=result] #result{column-gap:14px}
+}

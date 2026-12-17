@@ -140,3 +140,42 @@
   add('paused','afterbegin','<span id="pauseTime9"></span>')
   observer.observe(document.body,{attributes:true,attributeFilter:['data-state']})
 })()
+
+;(() => {
+  const $=id=>document.getElementById(id)
+  // Mirror pedal bank and steering as groups, never the actual steer direction.
+  const inputs=[['mirrorPads9','左手でペダル操作'],['bigPads9','操作ボタンを大きく']]
+  if(typeof navigator.vibrate==='function')inputs.push(['pulsePads9','ボタンを押すと振動'])
+  const load=id=>{try{return localStorage.getItem('q47.hud.'+id)==='1'}catch{return false}}
+  for(const [id,title] of inputs){
+    const label=document.createElement('label'),input=document.createElement('input')
+    input.id=id;input.type='checkbox';input.checked=load(id)
+    label.className='padSetting9';label.append(title,input);$('save').before(label)
+    const apply=()=>$('hud').classList.toggle(id,input.checked)
+    apply()
+    input.addEventListener('change',()=>{
+      apply()
+      try{localStorage.setItem('q47.hud.'+id,input.checked?'1':'0')}catch{}
+    })
+  }
+  $('touch').addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch'||!e.target.closest('button')||!$('hud').classList.contains('pulsePads9'))return
+    try{navigator.vibrate(12)}catch{}
+  },{passive:true})
+  const toggle=document.createElement('button')
+  toggle.type='button';toggle.id='detail9';toggle.setAttribute('aria-controls','stats')
+  $('stats').before(toggle)
+  const setOpen=open=>{
+    $('stats').classList.toggle('summary9',!open)
+    toggle.setAttribute('aria-expanded',String(open))
+    toggle.textContent=open?'区間タイムを閉じる':'区間タイムを表示'
+  }
+  toggle.onclick=()=>setOpen(toggle.getAttribute('aria-expanded')!=='true')
+  new MutationObserver(()=>{
+    if(document.body.dataset.state!=='result')return
+    const rows=Array.from($('stats').children).filter(el=>el.tagName==='DIV'&&/^(SECTOR|LAP)\s*\d/i.test(el.textContent))
+    for(const row of rows)row.classList.add('timed9')
+    toggle.hidden=!rows.length
+    setOpen(innerHeight>760)
+  }).observe(document.body,{attributes:true,attributeFilter:['data-state']})
+})()

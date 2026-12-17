@@ -510,7 +510,10 @@ for(let i=0;i<outer.length;i++){
  if(desert){
   let u=a,v=A,t0=0;
   for(const [t,c0] of [[.19,0x9a3d24],[.28,0xdf8653],[.61,choose(rock)],[.67,0x823424],[.85,0xcc6540],[1,0xf1a16c]]){
-   const x=a.clone().lerp(b,t),y=A.clone().lerp(B,t);
+   function erosion(k){
+    return t+Math.sin(pi*t)*(.067*Math.cos(k*1.05)+.055*Math.sin(k*.26+t*6)+.022*Math.cos(k*2.13+t*8))
+   }
+   const x=a.clone().lerp(b,erosion(i)),y=A.clone().lerp(B,erosion((i+1)%outer.length));
    quad(strata,u,v,y,x,c0,i/4,t0,(i+1)/4,t);u=x;v=y;t0=t;
   }
  }else{
@@ -536,7 +539,7 @@ function ridge(u,n,layer){
  const v=u*n,k=Math.floor(v),r=v-k
  return mix(sampleAt(k),sampleAt(k+1),r*.76+.24*r*r*(3-2*r))
 }
-const snowCap=alpine?textured(strata.map):null;
+const mountainRock=night?null:textured(strata.map);
 for(let layer=0;layer<3;layer++){
  let last=null;
  for(let i=0;i<=518;i++){
@@ -547,12 +550,19 @@ for(let layer=0;layer<3;layer++){
   if(alpine)height=24+layer*46+Math.pow(crags,1.9)*465+rand()*22+27*Math.sin(angle*8+layer*2);
   else if(!course)height*=.42+1.06*crags;
   rad+=124*(crags-.5);
-  if(desert)height=44+layer*42+Math.floor(crags*9)*20+rand()*7;
+  if(desert){
+   const valley=clamp((ridge(u,8+layer,layer)-.18)*1.66);
+   height=16+layer*23+(26+Math.floor(crags*9)*26)*(.15+.85*valley)+rand()*7;
+  }
   if(night)height*=.3;
   if(course)rad+=120;
   const a=V(310+rad*Math.cos(angle),Math.max(1,height),rad*Math.sin(angle)),b=V(310+(rad-117)*Math.cos(angle),-4,(rad-117)*Math.sin(angle));
   const peak=alpine?a.clone().lerp(b,Math.max(0,(height-138)/Math.max(1,height)*.51+.06*Math.cos(74*angle)+.045*Math.sin(133*angle))):null;
-  const spur=alpine?a.clone().lerp(b,.54+.11*Math.cos(34*angle)):null;
+  const spur=night?null:a.clone().lerp(b,.54+.11*Math.cos(34*angle)+.09*Math.sin(angle*13));
+  if(!night&&!alpine){
+   const shelf=48+35*Math.cos(angle*13+layer*2)+26*Math.cos(angle*58);
+   spur.x-=shelf*Math.cos(angle-.55);spur.z-=shelf*Math.sin(angle-.55);
+  }
   if(alpine){
    const snowDepth=Math.min(1,Math.max(0,(height-138)/70))*(44+28*Math.sin(angle*12)+19*Math.sin(angle*39));
    peak.x-=snowDepth*Math.cos(angle+.78);peak.z-=snowDepth*Math.sin(angle+.78)
@@ -562,9 +572,15 @@ for(let layer=0;layer<3;layer++){
   if(last&&alpine){
    const stone=(a.y>last[0].y)?choose([0x5c7180,0x6b8895,0x4d677b]):choose([0x9dafb9,0xabb6bb,0x8496a7]);
    quad(flat,b,spur,last[3],last[1],0x334e49,0,0,1,1,0x576569);
-   quad(flat,spur,peak,last[2],last[3],0x576569,0,0,1,1,stone);
-   quad(snowCap,peak,a,last[0],last[2],(a.y>last[0].y?0x94adbe:0xe4edec),0,i/10,1,(i-1)/10,(a.y>last[0].y?0xceecf5:0xffffff));
-  }else if(last&&desert)quad(flat,b,a,last[0],last[1],0x914630,0,0,1,1,0xce7550);
+   quad(mountainRock,spur,peak,last[2],last[3],0x576569,0,i/6,.69,(i-1)/6,stone);
+   quad(mountainRock,peak,a,last[0],last[2],(a.y>last[0].y?0x94adbe:0xe4edec),0,i/10,1,(i-1)/10,(a.y>last[0].y?0xceecf5:0xffffff));
+  }else if(last&&!night){
+   const sunny=(a.y-last[0].y)*Math.cos(angle+.69)<0;
+   const stone=desert?(sunny?0xe68c58:0xa74b35):choose(sunny?[0xa99280,0xa89b8c,0xa29181]:[0x676473,0x546373,0x63717c]);
+   const foot=desert?0x743638:0x425454;
+   quad(mountainRock,b,spur,last[3],last[1],foot,0,i/9,.68,(i-1)/9,desert?0xac5740:0x657577);
+   quad(mountainRock,spur,a,last[0],last[3],desert?0xac5740:0x657577,.68,i/9,1.23,(i-1)/9,stone);
+  }
   else if(last)quad(flat,b,a,last[0],last[1],night?0x1b253c:0x627581,0,0,1,1,choose([0x76777c,0x797582,0x8a8788,0x687676]));
   last=[a,b,peak,spur]
  }
@@ -639,7 +655,10 @@ function profile(f,levels,segments){
    const phase=f.p.x*.19,erosion=desert?.19*Math.cos(a*3+phase)+.09*Math.sin(a*2+phase+y*.05):0
    const radius=r*(1+erosion)
    points.push(at(f,x+radius*Math.cos(a)*(desert?1.43:1),y*(desert?1+.064*Math.sin(a+phase):1),radius*Math.sin(a)))
-   if(previous&&k)quad(mat,previous[k-1],previous[k],points[k],points[k-1],col)
+   if(previous&&k){
+    if(desert)quad(strata,previous[k-1],previous[k],points[k],points[k-1],col,(k-1)*3/segments,previous[k].y/49,k*3/segments,points[k].y/49)
+    else quad(mat,previous[k-1],previous[k],points[k],points[k-1],col)
+   }
   }
   previous=points
  }
@@ -752,11 +771,16 @@ if(!course){
 }else{
  // Wind-eroded sandstone mesas, stepped strata at varying widths.
  for(let j=0;j<54;j++){
-  let a=TAU*j/54,r=585+42*Math.cos(3*a)+Math.sin(9*a)*14;
+  let a=TAU*(j+.33*Math.sin(j*11.33))/54,r=597+47*Math.cos(3*a)+Math.sin(9*a)*14+43*Math.sin(j*4.81);
   const f=local(V(349+r*Math.cos(a),0,-11+r*Math.sin(a)),a),h=63+Math.sin(a*7)*33+19*Math.cos(a*13),w=21+22*(.5+.5*Math.cos(a*17))
   if(ring.some(p=>p.distanceToSquared(f.p)<(2.3*w+26)**2))continue
   let t=Math.sin(a*19)*w*.42
-  profile(f,[[0,w*1.9],[h*.25,w*1.17,0x9c4c32],[h*.4,w*.88,0xbb683e],[h*.43,w*.82,0x843423],[h*.49,w*.79,0xcc7841],[h*.71,w*.69,0x984629,base,t],[h*.76,w*.71,0x723125,base,t],[h*.91,w*(.64+.26*Math.sin(a*17)),0xba592e,base,t],[h*.97,w*(.66+.26*Math.sin(a*17)),0x743529,base,t],[h,w*(.64+.26*Math.sin(a*17)),0xe08041,base,t],[h,w*.001,0xf2a95a,base,t]],7)
+  const shape=Math.sin(j*42.43);
+  if(shape>.51){
+   profile(f,[[0,w*1.8],[h*.18,w*.84,0xa95236],[h*.53,w*.38,0xd8814b,base,t],[h*.88,w*.19,0x8e4032,base,t],[h*1.14,w*.09,0xc46638,base,t],[h*1.17,0,0xffb363,base,t]],8)
+  }else if(shape<-.45){
+   profile(f,[[0,w*1.95],[h*.3,w*1.04,0x984535],[h*.32,w*1.02,0xd4864d],[h*.42,w*.91,0xb6543b],[h*.54,w*.86,0x824035],[h*.59,w*.86,0xe59457],[h*.62,0,0xf3af6a]],11)
+  }else profile(f,[[0,w*1.9],[h*.25,w*1.17,0x9c4c32],[h*.4,w*.88,0xbb683e],[h*.43,w*.82,0x843423],[h*.49,w*.79,0xcc7841],[h*.71,w*.69,0x984629,base,t],[h*.76,w*.71,0x723125,base,t],[h*.91,w*(.64+.26*Math.sin(a*17)),0xba592e,base,t],[h*.97,w*(.66+.26*Math.sin(a*17)),0x743529,base,t],[h,w*(.64+.26*Math.sin(a*17)),0xe08041,base,t],[h,w*.001,0xf2a95a,base,t]],7)
  }
  for(let start of [190,1660,2350]){
   for(let d=0;d<8;d++){
@@ -883,6 +907,19 @@ for(let side of [-1,1])for(let i=0;i<(alpine?980:desert?255:night?200:625);i++){
  const f=sample(s),x=side*(15+rand()*17)
  let h=(desert?1.65+rand()*3:alpine?7+rand()*13:4+rand()*10)*(1+.13*biome)
  if(kind>=3&&kind!==7&&alpine)h*=.7
+ // Exposed slopes break the canopy. Scrub fills only the valley margins.
+ const opening=Math.sin(s*.03+side*1.2)+.58*Math.cos(s*.071);
+ if(opening>.78)h*=.47
+ if(!night&&opening<.33&&i%3===0){
+  const q=at(f,x*.89,-.52),z=desert?1.4:2.7+1.7*Math.cos(s*.067)
+  const green=desert?0xdcb583:alpine?0xa8cabc:0xc5c897;
+  const start=desert?.25:.5;
+  for(const d of [f.right,f.dir]){
+   const r=q.clone().addScaledVector(d,-z),l=q.clone().addScaledVector(d,z)
+   const rise=V(0,z*(.52+.2*Math.sin(i))+.8,0)
+   quad(foliage,r,l,l.clone().add(rise),r.clone().add(rise),green,start,.217,start+.25,.5)
+  }
+ }
  const p=at(f,x,-.35),w=h*((kind===4||kind===6)?.52:.34)*(.82+.33*rand()),theta=rand()*pi
  const lean=V((rand()-.5)*h*.085, h,(rand()-.5)*h*.085)
  const tint=night?0x7c97b8:desert?0xedbe85:alpine?choose([0xc5e2da,0xb2cbbf,white,0xd7e6c1]):choose([white,0xf7dcc1,0xdde9f7])
