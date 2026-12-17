@@ -210,6 +210,52 @@ body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
 @media(max-width:680px) and (orientation:landscape){#garage #inspect{font-size:10px}#inspect small{font-size:9px}}
 #studio #closeStudio{white-space:nowrap;flex:none}#carFacts{text-wrap:balance}#garage button:not(#inspect){display:grid;place-content:center;line-height:1;height:32px}
 @media(orientation:portrait){#studioHead h2{font-size:min(8.5vw,47px)}#studio #closeStudio{padding:0 12px}}
+#social[hidden],#social [hidden],#raceEnd[hidden],#leaveRace[hidden]{display:none!important}
+#social,#raceEnd{position:absolute;inset:0;z-index:10;background:#030a14ba;display:grid;place-items:center;padding:10px;touch-action:pan-y}
+#socialBox,#raceEnd>div{width:min(95vw,480px);max-height:94dvh;overflow:auto;touch-action:pan-y;padding:22px;background:#101a28fa;border:1px solid #849db257;border-radius:12px;box-shadow:0 24px 80px #02080f90}
+#socialBox *,#raceEnd *{touch-action:pan-y}
+#social h2,#raceEnd h2{font-size:22px;letter-spacing:.02em;margin:4px 0 0}
+#social small,#raceEnd small{display:block;color:#8fdfd8;font:600 11px var(--num);letter-spacing:.06em}
+.sTop,#joinLine,#joinLine2,.pair,#paths6{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#quitRoom{font-size:25px;width:42px;height:42px;border:1px solid #ffffff52;border-radius:50%}
+#social p{color:#c4cfd9;font-size:12px;line-height:1.55;margin:13px 0}
+#courses p,#roomError{margin-bottom:0!important}
+.pair button,#courseList button,#joinLine button,#joinLine2 button,#invite{border:1px solid #ffffff38;background:#1c2b40;border-radius:6px;padding:11px 8px;font-size:13px}
+.pair button{flex:1;text-align:left;padding:15px 10px;font-weight:700}
+.pair button small{margin-top:7px;letter-spacing:0!important}
+#joinLine,#joinLine2,#courseList,#grid,#times{margin-top:14px}
+#invite{appearance:none;width:0;flex:1;height:44px;letter-spacing:.08em;background:#050d19;color:white;font:600 16px var(--num);text-transform:uppercase;user-select:text;-webkit-user-select:text}
+#joinLine button,#shareRoom{color:#0a1927;background:#91e9d9!important}
+#roomNumber{font:600 clamp(14px,4.6vw,21px) var(--num);letter-spacing:.04em;user-select:text;-webkit-user-select:text}
+#joinLine2 button{font-size:11px;padding:10px 7px}
+#grid,#courseList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#grid div,#times div{padding:11px 8px;font-size:12px;background:#0b1320;border-left:3px solid #516278}
+#grid div.ok,#times div.me{border-color:#67e7c9}
+#grid em,#times em{float:right;font:600 12px var(--num);color:#9cf4de}
+#times{display:grid;gap:5px;margin-bottom:12px}
+#social .action,#raceEnd .action{height:44px;justify-content:center}
+#ready:disabled,#again6:disabled{background:#273749;color:#a4b8cb}
+#courseList button{text-align:left;position:relative;padding:9px 11px}
+#courseList button.active{border-color:#73e6db;background:#163442}
+#courseList svg{width:100%;height:clamp(54px,11vh,108px);margin:6px 0;stroke-width:4;stroke-linejoin:round}
+#courseList strong{display:block;font:italic 800 21px barlow-condensed,sans-serif}
+#courseList span{font-size:11px;color:#dbe3ef}
+#paths6 button{flex:1;justify-content:center;height:41px;font-size:13px;padding:0 3px;margin-top:7px;border-radius:4px}
+#friends{background:#9ceadb;color:#12202c;font-weight:800}
+#courseBtn{display:flex;gap:6px;color:#a4e6e3;font-size:12px;align-items:center;height:100%}
+#courseBtn:after{content:'⌄';color:white}
+#home .details{height:39px}
+#leaveRace{position:absolute;top:var(--top);right:var(--pad);background:#051326da;border-radius:5px;border:1px solid #ffffff63;height:37px;width:60px;z-index:5}
+.duel #tools,.duel #skipFinish{display:none!important}
+@media(max-height:540px) and (orientation:landscape){
+ #socialBox,#raceEnd>div{padding:11px 16px;width:min(94vw,510px)}
+ #social h2,#raceEnd h2{font-size:17px;margin-top:2px}#social p{margin:6px 0;font-size:11px}
+ #grid,#joinLine2,#courseList,#times{margin-top:7px;gap:5px}
+ #grid div,#times div{padding:6px 8px}#courseList button{padding:4px 9px}#courseList svg{height:44px;margin:0}#courseList strong{font-size:17px}
+ #paths6 button{height:33px;font-size:12px;margin-top:5px}
+ #courseBtn{font-size:11px}#home .details{height:29px}#home .details #best{font-size:10px}
+}
+@media(max-width:370px){#joinLine2 button{padding:9px 4px;font-size:10px}#grid div{font-size:11px}}
 </style>
 <link rel="icon" href="/favicon.svg"><meta name="description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:title" content="ORRIVAEQ Q47｜アツマルのあそびば"><meta property="og:description" content="夕暮れの海岸を駆け抜けよう。5台のCPUレースとタイムアタック。"><meta property="og:image" content="https://orrivaeq.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body data-state="loading">
@@ -229,18 +275,34 @@ body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
 <button class="icon" id="pause" aria-label="一時停止" title="一時停止 (Esc)"><svg><path d="M9 5v14m6-14v14" stroke-width="4"/></svg></button>
 <button class="icon" id="full" aria-label="全画面" title="全画面"><svg><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
 </div>
+<div id="social" hidden><div id="socialBox">
+<div class="sTop"><div><small id="sTop">ORRIVAEQ　/　MULTIPLAYER</small><h2 id="sTitle">フレンド対戦</h2></div><button id="quitRoom" aria-label="閉じる">×</button></div>
+<section id="courses" hidden><div id="courseList"></div><p>自己ベストはコース別。ランキング・Gは夕景の海岸のみ。</p></section>
+<section id="chooseRoom" hidden>
+<p id="hostCar"></p>
+<div class="pair"><button id="hostRace">レースを作る<small id="raceInfo"></small></button><button id="hostTag">鬼ごっこを作る<small>街で60秒・鬼は1人</small></button></div>
+<div id="joinLine"><input id="invite" placeholder="部屋コード" aria-label="部屋コード" maxlength="12" autocorrect="off" spellcheck="false" autocomplete="off"><button id="joinRoom">参加する</button></div>
+<p id="roomError" role="status">2〜4人　·　対戦はランキングとGの対象外です</p></section>
+<section id="lobby" hidden>
+<div id="joinLine2"><b id="roomNumber"></b><button id="copyCode">リンクをコピー</button><button id="shareRoom">招待</button></div>
+<div id="grid"></div><p id="lobbyNote"></p>
+<button id="ready" class="action">準備完了</button>
+</section>
+</div></div>
+<button id="leaveRace" hidden>退出</button>
+<div id="raceEnd" hidden><div><small>FRIEND RACE</small><h2 id="endLabel"></h2><div id="times"></div><button id="again6" class="action">再戦ロビーへ</button><button id="back6" class="sub">タイトルへ</button></div></div>
 <div id="loading"><div class="kicker">ORRIVAEQ</div><div class="display">Q47</div><p id="loadingText">コースを読み込み中…</p><button id="reload" hidden onclick="location.reload()">読みこみ直す</button></div>
 <section id="studio">
 <div id="studioHead"><div><small id="seq"></small><h2 id="carTitle"></h2></div><button id="closeStudio">決定　✓</button></div>
 <div id="studioFoot"><div id="carFacts"></div><div id="studioBar"><button id="studioPrev" aria-label="前の車">‹</button><button id="farther" aria-label="縮小">−</button><button id="autoSpin">自動回転</button><button id="closer" aria-label="拡大">＋</button><button id="studioNext" aria-label="次の車">›</button></div></div>
 </section><div id="home" class="panel">
-<div class="kicker">CALA VIREZZIA <i></i> <span id="km"></span></div>
+<div class="kicker"><span id="courseName">CALA VIREZZIA</span> <i></i> <span id="km"></span></div>
 <h1 class="display">Q47<span>.</span></h1>
 <div class="subtitle">TIME ATTACK</div>
 <div id="garage"><button id="prevCar" aria-label="前の車">‹</button><button id="inspect" aria-label="車両を拡大して鑑賞"><strong id="vehicle"></strong><small>鑑賞 ⤢</small></button><button id="nextCar" aria-label="次の車">›</button></div><div class="modes"><button id="solo" class="chosen">タイムアタック</button><button id="race">CPUレース</button><button id="trial">ドリフト</button></div>
-<div class="details"><span id="format"></span><span id="best"></span></div>
+<div class="details"><button id="courseBtn"></button><span hidden id="format"></span><span id="best"></span></div>
 <button class="action" id="start">スタート <svg><use href="#arrow"/></svg></button>
-<button id="city">街を自由に走る <b>鬼ごっこ・配達 ↗</b></button><button class="plain" id="settings">操作方法・ドライブ設定</button>
+<div id="paths6"><button id="city">街を自由に走る</button><button id="friends">フレンド対戦</button></div><button class="plain" id="settings">操作方法・ドライブ設定</button>
 </div>
 <div id="keyhelp"><b>←</b><b>→</b> ステア <b>↑</b> 加速 <b>↓</b> ブレーキ <b>C</b> 視点</div>
 <section id="finishFilm"><div><small id="photoLine"></small><strong id="photoTitle"></strong><b id="photoTime"></b></div><button id="skipFinish">結果へ　›</button></section><div id="hud">
@@ -279,5 +341,5 @@ body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
 <label>軽い画質<input type="checkbox" id="light"></label><button class="action" id="save">決定 <svg><use href="#arrow"/></svg></button>
 <footer id="amx-foot">ORRIVAEQ Q47 は <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_footer" target="_blank" rel="noopener">アツマル</a> の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営 ／ <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_contact" target="_blank" rel="noopener">お問い合わせ</a> ／ <a href="./licenses.txt" target="_blank" rel="noopener">ライセンス</a></footer>
 </div></div>
-<script src="./assets/coast-1.js"></script><script src="./assets/city-3.js"></script><script src="./assets/q47-r170-5.js"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./assets/coast-2.js"></script><script src="./assets/city-4.js"></script><script src="./assets/q47-r170-6.js"></script><script src="./assets/atsumaru-1.js" defer></script>
 </body></html>
