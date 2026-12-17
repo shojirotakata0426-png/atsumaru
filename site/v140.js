@@ -40,8 +40,14 @@ function stars(cv){const g=cv.getContext('2d');const W=cv.width=innerWidth*Math.
   (function f(){if(!on)return;g.fillStyle='rgba(2,4,12,'+(warp?0.25:1)+')';g.fillRect(0,0,W,H);S.forEach(s=>{s.t+=.03;const a=.4+.6*Math.abs(Math.sin(s.t));if(warp){const dx=s.x-W/2,dy=s.y-H/2;s.x+=dx*.04*warp;s.y+=dy*.04*warp;if(Math.abs(dx)>W/2||Math.abs(dy)>H/2){s.x=W/2+(Math.random()-.5)*40;s.y=H/2+(Math.random()-.5)*40}}g.fillStyle='rgba(220,230,255,'+a+')';g.fillRect(s.x,s.y,s.z*(warp?2.5:1),s.z*(warp?2.5:1))});requestAnimationFrame(f)})();
   return {stop:()=>on=false,warp:v=>{warp=v;if(!v)S.forEach(s=>{s.x=Math.random()*W;s.y=Math.random()*H})}}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function intro(force){if(!me)return;try{if(!force&&localStorage.getItem('am_v140_intro'))return;localStorage.setItem('am_v140_intro','1')}catch(e){}
-  const cr=await R('am_credits')||{};const el=document.createElement('div');el.id='v14In';el.innerHTML='<canvas></canvas><button class="skip">スキップ</button>';document.body.appendChild(el);const sky=stars(el.querySelector('canvas'));
+async function intro(force){
+  const inEarth=()=>!force&&typeof view!=='undefined'&&(view==='earth'||(view==='warp'&&warpDest==='earth'));
+  if(!me||inEarth()||$('v14In'))return;
+  try{if(!force&&localStorage.getItem('am_v140_intro'))return}catch(e){}
+  const cr=await R('am_credits')||{};
+  if(!me||inEarth()||$('v14In'))return;
+  try{localStorage.setItem('am_v140_intro','1')}catch(e){}
+  const el=document.createElement('div');el.id='v14In';el.innerHTML='<canvas></canvas><button class="skip">スキップ</button>';document.body.appendChild(el);const sky=stars(el.querySelector('canvas'));
   let skip=false;el.querySelector('.skip').onclick=()=>{skip=true;done()};
   const show=async(html,ms)=>{if(skip)return;const s=document.createElement('div');s.className='sl';s.innerHTML=html;el.appendChild(s);await wait(60);s.classList.add('on');await wait(ms);if(skip)return;s.classList.remove('on');await wait(900);s.remove()};
   try{bgm&&0}catch(e){}
@@ -55,7 +61,7 @@ async function intro(force){if(!me)return;try{if(!force&&localStorage.getItem('a
     const H=roll.offsetHeight+innerHeight;const dur=Math.min(26000,Math.max(9000,names.length*260+8000));const t0=performance.now();
     await new Promise(res=>{(function f(){if(skip)return res();const k=(performance.now()-t0)/dur;roll.style.transform='translateY('+(-k*H)+'px)';if(k<1)requestAnimationFrame(f);else res()})()})}
   done();
-  function done(){if(!el.isConnected)return;sky.stop();const b=document.createElement('div');b.className='btns on';b.innerHTML='<button class="p" id="v14Go">地球へ行く</button><button id="v14No">あとで</button>';el.appendChild(b);
+  function done(){if(!el.isConnected||el.querySelector('.btns'))return;el.querySelector('.skip').hidden=true;sky.stop();const b=document.createElement('div');b.className='btns on';b.innerHTML='<button class="p" id="v14Go">地球へ行く</button><button id="v14No">あとで</button>';el.appendChild(b);
     $('v14Go').onclick=()=>{el.remove();if(typeof goEarth==='function')goEarth()};$('v14No').onclick=()=>el.remove()}}
 window.v140Intro=intro;
 

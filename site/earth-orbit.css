@@ -1,0 +1,379 @@
+/* 星図は地球の操作盤から独立させ、1画面に1つの目的を置く。 */
+#eaUI #eaPanel.on[data-screen="ax-orbit"]{
+ position:absolute; inset:0; width:100%;height:100%;max-width:none;max-height:none;z-index:9;
+ border:none;padding:0;border-radius:0;overflow:hidden;background:#02080f;transition:none;transform:none;
+}
+#eaUI #eaPanel[data-screen="ax-orbit"]::before {display:none}
+#eaUI #obRoot{
+ --metal:#142936;--line:#accbe12e;--paper:#eff6f6;--fade:#b1c7cc;--mint:#87e9ce;--gold:#f5ce8e;
+ font:500 14px/1.55 "Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+ position:relative;display:flex;flex-direction:column;isolation:isolate;margin:auto;max-width:540px;
+ height:100%;background:#091923;color:var(--paper);text-align:left;overflow-wrap:anywhere;
+ box-shadow:0 0 85px #18445a42;border-inline:1px solid #8cbed012;
+}
+#obRoot *{box-sizing:border-box}
+#obRoot [hidden]{display:none!important}
+#obRoot :is(h2,h3,p){margin:0;font:inherit;text-align:left;line-height:1.5}
+#obRoot h2{font-size:clamp(21px,5.9vw,27px);font-weight:800;letter-spacing:.02em}
+#obRoot h3{margin:19px 0 5px;color:#f6d9a5;font-size:15px;font-weight:700}
+#obRoot small {font-weight:550;font-size:12px;color:var(--fade);display:inline-flex;align-items:center;gap:4px}
+#obRoot .ob-b{
+ background-color:#142a36;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+ color:#edf5f7;font:inherit;font-weight:720;line-height:1.4;min-width:0;text-align:center;padding:9px 10px;
+ border:1px solid #accde335;box-shadow:none;border-radius:10px;touch-action:manipulation;cursor:pointer;
+}
+#obRoot .ob-b:active:not(:disabled){filter:brightness(1.2)}
+#obRoot :is(button,canvas):focus-visible {outline:2px solid #ffe1aa;outline-offset:-2px}
+#obRoot .ob-b:disabled{opacity:.53;cursor:default}
+#obRoot .ob-b svg{flex:none;vertical-align:middle;pointer-events:none}
+#obRoot .ob-main{
+ width:100%;min-height:49px;border-color:#b2ffed;border-bottom:2px solid #51af97;
+ color:#05232a;background:#85e9ce;box-shadow:inset 0 1px 0 #fff5;
+ font-size:15px;
+}
+#obRoot .ob-main:disabled{background:#20403f;border-color:#355552;color:#c8dcdc}
+#obRoot .ob-b small{color:inherit;font-size:12px;font-weight:700;white-space:nowrap}
+#obRoot .ob-sub{width:100%;margin-top:10px}
+#obTop{
+ position:relative;flex:none;padding-top:var(--safe-t,0px);background:#0b1924;z-index:1;
+ box-shadow:0 1px 0 #bcdaed27;
+}
+#obRoot .ob-topline{display:flex;align-items:center;gap:6px;height:55px;padding:0 5px}
+#obRoot .ob-topline strong{font-size:clamp(16px,4.6vw,20px);letter-spacing:.025em;margin-right:auto;white-space:nowrap}
+#obRoot .ob-solo,#obRoot .ob-demo{background:none;border:0;padding:0;min-width:40px}
+#obRoot .ob-demo{color:var(--mint);font-size:13px}
+#obRoot .ob-amount{display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-weight:750;font-size:15px;font-variant-numeric:tabular-nums}
+#obRoot .ob-planets{display:flex;align-items:stretch;padding:0 8px;justify-content:center;gap:2px;background:#0b1924}
+#obRoot .ob-planets button{color:#b0c7cf;font-size:clamp(12px,3.38vw,15px);background:transparent;border:none;border-radius:0;flex:1 1 auto;padding:6px 3px;white-space:nowrap;border-bottom:2px solid transparent}
+#obRoot .ob-planets .ob-on{border-bottom-color:var(--mint);color:var(--mint);background:linear-gradient(transparent,#5ec4b01c)}
+#obBody{flex:1 1 0;min-height:0;position:relative;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#395264 transparent;display:flex;flex-direction:column}
+#obScene{position:relative;overflow:hidden;isolation:isolate;width:100%;flex:none;background:#030b14}
+#obRoot[data-mode=map] #obScene{flex:1 0 auto;height:clamp(258px,calc(100dvh - 408px - var(--safe-b) - var(--safe-t)),580px);min-height:250px}
+
+#obBelow{flex:none;position:relative}
+#obRoot .ob-summary,#obRoot .ob-soil,#obRoot .ob-signal{padding:16px clamp(13px,4.5vw,22px) 20px}
+#obRoot .ob-summary,#obRoot .ob-signal{border-top:1px solid var(--line);background:#0d202c}
+#obRoot .ob-title,#obRoot .ob-row{display:flex;align-items:center;gap:9px}
+#obRoot .ob-title>span{color:var(--mint);font-weight:650;font-size:13px}
+#obRoot .ob-title>small{margin-left:auto;color:var(--gold)}
+#obRoot .ob-title>b{font-size:17px}
+#obRoot .ob-row {justify-content:space-between;min-height:34px}
+#obRoot .ob-row>span{color:#c9dce0}
+#obRoot .ob-row>b{color:var(--paper);font-variant-numeric:tabular-nums;text-align:right}
+#obRoot .ob-hint {font-size:13px;line-height:1.65;color:var(--fade);margin:5px 0 13px}
+#obRoot .ob-pair,#obRoot .ob-trio{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:stretch;margin-top:7px}
+#obRoot .ob-trio{grid-template-columns:1fr 1fr 1.24fr}
+#obRoot .ob-trio button{flex-direction:column;font-size:13px;padding:8px 3px}
+#obRoot .ob-trio small{color:var(--gold)}
+#obRoot meter{border:0;width:min(40vw,200px);height:12px;vertical-align:middle;background:none}
+#obRoot meter::-webkit-meter-bar{background:#29434d;border:none}
+#obRoot meter::-webkit-meter-optimum-value{background:#83e1c0}
+#obRoot .ob-travel{width:100%;border-radius:0;border:0;background:#13363d;font-size:13px;min-height:42px;display:flex;justify-content:space-between;gap:8px;color:var(--mint);padding:8px 15px}
+#obRoot .ob-travel span{font-size:12px;font-weight:500;color:var(--paper)}
+#obRoot time{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#ffdb97}
+#obRoot .ob-search{background:linear-gradient(90deg,#061827fc,#09142388),url(geo/expedition.webp) 72% 40%/cover}
+#obRoot .ob-search .ob-hint {color:#dbe6ed}
+#obRoot .ob-links{display:flex;align-items:center;justify-content:space-between;margin-top:16px;border-top:1px solid var(--line);gap:8px;padding-top:12px}
+#obRoot .ob-links{margin-top:10px;padding-top:0}
+#obRoot .ob-links button{padding-inline:0;font-size:13px;color:var(--mint);background:none;border:none}
+#obRoot .ob-boss{
+ flex:none;display:flex;align-items:flex-end;isolation:isolate;position:relative;
+ height:clamp(210px,min(80vw,41dvh),375px);background:#091923 center 38% / cover no-repeat;
+ padding:0 5% 6px;
+}
+#obRoot .ob-boss::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 43%,#0b1b2866 65%,#091923)}
+#obRoot .ob-boss small{color:#ffe7bd;text-shadow:0 2px 3px #000}
+#obRoot .ob-boss h2{font-size:clamp(26px,7.5vw,35px);text-shadow:0 2px 18px #000e}
+#obRoot .ob-down{filter:saturate(.55)}
+#obRoot .ob-art1{background-image:url(geo/varda.webp)}
+#obRoot .ob-art2{background-image:url(geo/leviathan.webp)}
+#obRoot .ob-art4{background-image:url(geo/astra.webp)}
+#obRoot .ob-gun1{background-image:url(geo/lightgun.webp)}
+#obRoot .ob-gun2{background-image:url(geo/phasegun.webp)}
+#obRoot .ob-gun3{background-image:url(geo/gravitygun.webp)}
+#obRoot .ob-boss+.ob-soil{padding-top:0}
+#obRoot .ob-life{height:9px;background:#2d3641;border-radius:4px;overflow:hidden;margin:3px 0 13px}
+#obRoot .ob-life i{display:block;height:100%;background:#ff8964;box-shadow:inset 0 2px 0 #ffc7989c}
+#obRoot .ob-recipe{display:flex;gap:6px;margin:0 0 10px}
+#obRoot .ob-recipe button{flex:auto;font-size:12px;min-height:51px;padding:6px 3px;gap:3px}
+#obRoot .ob-recipe b{color:var(--gold)}
+#obRoot .ob-item{width:100%;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;justify-content:flex-start;padding-inline:0}
+#obRoot .ob-item b{margin-left:auto;font-size:13px;color:var(--gold)}
+#obRoot .ob-fleet h2{font-size:20px;margin-bottom:10px}
+#obRoot .ob-flight{width:100%;text-align:left;gap:12px;border:0;background:none;justify-content:flex-start;border-bottom:1px solid var(--line);border-radius:0;padding:13px 0}
+#obRoot .ob-flight>span{color:#abc7d9}
+#obRoot .ob-flight time{margin-left:auto}
+#obRoot .ob-flight div{display:grid;gap:3px}
+#obRoot .ob-flight small{color:var(--fade);font-weight:500}
+#obRoot .is-mine>span,#obRoot .is-mine b{color:var(--mint)}
+#obRoot .ob-event{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+#obRoot .ob-event time{color:var(--fade)}
+#obRoot .ob-warn{padding:9px 14px;color:#ffceac;font-size:13px;background:#37261e}
+#obDock{flex:none;display:flex;justify-content:stretch;padding:0 4px var(--safe-b);border-top:1px solid var(--line);background:#071520}
+#obRoot #obDock button{flex:1;flex-direction:column;padding:8px 4px 6px;background:none;border-radius:0;color:#9bb3bf;border:0;border-top:2px solid transparent;font-size:12px;gap:4px}
+#obRoot #obDock button.ob-on{color:var(--mint);border-top-color:var(--mint);background:#132f374d}
+@media(max-height:700px){
+ #obRoot .ob-topline{height:45px}
+ #obRoot #obDock button{padding-block:5px;gap:2px}
+ #obRoot .ob-planets button{min-height:39px}
+ #obRoot .ob-summary,#obRoot .ob-soil,#obRoot .ob-signal{padding-block:10px}
+ #obRoot .ob-hint{font-size:12px;margin:4px 0 9px}
+ #obRoot[data-mode=map] #obScene{min-height:212px;height:clamp(212px,calc(100dvh - 355px),330px)}
+ #obRoot .ob-boss{height:clamp(165px,35dvh,245px)}
+}
+@media(max-width:366px){
+ #obRoot .ob-pair button{font-size:13px;padding-inline:4px;gap:3px}
+ #obRoot .ob-recipe button svg:last-child{display:none}
+ #obRoot .ob-travel{padding:8px 10px;gap:4px}
+}
+
+#obRoot .ob-travel.ob-alert{background:#472920;color:#ffdfac}
+#obRoot .ob-travel{flex-wrap:wrap}
+#obRoot .ob-travel time{font-size:12px}
+#obRoot .ob-travel span {flex:1}
+#obRoot .ob-recipe .ob-b{white-space:nowrap}
+
+/* 地表の表示領域は地球と同じくヘッダーとナビの間いっぱい。操作シートは地図に重ねる。 */
+#eaUI #obRoot[data-mode=surface]{max-width:none;border:0;box-shadow:none}
+#obRoot[data-mode=surface] #obBody{overflow:hidden;display:block;isolation:isolate}
+#obRoot[data-mode=surface] #obScene{height:100%;width:100%;position:absolute;inset:0}
+#obRoot[data-mode=surface] #obBelow{
+ position:absolute;z-index:3;bottom:0;left:0;right:0;margin-inline:auto;max-width:610px;
+ background:#0c1e2bf5;border-top:1px solid #9cc8e151;border-radius:19px 19px 0 0;
+ box-shadow:0 -7px 24px #02101b4d;max-height:min(47%,380px);overflow:auto;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#477381 transparent;
+}
+#obRoot[data-mode=surface] #obBelow:empty{display:none}
+#obRoot[data-mode=surface][data-detail=closed] #obBelow:not(:empty){max-width:476px;border-radius:14px 14px 0 0}
+#obRoot .ob-glance{
+ display:flex;align-items:center;gap:5px;min-height:53px;padding:4px max(9px,env(safe-area-inset-right)) 4px max(9px,env(safe-area-inset-left));
+ max-width:980px;margin:auto;letter-spacing:.015em;color:#f5f8fb
+}
+#obRoot .ob-glance .ob-b{padding:3px 6px;background:none;border:0;min-height:43px;font-size:14px;white-space:nowrap}
+#obRoot .ob-glance .ob-current{margin-right:auto;min-width:0;font-size:16px;gap:6px}
+#obRoot .ob-current span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#obRoot .ob-current svg{color:var(--mint)}
+#obRoot .ob-glance .ob-return{color:#c5dbe1;font-size:13px;padding-right:10px;position:relative;flex:none}
+#obRoot .ob-glance .ob-return:after{content:"";width:1px;background:var(--line);position:absolute;top:10px;right:0;bottom:10px}
+#obRoot .ob-glance .ob-amount{padding-inline:3px}
+#obRoot .ob-glance .ob-level{flex:none;color:var(--mint);font-variant-numeric:tabular-nums}
+#obRoot .ob-glance .ob-demo{min-width:36px;color:#c9dbe5;font-size:12px}
+#obRoot .ob-orb{
+ display:block;position:relative;width:23px;aspect-ratio:1;flex:none;border-radius:50%;background:var(--globe-art) 46% 52%/210% 116%;
+ box-shadow:inset 1px 1px 3px #e3f3ff63,inset -6px -3px 6px #031020b5,0 0 0 1px #bfd5ef33
+}
+#obRoot .ob-orb-1{--globe-art:url(geo/ares.webp)}
+#obRoot .ob-orb-2{--globe-art:url(geo/thalassa.webp)}
+#obRoot .ob-orb-3{--globe-art:url(geo/luna.webp)}
+#obRoot .ob-orb-4{--globe-art:url(geo/nyx.webp)}
+#obRoot #obPicker{position:absolute;top:100%;left:0;right:0;z-index:3}
+#obRoot #obPicker .ob-blind{position:absolute;left:0;width:100%;height:100vh;background:#01091352;border:0;border-radius:0;touch-action:none}
+#obRoot .ob-switcher{
+ position:relative;width:min(93%,410px);margin:6px auto;background:#0b1a25;border:1px solid #a8cce337;
+ padding:5px 10px 7px;border-radius:16px;box-shadow:0 15px 70px #010710ad;overflow:auto;max-height:calc(100dvh - var(--safe-t,0px) - 78px);
+}
+#obRoot .ob-switcher .ob-b{width:100%;min-height:50px;border:0;border-bottom:1px solid #d5e8ff1a;border-radius:0;gap:12px;background:none}
+#obRoot .ob-switcher .ob-b b{margin-right:auto;font-size:15px}
+#obRoot .ob-switcher .ob-b small{font-size:12px}
+#obRoot .ob-switcher .ob-b.ob-on{color:var(--mint)}
+#obRoot .ob-switcher .ob-show-stars{border:0;color:#f1d09f;gap:9px}
+#obCanvas,#obMapTools{position:absolute;inset:0;overflow:hidden}
+#obCanvas canvas{width:100%;height:100%;display:block;touch-action:none}
+#obMapTools{pointer-events:none;z-index:2;--gap-x:max(11px,env(safe-area-inset-right))}
+#obMapTools>div{
+ position:absolute;display:flex;align-items:center;border:1px solid #9bc8df47;background:#081e2ef2;
+ box-shadow:0 2px 9px #020b1247;border-radius:12px;overflow:hidden;pointer-events:auto;
+}
+#obRoot #obMapTools button{
+ background:none;color:#e2eaf2;min-width:42px;min-height:42px;border:0;border-radius:0;gap:4px;
+ font-size:14px;font-weight:700;line-height:1;padding:6px;touch-action:manipulation;
+}
+#obMapTools .ob-format{left:max(11px,env(safe-area-inset-left));top:11px}
+#obRoot #obMapTools .is-lit{background:#95e8d2;color:#08282c}
+#obMapTools .ob-rail{right:var(--gap-x);top:69px;flex-direction:column;max-height:calc(100% - 76px)}
+#obRoot #obMapTools .ob-rail button{flex-direction:column;gap:3px;font-weight:600;font-size:11px;min-height:48px}
+#obRoot #obMapTools .ob-rail .ob-plus{font-size:21px;font-weight:480;min-height:43px}
+#obRoot #obMapTools .ob-rail button+button{border-top:1px solid #bfddf023}
+#obMapTools .ob-quick,#obMapTools .ob-landing-tip{right:var(--gap-x);top:11px}
+#obRoot #obMapTools .ob-quick button{min-width:98px;padding:5px 8px;color:var(--mint);gap:6px}
+#obMapTools .ob-landing-tip{min-height:40px;padding:3px 12px;font-size:13px;pointer-events:none}
+#obRoot #obMapTools .ob-landing{bottom:14px;left:50%;transform:translateX(-50%);box-shadow:0 3px 18px #06101d88;border:0}
+#obRoot #obMapTools .ob-landing button{min-width:167px;padding-inline:19px;min-height:47px;background:#94efd2;color:#062530;font-size:15px}
+#obRoot #obMapTools .ob-landing button:disabled{background:#233843;color:#d1e1e5;opacity:.95}
+#obRoot .ob-title .ob-back{order:-1;border:0;background:none;width:34px;min-height:40px;margin-left:-8px;padding:0;flex:none}
+#obRoot .ob-state .ob-title{touch-action:pan-x}
+#obRoot .ob-state .ob-title:has(.ob-back) b{max-width:51%}
+@media(max-width:375px){
+ #obRoot .ob-glance{gap:2px;padding-inline:6px}
+ #obRoot .ob-glance .ob-b{padding-inline:4px;font-size:13px}
+ #obRoot .ob-glance .ob-current{gap:3px;font-size:14px}
+ #obRoot .ob-glance .ob-return{padding-right:8px}
+ #obRoot .ob-glance .ob-amount{font-size:13px}
+ #obRoot .ob-glance .ob-orb{width:19px}
+}
+@media(max-width:339px){#obRoot .ob-glance .ob-return svg{display:none}#obRoot .ob-glance .ob-return{min-width:40px}}
+@media(max-height:680px) and (orientation:portrait){
+ #obRoot .ob-glance{min-height:47px;padding-block:1px}
+ #obRoot[data-mode=surface][data-detail=open] #obMapTools .ob-rail{top:59px}
+ #obRoot[data-mode=surface][data-detail=open] #obMapTools .ob-rail button{min-height:41px}
+ #obRoot[data-mode=surface][data-detail=open] #obMapTools .ob-rail .ob-plus{min-height:38px}
+}
+@media(orientation:landscape) and (max-height:540px), (min-width:900px){
+ #obRoot[data-mode=surface][data-detail=open]{--tray-width:min(40%,380px)}
+ #obRoot[data-mode=surface][data-detail=open] #obBelow{left:auto;right:0;bottom:0;top:0;max-height:none;width:var(--tray-width);border-radius:14px 0 0 14px;border-left:1px solid #c1e9ff3d}
+ #obRoot[data-mode=surface][data-detail=open] #obMapTools .ob-rail{right:calc(var(--tray-width) + var(--gap-x))}
+ #obRoot[data-mode=surface] #obDock{padding-inline:max(12px,calc(50% - 250px))}
+}
+@media(max-height:500px){
+ #obRoot .ob-glance{min-height:45px;padding-block:0}
+ #obRoot[data-mode=surface] #obDock .ob-b{padding-block:3px;min-height:42px;gap:0}
+ #obRoot #obMapTools .ob-rail{top:60px}
+ #obRoot #obMapTools .ob-rail button{min-height:41px}
+ #obRoot #obMapTools .ob-rail .ob-plus{min-height:35px}
+}
+#obRoot .ob-state{padding:10px 15px 13px}
+#obRoot .ob-state .ob-title{gap:6px;min-height:31px;position:relative;padding-right:31px}
+#obRoot .ob-state .ob-title b{font-size:clamp(14px,4.3vw,18px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex-shrink:0;max-width:64%}
+#obRoot .ob-state .ob-title span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#obRoot .ob-state .ob-title small{font-size:12px;gap:2px;flex:none}
+#obRoot .ob-state .ob-title .ob-clear{border:0;position:absolute;right:-9px;min-width:42px;min-height:40px;background:none;color:#d2e6e9}
+#obRoot .ob-vitals{display:flex;align-items:center;gap:10px;font-size:13px;margin:3px 0 9px;font-variant-numeric:tabular-nums}
+#obRoot .ob-vitals b{margin-left:auto;font-size:14px}
+#obRoot .ob-vitals meter{flex:1;max-width:160px;height:10px;width:0}
+#obRoot .ob-state .ob-links{margin:8px 0 0}
+#obRoot .ob-sources,#obRoot .ob-quantity{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}
+#obRoot .ob-sources span{font-size:13px;color:var(--fade)}
+#obRoot .ob-sources select{font:inherit;color:#edf8ff;background:#152f40;border:1px solid var(--line);border-radius:9px;min-height:42px;padding:6px;max-width:80%}
+#obRoot .ob-quantity .ob-b{min-width:40px;padding-inline:8px}
+#obRoot .ob-quantity strong{font-size:17px}
+@media(max-height:710px){
+
+ #obRoot .ob-state{padding:7px 12px 8px}
+ #obRoot .ob-state .ob-links{margin-top:5px}
+ #obRoot .ob-vitals{margin:0 0 5px}
+}
+
+/* 地球の資源バーと同じ並び。星固有の産物は名前とともに先頭へ。 */
+#obRoot :is(.ob-stores,.ob-scroll,.ob-provtabs,.ob-dest,.ob-stockhead,.ob-troops,.ob-building,.ob-cargo-amount,.ob-due,.ob-yieldtitle,.ob-spend){display:flex;align-items:center}
+#obRoot .ob-stores{border-top:1px solid #b6ced41e;font-variant-numeric:tabular-nums}
+#obRoot .ob-scroll{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+#obRoot :is(.ob-scroll,.ob-dest)::-webkit-scrollbar{display:none}
+#obRoot :is(.ob-scroll,.ob-stores,.ob-provtabs,.ob-dest) button,
+#obRoot :is(.ob-fix,.ob-hub,.ob-arrow,.ob-yieldline,.ob-fuel,.ob-max){background:none;border:0;border-radius:0}
+#obRoot .ob-stores button{min-height:37px;padding:0 10px;font-size:12.5px;gap:4px;white-space:nowrap;flex:none}
+#obRoot .ob-stores .ob-openstore{gap:1px;padding:0 8px;color:var(--mint);box-shadow:-8px 0 11px #081620;border-left:1px solid var(--line);isolation:isolate}
+#obRoot .ob-scroll button{position:relative}
+#obRoot .ob-scroll button+button:before{content:"";position:absolute;left:0;border-left:1px solid var(--line);height:13px}
+#obRoot .ob-scroll small{font-size:11px;font-weight:550;color:var(--fade)}
+#obRoot .ob-scroll span{color:var(--gold)}
+#obRoot .ob-commodity{display:inline-flex;align-items:center;flex:none}
+#obRoot .is-food{color:#8fe07a}
+#obRoot .is-energy{color:#ffcb67}
+#obRoot .is-iron{color:#b4cfe3}
+#obRoot .is-metal{color:#f0a772}
+#obRoot .is-rare{color:#d7adfa}
+#obRoot .is-ore{color:var(--gold)}
+
+/* 州を選んだときだけ、地球と共通の3タブと施設図鑑を表示 */
+@media(orientation:portrait) and (max-width:899px){
+ #obRoot[data-mode=surface][data-detail=open] #obBelow{max-height:min(56%,440px)}
+}
+#obRoot .ob-state .ob-title{min-height:40px;padding-right:40px}
+#obRoot .ob-state .ob-title .ob-clear{right:-4px;min-width:40px;padding:0;border:1px solid var(--line);border-radius:50%}
+#obRoot .ob-flag{width:27px;aspect-ratio:1.52;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #e7faf636;flex:none}
+#obRoot .ob-vitals{color:var(--mint);gap:8px;font-weight:650;margin:0 0 4px}
+#obRoot .ob-vitals meter{max-width:none}
+#obRoot .ob-fix{color:var(--mint);min-height:38px;padding:0;gap:0;font-size:12.5px;font-weight:550}
+#obRoot .ob-provtabs{background:#102331;border-bottom:1px solid var(--line);margin-bottom:10px}
+#obRoot .ob-provtabs button{flex:1;gap:6px;padding:6px 0;min-height:45px;color:var(--fade);font-size:13px}
+#obRoot :is(.ob-provtabs,.ob-dest) button.ob-on{color:var(--mint);box-shadow:inset 0 -2px var(--mint);background:#82eacf0a}
+#obRoot .ob-facilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#obRoot .ob-fac{display:flex;flex-direction:column;position:relative;padding:2px 2px 7px;gap:2px;border:1px solid #b5d7eb38;background:#132734;border-radius:12px}
+#obRoot .ob-fac strong{font-size:13.5px;font-weight:730}
+#obRoot .ob-fac small{color:var(--fade);font-size:12px;font-weight:500}
+#obRoot .ob-built small{color:var(--mint)}
+#obRoot .ob-fac em{position:absolute;top:6px;left:6px;border-radius:10px;background:#05141de0;padding:2px 6px;font-style:normal;font-size:11px;line-height:1.4}
+#obRoot .ob-model{display:block;flex:none;width:68px;aspect-ratio:1;background-image:url(geo/colony.webp);background-size:300% 200%;background-repeat:no-repeat}
+#obRoot .ob-model-farm{background-position:50% 0}
+#obRoot .ob-model-power{background-position:100% 0}
+#obRoot .ob-model-works{background-position:0 100%}
+#obRoot .ob-model-barracks{background-position:50% 100%}
+#obRoot .ob-model-defense{background-position:100% 100%}
+#obRoot :is(.ob-hub,.ob-arrow,.ob-yieldline,.ob-fuel){width:100%;gap:9px;padding:6px 2px;min-height:47px;border-bottom:1px solid var(--line);text-align:left}
+#obRoot :is(.ob-hub,.ob-arrow,.ob-yieldline,.ob-fuel) span{margin-right:auto}
+#obRoot :is(.ob-arrow,.ob-yieldline,.ob-fuel)>svg{color:var(--mint)}
+#obRoot :is(.ob-arrow,.ob-hub) span small{display:block;color:var(--fade);font-weight:500;font-size:12px}
+#obRoot .ob-hub{margin-top:9px}
+#obRoot .ob-hub .ob-orb{width:36px}
+#obRoot .ob-hub b{display:inline-flex;gap:6px;color:var(--gold)}
+#obRoot .ob-amount,#obRoot .ob-hub b{white-space:nowrap}
+#obRoot .ob-fuel{color:var(--gold);font-size:13px}
+#obRoot .ob-fuel b{color:var(--mint)}
+#obRoot .ob-building,#obRoot .ob-troops{gap:12px;margin-bottom:8px}
+#obRoot .ob-building b{font-size:16px}
+#obRoot :is(.ob-building,.ob-troops) em{font-weight:550;font-style:normal;font-size:13px;color:var(--mint)}
+#obRoot .ob-building p{font-size:12.5px;color:var(--fade);margin-top:3px}
+#obRoot .ob-spend{flex-wrap:wrap;gap:4px 11px;padding-block:9px;color:var(--fade);font-size:12px;border-top:1px solid var(--line)}
+#obRoot .ob-spend small{color:var(--gold)}
+#obRoot .ob-spend span{display:flex;align-items:center;gap:3px}
+#obRoot .ob-short{color:#ffb9a7}
+#obRoot .ob-secondary{width:100%;margin-bottom:8px}
+#obRoot .ob-arrow+.ob-main{margin-top:7px}
+#obRoot .ob-yieldtitle{justify-content:space-between;font-size:13px;margin:4px 0}
+#obRoot .ob-yieldline{font-size:13px;gap:6px;padding-block:4px}
+#obRoot .ob-yieldline span{white-space:nowrap}
+#obRoot .ob-yieldline b{font-size:12px;color:var(--mint);text-align:right}
+#obRoot .ob-yieldline .ob-model{width:40px}
+#obRoot .ob-troops strong{display:block;font-size:19px}
+#obRoot .ob-troops b{margin-left:auto;font-size:13px}
+
+/* 倉庫・輸送。横スクロール不要の比較表で、出発前に両方の残高を確認できる。 */
+#obRoot:is([data-book=store],[data-book=freight])>:is(#obTop,#obBody,#obDock){display:none!important}
+#obLedger{flex:1;width:100%;max-width:540px;margin:0 auto;min-height:0;overflow:auto;overscroll-behavior:contain;color:var(--paper);background:#0b1924;padding-bottom:calc(18px + var(--safe-b,0px));font-variant-numeric:tabular-nums;scrollbar-width:thin}
+#obLedger .ob-topline{position:sticky;z-index:2;top:0;background:#0b1924;border-bottom:1px solid var(--line);padding-top:var(--safe-t,0px);height:calc(54px + var(--safe-t,0px))}
+#obRoot .ob-inventory{padding:0 clamp(14px,4vw,21px)}
+#obRoot .ob-stockhead{gap:16px;padding:20px 2px}
+#obRoot .ob-stockhead .ob-orb{width:52px}
+#obRoot .ob-stockhead h2{font-size:22px}
+#obLedger :is(.ob-columns,.ob-stockrow){display:grid;width:100%;grid-template-columns:minmax(0,1fr) 25% 24%;align-items:center;text-align:right;gap:0;padding:0 9px}
+#obLedger .ob-columns{color:var(--fade);font-size:12px;height:35px;background:#122837}
+#obLedger .ob-stockrow{min-height:49px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:620}
+#obLedger :is(.ob-columns,.ob-stockrow)>span{display:flex;align-items:center;gap:9px;text-align:left}
+#obLedger .ob-stockrow :is(b,strong){font-size:15px}
+#obLedger .ob-stockrow strong{color:var(--mint)}
+#obLedger .ob-unique span{color:var(--gold)}
+#obLedger .ob-chosen{background:#16433f96;box-shadow:inset 3px 0 var(--mint);color:var(--mint)}
+#obRoot .ob-due{justify-content:flex-end;gap:6px;color:var(--fade);font-size:12px;padding:12px 0 16px}
+#obLedger .ob-purpose{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+#obLedger .ob-purpose .ob-hint{margin-bottom:0}
+#obLedger .ob-ledger-body>.ob-hint{padding-inline:16px;color:var(--gold)}
+#obLedger .ob-hauler{padding:16px 18px;background:linear-gradient(90deg,#051521 3%,#061621da 39%,#0b182300 91%),url(geo/expedition.webp) 50% 66% / cover}
+#obLedger .ob-hauler small{color:var(--mint)}
+#obLedger .ob-hauler h2{font-size:21px;text-shadow:0 1px 4px #030810}
+#obLedger .ob-hauler span{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:12px;text-shadow:0 1px 3px #030810}
+#obLedger .ob-dest{overflow-x:auto;scrollbar-width:none;margin:3px 0 9px;border-bottom:1px solid var(--line)}
+#obLedger .ob-dest button{flex:auto;font-size:13px;padding:4px 7px;white-space:nowrap}
+#obLedger .ob-dest .ob-orb{width:18px}
+#obLedger .ob-cargo-amount{gap:8px;margin-top:11px;font-weight:670}
+#obLedger .ob-cargo-amount span{margin-right:auto}
+#obLedger .ob-cargo-amount b{min-width:32px;text-align:center;font-size:19px}
+#obLedger .ob-adjust{border-radius:50%;font-size:20px;width:44px;padding:0}
+#obLedger .ob-max{color:var(--mint);padding:7px}
+#obSlider{display:block;width:100%;margin:0;height:38px;accent-color:var(--mint);cursor:pointer;touch-action:pan-y}
+#obLedger .ob-after{font-size:12px;color:var(--fade);display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 15px}
+#obLedger .ob-after b{color:var(--paper);font-size:14px}
+@media(max-width:355px),(max-height:705px){
+ #obRoot .ob-fac .ob-model{width:55px}
+ #obRoot .ob-provtabs button{min-height:40px}
+ #obRoot .ob-glance .ob-amount{font-size:12px;gap:2px;padding:0}
+ #obRoot .ob-state .ob-title span{font-size:12px}
+ #obRoot .ob-state .ob-title:has(.ob-back) .ob-flag{display:none}
+ #obLedger .ob-stockrow{min-height:44px;font-size:13px}
+ #obLedger .ob-hauler{padding-block:8px}
+ #obLedger .ob-hauler h2{font-size:18px}
+ #obLedger .ob-after{gap:3px;font-size:11px}
+ #obLedger .ob-dest button{min-height:41px;padding:3px 5px}
+ #obLedger .ob-dest .ob-orb{width:15px}
+ #obLedger .ob-cargo-amount{margin-top:4px}
+ #obLedger .ob-due{font-size:11px}
+}

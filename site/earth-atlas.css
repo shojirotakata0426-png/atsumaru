@@ -1,0 +1,970 @@
+/* 地球戦争 | 地図を中心にした操作画面。ほかの星の UI に影響させない。 */
+#eaUI {
+  --ea-deep: #0b1a26;
+  --ea-surface: #122735;
+  --ea-raised: #1c3543;
+  --ea-line: #aecedd2e;
+  --ea-rule: #aecedd1c;
+  --ea-fg: #f4f1e6;
+  --ea-sub: #b6cbd3;
+  --ea-mint: #74dfc7;
+  --ea-gold: #f4c476;
+  --ea-red: #ff9989;
+  --ea-glass: rgb(9 27 39 / 94%);
+  --ea-depth: 0 3px 10px #030c1552, inset 0 1px #f5fbff0a;
+  --ea-start: max(10px, env(safe-area-inset-left));
+  --ea-end: max(10px, env(safe-area-inset-right));
+  --ea-top: calc(134px + var(--safe-t, 0px));
+  --ea-timers: 118px;
+  --ea-rail: 342px;
+  --ea-timer-space: clamp(64px, calc(100% - var(--ea-top) - var(--nav) - var(--ea-rail)), 28vh);
+  --nav: calc(64px + var(--safe-b, 0px));
+  --acc: var(--ea-mint);
+  --blue: #88c9ef;
+  color-scheme: dark;
+  color: var(--ea-fg);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+#eaUI button { touch-action: manipulation }
+#eaUI :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ea-gold);
+  outline-offset: -2px;
+}
+#eaUI :is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+#eaUI :is(input, select) { accent-color: var(--ea-mint) }
+#eaUI input[type="range"] { min-width: 0; height: 30px; margin: 0; cursor: pointer }
+#eaUI :is(.ea-b, .ea-x) {
+  background: var(--ea-raised);
+  border: 1px solid #9ec6d63d;
+  color: var(--ea-fg);
+  font-weight: 700;
+  line-height: 1.3;
+  border-radius: 10px;
+  box-shadow: inset 0 1px #f5fbff08;
+  max-width: 100%;
+}
+#eaUI .ea-b { height: auto; min-height: 41px; padding-block: 6px }
+#eaUI .ea-b.big { margin: 0; min-height: 48px; font-size: 15px; border-radius: 12px }
+#eaUI .ea-b.sm { min-height: 36px }
+#eaUI .ea-b.pri {
+  background: var(--ea-mint);
+  color: #062b2b;
+  border-color: #95ead6;
+  box-shadow: inset 0 1px #fff4, inset 0 -2px #12594825;
+}
+#eaUI .ea-b.ok {
+  color: #98f0d5;
+  background: #15403f;
+  border-color: #4ea3938a;
+}
+#eaUI .ea-b.gold { color: #382100; background: var(--ea-gold); border-color: #ffd998 }
+#eaUI .ea-b.warn { color: #fff6ee; background: #aa4037; border-color: #ef8a7e80 }
+#eaUI .ea-b.nk-hot:not(:disabled) { background: #aa4037 !important }
+#eaUI .ea-b.nk-hot:not(.ea-busy)::after { content: none }
+#eaUI .ea-b:disabled {
+  opacity: 1;
+  color: #91a6af;
+  background: #182c39;
+  border-color: var(--ea-rule);
+  box-shadow: none;
+  filter: none;
+}
+#eaUI .ea-b.shine:not(.ea-busy)::after { content: none }
+#eaUI button:not(:disabled):active { filter: brightness(1.15) }
+#eaUI .ea-b:active { transform: scale(.98) }
+#eaUI :is(.ea-in, .au-in) {
+  background: #081923;
+  border-color: #7399a866;
+  color: var(--ea-fg);
+  font-size: 16px;
+  border-radius: 10px;
+  min-width: 0;
+  min-height: 44px;
+  box-shadow: inset 0 2px 5px #0002;
+}
+#eaUI :is(.ea-in, .au-in)::placeholder { color: #94aeb9; opacity: 1 }
+#eaUI :is(.ea-in, .au-in):focus { border-color: var(--ea-mint); outline: none; box-shadow: 0 0 0 2px #74dfc71f }
+
+/* 上部の国名と資源。地図の色にかかわらず数字を読めるようにする。 */
+#eaTop {
+  padding: calc(6px + var(--safe-t, 0px)) var(--ea-end) 6px var(--ea-start);
+  background: var(--ea-deep);
+  gap: 10px;
+  border-bottom: 1px solid var(--ea-rule);
+}
+#eaUI #eaBack {
+  border-radius: 50%;
+  background: var(--ea-surface);
+  border-color: var(--ea-line);
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+#eaBack svg { width: 21px; height: 21px }
+#eaNat {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  height: 45px;
+  gap: 10px;
+}
+#eaNat > div { min-width: 0 }
+#eaNat b { font-size: 15px; line-height: 1.4; letter-spacing: .025em }
+#eaNat small { color: var(--ea-sub); opacity: 1; font-size: 11px; line-height: 1.45 }
+#eaUI .ea-flag { box-shadow: 0 0 0 1px #f1fcff30, 0 2px 5px #020e1966 }
+#eaNat .ea-flag { width: 36px; height: 24px }
+#eaPw {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--ea-line);
+  border-radius: 0;
+  height: 34px;
+  padding: 0 3px 0 12px;
+}
+#eaPw small { color: var(--ea-sub); font-size: 10px; opacity: 1; line-height: 1.35 }
+#eaPw b { line-height: 1.25; font-size: 17px; color: var(--ea-gold); letter-spacing: .02em }
+#eaRes {
+  top: calc(58px + var(--safe-t, 0px));
+  gap: 0;
+  box-shadow: 0 3px 12px #01091233;
+  background: var(--ea-glass);
+  padding: 0 var(--ea-end) 0 var(--ea-start);
+  overscroll-behavior-inline: contain;
+}
+#eaRes .ea-rc {
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 0 10px;
+  height: 32px;
+  position: relative;
+  font-size: 12px;
+  color: var(--ea-fg);
+  font-weight: 700;
+  gap: 5px;
+}
+#eaRes .ea-rc:first-child { padding-left: 1px }
+#eaRes .ea-rc + .ea-rc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 12px;
+  width: 1px;
+  background: var(--ea-line);
+}
+#eaRes:not(:empty)::after {
+  content: "";
+  flex: none;
+  position: sticky;
+  right: calc(-1 * var(--ea-end));
+  width: 24px;
+  align-self: stretch;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ea-deep));
+}
+#eaRes .ea-rc.low { color: var(--ea-red); background: #ab342b25 }
+#eaRes .ea-rc em { color: var(--ea-sub); opacity: 1; font-size: 10.5px; font-weight: 500 }
+#eaTicker { color: var(--ea-fg) }
+#eaTicker div { color: var(--ea-fg); text-shadow: 0 1px 3px #000, 0 0 5px #04101b }
+#eaTicker b { color: var(--ea-gold) }
+
+/* 地図の道具は独立した縦一列にまとめる。 */
+#eaSide {
+  top: var(--ea-top);
+  right: var(--ea-end);
+  background: var(--ea-glass);
+  border-radius: 14px;
+  border: 1px solid var(--ea-line);
+  padding: 3px;
+  box-shadow: var(--ea-depth);
+  gap: 0;
+  max-height: calc(100% - var(--ea-top) - var(--nav) - 14px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#eaSide::-webkit-scrollbar { display: none }
+#eaUI:has(#eaTim:not(:empty)) #eaSide { max-height: calc(100% - var(--ea-top) - var(--nav) - 86px) }
+#eaUI #eaSide .ea-b {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 9px;
+  width: 42px;
+  min-height: 46px;
+  flex-direction: column;
+  padding: 3px 0;
+  gap: 2px;
+  color: #edf3f3;
+}
+#eaSide .ea-i { width: 19px; height: 19px }
+#eaSide .ea-b:not(.ea-busy)::after {
+  color: var(--ea-sub);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#eaView::after { content: "地図" }
+#eaUI.map #eaView::after { content: "地球" }
+#eaLayer::after { content: "切替" }
+#eaHome::after { content: "自国" }
+#eaMkt::after { content: "市場" }
+#eaBell::after { content: "決断" }
+#eaChat::after { content: "会話" }
+#eaUI #eaSide #eaMkt { border-top: 1px solid var(--ea-line); border-radius: 0 }
+#eaUI #eaSide #eaHelp { min-height: 38px; color: var(--ea-gold) !important }
+#eaUI #eaSide .ea-b.on { background: #154440; color: var(--ea-mint) }
+#eaUI #eaSide .ea-b.on::after { color: inherit }
+#eaUI #eaSide .ea-b.ring { color: var(--ea-gold) }
+#eaUI #eaSide .ea-b.ring::before { content: none }
+#eaUI .ea-badge {
+  top: 1px;
+  right: 0;
+  border-radius: 10px;
+  background: #b43532;
+  box-shadow: 0 0 0 2px var(--ea-deep);
+  font-size: 10px;
+  min-width: 16px;
+  height: 16px;
+}
+#eaUI :is(#eaHint, #eaLegend, #eaPickHint) {
+  background: var(--ea-glass);
+  color: var(--ea-fg);
+  box-shadow: var(--ea-depth);
+  border-radius: 12px;
+  top: var(--ea-top);
+  left: var(--ea-start);
+  right: auto;
+  max-width: min(calc(100% - var(--ea-start) - var(--ea-end) - 60px), 352px);
+}
+#eaUI #eaHint {
+  border: 1px solid #e7b86773;
+  padding: 9px 11px;
+  text-align: left;
+  white-space: normal;
+  transform: none;
+  line-height: 1.55;
+  pointer-events: none;
+  animation: none;
+}
+#eaUI #eaLegend { gap: 5px; line-height: 1.5; font-size: 12px; border-color: var(--ea-line); pointer-events: none }
+#eaUI:has(#eaHint[style*="block"]) #eaLegend { top: calc(var(--ea-top) + 84px) }
+#eaUI #eaPickHint { flex-wrap: wrap }
+#eaUI.pan :is(#eaMis, #eaTim, #eaLegend, #eaSide) { visibility: hidden }
+#eaUI.pan:has(#eaPanel.tall) #eaHint { visibility: hidden }
+
+/* 画面下の操作と進行状況 */
+#eaNav {
+  background: var(--ea-deep);
+  border-top: 1px solid var(--ea-line);
+  padding-inline: var(--ea-start) var(--ea-end);
+  box-shadow: 0 -5px 18px #030c1528;
+}
+#eaNav button {
+  color: var(--ea-sub);
+  font-size: 11.5px;
+  font-weight: 700;
+  gap: 4px;
+  padding: 0;
+  transition: color .15s;
+}
+#eaNav button:not(.cmd) { padding: 0; justify-content: center }
+#eaNav button:not(.cmd) > svg { width: 22px; height: 22px; stroke-width: 1.7 }
+#eaNav button.on { color: var(--ea-mint); background: #67d8c30c }
+#eaNav button.on::before { height: 2px; left: 23%; right: 23%; background: currentColor }
+#eaNav button.cmd { width: auto; flex: 1; gap: 1px; color: var(--ea-mint) }
+#eaNav button.cmd span {
+  width: 43px;
+  height: 32px;
+  margin-top: -6px;
+  border-radius: 11px;
+  color: #062b2b;
+  background: var(--ea-mint);
+  box-shadow: inset 0 1px #fff4, inset 0 -2px #12594825;
+}
+#eaNav button.cmd::after { content: "命令" }
+#eaNav button.cmd span svg { width: 21px; height: 21px }
+#eaNav button.dot::after { background: var(--ea-red); box-shadow: 0 0 0 2px var(--ea-deep) }
+#eaMis {
+  left: var(--ea-start);
+  width: min(284px, calc(100% - var(--ea-start) - var(--ea-end) - var(--ea-timers) - 8px));
+}
+#eaUI .ea-mis {
+  padding: 8px;
+  background: var(--ea-glass);
+  box-shadow: var(--ea-depth);
+  border: 1px solid #74dfc74d;
+  border-radius: 13px;
+}
+#eaUI .ea-mis :is(.ea-advim, .ea-adv-fb) { background: #253e4a; border-radius: 8px; width: 42px; height: 50px; object-position: 50% 5% }
+#eaUI .ea-mis .t small { color: var(--ea-mint); font-size: 11px; font-weight: 700 }
+#eaUI .ea-mis .t b { font-size: 13px; line-height: 1.45; margin: 2px 0 6px }
+#eaUI .ea-mis.done { border-color: #e3b061a6 }
+#eaUI .ea-mis.done .t small { color: var(--ea-gold) }
+#eaUI .ea-bar { height: 5px; border-radius: 4px; background: #a0cad426 }
+#eaUI .ea-bar u { background: var(--ea-mint); border-radius: inherit }
+#eaUI .ea-bar.gold u { background: var(--ea-gold) }
+#eaUI .ea-bar.red u { background: var(--ea-red) }
+#eaTim {
+  right: var(--ea-end);
+  width: var(--ea-timers);
+  gap: 4px;
+  max-height: var(--ea-timer-space);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#eaUI .ea-tm {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 6px 7px;
+  border-radius: 10px;
+  background: var(--ea-glass);
+  border: 1px solid var(--ea-line);
+  box-shadow: inset 0 1px #f5fbff0a;
+}
+#eaUI .ea-tm .ea-i { color: var(--ea-mint) }
+#eaUI .ea-tm :is(b, small) { line-height: 1.4; font-size: 11px }
+#eaUI .ea-tm b { max-width: 80px }
+#eaUI .ea-tm small { color: var(--ea-sub) }
+#eaUI .ea-tm i.pg { background: var(--ea-mint) }
+#eaUI .ea-tm.idle { border-style: dashed; border-color: #95bfcb73 }
+#eaUI .ea-tm.free { border-color: #ebbb6e85; background: #342c1c }
+#eaUI .ea-tm.free :is(.ea-i, small) { color: var(--ea-gold) }
+#eaUI .ea-tm.free i.pg { background: var(--ea-gold) }
+#eaCM {
+  left: var(--ea-start);
+  right: auto;
+  width: min(270px, calc(100% - var(--ea-start) - var(--ea-end) - 62px));
+  padding: 3px 5px 6px;
+  background: rgb(8 24 36 / 82%);
+  border-radius: 11px;
+  border: 1px solid var(--ea-rule);
+}
+#eaCM .cm-tabs { justify-content: flex-start; gap: 0 }
+#eaCM .cm-tabs button {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ea-sub);
+  padding: 6px 9px;
+  min-height: 30px;
+  text-shadow: none;
+}
+#eaCM .cm-tabs button.on { color: var(--ea-mint); background: #74dfc719; border-radius: 7px }
+#eaCM .cm-tabs button:last-child { margin-left: auto; font-size: 13px }
+#eaCM .cm-log { margin: 0 5px; max-height: 11vh; mask-image: none; -webkit-mask-image: none }
+#eaCM .cm-e { opacity: 1; color: var(--ea-sub); text-shadow: none }
+#eaCM .cm-m { text-shadow: 0 1px 2px #030c15; line-height: 1.6 }
+
+/* 国政・軍事・外交・世界で共通のボトムシート。 */
+#eaPanel {
+  --ea-pad: clamp(12px, 3.8vw, 18px);
+  margin-inline: auto;
+  width: min(100%, 640px);
+  padding: 6px var(--ea-pad) 16px;
+  max-height: min(66vh, calc(100% - var(--nav) - var(--safe-t, 0px) - 94px));
+  scroll-padding-block: 74px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: #4d6a77 transparent;
+  background: var(--ea-deep);
+  border: 1px solid #a5cddb36;
+  border-bottom: 0;
+  border-radius: 21px 21px 0 0;
+  box-shadow: 0 -10px 40px #0109125c;
+  transform: translateY(calc(100% + var(--nav)));
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .24s cubic-bezier(.22,.85,.32,1), visibility 0s .24s;
+}
+#eaPanel.tall { max-height: calc(100% - var(--nav) - var(--safe-t, 0px) - 90px) }
+#eaPanel.on { transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s }
+#eaPanel::before { margin: 2px auto; width: 34px; height: 3px; background: #72909b80 }
+/* 一覧が長くても、開くアニメーションはパネルだけにする。 */
+#eaUI #eaPanel.fresh :is(.ea-list, .ea-fgrid, .ea-capgrid, .ea-grid) > * { animation: none }
+#eaPanel .ea-ph {
+  padding: 8px 0 12px;
+  margin: 0 0 10px;
+  background: var(--ea-deep);
+  border-bottom: 1px solid var(--ea-rule);
+}
+#eaPanel > .ea-ph:first-child {
+  position: sticky;
+  top: -6px;
+  z-index: 3;
+}
+#eaPanel .ea-ph h3 { font-size: 18px; line-height: 1.4; letter-spacing: .025em; overflow-wrap: anywhere }
+#eaPanel .ea-ph h3 small { line-height: 1.5; letter-spacing: 0; font-weight: 500; color: var(--ea-sub); opacity: 1 }
+#eaPanel .ea-ph :is([data-x], .ea-x) {
+  display: inline-flex;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  background: var(--ea-surface);
+  font-size: 19px;
+  border: 1px solid var(--ea-line);
+  border-radius: 50%;
+}
+#eaUI .ea-ui {
+  width: 34px;
+  height: 34px;
+  color: var(--ea-mint);
+  background: #79b9c617;
+  border-radius: 9px;
+}
+#eaPanel .ea-ph > .ea-ui { width: 40px; height: 40px; border-radius: 12px }
+#eaPanel .ea-ph > .ea-ui svg { width: 22px; height: 22px }
+#eaPanel .ea-ph > .ea-dot { width: 22px; height: 22px; border-radius: 7px }
+#eaPanel .ea-ph :is(.ea-advim, .ea-adv-fb) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 5%;
+  background: var(--ea-raised);
+  display: block;
+}
+#eaPanel .ea-tabs {
+  margin: -4px 0 14px;
+  gap: 1px;
+  padding: 0;
+  background: #0f202e;
+  border-bottom: 1px solid var(--ea-line);
+  overscroll-behavior-inline: contain;
+}
+#eaPanel .ea-tabs button {
+  min-width: 42px;
+  min-height: 50px;
+  font-size: 12px;
+  gap: 4px;
+  font-weight: 700;
+  letter-spacing: 0;
+  background: none;
+  color: var(--ea-sub);
+  border-radius: 8px 8px 0 0;
+  padding: 5px 3px 8px;
+}
+#eaPanel .ea-tabs button .ea-i { width: 17px; height: 17px }
+#eaPanel .ea-tabs button.on {
+  box-shadow: inset 0 -2px currentColor;
+  background: #74dfc710;
+  color: var(--ea-mint);
+}
+#eaPanel .ea-tabs > .ea-chip { margin-block: auto; flex: none }
+#eaUI .ea-sec {
+  font-size: 13px;
+  color: var(--ea-fg);
+  letter-spacing: .025em;
+  line-height: 1.5;
+  opacity: 1;
+  font-weight: 700;
+  margin: 17px 0 8px;
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+#eaUI .ea-sec small { color: var(--ea-sub); font-weight: 500; font-size: 11.5px; opacity: 1 }
+#eaUI .ea-sec > .ea-i { color: var(--ea-mint); width: 16px; height: 16px }
+#eaPanel > p { line-height: 1.65; overflow-wrap: anywhere }
+#eaPanel .ea-grid, #eaPanel .ea-hm-top {
+  gap: 1px;
+  background: var(--ea-rule);
+  border: 1px solid var(--ea-rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+#eaPanel .ea-grid > div, #eaPanel .ea-hm-top > div {
+  background: var(--ea-surface);
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  padding: 9px 11px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#eaPanel :is(.ea-grid, .ea-hm-top) small { color: var(--ea-sub); font-size: 11.5px; opacity: 1; font-weight: 500 }
+#eaPanel .ea-grid b { font-size: clamp(14px, 3.9vw, 16px); font-weight: 700 }
+#eaPanel .ea-grid.g3 > div { padding: 8px }
+#eaPanel .ea-grid.g3 b { font-size: 13.5px }
+#eaPanel .ea-hm-top .ea-b { border-radius: 0 }
+#eaPanel .mpb-row .ea-b { min-height: 46px }
+#eaPanel .mpb-note { color: var(--ea-sub); opacity: 1; font-size: 11.5px }
+#eaUI .ea-list { gap: 7px }
+#eaUI :is(.ea-li, .ea-gc, .ea-skc, .ea-sel button, .ea-och button, .ea-ch, .ea-resp, .au-ck, .au-md, .cv-c) {
+  background: var(--ea-surface);
+  color: var(--ea-fg);
+  border: 1px solid var(--ea-line);
+  border-radius: 12px;
+  min-width: 0;
+}
+#eaUI .ea-li { gap: 10px; padding: 10px }
+#eaUI .ea-li.sm { gap: 8px; padding: 8px 9px }
+#eaUI .ea-li .t b { font-size: 14px; font-weight: 700; line-height: 1.45 }
+#eaUI :is(.ea-li .t, .ea-sel button, .ea-gc, .ea-resp, .au-ck, .au-md, .cv-c) > small {
+  display: block;
+  font-size: 12px;
+  color: var(--ea-sub);
+  line-height: 1.55;
+  opacity: 1;
+  font-weight: 500;
+}
+#eaUI .ea-li > .ea-i:last-child { color: var(--ea-mint) }
+#eaUI .ea-li.unread { border-color: #b693556e; background: #372d1d }
+#eaUI .ea-li.me { border-color: var(--ea-gold) }
+#eaUI .ea-li.mine { border-color: #ec857970 }
+#eaUI .ea-chips { gap: 6px }
+#eaUI .ea-chip {
+  background: #152d3a;
+  color: #deebed;
+  border: 1px solid var(--ea-line);
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  border-radius: 8px;
+}
+#eaUI button.ea-chip { min-height: 35px }
+#eaUI .ea-chip.good { color: #9ee4cd; background: #163b39; border-color: #67b7a861 }
+#eaUI .ea-chip.bad { color: #ffb3a8; background: #412127; border-color: #e28d8161 }
+#eaUI .ea-chip.gold { color: #f8d394; background: #3c311e; border-color: #d7ad6861 }
+#eaUI :is(.ea-chip, .ea-sel button, .ea-och button, .ea-lvc button).on, #eaUI :is(.au-md, .au-ck):has(input:checked) {
+  background: #173e3e;
+  color: var(--ea-mint);
+  border-color: #74dfc7bf;
+  box-shadow: inset 0 0 0 1px #74dfc735;
+}
+#eaUI .ea-sel button.on small { color: #d3eae4 }
+#eaUI .ea-sel button b { margin-bottom: 3px; font-size: 14px }
+#eaUI .ea-sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 320px }
+#eaUI .ea-sw button { width: 36px; height: 36px; border-radius: 11px; margin-inline: auto; border-width: 1px }
+#eaUI :is(.ea-sw button, .ea-colb).on { border-color: #071a22; box-shadow: 0 0 0 2px var(--ea-fg), 0 0 0 4px #74dfc74d }
+#eaPanel > div:has(> #eaFlagPv) {
+  padding: 13px;
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#eaFlagPv { flex: none }
+#eaUI .ea-stepper button { border-radius: 9px; background: var(--ea-raised); border: 1px solid var(--ea-line) }
+#eaUI .ea-lvc { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px }
+#eaUI .ea-lvc button { min-height: 40px }
+#eaPanel .ea-sendbar {
+  margin-inline: calc(-1 * var(--ea-pad));
+  padding: 12px var(--ea-pad);
+  background: var(--ea-deep);
+  border-top: 1px solid var(--ea-line);
+  z-index: 2;
+}
+#eaPanel .ea-gc .ea-i { color: var(--ea-gold) }
+#eaPanel .ea-news { font-size: 13px; line-height: 1.6; padding: 11px 2px; box-shadow: inset 0 -1px var(--ea-rule) }
+#eaPanel .ea-news time { font-size: 11px; color: var(--ea-sub); opacity: 1; width: 36px; line-height: 1.8 }
+#eaPanel .ea-news .k { background: #193746; color: var(--ea-mint) }
+#eaPanel .ea-news .k .ea-i { width: 15px; height: 15px }
+#eaPanel .ea-news > span:last-child { min-width: 0; overflow-wrap: anywhere }
+
+/* 地域の施設・資源と市場。一覧の価格を省略しない。 */
+#eaPanel .ea-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#eaPanel .ea-fc {
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-line);
+  border-radius: 13px;
+  min-width: 0;
+}
+#eaPanel div.ea-fc { align-items: stretch; padding: 10px; gap: 10px }
+#eaPanel .ea-fc.none { opacity: 1; background: #0c1e2a; border-style: dashed }
+#eaPanel .ea-fc.none .ea-fim { opacity: .6 }
+#eaPanel .ea-fc.busy { border-color: #74dfc76b }
+#eaPanel .ea-fc.hl { border-color: var(--ea-gold); box-shadow: inset 0 0 0 1px #f4c47673 }
+#eaPanel .ea-fch { text-align: left }
+#eaPanel .ea-fch .ea-fim { object-fit: contain; height: 44px; width: 44px; border-radius: 0 }
+#eaPanel .ea-fch b { font-size: 13px; line-height: 1.4; margin: 0 }
+#eaPanel .ea-fch small { color: var(--ea-sub); opacity: 1; font-size: 11px }
+#eaPanel .ea-fcb { margin-top: auto; gap: 6px }
+#eaPanel .ea-fcb .ea-b { padding: 6px 4px; min-height: 38px; font-size: 12px }
+#eaPanel .ea-fi { border-radius: 10px; background: var(--ea-raised); color: var(--ea-mint); flex: none }
+#eaPanel .ea-fi.f-gov { color: var(--ea-gold) }
+#eaPanel .ea-fi:is(.f-camp, .f-arms, .f-tank, .f-airb, .f-yard) { color: var(--ea-red) }
+#eaPanel .ea-li.mk-row { grid-template-columns: 34px minmax(0,1fr) 56px; gap: 9px }
+#eaPanel .mk-row .t b { white-space: normal; text-overflow: clip }
+#eaPanel .mk-row .t b span { display: inline-block; color: var(--ea-gold); opacity: 1 !important; margin-left: 5px }
+#eaPanel .mk-bt { width: auto; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px }
+#eaPanel .mk-bt .ea-b { min-width: 0; padding: 0 2px; min-height: 38px; font-size: 12px }
+#eaPanel .ea-resp-n b, #eaUI .hq-msg { color: var(--ea-mint) }
+#eaPanel .ea-skc.on, #eaPanel .ea-abuff.on { background: #423620; border-color: #edc783aa; box-shadow: none }
+#eaPanel .ea-skg { grid-template-columns: repeat(auto-fill, minmax(min(130px,100%), 1fr)) }
+#eaPanel :is(.ea-skc, .ea-wc) { animation-delay: 0s }
+#eaPanel .ea-wc {
+  color: var(--ea-fg);
+  background: var(--ea-surface);
+  border-color: var(--ea-line);
+  min-width: 0;
+}
+#eaPanel .ea-wc.on { background: #153936; border-color: var(--ea-mint) }
+
+/* 軍・連合・戦報 */
+#eaUI :is(.hq, .ea-capg, .ea-alv, .ea-boss, .ea-rally, .ea-lootsum, .ea-alli:not(.on)) {
+  background: var(--ea-surface);
+  border: 1px solid var(--ea-line);
+  border-radius: 13px;
+}
+#eaUI :is(.hq.on, .ea-capg, .ea-rally, .ea-lootsum) { border-color: #d8a6516e }
+#eaUI .ea-boss { border-color: #d7675680 }
+#eaUI .ea-boss-ic { box-shadow: 0 0 0 1px var(--ea-gold); animation: none }
+#eaUI .ea-boss-hp u { background: #dd7659 }
+#eaUI .ea-opbar u { background: var(--ea-mint) }
+#eaUI .hq-sw.on, #eaUI .ea-alv-bar u { background: var(--ea-mint) }
+#eaUI .hq-sw.on i { background: var(--ea-deep) }
+#eaUI .hq-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+#eaUI .hq-r { grid-template-columns: 38px minmax(0,1fr) 40px 54px }
+#eaUI .ea-alv-l b { color: var(--ea-mint) }
+#eaUI .ea-alog div { background: var(--ea-surface); border-radius: 7px; padding-block: 7px }
+#eaUI .ea-abuff { background: var(--ea-surface); min-width: 0 }
+#eaUI .ea-abuff small { font-size: 11px }
+#eaUI .ea-capc { min-width: 0; background: var(--ea-surface) }
+#eaUI .ea-cc.r-UR { animation: none; box-shadow: none }
+#eaUI .ea-cc.r-SSR { box-shadow: none }
+#eaUI .ea-cc.r-SSR::after { content: none }
+#eaUI .ea-gacha { max-height: 100%; overflow: auto; overscroll-behavior: contain }
+#eaUI .ea-gacha .ea-gacha-l, #eaUI .ea-gacha .ea-beams { display: none }
+#eaUI .ea-gacha-g.ten { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 12px 6px }
+#eaUI .ea-gcard .in { overflow-wrap: anywhere; line-height: 1.4; text-shadow: 0 1px 3px #04121f }
+#eaUI .ea-gcard .in > b { font-size: 11.5px }
+#eaUI .ea-gcard small { font-size: 10.5px }
+#eaUI .ea-rp:not(.bgimg) { background: var(--ea-deep) }
+#eaUI .ea-rp { padding: calc(var(--safe-t, 0px) + 10px) var(--ea-end) calc(var(--safe-b, 0px) + 6px) var(--ea-start) }
+#eaUI .rp-top {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 1px 8px;
+  line-height: 1.35;
+}
+#eaUI .rp-top small { position: static; color: var(--ea-sub); font-size: 11px; opacity: 1 }
+#eaUI .rp-top h4 { grid-row: 2; overflow-wrap: anywhere }
+#eaUI .rp-top .ea-b { grid-column: 2; grid-row: 1 / 3 }
+#eaUI .rp-field { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+#eaUI .rp-side { background: var(--ea-glass); border-radius: 12px }
+#eaUI .rp-side.att { border-color: #74dfc761 }
+#eaUI .rp-side.def { border-color: #ff998969 }
+#eaUI .rp-side.att .rp-bar u { background: #247f74 }
+#eaUI .rp-side.def .rp-bar u { background: #b94445 }
+#eaUI .rp-turn b, #eaUI .rp-vs { color: var(--ea-gold); text-shadow: 0 2px 6px #020f19 }
+#eaUI .rp-vs { font-size: 15px; line-height: 1; top: 12px }
+#eaUI .rp-nm { overflow-wrap: anywhere }
+#eaUI .rp-log { overflow-y: auto }
+#eaUI .rp-ev.att { background: #74dfc719; border-color: var(--ea-mint) }
+#eaUI .rp-ev.def { background: #ff998918; border-color: var(--ea-red) }
+#eaUI .rp-res .win { margin: 0; font: inherit; background: var(--ea-gold); color: #311c04 }
+#eaUI .rp-res .lose { background: #304454; color: #f4f1e6 }
+#eaUI .rp-res > div { max-height: 40vh; overflow: auto; padding: 14px 18px; border-radius: 13px }
+#eaUI .rp-res b { font-size: clamp(20px, 4vh, 28px) }
+
+/* チャット・命令 */
+#eaPanel .ea-chatbox {
+  height: clamp(110px, calc(100vh - var(--safe-t, 0px) - var(--nav) - 365px), 420px);
+  height: clamp(110px, calc(100dvh - var(--safe-t, 0px) - var(--nav) - 365px), 420px);
+  background: #091722;
+  border: 1px solid var(--ea-rule);
+  padding: 12px 3px;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+#eaPanel .ea-chatin { position: sticky; bottom: -16px; padding-block: 6px; background: var(--ea-deep) }
+#eaPanel .ea-chmini { min-height: 32px; font-size: 12px; opacity: 1; color: var(--ea-sub) }
+#eaPanel .ea-chmini input { width: 18px; height: 18px; margin: 0 }
+#eaPanel .ea-cmdlog { gap: 9px; overscroll-behavior: contain; scrollbar-width: thin }
+#eaPanel :is(.ea-cm-b, .ea-cmdlog .a div, .ea-cmdlog .q) {
+  background: var(--ea-raised);
+  padding: 9px 11px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#eaPanel :is(.ea-cm.me .ea-cm-b, .ea-cmdlog .q) { background: #16524e; color: #e8fcf5 }
+#eaPanel .ea-cm-b small { color: var(--ea-mint); font-size: 11.5px; font-weight: 700; opacity: 1 }
+#eaPanel .ea-cm-b time { font-size: 10.5px; color: #c4d6da; opacity: .9 }
+#eaPanel :is(.ea-cm-empty, .ea-chat-top small) { opacity: 1; color: var(--ea-sub); line-height: 1.6 }
+#eaPanel .ea-cmdlog .a :is(.ea-advim, .ea-adv-fb) {
+  width: 36px;
+  height: 42px;
+  object-position: 50% 5%;
+  background: var(--ea-raised);
+}
+#eaPanel .ea-sugg { flex-wrap: wrap; gap: 6px }
+#eaPanel .ea-sugg .ea-chip { padding-inline: 8px; font-size: 12px }
+#eaPanel .ea-in + .ea-b { min-width: 44px; min-height: 44px }
+
+/* イベント・報酬 */
+#eaLoad { background: rgb(6 19 29 / 87%); color: var(--ea-fg); font-size: 14px }
+#eaLoad .ea-bar { width: min(220px, 80%); background: #244352 }
+#eaModal:not(.rp-on) {
+  background: rgb(3 13 22 / 74%);
+  padding: calc(var(--safe-t, 0px) + 14px) max(var(--ea-end), 14px)
+           calc(var(--safe-b, 0px) + 14px) max(var(--ea-start), 14px);
+}
+#eaModal .ea-mc, #eaUI .ea-mines .mn-c {
+  max-height: 100%;
+  background: var(--ea-deep);
+  border-color: #94c4d359;
+  border-radius: 18px;
+  color: var(--ea-fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 32px #02081170;
+  overflow-wrap: anywhere;
+}
+#eaModal .ea-ev-img { background: var(--ea-surface); height: clamp(92px, 23vh, 194px) }
+#eaModal .ea-ev-img .tag { background: var(--ea-glass); color: var(--ea-gold); padding: 5px 9px; border-radius: 7px }
+#eaModal .ea-ev-b { padding: 18px 16px 16px }
+#eaModal .ea-ev-b h4 { font-size: 19px; line-height: 1.45; letter-spacing: .02em }
+#eaModal .ea-ev-b p, #eaUI .ea-mines p { color: var(--ea-sub); font-size: 13.5px; opacity: 1; line-height: 1.7 }
+#eaModal .ea-ch { padding: 12px; animation-duration: .23s }
+#eaModal .ea-ch b { color: var(--ea-mint); margin-bottom: 6px }
+#eaUI .ea-mines small { color: var(--ea-mint); opacity: 1 }
+#eaUI .ea-mines .mn-n button { min-width: 0; background: var(--ea-surface); border-color: var(--ea-line) }
+#eaUI .ea-mines .mn-n b { color: var(--ea-gold) }
+#eaUI .ea-mines .mn-x { min-height: 42px; opacity: 1; color: var(--ea-sub); font-size: 13px }
+#eaPops { top: var(--ea-top) }
+#eaPops .ea-pop { background: var(--ea-deep); padding: 10px 14px; border-radius: 12px; box-shadow: var(--ea-depth) }
+#eaPops .ea-pop::after { content: none }
+#eaPops .pi { filter: none }
+#eaUI .ea-gacha:not(.r3, .r2) { background: var(--ea-deep); border-color: var(--ea-line) }
+#eaUI .ea-gacha.r3 { background: #332714; border-color: var(--ea-gold) }
+#eaUI .ea-gacha.r3 h4 { text-shadow: none; color: var(--ea-gold) }
+#eaUI .ea-gacha.r2 { background: #231c3c }
+
+/* 参謀と開始時の案内 */
+#eaUI .ea-adv .ea-bub {
+  color: var(--ea-fg);
+  background: var(--ea-deep);
+  border: 1px solid #8abac957;
+  box-shadow: 0 7px 24px #010a1466;
+  font-weight: 500;
+  line-height: 1.6;
+  animation-duration: .23s;
+  animation-timing-function: ease-out;
+}
+#eaUI .ea-adv .ea-bub::after { border-left-color: var(--ea-deep) }
+#eaUI .ea-adv .ea-bub > small { font-size: 11px; color: var(--ea-mint); font-weight: 700; letter-spacing: .08em }
+#eaUI .ea-adv .ea-bub b { color: var(--ea-gold) }
+#eaUI .ea-adv.warn .ea-bub { border-color: #efa679a6 }
+#eaUI .ea-adv.warn .ea-bub > small { color: var(--ea-gold) }
+#eaUI .ea-adv.adm .ea-who { background: var(--ea-raised) }
+#eaUI .ea-adv.talk .ea-who img { animation-duration: .8s }
+#eaUI:has(#eaModal.on) #eaAdv { visibility: hidden }
+/* 参謀が「次の一手」を案内している間も、カードとタイマーを操作できるようにする。 */
+#eaUI:not(.pan):has(#eaAdv:not(.out)) #eaCM:not(:focus-within) { visibility: hidden }
+#eaUI:not(.pan):has(#eaMis.on) #eaAdv { bottom: calc(var(--nav) + 40px) }
+#eaUI:not(.pan):has(#eaTim:not(:empty)) #eaAdv:not(.adm) {
+  bottom: calc(var(--nav) + 16px + min(var(--ea-timer-space), var(--ea-timer-stack, 48px)));
+}
+#eaUI:has(#eaTim > :nth-child(2)) #eaAdv { --ea-timer-stack: 96px }
+#eaUI:has(#eaTim > :nth-child(3)) #eaAdv { --ea-timer-stack: 144px }
+#eaUI:has(#eaTim > :nth-child(4)) #eaAdv { --ea-timer-stack: 240px }
+#eaModal.adv-scene {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 35%, #0d364baa, #04101df0 80%);
+}
+#eaModal .ea-adv.big {
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(100%, 440px);
+  max-height: 100%;
+  padding: 0;
+}
+#eaModal .ea-adv.big .ea-who {
+  width: clamp(150px, 53vw, 240px);
+  height: clamp(130px, 28vh, 258px);
+  min-height: 0;
+  flex-shrink: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation-duration: .3s;
+}
+#eaModal .ea-adv.big .ea-who img { inset: 4px auto auto; left: 0; width: 100%; height: auto }
+#eaModal .ea-adv.big .ea-who .ea-adv-fb { inset: auto 0 12px; margin-inline: auto }
+#eaModal .ea-adv.big .ea-bub {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(14px, 4.5vw, 21px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top-color: #74dfc79e;
+  border-radius: 18px;
+  animation: none;
+}
+#eaModal .ea-adv.big .ea-bub::after { content: none }
+#eaModal .ea-adv.big h4 { font-size: clamp(18px, 5.3vw, 22px); color: var(--ea-fg); letter-spacing: .025em; line-height: 1.45; margin: 4px 0 12px }
+#eaModal .ea-adv.big p { color: #d0dfe0; font-size: 14px; line-height: 1.75; margin: 10px 0 14px }
+#eaModal .ea-xts { gap: 8px; margin: 0 0 12px }
+#eaModal .ea-xt { gap: 6px }
+#eaModal .ea-xt span {
+  height: clamp(48px, 8vh, 66px);
+  background: var(--ea-surface);
+  color: var(--ea-mint);
+  color: color-mix(in srgb, var(--c), white 35%);
+  border-radius: 11px;
+  box-shadow: none;
+}
+#eaModal .ea-xt small { color: var(--ea-sub); font-size: 12px; letter-spacing: normal; font-weight: 600 }
+#eaModal .ea-adv.big .ea-dots { margin: 0 0 14px }
+#eaModal .ea-adv.big .ea-dots i { width: 7px; height: 5px; background: #435862; border-radius: 4px }
+#eaModal .ea-adv.big .ea-dots i.on { background: var(--ea-gold); width: 21px }
+#eaModal .ea-adv.big .ea-row .ea-b:not(.pri) { padding-inline: 16px; background: var(--ea-raised); color: var(--ea-fg); border-color: var(--ea-line) }
+
+/* 警報はゲーム画面の外に追加される。点滅を使わず、対応ボタンを目立たせる。 */
+body.in-earth .ea-emg {
+  background: #210f17f5;
+  overflow: auto;
+  justify-content: safe center;
+  padding: calc(var(--safe-t, 0px) + 54px) 12px calc(var(--safe-b, 0px) + 28px);
+}
+body.in-earth .ea-emg::before, body.in-earth .ea-emg::after {
+  height: 6px;
+  top: var(--safe-t, 0px);
+  background: repeating-linear-gradient(-45deg, #eb785e 0 12px, #532b2a 12px 24px);
+  animation: none;
+}
+body.in-earth .ea-emg::after { top: auto; bottom: var(--safe-b, 0px) }
+body.in-earth .ea-emg .emg-x { top: calc(var(--safe-t, 0px) + 12px) }
+body.in-earth .ea-emg :is(.ic, .emb, .bim) { animation: none; filter: none; flex: none }
+body.in-earth .ea-emg .ic { font-size: clamp(30px, 8vh, 54px) }
+body.in-earth .ea-emg .emb { width: 74px; height: 74px }
+body.in-earth .ea-emg .bim { max-width: 31vh }
+body.in-earth .ea-emg h2 { font-size: 26px; color: #ffd3c5; letter-spacing: .1em; animation: none; text-shadow: none }
+body.in-earth .ea-emg p { max-width: 420px; font-size: 14px; font-weight: 500; overflow-wrap: anywhere }
+body.in-earth .ea-emg p b { color: #f4c476 }
+body.in-earth .ea-emg .row { flex-wrap: wrap; justify-content: center }
+body.in-earth .ea-emg button { min-height: 44px; border-radius: 11px; font-size: 14px }
+body.in-earth .ea-emg .go { background: #f4c476; box-shadow: none; color: #351b12 }
+
+/* 小さい端末は数字と操作領域を優先。短辺が特に短い横向きでは道具を2列にする。 */
+@media (max-width: 378px) {
+  #eaTop, #eaNat { gap: 7px }
+  #eaNat .ea-flag { width: 30px; height: 21px }
+  #eaNat b { font-size: 14px }
+  #eaPw { padding: 0 0 0 8px }
+  #eaPw b { font-size: 15px }
+  #eaRes .ea-rc { padding-inline: 8px; gap: 4px }
+  #eaUI .ea-mis { gap: 6px; padding: 7px }
+  #eaUI .ea-mis :is(.ea-advim, .ea-adv-fb) { width: 34px; height: 45px }
+  #eaUI .ea-mis .t b { font-size: 12.5px }
+  #eaPanel .ea-tabs button { min-width: 10.6vw; padding-inline: 2px; font-size: 11.5px }
+  #eaPanel .ea-ph { gap: 8px }
+  #eaPanel .ea-ph h3 { font-size: 17px }
+  #eaPanel .ea-fch { gap: 5px }
+  #eaPanel .ea-fch .ea-fim { width: 36px; height: 36px }
+  #eaPanel div.ea-fc { padding: 8px }
+  #eaPanel .ea-fcb .ea-b { padding-inline: 2px; font-size: 11.5px }
+  #eaPanel .ea-li { gap: 8px }
+  #eaPanel .ea-ev-b { padding-inline: 13px }
+  #eaPanel .ea-org .ea-stp .ea-b { padding: 6px; min-width: 32px }
+}
+@media (max-height: 735px) {
+  #eaUI { --ea-rail: 302px }
+  #eaUI #eaSide .ea-b { min-height: 39px }
+  #eaUI #eaSide .ea-b:not(.ea-busy)::after { content: none }
+  #eaSide .ea-i { width: 20px; height: 20px }
+  #eaPanel .ea-ph { padding-block: 6px 9px }
+  #eaUI:not(.pan) #eaAdv:not(.adm) { right: calc(var(--ea-end) + 54px) }
+  #eaUI:not(.pan) #eaAdv:not(.adm) .ea-who { width: 60px; height: 78px }
+  #eaUI:not(.pan) #eaAdv:not(.adm) .ea-who img { width: 74px; left: -7px; bottom: -28px }
+  #eaUI:not(.pan) #eaAdv:not(.adm) .ea-bub { max-width: min(264px, calc(100% - 72px)); margin-bottom: 32px; font-size: 12.5px }
+  #eaModal .ea-adv.big .ea-who { width: min(44vw, 28vh, 180px); height: min(26vh, 168px) }
+  #eaModal .ea-adv.big .ea-bub { padding: 14px }
+  #eaModal .ea-adv.big p { line-height: 1.6; margin-bottom: 10px }
+  #eaModal .ea-adv.big h4 { margin-bottom: 10px }
+}
+@media (max-height: 500px) {
+  #eaUI { --nav: calc(54px + var(--safe-b, 0px)) }
+  #eaNav button { gap: 1px }
+  #eaNav button.cmd span { margin-top: 0; width: 38px; height: 27px; border-radius: 9px }
+  #eaPanel, #eaPanel.tall { max-height: calc(100% - var(--nav) - var(--safe-t, 0px) - 8px) }
+  #eaPanel > .ea-ph:first-child { position: static }
+  #eaPanel .ea-ph { margin-bottom: 7px; padding-block: 2px 7px }
+  #eaPanel .ea-tabs { margin-bottom: 10px }
+  #eaUI .rp-field { margin-top: 5px }
+  #eaUI .rp-side { max-height: 25vh; padding-block: 6px }
+  #eaUI .rp-clash { height: 44px }
+  #eaUI .rp-clash .u { top: 1px; width: 46px; height: 46px }
+  #eaUI .rp-clash .bang { top: 22px }
+  #eaUI .rp-turn { height: 27px; margin-top: 4px }
+  #eaUI .rp-turn b { font-size: 20px }
+  #eaCM .cm-log { max-height: 38px }
+  #eaUI #eaAdv.adm { top: calc(var(--safe-t, 0px) + 6px) }
+  #eaUI #eaAdv .ea-bub { font-size: 12px; padding: 8px 10px; max-height: 44vh; overflow: auto }
+}
+@media (max-height: 500px) and (min-width: 540px) {
+  #eaSide, #eaUI:has(#eaTim:not(:empty)) #eaSide {
+    display: grid;
+    grid-template-columns: repeat(2, 42px);
+    max-height: calc(100% - var(--ea-top) - var(--nav) - 10px);
+  }
+  #eaUI #eaSide #eaMkt { border: 0 }
+  #eaTim { right: calc(var(--ea-end) + 102px); max-height: 96px }
+  #eaMis { width: min(264px, calc(100% - var(--ea-start) - var(--ea-end) - 230px)) }
+  #eaUI :is(#eaLegend, #eaHint, #eaPickHint) { max-width: min(calc(100% - var(--ea-start) - var(--ea-end) - 108px), 354px) }
+  #eaModal .ea-adv.big { flex-direction: row-reverse; width: min(100%, 680px); align-items: center }
+  #eaModal .ea-adv.big .ea-who { width: 29%; height: 75vh; flex: none }
+  #eaModal .ea-adv.big .ea-who img { inset: auto 0 0 auto; max-height: 100%; object-fit: contain }
+  #eaModal .ea-adv.big .ea-bub { max-height: calc(100vh - var(--safe-t, 0px) - var(--safe-b, 0px) - 28px) }
+}
+@media (max-height: 380px) and (min-width: 540px) {
+  #eaTim { max-height: 68px }
+  #eaCM .cm-log { display: none }
+  #eaUI .ea-mis .t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+}
+@media (min-width: 560px) {
+  #eaPanel .ea-fgrid { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  #eaUI .ea-sw { grid-template-columns: repeat(12,1fr); max-width: none }
+}
+@media (min-width: 700px) {
+  #eaNav {
+    padding-left: max(var(--ea-start), calc((100% - 640px) / 2));
+    padding-right: max(var(--ea-end), calc((100% - 640px) / 2));
+  }
+  #eaRes .ea-rc { font-size: 13px; padding-inline: 12px }
+  #eaRes .ea-rc em { font-size: 11.5px }
+}
+@media (hover: hover) and (pointer: fine) {
+  #eaUI button:not(:disabled) { cursor: pointer }
+  #eaUI button:not(:disabled):hover { filter: brightness(1.12) }
+  #eaNav button:hover, #eaSide button:hover { color: var(--ea-mint) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #eaUI, #eaUI *, #eaUI *::before, #eaUI *::after, body.in-earth .ea-emg {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  #eaTicker div { animation: none !important; transform: none !important }
+}
+/* アプリの演出オフ設定でも繰り返しを止める。 */
+body.no-motion #eaUI *,
+body.no-motion #eaUI *::before,
+body.no-motion #eaUI *::after{
+  animation-iteration-count:1!important;
+  animation-delay:0s!important;
+  transition-delay:0s!important;
+}
+body.no-motion #eaTicker div{animation:none!important;transform:none!important}
+@media (max-height:620px) and (orientation:portrait){
+  #eaCM:not(:focus-within) #eaCMLog:has(>.cm-e:only-child){display:none}
+}

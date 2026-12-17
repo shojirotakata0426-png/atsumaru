@@ -1,0 +1,273 @@
+/* 地図上は明示的にオンにした場合だけ、全体の最新 1 件を表示。 */
+#eaUI #eaCM {
+  flex-direction: row;
+  align-items: center;
+  padding: 0 0 0 10px;
+  gap: 6px;
+  background: var(--ea-glass);
+  border-color: var(--ea-line);
+  color: var(--ea-mint);
+  box-shadow: var(--ea-depth);
+}
+#eaUI #eaCM button {
+  height: 40px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ea-fg);
+  padding: 0;
+  pointer-events: auto;
+}
+#eaUI #eaCM #eaCMLog { flex: 1; min-width: 0; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#eaUI #eaCM #eaCMClose { width: 40px; display: grid; place-items: center; color: var(--ea-sub) }
+
+/* チャット本体。履歴だけをスクロールできるようにして入力欄を残す。 */
+#eaUI #eaPanel.ec-open {
+  padding: 0;
+  overflow: hidden;
+  height: min(80vh, 760px);
+  max-height: calc(100% - var(--nav) - var(--safe-t, 0px) - 60px);
+  background: var(--ea-deep);
+}
+#eaUI #eaPanel.ec-open::before { content: none }
+#eaUI #eaPanel.ec-key {
+  bottom: var(--ec-key);
+  height: calc(var(--ec-height) - var(--safe-t, 0px));
+  max-height: 100%;
+  transition: none;
+}
+#eaComms {
+  --ec-pad: max(var(--ea-pad), env(safe-area-inset-left), env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  container: ea-comm / size;
+  line-height: 1.45;
+  font-size: 14px;
+}
+#eaComms *, #eaCM * { box-sizing: border-box }
+#eaComms [hidden] { display: none !important }
+#eaComms button:not(.ea-b) {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+#eaComms button:active:not(:disabled) { opacity: .78 }
+#eaComms :is(b,small,h3,time) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#eaComms .ec-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  padding: 10px var(--ec-pad);
+  min-height: 78px;
+  background: linear-gradient(90deg, #0a1a26 37%, rgba(10,26,38,.08) 74%, rgba(6,18,28,.38)),
+    var(--ea-chat-art, none) right 28% / min(90%, 420px) auto no-repeat, var(--ea-deep);
+}
+#eaComms .ec-head > div { min-width: 0; flex: 1; text-shadow: 0 1px 5px #03131e }
+#eaComms .ec-head small { color: var(--ea-mint); font-size: 12px; font-weight: 600; letter-spacing: .035em; max-width: 78% }
+#eaComms .ec-head h3 { color: var(--ea-fg); font-size: 20px; font-weight: 750; margin: 1px 0 0; max-width: 94% }
+#eaComms .ec-head button:not(.ea-b) {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #b7d3db47;
+  border-radius: 50%;
+  background: #071724cc;
+}
+#eaComms .ec-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr .76fr;
+  padding-inline: 5px;
+  flex: none;
+  background: var(--ea-surface);
+  box-shadow: inset 0 -1px var(--ea-line);
+}
+#eaComms .ec-tabs:not(:has(#eaChSummit)) { grid-template-columns: repeat(3, 1fr) }
+#eaComms .ec-tabs button:not(.ea-b) {
+  gap: 4px;
+  min-height: 46px;
+  color: var(--ea-sub);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#eaComms .ec-tabs [aria-pressed="true"]:not(.ea-b) { color: var(--ea-mint); box-shadow: inset 0 -3px var(--ea-mint) }
+#eaComms #eaChSummit { color: var(--ea-gold) }
+#eaComms strong {
+  padding: 1px 6px;
+  min-width: 19px;
+  font-size: 11px;
+  color: #30200a;
+  font-weight: 800;
+  border-radius: 20px;
+  line-height: 17px;
+  background: var(--ea-gold);
+}
+#eaComms strong:empty { display: none }
+#ecBody, #eaComms .ec-log { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; position: relative }
+#eaComms :is(#eaChatBox,#eaChCand) {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #4d6a77 transparent;
+  padding: 12px var(--ec-pad) 15px;
+  touch-action: pan-y;
+}
+#eaComms .ec-empty { color: var(--ea-sub); text-align: center; margin: auto; padding: 18px 8px; font-size: 13px; line-height: 1.65 }
+#eaComms .ec-empty > p { margin: 0 0 16px }
+#eaComms #eaChatBox > .ec-empty { min-height: 100%; display: grid; place-items: center }
+#eaComms .ec-msg + .ec-msg { margin-top: 10px }
+#eaComms .ec-from:not(.ea-b) {
+  max-width: 100%;
+  min-height: 36px;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ea-mint);
+  text-align: left;
+}
+#eaComms .ea-flag { flex: none; display: block; border-radius: 3px; box-shadow: 0 0 0 1px #ffffff29 }
+#eaComms .ec-from small { font-size: 11.5px; color: var(--ea-sub); max-width: 30% }
+#eaComms em { color: var(--ea-gold); font-size: 11.5px; font-weight: 650; font-style: normal }
+#eaComms .ec-from em { flex: none; white-space: nowrap; max-width: 22%; overflow: hidden; text-overflow: ellipsis }
+#eaComms .ec-msg > div { display: flex; gap: 7px; align-items: end }
+#eaComms .ec-msg p {
+  min-width: 0;
+  max-width: 84%;
+  border-radius: 4px 15px 15px;
+  background: #1a3342;
+  color: #f3f6f4;
+  padding: 9px 13px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#eaComms time { flex: none; font-size: 11px; padding-bottom: 2px; color: #a5bec8 }
+#eaComms .ec-own > div { flex-direction: row-reverse }
+#eaComms .ec-own p { color: #edfffa; background: #11534e; border-radius: 15px 4px 15px 15px }
+#eaComms #ecJump {
+  position: absolute;
+  bottom: 8px;
+  align-self: center;
+  gap: 6px;
+  height: 39px;
+  border-radius: 30px;
+  color: var(--ea-mint);
+  background: #0e2b38;
+  box-shadow: 0 3px 14px #020c1880;
+  border: 1px solid #89e3cf66;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 14px;
+}
+#ecJump svg { transform: rotate(180deg) }
+#eaComms .ec-write { flex: none; padding: 9px var(--ec-pad) 8px; border-top: 1px solid var(--ea-line); background: var(--ea-surface) }
+#ecStatus:not(:empty) { font-size: 12.5px; line-height: 1.5; color: var(--ea-red); padding-bottom: 7px; overflow-wrap: anywhere }
+#eaComms .ec-entry { display: flex; gap: 8px; align-items: flex-end }
+#eaComms :is(#eaChIn,#eaChFind) {
+  color: var(--ea-fg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  min-width: 0;
+  min-height: 46px;
+  max-height: 98px;
+  padding: 11px 12px;
+  appearance: none;
+  resize: none;
+  margin: 0;
+  background: #091924;
+  border: 1px solid #486273;
+  border-radius: 14px;
+  caret-color: var(--ea-mint);
+}
+#eaComms #eaChIn { flex: 1; overflow-y: auto; overscroll-behavior: contain; field-sizing: content }
+#eaComms :is(#eaChIn,#eaChFind):focus { outline: none; border-color: var(--ea-mint) }
+#eaComms :is(#eaChIn,#eaChFind)::placeholder { color: #a5bbc5; opacity: 1; font-size: 14px }
+#eaComms #eaChGo { width: 46px; height: 46px; border-radius: 14px; background: var(--ea-mint); color: #062b2b; flex: none }
+#eaComms #eaChGo:disabled { color: #a5bdc8; background: #294454; opacity: 1 }
+#eaComms #eaChGo.busy svg { display: none }
+#eaComms #eaChGo.busy::after { content: '送信中'; font-size: 11px; color: var(--ea-fg) }
+#eaComms .ec-note { display: flex; min-width: 0; justify-content: space-between; gap: 6px; color: var(--ea-sub); margin-top: 6px; font-size: 11.5px }
+#eaComms .ec-note small { font: inherit }
+#ecCount { color: var(--ea-gold); flex: none }
+#eaComms .ec-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  flex: none;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .015em;
+  color: var(--ea-sub);
+}
+#eaChMini { width: 17px; height: 17px; margin: 0 }
+#eaComms #eaChFind { margin: 12px var(--ec-pad) 0; flex: none; width: auto }
+#eaComms #eaChCand { padding-top: 2px }
+#eaChCand h4 { font-size: 12px; margin: 12px 0 0; color: var(--ea-mint) }
+#eaComms #eaChCand button {
+  display: flex;
+  gap: 11px;
+  text-align: left;
+  padding: 10px 3px;
+  min-height: 59px;
+  width: 100%;
+  border-bottom: 1px solid var(--ea-rule);
+}
+#eaChCand button > span { flex: 1; min-width: 0 }
+#eaComms #eaChCand small { color: var(--ea-sub); font-size: 12.5px; margin-top: 2px }
+#eaComms #eaChCand #ecMore { border: 0; color: var(--ea-mint) }
+#eaUI #eaPanel.ec-key .ec-toggle { display: none }
+@media (max-width: 415px) {
+  #eaComms .ec-tabs button:has(strong:not(:empty)) svg { display: none }
+}
+@media (max-width: 350px) {
+  #eaComms .ec-tabs button:not(.ea-b) { font-size: 12.5px; gap: 3px }
+  #eaComms .ec-tabs button svg { display: none }
+  #eaComms .ec-head h3 { font-size: 18px }
+}
+@media (max-height: 660px) {
+  #eaUI #eaPanel.ec-open:not(.ec-key) { height: 100%; max-height: calc(100% - var(--nav) - var(--safe-t, 0px) - 8px) }
+}
+@container ea-comm (max-height: 500px) {
+  #eaComms .ec-head { min-height: 56px; padding-block: 5px }
+  #eaComms .ec-head h3 { font-size: 17px; margin: 0 }
+  #eaComms .ec-head small { font-size: 10.5px }
+  #eaComms .ec-tabs button:not(.ea-b) { min-height: 41px }
+  #eaComms #eaChIn { max-height: 66px }
+  #eaComms .ec-write { padding-block: 6px }
+  #eaComms .ec-toggle { min-height: 36px }
+}
+@container ea-comm (max-height: 330px) {
+  #eaComms .ec-head { min-height: 46px; padding-block: 2px }
+  #eaComms .ec-head small, #eaComms .ec-note small, #eaComms .ec-toggle { display: none }
+  #eaComms .ec-note:has(#ecCount:empty) { display: none }
+  #eaComms #eaChIn { max-height: 46px }
+  #eaComms .ec-msg + .ec-msg { margin-top: 5px }
+  #eaComms #eaChatBox { padding-block: 6px }
+}
+@container ea-comm (max-height: 215px) {
+  #eaComms .ec-tabs { display: none }
+  #eaComms .ec-head { min-height: 42px; padding-block: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #eaUI #eaPanel.ec-open { transition: none }
+}
