@@ -106,7 +106,7 @@ footer a{color:#b3e4ff}
 <small id="foot"></small>
 </div></section>
 <div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
-<script src="./asobi.js" defer></script>
+<script src="./asobi.js?v=play2" defer></script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),field=$('field'),c=field.getContext('2d'),tau=2*Math.PI,go=$('go'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -319,6 +319,7 @@ function ui(title,msg,button,foot){
 const total=s=>s.reduce((a,b)=>a+b,0)
 const record=()=>Number(get('best.'+mode))||0
 function home(){
+ window.Asobi?.cancel?.()
  state='home';r=k=0
  for(let id of ['modes','players']){
  Array.from($(id).children).forEach((el,i)=>{
@@ -348,10 +349,12 @@ function begin(){
 }
 const roundLabel=()=>modes[mode]+'　・　第'+(r+1)+'回戦 / 全3回戦'
 function ready(paused=false){
+ window.Asobi?.pause?.(true)
  state='ready'
  ui('P'+(k+1)+' の番',(paused?'中断したので、もう一度。':n===1?'次は少し速くなるよ！':'P'+(k+1)+' にスマホを渡そう。')+'<br>'+['時計回り。右の<b>ゲート</b>を狙おう。','反時計回り。<b>ゲートの位置</b>を確認！','時計回り。<strong>２周目</strong>を狙おう。'][mode],'スタート',roundLabel())
 }
 function run(){
+ window.Asobi?.pause?.(false)
  state='run';start=performance.now()
  chime([440,659,880])
  ui('P'+(k+1)+' の番',['時計回り。星が消えても同じ速さ！','反時計回り。星が消えても同じ速さ！','時計回り。<strong>２周目</strong>を狙って！'][mode]+'<br><b>ゲートの中心</b>に来たらタップ！','止める',roundLabel())
@@ -359,6 +362,7 @@ function run(){
 function position(now){return rounds[r].from+(now-start)*tau/rounds[r].period}
 function stop(diff){
  if(state!=='run')return
+ window.Asobi?.pause?.(true)
  state='result';last=performance.now();delay=Math.min(Math.PI,diff)
  expired=delay>=Math.PI
  points=Math.max(0,100-Math.round(Math.abs(delay)*49))

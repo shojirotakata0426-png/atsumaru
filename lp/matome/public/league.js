@@ -6,15 +6,15 @@
    hockey:['こたつホッケー','CPUに勝つと、弱い順に5・10・25・50pt。おにで50pt','https://mikanhockey.pages.dev/'],
    star:['星止め','1人で全3回の合計6点ごとに1pt','https://hoshidome.pages.dev/?asobi=star'],
    shiki:['四季むすび','1問2pt。同じ日に全24問でさらに2pt','https://shikimusubi-atm.pages.dev/'],
-   race:['ORRIVAEQ Q47','完走10pt。CPU戦は5位から順に10・15・20・30・50pt','https://orrivaeq.pages.dev/']
+   race:['ORRIVAEQ Q47','標準の海岸コースは完走10pt、CPU戦は5位から順に10・15・20・30・50pt。設定変更時は回数と時間のみ','https://orrivaeq.pages.dev/']
  };
  const ids={hockey:'mikanhockey',star:'hoshidome',shiki:'shikimusubi',race:'orrivaeq'};
  const special=['ツミアゲ！で100段','おにCPUに勝つ','星止めで合計270点','1日で全24問クリア','Q47のCPU戦で1位','同じ日に5本すべてで得点'];
  const html=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const fmt=n=>Number(n).toLocaleString('ja-JP');
- let lastLoad=0,clearNote;
+ let lastLoad=0,clearNote,loading;
  let tab='week',last='week',data,expanded=false,seq=0,key,stored=false,pending='';
- const hash=location.hash.match(/^#claim=([a-zA-Z0-9_-]+\.[0-9a-f]{64})$/);
+ const hash=location.hash.match(/^#claim=([\w.-]+(?:~[\w.-]+){0,9})$/);
  if(hash){
    pending=hash[1];history.replaceState(null,'','#ranking');
    try{sessionStorage.setItem('ap-pending',pending)}catch{}
@@ -41,11 +41,19 @@
  function name(p){
    return '<div><small class="ap-title">'+html(p.title)+'</small><b>'+html(p.name)+'</b><em> #'+html(p.tag)+'</em></div>'
  }
+ function activity(p){
+   const a=p.activity||{plays:0,ms:0,round:0,time:0};
+   const seconds=Math.floor(a.ms/1000);
+   return '<div class="ap-bonus"><div>今日のプレイ <strong>＋'+(a.round+a.time)+'pt</strong></div>'+
+     '<div><span>回数 <b>'+a.plays+'回</b> <small>＋'+a.round+'pt</small></span>'+
+     '<span>時間 <b>'+Math.floor(seconds/60)+'分'+String(seconds%60).padStart(2,'0')+'秒</b> <small>＋'+a.time+'pt</small></span></div></div>';
+ }
  function mine(){
    const p=data.me, next=data.tiers.findIndex(v=>v>p.total);
    $('ap-me').innerHTML='<div class="ap-person">'+name(p)+'<button id="ap-edit">称号を見る ›</button></div>'+
     '<div class="ap-numbers">'+[[last==='all'?'通算順位':'週間順位',p.rank?fmt(p.rank):'—','位'],['今週',fmt(p.weekly),'pt'],['通算',fmt(p.total),'pt']].map(([t,v,u])=>'<div><small>'+t+'</small><b>'+v+'</b><span>'+u+'</span></div>').join('')+'</div>'+
     (next>0?'<div class="ap-progress"><progress value="'+p.total+'" max="'+data.tiers[next]+'" aria-label="次の称号までの進み具合"></progress>「'+html(data.titles[next])+'」まであと '+(data.tiers[next]-p.total)+'pt</div>':'');
+   $('ap-me').insertAdjacentHTML('beforeend',activity(p));
    $('ap-edit').onclick=()=>select('titles');
  }
  function list(){
@@ -60,7 +68,7 @@
  function playUrl(g){return games[g][2]+(data?.passes?.[g]?'#ap='+data.passes[g]:'')}
  function challenges(){
    const enabled=!!data?.passes;
-   body.innerHTML='<p class="ap-sub">1日1ゲーム最大50pt。記録を更新すると差額が入るよ。毎日0時にリセット（日本時間）。</p>'+
+   body.innerHTML='<p class="ap-sub"><b>1回で1pt、合計1分ごとに1pt。</b><br>5本合計で1日10回・20分まで加点。終了したプレイの操作時間が対象。休憩中や放置した時間は除くよ。</p><p class="ap-sub">記録は別枠で1本につき1日50pt。今日のベストとの差額が入り、毎日0時にリセット（日本時間）。</p>'+
     (enabled?'<p class="ap-sub">ここから遊ぶと自動で参加。名前・称号・ポイントが公開されるよ。記録はこのブラウザ専用です。</p>':'<p class="ap-error">今は自動で記録できません。ゲームはそのまま遊べます。</p>')+
     Object.entries(games).map(([g,[label,desc]])=>'<a class="ap-game" href="'+html(playUrl(g))+'"><div><b>'+label+'</b><small>'+desc+'</small></div><strong>'+(enabled?(data.me.today[g]||0)+'/50':'遊ぶ')+'</strong></a>').join('')+
     '<p class="ap-sub">今日の獲得分を表示。ブラウザのデータを消すと記録を引き継げません。アツマルのGとは別のポイントです。</p>';
@@ -88,7 +96,8 @@
    }else if(!data&&tab!=='games')load();
    paint();
  }
- async function load(edit){
+ function load(edit){loading=refresh(edit);return loading}
+ async function refresh(edit){
    const id=++seq;
    if(tab==='week'||tab==='all')$('ap-me').textContent='記録を更新中…';
    try{
@@ -99,7 +108,7 @@
      if(!stored)notice('記録を残すにはブラウザの保存を許可してね。');
      for(const [g,site] of Object.entries(ids)){
        const a=document.querySelector('.s-'+site);
-       if(a){a.href=d.me.total&&d.passes?playUrl(g):games[g][2].split('?')[0];a.querySelector('.tag').textContent='あそびばポイント対象'}
+       if(a){a.href=d.passes?playUrl(g):games[g][2].split('?')[0];a.querySelector('.tag').textContent='あそびばポイント対象'}
      }
    }catch{
      if(id!==seq)return;
@@ -116,20 +125,38 @@
  async function boot(){
    if(pending&&stored){
      notice('記録を確認中…');
-     try{
-       const r=await api('claim',{coupon:pending});
-       notice(games[r.game][0]+'　'+(r.added?'＋'+r.added+'pt 獲得！':'この記録は加点済みです'));pending='';
-     }catch(e){
-       if(e.code===400){notice('受け取り期限が過ぎたか、無効な記録です。');pending=''}
-       else notice('記録を受け取れませんでした。ページを再読み込みしてね。')
+     const queue=pending.split('~').slice(-10);
+     let added=0,expired=0;
+     while(queue.length){
+       try{const r=await api('claim',{coupon:queue[0]});added+=r.added}
+       catch(e){if(e.code!==400)break;expired++}
+       queue.shift();
+       try{sessionStorage.setItem('ap-pending',queue.join('~'))}catch{}
      }
-     if(!pending)try{sessionStorage.removeItem('ap-pending')}catch{}
+     pending=queue.join('~');
+     if(pending)notice('未受取の記録があります。再読み込みしてね。');
+     else if(added)notice('あそびば ＋'+added+'pt 獲得！',true);
+     else notice(expired?'期限が過ぎたか、無効な記録です。':'記録済みです。');
    }
-   load()
+   await load()
  }
  document.querySelectorAll('#ranking [data-tab]').forEach(el=>el.onclick=()=>select(el.dataset.tab));
  action.onclick=()=>{select(tab==='games'?last:'games');$('ranking').scrollIntoView({block:'start'})};
  window.addEventListener('pageshow',e=>{if(e.persisted)load()});
- window.addEventListener('focus',()=>{if(data&&tab!=='titles'&&Date.now()-lastLoad>60000)load()});
- boot();
+ window.addEventListener('focus',()=>{if(data&&tab!=='titles'&&Date.now()-lastLoad>10000)load()});
+ const initial=boot();
+ // 読み込み中のタップでも、取得した本人の加点用リンクを使う。
+ document.addEventListener('click',async e=>{
+   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   const a=e.target.closest('a');
+   if(!a||!stored)return;
+   const g=Object.keys(games).find(g=>a.origin===new URL(games[g][2]).origin && (a.classList.contains('site')||a.classList.contains('ap-game')));
+   if(!g)return;
+   if(data?.passes&&Date.now()-lastLoad<10800000)return;
+   e.preventDefault();
+   notice('記録を準備中…',true);
+   if(!lastLoad)await initial;
+   if(!data?.passes||Date.now()-lastLoad>=10800000)await load();
+   location.assign(playUrl(g));
+ });
 })();

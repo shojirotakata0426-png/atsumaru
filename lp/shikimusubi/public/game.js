@@ -87,6 +87,7 @@ function screen(mode){
  $('back').setAttribute('aria-label',mode==='home'?'遊び場へ':'タイトルへ');
 }
 function home(){
+ window.Asobi?.cancel?.();
  clearTimeout(finishTimer);clearTimeout(timer);$('panel').close();drag=null;
  screen('home');
  if(done.has(stage)&&done.size<24)stage=levels.findIndex((_,i)=>!done.has(i));
