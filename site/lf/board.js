@@ -39,7 +39,7 @@ function loadScene() {
   if (window.LunaFelt?.createScene) return Promise.resolve(window.LunaFelt);
   return library ||= new Promise((ok, fail) => {
     const tag = document.createElement('script');
-    tag.src = '/lunafelt.js?v=lf5b';
+    tag.src = '/lunafelt.js?v=lf6';
     tag.onload = () => window.LunaFelt?.createScene ? ok(window.LunaFelt) : fail();
     tag.onerror = fail;
     document.head.append(tag);
