@@ -210,6 +210,24 @@ body[data-page=modes] .mode{min-height:clamp(65px,10svh,90px);gap:16px}
  body[data-page=public] .panel{padding-bottom:0}
  .host-tables .row{margin-top:4px}
 }
+/* From the seat all opponents are above the felt. Keep the two nearest
+   name tags at the left and right of the second row, clear of the hands. */
+body[data-eyes] #hud .seat:not(.self){top:7%!important}
+body[data-eyes] #hud .seat[style*="top:79%"]{top:19%!important}
+body[data-eyes] #hud .seat.self{top:89%!important}
+@container (max-height:610px){
+ body[data-eyes] #hud .seat:not(.self){top:5%!important;padding:2px 3px}
+ body[data-eyes] #hud .seat:not(.self) .avatar{display:none}
+ body[data-eyes] #hud .seat:not(.self) div{display:flex;align-items:center;gap:3px;max-width:100%}
+ body[data-eyes] #hud .seat:not(.self) strong{font-size:12px;flex:none}
+ body[data-eyes] #hud .seat:not(.self) b{font-size:11px;min-width:0}
+ body[data-eyes] #hud .seat[style*="top:79%"]{top:16.5%!important}
+ body[data-eyes] #hud .seat.self{top:92%!important}
+}
+@container (min-aspect-ratio:1.03){
+ body[data-eyes] #hud .seat[style*="top:79%"]{top:85%!important}
+ body[data-eyes] #hud .seat:not(.self){max-width:112px}
+}
 
 /* Table chat */
 .chat-trigger{position:relative;width:44px;height:44px;flex:none}

@@ -39,7 +39,7 @@ function loadScene() {
   if (window.LunaFelt?.createScene) return Promise.resolve(window.LunaFelt);
   return library ||= new Promise((ok, fail) => {
     const tag = document.createElement('script');
-    tag.src = '/lunafelt.js?v=lf7';
+    tag.src = '/lunafelt.js?v=lf8';
     tag.onload = () => window.LunaFelt?.createScene ? ok(window.LunaFelt) : fail();
     tag.onerror = fail;
     document.head.append(tag);
@@ -82,7 +82,7 @@ export function attach(slot, state, uid, theme) {
           const {view, seat, theme} = this.frame;
           const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
           this.scene.update(view, seat, {
-            mode:'game', embedded:true, camera:reduce?'fixed':'cinema', quality:'auto',
+            mode:'game', embedded:true, camera:'eyes', quality:'auto',
             motion:!reduce, short:reduce, highlight:[], theme
           });
           this.owner.dataset.lf = 'ready';
