@@ -32,7 +32,7 @@ const ico=(k,s,sw)=>'<svg class="ea-i" viewBox="0 0 24 24" width="'+(s||18)+'" h
 const S=4096;const D2R=Math.PI/180;
 const TER=['plain','grass','forest','jungle','wet','high','mount','desert','tundra','ice'];
 const TERN={plain:'平野',grass:'草原',forest:'森林',jungle:'熱帯雨林',wet:'湿地',high:'高原',mount:'山岳',desert:'砂漠',tundra:'ツンドラ',ice:'氷床'};
-const TERC={plain:'#5f8f4c',grass:'#9aa65c',forest:'#2f6438',jungle:'#1f5e33',wet:'#4a7560',high:'#8c8162',mount:'#76685a',desert:'#d6ba82',tundra:'#7f8c6e',ice:'#e6eef6'};
+const TERC={plain:'#7c9870',grass:'#a7ac78',forest:'#416d59',jungle:'#295e51',wet:'#548581',high:'#968974',mount:'#796f67',desert:'#d7bb84',tundra:'#849a8b',ice:'#dcebf1'};
 const RES=['food','energy','iron','metal','rare'];const RESN={food:'食料',energy:'エネルギー',iron:'鉄鉱石',metal:'非鉄金属',rare:'レアメタル'};
 const RESC={food:'#8fe07a',energy:'#ffc35a',iron:'#a9c1d6',metal:'#f09a66',rare:'#cfa8ff'};
 const GOV={dem:['民主制','GDP+10%・戦争中は安定度が下がりやすい'],mon:['立憲君主制','安定度+10・GDP+5%'],rep:['共和制','バランス型・部隊が5%安い'],soc:['社会主義','部隊が15%安い・食料+20%・GDP−10%'],mil:['軍事政権','攻撃力+15%・部隊10%安い・GDP−15%・安定度−10'],fed:['連邦制','建設が15%安い・10州以上でGDP+5%']};
@@ -47,9 +47,9 @@ const UNIT={inf:'歩兵',art:'砲兵',arm:'機甲',air:'航空',nav:'艦隊'};co
 const UFAC={inf:'camp',art:'arms',arm:'tank',air:'airb',nav:'yard'};
 const TECH={econ:['経済学','GDP +5%／Lv'],army:['陸軍戦術','歩兵・砲兵・機甲の攻撃と防御 +6%／Lv'],navy:['海空軍','航空団・艦隊の攻撃と防御 +6%／Lv'],infra:['インフラ','建設の費用と時間・移動 −5%／Lv'],logi:['兵站','人的資源の上限 +10%／Lv'],admin:['行政','Lv3：工事枠+1　Lv5：開拓団+1　Lv7：工事枠+1']};
 const RARC={UR:'#ff7ad9',SSR:'#ffcf4a',SR:'#c39bff',R:'#7fc8ff',N:'#b8c4d6'};const RARO={UR:0,SSR:1,SR:2,R:3,N:4};
-const CPUPAL=['#b9ad8c','#9fb59a','#ad9fbf','#bc9f98','#97adbf','#bcb594','#9fbcae','#bc9fb2','#acacac','#c2a98a','#8fae9f','#a8a2c8','#c79c8e','#a6b88f','#b7a0a0','#99b1b8'];
+const CPUPAL=['#9e8a72','#778e84','#8b839c','#a48379','#788e9c','#978b68','#64958e','#9b7e89','#809196','#ae9378','#6e898a','#828598','#ab897c','#828d74','#93847b','#728d99'];
 const NATPAL=['#ff5a4e','#ff9f1c','#ffd23f','#3ddc97','#2ec4ff','#4361ee','#9b5de5','#f15bb5','#00bbf9','#e63946','#06d6a0','#ffffff'];
-const XCOL='#d8cbb0';
+const XCOL='#d4c7a8';
 const EA=window.EA={on:false,mode:'globe',pol:true,sel:null,army:null,moveMode:false,plan:null,world:null,me:null,found:null,loaded:false,fx:[],wv:-1,cpu:{},cpuCap:new Map(),mil:new Map(),claims:new Map(),ownMap:new Map()};
 const $=id=>document.getElementById(id);const _dis=(id,v)=>{const e=document.getElementById(id);if(e)e.disabled=v};const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm=m=>{m=+m||0;const a=Math.abs(m);return (m<0?'−':'')+(a>=1e6?(a/1e6).toFixed(2)+'兆ドル':a>=100?(a>=1e4?Math.round(a/100).toLocaleString():(a/100).toFixed(a>=1000?0:1))+'億ドル':Math.round(a)+'百万ドル')};
@@ -88,10 +88,21 @@ async function loadWorld(){if(EA.loaded)return;const W=await (await fetch('geo/w
     L.forEach(p=>{bb=[Math.min(bb[0],p.bb[0]),Math.min(bb[1],p.bb[1]),Math.max(bb[2],p.bb[2]),Math.max(bb[3],p.bb[3])];const w=Math.sqrt(p.area);ax+=p.lx*w;ay+=p.ly*w;aw+=w});
     CTRY[cc]={cc,name,bb,lx:ax/aw,ly:ay/aw,ids:L.map(p=>p.id)}});
   const own=new Map();gs.forEach((g,i)=>{const walk=a=>{if(typeof a==='number'){const k=a<0?~a:a;(own.get(k)||own.set(k,[]).get(k)).push(i)}else a.forEach(walk)};walk(g.arcs||[])});
-  EA.borderC=new Path2D();EA.borderP=new Path2D();EA.coast=new Path2D();
-  own.forEach((o,k)=>{const a=arcs[k];const tgt=o.length<2?EA.coast:(P[o[0]].cc!==P[o[1]].cc?EA.borderC:EA.borderP);a.forEach((p,j)=>{const m=merc(p[0],p[1]);j?tgt.lineTo(m[0],m[1]):tgt.moveTo(m[0],m[1])})});
-  const da=decodeTopo(W.deco);['d','r','l'].forEach(k=>{(W.deco.objects[k].geometries||[]).forEach(g=>{const rings=geomRings(da,g);if(!rings.length)return;const path=new Path2D();rings.forEach(rg=>{rg.forEach((p,j)=>{const m=merc(p[0],p[1]);j?path.lineTo(m[0],m[1]):path.moveTo(m[0],m[1])});if(k!=='r')path.closePath()});DECO[k].push({path,k:(g.properties||{}).k})})});
-  EA.terrPath={};TER.forEach(t=>EA.terrPath[t]=new Path2D());P.forEach(p=>EA.terrPath[p.terr].addPath(p.path));
+  // 境界線を州単位に保持し、拡大時は画面内の分だけ結合する。
+  atlasBorders.length=0;atlasCache.clear();
+  own.forEach((o,k)=>{const a=arcs[k];const key=o.length<2?'coast':(P[o[0]].cc!==P[o[1]].cc?'borderC':'borderP');
+    const group=atlasBorders[o[0]]||(atlasBorders[o[0]]={});const tgt=group[key]||(group[key]=new Path2D());a.forEach((p,j)=>{const m=merc(p[0],p[1]);j?tgt.lineTo(m[0],m[1]):tgt.moveTo(m[0],m[1])})});
+  const da=decodeTopo(W.deco);['d','r','l'].forEach(k=>{(W.deco.objects[k].geometries||[]).forEach(g=>{const rings=geomRings(da,g);if(!rings.length)return;
+    const path=new Path2D(),bb=[Infinity,Infinity,-Infinity,-Infinity];
+    rings.forEach(rg=>{
+      rg.forEach((p,j)=>{
+        const [x,y]=merc(p[0],p[1]);
+        j?path.lineTo(x,y):path.moveTo(x,y);
+        bb[0]=Math.min(bb[0],x);bb[1]=Math.min(bb[1],y);bb[2]=Math.max(bb[2],x);bb[3]=Math.max(bb[3],y);
+      });
+      if(k!=='r')path.closePath()
+    });
+    DECO[k].push({path,bb,k:(g.properties||{}).k})})});
   CITIES.forEach(c=>{const m=merc(c[1],c[2]);c.x=m[0];c.y=m[1]});
   EA.loaded=true}
 
@@ -100,25 +111,100 @@ const RO=new Set(['geo_world','geo_me','geo_pinfo','geo_rank','geo_cpuinfo','geo
 /* v228：サーバー（ワールド）。サーバー2以降は geoN_xxx を呼ぶ */
 const WNOMAP=new Set(['geo_myworld','geo_worlds_info','geo_world_pick','geo_skin_list','geo_skin_buy','geo_skin_set']);
 function wfn(fn){return (EA.wid||1)>1&&fn.startsWith('geo_')&&!WNOMAP.has(fn)?'geo'+EA.wid+'_'+fn.slice(4):fn}
-const wName=w=>'サーバー'+(w||EA.wid||1);
-async function loadWid(){try{const r=await sb.rpc('geo_worlds_info');if(!r.error&&r.data){EA.worlds=r.data;const nw=r.data.me||1;if(nw!==(EA.wid||1)){EA.wid=nw;EA.wv=0;EA.world=null;EA.me=null}}}catch(e){}}
-async function switchWorld(w){const r=await rpc('geo_world_pick',{p_w:w});if(!r||!r.ok)return false;EA.wid=w;EA.wv=0;EA.world=null;EA.me=null;EA.ownMap=new Map();EA.cpuCap=new Map();EA.mil=new Map();EA.baseDirty=true;ovDirty=true;await loadWid();await refreshAll();EA.dirty=true;return true}
-function worldPicker(next){skinCss();const W=(EA.worlds&&EA.worlds.worlds)||[];const cur=EA.wid||1;const newest=W.length?W[W.length-1].wid:1;
+const isPlayerWorld=(w=EA.wid)=>w>=1000000;
+const wName=(w=EA.wid||1)=>EA.worlds?.worlds?.find(x=>x.wid===w)?.name||('サーバー'+w);
+let generation=0,frontier=null,changing=false;
+const lastServerKey=()=>'ea_server_'+me.id;
+function clearWorld(w){
+  endNukeAim();nukePolicy=null;nukePending=null;nukeBusy=false;clearTimeout(nukeClock);
+  EA.isAdmin=undefined;EA.adminQ=0;
+  ARMS=[];BOSSES=[];armyCache=null;EA.mapFinish=0;EA.viewAt=null;atlasTravel=atlasWide=null;stopMapMotion();stopGlobeMotion();
+  generation++;
+  frontier?.reset(); clearInterval(EA.chatT);clearTimeout(EA.bpT);clearTimeout(EA.autoT);
+  cancelAnimationFrame(moneyAnim);shownMoney=null;prevMe=null;if($('eaTim'))delete $('eaTim').dataset.expanded;
+  for(const k in PI)delete PI[k];
+  Object.assign(EA,{wid:w,wv:-1,world:null,me:null,meAt:0,baseKey:'',baseDirty:true,dirty:true,wpicked:false,
+    cpu:{},cpuCap:new Map(),mil:new Map(),claims:new Map(),ownMap:new Map(),nat:{},rel:{},bat:new Set(),rad:new Set(),front:new Set(),
+    sel:null,found:null,home:false,multiPick:null,pickPre:null,org:null,hlFac:null,resHL:null,nukeAim:null,lands:null,
+    fx:[],alHide:new Set(),alSeen:new Set(),alInit:false,bossSeen:null,alli:null,alliAt:0,cmdLog:[],repList:null,
+    landTab:'home',armyTab:'list',worldTab:'news',timers:[],bpLast:0,autoN:0,aiState:null,
+    chat:null});
+  ovDirty=true;cancelMove();closeModal();closePanel();
+  $('eaRes').scrollLeft=0;$('eaHome').classList.remove('on');$('eaUI').classList.remove('alarm');
+  $('eaCM')?.classList.remove('on'); $('eaAlert')?.remove();$('eaAdv')?.remove();
+  for(const id of ['eaTim','eaMis','eaCMLog','eaFx'])if($(id))$(id).replaceChildren();
+  const tick=$('eaTicker').firstChild;tick.textContent='';tick.dataset.h='';
+  hud();chatBadge();
+}
+async function loadWid(){
+  let prior=0;try{prior=Number(localStorage.getItem(lastServerKey()))}catch(e){}
+  const r=await sb.rpc('geo_worlds_info');
+  if(r.error||!r.data)throw Error('worlds');
+  const d=r.data;
+  if(isPlayerWorld(prior)){
+    const x=await sb.rpc('ax_worlds');
+    if(x.error||!x.data?.ok)throw Error('worlds');
+    d.worlds=d.worlds.concat(x.data.worlds);
+  }
+  const nw=d.worlds.find(x=>x.wid===prior&&x.joined)?.wid||d.me||1;
+  if(EA.wid!==nw||EA.account!==me.id)clearWorld(nw);
+  EA.worlds=d;EA.account=me.id;
+}
+async function switchWorld(w){
+  if(changing||!EA.worlds||!EA.worlds.worlds.some(x=>x.wid===w))return false;
+  if(EA.wid===w&&EA.me&&EA.world)return true;
+  changing=true;
+  try{
+    if(isPlayerWorld(w)){
+      const j=await sb.rpc('ax_join',{p_w:w});
+      if(j.error||!j.data?.ok){toast(j.data?.msg||'参加できませんでした');return false}
+    }else if(w!==EA.worlds.me){
+      const pick=await sb.rpc('geo_world_pick',{p_w:w});
+      if(pick.error||!pick.data?.ok){toast(pick.data?.msg||'選択できませんでした');return false}
+      EA.worlds.me=w;
+    }
+    try{if(isPlayerWorld(w))localStorage.setItem(lastServerKey(),String(w));else localStorage.removeItem(lastServerKey())}catch(e){}
+    clearWorld(w);loadUI('世界を切り替えています…',.5);
+    await refreshAll();EA.wpicked=true;
+    if(!EA.me||!EA.world){toast('読み込みに失敗しました。もう一度選んでね');return false}
+    if(alive()){
+      const c=P[EA.me.n.capital];if(c){GL.tlon=c.lon;GL.tlat=c.lat;flyTo(c.lon,c.lat,2.6)}
+    }
+    frontier?.badge();return true;
+  }catch(e){toast('通信できませんでした。もう一度試してね');return false}
+  finally{loadUI(null);changing=false}
+}
+function worldPicker(next){
+ if(frontier)return frontier.servers(next);
+ legacyPicker(next)
+}
+function legacyPicker(next){skinCss();const W=(EA.worlds&&EA.worlds.worlds)||[];const cur=EA.wid||1;const newest=W.length?W[W.length-1].wid:1;
   panel('wpick','<div class="ea-ph"><h3>サーバーをえらぶ<small>建国するサーバー。国をつくると、そのサーバーで遊びつづけます</small></h3><button class="ea-x" data-x>×</button></div><div class="ea-wl">'+W.map((w,i)=>'<button class="ea-wc'+(w.wid===cur?' on':'')+'" data-w="'+w.wid+'" style="--mi:'+i+'"><b>'+esc2(w.name)+(w.wid===newest&&W.length>1?' <em>新しい</em>':'')+'</b><small>プレイヤーの国 '+w.nations+' ・ '+new Date(w.opened).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'にひらいた</small><i>'+(w.wid===newest&&W.length>1?'みんな同じスタートライン。はじめての人におすすめ':'先に始めた人たちの国がある、にぎやかな地球')+'</i></button>').join('')+'</div><div class="ea-row" style="margin-top:12px"><button class="ea-b pri big shine" id="eaWGo">'+esc2(wName(cur))+'で建国する</button></div>',true);
   document.querySelectorAll('#eaPanel [data-w]').forEach(b=>b.onclick=async()=>{const w=+b.dataset.w;if(w===(EA.wid||1))return;b.classList.add('ea-busy');const ok=await switchWorld(w);if(ok){toast(wName(w)+'にしました');worldPicker(next)}});
   const go=$('eaWGo');if(go)go.onclick=()=>{EA.wpicked=true;closePanel();next()}}
-async function rpc(fn,args,quiet){const ae=document.activeElement;const btn=!quiet&&ae&&ae.closest?ae.closest('#eaUI button'):null;if(btn)btn.classList.add('ea-busy');
-  try{for(let i=0;i<2;i++){let res;try{const fw=wfn(fn);res=await (window.edgeRpc?window.edgeRpc(fw,args||{}):sb.rpc(fw,args||{}))}catch(e){res={error:{message:'network '+(e&&e.message||'')}}}const{data,error}=res;
+async function rpc(fn,args,quiet){const scope=generation,w=EA.wid;const ae=document.activeElement;const btn=!quiet&&ae&&ae.closest?ae.closest('#eaUI button'):null;if(btn)btn.classList.add('ea-busy');
+  try{for(let i=0;i<2;i++){if(scope!==generation)return null;
+    let res;try{const fw=wfn(fn);
+      if(isPlayerWorld(w)&&fn.startsWith('geo_')){
+        if(WNOMAP.has(fn)||['geo_convert','geo_pay','geo_colink','geo_coorder'].includes(fn)){
+          if(!quiet)toast('この操作は公式サーバー専用です');return null
+        }
+        res=await sb.rpc('ax_rpc',{p_w:w,p_fn:fn,p_args:args||{}});
+      }else res=await (window.edgeRpc?window.edgeRpc(fw,args||{}):sb.rpc(fw,args||{}));
+      if(scope!==generation)return null
+    }catch(e){res={error:{message:'network '+(e&&e.message||'')}}}const{data,error}=res;
     if(!error){if(data&&data.ok===false&&!quiet)advSay(data.msg||'できませんでした','warn');return data}
     const m=(error.message||'')+' '+(error.code||'')+' '+(error.status||'');const tmo=/57014|timeout|503|upstream/i.test(m),net=/network|fetch|Failed|connection/i.test(m);
-    if(i===0&&(tmo||(net&&RO.has(fn)))){await new Promise(r=>setTimeout(r,RO.has(fn)?700:1200));continue}
+    if(i===0&&RO.has(fn)&&(tmo||net)){await new Promise(r=>setTimeout(r,RO.has(fn)?700:1200));continue}
     if(!quiet)toast(tmo||net?'サーバーが混んでいます。少し待ってから、もう一度おしてね':'通信エラー：'+(error.message||'').slice(0,40));return null}
   }finally{if(btn)btn.classList.remove('ea-busy')}}
 async function seedIfNeeded(){const st=await rpc('geo_seed_status',{},true);if(!st)return false;const done=st.done||{};const parts=['c','s0','s1','s2','s3','s4','s5','s6'].filter(k=>!done[k]);if(!parts.length)return true;
   loadUI('世界をつくっています…',0);let i=0;for(const k of parts){const txt=await (await fetch('geo/seed/'+k+'.json')).text();const r=await rpc('geo_seed',{p_part:k,p_data:txt},true);if(!r||!r.ok){loadUI('準備に失敗しました。もう一度ひらいてね',-1);return false}i++;loadUI('世界をつくっています… '+i+'/'+parts.length,i/parts.length)}
   loadUI(null);return true}
 let prevMe=null;
-async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if(!w)return;rpc('geo_rad_list',{},true).then(r=>{EA.rad=new Set(Array.isArray(r)?r:[]);EA.dirty=true}).catch(()=>{});
+async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if(!w)return;
+  if(nukeOk()&&(w.own||EA.rad?.size&&Date.now()-radChecked>30000))refreshRad();
+  if(!w.own)return;
   if(w.now)srvOff=new Date(w.now).getTime()+(w._age||0)-Date.now();
   if(w.cpu){EA.cpu={};EA.cpuCap=new Map();w.cpu.forEach(c=>{EA.cpu[c[0]]={name:c[1],cap:c[2],alive:c[3]};if(c[3])EA.cpuCap.set(c[2],c[0])});ovDirty=true}
   if(w.mil){EA.mil=new Map(w.mil.map(x=>[x[0],x[1]]))}
@@ -131,8 +217,8 @@ async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if
   EA.world=w;EA.nat={};w.nations.forEach(n=>EA.nat[n.k]=n);EA.rel={};(w.rel||[]).forEach(r=>{EA.rel[r.a+'|'+r.b]=r});try{calcFront()}catch(e){}EA.bat=new Set(w.battles.map(b=>b.prov));
   oldB.forEach(p=>{if(!EA.bat.has(p))fxEnd(p)});
   try{if(warPrev&&warPrev.length)warWinCheck(warPrev,old)}catch(e){}
-  newsTicker();EA.dirty=true;ovDirty=true;hud();try{alertCheck()}catch(e){}try{bossWatch()}catch(e){}}
-async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m)return;const before=EA.me;EA.me=m;diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('dot',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
+  EA.dirty=true;ovDirty=true;hud();try{alertCheck()}catch(e){}try{bossWatch()}catch(e){}}
+async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;EA.me=m;if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('dot',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
 async function refreshAll(){await Promise.all([refreshWorld(),refreshMe()])}
 const myKey=()=>me?'u:'+me.id:'';
 const alive=()=>!!(EA.me&&EA.me.n&&EA.me.n.alive);
@@ -195,7 +281,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 .ea-rc .ea-i{opacity:.95}.ea-rc.low{border-color:rgba(255,90,78,.7);color:#ffb3ab}.ea-rc em{font-style:normal;font-size:10px;opacity:.65;font-weight:700}
 #eaTicker{position:absolute;left:10px;right:58px;top:calc(88px + var(--safe-t,0px));height:22px;overflow:hidden;z-index:2;font-size:11.5px;opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 #eaTicker div{position:absolute;white-space:nowrap;top:3px;left:0;animation:eaTick 40s linear infinite;color:#cfe0ff}#eaTicker b{color:#ffcf7a;margin-right:4px}#eaTicker i{font-style:normal;margin:0 16px;opacity:.4}
-@keyframes eaTick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@keyframes eaTick{from{transform:translateX(2em)}to{transform:translateX(-100%)}}
 #eaSide{position:absolute;right:10px;top:calc(92px + var(--safe-t,0px));display:flex;flex-direction:column;gap:7px;z-index:3}
 .ea-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#ff4a3d;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px #0a1020;animation:eaPop .4s}
 .ea-b.ring::before{content:'';position:absolute;inset:-4px;border-radius:15px;border:2px solid #ffcf4a;animation:eaRing 1.4s infinite}
@@ -243,7 +329,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 .au-btns{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}.au-btns .ea-b{padding:6px 10px;font-size:12px}
 .au-mc .ea-ev-b{max-height:82vh;overflow:auto;text-align:left}
 .au-l{display:block;font-size:12px;font-weight:800;margin:12px 2px 6px;opacity:.9}.au-l small{font-weight:600;opacity:.7}
-.au-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:14px}
+#eaUI .au-in{display:block;margin-top:0;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:14px}
 .au-arms{display:flex;flex-direction:column;gap:5px;max-height:34vh;overflow:auto}
 .au-ck,.au-md{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer}
 .au-ck input,.au-md input{margin-top:3px;flex:0 0 auto;accent-color:#ffb02e}.au-ck b,.au-md b{display:block;font-size:13px}.au-ck small,.au-md small{display:block;font-size:11px;opacity:.7;line-height:1.5}
@@ -302,7 +388,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 
 
 .ea-flt{position:absolute;transform:translateX(-50%);font-weight:900;font-size:15px;color:#ffe08a;text-shadow:0 2px 8px rgba(0,0,0,.7);animation:eaFloat 1.6s ease-out forwards;pointer-events:none;white-space:nowrap;z-index:8}
-.ea-chatbox{height:min(46vh,420px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;background:rgba(0,0,0,.18);border-radius:14px;margin-bottom:8px;overscroll-behavior:contain}.ea-cm{display:flex;gap:6px;align-items:flex-end;max-width:88%;padding:0 6px}.ea-cm.me{align-self:flex-end;flex-direction:row-reverse}.ea-cm-f{border:0;background:none;padding:0;flex:none;cursor:pointer}.ea-cm-f img{border-radius:4px;display:block}.ea-cm-b{background:rgba(255,255,255,.09);border-radius:14px 14px 14px 4px;padding:6px 10px;min-width:0}.ea-cm.me .ea-cm-b{background:linear-gradient(135deg,#3d8bff,#6a5dff);border-radius:14px 14px 4px 14px}.ea-cm-b small{display:block;font-size:10.5px;opacity:.85;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ea-cm-b p{margin:0;font-size:13.5px;line-height:1.5;word-break:break-word;white-space:pre-wrap}.ea-cm-b time{display:block;font-size:9.5px;opacity:.55;text-align:right}.ea-cm-empty{text-align:center;font-size:12px;opacity:.6;margin:auto 12px}.ea-atag.mini{font-size:9px;padding:0 4px}.ea-chat-top{display:flex;align-items:center;gap:8px;margin:0 0 6px}.ea-chat-top small{opacity:.7;font-size:11px}.ea-alv{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(80,160,255,.18),rgba(160,90,255,.12));border:1px solid rgba(140,180,255,.3);border-radius:14px;padding:10px 12px;margin:8px 0}.ea-alv-l{text-align:center;flex:none}.ea-alv-l b{display:block;font-size:24px;font-weight:900;color:#bfe0ff;line-height:1}.ea-alv-l small{font-size:9.5px;opacity:.7}.ea-alv-r{flex:1;min-width:0}.ea-alv-bar{height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:4px}.ea-alv-bar u{display:block;height:100%;background:linear-gradient(90deg,#5ab0ff,#b07cff);border-radius:9px;transition:width .6s}.ea-alv-r small{font-size:11px;opacity:.85}.ea-alv-r small b{color:#9fffb0}.ea-abuffs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.ea-abuff{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:12px;padding:8px 4px;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.ea-abuff>span{font-size:20px}.ea-abuff b{font-size:12px}.ea-abuff small{font-size:9.5px;opacity:.75;line-height:1.3}.ea-abuff em{font-style:normal;font-size:10px;color:#ffd36a;margin-top:2px}.ea-abuff:disabled{opacity:.55}.ea-abuff.on{opacity:1;border-color:#ffd23f;background:rgba(255,210,63,.14);box-shadow:0 0 14px rgba(255,210,63,.25)}.ea-alog{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}.ea-alog div{display:flex;gap:7px;align-items:flex-start;font-size:12px;background:rgba(255,255,255,.04);border-radius:9px;padding:5px 8px}.ea-alog p{margin:0;flex:1;line-height:1.45}.ea-alog time{font-size:10px;opacity:.55;flex:none}#eaCM{position:absolute;right:6px;bottom:calc(var(--nav) + 8px);width:min(62vw,270px);z-index:3;display:none;flex-direction:column;gap:3px;pointer-events:none}#eaCM.on{display:flex}#eaUI.pan #eaCM{display:none}#eaCM .cm-tabs{display:flex;gap:3px;justify-content:flex-end;pointer-events:auto}#eaCM .cm-tabs button{border:0;background:none;color:rgba(255,255,255,.6);font:inherit;font-size:11px;font-weight:800;padding:2px 5px;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8)}#eaCM .cm-tabs button.on{color:#ffd23f}#eaCM .cm-tabs button i{font-style:normal;color:#ff6a6a;margin-left:2px}#eaCM .cm-log{max-height:24vh;overflow:auto;display:flex;flex-direction:column;gap:2px;pointer-events:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}#eaCM .cm-log::-webkit-scrollbar{display:none}#eaCM .cm-m{font-size:12px;line-height:1.4;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.6);word-break:break-word;animation:eaUp .3s}#eaCM .cm-m b{font-weight:900;margin-right:4px;cursor:pointer}#eaCM .cm-m.me b{color:#9fd0ff!important}#eaCM .cm-m small{opacity:.55;font-size:9.5px;margin-left:4px}#eaCM .cm-e{font-size:11px;opacity:.65;text-shadow:0 1px 3px #000}#eaCM .cm-d{display:flex;flex-wrap:wrap;gap:4px}#eaCM .cm-d button{border:0;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:11px;padding:3px 8px;border-radius:999px}#eaCM .cm-in{display:none}#eaCM .cm-log{cursor:pointer;max-height:15vh}.ea-chmini{display:flex;align-items:center;gap:6px;font-size:11.5px;opacity:.8;margin-top:4px}#eaCM .cm-in input{flex:1;min-width:0;background:rgba(0,0,0,.4);border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px 8px 0 0;outline:none;-webkit-user-select:text;user-select:text}#eaCM .cm-in input:focus{outline:none!important;box-shadow:none!important;border-color:transparent!important;border-bottom:1px solid rgba(255,210,63,.7)!important}#eaCM .cm-in button{border:0;background:none;color:#ffd23f;padding:0 4px;filter:drop-shadow(0 1px 2px #000)}.ea-resc{cursor:pointer}.ea-resdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.ea-resl{margin:0 0 6px;padding-left:18px;font-size:12.5px;line-height:1.7}.ea-resp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;margin:8px 0}.ea-resp>b{display:block;font-size:13.5px}.ea-resp>small{display:block;font-size:11px;opacity:.75;margin:2px 0 6px}.ea-resp-n{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ea-resp-n div{background:rgba(0,0,0,.2);border-radius:9px;padding:6px 8px}.ea-resp-n small{display:block;font-size:10.5px;opacity:.7}.ea-resp-n b{font-size:15px;color:#9fffb0}#eaResHL{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--safe-t,0px));z-index:5;display:flex;gap:2px;background:rgba(8,12,28,.9);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.4)}#eaResHL button{border:0;background:none;color:#fff;font:inherit;font-size:12px;font-weight:800;padding:5px 10px;display:flex;align-items:center;gap:6px}#eaResHL i{width:10px;height:10px;border-radius:50%;display:inline-block}#eaUI.pan #eaResHL,#eaUI.pan #eaAlert{display:none}#eaUI.alarm::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 60px 18px rgba(255,30,30,.55);animation:eaAlarm 1.1s ease-in-out infinite}@keyframes eaAlarm{50%{box-shadow:inset 0 0 30px 6px rgba(255,30,30,.15)}}#eaAlert{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--safe-t,0px));z-index:7;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#b0101a,#ff2d2d,#b0101a);background-size:200% 100%;animation:eaAlBg 1.4s linear infinite;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:900;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 8px 24px rgba(255,0,0,.45);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}@keyframes eaAlBg{to{background-position:-200% 0}}#eaAlert b{animation:eaBlink .7s steps(2) infinite}#eaAlert{padding:0!important;gap:0!important}#eaAlert button{border:0;background:none;color:#fff;font:inherit;font-weight:900;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eaAlert .al-go{max-width:78vw;font-size:12.5px}#eaAlert .al-x{border-left:1px solid rgba(255,255,255,.35);font-size:13px;padding:7px 12px}.ea-emg .emg-x{position:absolute;top:calc(56px + var(--safe-t,0px));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;z-index:2}@keyframes eaBlink{50%{opacity:.25}}.ea-emg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(90,0,0,.82),rgba(25,0,0,.95));animation:eaEmgIn .25s ease-out}@keyframes eaEmgIn{from{opacity:0}}.ea-emg::before,.ea-emg::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#ffd000 0 22px,#111 22px 44px);animation:eaStripe 1s linear infinite;opacity:.9}.ea-emg::before{top:calc(10px + var(--safe-t,0px))}.ea-emg::after{bottom:24px}@keyframes eaStripe{to{background-position:62px 0}}.ea-emg .ic{font-size:72px;animation:eaSiren .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 24px #ff2020)}@keyframes eaSiren{to{transform:scale(1.15) rotate(-6deg)}}.ea-emg h2{margin:6px 0 0;font-size:40px;font-weight:900;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #ff2020,0 4px 0 #600;animation:eaBlink .6s steps(2) 4}.ea-emg p{margin:8px 20px 18px;font-size:15px;font-weight:800;text-align:center;line-height:1.6;color:#ffe0e0}.ea-emg p b{color:#ffd000}.ea-emg .row{display:flex;gap:8px}.ea-emg button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:900;font-size:15px}.ea-emg .go{background:#ffd000;color:#3a0000;box-shadow:0 0 20px rgba(255,208,0,.6)}.ea-emg .no{background:rgba(255,255,255,.15);color:#fff}.ea-boss{display:flex;gap:12px;align-items:center;background:radial-gradient(circle at 20% 50%,rgba(255,80,60,.25),rgba(0,0,0,.2));border:1px solid rgba(255,120,90,.35);border-radius:14px;padding:10px 12px}.ea-boss-ic{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.4);box-shadow:0 0 0 3px #ffd23f,0 0 24px var(--bc);animation:eaSiren 1.4s ease-in-out infinite alternate}.ea-boss-hp{flex:1}.ea-boss-hp div{height:12px;border-radius:12px;background:rgba(0,0,0,.5);overflow:hidden;margin-bottom:4px}.ea-boss-hp u{display:block;height:100%;background:linear-gradient(90deg,#ff3b3b,#ff9a3c)}.ea-boss-hp b{font-size:12.5px}.ea-li.me{border-color:#ffd23f}.ea-boss-ic{overflow:hidden}.ea-boss-ic img{width:120%;height:120%;object-fit:cover}.ea-bossin{background:radial-gradient(circle,rgba(70,20,0,.85),rgba(15,5,0,.95))}.ea-bossin::before,.ea-bossin::after{background:repeating-linear-gradient(-45deg,#ff7a00 0 22px,#1a0800 22px 44px)}.ea-bossin .emb{width:96px;height:96px;object-fit:contain;animation:eaSiren .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px #ff5a00)}.ea-bossin .bim{width:min(62vw,240px);aspect-ratio:1;object-fit:contain;margin-top:4px;animation:eaUp .5s .2s both;filter:drop-shadow(0 0 26px rgba(255,120,0,.7))}.ea-bossin h2{color:#ffe0a0;text-shadow:0 0 18px #ff6a00,0 4px 0 #602000}.ea-loot{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ea-loot span{font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(255,207,74,.12);border:1px solid rgba(255,207,74,.3);color:#ffe3a0;white-space:nowrap}.ea-loot.big span{font-size:12px;padding:4px 9px}.ea-lootsum{background:linear-gradient(135deg,rgba(255,190,60,.16),rgba(255,120,60,.08));border:1px solid rgba(255,207,74,.35);border-radius:14px;padding:10px 12px;margin-bottom:10px}.ea-lootsum b{font-size:13.5px}.ea-lootsum small{margin-left:8px;opacity:.75;font-size:11px}.rp-loot{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.2);animation:eaUp .5s .3s both}.rp-loot b{display:block;font-size:13px;color:#ffd36a;margin-bottom:2px}.win .rp-loot b{color:#5a2600}.win .rp-loot .ea-loot span{background:rgba(60,20,0,.55);border-color:rgba(60,20,0,.3);color:#fff}.win .rp-loot{border-top-color:rgba(60,20,0,.25)}.ea-cmdlog{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ea-cmdlog .q{align-self:flex-end;background:linear-gradient(135deg,#3d8bff,#6a5dff);padding:7px 11px;border-radius:14px 14px 4px 14px;font-size:13px;max-width:85%}
+.ea-atag.mini{font-size:9px;padding:0 4px}.ea-alv{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(80,160,255,.18),rgba(160,90,255,.12));border:1px solid rgba(140,180,255,.3);border-radius:14px;padding:10px 12px;margin:8px 0}.ea-alv-l{text-align:center;flex:none}.ea-alv-l b{display:block;font-size:24px;font-weight:900;color:#bfe0ff;line-height:1}.ea-alv-l small{font-size:9.5px;opacity:.7}.ea-alv-r{flex:1;min-width:0}.ea-alv-bar{height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:4px}.ea-alv-bar u{display:block;height:100%;background:linear-gradient(90deg,#5ab0ff,#b07cff);border-radius:9px;transition:width .6s}.ea-alv-r small{font-size:11px;opacity:.85}.ea-alv-r small b{color:#9fffb0}.ea-abuffs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.ea-abuff{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:12px;padding:8px 4px;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.ea-abuff>span{font-size:20px}.ea-abuff b{font-size:12px}.ea-abuff small{font-size:9.5px;opacity:.75;line-height:1.3}.ea-abuff em{font-style:normal;font-size:10px;color:#ffd36a;margin-top:2px}.ea-abuff:disabled{opacity:.55}.ea-abuff.on{opacity:1;border-color:#ffd23f;background:rgba(255,210,63,.14);box-shadow:0 0 14px rgba(255,210,63,.25)}.ea-alog{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}.ea-alog div{display:flex;gap:7px;align-items:flex-start;font-size:12px;background:rgba(255,255,255,.04);border-radius:9px;padding:5px 8px}.ea-alog p{margin:0;flex:1;line-height:1.45}.ea-alog time{font-size:10px;opacity:.55;flex:none}#eaCM{position:absolute;right:6px;bottom:calc(var(--nav) + 8px);width:min(62vw,270px);z-index:3;display:none;flex-direction:column;gap:3px;pointer-events:none}#eaCM.on{display:flex}#eaUI.pan #eaCM{display:none}.ea-resc{cursor:pointer}.ea-resdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.ea-resl{margin:0 0 6px;padding-left:18px;font-size:12.5px;line-height:1.7}.ea-resp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;margin:8px 0}.ea-resp>b{display:block;font-size:13.5px}.ea-resp>small{display:block;font-size:11px;opacity:.75;margin:2px 0 6px}.ea-resp-n{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ea-resp-n div{background:rgba(0,0,0,.2);border-radius:9px;padding:6px 8px}.ea-resp-n small{display:block;font-size:10.5px;opacity:.7}.ea-resp-n b{font-size:15px;color:#9fffb0}#eaResHL{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--safe-t,0px));z-index:5;display:flex;gap:2px;background:rgba(8,12,28,.9);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.4)}#eaResHL button{border:0;background:none;color:#fff;font:inherit;font-size:12px;font-weight:800;padding:5px 10px;display:flex;align-items:center;gap:6px}#eaResHL i{width:10px;height:10px;border-radius:50%;display:inline-block}#eaUI.pan #eaResHL,#eaUI.pan #eaAlert{display:none}#eaUI.alarm::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 60px 18px rgba(255,30,30,.55);animation:eaAlarm 1.1s ease-in-out infinite}@keyframes eaAlarm{50%{box-shadow:inset 0 0 30px 6px rgba(255,30,30,.15)}}#eaAlert{position:absolute;left:50%;transform:translateX(-50%);top:calc(150px + var(--safe-t,0px));z-index:7;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#b0101a,#ff2d2d,#b0101a);background-size:200% 100%;animation:eaAlBg 1.4s linear infinite;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:900;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 8px 24px rgba(255,0,0,.45);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}@keyframes eaAlBg{to{background-position:-200% 0}}#eaAlert b{animation:eaBlink .7s steps(2) infinite}#eaAlert{padding:0!important;gap:0!important}#eaAlert button{border:0;background:none;color:#fff;font:inherit;font-weight:900;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eaAlert .al-go{max-width:78vw;font-size:12.5px}#eaAlert .al-x{border-left:1px solid rgba(255,255,255,.35);font-size:13px;padding:7px 12px}.ea-emg .emg-x{position:absolute;top:calc(56px + var(--safe-t,0px));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;z-index:2}@keyframes eaBlink{50%{opacity:.25}}.ea-emg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(90,0,0,.82),rgba(25,0,0,.95));animation:eaEmgIn .25s ease-out}@keyframes eaEmgIn{from{opacity:0}}.ea-emg::before,.ea-emg::after{content:'';position:absolute;left:0;right:0;height:34px;background:repeating-linear-gradient(-45deg,#ffd000 0 22px,#111 22px 44px);animation:eaStripe 1s linear infinite;opacity:.9}.ea-emg::before{top:calc(10px + var(--safe-t,0px))}.ea-emg::after{bottom:24px}@keyframes eaStripe{to{background-position:62px 0}}.ea-emg .ic{font-size:72px;animation:eaSiren .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 24px #ff2020)}@keyframes eaSiren{to{transform:scale(1.15) rotate(-6deg)}}.ea-emg h2{margin:6px 0 0;font-size:40px;font-weight:900;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #ff2020,0 4px 0 #600;animation:eaBlink .6s steps(2) 4}.ea-emg p{margin:8px 20px 18px;font-size:15px;font-weight:800;text-align:center;line-height:1.6;color:#ffe0e0}.ea-emg p b{color:#ffd000}.ea-emg .row{display:flex;gap:8px}.ea-emg button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:900;font-size:15px}.ea-emg .go{background:#ffd000;color:#3a0000;box-shadow:0 0 20px rgba(255,208,0,.6)}.ea-emg .no{background:rgba(255,255,255,.15);color:#fff}.ea-boss{display:flex;gap:12px;align-items:center;background:radial-gradient(circle at 20% 50%,rgba(255,80,60,.25),rgba(0,0,0,.2));border:1px solid rgba(255,120,90,.35);border-radius:14px;padding:10px 12px}.ea-boss-ic{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.4);box-shadow:0 0 0 3px #ffd23f,0 0 24px var(--bc);animation:eaSiren 1.4s ease-in-out infinite alternate}.ea-boss-hp{flex:1}.ea-boss-hp div{height:12px;border-radius:12px;background:rgba(0,0,0,.5);overflow:hidden;margin-bottom:4px}.ea-boss-hp u{display:block;height:100%;background:linear-gradient(90deg,#ff3b3b,#ff9a3c)}.ea-boss-hp b{font-size:12.5px}.ea-li.me{border-color:#ffd23f}.ea-boss-ic{overflow:hidden}.ea-boss-ic img{width:120%;height:120%;object-fit:cover}.ea-bossin{background:radial-gradient(circle,rgba(70,20,0,.85),rgba(15,5,0,.95))}.ea-bossin::before,.ea-bossin::after{background:repeating-linear-gradient(-45deg,#ff7a00 0 22px,#1a0800 22px 44px)}.ea-bossin .emb{width:96px;height:96px;object-fit:contain;animation:eaSiren .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px #ff5a00)}.ea-bossin .bim{width:min(62vw,240px);aspect-ratio:1;object-fit:contain;margin-top:4px;animation:eaUp .5s .2s both;filter:drop-shadow(0 0 26px rgba(255,120,0,.7))}.ea-bossin h2{color:#ffe0a0;text-shadow:0 0 18px #ff6a00,0 4px 0 #602000}.ea-loot{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ea-loot span{font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(255,207,74,.12);border:1px solid rgba(255,207,74,.3);color:#ffe3a0;white-space:nowrap}.ea-loot.big span{font-size:12px;padding:4px 9px}.ea-lootsum{background:linear-gradient(135deg,rgba(255,190,60,.16),rgba(255,120,60,.08));border:1px solid rgba(255,207,74,.35);border-radius:14px;padding:10px 12px;margin-bottom:10px}.ea-lootsum b{font-size:13.5px}.ea-lootsum small{margin-left:8px;opacity:.75;font-size:11px}.rp-loot{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.2);animation:eaUp .5s .3s both}.rp-loot b{display:block;font-size:13px;color:#ffd36a;margin-bottom:2px}.win .rp-loot b{color:#5a2600}.win .rp-loot .ea-loot span{background:rgba(60,20,0,.55);border-color:rgba(60,20,0,.3);color:#fff}.win .rp-loot{border-top-color:rgba(60,20,0,.25)}.ea-cmdlog{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ea-cmdlog .q{align-self:flex-end;background:linear-gradient(135deg,#3d8bff,#6a5dff);padding:7px 11px;border-radius:14px 14px 4px 14px;font-size:13px;max-width:85%}
 .ea-cmdlog .a{display:flex;gap:7px;align-items:flex-start;max-width:92%}.ea-cmdlog .a>div:last-child{white-space:pre-line}.ea-cmdlog .a.think>div:last-child{animation:eaThink 1s ease-in-out infinite;letter-spacing:.2em}@keyframes eaThink{50%{opacity:.35}}.ea-cmdlog .a .ea-advim,.ea-cmdlog .a .ea-adv-fb{width:30px;height:30px;border-radius:9px;flex:none;overflow:hidden;object-fit:cover}.ea-cmdlog .a div{background:rgba(255,255,255,.07);padding:7px 11px;border-radius:4px 14px 14px 14px;font-size:13px;line-height:1.55}
 .ea-sugg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.ea-sugg::-webkit-scrollbar{display:none}.ea-sugg button{flex:none}
 .ea-guide{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ea-gc{border-radius:15px;padding:11px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);text-align:left;color:inherit;font-family:inherit}
@@ -439,11 +525,17 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 `;document.head.appendChild(s)}
 
 /* ---------- 画面の骨組み ---------- */
-function build(){if($('eaUI'))return;css();const u=document.createElement('div');u.id='eaUI';u.innerHTML=
+function build(){if($('eaUI'))return;css();
+ for(const file of ['earth-atlas','earth-frontier','earth-summit','earth-comms','earth-polish','earth-orbit','earth-siege','earth-branches']){
+    const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v=7';document.head.appendChild(link)
+ }
+ // 地図の取得中に拡張画面も先読みする。
+ const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=7';document.head.appendChild(preload);
+ const u=document.createElement('div');u.id='eaUI';u.innerHTML=
  '<canvas id="eaMap"></canvas><div id="eaGlobeHit"></div>'+
  '<div id="eaTop"><button class="ea-b" id="eaBack" aria-label="もどる">'+ico('back')+'</button><button class="ea-nat" id="eaNat" style="color:inherit;font-family:inherit;text-align:left"></button><div class="ea-pw" id="eaPw"><small>総合戦力</small><b>0</b></div></div>'+
- '<div id="eaRes"></div><div id="eaTicker"><div></div></div>'+
- '<div id="eaSide"><button class="ea-b" id="eaView" aria-label="地球/地図">'+ico('map')+'</button><button class="ea-b" id="eaLayer" aria-label="地図の種類">'+ico('layers')+'</button><button class="ea-b" id="eaHome" aria-label="自国モード">'+ico('home')+'</button><button class="ea-b" id="eaMkt" aria-label="市場">'+ico('shop')+'</button><button class="ea-b" id="eaBell" aria-label="決断">'+ico('bell')+'</button><button class="ea-b" id="eaChat" aria-label="チャット">'+ico('chat')+'</button><button class="ea-b ea-help" id="eaHelp" aria-label="このゲームの説明">？</button></div>'+'<div id="eaCM"><div class="cm-tabs"><button data-cmt="all">全体</button><button data-cmt="alli">連合軍</button><button data-cmt="dm">個人</button><button data-cmt="x" aria-label="とじる">✕</button></div><div class="cm-log" id="eaCMLog"></div><div class="cm-in"><input id="eaCMIn" maxlength="200" placeholder="メッセージ" enterkeyhint="send"><button id="eaCMGo" aria-label="送信">'+ico('send',15)+'</button></div></div>'+
+ '<div id="eaRes"></div><div id="eaTicker"><div></div></div><button id="axBadge" hidden></button><button id="axBody" aria-label="地図の切り替え" hidden></button>'+
+ '<div id="eaSide"><button type="button" class="ea-b" id="eaMore" aria-expanded="false" aria-label="地図の操作メニュー"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></button><button class="ea-b" id="eaView" aria-label="地球/地図">'+ico('map')+'</button><button class="ea-b" id="eaArmLayer" aria-label="軍のマークを表示" aria-pressed="true">'+ico('sword')+'</button><button class="ea-b" id="eaLayer" aria-label="地図の種類">'+ico('layers')+'</button><button class="ea-b" id="eaHome" aria-label="自国モード">'+ico('home')+'</button><button class="ea-b" id="eaMkt" aria-label="市場">'+ico('shop')+'</button><button class="ea-b" id="eaBell" aria-label="決断">'+ico('bell')+'</button><button class="ea-b" id="eaChat" aria-label="チャット">'+ico('chat')+'</button><button class="ea-b ea-help" id="eaHelp" aria-label="このゲームの説明">？</button></div>'+'<div id="eaCM">'+ico('chat',17)+'<button id="eaCMLog" type="button">全体チャットを開く</button><button id="eaCMClose" type="button" aria-label="地図のチャットを隠す">'+ico('x',16)+'</button></div>'+
  '<div class="ea-legend" id="eaLegend"><span><i style="background:'+XCOL+'"></i>まだ誰も治めていない土地</span><span><i style="background:#c9a58e"></i>CPUの都市国家</span><span><i style="background:#ff5a4e"></i>武装勢力</span></div>'+
  '<div id="eaMis"></div><div id="eaTim"></div>'+
  '<nav id="eaNav"><button data-nv="land">'+ico('flag',21)+'国家</button><button data-nv="army">'+ico('sword',21)+'軍事</button><button data-nv="cmd" class="cmd" aria-label="命令"><span>'+ico('cmd',24,2)+'</span></button><button data-nv="dip">'+ico('dip',21)+'外交</button><button data-nv="world">'+ico('globe',21)+'世界</button></nav>'+
@@ -451,11 +543,27 @@ function build(){if($('eaUI'))return;css();const u=document.createElement('div')
  document.body.appendChild(u);
  $('eaBack').onclick=()=>{H(8);if($('eaModal').classList.contains('on')){closeModal();return}if(EA.moveMode){cancelMove();return}if($('eaPanel').classList.contains('on')){closePanel();return}warpTo('galaxy')};
  $('eaView').onclick=()=>{H(6);setMode(EA.mode==='map'?'globe':'map')};
+ $('eaMore').onclick=()=>{const btn=$('eaMore');H(5);btn.setAttribute('aria-expanded',btn.getAttribute('aria-expanded')!=='true'?'true':'false')};
+ u.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#eaSide')&&$('eaMore').getAttribute('aria-expanded')==='true')$('eaMore').setAttribute('aria-expanded','false')},{passive:true});
+ const layer=$('eaArmLayer');
+ try{EA.hideArmies=localStorage.getItem('ea_hide_armies')==='1'}catch(_){}
+ layer.setAttribute('aria-pressed',String(!EA.hideArmies));
+ layer.onclick=()=>{
+   H(6);EA.hideArmies=!EA.hideArmies;layer.setAttribute('aria-pressed',String(!EA.hideArmies));
+   try{localStorage.setItem('ea_hide_armies',EA.hideArmies?'1':'0')}catch(_){}
+   ARMS=[];EA.dirty=EA.baseDirty=true;
+   toast(EA.hideArmies?'軍のマークを隠しました。選択中の軍は残ります。':'軍のマークを表示します');
+ };
+ if(window.ResizeObserver){
+   const safe=new ResizeObserver(reserveMapUI);
+   for(const id of ['eaSide','eaNav','eaRes','axBadge','axBody','eaTim','eaMis','eaCM'])safe.observe($(id));
+   window.addEventListener('resize',reserveMapUI);
+ }
  $('eaLayer').onclick=()=>{H(6);EA.pol=!EA.pol;legend();advSay(EA.pol?'政治の地図：国ごとの色で表示します':'地形の地図：山・森・砂漠など、戦いやすさが分かります');EA.dirty=true};
  $('eaHome').onclick=()=>{H(6);toggleHome()};
  $('eaMkt').onclick=()=>{H(6);openLand('mkt')};
  $('eaBell').onclick=()=>{H(6);openEvents()};$('eaChat').onclick=()=>{H(6);openChat()};$('eaHelp').onclick=()=>{H(6);closePanel();explain()};
- try{if(!localStorage.getItem('ea_mkt_hint')){localStorage.setItem('ea_mkt_hint','1');setTimeout(()=>{if(alive())advSay('資源の売り買いは、右の🛒ボタン（市場）からできます')},4000)}}catch(e){}
+ try{if(!localStorage.getItem('ea_mkt_hint')){localStorage.setItem('ea_mkt_hint','1');setTimeout(()=>{if(alive())advSay('資源の売り買いは、「その他」の市場からできます')},4000)}}catch(e){}
  $('eaNat').onclick=()=>{H(6);alive()?openLand('home'):startFound()};
  $('eaRes').onclick=e=>{const b=e.target.closest('[data-rk]');if(!b)return;H(5);resInfo(b.dataset.rk)};
  $('eaNav').querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{H(7);SFX('tap');const v=b.dataset.nv;if(v==='cmd')return openCmd();if(!alive()&&v!=='world')return startFound();if(v==='land')openLand();else if(v==='army')openArmy();else if(v==='dip')openDip();else openWorld()});
@@ -474,26 +582,40 @@ function hud(){const n=$('eaNat');if(!n)return;const m=EA.me;
   if(alive()){const N=m.n,st=m.st||{};n.innerHTML=flagImg(N.flag,30,20)+'<div style="min-width:0"><b>'+esc2(N.full_name)+'</b><small>'+esc2(N.title)+' '+esc2(me&&me.name||'')+' ・ 安定度 '+Math.round(N.stab)+' ・ '+(st.prov||0)+'州</small></div>';
     $('eaPw').querySelector('b').textContent=(st.pw||0).toLocaleString();
     const tgt=+N.money;if(shownMoney==null)shownMoney=tgt;const from=shownMoney;const t0=performance.now();cancelAnimationFrame(moneyAnim);
-    const step=()=>{const k=Math.min(1,(performance.now()-t0)/700),e=1-Math.pow(1-k,3);shownMoney=from+(tgt-from)*e;resBar();if(k<1)moneyAnim=requestAnimationFrame(step)};step();
+    // 全資源を毎フレーム作り直さず、変化のある金額だけを更新する。
+    const animate=tgt!==from&&!atlasMotion.matches&&!document.hidden&&fms(tgt)!==fms(from);
+    if(!animate)shownMoney=tgt;
+    resBar();
+    if(animate){
+      const label=$('eaMoney');
+      const step=now=>{
+        if(!label?.isConnected||!EA.on)return;
+        const k=Math.max(0,Math.min(1,(now-t0)/460));
+        shownMoney=k===1?tgt:from+(tgt-from)*(1-(1-k)**3);
+        const value=String(fms(shownMoney));
+        if(label.textContent!==value)label.textContent=value;
+        if(k<1)moneyAnim=requestAnimationFrame(step);
+      };
+      moneyAnim=requestAnimationFrame(step)
+    }
     if(tgt-from>=50&&from>0)floatAt(70,(88+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t'))||0)),'+'+fm(tgt-from),'#9ff0c0');
     const ev=(m.events||[]).length;const bl=$('eaBell');bl.innerHTML=ico('bell')+(ev?'<span class="ea-badge">'+ev+'</span>':'');bl.classList.toggle('ring',ev>0);chatBadge()}
   else{n.innerHTML='<div><b>まだ国がありません</b><small>まだ誰も治めていない土地をえらんで建国しよう</small></div>';$('eaPw').querySelector('b').textContent='—';$('eaRes').innerHTML='';$('eaBell').innerHTML=ico('bell')}
   $('eaView').innerHTML=ico(EA.mode==='map'?'globe':'map')}
-let legT=0;function legend(){const l=$('eaLegend');if(!l)return;l.classList.toggle('on',EA.pol);clearTimeout(legT);legT=setTimeout(()=>l.classList.remove('on'),6000)}
+let legT=0;function legend(){const l=$('eaLegend');if(!l)return;l.classList.toggle('on',EA.pol);clearTimeout(legT);legT=setTimeout(()=>l.classList.remove('on'),3200)}
 function resBar(){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};const pr=st.prod||{},nd=st.need||{};
   const chip=(k,icon,val,sub,low,col)=>'<button class="ea-rc'+(low?' low':'')+'" data-rk="'+k+'"><span style="color:'+(col||'#fff')+'">'+ico(icon,14,2)+'</span>'+val+(sub?'<em>'+sub+'</em>':'')+'</button>';
-  const netH=(st.inc_h||0)-(st.up_h||0);let h=chip('money','coin',fms(shownMoney),(netH>=0?'+':'−')+fms(Math.abs(netH))+'/時',N.money<0||(netH<0&&N.money<-netH*6),'#ffd36a')+chip('mp','people',Math.floor(N.mp),'/'+Math.round(st.mpmax||0)+'千人',N.mp<10,'#9fd0ff');
+  const netH=(st.inc_h||0)-(st.up_h||0);let h=chip('money','coin','<span id="eaMoney">'+fms(shownMoney)+'</span>',(netH>=0?'+':'−')+fms(Math.abs(netH))+'/時',N.money<0||(netH<0&&N.money<-netH*6),'#ffd36a')+chip('mp','people',Math.floor(N.mp),'/'+Math.round(st.mpmax||0)+'千人',N.mp<10,'#9fd0ff');
   RES.forEach(k=>{const v=+(N.res||{})[k]||0;const net=(pr[k]||0)-(nd[k]||0);h+=chip(k,k,Math.floor(v),(net>=0?'+':'')+net.toFixed(net%1&&Math.abs(net)<10?1:0)+'/日',net<0&&(v<3||v/(-net)<1),RESC[k])});
   h+=chip('items','ticket',(N.medals|0),'勲章',false,'#ffcf4a');
-  $('eaRes').innerHTML=h}
+  const bar=$('eaRes');if(bar.dataset.content===h&&bar.firstChild&&$('eaMoney')?.textContent===String(fms(shownMoney)))return;bar.dataset.content=h;const x=bar.scrollLeft;
+  bar.innerHTML=h;if(x)bar.scrollLeft=x}
 function resInfo(k){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};
   if(k==='money'){const net=(st.inc_h||0)-(st.up_h||0);return advSay('国庫 '+fm(N.money)+'。税収は1時間に約'+fm(st.inc_h||0)+'、軍の維持費は'+fm(st.up_h||0)+'、差し引き '+(net>=0?'+':'−')+fm(Math.abs(net))+'/時。'+(net<0?(N.money>0?'このままだと約'+Math.max(1,Math.floor(N.money/-net))+'時間で国庫が0になります。':'国庫がマイナスです。')+'部隊を減らすか、税収を増やそう。':'')+'商業地区や領土を増やすとGDPが上がります')}
   if(k==='mp')return advSay('人的資源（兵士になれる人）は '+Math.floor(N.mp)+'千人／上限'+Math.round(st.mpmax)+'千人。1時間に上限の12%回復します。「国」の概要から、お金で補充することもできます（1日300千人まで）。州を増やすか、法律を変えると上限が上がります');
   if(k==='items'){const it=N.items||{};return advSay('勲章 '+(N.medals|0)+'個（10個で指揮官スカウト）。短縮5分×'+(it.sp5|0)+'・30分×'+(it.sp30|0)+'・1時間×'+(it.sp60|0)+'・スカウト券×'+(it.scout|0))}
   if(RESN[k])return resDetail(k);const pr=(st.prod||{})[k]||0,nd=(st.need||{})[k]||0;advSay(RESN[k]+'：1日に +'+pr.toFixed(1)+' つくって −'+nd.toFixed(1)+' 使います。'+(k==='food'?'農場で増やせます':k==='energy'?'発電所や鉱山で増やせます':'資源のある州に鉱山を建てるか、市場で買えます'))}
 const ADVN='参謀 ミナト';
-function newsTicker(){const w=EA.world;if(!w||!w.news)return;const t=$('eaTicker');if(!t)return;const items=w.news.slice(0,8).map(n=>'<b>'+tz(n.at)+'</b>'+esc2(n.txt)).join('<i>◆</i>');const d=t.firstChild;if(d.dataset.h!==items){d.dataset.h=items;d.innerHTML=items;d.style.animationDuration=Math.max(30,items.length/9)+'s'}}
-
 /* ---------- ミッション（参謀からの次の一手） ---------- */
 function missionCard(){const box=$('eaMis');if(!box)return;const m=EA.me&&EA.me.mission;if(!alive()||!m||EA.found){box.classList.remove('on');return}
   const done=m.prog>=m.n;const pct=Math.min(100,m.prog/m.n*100);
@@ -506,7 +628,7 @@ function missionDetail(){const m=EA.me.mission;
     '<div class="ea-row"><button class="ea-b pri big shine" id="eaGuide">'+ico('hand')+'やり方を教えて</button></div><div class="ea-row"><button class="ea-b" id="eaCan">'+ico('book')+'できることを全部見る</button></div>');
   $('eaGuide').onclick=()=>{closePanel();guide(m.g)};$('eaCan').onclick=()=>openWorld('guide')}
 async function claimMission(){const r=await rpc('geo_mission_claim');if(r&&r.ok){SFX('win');confettiS(70);advSay('お見事です！ 報酬：'+rwText(r.rw)+(r.next?' ／ 次は「'+r.next.t+'」です':''));await refreshMe()}}
-const confettiS=n=>{try{confetti&&confetti(n)}catch(e){}};
+const confettiS=n=>{if(atlasMotion.matches)return;try{confetti&&confetti(n)}catch(e){}};
 
 /* ---------- タイマー（工事・生産・研究・開拓） ---------- */
 function timerList(){const m=EA.me;if(!m||!alive())return[];const out=[];
@@ -516,9 +638,12 @@ function timerList(){const m=EA.me;if(!m||!alive())return[];const out=[];
   (m.claims||[]).forEach(c=>out.push({kind:'cl',id:c.prov,ic:'flag',t:(c.arr&&srvNow()<new Date(c.arr).getTime()?'開拓団 移動中 ':'開拓 ')+P[c.prov].name,s:c.at,d:c.done,prov:c.prov}));
   return out.sort((a,b)=>new Date(a.d)-new Date(b.d))}
 function timersDock(){const box=$('eaTim');if(!box)return;const L=timerList();if(EA.found){box.innerHTML='';return}
-  box.innerHTML=L.slice(0,4).map((t,i)=>'<button class="ea-tm" data-ti="'+i+'">'+ico(t.ic,15)+'<div><b>'+esc2(t.t)+'</b><small data-tl="'+i+'"></small></div><i class="pg" data-tp="'+i+'"></i></button>').join('')+(L.length>4?'<button class="ea-tm" data-more>'+ico('clock',15)+'<div><b>ほか '+(L.length-4)+'件</b></div></button>':'')+idleH();
+  const expanded=box.dataset.expanded==='true'&&L.length>1,limit=expanded?4:1;
+  box.innerHTML=L.slice(0,limit).map((t,i)=>'<button class="ea-tm" data-ti="'+i+'">'+ico(t.ic,15)+'<div><b>'+esc2(t.t)+'</b><small data-tl="'+i+'"></small></div><i class="pg" data-tp="'+i+'"></i></button>').join('')+(L.length>1?'<button class="ea-tm" data-fold aria-expanded="'+expanded+'">'+ico('clock',15)+(expanded?'閉じる':'ほか '+(L.length-1)+'件')+'</button>':'')+(expanded&&L.length>4?'<button class="ea-tm" data-more>工事一覧</button>':'');
+  const fold=box.querySelector('[data-fold]');
+  if(fold)fold.onclick=()=>{box.dataset.expanded=String(!expanded);timersDock()};
   box.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{H(6);timerAct(L[+b.dataset.ti])});const mo=box.querySelector('[data-more]');if(mo)mo.onclick=()=>openLand('build');
-  box.querySelectorAll('[data-idle]').forEach(b=>b.onclick=()=>{H(6);openLand(b.dataset.idle)});
+
   EA.timers=L;tickUI()}
 // 空いている工事枠・研究をお知らせ（放置で時間をむだにしないように）
 function idleH(){try{const m=EA.me;if(!m||!m.n||!alive())return'';let h='';
@@ -526,10 +651,10 @@ function idleH(){try{const m=EA.me;if(!m||!m.n||!alive())return'';let h='';
   if(!m.n.research&&maxFac('lab')>0)h+='<button class="ea-tm idle" data-idle="tech">'+ico('tech',15)+'<div><b>研究 お休み中</b><small>タップで研究</small></div></button>';
   return h}catch(e){return''}}
 let pokeAt=0;
-function tickUI(){const L=EA.timers||[];let due=false;
+function tickUI(){frontier?.tick();const L=EA.timers||[];let due=false;
   L.forEach((t,i)=>{const left=secLeft(t.d),tot=Math.max(1,(new Date(t.d)-new Date(t.s))/1000);const el=document.querySelector('[data-tl="'+i+'"]'),pg=document.querySelector('[data-tp="'+i+'"]');
-    if(el)el.textContent=left<=0?'完了！':left<=60?'無料で完了':ftime(left);if(pg)pg.style.width=Math.min(100,(1-left/tot)*100)+'%';const b=el&&el.closest('.ea-tm');if(b)b.classList.toggle('free',left<=60);if(left<=0)due=true});
-  document.querySelectorAll('[data-cd]').forEach(el=>{const left=secLeft(el.dataset.cd);el.textContent=left<=0?'まもなく':ftime(left);if(left<=0)due=true});
+    const text=left<=0?'完了！':left<=60?'無料で完了':ftime(left);if(el&&el.textContent!==text)el.textContent=text;if(pg){const width=Math.max(0,Math.min(100,Math.round((1-left/tot)*100)))+'%';if(pg.style.width!==width)pg.style.width=width}const b=el&&el.closest('.ea-tm');if(b)b.classList.toggle('free',left<=60);if(left<=0)due=true});
+  $('eaUI').querySelectorAll('[data-cd]').forEach(el=>{const left=secLeft(el.dataset.cd),txt=left<=0?'まもなく':ftime(left);if(el.textContent!==txt)el.textContent=txt;if(left<=0)due=true});
   if(due&&Date.now()-pokeAt>2500){pokeAt=Date.now();rpc('geo_poke',{},true).then(()=>refreshAll())}}
 async function timerAct(t){const left=secLeft(t.d);
   if(left<=60){const r=await rpc('geo_speed',{p_kind:t.kind,p_id:t.id,p_item:null});if(r&&r.ok){SFX('win');H([10,30,10]);await refreshAll()}return}
@@ -570,89 +695,369 @@ function flagDraw(g,f,w,h){f=f||{};const c=f.c||['#e63946','#ffffff','#1d3557'];
   g.restore()}
 function flagURL(f,w,h){const k=JSON.stringify(f||{})+w+'x'+h;if(FLAGC[k])return FLAGC[k];const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const g=cv.getContext('2d');g.scale(2,2);flagDraw(g,f,w,h);return FLAGC[k]=cv.toDataURL()}
 const flagImg=(f,w,h)=>'<img class="ea-flag" src="'+flagURL(f,w,h)+'" width="'+w+'" height="'+h+'" alt="">';
-const FLAGIMG={};function flagBitmap(f){const k=JSON.stringify(f||{});if(FLAGIMG[k])return FLAGIMG[k];const im=new Image();im.src=flagURL(f,30,20);FLAGIMG[k]=im;return im}
+const FLAGIMG={};function flagBitmap(f){const k=JSON.stringify(f||{});if(FLAGIMG[k])return FLAGIMG[k];const im=new Image();im.onload=()=>{EA.baseDirty=true;EA.dirty=true};im.src=flagURL(f,30,20);FLAGIMG[k]=im;return im}
 const keyBadge=(k,w,h)=>{w=w||22;h=h||15;if(k.startsWith('u:')){const n=(EA.nat||{})[k];return n?flagImg(n.flag,w,h):''}return '<span class="ea-dot" style="background:'+keyColor(k)+';width:'+(h)+'px;height:'+(h)+'px"></span>'};
 
 /* ---------- 2D 地図 ---------- */
 const V={cx:S*0.82,cy:S*0.4,s:0.6,w:0,h:0,dpr:1};EA.P=P;EA.V=V;let mctx=null,hit=null,ovDirty=true;
-function mapResize(){const c=$('eaMap');if(!c)return;V.dpr=Math.min(2,window.devicePixelRatio||1);V.w=innerWidth;V.h=innerHeight;c.width=V.w*V.dpr;c.height=V.h*V.dpr;mctx=c.getContext('2d');EA.dirty=true}
+// ボタンの下に国名や部隊を置かない。DOMの位置はサイズ変更時のみ測る。
+let mapObstacles=[];
+function reserveMapUI(){
+ const side=$('eaSide');if(!side||!EA.on)return;
+ const blocks=[];
+ for(const id of ['eaNav','eaRes','eaSide','axBadge','axBody','eaTim','eaMis','eaCM']){
+   const r=$(id)?.getBoundingClientRect();
+   if(!r?.width||!r.height)continue;
+   blocks.push([r.left-3,id==='eaRes'?0:r.top-3,r.right+3,r.bottom+3])
+ }
+ if(mapObstacles.length===blocks.length&&blocks.every((b,i)=>b.every((v,j)=>mapObstacles[i][j]===v)))return;
+ mapObstacles=blocks;EA.dirty=EA.baseDirty=true;
+}
+function mapResize(){
+  const c=$('eaMap');if(!c)return;
+  V.w=innerWidth;V.h=innerHeight;clampV();
+  V.dpr=Math.min(2,window.devicePixelRatio||1,Math.max(1,Math.sqrt(1250000/Math.max(1,V.w*V.h))));
+  const w=Math.round(V.w*V.dpr),h=Math.round(V.h*V.dpr);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  mctx=c.getContext('2d',{alpha:false});ARMS=[];BOSSES=[];EA.dirty=true
+}
 function s2w(x,y){return [(x-V.w/2)/V.s+V.cx,(y-V.h/2)/V.s+V.cy]}
-function clampV(){const minS=Math.max(V.w,V.h)/S*0.9;V.s=Math.max(minS,Math.min(60,V.s));V.cy=Math.max(S*0.08,Math.min(S*0.86,V.cy));if(V.cx<0)V.cx+=S;if(V.cx>S)V.cx-=S}
-function wrapX(x){let sx=(x-V.cx)*V.s+V.w/2;if(sx<-200)sx+=S*V.s;else if(sx>V.w+200)sx-=S*V.s;return sx}
+const mapEdge=merc(0,84)[1];
+function clampV(){
+  // 緯度の上限まで画面を地図で覆い、経度は一周分まで表示する。
+  const minS=Math.max(V.w/S,V.h/(S-2*mapEdge));
+  V.s=Math.max(minS,Math.min(60,V.s));
+  const edge=mapEdge+V.h/(2*V.s);
+  V.cy=Math.max(edge,Math.min(S-edge,V.cy));
+  if(V.cx<0||V.cx>=S)V.cx=(V.cx%S+S)%S
+}
+function mapDx(dx){return dx-S*Math.round(dx/S)}
+function wrapX(x){return V.w/2+mapDx(x-V.cx)*V.s}
 const sy=y=>(y-V.cy)*V.s+V.h/2;
 let viewBB=[0,0,0,0];
-function drawMap(){if(!mctx||EA.mode!=='map')return;const g=mctx;const s=V.s;g.setTransform(V.dpr,0,0,V.dpr,0,0);const now=performance.now()/1000;
-  const mk=myKey();
-  // 動かない部分（色・国境・文字）は、表示範囲かデータが変わったときだけ描きなおして、画像としてとっておく
-  const key=[V.cx,V.cy,V.s,V.w,V.h,V.dpr,EA.pol?1:0].join(',');
-  if(!EA.baseC||EA.baseC.width!==mctx.canvas.width||EA.baseC.height!==mctx.canvas.height){EA.baseC=document.createElement('canvas');EA.baseC.width=mctx.canvas.width;EA.baseC.height=mctx.canvas.height;EA.baseKey=''}
-  if(EA.baseKey!==key||EA.baseW!==EA.world||EA.baseDirty){EA.baseKey=key;EA.baseW=EA.world;EA.baseDirty=false;const g=EA.baseC.getContext('2d');g.setTransform(V.dpr,0,0,V.dpr,0,0);
-  const og=g.createLinearGradient(0,0,0,V.h);og.addColorStop(0,'#0a1d3c');og.addColorStop(1,'#0c2a52');g.fillStyle=og;g.fillRect(0,0,V.w,V.h);
-  for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<0||x0>V.w)continue;
-    g.setTransform(V.dpr*s,0,0,V.dpr*s,V.dpr*x0,V.dpr*(-V.cy*s+V.h/2));
-    const a=s2w(0,0),b=s2w(V.w,V.h);viewBB=[a[0]-sh,a[1],b[0]-sh,b[1]];
+// 地球儀と地図で共通の「動きを減らす」設定。地形・緯経線は既存の地図キャッシュに焼く。
+const systemMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+const atlasMotion={get matches(){return systemMotion.matches||document.body.classList.contains('no-motion')}};
+const atlasBorders=[],atlasCache=new Map();
+function atlasPaths(wide=false){
+  // ページの粗い区画ごとに最大3件。日付変更線をまたぐ場合でも左右の描画を再利用できる。
+  const cell=V.s>=1?64:192;
+  const [x0,y0,x1,y1]=viewBB.map((v,i)=>(i<2?Math.floor((v-4/V.s)/cell):Math.ceil((v+4/V.s)/cell))*cell);
+  const key=[x0,y0,x1,y1,EA.pol,wide].join(',');
+  if(atlasCache.has(key))return atlasCache.get(key);
+  const a={coast:new Path2D(),borderC:new Path2D(),borderP:new Path2D(),land:new Path2D(),terr:{}};
+  if(!EA.pol)for(const t of TER)a.terr[t]=new Path2D();
+  for(const p of P){
+    const b=p.bb;if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)continue;
+    if(!wide)a.land.addPath(p.path);
+    if(!EA.pol)a.terr[p.terr].addPath(p.path);
+    const e=atlasBorders[p.id];if(e)for(const k in e)a[k].addPath(e[k])
+  }
+  if(atlasCache.size>=3)atlasCache.delete(atlasCache.keys().next().value);
+  atlasCache.set(key,a);return a
+}
+function atlasSea(g,pad){
+  const sea=g.createRadialGradient(V.w*.37,V.h*.44,0,V.w*.4,V.h*.46,Math.hypot(V.w,V.h)*.69);
+  sea.addColorStop(0,'#154359');sea.addColorStop(.54,'#0b2b42');sea.addColorStop(1,'#071727');
+  g.fillStyle=sea;g.fillRect(-pad,-pad,V.w+2*pad,V.h+2*pad);
+}
+// ズームに合わせて緯経線を間引く。海岸から離れるほど浅瀬の色を薄く。
+function atlasGrid(g,s,paths){
+  const step=[.25,.5,1,2,5,10,15,30,45,90].find(v=>v*s*S/360>=76)||90;
+  const west=Math.max(-180,viewBB[0]/S*360-180),east=Math.min(180,viewBB[2]/S*360-180);
+  const north=Math.min(84,unmerc(0,viewBB[1])[1]),south=Math.max(-84,unmerc(0,viewBB[3])[1]);
+  const xs=[],ys=[];
+  g.beginPath();
+  for(let lon=Math.ceil(west/step)*step;lon<=east;lon+=step){
+    const x=(lon+180)/360*S;xs.push(x);g.moveTo(x,viewBB[1]);g.lineTo(x,viewBB[3])}
+  for(let lat=Math.ceil(south/step)*step;lat<=north;lat+=step){
+    const y=merc(0,lat)[1];ys.push(y);g.moveTo(0,y);g.lineTo(S,y)}
+  g.lineWidth=.75/s;g.strokeStyle='rgba(164,217,226,.105)';g.stroke();
+  g.beginPath();const r=2.8/s;
+  for(const x of xs)for(const y of ys){g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r)}
+  g.lineWidth=.85/s;g.strokeStyle='rgba(177,225,226,.29)';g.stroke();
+  if(paths){g.lineJoin='round';g.lineWidth=6/s;g.strokeStyle='rgba(80,182,185,.27)';g.stroke(paths.coast)}
+}
+// 一度だけ昼の画像を正距円筒図からメルカトル図へ変換しておく。
+let reliefMap=null;
+function atlasRelief(g,paths){
+  const d=GL.mat&&GL.mat.uniforms.uDay.value.image;
+  if(!d||!d.naturalWidth||!d.complete||V.s>19||V.s<.8)return;
+  if(!reliefMap){
+    const c=document.createElement('canvas'),n=1024;
+    c.width=c.height=n;
+    const t=c.getContext('2d');
+    for(let y=0;y<n;y+=8){
+      const top=unmerc(0,S*y/n)[1],bottom=unmerc(0,S*(y+8)/n)[1];
+      t.drawImage(d,0,(90-top)*d.height/180,d.width,(top-bottom)*d.height/180,0,y,n,8);
+    }
+    reliefMap=c;
+  }
+  g.save();g.clip(paths.land);
+  g.globalAlpha=(EA.pol?.17:.28)*Math.min(1,(19-V.s)/9);
+  g.drawImage(reliefMap,0,0,S,S);g.restore();
+}
+function atlasResources(g,s,vis){
+  const k=EA.resHL,ri=RES.indexOf(k),col=RESC[k];if(ri<0)return;
+  g.fillStyle='rgba(4,18,28,.32)';g.fillRect(0,0,S,S);
+  for(const p of P){
+    if(!p.res||!vis(p))continue;const v=+p.res[ri]||0;if(v<=.05||(k==='food'&&v<1))continue;
+    g.globalAlpha=Math.min(.76,.23+v*.18);g.fillStyle=col;g.fill(p.path);g.globalAlpha=1;
+    g.strokeStyle='rgba(7,21,36,.65)';g.lineWidth=3.4/s;g.stroke(p.path);
+    g.strokeStyle=col;g.lineWidth=1.7/s;g.stroke(p.path)
+  }
+}
+// 地形は静止時に高精細で保持。連続移動で画面がはみ出す時だけ、
+// 余白の広い作業用の地図に切り替える。指の移動に追従する座標は常に実寸。
+let atlasTravel=null,atlasWide=null;
+function atlasPlacement(c,view,w,h){
+  const s=V.s*V.dpr,scale=s/view.pixelScale;
+  let delta=view.cx-V.cx;
+  if(Math.abs(delta)>S/2)delta-=Math.sign(delta)*S;
+  const dx=w/2+delta*s-c.width*scale/2;
+  const dy=h/2+(view.cy-V.cy)*s-c.height*scale/2;
+  if(scale>view.maxScale||dx>.001||dy>.001||dx+c.width*scale<w-.001||dy+c.height*scale<h-.001)return null;
+  return {c,dx,dy,scale};
+}
+function atlasBackdrop(g,now,mk){
+  const stamp=performance.now(),w=mctx.canvas.width,h=mctx.canvas.height;
+  if(!w||!h)return;
+  const padPx=Math.round(52*V.dpr),key=[V.w,V.h,V.dpr,EA.pol,EA.resHL,mk,EA.home,EA.wid].join('|');
+  const b=EA.baseView,prev=EA.viewAt;
+  const moved=prev&&(prev.cx!==V.cx||prev.cy!==V.cy||prev.s!==V.s);
+  if(moved)EA.mapFinish=stamp+96;
+  EA.viewAt={cx:V.cx,cy:V.cy,s:V.s};
+  const busy=b&&b.key===key&&stamp<EA.mapFinish;
+  let place;
+  if(b&&b.key===key&&EA.baseW===EA.world&&!EA.baseDirty){
+    if(b.cx===V.cx&&b.cy===V.cy&&b.s===V.s){
+      place={c:EA.baseC,dx:-padPx,dy:-padPx,scale:1};
+    }else if(busy)place=atlasPlacement(EA.baseC,b,w,h);
+  }
+  if(!place&&busy){
+    if(atlasTravel?.key===key&&atlasTravel.world===EA.world){
+      place=atlasPlacement(atlasTravel.c,atlasTravel,w,h);
+    }
+    if(!place){
+      const margin=Math.min(340,Math.max(170,Math.round(Math.max(V.w,V.h)*.36)));
+      const ratio=Math.min(V.dpr,1.25,Math.sqrt(1160000/((V.w+margin*2)*(V.h+margin*2))));
+      const pad=Math.ceil(margin*ratio),c=atlasTravel?.c||document.createElement('canvas');
+      const tw=Math.ceil(V.w*ratio)+pad*2,th=Math.ceil(V.h*ratio)+pad*2;
+      if(c.width!==tw||c.height!==th){c.width=tw;c.height=th}
+      atlasTravel={c,...EA.viewAt,pixelScale:V.s*ratio,maxScale:1.65*V.dpr/ratio,key,world:EA.world};
+      paintAtlas(c,ratio,pad,true,mk,now);
+      place=atlasPlacement(c,atlasTravel,w,h);
+    }
+  }
+  if(!place){
+    if(!EA.baseC)EA.baseC=document.createElement('canvas');
+    const c=EA.baseC;
+    if(c.width!==w+2*padPx||c.height!==h+2*padPx){c.width=w+2*padPx;c.height=h+2*padPx}
+    EA.baseView={...EA.viewAt,pixelScale:V.s*V.dpr,maxScale:1.24,key};
+    EA.baseW=EA.world;EA.baseDirty=false;
+    paintAtlas(c,V.dpr,padPx,false,mk,now);
+    place={c,dx:-padPx,dy:-padPx,scale:1};
+  }
+  if(!busy)EA.mapFinish=0;
+  const {c,dx,dy,scale}=place;
+  g.setTransform(1,0,0,1,0,0);
+  if(c.width&&c.height)g.drawImage(c,scale===1?Math.round(dx):dx,scale===1?Math.round(dy):dy,c.width*scale,c.height*scale);
+}
+function atlasStamp(){
+  return JSON.stringify([EA.wid,myKey(),[...(EA.cpuCap||[])],[...(EA.mil||[])],[...(EA.ownMap||[])],
+    Object.keys(EA.nat||{}).map(k=>[k,keyColor(k),skinOf(k),EA.nat[k].capital])]);
+}
+// 縮小表示では州の数千個のパスを何度も塗り直さず、世界一周分を一枚に焼いて使う。
+function atlasOverview(mk){
+  const style=[P.length,EA.pol,EA.resHL,EA.wid,mk].join('|');
+  if(atlasWide&&atlasWide.style===style&&atlasWide.world===EA.world)return atlasWide.c;
+  const stamp=atlasStamp();
+  if(atlasWide&&atlasWide.style===style&&atlasWide.stamp===stamp){
+    atlasWide.world=EA.world;return atlasWide.c;
+  }
+  const size=1792,c=atlasWide?.c||document.createElement('canvas');
+  if(c.width!==size)c.width=c.height=size;
+  const g=c.getContext('2d');
+  g.setTransform(size/S,0,0,size/S,0,0);g.clearRect(0,0,S,S);
+  viewBB=[0,0,S,S];
+  const paths=atlasPaths(true),s=.425;
+  g.lineJoin='round';g.lineWidth=6/s;g.strokeStyle='rgba(80,182,185,.27)';g.stroke(paths.coast);
+  atlasLand(g,s,paths,()=>true,true,mk);
+  atlasWide={c,style,world:EA.world,stamp};
+  return c;
+}
+function paintAtlas(canvas,ratio,padPx,preview,mk,now){
+  const g=canvas.getContext('2d',{alpha:false}),s=V.s,pad=padPx/ratio;
+  g.setTransform(ratio,0,0,ratio,padPx,padPx);
+  atlasSea(g,pad);
+  const wide=s<.8?atlasOverview(mk):null;
+  for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<-pad||x0>V.w+pad)continue;
+    g.setTransform(ratio*s,0,0,ratio*s,ratio*x0+padPx,ratio*(-V.cy*s+V.h/2)+padPx);
+    const a=s2w(-pad,-pad),b=s2w(V.w+pad,V.h+pad);viewBB=[a[0]-sh,a[1],b[0]-sh,b[1]];
     const vis=p=>!(p.bb[2]<viewBB[0]||p.bb[0]>viewBB[2]||p.bb[3]<viewBB[1]||p.bb[1]>viewBB[3]);
+    if(wide){
+      atlasGrid(g,s,null);
+      g.drawImage(wide,0,0,S,S);
+    }else{
+      const paths=atlasPaths();atlasGrid(g,s,paths);
+      atlasLand(g,s,paths,vis,preview,mk);
+    }
+  }
+  g.setTransform(ratio,0,0,ratio,padPx,padPx);
+  drawLabels(g,now);
+}
+function atlasLand(g,s,paths,vis,preview,mk){
     if(EA.pol){
-      g.fillStyle=XCOL;g.fill(EA.landPath);
+      g.fillStyle=XCOL;if(s<.8){for(const p of P)g.fill(p.path)}else g.fill(paths.land);
       EA.cpuCap.forEach((code,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);g.fill(p.path)});
       EA.mil.forEach((lv,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle='rgba(225,80,64,'+(0.18+lv*0.05)+')';g.fill(p.path)});
       EA.ownMap.forEach((k,id)=>{const p=P[id];if(!vis(p))return;g.fillStyle=keyColor(k);g.globalAlpha=k.startsWith('u:')?.92:1;g.fill(p.path);g.globalAlpha=1;if(k.startsWith('u:'))skinFill(g,k,p.path,s)})}
-    else{TER.forEach(t=>{g.fillStyle=TERC[t];g.fill(EA.terrPath[t])});
-      DECO.d.forEach(d=>{g.fillStyle=d.k==='m'?'rgba(80,66,52,.45)':d.k==='d'?'rgba(230,200,140,.4)':'rgba(150,140,110,.3)';g.fill(d.path)});
-      EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path);g.globalAlpha=.6;skinFill(g,k,P[id].path,s);g.globalAlpha=1}})}
-    g.fillStyle='#1b4f86';DECO.l.forEach(d=>g.fill(d.path));
-    if(s>0.9){g.strokeStyle='rgba(70,140,200,.7)';g.lineWidth=1/s;DECO.r.forEach(d=>g.stroke(d.path))}
+    else{TER.forEach(t=>{g.fillStyle=TERC[t];g.fill(paths.terr[t])});
+      DECO.d.forEach(d=>{if(!vis(d))return;g.fillStyle=d.k==='m'?'rgba(80,66,52,.45)':d.k==='d'?'rgba(230,200,140,.4)':'rgba(150,140,110,.3)';g.fill(d.path)});
+      EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')&&vis(P[id])){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path);g.globalAlpha=.6;skinFill(g,k,P[id].path,s);g.globalAlpha=1}})}
+    if(!preview)atlasRelief(g,paths);
+    g.fillStyle='#17536a';DECO.l.forEach(d=>{if(vis(d))g.fill(d.path)});
+    if(s>.9){g.strokeStyle='rgba(24,95,119,.76)';g.lineWidth=.95/s;DECO.r.forEach(d=>{if(vis(d))g.stroke(d.path)})}
     g.lineJoin='round';
-    g.strokeStyle='rgba(30,36,50,'+Math.min(.45,.12+s*.08)+')';g.lineWidth=0.7/s;g.stroke(EA.borderP);
-    g.strokeStyle='rgba(20,28,40,.6)';g.lineWidth=1.4/s;g.stroke(EA.borderC);
-    g.strokeStyle='rgba(180,220,255,.35)';g.lineWidth=1/s;g.stroke(EA.coast);
-    EA.ownMap.forEach((k,id)=>{if(!k.startsWith('u:'))return;const p=P[id];if(!vis(p))return;g.strokeStyle=k===mk?'#ffffff':'rgba(255,255,255,.7)';g.lineWidth=(k===mk?2.2:1.5)/s;g.stroke(p.path)});
-  }
-  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawLabels(g,now)}
-  g.setTransform(1,0,0,1,0,0);if(EA.baseC.width&&EA.baseC.height)g.drawImage(EA.baseC,0,0);if(EA.home)homeDim(g,s,mk);
+    g.strokeStyle='rgba(21,37,45,'+Math.min(.54,.24+s*.06)+')';g.lineWidth=.78/s;g.stroke(paths.borderP);
+    g.strokeStyle='rgba(9,28,40,.8)';g.lineWidth=1.35/s;g.stroke(paths.borderC);
+    g.strokeStyle='rgba(207,247,232,.65)';g.lineWidth=.9/s;g.stroke(paths.coast);
+    EA.ownMap.forEach((k,id)=>{
+      if(!k.startsWith('u:'))return;const p=P[id];if(!vis(p))return;
+      const mine=k===mk,sk=skinOf(k);g.strokeStyle=sk==='gold'?'#ffd078':sk==='neon'?'#50fff8':mine?'#f4fff4':'rgba(242,245,237,.79)';
+      g.lineWidth=(mine?1.9:1.25)/s;g.stroke(p.path)
+    });
+    if(EA.resHL)atlasResources(g,s,vis);
+}
+function drawMap(){
+  if(!mctx||EA.mode!=='map')return;
+  const g=mctx,s=V.s,now=atlasMotion.matches?0:performance.now()/1000,mk=myKey();
+  atlasBackdrop(g,now,mk);
+  if(EA.home)homeDim(g,s,mk);
   for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<0||x0>V.w)continue;
     g.setTransform(V.dpr*s,0,0,V.dpr*s,V.dpr*x0,V.dpr*(-V.cy*s+V.h/2));
     const a=s2w(0,0),b=s2w(V.w,V.h);viewBB=[a[0]-sh,a[1],b[0]-sh,b[1]];
     const vis=p=>!(p.bb[2]<viewBB[0]||p.bb[0]>viewBB[2]||p.bb[3]<viewBB[1]||p.bb[1]>viewBB[3]);
+    drawRad(g,s,vis);
     // 開拓中（色が点滅しながら満ちていく）
-    EA.claims.forEach((c,id)=>{const p=P[id];const fr=c[4]!=null?P[c[4]]:null;if(!vis(p)&&!(fr&&vis(fr)))return;const t0=new Date(c[2]).getTime(),t1=new Date(c[3]).getTime(),ta=c[5]?Math.min(t1,new Date(c[5]).getTime()):t0,tn=srvNow();if(fr&&tn<ta){const q=Math.max(0,Math.min(1,(tn-t0)/Math.max(1,ta-t0))),x=fr.lx+(p.lx-fr.lx)*q,y=fr.ly+(p.ly-fr.ly)*q,col=keyColor(c[1]);g.setLineDash([4/s,4/s]);g.lineDashOffset=-now*10/s;g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1.6/s;g.beginPath();g.moveTo(x,y);g.lineTo(p.lx,p.ly);g.stroke();g.lineDashOffset=-now*14/s;g.lineWidth=1.8/s;g.stroke(p.path);g.setLineDash([]);g.strokeStyle=col;g.lineWidth=2.6/s;g.beginPath();g.moveTo(fr.lx,fr.ly);g.lineTo(x,y);g.stroke();const R=7/s;g.fillStyle='#fff';g.beginPath();g.arc(x,y,R+1.8/s,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.3/s;g.beginPath();g.moveTo(x-2/s,y+4/s);g.lineTo(x-2/s,y-5/s);g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(x-2/s,y-5/s);g.lineTo(x+4.5/s,y-3/s);g.lineTo(x-2/s,y-1/s);g.closePath();g.fill();return}if(!vis(p))return;const k=Math.max(0,Math.min(1,(tn-ta)/Math.max(1,t1-ta)));
+    EA.claims.forEach((c,id)=>{const p=P[id];const fr=c[4]!=null?P[c[4]]:null;if(!vis(p)&&!(fr&&vis(fr)))return;const t0=new Date(c[2]).getTime(),t1=new Date(c[3]).getTime(),ta=c[5]?Math.min(t1,new Date(c[5]).getTime()):t0,tn=srvNow();if(fr&&tn<ta){const q=Math.max(0,Math.min(1,(tn-t0)/Math.max(1,ta-t0))),dx=mapDx(p.lx-fr.lx),fromX=vis(p)?p.lx-dx:fr.lx,x=fromX+dx*q,y=fr.ly+(p.ly-fr.ly)*q,col=keyColor(c[1]);g.setLineDash([4/s,4/s]);g.lineDashOffset=-now*10/s;g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1.6/s;g.beginPath();g.moveTo(x,y);g.lineTo(fromX+dx,p.ly);g.stroke();g.lineDashOffset=-now*14/s;g.lineWidth=1.8/s;g.stroke(p.path);g.setLineDash([]);g.strokeStyle=col;g.lineWidth=2.6/s;g.beginPath();g.moveTo(fromX,fr.ly);g.lineTo(x,y);g.stroke();const R=7/s;g.fillStyle='#fff';g.beginPath();g.arc(x,y,R+1.8/s,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.3/s;g.beginPath();g.moveTo(x-2/s,y+4/s);g.lineTo(x-2/s,y-5/s);g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(x-2/s,y-5/s);g.lineTo(x+4.5/s,y-3/s);g.lineTo(x-2/s,y-1/s);g.closePath();g.fill();return}if(!vis(p))return;const k=Math.max(0,Math.min(1,(tn-ta)/Math.max(1,t1-ta)));
       g.save();g.clip(p.path);g.fillStyle=keyColor(c[1]);g.globalAlpha=.35+.25*Math.sin(now*4);const r=Math.max(p.bb[2]-p.bb[0],p.bb[3]-p.bb[1])*k*0.75+2/s;g.beginPath();g.arc(p.lx,p.ly,r,0,7);g.fill();g.restore();
       g.setLineDash([5/s,4/s]);g.lineDashOffset=-now*14/s;g.strokeStyle='#fff';g.lineWidth=1.8/s;g.stroke(p.path);g.setLineDash([])});
     // 戦闘中の州は赤く脈うつ
     (EA.world&&EA.world.battles||[]).forEach(bt=>{const p=P[bt.prov];if(!p||!vis(p))return;g.fillStyle='rgba(255,60,40,'+(.18+.14*Math.sin(now*6))+')';g.fill(p.path)});
-    if(EA.resHL){const ri=RES.indexOf(EA.resHL),col=RESC[EA.resHL];for(const p of P){if(!p||!p.res||!vis(p))continue;const v=+p.res[ri]||0;if(v<=0.05||(EA.resHL==='food'&&v<1))continue;g.globalAlpha=Math.min(.7,.18+v*.16);g.fillStyle=col;g.fill(p.path);g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=1.6/s;g.stroke(p.path)}}
-    if(EA.sel!=null){const p=P[EA.sel];g.fillStyle='rgba(255,255,255,.2)';g.fill(p.path);g.strokeStyle='#ffd23f';g.lineWidth=2.6/s;g.stroke(p.path)}
+    if(EA.sel!=null){
+      const p=P[EA.sel];g.fillStyle='rgba(255,247,206,.22)';g.fill(p.path);
+      g.lineJoin='round';g.strokeStyle='rgba(44,27,10,.72)';g.lineWidth=4.4/s;g.stroke(p.path);
+      g.strokeStyle='#ffd074';g.lineWidth=2.5/s;g.stroke(p.path)}
     if(EA.target!=null){const p=P[EA.target];g.strokeStyle='rgba(255,90,70,'+(.6+.4*Math.sin(now*6))+')';g.lineWidth=3/s;g.stroke(p.path)}
-    if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd23f';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);{let px=a0.lx;EA.plan.path.forEach(id=>{const q=P[id];let dx=q.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;g.lineTo(px,q.ly)})}g.stroke();g.setLineDash([])}
+    if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd17d';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);{let px=a0.lx;EA.plan.path.forEach(id=>{const q=P[id];let dx=q.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;g.lineTo(px,q.ly)})}g.save();g.setLineDash([]);g.strokeStyle='rgba(24,29,32,.68)';g.lineWidth=4.7/s;g.stroke();g.restore();g.stroke();g.setLineDash([])}
     drawFront(g,s,now);fxDraw(g,s,now);
   }
-  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawRad(g,now);drawArmies(g,now);drawPickRing(g,now);if(EA.home)homeBadges(g)}
+  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawArmies(g,now);drawPickRing(g,now);if(EA.home)homeBadges(g)}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function skull(g,x,y,r,lv){g.save();g.translate(x,y);g.fillStyle='rgba(20,6,6,.85)';g.beginPath();g.arc(0,0,r+3,0,7);g.fill();g.strokeStyle='#ff6a5a';g.lineWidth=1.6;g.stroke();
   g.fillStyle='#ffe0d8';g.beginPath();g.arc(0,-r*.15,r*.62,0,7);g.fill();g.fillRect(-r*.36,r*.2,r*.72,r*.42);g.fillStyle='#2a0808';g.beginPath();g.arc(-r*.24,-r*.18,r*.17,0,7);g.arc(r*.24,-r*.18,r*.17,0,7);g.fill();
   for(let i=0;i<lv;i++){g.fillStyle='#ff6a5a';g.beginPath();g.arc((i-(lv-1)/2)*5,r+7,1.9,0,7);g.fill()}g.restore()}
-function drawLabels(g,now){const s=V.s;g.textAlign='center';g.textBaseline='middle';const mk=myKey();
-  // 実在の国名（地理の目安）
-  if(s<1.25){g.font='600 '+Math.round(Math.min(13,8+s*3))+'px sans-serif';for(const cc in CTRY){const c=CTRY[cc];const w=(c.bb[2]-c.bb[0])*s;if(w<80)continue;const x=wrapX(c.lx),y=sy(c.ly);if(x<-50||x>V.w+50||y<-20||y>V.h+20)continue;
-    g.fillStyle='rgba(20,28,40,.55)';g.fillText(c.name,x+1,y+1);g.fillStyle='rgba(255,255,255,.62)';g.fillText(c.name,x,y)}}
-  // CPU の都市国家の名前
-  const NL=natLabels(g,s),boxes=NL.map(l=>l.r);const hit=r=>boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);
-  const big=s<1.6;g.font='800 '+Math.round(Math.min(13,9+s*1.2))+'px sans-serif';const cand=[];
-  EA.cpuCap.forEach((code,id)=>{if(EA.ownMap.has(id))return;const p=P[id];if(big&&p.gdp<350000)return;const w=(p.bb[2]-p.bb[0])*s;if(!big&&w<34)return;const x=wrapX(p.lx),y=sy(p.ly);if(x<-60||x>V.w+60||y<-20||y>V.h+20)return;cand.push([p.gdp,code,x,y])});
-  cand.sort((a,b)=>b[0]-a[0]);cand.forEach(([gd,code,x,y])=>{const nm=cpuName(code);const tw=g.measureText(nm).width;const r=[x-tw/2-8,y-11,x+tw/2+8,y+11];if(hit(r))return;boxes.push(r);
-    g.fillStyle='rgba(10,14,28,.62)';rr(g,x-tw/2-6,y-9,tw+12,18,6);g.fill();g.fillStyle='#fff';g.fillText(nm,x,y+.5)});
-  // 州名（未統治・自国）
-  if(s>=2.8){g.font='600 '+Math.round(Math.min(13,8+s*.8))+'px sans-serif';P.forEach(p=>{if(EA.cpuCap.has(p.id)&&!EA.ownMap.has(p.id))return;const w=(p.bb[2]-p.bb[0])*s;if(w<50)return;const x=wrapX(p.lx),y=sy(p.ly);if(x<-60||x>V.w+60||y<-20||y>V.h+20)return;g.fillStyle='rgba(0,0,0,.5)';g.fillText(p.name,x+1,y+15);g.fillStyle='rgba(255,255,255,.9)';g.fillText(p.name,x,y+14)})}
-  // 武装勢力のマーク
-  if(s>=1.1)EA.mil.forEach((lv,id)=>{if(EA.ownMap.has(id))return;const p=P[id];const x=wrapX(p.lx),y=sy(p.ly);if(x<-20||x>V.w+20||y<-20||y>V.h+20)return;skull(g,x,y-(s>=2.8?6:0),Math.min(9,5+s*.8),lv)});
-  // 都市
+// 優先度は戦場・部隊 > プレイヤー > 資源 > CPU > 州名 > 都市。縮小時は文字の重なりを抑える。
+function drawLabels(g,now){
+  const s=V.s,boxes=mapObstacles.slice(),NL=natLabels(g,s),world=EA.world||{};
+  const visible=(x,y,r=60)=>x>-r&&x<V.w+r&&y>-r&&y<V.h+r;
+  const free=(x,y,w,h)=>!boxes.some(b=>x+w/2>b[0]&&x-w/2<b[2]&&y+h/2>b[1]&&y-h/2<b[3]);
+  const keep=(x,y,w,h)=>boxes.push([x-w/2,y-h/2,x+w/2,y+h/2]);
+  const reserve=(id,dy,w,h)=>{const p=P[id];if(!p)return;const x=wrapX(p.lx),y=sy(p.ly)+dy;if(visible(x,y))keep(x,y,w,h)};
+  const label=(text,x,y,ink,halo)=>{g.strokeStyle=halo||'rgba(8,26,37,.7)';g.lineWidth=3;g.strokeText(text,x,y);g.fillStyle=ink;g.fillText(text,x,y)};
+  const box=(x,y,w,h,c,edge,r=5)=>{rr(g,x-w/2,y-h/2,w,h,r);g.fillStyle=c;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;g.stroke()}};
+  g.save();g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  const layout=armyView();
+  for(const m of layout.marks)keep(m.x,m.y,m.small?47:54,m.small?24:58);
+  for(const b of world.boss||[])reserve(b.prov,-8,82,100);
+  for(const b of layout.wars)keep(b.x,b.y,60,58);
+  let militia=0;
+  if(!EA.hideArmies&&s>=1.5)EA.mil.forEach((lv,id)=>{
+    if(EA.ownMap.has(id))return;const p=P[id];const x=wrapX(p.lx),y=sy(p.ly)-(s>=2.8?6:0);
+    if(!visible(x,y,20)||militia>=(s<2.5?10:30)||!free(x,y,26,32))return;militia++;skull(g,x,y,Math.min(9,5+s*.8),lv);keep(x,y+2,23,29)
+  });
+  let nameCount=0;
+  const nameLimit=s<.8?3:s<1.45?5:s<3.4?8:18;
+  NL.sort((a,b)=>b.me-a.me||b.main-a.main).forEach(l=>{
+    if(!l.me&&nameCount>=nameLimit)return;
+    const N=l.N,tag=l.main&&N.al&&N.al.tag,fw=l.main?21:15,fh=l.main?14:10,w=l.tw+fw+18,h=l.main?25:20;
+    const ax=l.x,ay=l.y+(l.main?40:14),extra=tag?15:0;
+    let x=ax,y=l.y,found=false;
+    for(const [dx,dy] of [[0,0],[0,-21],[0,30],[.55,-8],[-.55,-8],[0,64],[.6,46],[-.6,46]]){
+      const nx=Math.max(w/2+5,Math.min(V.w-w/2-5,ax+dx*w)),ny=l.y+dy;
+      if(Math.abs(nx-ax)>w*.82||ny<0||ny>V.h||!free(nx,ny-extra/2,w+6,h+extra+6))continue;
+      x=nx;y=ny;found=true;break
+    }
+    if(!found&&l.me&&l.main){
+      for(const offset of [-48,86,-78,113]){
+        const nx=Math.max(w/2+5,Math.min(V.w-w/2-5,ax)),ny=l.y+offset;
+        if(ny<19||ny>V.h-19||!free(nx,ny-extra/2,w+6,h+extra+6))continue;
+        x=nx;y=ny;found=true;break
+      }
+    }
+    if(!found)return;
+    nameCount++;keep(x,y-extra/2,w+6,h+extra+6);
+    const edge=l.me?'#81e6cf':'rgba(239,245,236,.5)';
+    if(Math.abs(y-ay)>19||Math.abs(x-ax)>w/2){
+      g.beginPath();g.moveTo(ax,ay);g.lineTo(x,y);g.lineWidth=2.4;g.strokeStyle='rgba(10,34,43,.54)';g.stroke();
+      g.strokeStyle=edge;g.lineWidth=1;g.stroke();g.fillStyle=edge;g.beginPath();g.arc(ax,ay,2.1,0,7);g.fill()
+    }
+    box(x,y,w,h,l.me?'#0a3238':'rgba(7,24,36,.94)',edge,6);
+    const im=flagBitmap(N.flag);if(im.complete&&im.naturalWidth)g.drawImage(im,x-w/2+6,y-fh/2,fw,fh);
+    g.font=l.main?'900 13px sans-serif':'800 10.5px sans-serif';g.fillStyle='#fffbed';g.fillText(N.name,x+fw/2+2,y+.5);
+    if(tag){g.font='800 10px sans-serif';const wt=g.measureText(tag).width+14;
+      box(x,y-20,wt,14,'#142535',N.al.color||edge,4);g.fillStyle='#f6f3e9';g.fillText(tag,x,y-19.5)}
+  });
+  if(EA.resHL&&s>=1.35){
+    const k=EA.resHL,ri=RES.indexOf(k),col=RESC[k];g.font='800 11px sans-serif';
+    for(const p of P){
+      const v=+(p.res||[])[ri]||0;if(v<=.05||(k==='food'&&v<1))continue;
+      const x=wrapX(p.lx),y=sy(p.ly);if(!visible(x,y,25))continue;
+      const t=k==='food'?v.toFixed(1):'★'.repeat(Math.max(1,Math.min(3,Math.round(v))));
+      const w=g.measureText(t).width+10;if(!free(x,y,w+5,21))continue;keep(x,y,w+5,21);
+      box(x,y,w,17,'#0d212f',col);g.fillStyle=col;g.fillText(t,x,y+.5)
+    }
+  }
+  // 同じ縮尺ではGDPの高い都市国家のラベルを先に置く。
+  const cand=[];const big=s<1.6;
+  EA.cpuCap.forEach((code,id)=>{
+    if(EA.ownMap.has(id))return;const p=P[id];if(big&&p.gdp<350000)return;
+    const w=(p.bb[2]-p.bb[0])*s;if(!big&&w<34)return;
+    const x=wrapX(p.lx),y=sy(p.ly);if(visible(x,y))cand.push([p.gdp,code,x,y])
+  });
+  cand.sort((a,b)=>b[0]-a[0]);cand.forEach(([gd,code,x,y])=>{
+    if(nameCount>=nameLimit)return;
+    const nm=cpuName(code);g.font='700 '+(s>=3?12:11)+'px sans-serif';
+    const w=g.measureText(nm).width+36;if(x<w/2||x>V.w-w/2||!free(x,y,w+6,24))return;nameCount++;keep(x,y,w+6,24);
+    box(x,y,w,19,'rgba(10,28,38,.86)','rgba(244,233,210,.22)',4);g.fillStyle='#f4f0e6';g.fillText(nm,x+12,y+.6);
+    g.font='800 9px sans-serif';g.fillStyle='#b4cdd3';g.fillText('CPU',x-w/2+14,y+.4)
+  });
+  if(s<1.25){
+    g.font='700 12px sans-serif';for(const cc in CTRY){const c=CTRY[cc],w=(c.bb[2]-c.bb[0])*s;
+      if(w<80)continue;const x=wrapX(c.lx),y=sy(c.ly);if(!visible(x,y))continue;
+      const tw=g.measureText(c.name).width+12;if(!free(x,y,tw,20))continue;keep(x,y,tw,20);
+      label(c.name,x,y,'#f3eedd','rgba(18,34,45,.58)')}
+  }
+  if(s>=2.8){
+    g.font='700 '+Math.round(Math.min(13,9+s*.65))+'px sans-serif';
+    for(const p of P){
+      if(EA.cpuCap.has(p.id)&&!EA.ownMap.has(p.id))continue;
+      const w=(p.bb[2]-p.bb[0])*s;if(w<50)continue;
+      const x=wrapX(p.lx),y=sy(p.ly)+15;if(!visible(x,y))continue;
+      const tw=g.measureText(p.name).width+10;if(!free(x,y,tw,18))continue;keep(x,y,tw,18);label(p.name,x,y,'#fffdf1')
+    }
+  }
   const lim=s<1.6?0:s<3.2?30:s<5?400:1800;g.font='600 10.5px sans-serif';
-  for(let i=0;i<lim&&i<CITIES.length;i++){const c=CITIES[i];const x=wrapX(c.x),y=sy(c.y);if(x<-30||x>V.w+30||y<-10||y>V.h+10)continue;const cap=c[5]===1;
-    g.fillStyle=cap?'#ffd23f':'#fff';g.beginPath();g.arc(x,y,cap?2.8:2,0,7);g.fill();if(s>3.2){g.fillStyle='rgba(0,0,0,.6)';g.fillText(c[0],x+1,y-7);g.fillStyle='#fff';g.fillText(c[0],x,y-8)}}
-  // プレイヤーの国名（つながった領土ごと。首都のあるかたまりに大きく、ほかは小さく）
-  NL.forEach(l=>{const N=l.N,x=l.x,y=l.y;if(l.main){const im=flagBitmap(N.flag);g.font='900 13px sans-serif';g.fillStyle=l.me?'rgba(20,28,64,.92)':'rgba(8,12,28,.85)';rr(g,x-l.tw/2-27,y-13,l.tw+36,26,9);g.fill();if(l.me){g.strokeStyle='#ffd23f';g.lineWidth=1.4;g.stroke()}
-      if(im.complete)g.drawImage(im,x-l.tw/2-22,y-7,21,14);g.fillStyle='#fff';g.textAlign='left';g.fillText(N.name,x-l.tw/2+4,y+1);g.textAlign='center';if(N.al&&N.al.tag){g.font='900 10px sans-serif';const w2=g.measureText(N.al.tag).width+12;g.fillStyle=N.al.color||'#4fa3ff';rr(g,x-w2/2,y-28,w2,14,5);g.fill();g.fillStyle='#fff';g.fillText(N.al.tag,x,y-20.5)}}
-    else{const im=flagBitmap(N.flag);g.font='800 10.5px sans-serif';g.fillStyle='rgba(8,12,28,.72)';rr(g,x-l.tw/2-18,y-9,l.tw+24,18,7);g.fill();if(im.complete)g.drawImage(im,x-l.tw/2-14,y-5,14,10);g.fillStyle='rgba(255,255,255,.92)';g.textAlign='left';g.fillText(N.name,x-l.tw/2+3,y+.5);g.textAlign='center'}})}
+  for(let i=0;i<lim&&i<CITIES.length;i++){
+    const c=CITIES[i],x=wrapX(c.x),y=sy(c.y),cap=c[5]===1;if(!visible(x,y,30)||!free(x,y,7,7))continue;
+    g.fillStyle=cap?'#ffd17d':'#f7f2dc';g.beginPath();g.arc(x,y,cap?2.9:2,0,7);g.fill();g.strokeStyle='#16323c';g.lineWidth=1;g.stroke();
+    keep(x,y,8,8);if(s<=3.2)continue;
+    const w=g.measureText(c[0]).width+7;if(!free(x,y-12,w,15))continue;
+    keep(x,y-12,w,15);label(c[0],x,y-12,'#f6f4ea','rgba(10,34,46,.68)')
+  }
+  g.restore()
+}
 function natClusters(){if(EA._nlW===EA.world&&EA._nl)return EA._nl;const out={},seen=new Set();
   EA.ownMap.forEach((k,id)=>{if(!k.startsWith('u:')||seen.has(id))return;const st=[id],cl=[];seen.add(id);while(st.length){const c=st.pop();cl.push(c);for(const nb of P[c].nb){if(!seen.has(nb)&&EA.ownMap.get(nb)===k){seen.add(nb);st.push(nb)}}}
     let x=0,y=0,w=0;cl.forEach(i=>{const p=P[i],a=Math.max(1,p.area);x+=p.lx*a;y+=p.ly*a;w+=a});x/=w;y/=w;let best=cl[0],bd=1e18;cl.forEach(i=>{const p=P[i],d=(p.lx-x)**2+(p.ly-y)**2;if(d<bd){bd=d;best=i}});
@@ -665,53 +1070,145 @@ function natLabels(g,s){const L=[];if(!EA.nat||!EA.world)return L;const mk=myKey
 // 部隊：州ごと・持ち主ごとに1つにまとめる（移動中はなめらかに動く）
 let ARMS=[];
 const UL={inf:'歩',art:'砲',arm:'戦',air:'空',nav:'艦'};
-function armyPos(a){const p=P[a.prov];if(a.status==='move'&&a.path&&a.path[a.step-1]!=null&&a.leg_from&&a.leg_at){const q=P[a.path[a.step-1]];const t0=new Date(a.leg_from).getTime(),t1=new Date(a.leg_at).getTime();const k=Math.max(0,Math.min(1,(srvNow()-t0)/Math.max(1,t1-t0)));
-    let qx=q.lx;if(Math.abs(qx-p.lx)>S/2)qx+=qx<p.lx?S:-S;return [p.lx+(qx-p.lx)*k,p.ly+(q.ly-p.ly)*k,true]}return [p.lx,p.ly,false]}
-function drawArmies(g,now){ARMS=[];if(!EA.world)return;const s=V.s;const mk=myKey();
-  // 戦闘
-  (EA.world.battles||[]).forEach(bt=>{const p=P[bt.prov];if(!p)return;const x=wrapX(p.lx),y=sy(p.ly);if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
+// サーバーから新しい状態が届いた時だけ、同じ州・移動区間の部隊を集計する。
+// 地図用の表示数は制限するが、軍事一覧・州ごとの軍・サーバーのデータは一切間引かない。
+let armyCache=null;
+function armyIndex(){
+  const w=EA.world,mk=myKey(),army=w.armies||[],battles=w.battles||[];
+  if(armyCache&&armyCache.world===w&&armyCache.mk===mk&&armyCache.list===army&&armyCache.count===army.length&&armyCache.battles===battles)return armyCache;
+  const groups=new Map(),byId=new Map(),atWar=new Set(battles.map(b=>b.prov));
+  let moving=false;
+  for(const a of army){
+    const p=P[a.prov];if(!p)continue;
+    const dest=a.status==='move'&&a.path&&P[a.path[a.step-1]],end=dest?+new Date(a.leg_at):0;
+    const key=a.k+'|'+a.prov+(dest?'|'+dest.id+'|'+Math.round(end/8000):'');
+    let gr=groups.get(key);
+    if(!gr){
+      const begin=dest?+new Date(a.leg_from):0,mv=!!dest&&end>begin;
+      const mine=a.k===mk,cpu=a.k.startsWith('c:'),war=!mv&&atWar.has(a.prov);
+      let dx=mv?dest.lx-p.lx:0;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;
+      gr={a,p,k:a.k,mine,cpu,war,mv,ids:[],units:{},n:0,hp:0,train:true,ck:false,
+        begin,span:end-begin,dx,dy:mv?dest.ly-p.ly:0,
+        rank:(mine?32:0)+(war?16:0)+(mv?4:0)+(cpu?0:8)};
+      groups.set(key,gr);if(mv)moving=true
+    }
+    byId.set(a.id,gr);gr.ids.push(a.id);gr.hp+=a.hp??1;gr.train=gr.train&&a.status==='train';if(a.ck)gr.ck=true;
+    for(const k in a.units){const n=+a.units[k]||0;gr.units[k]=(gr.units[k]||0)+n;gr.n+=n}
+  }
+  const order=Array.from(groups.values());
+  for(const gr of order){
+    let biggest=-1;gr.main='inf';gr.hp/=gr.ids.length;
+    for(const k in gr.units)if(gr.units[k]>biggest){biggest=gr.units[k];gr.main=k}
+  }
+  order.sort((a,b)=>b.rank-a.rank||b.n-a.n||a.a.prov-b.a.prov);
+  const ours=[],others=[];for(const b of battles)(b.att===mk||b.def===mk?ours:others).push(b);
+  return armyCache={world:w,mk,list:army,count:army.length,battles,order,byId,moving,wars:ours.concat(others)}
+}
+function armyView(){
+  if(!EA.world)return {marks:[],wars:[]};
+  const index=armyIndex(),s=V.s,far=s<.8,compact=s<1.9,t=srvNow();
+  const tick=index.moving?Math.floor(t/(compact?220:70)):0;
+  const old=index.view;
+  if(old&&old.cx===V.cx&&old.cy===V.cy&&old.s===s&&old.w===V.w&&old.h===V.h&&old.tick===tick&&
+    old.obstacles===mapObstacles&&old.hidden===EA.hideArmies&&old.army===EA.army&&old.pick===EA.pickPre&&old.sel===EA.sel&&old.home===EA.home)return old;
+  const marks=[],wars=[],taken=[],selected=index.byId.get(EA.army),chosen=new Set();
+  // 縮小時は大きい画面でも6個まで。近づくと州別の駒と兵数を段階的に戻す。
+  const cap=far?6:s<1.3?9:compact?13:s<3.5?22:40;
+  const gapX=far?97:compact?76:60,gapY=far?105:compact?75:62;
+  const limit=Math.min(cap,Math.max(3,Math.floor(V.w*V.h/(gapX*gapY*(far?5:compact?4:2.6)))));
+  const open=(x,y,w,h)=>!taken.some(p=>Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<p.h+h);
+  for(const b of EA.world.boss||[]){const p=P[b.prov];if(p)taken.push({x:wrapX(p.lx),y:sy(p.ly)-6,w:45,h:48})}
+  for(const [x0,y0,x1,y1] of mapObstacles)taken.push({x:(x0+x1)/2,y:(y0+y1)/2,w:(x1-x0)/2,h:(y1-y0)/2});
+  const place=(gr,priority)=>{
+    if(!gr||chosen.has(gr)||marks.length>=limit)return;
+    if(!priority&&((EA.home&&!gr.mine)||(far&&!gr.mine&&!gr.war)||(compact&&gr.cpu&&!gr.war)))return;
+    const f=gr.mv?Math.max(0,Math.min(1,(t-gr.begin)/gr.span)):0;
+    const wx=gr.p.lx+gr.dx*f,wy=gr.p.ly+gr.dy*f,px=wrapX(wx),py=sy(wy);
+    if(px<0||px>V.w||py<0||py>V.h)return;
+    const small=compact&&gr!==selected,aw=small?23:27,ah=small?16:30;
+    const x=Math.max(aw,Math.min(V.w-aw,px)),y=Math.max(ah,Math.min(V.h-ah,py-(gr.mv?0:small?10:gr.war?61:20)));
+    const w=gapX/2,h=gapY/2;
+    let mx=x,my=y;
+    if(!open(x,y,w,h)){
+      if(!priority&&(compact||gr.cpu||!marks.some(m=>m.gr.a.prov===gr.a.prov)))return;
+      // 同じ州で複数の軍が出会った時だけ近くにずらし、どの州かを細い線で示す。
+      let ok=false;
+      const ox=Math.max(gapX,80),oy=Math.max(gapY,84);
+      for(const [dx,dy] of [[ox,0],[-ox,0],[0,-oy],[0,oy]]){
+        mx=x+dx;my=y+dy;
+        if(mx<aw||mx>V.w-aw||my<ah||my>V.h-ah||!open(mx,my,w,h))continue;
+        ok=true;break
+      }
+      if(!ok)return
+    }
+    taken.push({x:mx,y:my,w,h});chosen.add(gr);marks.push({gr,x:mx,y:my,wx,wy,px,py,offset:mx!==x||my!==y,small})
+  };
+  place(selected,true);
+  if(EA.pickPre)for(const id of EA.pickPre)place(index.byId.get(id),true);
+  if(!EA.hideArmies&&EA.sel!=null)for(const gr of index.order)if(gr.a.prov===EA.sel){place(gr,true);break}
+  if(!EA.hideArmies)for(const gr of index.order){if(marks.length>=limit)break;place(gr,false)}
+  for(const b of index.wars){
+    if(wars.length>=(far?3:compact?5:12))break;
+    const p=P[b.prov];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly);
+    if(x<0||y<0||x>V.w||y>V.h||!open(x,y,28,30))continue;
+    wars.push({b,x,y});taken.push({x,y,w:28,h:30})
+  }
+  return index.view={obstacles:mapObstacles,hidden:EA.hideArmies,cx:V.cx,cy:V.cy,w:V.w,h:V.h,s,tick,army:EA.army,pick:EA.pickPre,sel:EA.sel,home:EA.home,marks,wars,selected}
+}
+function armyRoute(g,mark,now){
+  const {gr,wx,wy}=mark,a0=gr.a,mine=gr.mine;
+  let sx=wrapX(wx),px=wx;const pts=[[sx,sy(wy)]];
+  for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];if(!r)break;let dx=r.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;sx+=dx*V.s;pts.push([sx,sy(r.ly)])}
+    g.save();g.lineJoin='round';g.lineCap='round';
+    g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));
+    g.strokeStyle='rgba(8,23,34,.64)';g.lineWidth=3.4;g.stroke();
+    g.strokeStyle=mine?'#ffda8c':'rgba(250,249,240,.8)';g.setLineDash([4,5]);g.lineDashOffset=-now*15;g.lineWidth=1.75;g.stroke();g.setLineDash([]);
+    const end=pts[pts.length-1],prev=pts[pts.length-2];
+    if(prev&&Math.hypot(end[1]-prev[1],end[0]-prev[0])>7){
+      g.translate(end[0],end[1]);g.rotate(Math.atan2(end[1]-prev[1],end[0]-prev[0]));
+      g.fillStyle=g.strokeStyle;g.strokeStyle='rgba(7,28,35,.75)';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(0,0);g.lineTo(-9,-4.5);g.lineTo(-7,0);g.lineTo(-9,4.5);g.closePath();g.stroke();g.fill()}
+    g.restore()
+}
+function drawArmies(g,now){
+  ARMS=[];if(!EA.world)return;
+  const {marks,wars,selected}=armyView(),s=V.s;
+  let routes=0;
+  for(const mark of marks){
+    const {gr,offset,x,y,px,py}=mark;
+    if(gr.mv&&(gr===selected||(s>=1.3&&gr.mine&&routes<5)||(s>=2.5&&routes<8))){armyRoute(g,mark,now);routes++}
+    if(offset){g.strokeStyle='rgba(7,28,35,.78)';g.lineWidth=1.5;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}
+  }
+  // 選択中は駒が画面を出ても進路を残す。
+  if(selected?.mv&&!marks.some(m=>m.gr===selected)){
+    const f=Math.max(0,Math.min(1,(srvNow()-selected.begin)/selected.span));
+    armyRoute(g,{gr:selected,wx:selected.p.lx+selected.dx*f,wy:selected.p.ly+selected.dy*f},now)
+  }
+  for(const {b:bt,x,y} of wars){
+    const p=P[bt.prov];
+    if(s<1.9){g.fillStyle='#e0614c';g.strokeStyle='#ffe2ae';g.lineWidth=1.4;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.stroke();continue}
     const r=12+Math.sin(now*7)*2.5;g.strokeStyle='rgba(255,80,60,.95)';g.lineWidth=2.4;g.beginPath();g.arc(x,y,r+7,0,7);g.stroke();g.strokeStyle='rgba(255,180,60,.5)';g.beginPath();g.arc(x,y,r+13+Math.sin(now*3)*3,0,7);g.stroke();
     g.strokeStyle='#ffdd57';g.lineWidth=3;g.beginPath();g.moveTo(x-7,y-7);g.lineTo(x+7,y+7);g.moveTo(x+7,y-7);g.lineTo(x-7,y+7);g.stroke();
-    if(Math.random()<.35){const ang=Math.random()*6.28,d=Math.random()*20;EA.fx.push({k:'spark',x:p.lx+Math.cos(ang)*d/s,y:p.ly+Math.sin(ang)*d/s,t0:performance.now(),dur:500})}if(EA.fx.length<120){if(Math.random()<.035)EA.fx.push({k:'ring',x:p.lx,y:p.ly,t0:performance.now(),dur:900});}
-    const L=bt.last;if(L&&L.a!=null){const tot=L.a+L.d||1,w=46;g.fillStyle='rgba(0,0,0,.6)';rr(g,x-w/2-2,y+20,w+4,8,4);g.fill();g.fillStyle=keyColor(bt.att);g.fillRect(x-w/2,y+22,w*L.a/tot,4);g.fillStyle=bt.def==='x'?'#ff5a4e':keyColor(bt.def);g.fillRect(x-w/2+w*L.a/tot,y+22,w*L.d/tot,4)}});
-  // まとめる
-  const groups=new Map();
-  (EA.world.armies||[]).forEach(a=>{if(!P[a.prov])return;if(a.status==='move'){const nx=a.path?a.path[a.step-1]:'';const gk='m'+a.k+'|'+a.prov+'|'+nx+'|'+Math.round(new Date(a.leg_at||0).getTime()/8000);const g0=groups.get(gk);if(g0)g0.list.push(a);else groups.set(gk,{list:[a],k:a.k,mv:true});return}const key=a.prov+'|'+a.k;const gr=groups.get(key)||{list:[],k:a.k,prov:a.prov};gr.list.push(a);groups.set(key,gr)});
-  const perProv={};groups.forEach(gr=>{if(gr.mv)return;(perProv[gr.prov]=perProv[gr.prov]||[]).push(gr)});
-  Object.values(perProv).forEach(arr=>{arr.sort((a,b)=>(a.k===mk?-1:0)-(b.k===mk?-1:0));arr.forEach((gr,i)=>gr.off=(i-(arr.length-1)/2)*40)});
-  const GL=[];groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);gr._x=wrapX(wx)+(gr.off||0)+(inB?36:0);gr._y=sy(wy)-(mv?0:inB?30:20);if(gr._x>-60&&gr._x<V.w+60&&gr._y>-60&&gr._y<V.h+60)GL.push(gr)});
-  {const MW=34,MH=46;const mk=myKey();GL.forEach(g=>{g._hide=false;g._more=0;g._x0=g._x;g._y0=g._y});
-   if(GL.length>1&&GL.length<=24){for(let it=0;it<4;it++){let moved=false;for(let i=0;i<GL.length;i++)for(let j=i+1;j<GL.length;j++){const A=GL[i],B=GL[j];let dx=B._x-A._x,dy=B._y-A._y;const ox=MW-Math.abs(dx),oy=MH-Math.abs(dy);if(ox<=0||oy<=0)continue;if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5){dx=(j%2?1:-1);dy=0}
-    if(ox/MW<oy/MH){const p=ox/2*(dx<0?-1:1);A._x-=p;B._x+=p}else{const p=oy/2*(dy<0?-1:1);A._y-=p;B._y+=p}moved=true}if(!moved)break}
-    GL.forEach(g=>{const ddx=g._x-g._x0,ddy=g._y-g._y0,d=Math.hypot(ddx,ddy);if(d>26){g._x=g._x0+ddx/d*26;g._y=g._y0+ddy/d*26}})}
-   const pr=g=>(g.k===mk?1000:0)+(EA.army&&g.list.some(a=>a.id===EA.army)?5000:0)+g.list.reduce((s,a)=>s+Object.values(a.units||{}).reduce((x,y)=>x+(+y||0),0),0);
-   const ord=GL.slice().sort((a,b)=>pr(b)-pr(a));const placed=[];for(const g of ord){const hit=g.k===mk?null:placed.find(p=>Math.abs(p._x-g._x)<MW&&Math.abs(p._y-g._y)<MH);if(hit){g._hide=true;hit._more+=1}else placed.push(g)}}
-  // 行き先の線：駒が画面の外でも・重なりで隠れていても、いつも描く（先に描いて駒の下に）
-  groups.forEach(gr=>{if(!gr.mv)return;const a0=gr.list[0];if(!a0.path)return;const [wx,wy]=armyPos(a0);const mine=gr.k===mk;if(!mine&&!(EA.army&&gr.list.some(a=>a.id===EA.army))&&V.s<0.6)return;
-    let sx=wrapX(wx);const y0=sy(wy);let px=wx;const pts=[[sx,y0]];for(let i=a0.step-1;i<a0.path.length;i++){const r=P[a0.path[i]];if(!r)break;let dx=r.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;sx+=dx*V.s;pts.push([sx,sy(r.ly)])}
-    let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;pts.forEach(q=>{mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1])});if(mxx<-20||mnx>V.w+20||mxy<-20||mny>V.h+20)return;
-    g.strokeStyle=mine?'rgba(255,230,120,.8)':'rgba(255,255,255,.45)';g.setLineDash([4,5]);g.lineDashOffset=-now*18;g.lineWidth=1.8;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])});
-  groups.forEach(gr=>{const a0=gr.list[0];const [wx,wy,mv]=armyPos(a0);const inB=!mv&&EA.bat&&EA.bat.has(gr.prov);if(gr._hide)return;let x=gr._x,y=gr._y;if(x<-40||x>V.w+40||y<-40||y>V.h+40)return;
-    const tot={};let n=0,hp=0;gr.list.forEach(a=>{for(const k in a.units){tot[k]=(tot[k]||0)+a.units[k];n+=a.units[k]}hp+=a.hp});hp/=gr.list.length;
-    const main=Object.keys(tot).sort((p,q)=>tot[q]-tot[p])[0]||'inf';const col=keyColor(gr.k),mine=gr.k===mk,sel=gr.list.some(a=>a.id===EA.army);
-    const train=gr.list.every(a=>a.status==='train');
-    let dir=-1,seaLeg=false;if(mv&&a0.path){const nx=a0.path[a0.step-1],np=P[nx];if(np){let dx=np.lx-wx;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;dir=dx>0?1:-1;seaLeg=(tot.nav|0)>0&&(P[a0.prov].sea||[]).includes(nx)}}else if(main==='nav')seaLeg=true;
-    let hh=24;if(true){drawArmyToken(g,{x,y,t:now,main,n,col,mine,sel,train,inB,hp,ck:gr.list.some(a=>a.ck),na:gr.list.length,more:gr._more||0})}else{
-    const w=44,h=21;g.save();if(sel){g.shadowColor='#ffd23f';g.shadowBlur=12}
-    g.fillStyle='rgba(8,12,28,.94)';rr(g,x-w/2,y-h/2,w,h,7);g.fill();g.restore();
-    g.fillStyle=col;rr(g,x-w/2,y-h/2,8,h,4);g.fill();
-    g.strokeStyle=sel?'#ffd23f':mine?'#fff':'rgba(255,255,255,.4)';g.lineWidth=sel?2.4:1.3;rr(g,x-w/2,y-h/2,w,h,7);g.stroke();
-    g.font='900 10px sans-serif';g.fillStyle=train?'#9fb4c8':'#ffd38a';g.textAlign='center';g.textBaseline='middle';g.fillText(UL[main],x-7,y+.5);
-    g.font='900 12px sans-serif';g.fillStyle=train?'#9fb4c8':'#fff';g.fillText(String(n),x+9,y+.5);
-    if(a0.ck){g.fillStyle='#ffcf4a';g.beginPath();g.arc(x+w/2-2,y-h/2+2,4.5,0,7);g.fill();g.fillStyle='#2a1600';g.font='900 7px sans-serif';g.fillText('★',x+w/2-2,y-h/2+2.5)}
-    if(mv){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(x+w/2+3,y-4);g.lineTo(x+w/2+9,y);g.lineTo(x+w/2+3,y+4);g.fill()}
-    if(hp<0.99){g.fillStyle='rgba(255,255,255,.2)';g.fillRect(x-w/2,y+h/2+2,w,3);g.fillStyle=hp>.5?'#3ddc97':hp>.25?'#ffd23f':'#ff5a4e';g.fillRect(x-w/2,y+h/2+2,w*hp,3)}
-    }
-    ARMS.push({ids:gr.list.map(a=>a.id),x,y,h:hh,prov:gr.prov!=null?gr.prov:a0.prov,k:gr.k})})}
+    if(!atlasMotion.matches&&EA.fx.length<15&&Math.random()<.12){const ang=Math.random()*6.28,d=Math.random()*20;EA.fx.push({k:'spark',x:p.lx+Math.cos(ang)*d/s,y:p.ly+Math.sin(ang)*d/s,t0:performance.now(),dur:500})}if(!atlasMotion.matches&&EA.fx.length<15){if(Math.random()<.035)EA.fx.push({k:'ring',x:p.lx,y:p.ly,t0:performance.now(),dur:900});}
+    const L=bt.last;if(L&&L.a!=null){const tot=L.a+L.d||1,w=46;g.fillStyle='rgba(0,0,0,.6)';rr(g,x-w/2-2,y+20,w+4,8,4);g.fill();g.fillStyle=keyColor(bt.att);g.fillRect(x-w/2,y+22,w*L.a/tot,4);g.fillStyle=bt.def==='x'?'#ff5a4e':keyColor(bt.def);g.fillRect(x-w/2+w*L.a/tot,y+22,w*L.d/tot,4)}
+  }
+  for(const {gr,x,y,small} of marks){
+    const col=keyColor(gr.k),sel=gr===selected;
+    if(small){
+      const t=(gr.cpu?'CPU ':'')+(UL[gr.main]||'軍')+gr.n;
+      g.save();g.font='800 10.5px sans-serif';g.textAlign='center';g.textBaseline='middle';
+      const w=Math.min(43,Math.max(24,g.measureText(t).width+9));
+      g.fillStyle=gr.mine?'#0a3036':'#0b2030';rr(g,x-w/2,y-9,w,18,5);g.fill();
+      g.strokeStyle=gr.war?'#ff8764':gr.mine?'#a7edde':col;g.lineWidth=1.25;g.stroke();
+      g.fillStyle=gr.train?'#b5c3cf':'#fff9e9';g.fillText(t,x,y+.5,w-4);g.restore()
+    }else drawArmyToken(g,{x,y,main:gr.main,n:gr.n,col,mine:gr.mine,sel,train:gr.train,inB:gr.war,hp:gr.hp,cpu:gr.cpu,ck:gr.ck,na:gr.ids.length});
+    ARMS.push({ids:gr.ids,x,y,w:small?22:26,h:small?16:26,prov:gr.a.prov,k:gr.k})
+  }
+}
 // 演出（開拓・占領・戦闘の火花）
 function fxClaim(id){EA.fx.push({k:'claim',id,t0:performance.now(),dur:1400});EA.dirty=true;BL(660,.1,.04);setTimeout(()=>BL(990,.16,.05),120);floatProv(id,'+1州 '+P[id].name,'#9ff0c0')}
 function fxEnd(id){EA.fx.push({k:'cap',id,t0:performance.now(),dur:1200});EA.dirty=true}
-function fxDraw(g,s,now){const t=performance.now();EA.fx=EA.fx.filter(f=>t-f.t0<f.dur);
+function fxDraw(g,s,now){if(atlasMotion.matches){EA.fx=[];return}const t=performance.now();EA.fx=EA.fx.filter(f=>t-f.t0<f.dur);
   EA.fx.forEach(f=>{const k=(t-f.t0)/f.dur;if(k<0)return;
     if(f.k==='claim'){const p=P[f.id];g.save();g.clip(p.path);g.fillStyle='rgba(255,255,255,'+(.55*(1-k))+')';const r=Math.max(p.bb[2]-p.bb[0],p.bb[3]-p.bb[1])*k;g.beginPath();g.arc(p.lx,p.ly,r,0,7);g.fill();g.restore();g.strokeStyle='rgba(255,236,150,'+(1-k)+')';g.lineWidth=3/s;g.stroke(p.path)}
     else if(f.k==='cap'){const p=P[f.id];g.strokeStyle='rgba(255,220,120,'+(1-k)+')';g.lineWidth=(2+6*(1-k))/s;g.beginPath();g.arc(p.lx,p.ly,(10+60*k)/s,0,7);g.stroke()}
@@ -719,18 +1216,88 @@ function fxDraw(g,s,now){const t=performance.now();EA.fx=EA.fx.filter(f=>t-f.t0<
     else if(f.k==='smoke'){g.fillStyle='rgba(70,64,60,'+(.45*(1-k))+')';g.beginPath();g.arc(f.x,f.y-(8*k)/s,(3+9*k)/s,0,7);g.fill()}
     else if(f.k==='dust'){g.fillStyle='rgba(220,200,160,'+(.5*(1-k))+')';g.beginPath();g.arc(f.x,f.y,(1.5+4*k)/s,0,7);g.fill()}
     else if(f.k==='spark'){g.fillStyle='rgba(255,'+(150+Math.round(100*(1-k)))+',60,'+(1-k)+')';g.beginPath();g.arc(f.x,f.y,(2+6*k)/s,0,7);g.fill()}});
-  if(EA.fx.length)EA.dirty=true}
+}
 function provAtW(wx,wy){if(!hit){const c=document.createElement('canvas');c.width=c.height=1;hit=c.getContext('2d')}wx=((wx%S)+S)%S;for(const p of P){const b=p.bb;if(wx<b[0]||wx>b[2]||wy<b[1]||wy>b[3])continue;if(hit.isPointInPath(p.path,wx,wy))return p.id}return null}
 function provAt(sx,sy_){const [wx,wy]=s2w(sx,sy_);return provAtW(wx,wy)}
-function mapInput(){const c=$('eaMap');const pts=new Map();let st=null,moved=0,t0=0,pinch=null;
-  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){st={x:e.clientX,y:e.clientY,cx:V.cx,cy:V.cy};moved=0;t0=Date.now()}else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:V.s,w:s2w((a.x+b.x)/2,(a.y+b.y)/2)}}});
-  c.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pts.size===2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);V.s=pinch.s*d/pinch.d;clampV();const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;V.cx=pinch.w[0]-(mx-V.w/2)/V.s;V.cy=pinch.w[1]-(my-V.h/2)/V.s;clampV();moved=99;EA.dirty=true}
-    else if(pts.size===1&&st){const dx=e.clientX-st.x,dy=e.clientY-st.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));V.cx=st.cx-dx/V.s;V.cy=st.cy-dy/V.s;clampV();EA.dirty=true}});
-  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===1){const [a]=[...pts.values()];st={x:a.x,y:a.y,cx:V.cx,cy:V.cy}}if(pts.size===0){if(moved<8&&Date.now()-t0<500)mapTap(e.clientX,e.clientY);st=null}};
-  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
-  c.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);V.s*=Math.exp(-e.deltaY*0.0015);clampV();V.cx=w[0]-(e.clientX-V.w/2)/V.s;V.cy=w[1]-(e.clientY-V.h/2)/V.s;clampV();EA.dirty=true},{passive:false});
-  addEventListener('resize',()=>{if(EA.on)mapResize()})}
+// 地図のタップは pointerup で処理する。直後に開いたパネルのボタンへの合成クリックを防ぐ。
+function atlasTouchEnd(e){if(e.cancelable)e.preventDefault()}
+// 手を離した後の移動は速度に応じて短く減衰。次に画面に触れた時点で止める。
+let mapFly=0,mapGlide=null;
+function stopMapMotion(){
+  mapFly++;mapGlide=null;
+}
+function stepMapMotion(dt){
+  if(!mapGlide)return;
+  const m=mapGlide;
+  if(atlasMotion.matches||EA.world!==m.world||EA.panelKey!==m.panel||V.s!==m.s||V.cx!==m.cx||V.cy!==m.cy){
+    mapGlide=null;return
+  }
+  const fade=Math.exp(-16*Math.min(.055,dt)),t=(1-fade)/16;
+  V.cx-=m.x*t/V.s;V.cy-=m.y*t/V.s;clampV();
+  m.cx=V.cx;m.cy=V.cy;m.x*=fade;m.y*=fade;
+  EA.dirty=true;
+  if(m.x*m.x+m.y*m.y<100)mapGlide=null;
+}
+function mapInput(){
+  const c=$('eaMap'),pts=new Map();
+  let st,moved=0,t0=0,pinch,vx=0,vy=0,last=0;
+  const anchor=()=>{
+    const [a,b]=pts.values();
+    vx=vy=0;last=performance.now();
+    if(b){
+      pinch={d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),s:V.s,w:s2w((a.x+b.x)/2,(a.y+b.y)/2)};
+      moved=99;
+    }else if(a){
+      st={x:a.x,y:a.y,cx:V.cx,cy:V.cy};pinch=null;
+    }
+  };
+  c.addEventListener('pointerdown',e=>{
+    stopMapMotion();c.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1){moved=0;t0=Date.now()}
+    anchor();
+  });
+  c.addEventListener('pointermove',e=>{
+    const point=pts.get(e.pointerId);if(!point)return;
+    const x=e.clientX,y=e.clientY,stamp=performance.now();
+    const dx=x-point.x,dy=y-point.y;
+    point.x=x;point.y=y;
+    if(pts.size===2&&pinch){
+      const [a,b]=pts.values(),d=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+      V.s=pinch.s*d/pinch.d;clampV();
+      V.cx=pinch.w[0]-((a.x+b.x)/2-V.w/2)/V.s;V.cy=pinch.w[1]-((a.y+b.y)/2-V.h/2)/V.s;
+    }else if(pts.size===1){
+      moved=Math.max(moved,Math.abs(x-st.x)+Math.abs(y-st.y));
+      if(moved<3)return;
+      V.cx=st.cx-(x-st.x)/V.s;V.cy=st.cy-(y-st.y)/V.s;
+      const dt=Math.max(6,stamp-last);
+      vx=.62*vx+.38*dx*1000/dt;vy=.62*vy+.38*dy*1000/dt;
+      last=stamp;
+    }else return;
+    clampV();EA.dirty=true;
+  });
+  const up=e=>{
+    if(!pts.delete(e.pointerId))return;
+    if(pts.size){anchor();return}
+    if(e.type!=='pointerup')return;
+    if(moved<8&&Date.now()-t0<500){
+      mapTap(e.clientX,e.clientY);
+    }else if(moved>17&&!atlasMotion.matches&&performance.now()-last<55&&
+        !EA.moveMode&&!EA.multiPick&&!EA.nukeAim&&!EA.found&&!EA.panelKey){
+      const speed=Math.hypot(vx,vy),q=Math.min(1,1000/speed);
+      if(speed>165)mapGlide={x:vx*q,y:vy*q,s:V.s,cx:V.cx,cy:V.cy,world:EA.world,panel:EA.panelKey};
+    }
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,up);
+  c.addEventListener('touchend',atlasTouchEnd,{passive:false});
+  c.addEventListener('wheel',e=>{
+    e.preventDefault();stopMapMotion();
+    const w=s2w(e.clientX,e.clientY);
+    V.s*=Math.exp(-Math.max(-500,Math.min(500,e.deltaY))*0.0015);clampV();
+    V.cx=w[0]-(e.clientX-V.w/2)/V.s;V.cy=w[1]-(e.clientY-V.h/2)/V.s;clampV();EA.dirty=true
+  },{passive:false});
+  addEventListener('resize',()=>{if(EA.on)mapResize()});
+}
 /* 核兵器（v249）：作る・狙って落とす・管理者の解放。サーバー2では使えない */
 function jstDay(){return new Date(Date.now()+9*36e5).toISOString().slice(0,10)}
 function mpCss(){if(document.getElementById('mpbCss'))return;const s=document.createElement('style');s.id='mpbCss';s.textContent='.mpb-row{display:flex;gap:6px;margin:8px 0 2px}.mpb-row .ea-b{flex:1;flex-direction:column;gap:1px;padding:7px 4px;line-height:1.15;font-size:12.5px}.mpb-row .ea-b small{font-size:10.5px;opacity:.75;font-weight:600}.mpb-note{font-size:11px;opacity:.65;margin:4px 0 0;line-height:1.5}#eaMpN{display:inline-block;transition:color .3s}#eaMpN.mpb-up{color:#9fd0ff;animation:mpbUp .55s cubic-bezier(.2,.9,.3,1.2)}#eaMpB.mpb-anim{transition:width .65s cubic-bezier(.2,.8,.2,1)}@keyframes mpbUp{0%{transform:translateY(0)}35%{transform:translateY(-3px) scale(1.06)}100%{transform:none}}@media (prefers-reduced-motion:reduce){#eaMpN.mpb-up{animation:none}#eaMpB.mpb-anim{transition:none}}';document.head.appendChild(s)}
@@ -741,109 +1308,468 @@ function bindMpBuy(){document.querySelectorAll('#eaPanel [data-mpb]').forEach(b=
 function mpCount(from,fp){const el=$('eaMpN'),bar=$('eaMpB');if(!el||!EA.me)return;const to=Math.floor(EA.me.n.mp);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('lowfx');
   if(bar&&!rm){const w=bar.style.width;bar.style.width=fp+'%';void bar.offsetWidth;bar.classList.add('mpb-anim');bar.style.width=w;setTimeout(()=>bar.classList.remove('mpb-anim'),700)}
   if(rm||to<=from){el.textContent=to;return}const t0=performance.now(),D=620;el.classList.add('mpb-up');const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>el.classList.remove('mpb-up'),200)};requestAnimationFrame(step)}
-function nukeOk(){return (EA.wid||1)===1}
-function nukeCss(){if(document.getElementById('nukeCss2'))return;const s=document.createElement('style');s.id='nukeCss2';s.textContent='.nk-hot{position:relative;background:linear-gradient(135deg,#ff3d2e,#b3121c)!important;color:#fff!important;border:1px solid rgba(255,190,150,.7)!important;font-weight:800}.nk-hot::after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 18px 4px rgba(255,80,40,.7);opacity:.3;animation:nkPulse 1.6s ease-in-out infinite;pointer-events:none}.nk-hot[disabled]{background:#3a2a2a!important;opacity:.6}.nk-hot[disabled]::after{animation:none;opacity:0}@keyframes nkPulse{0%,100%{opacity:.25}50%{opacity:.95}}.abm-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(90,170,255,.08);border:1px solid rgba(120,190,255,.25)}.abm-h{display:flex;align-items:center;gap:8px}.abm-h b{color:#9fd0ff;font-size:13px}.abm-h small{margin-left:auto;opacity:.75;font-size:11px}.abm-pips{display:flex;gap:4px}.abm-pips i{width:14px;height:6px;border-radius:2px;background:rgba(255,255,255,.14)}.abm-pips i.on{background:#7cc4ff}.abm-pips i.pop{animation:abmPop .5s cubic-bezier(.2,.9,.3,1.3)}.abm-box p{font-size:11.5px;opacity:.75;margin:6px 0 8px;line-height:1.5}@keyframes abmPop{0%{transform:scaleX(.2);opacity:.2}60%{transform:scaleX(1.15)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.nk-hot::after{animation:none}.abm-pips i.pop{animation:none}}';document.head.appendChild(s)}
+function nukeOk(){return EA.wid===1}
+let nukePolicy=null,nukePending=null,nukeBusy=false,nukeClock=0;
+function nukeCss(){
+  if($('eaArsenalStyle'))return;
+  const s=document.createElement('style');s.id='eaArsenalStyle';
+  s.textContent=
+    '#eaUI #eaArsenal{margin:18px 0 14px;scroll-margin-top:12px;padding:13px;background:#0b1a26;border:1px solid #83b8bf44;border-radius:14px;font-size:13px;line-height:1.6;color:#c1d5d9}'+
+    '#eaArsenal .nk-head{display:flex;align-items:center;gap:7px;font-size:15px;color:#f4f1e6}#eaArsenal .nk-head b{margin-right:auto}#eaArsenal .nk-head strong{font-variant-numeric:tabular-nums;color:#f4c476}'+
+    '#eaUI #eaArsenal p{font:inherit;margin:7px 0;color:inherit}#eaArsenal .nk-line{border-top:1px solid #8cb7c239;padding-top:11px;margin-top:13px}'+
+    '#eaUI #eaArsenal .ea-row{display:flex;gap:7px;margin:8px 0 0}#eaUI #eaArsenal .ea-b{flex:1;min-width:0;min-height:44px;font-size:13px;padding:8px 4px}'+
+    '#eaArsenal .nk-cost{display:flex;flex-wrap:wrap;gap:2px 11px;color:#f4f1e6;font-weight:700;margin:6px 0}#eaArsenal .nk-cost span{display:inline-flex;gap:4px;align-items:center}'+
+    '#eaArsenal .nk-note{color:#f4c476}#eaArsenal .nk-detail{color:#93c8c8;font-size:12.5px}#eaArsenal .nk-ex{color:#74dfc7}'+
+    '#eaUI #eaNukeHint{position:absolute;z-index:29;left:var(--ea-start,12px);top:var(--ea-top,116px);max-width:min(385px,calc(100% - var(--ea-start,12px) - var(--ea-end,12px)));display:flex;align-items:center;gap:8px;background:#0b1a26f5;border:1px solid #f4c47688;border-radius:12px;padding:6px 7px 6px 12px;color:#f4f1e6;font-size:13px;line-height:1.5;pointer-events:auto}'+
+    '#eaUI #eaNukeHint .ea-b{flex:none;min-height:44px;padding:6px 11px}#eaUI:has(#eaNukeHint) :is(#eaTim,#eaMis,#eaLegend,#eaHint){visibility:hidden}'+
+    '#eaModal #eaNukeCheck{display:flex;align-items:center;line-height:1.6;gap:10px;min-height:50px;margin:8px 0 14px;font-size:14px;color:#ffcf9a}#eaNukeCheck input{width:22px;height:22px;flex:none}';
+  document.head.appendChild(s)
+}
+// 新しい読み取り関数がない世界だけ従来の条件を使う。回線障害で旧価格を表示しない。
+async function readNukePolicy(force=false){
+  if(!nukeOk())return null;
+  if(nukePending)return nukePending;
+  if(!force&&nukePolicy&&Date.now()-nukePolicy.at<12000)return nukePolicy;
+  const scope=generation;
+  const job=(async()=>{
+    const {data,error}=await sb.rpc('ax_arsenal',{});
+    if(scope!==generation||!nukeOk())return null;
+    const unavailable=error&&['PGRST202','42883'].includes(error.code);
+    if(error&&!unavailable)return null;
+    const old=unavailable||data?.ok&&data.enabled===false;
+    if(!old&&(!data?.ok||data.enabled!==true||!['money','metal','rare','limit'].every(k=>Number.isInteger(data[k])&&data[k]>0)))return null;
+    const p=old?{enabled:false,money:3000,metal:10,rare:2}:data;
+    const at=Date.now(),server=Date.parse(p.now);
+    const next=t=>t?Date.parse(t)-server+at:0;
+    if(![next(p.craftAt),next(p.launchAt)].every(Number.isFinite))return null;
+    return nukePolicy={...p,at,craft:next(p.craftAt),launch:next(p.launchAt)}
+  })().catch(()=>null);
+  nukePending=job;
+  try{
+    const result=await job;
+    if(!result&&nukePending===job)nukePolicy=null;
+    return result
+  }finally{if(nukePending===job)nukePending=null}
+}
 function nukeSec(){
   if(!nukeOk())return '';nukeCss();
-  if(EA.isAdmin===undefined&&!EA.adminQ){EA.adminQ=1;rpc('am_is_admin',{},true).then(v=>{EA.isAdmin=!!v})}
-  const N=(EA.me&&EA.me.n)||{};const k=((N.items||{}).nuke)|0;
-  return '<div class="ea-sec" style="margin-top:18px;color:#ffb36a">'+ico('flag',14)+'核兵器 <small>持っている数：'+k+'発</small></div><p style="font-size:12px;opacity:.8;margin:0 0 8px">作るにはお金3000・金属10・レアメタル2が必要です。狙った州は消滅します（同盟や他の国の州も狙えます）。</p><div class="ea-row"><button class="ea-b" id="eaNukeCraft">核を作る</button><button class="ea-b nk-hot" id="eaNukeAim"'+(k>0?'':' disabled')+'>狙って落とす</button></div>'+abmH(N)+(EA.isAdmin?'<div class="ea-row" style="margin-top:8px"><button class="ea-b warn" id="eaNukeRel">核兵器を解放（管理者）</button></div>':'')+'<div style="height:14px"></div>';
+  const height=$('eaArsenal')?.offsetHeight;
+  return '<section id="eaArsenal" aria-label="核兵器と迎撃ミサイル"'+(height?' style="min-height:'+height+'px"':'')+'>核兵器の条件を確認中…</section>'
 }
-function abmH(N){const a=((N.items||{}).abm)|0;return '<div class="abm-box"><div class="abm-h"><b>迎撃ミサイル</b><span class="abm-pips">'+[0,1,2].map(i=>'<i class="'+(i<a?'on':'')+'"></i>').join('')+'</span><small>'+a+' / 3発</small></div><p>自分の州（またはまきこまれる州）に核が撃たれたとき、1発使って撃ち落とします。お金1500・金属5。できたばかりの国（保護期間中）をまきこむ場所には、もともと核は落とせません。</p><button class="ea-b" id="eaAbmCraft"'+(a>=3?' disabled':'')+'>'+(a>=3?'満タンです':'迎撃ミサイルを作る')+'</button></div>'}
-function bindNuke(){
-  const ab=$('eaAbmCraft');if(ab)ab.onclick=async()=>{if(ab.disabled)return;ab.disabled=true;H(5);const r=await rpc('geo_abm_craft',{});if(r&&r.ok){SFX('open');toast('迎撃ミサイルをそなえた（'+r.abm+'/3）');await refreshAll();openLand('set',true);const n=document.querySelectorAll('#eaPanel .abm-pips i.on');const l=n[n.length-1];if(l)l.classList.add('pop')}else ab.disabled=false};
-  const c=$('eaNukeCraft');if(c)c.onclick=async()=>{H(5);const r=await rpc('geo_nuke_craft',{});if(r&&r.ok){SFX('open');toast('核をつくったよ');await refreshAll();openLand('set',true)}};
-  const a=$('eaNukeAim');if(a)a.onclick=()=>{EA.nukeAim=true;closePanel();toast('狙う州をタップしてね')};
-  const rl=$('eaNukeRel');if(rl)rl.onclick=async()=>{if(!await confirmEa('核兵器を解放','全員に核を1発ずつ配ります。よいですか？','解放する',true))return;const r=await rpc('geo_nuke_release',{});if(r&&r.ok){nukeFx();await refreshAll()}};
+const nukeHeld=k=>Math.max(0,EA.me?.n?.items?.[k]|0);
+const nukeWait=(p,k)=>Math.max(0,Math.ceil(((p[k]||0)-Date.now())/1000));
+const nukeTime=(p,k)=>p.demo?ftime(p[k+'Seconds']):({craft:'24時間',launch:'12時間',rad:'3日間'})[k];
+function nukeCost(p){
+  const n=EA.me.n;
+  return [['coin','資金',p.money,n.money],['metal','金属',p.metal,n.res?.metal],['rare','レアメタル',p.rare,n.res?.rare]]
+    .filter(x=>x[2]).map(([icon,label,cost,have])=>({icon,label,cost,short:(+have||0)<cost}))
 }
-async function nukeFire(id){
-  const p=P[id];let info='';try{const bl=[id].concat((p&&p.nb)||[]),mk=myKey();const mine=bl.filter(x=>ownerOf(x)===mk).length,oth=new Set(bl.map(x=>ownerOf(x)).filter(k=>k&&k!==mk)).size;info='まわりの州もふくめて'+bl.length+'州が消えます。'+(mine?'そのうち'+mine+'州はあなたの州です。':'')+(oth?'ほかの国（'+oth+'か国）の州もまきこみます。':'')}catch(e){}
-  if(!await confirmEa('核を落とす',(p?p.name:'この州')+'を消滅させます。'+info+'土地も軍もなくなり、元にはもどせません。相手が迎撃ミサイルを持っていると撃ち落とされ、核は1発へります。','落とす',true))return;
-  const r=await rpc('geo_nuke_launch',{p_prov:id});if(r&&r.ok){nukeFx();await refreshAll();EA.dirty=true}else if(r&&r.intercepted){abmFx();await refreshAll();EA.dirty=true}
+function nukeCostText(p){return nukeCost(p).map(r=>r.label+(r.icon==='coin'?fm(r.cost):r.cost)).join('・')}
+function nukeReady(p,k){
+  if(nukeBusy||nukeWait(p,k))return false;
+  if(k==='launch')return nukeHeld('nuke')>0;
+  if(k==='craft')return (!p.enabled||nukeHeld('nuke')<p.limit)&&!nukeCost(p).some(x=>x.short);
+  return nukeHeld('abm')<3&&!nukeCost({money:1500,metal:5}).some(x=>x.short)
 }
-function abmFx(){if(document.getElementById('abmFx'))return;if(!document.getElementById('abmCss')){const s=document.createElement('style');s.id='abmCss';s.textContent='#abmFx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}#abmFx .ab-tr{position:absolute;left:50%;bottom:-4vh;width:2px;height:22vh;margin-left:-1px;background:linear-gradient(0deg,rgba(124,196,255,0),#bfe3ff);transform-origin:50% 100%;animation:abUp .55s cubic-bezier(.3,.7,.4,1) forwards}#abmFx .ab-ring{position:absolute;left:50%;top:34%;width:18vmin;height:18vmin;margin:-9vmin 0 0 -9vmin;border-radius:50%;border:2px solid rgba(191,227,255,.9);opacity:0;transform:scale(.2);animation:abRing .7s ease-out .5s forwards}#abmFx .ab-msg{position:absolute;left:0;right:0;top:44%;text-align:center;color:#d6ecff;font:700 16px/1.4 sans-serif;letter-spacing:.18em;opacity:0;transform:translateY(8px);animation:abMsg 1.9s ease-out .6s forwards}@keyframes abUp{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-62vh);opacity:.2}}@keyframes abRing{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}@keyframes abMsg{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){#abmFx *{animation-duration:.01s!important;animation-delay:0s!important}}';document.head.appendChild(s)}
-  const d=document.createElement('div');d.id='abmFx';d.innerHTML='<div class="ab-tr"></div><div class="ab-ring"></div><div class="ab-msg">迎撃されました</div>';document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
-function nukeFx(){
-  if(document.getElementById('nukeFx'))return;
-  if(!document.getElementById('nukeCss')){const s=document.createElement('style');s.id='nukeCss';s.textContent=
-  '#nukeFx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}'+
-  '#nukeFx.sh{animation:nkShake .6s .25s linear}'+
-  '#nukeFx .nk-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff 0%,#ffe9b8 35%,#ff9a4a 70%,#000 100%);opacity:0;animation:nkF 1.8s ease-out .05s forwards}'+
-  '#nukeFx .nk-ball{position:absolute;left:50%;top:55%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;background:radial-gradient(circle,#fff6d6 0%,#ffc26b 25%,#ff6a2a 55%,rgba(120,30,10,0) 72%);opacity:0;transform:scale(.1);animation:nkB 1.1s cubic-bezier(.2,.7,.2,1) .15s forwards}'+
-  '#nukeFx .nk-ring{position:absolute;left:50%;top:55%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;border:3px solid rgba(255,220,160,.9);box-shadow:0 0 30px rgba(255,160,80,.7);opacity:0;transform:scale(.2);animation:nkR 1.6s cubic-bezier(.1,.6,.2,1) .2s forwards}'+
-  '#nukeFx .nk-stem{position:absolute;left:50%;bottom:0;width:14vmin;height:60vh;margin-left:-7vmin;background:linear-gradient(180deg,rgba(255,170,90,.85),rgba(90,40,20,.7) 60%,rgba(0,0,0,0));transform:scaleY(0);transform-origin:bottom;opacity:0;animation:nkS 1.8s ease-out .5s forwards}'+
-  '#nukeFx .nk-cap{position:absolute;left:50%;top:22%;width:70vmin;height:34vmin;margin-left:-35vmin;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffd9a0 0%,#ff7a3a 30%,#6a2418 60%,rgba(40,10,5,0) 72%);opacity:0;transform:translateY(40vh) scale(.2);animation:nkC 2.6s cubic-bezier(.2,.7,.2,1) .7s forwards}'+
-  '#nukeFx .nk-msg{position:absolute;left:0;right:0;top:12%;text-align:center;color:#ffe9c8;font:700 18px/1.4 sans-serif;letter-spacing:.2em;opacity:0;animation:nkM 2.6s ease-out .4s forwards}'+
-  '@keyframes nkF{0%{opacity:0}8%{opacity:1}100%{opacity:0}}'+
-  '@keyframes nkB{0%{opacity:0;transform:scale(.1)}25%{opacity:1}100%{opacity:0;transform:scale(2.4)}}'+
-  '@keyframes nkR{0%{opacity:0;transform:scale(.2)}20%{opacity:.9}100%{opacity:0;transform:scale(9)}}'+
-  '@keyframes nkS{0%{opacity:0;transform:scaleY(0)}30%{opacity:.9}100%{opacity:0;transform:scaleY(1)}}'+
-  '@keyframes nkC{0%{opacity:0;transform:translateY(40vh) scale(.2)}30%{opacity:.9}100%{opacity:0;transform:translateY(-6vh) scale(1.5)}}'+
-  '@keyframes nkM{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}'+
-  '@keyframes nkShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-6px,4px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-4px,-6px)}60%{transform:translate(4px,6px)}75%{transform:translate(-2px,2px)}}'+
-  '@media (prefers-reduced-motion:reduce){#nukeFx.sh{animation:none}#nukeFx .nk-flash,#nukeFx .nk-ball,#nukeFx .nk-ring,#nukeFx .nk-stem,#nukeFx .nk-cap,#nukeFx .nk-msg{animation-duration:.01s;animation-delay:0s}}';document.head.appendChild(s)}
-  const d=document.createElement('div');d.id='nukeFx';d.className='sh';
-  d.innerHTML='<div class="nk-flash"></div><div class="nk-ring"></div><div class="nk-ball"></div><div class="nk-stem"></div><div class="nk-cap"></div><div class="nk-msg">核兵器 投下</div>';
-  document.body.appendChild(d);setTimeout(()=>d.remove(),3600);
+function renderNuke(root,p){
+  if(!root||root!==$('eaArsenal')||EA.panelKey!=='land:set'||!alive()||!nukeOk())return;
+  root.style.minHeight='';
+  clearTimeout(nukeClock);
+  if(!p){
+    root.innerHTML='<div class="nk-head"><b>核兵器</b></div><p>条件を確認できませんでした。</p><div class="ea-row"><button class="ea-b" id="eaNukeRetry">再読み込み</button></div>';
+    $('eaNukeRetry').onclick=()=>bindNuke(true);return
+  }
+  const held=nukeHeld('nuke'),abm=nukeHeld('abm'),price=nukeCost(p),short=price.filter(x=>x.short).map(x=>x.label);
+  const button=(id,label,ok,k='')=>'<button class="ea-b '+k+'" id="'+id+'"'+(ok?'':' disabled')+'>'+label+'</button>';
+  const ready=nukeReady(p,'launch'),limit=p.enabled&&held>=p.limit;
+  const cases=p.demo?p.cases.filter(c=>Number.isInteger(c.prov)&&P[c.prov]):[];
+  const cooldown=['craft','launch'].filter(k=>nukeWait(p,k));
+  root.innerHTML='<div class="nk-head">'+ico('flag',16)+'<b>核兵器</b><strong>'+held+(p.enabled?' / '+p.limit:'')+' 発</strong></div>'+
+    (p.demo?'<p><b class="nk-ex">CPU演習</b>　ほかの世界には影響しません。</p>':'')+
+    '<div class="nk-cost">'+price.map(x=>'<span'+(x.short?' class="nk-note"':'')+'>'+ico(x.icon,14)+x.label+(x.icon==='coin'?fm(x.cost):x.cost)+'</span>').join('')+'</div>'+
+    (p.enabled?'<div class="nk-detail">製作は'+nukeTime(p,'craft')+'に1発、使用は'+nukeTime(p,'launch')+'に1発まで。</div>':'')+
+    '<p>指定した州と陸続きの隣接州は、領有権・軍・施設を失い、'+nukeTime(p,'rad')+'使えません。</p>'+
+    '<p>'+(p.enabled?'自国・同盟国・同じ連合の国・不可侵や停戦中の国・保護期間中の国の領土、開拓地、軍は巻き込めません。':'保護期間中の他国の州は対象外です。自国や同盟国の州も被害を受けます。')+'</p>'+
+    (limit?'<div class="nk-note">'+(held>p.limit?'既存の在庫はそのままです。':'')+'保有数が'+p.limit+'発未満になると製作できます。</div>':short.length?'<div class="nk-note">'+short.join('・')+'が不足しています。</div>':'')+
+    (cooldown.length?'<div class="nk-note" id="eaNukeTime"></div>':'')+
+    '<div class="ea-row">'+button('eaNukeCraft','1発製作',nukeReady(p,'craft'))+button('eaNukeAim','地図で選択',ready,'ok')+'</div>'+
+    (cases.length?'<div class="ea-row">'+cases.map(c=>button('eaNukeEx'+c.prov,esc2(c.label),ready)).join('')+'</div>':'')+
+    '<div class="nk-head nk-line">'+ico('fort',16)+'<b>迎撃ミサイル</b><strong>'+abm+' / 3 発</strong></div>'+
+    '<p>自国の州が範囲に入ると、1発を使って自動で迎撃します。</p>'+
+    '<div class="ea-row">'+button('eaAbmCraft',abm>=3?'迎撃ミサイルは満杯です':'迎撃弾を製作　'+fm(1500)+'・金属5',nukeReady(p,'abm'))+'</div>'+
+    (EA.isAdmin?'<div class="ea-row">'+button('eaNukeRel','各国に1発配布（管理者）',!nukeBusy)+'</div>':'');
+  $('eaNukeCraft').onclick=()=>nukeMake(p,'craft');
+  $('eaAbmCraft').onclick=()=>nukeMake(p,'abm');
+  $('eaNukeAim').onclick=()=>startNukeAim(p);
+  for(const c of cases)$('eaNukeEx'+c.prov).onclick=()=>startNukeAim(p,c.prov);
+  if($('eaNukeRel'))$('eaNukeRel').onclick=()=>nukeMake(p,'release');
+  if(cooldown.length){
+    const clock=$('eaNukeTime');
+    const update=()=>{
+      if(clock!==$('eaNukeTime')||!EA.on||EA.panelKey!=='land:set')return;
+      if(cooldown.some(k=>!nukeWait(p,k)))return renderNuke(root,p);
+      const text=cooldown.map(k=>(k==='craft'?'製作':'使用')+'まで '+ftime(nukeWait(p,k))).join('　');
+      if(clock.textContent!==text)clock.textContent=text;
+      const next=Math.min(...cooldown.map(k=>{const n=nukeWait(p,k);return n>3600?n%60+1:1}));
+      nukeClock=setTimeout(update,next*1000)
+    };
+    update()
+  }
 }
-function mapTap(x,y){if(!EA.moveMode)for(const bb of BOSSES){if(Math.hypot(bb.x-x,bb.y-y)<30){bossPanel(bb.b);return}}if(!EA.moveMode)for(const a of ARMS){if(Math.abs(a.x-x)<26&&Math.abs(a.y-y)<(a.h||14)){if(a.ids.length===1)selectArmy(a.ids[0]);else selectProv(a.prov,'armies');return}}
-  const id=provAt(x,y);if(id==null){if(!EA.moveMode){EA.sel=null;closePanel()}return}
-  if(EA.nukeAim){EA.nukeAim=false;nukeFire(id);return}
+async function bindNuke(force=false){
+  const root=$('eaArsenal'),scope=generation;
+  if(!root||!nukeOk()||EA.panelKey!=='land:set')return;
+  if($('eaNukeRetry'))$('eaNukeRetry').disabled=true;
+  if(EA.isAdmin===undefined&&!EA.adminQ){
+    EA.adminQ=1;
+    rpc('am_is_admin',{},true).then(v=>{
+      if(scope!==generation)return;
+      EA.adminQ=0;if(v==null)return;
+      EA.isAdmin=v===true;if(EA.isAdmin&&nukePolicy)renderNuke($('eaArsenal'),nukePolicy)
+    })
+  }
+  const p=await readNukePolicy(force);
+  if(scope===generation)renderNuke(root,p)
+}
+function nukeContext(scope){
+  return scope===generation&&nukeOk()&&EA.on&&alive()&&!$('eaUI').inert
+}
+async function nukeMake(p,k){
+  const scope=generation,release=k==='release',craft=k==='craft';
+  if(!nukeContext(scope)||nukeBusy||$('eaModal').classList.contains('on')||
+    (release?!EA.isAdmin:!nukeReady(p,k)))return;
+  const name=craft?'核兵器':'迎撃ミサイル';
+  const msg=release?'存続中の全ての国に核兵器を1発ずつ配布します。':
+    nukeCostText(craft?p:{money:1500,metal:5})+'を消費します。'+(craft&&p.enabled?'次の製作は'+nukeTime(p,'craft')+'後です。':'');
+  if(!await confirmEa(release?'管理者による一斉配布':name+'を1発製作',msg,release?'全ての国に配布':'製作する',release))return;
+  if(nukeContext(scope)&&EA.panelKey==='land:set')await nukeSubmit(p,k)
+}
+async function nukeSubmit(p,k,id){
+  const scope=generation;
+  if(nukeBusy||!nukeContext(scope))return;
+  const fn={release:'geo_nuke_release',launch:'geo_nuke_launch',craft:'geo_nuke_craft',abm:'geo_abm_craft'}[k];
+  nukeBusy=true;renderNuke($('eaArsenal'),p);
+  try{
+    if(k==='launch'||k==='craft'){
+      const live=await readNukePolicy(true);
+      if(!nukeContext(scope))return;
+      if(!live||['enabled','demo','money','metal','rare','limit'].some(key=>p[key]!==live[key])||nukeWait(live,k)){
+        toast(live?'条件が変わりました。政策で再確認してください。':'条件を確認できないため中止しました。');return
+      }
+      if(k==='launch'&&nukeArea(p,id).blocked){toast('範囲に保護対象があるため中止しました。');return}
+    }
+    if(!nukeContext(scope))return;
+    const r=await rpc(fn,k==='launch'?{p_prov:id}:{},true);
+    if(!nukeContext(scope))return;
+    if(r?.intercepted)abmFx();
+    else if(!r?.ok)toast(r?.msg||'結果を確認できません。保有数を確認してください。');
+    else if(k==='launch')nukeFx(r);
+    else toast(k==='release'?'各国に1発配布しました。':k==='abm'?'迎撃ミサイルを製作しました。':'核兵器を1発製作しました。',2000);
+    if(k==='launch'&&r?.ok)EA.wv=-1;
+    nukePolicy=null;
+    await refreshAll()
+  }finally{
+    if(scope===generation){nukeBusy=false;if(EA.panelKey==='land:set')bindNuke()}
+  }
+}
+function endNukeAim(){
+  const a=EA.nukeAim;if(!a)return;
+  a.watch.disconnect();document.removeEventListener('keydown',a.escape);
+  a.el.remove();EA.nukeAim=null;EA.sel=null;EA.dirty=true
+}
+function startNukeAim(p,sample){
+  if(!nukeContext(generation)||!nukeReady(p,'launch'))return;
+  endNukeAim();cancelMove();multiPickEnd();if(EA.home)toggleHome(false);closePanel();
+  if(EA.mode!=='map')setMode('map');
+  const ui=$('eaUI'),el=document.createElement('div'),ex=p.demo&&P[sample];
+  el.id='eaNukeHint';
+  el.innerHTML='<b>'+(ex?'演習の州を確認':'州をタップして影響を確認')+'</b>'+
+    '<button class="ea-b" id="eaNukeCancel">取消</button>'+(ex?'<button class="ea-b ok" id="eaNukeNext">確認へ</button>':'');
+  ui.appendChild(el);
+  const escape=e=>{if(e.key==='Escape')endNukeAim()};
+  const watch=new MutationObserver(()=>{
+    if(!EA.on||ui.inert||EA.mode!=='map'||EA.panelKey||EA.moveMode||EA.multiPick)endNukeAim()
+  });
+  watch.observe(ui,{attributes:true,attributeFilter:['class','inert']});
+  document.addEventListener('keydown',escape);
+  EA.nukeAim={el,escape,watch,p,scope:generation};
+  $('eaNukeCancel').onclick=endNukeAim;
+  EA.sel=ex?sample:null;EA.dirty=true;
+  if(ex){
+    flyTo(ex.lon,ex.lat,9);
+    $('eaNukeNext').onclick=()=>nukeFire(sample)
+  }
+}
+function nukeArea(p,id){
+  const ids=new Set([id,...(P[id].nb||[])]),mk=myKey();
+  const owners=[...ids].map(ownerOf).filter(k=>k&&k!=='x');
+  const keys=new Set(owners);
+  if(p.enabled){
+    for(const x of ids){const claim=EA.claims?.get(x);if(claim?.[1])keys.add(claim[1])}
+    for(const t of EA.world?.armies||[])if(ids.has(t.prov)&&t.k)keys.add(t.k)
+  }
+  const blocked=[...keys].find(k=>{
+    if(k===mk)return p.enabled;
+    if(EA.nat[k]?.prot)return true;
+    if(!p.enabled)return false;
+    const rel=relOf(mk,k),alliance=EA.nat[mk]?.al?.id;
+    return isAlly(mk,k)||rel.nap||Date.parse(rel.truce_until)>srvNow()||alliance&&alliance===EA.nat[k]?.al?.id
+  });
+  return {ids:[...ids],blocked,mine:owners.filter(k=>k===mk).length,others:new Set(owners.filter(k=>k!==mk)).size}
+}
+function nukeFire(id){
+  const aim=EA.nukeAim;
+  endNukeAim();
+  if(!aim||!nukeContext(aim.scope)||!P[id]||!nukeReady(aim.p,'launch'))return;
+  const p=aim.p,{ids,blocked,mine,others}=nukeArea(p,id);
+  if(blocked){
+    toast((blocked===myKey()?'自国':'保護対象の国')+'の領土・開拓地・軍を巻き込むため使用できません。');
+    return
+  }
+  const m=$('eaModal'),title=(p.demo?'演習　':'')+P[id].name+'を含む'+ids.length+'州';
+  const names=ids.map(x=>P[x]?.name).filter(Boolean).join('、');
+  const impact=[mine?'自国の'+mine+'州':'',others?'他の'+others+'か国の領土':''].filter(Boolean).join('と');
+  m.innerHTML='<div class="ea-mc" role="alertdialog" aria-modal="true" aria-labelledby="eaNukeTitle"><div class="ea-ev-b">'+
+    '<h4 id="eaNukeTitle">'+esc2(title)+'</h4><p>'+esc2(names)+'</p>'+
+    '<p>'+(impact?impact+'が含まれます。':'')+'対象の州は領有権・軍・施設を失い、'+nukeTime(p,'rad')+'利用できません。</p>'+
+    '<p>迎撃されても1発消費します。'+(p.enabled?'次の使用は'+nukeTime(p,'launch')+'後です。':'')+'</p>'+
+    '<label id="eaNukeCheck"><input type="checkbox" id="eaNukeAgree">失った領土・軍・施設は元に戻せないことを確認しました</label>'+
+    '<div class="ea-row"><button class="ea-b big" id="eaNo">やめる</button><button class="ea-b big warn" id="eaOk" disabled>核を1発使う</button></div></div></div>';
+  m.classList.add('on');
+  const ok=$('eaOk'),no=$('eaNo'),agree=$('eaNukeAgree');
+  agree.onchange=()=>{ok.disabled=!agree.checked};
+  no.onclick=closeModal;
+  no.closest('.ea-mc').onkeydown=e=>{if(e.key==='Escape')closeModal()};
+  no.focus({preventScroll:true});
+  ok.onclick=()=>{
+    if(!agree.checked||ok.disabled||ok!==$('eaOk')||!nukeContext(aim.scope)||!nukeReady(p,'launch'))return;
+    ok.disabled=true;closeModal();return nukeSubmit(p,'launch',id)
+  }
+}
+function nukeFx(r){toast((r.lost>0?(r.lost|0)+'州':'対象の州')+'が利用停止になりました。',2000)}
+function abmFx(){toast('迎撃されました。保有数 −1発',2000)}
+function mapTap(x,y){const normal=!EA.moveMode&&!EA.multiPick&&!EA.nukeAim&&EA.found?.step!==1;if(normal)for(const bb of BOSSES){if(Math.hypot(bb.x-x,bb.y-y)<30){bossPanel(bb.b);return}}if(normal&&armyCache?.world===EA.world)for(const a of ARMS){if(Math.abs(a.x-x)<(a.w||26)&&Math.abs(a.y-y)<(a.h||14)){if(a.ids.length===1)selectArmy(a.ids[0]);else selectProv(a.prov,'armies');return}}
+  const id=provAt(x,y);
+  if(EA.nukeAim){if(id!=null)nukeFire(id);else endNukeAim();return}
+  if(id==null){if(!EA.moveMode){EA.sel=null;closePanel()}return}
   if(EA.multiPick){const pre=EA.pickPre;multiPickEnd();H(8);sendArmyList(id,pre&&pre.length?pre:undefined);return}
   if(EA.moveMode){planMove(id);return}
   if(EA.found&&alive())EA.found=null;if(EA.found&&EA.found.step===1){foundPick(id);return}
   selectProv(id)}
-function flyTo(lon,lat,s){const m=merc(lon,lat);const from={cx:V.cx,cy:V.cy,s:V.s},to={cx:m[0],cy:m[1]+ (V.h*0.12)/(s||Math.max(V.s,3)),s:s||Math.max(V.s,3)};const t0=performance.now();
+function flyTo(lon,lat,s){
+  stopMapMotion();
+  const request=mapFly,m=merc(lon,lat),scale=s||Math.max(V.s,3);
+  const from={cx:V.cx,cy:V.cy,s:V.s},to={cx:m[0],cy:m[1]+V.h*.12/scale,s:scale};
   if(Math.abs(to.cx-from.cx)>S/2)from.cx+=to.cx>from.cx?S:-S;
-  (function step(){const k=Math.min(1,(performance.now()-t0)/800),e=1-Math.pow(1-k,3);V.cx=from.cx+(to.cx-from.cx)*e;V.cy=from.cy+(to.cy-from.cy)*e;V.s=from.s*Math.pow(to.s/from.s,e);clampV();EA.dirty=true;if(k<1)requestAnimationFrame(step)})()}
-
+  const t0=performance.now(),reach=Math.hypot(to.cx-from.cx,to.cy-from.cy)*Math.min(scale,from.s);
+  const duration=Math.min(620,225+reach*.4+100*Math.abs(Math.log(scale/from.s)));
+  (function step(){
+    if(request!==mapFly||!EA.on)return;
+    const t=atlasMotion.matches?1:Math.min(1,(performance.now()-t0)/duration);
+    const e=t*t*(3-2*t);
+    V.cx=from.cx+(to.cx-from.cx)*e;V.cy=from.cy+(to.cy-from.cy)*e;
+    V.s=from.s*Math.pow(to.s/from.s,e);clampV();EA.dirty=true;
+    if(t<1)requestAnimationFrame(step)
+  })();
+}
 /* ---------- 3D 地球（昼と夜は本当の太陽の位置） ---------- */
 const GL={};let ovCv=null;
 function sunDir(){const d=new Date();const doy=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5;const dec=23.44*Math.sin(2*Math.PI*(doy-81)/365);const h=d.getUTCHours()+d.getUTCMinutes()/60;const lon=(12-h)*15;return ll2v(lon,dec)}
 function ll2v(lon,lat){const phi=(lon+180)/360*Math.PI*2,th=(90-lat)/180*Math.PI;return new THREE.Vector3(-Math.cos(phi)*Math.sin(th),Math.cos(th),Math.sin(phi)*Math.sin(th))}
-function glInit(){if(GL.scene)return;GL.scene=new THREE.Scene();GL.cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,0.05,200);
-  const L=new THREE.TextureLoader();const an=(renderer.capabilities&&renderer.capabilities.getMaxAnisotropy)?Math.min(8,renderer.capabilities.getMaxAnisotropy()):1;
-  const day=L.load('geo/earth_day.webp'),night=L.load('geo/earth_night.webp?v=141');day.anisotropy=an;night.anisotropy=an;
+// 雲は気象データではなく、初回に一度だけ作る薄い模様。経度の端を繰り返す。
+function atlasClouds(){
+  const w=512,h=256,raw=new Uint8Array(w*h*4),v=new Float32Array(128*128);
+  let seed=8693;
+  for(let i=0;i<v.length;i++){seed=(1664525*seed+1013904223)>>>0;v[i]=seed/4294967296}
+  const at=(x,y)=>v[(x&127)+((y&127)<<7)];
+  function noise(x,y){
+    const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;
+    a*=a*(3-2*a);b*=b*(3-2*b);
+    return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b
+  }
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const u=x/w,t=y/h,p=u*128+noise(u*8,t*6)*11,q=t*64+noise(u*8,t*8)*7;
+    const n=noise(p*.125,q*.24)*.49+noise(p*.5,q*.62)*.27+noise(p,q*1.6)*.16+noise(p*2,q*3)*.08;
+    const a=Math.min(1,Math.max(0,(n-.475)*3.8));
+    const i=(y*w+x)*4;raw[i]=raw[i+1]=raw[i+2]=a*a*255;raw[i+3]=255
+  }
+  const tex=new THREE.DataTexture(raw,w,h,THREE.RGBAFormat);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps=true;tex.needsUpdate=true;return tex
+}
+function atlasSky(){
+  const c=document.createElement('canvas');c.width=256;c.height=512;const g=c.getContext('2d');
+  g.fillStyle='#040d1a';g.fillRect(0,0,256,512);
+  for(const [x,y,r,color] of [[-30,232,295,'rgba(22,93,115,.41)'],[260,312,270,'rgba(35,52,92,.42)']]){
+    const h=g.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,color);h.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=h;g.fillRect(0,0,256,512)
+  }
+  return new THREE.CanvasTexture(c)
+}
+function glInit(){if(GL.scene)return;GL.scene=new THREE.Scene();GL.scene.background=atlasSky();GL.cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,0.05,200);
+  const L=new THREE.TextureLoader();const an=(renderer.capabilities&&renderer.capabilities.getMaxAnisotropy)?Math.min(4,renderer.capabilities.getMaxAnisotropy()):1;
+  const day=L.load('geo/earth_day.webp',()=>{EA.baseDirty=true;EA.dirty=true;GL.repaint=true}),night=L.load('geo/earth_night.webp?v=141',()=>{GL.repaint=true});day.anisotropy=an;night.anisotropy=an;
   ovCv=document.createElement('canvas');ovCv.width=2048;ovCv.height=1024;GL.ov=new THREE.CanvasTexture(ovCv);GL.ov.anisotropy=an;
-  GL.mat=new THREE.ShaderMaterial({uniforms:{uDay:{value:day},uNight:{value:night},uOv:{value:GL.ov},uSun:{value:sunDir()}},
+  GL.mat=new THREE.ShaderMaterial({uniforms:{uDay:{value:day},uNight:{value:night},uOv:{value:GL.ov},uCloud:{value:atlasClouds()},uSun:{value:sunDir()},uFast:{value:false}},
     vertexShader:'varying vec2 vU;varying vec3 vN;varying vec3 vW;void main(){vU=uv;vN=normalize(normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:'uniform sampler2D uDay;uniform sampler2D uNight;uniform sampler2D uOv;uniform vec3 uSun;varying vec2 vU;varying vec3 vN;varying vec3 vW;void main(){vec3 d=texture2D(uDay,vU).rgb;vec3 n=texture2D(uNight,vU).rgb;vec4 o=texture2D(uOv,vU);float l=dot(normalize(vN),normalize(uSun));float k=smoothstep(-.10,.20,l);vec3 nightc=d*vec3(.10,.12,.19)+n*1.35;vec3 dayc=d*(.38+.72*max(l,0.));vec3 c=mix(nightc,dayc,k);c=mix(c,o.rgb*(.4+.6*k)+n*.6*(1.-k),o.a*(.42+.33*k));c+=vec3(.35,.17,.05)*exp(-pow(l/.09,2.))*.22;float rim=pow(1.-max(dot(normalize(vN),normalize(cameraPosition-vW)),0.),3.);c+=vec3(.25,.5,1.)*rim*.35*(.3+k);gl_FragColor=vec4(c,1.);}'});
+    fragmentShader:`
+      uniform sampler2D uDay, uNight, uOv, uCloud;
+      uniform vec3 uSun;
+      uniform bool uFast;
+      varying vec2 vU;
+      varying vec3 vN,vW;
+      void main(){
+        vec3 N=normalize(vN), V=normalize(cameraPosition-vW), L=normalize(uSun);
+        float l=dot(N,L), facing=clamp(dot(N,V),0.,1.);
+        float day=smoothstep(-.17,.20,l), light=max(0.,l);
+        float dusk=exp(-l*l*62.);
+        vec3 d=texture2D(uDay,vU).rgb, n=texture2D(uNight,vU).rgb;
+        vec4 o=texture2D(uOv,vU);
+        float ocean=smoothstep(.04,.22,d.b-.6*d.r-.4*d.g);
+        float ripples=uFast ? .45 : texture2D(uCloud,vU*vec2(8.,56.)).r;
+        float glint=pow(max(0.,dot(reflect(-L,N),V)),36.)*ocean*light*(.17+.83*ripples);
+        vec3 sunlit=d*(.55+.60*sqrt(light))*vec3(.98,1.02,1.04)+vec3(.004,.026,.037);
+        sunlit+=vec3(.005,.065,.054)*ocean+vec3(.15,.17,.17)*glint;
+        vec3 night=d*vec3(.13,.21,.29)+vec3(.004,.019,.045);
+        vec3 cities=n*vec3(1.10,.96,.81);
+        vec3 c=mix(night,sunlit,day)+cities*(1.-day);
+        float cloud=texture2D(uCloud,vU).r*(uFast ? .79 : .67+.47*texture2D(uCloud,vU*vec2(4.,1.)).r);
+        cloud*=smoothstep(.02,.16,min(vU.y,1.-vU.y));
+        c=mix(c,vec3(.88,.95,.99),cloud*(.043+.39*day));
+        c+=vec3(.19,.081,.023)*dusk;
+        // 夜も領土・前線が読めるよう、夜景の上に国の色を残す。
+        c=mix(c,o.rgb*(.66+.30*day)+cities*(1.-day)*.36,o.a*(.58+.15*day));
+        float f=1.-facing;
+        c=mix(c,o.rgb,smoothstep(.955,.998,o.a)*.7);
+        c+=vec3(.08,.31,.53)*f*f*f*(.38+day);
+        c+=vec3(.53,.72,.84)*pow(f,10.)*(.31+.62*day);
+        c+=vec3(.32,.17,.031)*dusk*f*f;
+        gl_FragColor=vec4(c,1.);
+      }`});
   GL.earth=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),GL.mat);GL.scene.add(GL.earth);
   const atm=new THREE.Mesh(new THREE.SphereGeometry(1.07,64,48),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
     vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-    fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float i=pow(max(0.,.72-dot(vN,vV)),2.6);gl_FragColor=vec4(.35,.62,1.,1.)*i*1.6;}'}));GL.scene.add(atm);
-  const n=2500,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(60+Math.random()*40);pos.set([v.x,v.y,v.z],i*3)}
-  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));GL.scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xdde6ff,size:.18,sizeAttenuation:true})));
+    fragmentShader:`
+      varying vec3 vN,vV;
+      void main(){
+        float f=clamp(-dot(normalize(vN),normalize(vV))/.356,0.,1.);
+        float q=f*f;
+        vec3 c=vec3(.063,.26,.44)*q*q+vec3(.27,.52,.68)*pow(q,10.);
+        gl_FragColor=vec4(c,1.);
+      }`}));GL.scene.add(atm);
+  const n=3400,pos=new Float32Array(n*3),rgb=new Float32Array(n*3);
+  let starSeed=1591;const rand=()=>{starSeed=(1664525*starSeed+1013904223)>>>0;return starSeed/4294967296};
+  for(let i=0;i<n;i++){
+    const a=rand()*Math.PI*2,b=rand()*2-1,r=Math.sqrt(1-b*b),d=58+rand()*40;
+    pos.set([r*Math.cos(a)*d,b*d,r*Math.sin(a)*d],i*3);
+    const v=.35+rand()*.58;rgb.set(i%9===0?[v,v*.87,v*.72]:[v*.77,v*.9,v],i*3)
+  }
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));sg.setAttribute('color',new THREE.BufferAttribute(rgb,3));
+  GL.scene.add(new THREE.Points(sg,new THREE.PointsMaterial({vertexColors:true,size:.20,sizeAttenuation:true})));
   GL.lon=135;GL.lat=30;GL.dist=3.4;GL.tlon=135;GL.tlat=30;GL.tdist=3.4}
-function drawOverlay(){if(!ovCv||!ovDirty)return;ovDirty=false;const g=ovCv.getContext('2d');g.clearRect(0,0,2048,1024);if(!EA.ownMap)return;
-  const X=lon=>(lon+180)/360*2048,Y=lat=>(90-lat)/180*1024;const poly=p=>{g.beginPath();p.ll.forEach(f=>{for(let i=0;i<f.length;i+=2){const x=X(f[i]),y=Y(f[i+1]);i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()})};
-  g.globalAlpha=.32;EA.cpuCap.forEach((code,id)=>{if(EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);poly(P[id]);g.fill()});
-  g.globalAlpha=.5;EA.mil.forEach((lv,id)=>{if(EA.ownMap.has(id))return;const p=P[id];g.fillStyle='#ff5a4e';g.beginPath();g.arc(X(p.lon),Y(p.lat),1.6+lv*.4,0,7);g.fill()});
-  g.globalAlpha=1;EA.ownMap.forEach((k,id)=>{const p=P[id];g.fillStyle=keyColor(k);poly(p);g.globalAlpha=k.startsWith('u:')?.9:.32;g.fill();g.globalAlpha=1;if(k.startsWith('u:')){skinFill(g,k,null,2);g.strokeStyle=skinOf(k)==='gold'?'rgba(240,200,110,.95)':'rgba(255,255,255,.95)';g.lineWidth=1.4;g.stroke()}});
+function drawOverlay(){
+  if(!ovCv||!ovDirty)return;
+  ovDirty=false;
+  // 戦闘時間や資金だけが更新されたときは、領土の全画像を GPU に転送しない。
+  const stamp=atlasStamp()+JSON.stringify((EA.world?.battles||[]).map(b=>b.prov));
+  if(GL.overlayStamp===stamp)return;
+  GL.overlayStamp=stamp;
+  const g=ovCv.getContext('2d');g.clearRect(0,0,2048,1024);if(!EA.ownMap)return;
+  const X=lon=>(lon+180)/360*2048,Y=lat=>(90-lat)/180*1024;const poly=p=>{
+    if(p.globePath)return p.globePath;
+    const path=new Path2D();p.ll.forEach(f=>{
+      for(let i=0;i<f.length;i+=2){const x=X(f[i]),y=Y(f[i+1]);i?path.lineTo(x,y):path.moveTo(x,y)}
+      path.closePath()
+    });return p.globePath=path
+  };
+  g.globalAlpha=.21;EA.cpuCap.forEach((code,id)=>{if(EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);g.fill(poly(P[id]))});
+  g.globalAlpha=.64;EA.mil.forEach((lv,id)=>{if(EA.ownMap.has(id))return;const p=P[id];g.fillStyle='#ff5a4e';g.beginPath();g.arc(X(p.lon),Y(p.lat),1.6+lv*.4,0,7);g.fill()});
+  g.globalAlpha=1;EA.ownMap.forEach((k,id)=>{const p=P[id];g.fillStyle=keyColor(k);const polygon=poly(p);g.globalAlpha=k.startsWith('u:')?.9:.32;g.fill(polygon);g.globalAlpha=1;if(k.startsWith('u:')){skinFill(g,k,polygon,2);g.strokeStyle=skinOf(k)==='gold'?'rgba(240,200,110,.95)':'rgba(255,255,255,.95)';g.lineWidth=.86;g.stroke(polygon)}});
   (EA.world&&EA.world.battles||[]).forEach(b=>{const p=P[b.prov];g.fillStyle='rgba(255,70,50,.95)';g.beginPath();g.arc(X(p.lon),Y(p.lat),5,0,7);g.fill()});
+  const self=(EA.nat||{})[myKey()],capital=self&&P[self.capital];
+  if(capital){
+    const x=X(capital.lon),y=Y(capital.lat);
+    g.beginPath();g.arc(x,y,8,0,Math.PI*2);
+    g.lineWidth=3.6;g.strokeStyle='#072b35';g.stroke();g.lineWidth=2;g.strokeStyle='#74dfc7';g.stroke();
+    g.fillStyle='#ffdc8a';g.beginPath();g.arc(x,y,3,0,Math.PI*2);g.fill()
+  }
   GL.ov.needsUpdate=true}
-function globeInput(){const el=$('eaGlobeHit');const pts=new Map();let st=null,moved=0,t0=0,pin=null;
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1){st={x:e.clientX,y:e.clientY,lon:GL.tlon,lat:GL.tlat};moved=0;t0=Date.now()}else if(pts.size===2){const [a,b]=[...pts.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y),dist:GL.tdist}}});
-  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pts.size===2&&pin){const [a,b]=[...pts.values()];GL.tdist=Math.max(1.3,Math.min(6,pin.dist*pin.d/Math.hypot(a.x-b.x,a.y-b.y)));moved=99}
-    else if(st&&pts.size===1){const dx=e.clientX-st.x,dy=e.clientY-st.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));const k=(GL.tdist-1)*0.12;GL.tlon=st.lon-dx*k;GL.tlat=Math.max(-70,Math.min(80,st.lat+dy*k))}});
-  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=null;if(!pts.size){if(moved<8&&Date.now()-t0<450)globeTap(e.clientX,e.clientY);st=null}};
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  el.addEventListener('wheel',e=>{e.preventDefault();GL.tdist=Math.max(1.3,Math.min(6,GL.tdist*Math.exp(e.deltaY*0.0012)))},{passive:false})}
+function stopGlobeMotion(){
+  GL.pressed=false;GL.vlon=GL.vlat=0;
+}
+function globeInput(){
+  const el=$('eaGlobeHit'),pts=new Map();
+  let st,moved=0,t0=0,pin=null,last=0;
+  const anchor=()=>{
+    const [a,b]=pts.values();
+    GL.vlon=GL.vlat=0;last=performance.now();
+    if(b){
+      pin={d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),dist:GL.tdist};
+      moved=99;
+    }else if(a){
+      st={x:a.x,y:a.y,lon:GL.tlon,lat:GL.tlat};pin=null;
+    }
+  };
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    GL.pressed=true;
+    if(pts.size===1){
+      moved=0;t0=Date.now();
+      // 補間先ではなく、実際に画面に見えている経緯度から直接動かす。
+      GL.tlon=GL.lon;GL.tlat=GL.lat;GL.tdist=GL.dist;
+    }
+    anchor();
+  });
+  el.addEventListener('pointermove',e=>{
+    const point=pts.get(e.pointerId);if(!point)return;
+    const stamp=performance.now(),dt=Math.max(6,stamp-last);
+    const x=e.clientX,y=e.clientY,dx=x-point.x,dy=y-point.y;
+    point.x=x;point.y=y;
+    if(pts.size===2&&pin){
+      const [a,b]=pts.values(),d=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+      GL.tdist=Math.max(1.3,Math.min(6,pin.dist*pin.d/d));
+    }else if(pts.size===1){
+      moved=Math.max(moved,Math.abs(x-st.x)+Math.abs(y-st.y));
+      if(moved<3)return;
+      const k=(GL.tdist-1)*.12;
+      GL.tlon=st.lon-(x-st.x)*k;
+      GL.tlat=Math.max(-70,Math.min(80,st.lat+(y-st.y)*k));
+      GL.vlon=Math.max(-175,Math.min(175,GL.vlon*.56-dx*k*440/dt));
+      GL.vlat=Math.max(-90,Math.min(90,GL.vlat*.56+dy*k*440/dt));
+    }else return;
+    last=stamp;GL.repaint=true;GL.movingTo=stamp+130;
+  });
+  const up=e=>{
+    if(!pts.delete(e.pointerId))return;
+    if(pts.size){anchor();return}
+    const stamp=performance.now();
+    GL.pressed=false;GL.holdTo=stamp+1600;
+    if(e.type!=='pointerup'||atlasMotion.matches||moved<10||stamp-last>64)stopGlobeMotion();
+    if(e.type==='pointerup'&&moved<8&&Date.now()-t0<450)globeTap(e.clientX,e.clientY);
+  };
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,up);
+  el.addEventListener('touchend',atlasTouchEnd,{passive:false});
+  el.addEventListener('wheel',e=>{
+    e.preventDefault();GL.vlon=GL.vlat=0;
+    GL.tdist=Math.max(1.3,Math.min(6,GL.tdist*Math.exp(e.deltaY*.0012)));
+    GL.movingTo=performance.now()+145;GL.holdTo=GL.movingTo+1600;GL.repaint=true;
+  },{passive:false});
+}
 function globeTap(x,y){const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,-(y/innerHeight)*2+1),GL.cam);const h=rc.intersectObject(GL.earth)[0];if(!h||!h.uv)return;
   const lon=h.uv.x*360-180,lat=(h.uv.y-0.5)*180;const m=merc(lon,lat);const id=provAtW(m[0],m[1]);
   setMode('map');V.cx=m[0];V.cy=m[1];V.s=Math.max(2.2,V.s);clampV();if(id!=null){if(EA.found&&alive())EA.found=null;if(EA.found&&EA.found.step===1)foundPick(id);else selectProv(id)}}
-function setMode(m){const was=EA.mode;EA.mode=m;const u=$('eaUI');u.classList.toggle('map',m==='map');if(m==='map'){mapResize();EA.dirty=true;if(was!=='map')legend()}else{const [lon,lat]=unmerc(V.cx,V.cy);GL.tlon=lon;GL.tlat=Math.max(-60,Math.min(75,lat));GL.tdist=Math.max(1.6,Math.min(4,3.6/Math.sqrt(V.s)))}hud()}
+function setMode(m){stopMapMotion();stopGlobeMotion();GL.repaint=true;const was=EA.mode;EA.mode=m;const u=$('eaUI');u.classList.toggle('map',m==='map');if(m==='map'){mapResize();EA.dirty=true;if(was!=='map')$('eaLegend').classList.remove('on')}else{const [lon,lat]=unmerc(V.cx,V.cy);GL.tlon=lon;GL.tlat=Math.max(-60,Math.min(75,lat));GL.tdist=Math.max(1.6,Math.min(4,3.6/Math.sqrt(V.s)))}hud()}
 /* ---------- パネル（同じパネルを描き直すときはスクロール位置をそのまま） ---------- */
-function panel(key,html,tall){const p=$('eaPanel');{const u=$('eaUI');if(u)u.classList.add('pan')}const same=EA.panelKey===key&&p.classList.contains('on');const y=same?p.scrollTop:0;p.innerHTML=html;p.classList.add('on');p.classList.toggle('tall',!!tall);if(!same){p.classList.add('fresh');clearTimeout(EA.freshT);EA.freshT=setTimeout(()=>p.classList.remove('fresh'),800)}p.scrollTop=y;EA.panelKey=key;bindX()}
-function closePanel(){$('eaPanel').classList.remove('on');{const u=$('eaUI');if(u)u.classList.remove('pan')}EA.panelKey=null;EA.army=null;EA.target=null;EA.dirty=true}
+let panelVersion=0;
+function panel(key,html,tall){panelVersion++;const p=$('eaPanel');p.dataset.screen=key;$('eaMore')?.setAttribute('aria-expanded','false');{const u=$('eaUI');if(u)u.classList.add('pan')}const same=EA.panelKey===key&&p.classList.contains('on');const y=same?p.scrollTop:0;p.innerHTML=html;p.classList.add('on');p.classList.toggle('tall',!!tall);if(!same){p.classList.add('fresh');clearTimeout(EA.freshT);EA.freshT=setTimeout(()=>p.classList.remove('fresh'),800)}p.scrollTop=y;EA.panelKey=key;bindX()}
+function closePanel(){panelVersion++;$('eaPanel').classList.remove('on');{const u=$('eaUI');if(u)u.classList.remove('pan')}EA.panelKey=null;EA.army=null;EA.target=null;EA.dirty=true}
 function bindX(){$('eaPanel').querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{H(6);EA.sel=null;closePanel()})}
 let lastTouch=0;document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#eaPanel'))lastTouch=Date.now()},true);
 function rerenderPanel(){const k=EA.panelKey;if(!k||!$('eaPanel').classList.contains('on')||Date.now()-lastTouch<2500)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#eaPanel input'))return;
-  if(k.startsWith('prov:'))selectProv(+k.slice(5),EA.provTab,true);else if(k.startsWith('land:'))openLand(k.slice(5),true);else if(k.startsWith('army:'))openArmy(k.slice(5),true);else if(k==='dip')openDip(true);else if(k.startsWith('ar:'))selectArmy(+k.slice(3),true)}
+  if(k.startsWith('prov:'))selectProv(+k.slice(5),EA.provTab,true);else if(k.startsWith('land:'))openLand(k.slice(5),true);else if(k.startsWith('army:')&&k!=='army:branches')openArmy(k.slice(5),true);else if(k==='dip')openDip(true);else if(k.startsWith('ar:'))selectArmy(+k.slice(3),true)}
 function confirmEa(t,b,okLabel,warn){return new Promise(res=>{const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(t)+'</h4><p>'+esc2(b)+'</p><div class="ea-row"><button class="ea-b '+(warn?'warn':'pri')+' big" id="eaOk">'+esc2(okLabel||'OK')+'</button><button class="ea-b big" id="eaNo">やめる</button></div></div></div>';m.classList.add('on');
   $('eaOk').onclick=()=>{H(8);closeModal();res(true)};$('eaNo').onclick=()=>{closeModal();res(false)}})}
-function closeModal(){const m=$('eaModal');m.classList.remove('on','adv-scene');m.innerHTML=''}
+function closeModal(){const m=$('eaModal');m.classList.remove('on','adv-scene','rp-on');m.innerHTML=''}
 const resChips=(r,prov)=>'<div class="ea-chips">'+RES.map(k=>{const v=Array.isArray(r)?r[RES.indexOf(k)]:(r||{})[k];if(!v)return '';return '<button class="ea-chip ea-resc" data-resi="'+k+'|'+(prov??'')+'"><i style="background:'+RESC[k]+'"></i>'+RESN[k]+' '+(k==='food'?(+v).toFixed(1):'★'.repeat(Math.max(1,Math.min(3,Math.round(v)))))+' <span style="opacity:.6">ⓘ</span></button>'}).join('')+'</div>';
 const unitStr=u=>Object.keys(UNIT).filter(k=>u&&u[k]).map(k=>UNIT[k]+u[k]).join(' ')||'—';
 const stLabel=a=>a.status==='rally'?(a.leg_at?'同時攻撃の出発待ち（あと <span data-cd="'+a.leg_at+'">…</span>）':'招集に参加中（出発待ち）'):a.status==='train'?'訓練中':a.status==='move'?'移動中（次の州まで <span data-cd="'+a.leg_at+'">…</span>）':a.status==='battle'?'戦闘中':'待機中';
@@ -863,7 +1789,13 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   if(tab)EA.provTab=tab;else if(!quiet)EA.provTab=null;
   const p=P[id];const k=ownerOf(id);const mk=myKey();const mine=k===mk;const pi=PI[id];const ml=EA.mil.get(id)||0;const cl=EA.claims.get(id);
   const head='<div class="ea-ph">'+(k==='x'?'<span class="ea-dot" style="background:'+(ml?'#e1503f':XCOL)+'"></span>':keyBadge(k,28,19))+'<h3>'+esc2(p.name)+'<small>'+esc2(p.cn)+' ・ '+esc2(k==='x'?(ml?'武装勢力の拠点':'まだ誰も治めていない土地'):keyName(k)+(k.startsWith('c:')?'（CPU）':''))+' ・ '+TERN[p.terr]+(p.coast?' ・ 海ぞい':'')+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>';
-  let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b>'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?Math.round(defEst(id,pi)||0):'…')+'</b></div></div>'+resChips(p.res,id);
+  let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b id="sgGDP">'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?Math.round(defEst(id,pi)||0):'…')+'</b></div></div>'+resChips(p.res,id);
+  if(EA.rad?.has(id)){
+    if(!quiet&&Date.now()-radChecked>5000)refreshRad();
+    h+='<div class="ea-sec">'+ico('clock',15)+'汚染のため利用停止中</div><p style="font-size:13px;line-height:1.65;margin:0 0 8px">汚染が解けるまで建国・開拓・建設・訓練はできません。</p>';
+    panel('prov:'+id,h);return
+  }
+  if(alive()&&k!=='x'&&EA.siege)h+='<button type="button" id="sgBadge" hidden></button>';
   if(!alive()&&k==='x'&&!ml&&!cl){h+='<div class="ea-row"><button class="ea-b pri big shine" id="eaFoundHere">'+ico('flag')+'ここで建国する</button></div>';panel('prov:'+id,h);$('eaFoundHere').onclick=()=>foundPick(id);return}
   if(mine){const tb=EA.provTab||'fac';
     h+='<div class="ea-tabs">'+[['fac','施設','gov'],['make','生産','camp'],['army','部隊','sword']].map(t=>'<button data-pt="'+t[0]+'" class="'+(tb===t[0]?'on':'')+'">'+ico(t[2],15)+t[1]+'</button>').join('')+(((EA.me||{}).n||{}).capital===id?'<span class="ea-chip gold" style="margin-left:auto">'+ico('home',12)+'首都</span>':'')+'</div>';
@@ -883,13 +1815,13 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   else{const N=(EA.nat||{})[k]||{};const war=isWar(mk,k),r=relOf(mk,k);const myAllyBq=((EA.me&&EA.me.allies)||[]).find(a=>a.k===k);
     h+='<div class="ea-sec">'+ico('crown',14)+esc2(N.title||'元首')+' '+esc2(N.leader||'')+(N.prot?' <span class="ea-chip">保護期間</span>':'')+'</div>'+(N.motto?'<p style="font-size:12px;opacity:.8;margin:0 0 6px">「'+esc2(N.motto)+'」</p>':'');if(alive()&&k.startsWith('u:'))h+='<div class="ea-row"><button class="ea-b" data-chat="'+k+'">'+ico('chat',15)+'メッセージを送る</button></div>';
     if(alive()){if(war)h+='<div class="ea-row"><button class="ea-b warn big" id="eaSend">'+ico('sword')+'軍を送って攻める</button><button class="ea-b" data-d="peace">講和を提案</button></div>';
-      else h+='<div class="ea-row">'+(r.ally?'':'<button class="ea-b" data-d="ally">同盟を提案</button>')+(r.trade?'':'<button class="ea-b" data-d="trade">貿易を提案</button>')+(r.nap?'':'<button class="ea-b" data-d="nap">不可侵を提案</button>')+'</div>'+((r.ally||r.nap||r.trade)?'<div class="ea-row">'+(r.ally?'<button class="ea-b warn" data-d="cancel_ally">同盟を解消</button>':'')+(r.nap?'<button class="ea-b warn" data-d="cancel_nap">不可侵を破棄</button>':'')+(r.trade?'<button class="ea-b" data-d="cancel_trade">貿易協定をやめる</button>':'')+'</div>':'')+'<div class="ea-row"><button class="ea-b" data-d="aid">'+ico('coin',15)+'援助</button><button class="ea-b warn" data-d="war">宣戦布告</button></div><div class="ea-row"><button class="ea-b" data-rg="gift">'+ico('gift',15)+'資源を贈る</button><button class="ea-b ok" data-rg="resoffer">'+ico('coin',15)+'資源を売る（貿易）</button></div>'+(myAllyBq&&myAllyBq.bq?'<div class="ea-row"><button class="ea-b ok" id="eaHelp">'+ico('hand')+'工事を手伝う（'+myAllyBq.bq+'件）</button></div>':'')}}
+      else h+='<div class="ea-row">'+(r.ally?'':'<button class="ea-b" data-d="ally">同盟を提案</button>')+(r.trade?'':'<button class="ea-b" data-d="trade">貿易を提案</button>')+(r.nap?'':'<button class="ea-b" data-d="nap">不可侵を提案</button>')+'</div>'+((r.ally||r.nap||r.trade)?'<div class="ea-row">'+(r.ally?'<button class="ea-b warn" data-d="cancel_ally">同盟を解消</button>':'')+(r.nap?'<button class="ea-b warn" data-d="cancel_nap">不可侵を破棄</button>':'')+(r.trade?'<button class="ea-b" data-d="cancel_trade">貿易協定をやめる</button>':'')+'</div>':'')+'<div class="ea-row"><button class="ea-b" data-d="aid">'+ico('coin',15)+'援助</button><button class="ea-b warn" data-d="war">宣戦布告</button></div><div class="ea-row"><button class="ea-b" data-rg="gift">'+ico('gift',15)+'資源を贈る</button><button class="ea-b ok" data-rg="resoffer">'+ico('coin',15)+'資源を売る（貿易）</button></div>'+(myAllyBq&&myAllyBq.bq?'<div class="ea-row"><button class="ea-b ok" id="eaAllyHelp">'+ico('hand')+'工事を手伝う（'+myAllyBq.bq+'件）</button></div>':'')}}
   h+=armiesHere(id,pi,true);
   panel('prov:'+id,h);bindProv(id)}
 function armiesHere(id,pi,mini){const L=(EA.world&&EA.world.armies||[]).filter(a=>a.prov===id);if(!L.length)return mini?'':'<p style="font-size:12.5px;opacity:.7">この州に軍はいません。「生産」で作りましょう。</p>';
   const mk0=myKey();L.sort((x,y)=>(y.k===mk0)-(x.k===mk0));
   return '<div class="ea-sec">'+ico('sword',14)+'この州の軍</div><div class="ea-list">'+L.map(a=>{const mine=a.k===mk0;const hp=typeof a.hp==='number'?a.hp:1;const own=mine?'':esc2(keyName(a.k))+(String(a.k).startsWith('c:')?'（CPU）':'')+' ・ ';return '<button class="ea-li" '+(mine?'data-ar="'+a.id+'"':'')+'>'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name||'軍')+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+own+unitStr(a.units)+' ・ '+stLabel(a)+(hp<.995?' ・ <span style="color:'+(hp<.4?'#ff7a6b':'inherit')+'">体力'+Math.round(hp*100)+'%</span>':'')+'</small></div>'+(mine?ico('up',16):'')+'</button>'}).join('')+'</div>'}
-function bindProv(id){const pn=$('eaPanel');
+function bindProv(id){const pn=$('eaPanel');EA.siege?.bind(id);
   pn.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{H(5);selectProv(id,b.dataset.pt,true)});
   pn.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{H(6);facDetail(id,b.dataset.fk)});pn.querySelectorAll('[data-pplan]').forEach(b=>b.onclick=()=>{H(6);provPlanSheet(id)});
   pn.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{H(6);trainDlg(id,b.dataset.mk)});
@@ -901,7 +1833,7 @@ function bindProv(id){const pn=$('eaPanel');
   const cl=$('eaClaim');if(cl)cl.onclick=async()=>{cl.disabled=true;const r=await rpc('geo_claim',{p_prov:id});if(r&&r.ok){SFX('open');H([8,30,8]);advSay('開拓団が'+(r.from!=null&&P[r.from]?P[r.from].name+'を':'')+'出発しました（'+(r.km||0)+'km）。'+ftime(r.secs)+'ほどで'+P[id].name+'はあなたの土地です');await refreshAll()}else cl.disabled=false};
   const cs=$('eaClSp');if(cs)cs.onclick=()=>{const t=timerList().find(x=>x.kind==='cl'&&x.id===id);if(t)timerAct(t)};
   const sd=$('eaSend');if(sd){sd.onclick=()=>sendArmyList(id);if(EA.alli&&!EA.alli.none){const rw=document.createElement('div');rw.className='ea-row';rw.innerHTML='<button class="ea-b gold" id="eaRally">📣 連合軍で招集（仲間と同時に攻める）</button>';sd.parentNode.after(rw);$('eaRally').onclick=()=>{H(6);rallyStart(id)}}else if(!EA.alli)alliLoad()}
-  const hp=$('eaHelp');if(hp)hp.onclick=async()=>{const r=await rpc('geo_help',{p_target:ownerOf(id)});if(r&&r.ok){SFX('win');advSay('同盟国の工事を'+r.n+'件手伝いました（勲章+1）');await refreshAll()}};
+  const hp=$('eaAllyHelp');if(hp)hp.onclick=async()=>{const r=await rpc('geo_help',{p_target:ownerOf(id)});if(r&&r.ok){SFX('win');advSay('同盟国の工事を'+r.n+'件手伝いました（勲章+1）');await refreshAll()}};
   const f=$('eaFoundHere');if(f)f.onclick=()=>foundPick(id)}
 
 /* ---------- 施設 ---------- */
@@ -965,7 +1897,7 @@ function selectArmy(id,quiet){const a=(EA.world.armies||[]).find(x=>x.id===id);i
   $('eaCm').onclick=()=>cmdrPick(a.id);
   $('eaPanel').querySelectorAll('[data-cslot]').forEach(b=>b.onclick=()=>{H(6);captPick(a,+b.dataset.cslot)});
   const hl=$('eaHeal');if(hl)hl.onclick=async()=>{const c=healCost(a);if(!await confirmEa('すぐ全回復','お金 '+fm(c)+' を使って、'+(a.name||'この軍')+' の体力を100%にします','回復する'))return;hl.disabled=true;const r=await rpc('geo_army_heal',{p_a:a.id});
-    if(r&&r.ok){a.hp=1;SFX('open');floatProv(a.prov,'🩹 全回復','#9fffb0');advSay((a.name||'軍')+'の治療が終わりました。体力100%です（'+fm(r.cost)+'）');await refreshAll();arStill(id)&&selectArmy(id,true)}else hl.disabled=false};
+    if(r&&r.ok){a.hp=1;armyCache=null;EA.dirty=true;SFX('open');floatProv(a.prov,'🩹 全回復','#9fffb0');advSay((a.name||'軍')+'の治療が終わりました。体力100%です（'+fm(r.cost)+'）');await refreshAll();arStill(id)&&selectArmy(id,true)}else hl.disabled=false};
   const mv=$('eaMv');if(mv)mv.onclick=()=>{EA.moveMode=true;EA.plan=null;closePanel();EA.army=id;setMode('map');hint('行き先の州をタップ（武装勢力や戦争中の国なら攻撃）');advSay('地図で行き先をタップしてください。道のりと到着時間を計算します')};
   const mg=$('eaMg');if(mg)mg.onclick=async()=>{for(const o of others)await rpc('geo_army_edit',{p_act:'merge',p_a:id,p_b:o.id});SFX('open');await refreshWorld();arStill(id)&&selectArmy(id)};
   const og=$('eaOrg');if(og)og.onclick=()=>orgArmy(id);const rn=$('eaRn');if(rn)rn.onclick=async()=>{const v=prompt('軍の名前（12文字まで）',a.name||'');if(!v)return;const r=await rpc('geo_army_edit',{p_act:'rename',p_a:id,p_units:{name:v}});if(r&&r.ok){await refreshWorld();arStill(id)&&selectArmy(id,true)}};
@@ -976,7 +1908,7 @@ const FACU={camp:'inf',arms:'art',tank:'arm',airb:'air',yard:'nav'};
 const FACEMO={gov:'🏛',camp:'⛺',arms:'🏭',tank:'🛡',airb:'✈',yard:'⚓',lab:'🔬',power:'⚡',mine:'⛏',farm:'🌾',ind:'🏬',fort:'🏰'};
 function bslots(){const t=((EA.me&&EA.me.n&&EA.me.n.tech)||{}).admin|0;return 2+(t>=3?1:0)+(t>=7?1:0)}
 function homeBuildH(){const m=EA.me,N=m.n,L=myLands();const bq=m.bq||[],tq=m.tq||[],bp=m.bplan||[];
-  let h='<div class="ea-hm-top"><div><small>工事枠</small><b>'+bq.length+' / '+bslots()+'</b></div><div><small>強化の予約</small><b>'+bp.length+'</b></div><div><small>生産中</small><b>'+tq.length+'</b></div><button class="ea-b'+(EA.home?'':' pri')+'" id="eaHomeMap">'+(EA.home?'🌍 世界の地図にもどる':'🏠 自国モードで地図を見る')+'</button></div>';
+  let h='<div class="ea-hm-top"><div><small>工事枠</small><b>'+bq.length+' / '+bslots()+'</b></div><div><small>強化の予約</small><b>'+bp.length+'</b></div><div><small>生産中</small><b>'+tq.length+'</b></div><button class="ea-b'+(EA.home?'':' pri')+'" id="eaHomeMap">'+(EA.home?ico('globe')+'世界の地図にもどる':ico('home')+'自国モードで地図を見る')+'</button></div>';
   if(bq.length||bp.length||tq.length){const bpc={};bp.forEach(x=>bpc[x.k]=(bpc[x.k]||0)+1);const bpt=bp.filter(x=>x.tgt).length;
     h+='<div class="ea-sec">'+ico('clock',14)+'進行中</div><div class="ea-list">'+
     bq.map(q=>'<div class="ea-li sm"><span class="ea-qe">'+(FACEMO[q.k]||'🔨')+'</span><div class="t"><b>'+esc2(P[q.prov].name)+'・'+FACN[q.k]+' Lv'+q.lvl+'</b><small>工事中 ・ あと <span data-cd="'+q.done+'">…</span></small></div></div>').join('')+
@@ -1014,17 +1946,35 @@ function fitMine(){const L=myLands();if(!L.length)return;let x0=1e9,y0=1e9,x1=-1
   const from={cx:V.cx,cy:V.cy,s:V.s},to={cx:ccx,cy:ccy+(V.h*0.27)/ts,s:ts};if(Math.abs(to.cx-from.cx)>S/2)from.cx+=to.cx>from.cx?S:-S;const t0=performance.now();
   (function step(){const k=Math.min(1,(performance.now()-t0)/800),e=1-Math.pow(1-k,3);V.cx=from.cx+(to.cx-from.cx)*e;V.cy=from.cy+(to.cy-from.cy)*e;V.s=from.s*Math.pow(to.s/from.s,e);clampV();EA.dirty=true;if(k<1)requestAnimationFrame(step)})()}
 function toggleHome(on){if(!alive())return startFound();EA.home=on==null?!EA.home:!!on;const b=$('eaHome');if(b)b.classList.toggle('on',EA.home);EA.dirty=true;EA.baseDirty=true;
-  if(EA.home){setMode('map');fitMine();openLand('build');advSay('🏠 自国モード：あなたの州と施設だけを表示しています。施設はまとめて強化・生産できます。もう一度🏠を押すと世界の地図にもどります',null,6000)}
+  if(EA.home){setMode('map');fitMine();openLand('build');advSay('自国モード　あなたの州と施設だけを表示しています。施設はまとめて強化・生産できます。もう一度「自国」を押すと世界の地図にもどります',null,6000)}
   else if(EA.panelKey==='land:build')openLand('build',true)}
 function homeDim(g,s,mk){g.setTransform(V.dpr,0,0,V.dpr,0,0);g.fillStyle='rgba(3,8,20,.66)';g.fillRect(0,0,V.w,V.h);const col=keyColor(mk);
   for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<0||x0>V.w)continue;g.setTransform(V.dpr*s,0,0,V.dpr*s,V.dpr*x0,V.dpr*(-V.cy*s+V.h/2));
     myLands().forEach(l=>{const p=P[l.id];g.fillStyle=col;g.globalAlpha=.92;g.fill(p.path);g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.3/s;g.stroke(p.path)})}
   g.setTransform(V.dpr,0,0,V.dpr,0,0)}
-function homeBadges(g){const m=EA.me;if(!m)return;const bq=new Set((m.bq||[]).map(q=>q.prov)),tq=new Set((m.tq||[]).map(q=>q.prov));g.font='700 11px system-ui,-apple-system,sans-serif';g.textBaseline='middle';const placed=[];
-  myLands().slice().sort((a,b)=>P[b.id].gdp-P[a.id].gdp).forEach(l=>{const p=P[l.id],b=l.b||{};const x=wrapX(p.lx),y=sy(p.ly);if(x<-60||x>V.w+60||y<-30||y>V.h+30)return;
-    const ks=FAC.filter(k=>b[k]).sort((a,c)=>b[c]-b[a]).slice(0,V.s>10?4:V.s>4?3:2);let t=ks.map(k=>(FACEMO[k]||'')+b[k]).join(' ');if(bq.has(l.id))t+=' 🔨';if(tq.has(l.id))t+=' ⏳';if(!t)t='＋ 施設なし';
-    const w=g.measureText(t).width+12,bx=x-w/2,by=y+7;if(placed.some(r=>bx<r[0]+r[2]&&bx+w>r[0]&&by<r[1]+18&&by+18>r[1]))return;placed.push([bx,by,w]);
-    g.beginPath();if(g.roundRect)g.roundRect(bx,by,w,18,9);else g.rect(bx,by,w,18);g.fillStyle='rgba(8,14,30,.86)';g.fill();g.strokeStyle='rgba(255,210,140,.55)';g.lineWidth=1;g.stroke();g.fillStyle='#fff';g.fillText(t,bx+6,by+9.5)})}
+function homeBadges(g){
+  const m=EA.me;if(!m)return;
+  const bq=new Set((m.bq||[]).map(q=>q.prov)),tq=new Set((m.tq||[]).map(q=>q.prov));
+  const abbr={gov:'庁舎',camp:'陸訓',arms:'兵器',tank:'戦車',airb:'空軍',yard:'造船',lab:'研究',power:'発電',mine:'鉱山',farm:'農場',ind:'商業',fort:'要塞'};
+  const placed=ARMS.map(a=>[a.x-19,a.y-20,a.x+19,a.y+28]);
+  g.save();g.font='700 11px sans-serif';g.textAlign='center';g.textBaseline='middle';
+  myLands().slice().sort((a,b)=>P[b.id].gdp-P[a.id].gdp).forEach(l=>{
+    const p=P[l.id],b=l.b||{},x=wrapX(p.lx),y=sy(p.ly);if(x<-30||x>V.w+30||y<-25||y>V.h+25)return;
+    const ks=FAC.filter(k=>b[k]).sort((a,c)=>b[c]-b[a]).slice(0,V.s>10?4:V.s>4?3:2);
+    const busy=[bq.has(l.id)?'工事':'',tq.has(l.id)?'訓練':''].filter(Boolean).join('・');
+    let t=ks.map(k=>abbr[k]+b[k]).join('  ')||(busy?'':'施設なし');if(busy)t=(t?t+'  ':'')+busy;
+    const w=g.measureText(t).width+13,bx=x-w/2;
+    for(const offset of [18,-17,40,-39]){
+      const by=y+offset-9.5;
+      if(placed.some(r=>bx<r[2]+2&&bx+w>r[0]-2&&by<r[3]+2&&by+19>r[1]-2))continue;
+      placed.push([bx,by,bx+w,by+19]);
+      g.beginPath();g.moveTo(x,y);g.lineTo(x,by+10);g.strokeStyle='rgba(9,32,42,.72)';g.lineWidth=1.8;g.stroke();
+      rr(g,bx,by,w,19,5);g.fillStyle='rgba(7,29,40,.96)';g.fill();g.strokeStyle=busy?'#ffcf79':'rgba(167,232,210,.78)';g.lineWidth=1;g.stroke();
+      g.fillStyle=busy?'#ffda8b':'#fff9ed';g.fillText(t,x,by+9.5);break
+    }
+  });
+  g.restore()
+}
 /* ===== 第2弾：隊長・戦闘レポート・戦争の表示・まとめて操作（えらんで） ===== */
 const SKI={atk:'⚔',def:'🛡',double:'⚡',pierce:'🎯',siege:'🏰',heal:'💚',rally:'🔥',stun:'🌀'};
 const capDef=k=>((EA.me&&EA.me.capdefs)||[])[k]||{};
@@ -1141,15 +2091,27 @@ function alliTag(a){return '<span class="ea-atag" style="--ac:'+(a.color||'#4fa3
 function alliCardH(){const A=EA.alli;if(!A)return '<button class="ea-alli" id="eaAlli"><span class="ea-alli-i">🏳️</span><div class="t"><b>連合軍</b><small>読みこみ中…</small></div></button>';
   if(A.none)return '<button class="ea-alli" id="eaAlli"><span class="ea-alli-i">🏳️</span><div class="t"><b>連合軍に入ろう</b><small>最大10か国のチーム。仲間どうしは味方になり、一緒に戦える。チャットや号令も</small></div>'+ico('up',16)+'</button>';
   return '<button class="ea-alli on" id="eaAlli" style="--ac:'+A.color+'"><span class="ea-alli-i">'+alliTag(A)+'</span><div class="t"><b>'+esc2(A.name)+'</b><small>'+'Lv'+(A.lv||1)+' ・ '+(A.members||[]).length+' / 10か国 ・ '+({leader:'リーダー',officer:'幹部',member:'メンバー'}[A.role]||'')+((A.reqs||[]).length?' ・ 申請 '+A.reqs.length+'件':'')+'</small></div>'+ico('up',16)+'</button>'}
-async function openAlli(tab){if(!alive())return startFound();navOn('dip');const A=await alliLoad(true)||{none:true};tab=tab||(A.none?'list':'home');
-  let h='<div class="ea-ph"><span class="ea-ui" style="color:#9fe0ff">🏳️</span><h3>連合軍<small>最大10か国 ・ 仲間どうしは味方（通れる・一緒に戦える・宣戦できない）</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    tabsH(tab,A.none?[['list','さがす','globe'],['make','結成する','flag']]:[['home','わたしたち','people'],['list','ランキング','rank']]);
-  if(tab==='home'&&!A.none){const lead=A.role==='leader',off=lead||A.role==='officer';
-    h+='<div class="ea-alli-h" style="--ac:'+A.color+'">'+alliTag(A)+'<div><b>'+esc2(A.name)+'</b><small>'+(A.motto?'「'+esc2(A.motto)+'」':'')+'</small></div><span class="ea-chip'+(A.open?' good':'')+'">'+(A.open?'だれでも加盟OK':'申請制')+'</span></div>';h+=alliPowerH(A);
+async function openAlli(tab){
+  if(!alive())return startFound();
+  navOn('dip');
+  const A=await alliLoad(true)||{none:true},lead=A.role==='leader',off=lead||A.role==='officer';
+  if(!(A.none?['list','make']:['home','members','list']).includes(tab))tab=A.none?'list':'home';
+  const reqs=off&&(A.reqs||[]).length,memberCount=(A.members||[]).length;
+  const badge=A.none?ico('flag',21):esc2(A.tag||'');
+  const accent=/^#[a-fA-F0-9]{6}$/.test(A.color)?A.color:ALC[0];
+  let h='<div class="ea-ph"><span class="ea-union-crest" aria-hidden="true" style="--ac:'+accent+'">'+badge+'</span>'+
+    '<h3>'+(A.none?'連合軍':esc2(A.name))+'<small>'+(A.none?'最大10か国で共闘。加盟国どうしの宣戦は不可':'連合軍 ・ '+memberCount+' / 10か国 ・ '+(A.open?'自由加盟':'申請制'))+'</small></h3>'+
+    '<button class="ea-b" data-x aria-label="閉じる">'+ico('x')+'</button></div>'+
+    tabsH(tab,A.none?[['list','さがす','globe'],['make','結成する','flag']]:[['home','本部','home'],['members','加盟国'+(reqs?' <b>'+reqs+'</b>':''),'people'],['list','ランキング','rank']]);
+  if(tab==='home'){
+    h+=alliPowerH(A)+rallyH(A)+alliLogH(A);
+  }else if(tab==='members'){
+    if(A.motto)h+='<p class="ea-union-motto">'+esc2(A.motto)+'</p>';
     if(off&&(A.reqs||[]).length)h+='<div class="ea-sec">'+ico('bell',14)+'加盟申請</div><div class="ea-list">'+A.reqs.map(r=>'<div class="ea-li">'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.full)+'</b><small>'+tz(r.at)+'</small></div><button class="ea-b ok sm" data-arq="'+r.uid+'|1">OK</button><button class="ea-b sm" data-arq="'+r.uid+'|0">ことわる</button></div>').join('')+'</div>';
-    h+='<div class="ea-sec">'+ico('people',14)+'メンバー '+(A.members||[]).length+' / 10</div><div class="ea-list">'+(A.members||[]).map(x=>'<button class="ea-li" data-am="'+x.uid+'">'+flagImg(x.flag,28,19)+'<div class="t"><b>'+esc2(x.full)+(x.k===myKey()?' <span class="ea-chip">あなた</span>':'')+'</b><small>'+({leader:'👑 リーダー',officer:'⭐ 幹部',member:'メンバー'}[x.role])+' ・ '+esc2(x.leader||'')+' ・ '+x.prov+'州</small></div>'+ico('up',16)+'</button>').join('')+'</div>';
+    h+='<div class="ea-sec">'+ico('people',14)+'メンバー '+(A.members||[]).length+' / 10</div><div class="ea-list">'+(A.members||[]).map(x=>'<button class="ea-li" data-am="'+x.uid+'">'+flagImg(x.flag,28,19)+'<div class="t"><b>'+esc2(x.full)+(x.k===myKey()?' <span class="ea-chip">あなた</span>':'')+'</b><small>'+({leader:'リーダー',officer:'幹部',member:'メンバー'}[x.role])+' ・ '+esc2(x.leader||'')+' ・ '+x.prov+'州</small></div>'+ico('up',16)+'</button>').join('')+'</div>';
     if(lead)h+='<div class="ea-sec">'+ico('gov',14)+'リーダーの設定</div><div class="ea-row"><button class="ea-b" id="eaAOpen">'+(A.open?'申請制にする':'だれでも加盟OKにする')+'</button><button class="ea-b" id="eaAMotto">ひとことを変える</button></div><div class="ea-row" style="gap:6px">'+ALC.map(c=>'<button class="ea-colb'+(c===A.color?' on':'')+'" data-acol="'+c+'" style="background:'+c+'"></button>').join('')+'</div>';
-    h+=rallyH(A)+alliLogH(A);h+='<p style="font-size:11.5px;opacity:.75;line-height:1.6;margin:10px 0">メンバーの領土は自分の領土と同じように通れて、メンバーが戦っている州に軍を送ると一緒に戦えます。</p><div class="ea-row"><button class="ea-b warn" id="eaALeave">連合軍を抜ける</button></div>'}
+    h+='<p class="ea-union-note">加盟国の領土は自由に通行できます。仲間が戦う州に軍を送ると共闘でき、仲間には宣戦できません。</p>';
+    if(!A.demo)h+='<button class="ea-union-action" id="eaALeave">連合軍を抜ける</button>'}
   else if(tab==='list'){const L=await rpc('geo_alli_list',{},true)||[];
     h+=L.length?'<div class="ea-list">'+L.map(a=>{const mine=!A.none&&A.id===a.id;return '<div class="ea-li" data-alv="'+a.id+'" style="cursor:pointer">'+alliTag(a)+'<div class="t"><b>'+esc2(a.name)+' <span class="ea-chip">Lv'+(a.lv||1)+'</span></b><small>'+a.n+' / 10か国 ・ '+(a.prov||0)+'州 ・ リーダー '+esc2(a.leader||'')+(a.motto?' ・ 「'+esc2(a.motto)+'」':'')+'</small></div>'+(mine?'<span class="ea-chip good">加盟中</span>':!A.none?'':a.applied?'<span class="ea-chip">申請中</span>':a.n>=10?'<span class="ea-chip">満員</span>':'<button class="ea-b pri sm" data-aj="'+a.id+'">'+(a.open?'加盟する':'申請する')+'</button>')+'</div>'}).join('')+'</div>':'<p style="font-size:12.5px;opacity:.85">まだ連合軍がありません。最初の連合軍を結成しよう！</p>';
     if(A.none)h+='<div class="ea-row" style="margin-top:10px"><button class="ea-b ok big" data-tb2="make">'+ico('flag',15)+'自分で結成する</button></div>'}
@@ -1161,22 +2123,22 @@ async function openAlli(tab){if(!alive())return startFound();navOn('dip');const 
   panel('alli:'+tab,h,true);bindTabs(t=>openAlli(t));const pn=$('eaPanel');
   pn.querySelectorAll('[data-tb2]').forEach(b=>b.onclick=()=>openAlli(b.dataset.tb2));if(!A.none){rallyBind(A,pn);alliPowerBind(A,pn)}
   pn.querySelectorAll('[data-aj]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await rpc('geo_alli_join',{p_aid:+b.dataset.aj});if(r&&r.ok){SFX('open');if(!r.applied)celebrate('alli','連合軍に加盟！','仲間と一緒に戦おう','🤝');advSay(r.applied?'加盟を申請しました。リーダーの返事を待ちましょう':'連合軍に加盟しました！');EA.alli=null;await refreshWorld();openAlli()}else b.disabled=false});
-  pn.querySelectorAll('[data-arq]').forEach(b=>b.onclick=async()=>{const [u,ok]=b.dataset.arq.split('|');const r=await rpc('geo_alli_answer',{p_uid:u,p_ok:ok==='1'});if(r&&r.ok){SFX('open');openAlli('home')}});
+  pn.querySelectorAll('[data-arq]').forEach(b=>b.onclick=async()=>{const [u,ok]=b.dataset.arq.split('|');const r=await rpc('geo_alli_answer',{p_uid:u,p_ok:ok==='1'});if(r&&r.ok){SFX('open');openAlli('members')}});
   pn.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>alliMember(A,b.dataset.am));
   let mc=ALC[0];pn.querySelectorAll('[data-mcol]').forEach(b=>b.onclick=()=>{mc=b.dataset.mcol;pn.querySelectorAll('[data-mcol]').forEach(x=>x.classList.toggle('on',x===b))});
   const mk=$('eaAMake');if(mk)mk.onclick=async()=>{const nm=$('eaANm').value.trim(),tg=$('eaATg').value.trim();if(nm.length<2||tg.length<2){advSay('名前と略称を2文字以上で入れてください');return}mk.disabled=true;const r=await rpc('geo_alli_create',{p_name:nm,p_tag:tg,p_color:mc});if(r&&r.ok){celebrate('alli','連合軍結成！','「'+nm+'」','🏳️');advSay('連合軍「'+nm+'」を結成しました！仲間をさそいましょう');EA.alli=null;await refreshAll();openAlli('home')}else mk.disabled=false};
-  pn.querySelectorAll('[data-acol]').forEach(b=>b.onclick=async()=>{await rpc('geo_alli_admin',{p_act:'set',p_data:{color:b.dataset.acol}});openAlli('home')});
-  const op=$('eaAOpen');if(op)op.onclick=async()=>{await rpc('geo_alli_admin',{p_act:'set',p_data:{open:!A.open}});openAlli('home')};
-  const mo=$('eaAMotto');if(mo)mo.onclick=async()=>{const v=prompt('ひとこと（60文字まで）',A.motto||'');if(v==null)return;await rpc('geo_alli_admin',{p_act:'set',p_data:{motto:v}});openAlli('home')};
+  pn.querySelectorAll('[data-acol]').forEach(b=>b.onclick=async()=>{await rpc('geo_alli_admin',{p_act:'set',p_data:{color:b.dataset.acol}});openAlli('members')});
+  const op=$('eaAOpen');if(op)op.onclick=async()=>{await rpc('geo_alli_admin',{p_act:'set',p_data:{open:!A.open}});openAlli('members')};
+  const mo=$('eaAMotto');if(mo)mo.onclick=async()=>{const v=prompt('ひとこと（60文字まで）',A.motto||'');if(v==null)return;await rpc('geo_alli_admin',{p_act:'set',p_data:{motto:v}});openAlli('members')};
   const lv=$('eaALeave');if(lv)lv.onclick=async()=>{if(!await confirmEa('連合軍を抜ける','「'+A.name+'」を抜けます。'+(A.role==='leader'?'リーダーは次の人に交代します（ひとりなら解散）。':'')+'仲間との味方関係もなくなります','抜ける',true))return;const r=await rpc('geo_alli_leave',{});if(r&&r.ok){EA.alli=null;await refreshAll();openAlli('list')}}}
 function alliMember(A,uid){const x=(A.members||[]).find(m=>m.uid===uid);if(!x)return;const lead=A.role==='leader'&&x.k!==myKey();
-  const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(x.full)+'</h4><p>'+({leader:'👑 リーダー',officer:'⭐ 幹部',member:'メンバー'}[x.role])+' ・ '+x.prov+'州</p><div class="ea-list">'+
+  const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(x.full)+'</h4><p>'+({leader:'リーダー',officer:'幹部',member:'メンバー'}[x.role])+' ・ '+x.prov+'州</p><div class="ea-list">'+
     '<button class="ea-li" data-mact="go"><span class="ea-ui">'+ico('pin')+'</span><div class="t"><b>首都を見る</b></div></button>'+
     (lead?'<button class="ea-li" data-mact="officer"><span class="ea-ui">⭐</span><div class="t"><b>'+(x.role==='officer'?'幹部から外す':'幹部にする')+'</b><small>幹部は加盟申請に返事できます</small></div></button><button class="ea-li" data-mact="leader"><span class="ea-ui">👑</span><div class="t"><b>リーダーを譲る</b></div></button><button class="ea-li" data-mact="kick"><span class="ea-ui" style="color:#ff8a7a">'+ico('x')+'</span><div class="t"><b>追放する</b></div></button>':'')+
     '</div><div class="ea-row"><button class="ea-b big" id="eaNo">とじる</button></div></div></div>';m.classList.add('on');$('eaNo').onclick=closeModal;
   m.querySelectorAll('[data-mact]').forEach(b=>b.onclick=async()=>{const a=b.dataset.mact;if(a==='go'){closeModal();const p=P[x.cap];if(p){setMode('map');flyTo(p.lon,p.lat,3);selectProv(p.id)}return}
     if((a==='kick'||a==='leader')&&!await confirmEa(a==='kick'?'追放する':'リーダーを譲る',x.full+(a==='kick'?' を連合軍から外します':' を新しいリーダーにします'),a==='kick'?'追放する':'譲る',true))return;
-    const r=await rpc('geo_alli_admin',{p_act:a,p_uid:uid});closeModal();if(r&&r.ok){SFX('open');openAlli('home')}})}
+    const r=await rpc('geo_alli_admin',{p_act:a,p_uid:uid});closeModal();if(r&&r.ok){SFX('open');openAlli('members')}})}
 
 /* ===== 招集（連合軍） ===== */
 let FP_FORCE=null;
@@ -1227,7 +2189,7 @@ function popNote(icon,title,sub,col){const box=$('eaPops')||(()=>{const b=docume
 function beamsH(r){return '<div class="ea-beams r-'+(r||'R')+'">'+[0,1,2,3,4,5,6].map(i=>'<i style="--i:'+i+'"></i>').join('')+'</div>'}
 
 /* ===== 部隊の見た目（兵士が歩く・戦車が走る・飛行機が飛ぶ・船がゆれる） ===== */
-const UIM={};function uImg(k){const src=IMG['u_'+k];if(!src)return null;let im=UIM[k];if(!im){im=new Image();im.src=src;UIM[k]=im}return im.complete&&im.naturalWidth?im:null}
+const UIM={};function uImg(k){const src=IMG['u_'+k];if(!src)return null;let im=UIM[k];if(!im){im=new Image();im.onload=()=>EA.dirty=true;im.src=src;UIM[k]=im}return im.complete&&im.naturalWidth?im:null}
 function drawUnitImg(g,k,x,y,w,flip,alpha,rot){const im=uImg(k);if(!im)return false;const h=w*im.naturalHeight/im.naturalWidth;g.save();g.globalAlpha=alpha;g.translate(x,y);if(rot)g.rotate(rot);if(flip)g.scale(-1,1);g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=5;g.shadowOffsetY=2;g.drawImage(im,-w/2,-h/2,w,h);g.restore();return true}
 function drawArmySprite(g,o){const {x,y,t,main,tot,n,col,mine,sel,train,mv,inB,hp,ck,dir,seaLeg,cmdr}=o;
   const Z=Math.max(46,Math.min(62,40+V.s*1.6));const flip=dir>0;const al=train?0.55:1;
@@ -1286,15 +2248,29 @@ function provPlanSheet(id){const kinds=FAC.slice();let lvl=2;let sel=new Set(kin
     $('ppGo').onclick=async()=>{_dis('ppGo',true);const r=await rpc('geo_prov_plan',{p_prov:id,p_level:lvl,p_kinds:[...sel]},true);closeModal();
       if(r&&r.ok){SFX('open');H([8,30,8]);popNote('🏗',P[id].name+'の整備を予約','工事'+r.ups+'回・約'+fm(r.est),'#ffd36a');advSay(P[id].name+'の整備を始めました。工事枠があくたびに自動で進みます');await refreshMe();selectProv(id,'fac',true)}else advSay((r&&r.msg)||'できませんでした')}};
   render()}
-function multiPickStart(){closePanel();EA.multiPick=true;let c=$('eaPickHint');if(!c){c=document.createElement('div');c.id='eaPickHint';($('eaUI')||document.body).appendChild(c)}
-  c.innerHTML='<b>🎯 行き先の州をタップ</b><small>集合場所か、攻める州をえらんでください</small><button class="ea-b sm" id="eaPickX">やめる</button>';c.classList.add('on');$('eaPickX').onclick=multiPickEnd;advSay('軍を集めたい州か、攻めたい州をタップしてください')}
+function multiPickStart(){closePanel();if(EA.mode!=='map')setMode('map');EA.multiPick=true;let c=$('eaPickHint');if(!c){c=document.createElement('div');c.id='eaPickHint';($('eaUI')||document.body).appendChild(c)}
+  c.innerHTML='<b>行き先の州をタップ</b><small>集合場所か、攻める州をえらんでください</small><button class="ea-b sm" id="eaPickX">やめる</button>';c.classList.add('on');$('eaPickX').onclick=multiPickEnd;advSay('軍を集めたい州か、攻めたい州をタップしてください')}
 function multiPickEnd(){EA.multiPick=false;EA.pickPre=null;EA.dirty=true;const c=$('eaPickHint');if(c)c.classList.remove('on');boxSelEnd()}
 /* 範囲をなぞって軍をまとめてえらぶ（要望箱から） */
 function boxSelEnd(){const o=$('eaBoxL');if(o)o.remove()}
-function boxSelStart(){closePanel();multiPickEnd();let c=$('eaPickHint');if(!c){c=document.createElement('div');c.id='eaPickHint';($('eaUI')||document.body).appendChild(c)}
-  c.innerHTML='<b>指でなぞって範囲をえらぶ</b><small>四角の中にいる、待機中の自分の軍をまとめてえらびます</small><button class="ea-b sm" id="eaPickX">やめる</button>';c.classList.add('on');$('eaPickX').onclick=multiPickEnd;
+// 縮小時に省略された部隊も、州の中心が選択範囲内なら対象にする。
+function idleInBox(x0,y0,x1,y1){
+  if(!EA.world)return [];
+  const l=Math.min(x0,x1),r=Math.max(x0,x1),t=Math.min(y0,y1),b=Math.max(y0,y1);
+  const index=armyIndex(),marks=new Map(armyView().marks.map(m=>[m.gr,m])),ids=[];
+  const mk=myKey();
+  for(const a of EA.world.armies||[]){
+    if(a.k!==mk||a.status!=='idle')continue;
+    const gr=index.byId.get(a.id);if(!gr)continue;
+    const mark=marks.get(gr),x=mark?.x??wrapX(gr.p.lx),y=mark?.y??sy(gr.p.ly);
+    if(x>=l&&x<=r&&y>=t&&y<=b)ids.push(a.id)
+  }
+  return ids
+}
+function boxSelStart(){closePanel();multiPickEnd();if(EA.mode!=='map')setMode('map');let c=$('eaPickHint');if(!c){c=document.createElement('div');c.id='eaPickHint';($('eaUI')||document.body).appendChild(c)}
+  c.innerHTML='<b>指でなぞって範囲をえらぶ</b><small>範囲内の待機中の自軍を選択します。省略中の軍も含みます</small><button class="ea-b sm" id="eaPickX">やめる</button>';c.classList.add('on');$('eaPickX').onclick=multiPickEnd;
   const o=document.createElement('div');o.id='eaBoxL';o.innerHTML='<div class="bx"></div><span class="bn"></span>';($('eaUI')||document.body).appendChild(o);const bx=o.firstChild,bn=o.lastChild;let st=null;
-  const pick=(x0,y0,x1,y1)=>{const l=Math.min(x0,x1),r=Math.max(x0,x1),t=Math.min(y0,y1),b=Math.max(y0,y1),mk=myKey(),W=EA.world.armies||[],ids=[];ARMS.forEach(a=>{if(a.x>=l&&a.x<=r&&a.y>=t&&a.y<=b)a.ids.forEach(id=>{const q=W.find(z=>z.id===id);if(q&&q.k===mk&&q.status==='idle')ids.push(id)})});return ids};
+  const pick=idleInBox;
   o.onpointerdown=e=>{e.preventDefault();try{o.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY};bx.style.cssText='left:'+st.x+'px;top:'+st.y+'px;width:0;height:0';o.classList.add('drag');bn.textContent=''};
   o.onpointermove=e=>{if(!st)return;const x=e.clientX,y=e.clientY;bx.style.cssText='left:'+Math.min(st.x,x)+'px;top:'+Math.min(st.y,y)+'px;width:'+Math.abs(x-st.x)+'px;height:'+Math.abs(y-st.y)+'px';const n=pick(st.x,st.y,x,y).length;bn.textContent=n?n+'軍':'';bn.style.cssText='left:'+x+'px;top:'+y+'px'};
   o.onpointercancel=()=>{if(!st)return;st=null;o.classList.remove('drag');bx.style.cssText='width:0;height:0';bn.textContent=''};
@@ -1303,7 +2279,7 @@ function boxSelStart(){closePanel();multiPickEnd();let c=$('eaPickHint');if(!c){
     if(!ids.length){H(6);advSay('範囲の中に、待機中の自分の軍がありませんでした。もう一度なぞってみてください');return}
     H([8,24,8]);boxSelEnd();EA.multiPick=true;EA.pickPre=ids;EA.dirty=true;c.innerHTML='<b>'+ids.length+'軍をえらびました</b><small>集合する州か、攻める州をタップしてください</small><button class="ea-b sm" id="eaPickX">やめる</button>';c.classList.remove('on');void c.offsetWidth;c.classList.add('on');$('eaPickX').onclick=multiPickEnd;advSay(ids.length+'軍をえらびました。行き先の州をタップしてください')};
   advSay('先に地図を動かして、軍が見える場所にしてから、指で四角になぞってください')}
-function drawPickRing(g,now){if(!EA.pickPre||!EA.pickPre.length)return;const set=new Set(EA.pickPre),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;ARMS.forEach(a=>{if(!a.ids.some(id=>set.has(id)))return;const k=rm?0:(Math.sin(now*4)+1)/2;g.strokeStyle='rgba(255,210,63,'+(0.55+0.35*k)+')';g.lineWidth=2;g.beginPath();g.arc(a.x,a.y,18+k*3,0,7);g.stroke()});EA.dirty=true}
+function drawPickRing(g,now){if(!EA.pickPre||!EA.pickPre.length)return;const set=new Set(EA.pickPre),rm=atlasMotion.matches;ARMS.forEach(a=>{if(!a.ids.some(id=>set.has(id)))return;const k=rm?0:(Math.sin(now*4)+1)/2;g.strokeStyle='rgba(255,210,63,'+(0.55+0.35*k)+')';g.lineWidth=2;g.beginPath();g.arc(a.x,a.y,18+k*3,0,7);g.stroke()})}
 async function sendMany(dest,list,rows){let ok=0,ng=0;const atk=EA.mil.get(dest)||isWar(myKey(),ownerOf(dest));
   let grp=false;if(atk&&list.length>1){const mv=list.map(id=>rows.find(z=>z.a.id===id)).filter(Boolean).map(x=>({a:x.a.id,path:x.r.path}));const r=await rpc('geo_move_group',{p_dest:dest,p_moves:mv},true);if(r&&r.ok){ok=r.n|0;ng=(r.ng|0)+(list.length-mv.length);grp=ok>1}else ng=list.length}else for(const id of list){const x=rows.find(z=>z.a.id===id);if(!x){ng++;continue}const r=await rpc('geo_move',{p_army:id,p_path:x.r.path},true);if(r&&r.ok)ok++;else ng++}
   closePanel();EA.target=null;if(ok){SFX('open');H([10,40,10]);if(atk)BL(180,.25,.05,'sawtooth');const mx=Math.max(...list.map(id=>(rows.find(z=>z.a.id===id)||{r:{sec:0}}).r.sec));
@@ -1313,19 +2289,38 @@ async function sendMany(dest,list,rows){let ok=0,ng=0;const atk=EA.mil.get(dest)
 function bpWhyH(bp){const g={};bp.forEach(x=>{if(!x.why)return;const w=String(x.why).replace(/。市場で買えるよ$/,'（市場で買えます）');(g[w]=g[w]||[]).push(P[x.prov]?P[x.prov].name+'・'+FACN[x.k]:FACN[x.k])});const ks=Object.keys(g);if(!ks.length)return '';return '<div class="ea-bpwhy">'+ks.slice(0,4).map(w=>'<div>⏳ <b>'+esc2(w)+'</b><small>'+esc2(g[w].slice(0,4).join('、')+(g[w].length>4?' ほか'+(g[w].length-4)+'件':''))+'</small></div>').join('')+(ks.some(w=>w.includes('この州で工事中'))?'<small class="ea-bpnote">※ 同じ州では1つずつしか工事できません。ほかの州の予約は並行して進みます</small>':'')+'</div>'}
 function bplanTimer(m){clearTimeout(EA.bpT);if(!m||!(m.bplan||[]).length)return;const now=Date.now()+srvOff;const ds=(m.bq||[]).map(q=>new Date(q.done).getTime());const free=(m.bq||[]).length<bslots();
   if(free&&Date.now()-(EA.bpLast||0)<45000)return;const wait=free?1500:ds.length?Math.max(800,Math.min(...ds)-now+900):0;if(!wait)return;EA.bpT=setTimeout(async()=>{EA.bpLast=Date.now();const r=await rpc('geo_bplan_kick',{},true);if(r&&r.ok)refreshMe()},Math.min(wait,10*60e3))}
-function drawArmyToken(g,o){const {x,y,t,main,n,col,mine,sel,train,inB,hp,ck,na,more}=o;const R0=15;
-  g.fillStyle='rgba(8,12,28,.95)';g.beginPath();g.arc(x,y,R0,0,7);g.fill();g.lineWidth=3;g.strokeStyle=col;g.stroke();
-  if(mine){g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,R0+2.2,0,7);g.stroke()}
-  if(sel){g.lineWidth=2.6;g.strokeStyle='#ffd23f';g.beginPath();g.arc(x,y,R0+5,0,7);g.stroke()}
-  if(inB){g.lineWidth=2.2;g.strokeStyle='rgba(255,80,60,.9)';g.beginPath();g.arc(x,y,R0+4,0,7);g.stroke()}
-  g.font='900 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=train?'#9fb4c8':'#ffd38a';g.fillText(UL[main]||'軍',x,y+.5);
-  const py=y+R0+7;g.font='900 10px sans-serif';const txt=String(n);const pw=Math.max(22,g.measureText(txt).width+12);
-  g.fillStyle=col;rr(g,x-pw/2,py-6,pw,12,6);g.fill();g.fillStyle='#fff';g.fillText(txt,x,py+.5);
-  if(ck){g.fillStyle='#ffcf4a';g.beginPath();g.arc(x+R0-2,y-R0+2,4.5,0,7);g.fill();g.fillStyle='#2a1600';g.font='900 7px sans-serif';g.fillText('★',x+R0-2,y-R0+2.5)}
-  if(more>0){const tx='+'+more;g.font='900 8px sans-serif';const w=Math.max(14,g.measureText(tx).width+7);g.fillStyle='rgba(255,255,255,.92)';rr(g,x+R0-6,y+R0-10,w,11,5.5);g.fill();g.fillStyle='#14204a';g.fillText(tx,x+R0-6+w/2,y+R0-4.2)}
-  if(na>1){g.fillStyle='#fff';g.beginPath();g.arc(x-R0+2,y-R0+2,6,0,7);g.fill();g.fillStyle='#14204a';g.font='900 8px sans-serif';g.fillText('×'+na,x-R0+2,y-R0+2.5)}
-  if(hp<0.99){g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x-pw/2,py+7,pw,3);g.fillStyle=hp>.5?'#3ddc97':hp>.25?'#ffd23f':'#ff5a4e';g.fillRect(x-pw/2,py+7,pw*hp,3)}
-  return 30}
+function drawArmyToken(g,o){
+  const {x,y,main,n,col,mine,sel,train,inB,hp,ck,na,more,cpu}=o;
+  const im=V.s>=2.5?uImg(main):null;
+  g.save();g.translate(x,y);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  // 所属色は縁、数字は濃紺の地。白や黄色の国でも兵数が読める。
+  const plate=(x0,y0,w,h,r,c,edge,lw=1)=>{
+    rr(g,x0-w/2,y0-h/2,w,h,r);g.fillStyle=c;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke()}};
+  plate(0,1,33,32,9,'rgba(3,14,21,.75)');
+  plate(0,-1,30,28,7,mine?'#143841':'#122332',col,2.3);
+  if(mine)plate(0,-1,34,32,9,'transparent','#defaf0',1);
+  if(sel||inB){g.strokeStyle=sel?'#ffcf72':'#ff786c';g.lineWidth=2.4;
+    for(const a of [-1,1])for(const b of [-1,1]){
+      g.beginPath();g.moveTo(a*12,b*19-1);g.lineTo(a*20,b*19-1);g.lineTo(a*20,b*11-1);g.stroke()}}
+  if(im){
+    const w=Math.min(31,22*im.naturalWidth/im.naturalHeight),h=w*im.naturalHeight/im.naturalWidth;
+    g.globalAlpha=train?.51:1;g.drawImage(im,-w/2,-h/2-2,w,h);g.globalAlpha=1
+  }else{
+    g.font='900 14px sans-serif';g.fillStyle=train?'#9eb7c3':'#fbe4b8';g.fillText(UL[main]||'軍',0,-1.5)
+  }
+  const txt=(im?(UL[main]||'軍')+' ':'')+String(n);
+  g.font='800 11px sans-serif';const pw=Math.min(47,Math.max(25,g.measureText(txt).width+10));
+  plate(0,16,pw,15,5,'#091d2a',sel?'#ffd07b':col);
+  g.fillStyle=train?'#b9d3d6':'#fffbed';g.fillText(txt,0,16,pw-4);
+  if(ck){plate(13,-13,12,12,6,'#ffd077','#302519');g.fillStyle='#302519';g.font='900 9px sans-serif';g.fillText('★',13,-12.4)}
+  const badge=(tx,x0,y0,c,ink)=>{g.font='800 9px sans-serif';const w=Math.max(14,g.measureText(tx).width+6);
+    plate(x0,y0,w,12,4,c,'#102a34');g.fillStyle=ink;g.fillText(tx,x0,y0+.5)};
+  if(more>0)badge('+'+more,15,4,'#f2ead6','#142a38');
+  if(na>1)badge('×'+na,-12,-13,'#edf9f2','#142a38');
+  if(cpu)badge('CPU',0,na>1||ck?-23:-14,'#132b38','#bdd7db');
+  if(hp<.99){plate(0,26,pw+2,4,2,'#0a1824');g.fillStyle=hp>.5?'#74dfc7':hp>.25?'#ffd17d':'#ff7869';g.fillRect(-pw/2,25,pw*Math.max(0,hp),2)}
+  g.restore();return 30
+}
 function healCost(a){let v=0;for(const k in (a.units||{})){const U=((EA.me&&EA.me.units)||[]).find(x=>x.k===k);v+=(+a.units[k]||0)*(U?+U.cost:0)}return Math.ceil(v*Math.max(0,1-(+a.hp||0))*0.4)}
 function cancelMove(){EA.moveMode=false;EA.plan=null;hint(null);EA.dirty=true}
 function legKm(a,b){const A=P[a],B=P[b];const x=Math.sin((B.lat-A.lat)*D2R/2)**2+Math.cos(A.lat*D2R)*Math.cos(B.lat*D2R)*Math.sin((B.lon-A.lon)*D2R/2)**2;return 12742*Math.asin(Math.sqrt(x))}
@@ -1417,7 +2412,7 @@ async function dipAct(k,act,prov){const mk=myKey();let data={};
   if(act==='peace'&&k.startsWith('c:')){const r0=await rpc('geo_dip',{p_target:k,p_act:'peace',p_data:{}},true);if(r0&&r0.ok){advSay('講和しました');await refreshAll();return}if(r0&&r0.price){if(!await confirmEa('講和','賠償金 '+fm(r0.price)+' を払って講和しますか？','払って講和'))return;data={pay:r0.price}}}
   const r=await rpc('geo_dip',{p_target:k,p_act:act,p_data:data});if(r&&r.ok){SFX('open');advSay(r.offer?'提案を送りました。相手の返事を待ちましょう':act.startsWith('cancel_')?keyName(k)+'との条約をやめました':act==='war'?keyName(k)+'に宣戦布告しました！':act==='aid'?'援助しました'+(r.op!=null?'（関係 '+r.op+'）':''):'成立しました！');if(act==='war'){try{celebrate('war',keyName(k)+' に宣戦布告！','軍を送って攻めこもう','⚔️')}catch(e){}}PI[prov]&&(PI[prov].at=0);await refreshAll();if(prov!=null)fetchPI(prov)}}
 /* ---------- 国家 ---------- */
-function navOn(v){document.querySelectorAll('#eaNav [data-nv]').forEach(b=>b.classList.toggle('on',b.dataset.nv===v))}
+function navOn(v){$('eaNav').querySelectorAll('[data-nv]').forEach(b=>b.classList.toggle('on',b.dataset.nv===v))}
 const tabsH=(cur,list)=>'<div class="ea-tabs">'+list.map(t=>'<button data-tb="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+ico(t[2],15)+t[1]+'</button>').join('')+'</div>';
 function bindTabs(fn){$('eaPanel').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{H(5);fn(b.dataset.tb)})}
 /* ===== 自動：軍団（まとめて自動で動く）と自動生産 ===== */
@@ -1498,10 +2493,11 @@ function autoProdForm(r){const L=myLands().filter(l=>Object.keys(UFAC).some(k=>(
       const x=await rpc('geo_aprod_set',{p_id:r?r.id:null,p_prov:+$('auPv').value,p_unit:$('auUn').value,p_n:n,p_dest:ds?+ds:null,p_merge:$('auMg').checked,p_reserve:+$('auRs').value,p_active:true},true);if(!x)return '通信できませんでした';if(!x.ok)return x.msg||'保存できませんでした';advSay('自動生産を保存しました');return null});
   const fillU=()=>{const l=landOf(+$('auPv').value)||{};const ks=Object.keys(UFAC).filter(k=>((l.b||{})[UFAC[k]]|0)>0);$('auUn').innerHTML=ks.map(k=>'<option value="'+k+'"'+(r&&r.unit===k?' selected':'')+'>'+UNITF[k]+'（最大'+(5+5*((l.b||{})[UFAC[k]]|0))+'）</option>').join('')};fillU();$('auPv').onchange=fillU;
   const del=$('auDel');if(del)del.onclick=async()=>{await rpc('geo_aprod_set',{p_id:r.id,p_prov:r.prov,p_unit:r.unit,p_n:r.n,p_dest:null,p_merge:true,p_reserve:0,p_active:null});closeModal();autoLoad()}}
-async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.landTab||'home';EA.landTab=tab;navOn('land');if(!quiet&&(!EA.me||Date.now()-(EA.meAt||0)>5000)){EA.meAt=Date.now();refreshMe()}
-  const m=EA.me,N=m.n,st=m.st||{};let h='<div class="ea-ph">'+flagImg(N.flag,40,27)+'<h3>'+esc2(N.full_name)+'<small>'+esc2(N.title)+' '+esc2(me&&me.name||'')+' ・ '+GOV[N.gov][0]+' ・ 建国 '+new Date(N.founded).toLocaleDateString()+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    tabsH(tab,[['home','概要','chart'],['build','施設','gov'],['tech','研究','tech'],['auto','自動','bolt'],['mkt','市場','shop'],['biz','ビジネスの星','biz'],['set','政策','flag']]);
-  if(tab==='home'){h+=(N.motto?'<p style="font-size:12.5px;opacity:.8;margin:0 0 6px">「'+esc2(N.motto)+'」</p>':'')+
+async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.landTab||'home';
+  if(isPlayerWorld()&&tab==='biz'){toast('ビジネスの星との連携は公式サーバー専用です');tab='home'}EA.landTab=tab;navOn('land');if(!quiet&&(!EA.me||Date.now()-(EA.meAt||0)>5000)){EA.meAt=Date.now();refreshMe()}
+  const m=EA.me,N=m.n,st=m.st||{};let h='<div class="ea-ph">'+flagImg(N.flag,40,27)+'<h3>'+esc2(N.full_name)+'<small>'+esc2(N.title)+' '+esc2(me&&me.name||'')+' ・ '+GOV[N.gov][0]+' ・ 建国 '+new Date(N.founded).toLocaleDateString('ja-JP')+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
+    tabsH(tab,[['home','概要','chart'],['build','施設','gov'],['tech','研究','tech'],['auto','自動','bolt'],['mkt','市場','shop'],['biz','ビジネスの星','biz'],['set','政策','flag']].filter(x=>!isPlayerWorld()||x[0]!=='biz'));
+  if(tab==='home'){h+='<div class="ea-idles">'+idleH()+'</div>';h+=(N.motto?'<p style="font-size:12.5px;opacity:.8;margin:0 0 6px">「'+esc2(N.motto)+'」</p>':'')+
       '<div class="ea-grid"><div><small>GDP（年）</small><b>'+fm(st.gdp)+'</b></div><div><small>総合戦力</small><b style="color:#ffd38a">'+(st.pw||0).toLocaleString()+'</b></div><div><small>税収／時</small><b style="color:#9ff0c0">+'+fm(st.inc_h)+'</b></div><div><small>軍の維持費／時</small><b style="color:#ffb3a8">−'+fm(st.up_h)+'</b></div><div><small>人口</small><b>'+fp(st.pop)+'</b></div><div><small>領土</small><b>'+(st.prov||0)+'州・'+Math.round(st.area||0).toLocaleString()+'km²</b></div></div>'+
       '<div class="ea-sec">'+ico('people',14)+'安定度 '+Math.round(N.stab)+' <small>（低いと税収が減ります）</small></div><div class="ea-bar'+(N.stab<40?' red':'')+'"><u style="width:'+N.stab+'%"></u></div>'+
       '<div class="ea-sec">'+ico('people',14)+'人的資源 <b id="eaMpN">'+Math.floor(N.mp)+'</b> / '+Math.round(st.mpmax||0)+'千人 <small>（'+LAW[N.law][0]+'）</small></div><div class="ea-bar"><u id="eaMpB" style="width:'+Math.min(100,N.mp/Math.max(1,st.mpmax)*100)+'%"></u></div>'+mpBuyH(N,st)+
@@ -1526,8 +2522,8 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
       '<div class="ea-sec">'+ico('crown',14)+'政治体制 <small>変えると安定度−15</small></div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(N.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>'+
       ''+((EA.worlds&&(EA.worlds.worlds||[]).length>1)?'<div class="ea-sec">'+ico('globe',14)+'サーバー <small>'+esc2(wName())+'で遊んでいます</small></div>':'')+'<div class="ea-row" style="margin-top:12px"><button class="ea-b" id="eaEdit">'+ico('flag')+'国名・国旗・色を変える</button><button class="ea-b" id="eaSkin">'+ico('crown')+'領土スキン</button></div>'+
       nukeSec()+'<div class="ea-sec" style="margin-top:18px;color:#ff9a8a">'+ico('flag',14)+'最初からやり直す</div><p style="font-size:12px;opacity:.8;margin:0 0 8px">今の国をたたんで、好きな場所で建国からやり直せます。土地・軍・施設・研究・お金・同盟や条約はすべてなくなり、土地は空き地にもどります（指揮官は残ります）。やり直しは1日1回まで。</p><div class="ea-row"><button class="ea-b warn" id="eaRestart">最初からやり直す</button></div>'}
-  panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));bindDaily();bindMpBuy();if(tab==='auto')autoLoad();
-  bindNuke();const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();EA.wpicked=false;await loadWid();await refreshAll();advSay('国をたたみました。サーバーをえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
+  panel('land:'+tab,h,!(EA.home&&tab==='build'));bindTabs(t=>openLand(t));$('eaPanel').querySelectorAll('[data-idle]').forEach(b=>b.onclick=()=>{H(6);openLand(b.dataset.idle)});bindDaily();bindMpBuy();if(tab==='auto')autoLoad();
+  bindNuke();const rst=$('eaRestart');if(rst)rst.onclick=async()=>{H(8);const N=EA.me.n;if(!await confirmEa('最初からやり直す','「'+N.full_name+'」をたたみます。'+EA.me.lands.length+'州の土地・軍・施設・研究・お金・同盟・移住先の港はすべてなくなり、元にはもどせません。本当にやり直しますか？','やり直す',true))return;if(!await confirmEa('もう一度確認','本当にいいですか？ やり直しは1日1回までです','はい、やり直す',true))return;const r=await rpc('geo_restart',{});if(r&&r.ok){SFX('open');closePanel();EA.wpicked=false;await loadWid();await refreshAll();advSay('国をたたみました。サーバーをえらんで、もう一度建国しましょう',null,6000);setTimeout(()=>startFound(),900)}};
   const pn=$('eaPanel');pn.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.gp];setMode('map');flyTo(p.lon,p.lat,EA.home?Math.max(V.s,3):3);selectProv(p.id,'fac')});
   pn.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('b',b.dataset.bu)});pn.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('n',b.dataset.bn)});pn.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{H(6);bulkSheet('t',b.dataset.bt)});
   {const bc=$('eaBpClr');if(bc)bc.onclick=async()=>{if(!await confirmEa('予約をやめる','まだ始まっていない強化の予約をすべて取り消します（お金はまだ払っていません）','取り消す'))return;await rpc('geo_bplan_clear',{});await refreshMe();openLand('build',true)};
@@ -1542,7 +2538,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   const tx=$('eaTax');if(tx){tx.oninput=()=>$('eaTaxV').textContent=tx.value+'%';$('eaTaxB').onclick=async()=>{const r=await rpc('geo_set',{p:{tax:+tx.value}});if(r&&r.ok){advSay('税率を'+tx.value+'%にしました');await refreshMe()}}}
   pn.querySelectorAll('[data-law]').forEach(b=>b.onclick=async()=>{if(!await confirmEa(LAW[b.dataset.law][0]+'にする',LAW[b.dataset.law][1]+'（変えると安定度−5）','変える'))return;const r=await rpc('geo_set',{p:{law:b.dataset.law}});if(r&&r.ok){await refreshMe();openLand('set',true)}});
   pn.querySelectorAll('[data-gv]').forEach(b=>b.onclick=async()=>{if(b.dataset.gv===N.gov)return;if(!await confirmEa(GOV[b.dataset.gv][0]+'にする',GOV[b.dataset.gv][1]+'（変えると安定度−15）','変える'))return;const r=await rpc('geo_set',{p:{gov:b.dataset.gv}});if(r&&r.ok){await refreshMe();openLand('set',true)}});
-  const ed=$('eaEdit');if(ed)ed.onclick=()=>{EA.found={step:2,edit:true};foundForm()};const skb=$('eaSkin');if(skb)skb.onclick=()=>skinShop()}
+  const ed=$('eaEdit');if(ed)ed.onclick=()=>{EA.found={step:2,edit:true};foundForm()};const skb=$('eaSkin');if(skb){if(isPlayerWorld())skb.remove();else skb.onclick=()=>skinShop()}}
 function skinCss(){if(document.getElementById('eaSkinCss'))return;const st=document.createElement('style');st.id='eaSkinCss';st.textContent=`
 .ea-skn{font-size:12.5px;line-height:1.7;opacity:.85;margin:2px 0 8px}
 .ea-skw{font-size:12.5px;opacity:.9;margin-bottom:10px}.ea-skw b{font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}
@@ -1575,7 +2571,8 @@ function itemsH(){const it=(EA.me.n.items)||{};return '<div class="ea-sec">'+ico
 /* ---------- 軍事 ---------- */
 async function openArmy(tab,quiet){if(!alive())return startFound();if(!EA.world||!EA.me)return;tab=tab||EA.armyTab||'list';EA.armyTab=tab;navOn('army');const m=EA.me;const mk=myKey();
   let h='<div class="ea-ph"><span class="ea-ui" style="color:#ff8a6a">'+ico('sword')+'</span><h3>軍事<small>攻撃力の合計 '+((EA.world.armies||[]).filter(a=>a.k===mk).reduce((s,a)=>s+armyAtk(a,'plain'),0)).toFixed(1)+' ・ 人的資源 '+Math.floor(m.n.mp)+'千人</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+tabsH(tab,[['list','軍','sword'],['mv','行軍中'+((EA.world.armies||[]).some(a=>a.k===mk&&(a.status==='move'||a.status==='rally'))?' '+(EA.world.armies||[]).filter(a=>a.k===mk&&(a.status==='move'||a.status==='rally')).length:''),'send'],['make','生産','camp'],['cmdr','指揮官','star'],['capt','隊長','people'],['rep','レポート','book']]);
-  if(tab==='list'||tab==='mv'){const MV=a=>a.status==='move'||a.status==='rally';const L=(EA.world.armies||[]).filter(a=>a.k===mk&&(tab==='mv'?MV(a):!MV(a)));if(tab==='mv')h+='<p style="font-size:11.5px;opacity:.75;margin:0 0 8px">いま行軍中の軍です。ほかの州へ出撃させる候補には出てきません。タップすると行き先を変えられます（今の移動はそのまま続きます）。</p>';if(tab==='list'&&L.some(a=>a.status==='idle'&&(typeof a.hp==='number'?a.hp:1)<.5))h+='<p style="font-size:11.5px;color:#ffb3a8;margin:0 0 8px">🩹 体力が50%未満の軍があります。自分の土地で待機させると回復します（訓練所・要塞がある土地なら速く回復）。</p>';if(tab==='list'&&L.filter(a=>a.status==='idle').length>1)h+='<div class="ea-row" style="margin-bottom:8px"><button class="ea-b pri" id="eaMulti">🎯 軍をまとめて動かす（集合・攻撃）</button><button class="ea-b" id="eaBoxSel">範囲をなぞってえらぶ</button></div>';h+=L.length?'<div class="ea-list">'+L.map(a=>'<button class="ea-li" data-ar="'+a.id+'"><span class="ea-ui" style="color:'+(a.status==='battle'?'#ff7a6a':a.status==='move'?'#ffd23f':'#9fd0ff')+'">'+ico(a.status==='battle'?'sword':a.status==='move'?'send':'pin')+'</span><div class="t"><b>'+esc2(a.name)+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ '+stLabel(a)+(tab==='mv'&&a.path&&a.path.length&&P[a.path[a.path.length-1]]?' ・ 行き先 '+esc2(P[a.path[a.path.length-1]].name)+((r=>r!=null?' ・ 到着まで約'+ftime(r):'')(armyRemSec(a))):'')+'<br>攻撃力 '+armyAtk(a,'plain').toFixed(1)+' ・ <span style="color:'+((typeof a.hp==='number'?a.hp:1)<.5?'#ff7a6a':(typeof a.hp==='number'?a.hp:1)<.9?'#ffd23f':'#7ee0a0')+'">体力 '+Math.round((typeof a.hp==='number'?a.hp:1)*100)+'%</span></small></div>'+ico('up',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85">'+(tab==='mv'?'行軍中の軍はありません。':'待機中の軍がありません。行軍中の軍は「行軍中」タブにあります。「生産」から部隊もつくれます。')+'</p>'}
+  if(tab==='list'||tab==='make')h+=EA.branches?.entry(tab)||'';
+  if(tab==='list'||tab==='mv'){const MV=a=>a.status==='move'||a.status==='rally';const L=(EA.world.armies||[]).filter(a=>a.k===mk&&(tab==='mv'?MV(a):!MV(a)));if(tab==='mv')h+='<p style="font-size:11.5px;opacity:.75;margin:0 0 8px">いま行軍中の軍です。ほかの州へ出撃させる候補には出てきません。タップすると行き先を変えられます（今の移動はそのまま続きます）。</p>';if(tab==='list'&&L.some(a=>a.status==='idle'&&(typeof a.hp==='number'?a.hp:1)<.5))h+='<p style="font-size:11.5px;color:#ffb3a8;margin:0 0 8px">🩹 体力が50%未満の軍があります。自分の土地で待機させると回復します（訓練所・要塞がある土地なら速く回復）。</p>';if(tab==='list'&&L.filter(a=>a.status==='idle').length>1)h+='<div class="ea-row" style="margin-bottom:8px"><button class="ea-b pri" id="eaMulti">軍をまとめて動かす</button><button class="ea-b" id="eaBoxSel">範囲をなぞってえらぶ</button></div>';h+=L.length?'<div class="ea-list">'+L.map(a=>'<button class="ea-li" data-ar="'+a.id+'"><span class="ea-ui" style="color:'+(a.status==='battle'?'#ff7a6a':a.status==='move'?'#ffd23f':'#9fd0ff')+'">'+ico(a.status==='battle'?'sword':a.status==='move'?'send':'pin')+'</span><div class="t"><b>'+esc2(a.name)+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ '+stLabel(a)+(tab==='mv'&&a.path&&a.path.length&&P[a.path[a.path.length-1]]?' ・ 行き先 '+esc2(P[a.path[a.path.length-1]].name)+((r=>r!=null?' ・ 到着まで約'+ftime(r):'')(armyRemSec(a))):'')+'<br>攻撃力 '+armyAtk(a,'plain').toFixed(1)+' ・ <span style="color:'+((typeof a.hp==='number'?a.hp:1)<.5?'#ff7a6a':(typeof a.hp==='number'?a.hp:1)<.9?'#ffd23f':'#7ee0a0')+'">体力 '+Math.round((typeof a.hp==='number'?a.hp:1)*100)+'%</span></small></div>'+ico('up',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85">'+(tab==='mv'?'行軍中の軍はありません。':'待機中の軍がありません。行軍中の軍は「行軍中」タブにあります。「生産」から部隊もつくれます。')+'</p>'}
   else if(tab==='make'){const L=[];myLands().forEach(l=>Object.keys(UFAC).forEach(u=>{if(((l.b||{})[UFAC[u]]|0)>0)L.push([l.id,u])}));const tq=m.tq||[];
     h+=(tq.length?'<div class="ea-sec">'+ico('clock',14)+'生産中</div><div class="ea-list">'+tq.map(q=>'<div class="ea-li">'+unitIcon(q.unit)+'<div class="t"><b>'+UNITF[q.unit]+' ×'+q.n+'</b><small>'+esc2(P[q.prov].name)+' ・ のこり <span data-cd="'+q.done+'">…</span></small></div></div>').join('')+'</div>':'')+
       '<div class="ea-sec">'+ico('camp',14)+'生産できる施設</div>'+(L.length?'<div class="ea-list">'+L.map(([id,u])=>'<button class="ea-li" data-mku="'+id+'|'+u+'">'+unitIcon(u)+'<div class="t"><b>'+UNITF[u]+'</b><small>'+esc2(P[id].name)+'の'+FACN[UFAC[u]]+' Lv'+facLv(id,UFAC[u])+(tq.some(q=>q.prov===id&&q.unit===u)?' ・ 生産中':'')+'</small></div>'+ico('plus',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85;line-height:1.7">部隊をつくる施設がありません。首都をタップして「施設」から陸軍訓練所を建てよう。</p><div class="ea-row"><button class="ea-b pri" id="eaGoCamp">陸軍訓練所を建てに行く</button></div>')}
@@ -1587,7 +2584,7 @@ async function openArmy(tab,quiet){if(!alive())return startFound();if(!EA.world|
       '<p style="font-size:10.5px;opacity:.6;margin:4px 2px 0">スカウト券 '+(it.scout|0)+'枚 ・ 勲章 '+(m.n.medals|0)+'個 ・ 10回はSR以上1人・100回はSSR以上1人かならず出ます</p>'+
       '<p style="font-size:11px;opacity:.7;margin:0 0 8px">出る確率：<b style="color:'+RARC.UR+'">UR 1.5%</b>・SSR 6%・SR 25%・R 37.5%・N 30%。同じ指揮官が出ると★が増えて強くなります。勲章はミッション・デイリー・戦いでもらえます。</p><div class="ea-sec">'+ico('star',14)+'指揮官図鑑 '+C.length+' / '+(D.length-1)+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">'+
       D.map((x,k)=>k).filter(k=>k>0&&D[k]).sort((a,b)=>(RARO[D[a].r]-RARO[D[b].r])||a-b).map(k=>{const c=C.find(x=>x.k===k);const d=D[k]||{};return '<button class="ea-cc r-'+d.r+(c?'':' none')+'" '+(c?'data-cm="'+c.id+'"':'')+' style="border-color:'+(c?RARC[d.r]:'rgba(255,255,255,.1)')+'">'+cmdrImg(k)+'<span class="rr" style="color:'+RARC[d.r]+'">'+d.r+'</span>'+(c?'<span class="st">'+'★'.repeat(c.stars||0)+'</span>':'')+'<span class="nm">'+(c?esc2(d.n)+'<br>Lv'+c.lv:'？？？')+'</span></button>'}).join('')+'</div>'}
-  panel('army:'+tab,h,true);bindTabs(t=>openArmy(t));const pn=$('eaPanel');{const mb=$('eaMulti');if(mb)mb.onclick=()=>{H(6);multiPickStart()}}{const bs=$('eaBoxSel');if(bs)bs.onclick=()=>{H(6);boxSelStart()}}
+  panel('army:'+tab,h,true);EA.branches?.bind();bindTabs(t=>openArmy(t));const pn=$('eaPanel');{const mb=$('eaMulti');if(mb)mb.onclick=()=>{H(6);multiPickStart()}}{const bs=$('eaBoxSel');if(bs)bs.onclick=()=>{H(6);boxSelStart()}}
   pn.querySelectorAll('[data-cpull]').forEach(b=>b.onclick=()=>captPull(+b.dataset.cpull));pn.querySelectorAll('[data-capk]').forEach(b=>b.onclick=()=>capDetail(+b.dataset.capk));pn.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>repOpen(+b.dataset.rep));
   pn.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const a=(EA.world.armies||[]).find(x=>x.id===+b.dataset.ar);const p=P[a.prov];setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,2.6));selectArmy(a.id)});
   pn.querySelectorAll('[data-mku]').forEach(b=>b.onclick=()=>{const [id,u]=b.dataset.mku.split('|');trainDlg(+id,u)});
@@ -1664,14 +2661,22 @@ function openDip(quiet){if(!alive())return startFound();navOn('dip');const m=EA.
 const NEWSI={found:'flag',claim:'flag',mil:'mil',capture:'sword',fall:'crown',war:'sword',peace:'dip',ally:'dip',nap:'dip',trade:'dip',annex:'pin',hold:'fort',world:'globe',co:'biz',buy:'coin',sell:'coin',aid:'coin',gov:'crown',cancel:'x'};
 async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab;navOn('world');const W=EA.world||{news:[]};
   let h='<div class="ea-ph"><span class="ea-ui" style="color:#9fe0ff">'+ico('globe')+'</span><h3>世界<small>CPUの都市国家 '+[...EA.cpuCap.keys()].length+' ・ プレイヤーの国 '+(W.nations||[]).length+' ・ 武装勢力 '+EA.mil.size+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+tabsH(tab,[['news','ニュース','news'],['war','戦争','sword'],['rank','ランキング','rank'],['ev','決断','bell'],['guide','できること','book']]);
+  if(frontier)h+=frontier.links();
   h+='<button class="ea-b" id="eaFeedback" style="width:100%;min-height:44px;margin:8px 0 12px;background:#142d49;color:#bce8ff;border-color:#356183">'+ico('chat',17)+' 地球戦争の意見箱</button>';
   if(tab==='news')h+=(W.news||[]).map(n=>'<button class="ea-news" '+(n.prov!=null?'data-np="'+n.prov+'"':'')+' style="width:100%;background:none;border:0;color:inherit;text-align:left;font-family:inherit"><time>'+tz(n.at)+'</time><span class="k">'+ico(NEWSI[n.kind]||'news',13)+'</span><span style="flex:1">'+esc2(n.txt)+'</span></button>').join('')||'<p>まだニュースはありません</p>';
-  else if(tab==='rank'){const R=await rpc('geo_rank',{},true)||[];h+=R.length?'<div class="ea-list">'+R.map((r,i)=>'<button class="ea-li" data-rkk="'+r.k+'"><b style="width:24px;text-align:center;color:'+(i<3?['#ffcf4a','#d8e0f0','#e0a070'][i]:'#9fb4c8')+'">'+(i+1)+'</b>'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.name)+'</b><small>'+esc2(r.leader||'')+' ・ '+r.prov+'州 ・ GDP '+fm(r.gdp)+'</small></div><b style="color:#ffd38a">'+(r.pw||0).toLocaleString()+'</b>'+ico('up',14)+'</button>').join('')+'</div><p style="font-size:11px;opacity:.65">総合戦力＝軍の強さ×10＋GDP÷2000</p>':'<p>まだ国がありません</p>'}
+  else if(tab==='rank'){
+    const myGeneration=generation;
+    panel('world:rank',h+'<p role="status">順位を確認しています…</p>',true);
+    frontier?.bindLinks();$('eaFeedback').onclick=()=>openFeedback('earth');bindTabs(t=>openWorld(t));
+    const version=panelVersion;
+    const R=await rpc('geo_rank',{},true)||[];
+    if(!EA.on||myGeneration!==generation||panelVersion!==version||EA.worldTab!==tab)return;
+    h+=R.length?'<div class="ea-list">'+R.map((r,i)=>'<button class="ea-li" data-rkk="'+r.k+'"><b style="width:24px;text-align:center;color:'+(i<3?['#ffcf4a','#d8e0f0','#e0a070'][i]:'#9fb4c8')+'">'+(i+1)+'</b>'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.name)+'</b><small>'+esc2(r.leader||'')+' ・ '+r.prov+'州 ・ GDP '+fm(r.gdp)+'</small></div><b style="color:#ffd38a">'+(r.pw||0).toLocaleString()+'</b>'+ico('up',14)+'</button>').join('')+'</div><p style="font-size:11px;opacity:.65">総合戦力＝軍の強さ×10＋GDP÷2000</p>':'<p>まだ国がありません</p>'}
   else if(tab==='ev'){const E=(EA.me&&EA.me.events)||[];const L=(EA.me&&EA.me.evlog)||[];h+=(E.length?'<div class="ea-sec">'+ico('bell',14)+'あなたの決断を待っています</div><div class="ea-list">'+E.map((e,i)=>'<button class="ea-li" data-ev="'+i+'"><span class="ea-ui" style="color:#ffcf4a">'+ico('bell')+'</span><div class="t"><b>'+esc2(e.data.t)+'</b><small>期限 '+tz(e.exp)+'</small></div>'+ico('up',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.8">いま決断を待っている出来事はありません。出来事は20〜40分ごとに起きます。</p>')+
     (L.length?'<div class="ea-sec">'+ico('book',14)+'これまでの決断</div><div class="ea-list">'+L.map(x=>'<div class="ea-li"><div class="t"><b>'+esc2(x.t)+'</b><small>→ '+esc2(x.c||'')+(x.res?' ・ '+esc2(x.res):'')+'</small></div></div>').join('')+'</div>':'')}
   else if(tab==='war')h+=warsTabH();
   else h+=guideH();
-  panel('world:'+tab,h,true);$('eaFeedback').onclick=()=>openFeedback('earth');$('eaPanel').querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.wa.split('|');warGo(x,y)});bindTabs(t=>openWorld(t));const pn=$('eaPanel');
+  panel('world:'+tab,h,true);frontier?.bindLinks();$('eaFeedback').onclick=()=>openFeedback('earth');$('eaPanel').querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.wa.split('|');warGo(x,y)});bindTabs(t=>openWorld(t));const pn=$('eaPanel');
   pn.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.np];if(!p)return;setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,2.6));selectProv(p.id)});
   pn.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>showEvent(EA.me.events[+b.dataset.ev]));
   pn.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{H(6);const g=b.dataset.gd;closePanel();if(g==='cmd')openCmd();else if(g==='ev')openEvents();else if(g==='cmdr')openArmy('cmdr');else if(g==='dip')openDip();else if(g==='tech')openLand('tech');else if(g==='biz')openLand('biz');else if(g==='army')openArmy('list');else guide(g)})}
@@ -1739,7 +2744,7 @@ function explain(){const nat=alive();
     ['目標は「世界一の国」','土地を広げて、お金をかせいで、軍を強くすると<b>総合戦力</b>（右上の数字）が上がります。総合戦力で<b>世界ランキング1位</b>をめざしましょう。',[[null,'up','広げる','#21b07a'],[null,'coin','かせぐ','#e0a020'],[null,'crown','1位へ','#ff6a5a']]],
     ['やることは、この3つだけ','<b>①広げる</b>　となりの空き地を「開拓」。ドクロ（武装勢力）は軍で倒すと土地になる<br><b>②育てる</b>　施設を建てて、そこで部隊をつくる<br><b>③たたかう・なかよく</b>　CPUの国を占領したり、ほかの人と同盟したり',[['u_mil','flag','①広げる','#21b07a'],['f_camp','camp','②育てる','#3f9bff'],['u_inf','sword','③たたかう','#ff6a5a']]],
     ['ビジネスの星ともつながる','国の元首は毎日<b>報酬（円）</b>を受け取って、ビジネスの星で使えます。自分の会社を<b>国営企業</b>にすると、国も会社も得をします。',[[null,'biz','ビジネスの星','#e0a020'],[null,'gift','毎日の報酬','#21b07a']]],
-    nat?['迷ったら左下を見て','左下の<b>「次の一手」</b>が、いまやることです。タップすると、わたしが右下でやり方を案内します。この説明は右の<b>？</b>ボタンでいつでも見られます。',[]]
+    nat?['迷ったら左下を見て','左下の<b>「次の一手」</b>が、いまやることです。タップすると、わたしが右下でやり方を案内します。この説明は「その他」の<b>？</b>ボタンでいつでも見られます。',[]]
        :['まずは建国しましょう','地図の<b>ベージュの土地</b>（まだ誰も治めていない土地）をえらぶと、そこがあなたの国の首都になります。あとは左下の<b>「次の一手」</b>どおりに進めればOK！',[]]];
   let i=0;const m=$('eaModal');const fin=()=>{try{localStorage.setItem('ea_explain','1');localStorage.setItem('ea_v2_intro','1')}catch(e){}closeModal();if(!alive())startFound();else{missionCard();const mm=EA.me&&EA.me.mission;if(mm)setTimeout(()=>advSay('いまやることは「'+mm.t+'」。左下のカードをタップしてください'),400)}};
   const draw=()=>{const s=S[i];m.classList.add('adv-scene');
@@ -1894,18 +2899,18 @@ function ruleParse(t){const nm=findNamed(t);const fw=FACW.find(x=>t.includes(x[0
   if(/戦争/.test(t)&&/どこ|国は|相手|\?|？/.test(t)){const w=warsOf();return [{t:'say',x:w.length?'戦争中の相手：'+w.map(keyName).join('、'):'いまはどの国とも戦争していません'}]}
   return null}
 
-async function aiAsk(t){if(EA.aiOff&&Date.now()<EA.aiOff)return null;try{const hist=EA.cmdLog.slice(-8,-1).map(x=>x.q?{q:x.q}:{a:x.a});
+async function aiAsk(t){if(isPlayerWorld())return null;if(EA.aiOff&&Date.now()<EA.aiOff)return null;try{const hist=EA.cmdLog.slice(-8,-1).map(x=>x.q?{q:x.q}:{a:x.a});
     const {data,error}=await sb.functions.invoke('minato',{body:{text:t,ctx:aiCtx(),hist}});if(error||!data)return null;
     if(data.nokey){EA.aiOff=Date.now()+30*60e3;EA.aiState='nokey';return null}if(data.quota){EA.aiOff=Date.now()+(data.quota==='user'?6*3600e3:30*60e3);EA.aiState='quota';return {quota:data.quota}}
     if(!data.ok)return null;EA.aiState='on';EA.aiLeft=data.left;return data}catch(e){return null}}
 
-async function runActs(acts,say){for(const a of acts.slice(0,5)){try{if(a.t==='help'){say(HELP);continue}if(a.t==='say'){say(a.x);continue}const f=ACT[a.t];if(!f)continue;const r=await f(a,say);if(r==='opened')return 'opened'}catch(e){say('うまく実行できませんでした')}}
+async function runActs(acts,say){const scope=generation;for(const a of acts.slice(0,5)){if(scope!==generation)return;try{if(a.t==='help'){say(HELP);continue}if(a.t==='say'){say(a.x);continue}const f=ACT[a.t];if(!f)continue;const r=await f(a,say);if(r==='opened')return 'opened'}catch(e){say('うまく実行できませんでした')}}
   refreshAll()}
 
 async function runCmd(t){t=String(t||'').trim();if(!t)return;EA.cmdLog.push({q:t});const say=s=>{EA.cmdLog.push({a:s});drawCmd()};drawCmd();
   if(!alive()){say('まずは建国しましょう。地図でベージュの土地をタップしてください');return}
   const quick=ruleParse(t);const simple=quick&&(quick[0].t==='help'||quick[0].t==='open'||quick[0].t==='say');
-  if(!simple){EA.cmdLog.push({a:'…',think:1});drawCmd();const r=await aiAsk(t);EA.cmdLog=EA.cmdLog.filter(x=>!x.think);
+  if(!simple){EA.cmdLog.push({a:'…',think:1});drawCmd();const scope=generation,r=await aiAsk(t);if(scope!==generation)return;EA.cmdLog=EA.cmdLog.filter(x=>!x.think);
     if(r&&r.ok){if(r.reply)say(r.reply);const acts=(r.actions||[]).filter(a=>a&&a.t);if(acts.length)await runActs(acts,say);drawCmd();cmdHead();return}
     if(r&&r.quota)say(r.quota==='user'?'今日のAI参謀の回数を使い切りました。ここからは決まった言い方の命令で動きます':'AI参謀が混み合っています。しばらくは決まった言い方の命令で動きます');drawCmd()}
   if(quick){await runActs(quick,say);return}
@@ -1914,89 +2919,481 @@ async function runCmd(t){t=String(t||'').trim();if(!t)return;EA.cmdLog.push({q:t
 function cmdHead(){const s=document.querySelector('.ea-ph small.ea-aist');if(!s)return;s.textContent=EA.aiState==='on'?'AI参謀 ・ 今日あと'+(EA.aiLeft??'?')+'回':EA.aiState==='quota'?'きょうのAIは終了（ことば命令で動きます）':'ことばで命令できます'}
 
 /* ===== チャット（全体・連合軍・個人） ===== */
-EA.chat={tab:'all',peer:null,list:[],last:0,ch:null,th:null};
-const chatCh=()=>EA.chat.tab==='all'?'all':EA.chat.tab==='alli'?(EA.alli&&!EA.alli.none?'a:'+EA.alli.id:null):(EA.chat.peer?'u:'+EA.chat.peer.uid:null);
-function chatMsgH(x){const mine=me&&x.uid===me.id;const t=new Date(x.at);const hm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
-  return '<div class="ea-cm'+(mine?' me':'')+'" data-cid="'+x.id+'">'+(mine?'':'<button class="ea-cm-f" data-cu="'+x.uid+'" data-cn="'+esc2(x.nm||x.pn||'')+'">'+(x.flag?flagImg(x.flag,26,17):'🏳')+'</button>')+'<div class="ea-cm-b">'+(mine?'':'<small><b style="color:'+(x.color||'#9fd0ff')+'">'+esc2(x.nm||'？')+'</b>'+(x.tag?' <span class="ea-atag mini">'+esc2(x.tag)+'</span>':'')+' '+esc2(x.pn||'')+'</small>')+'<p>'+esc2(x.b)+'</p><time>'+hm+'</time></div></div>'}
-function chatListH(){const L=EA.chat.list;return L.length?L.map(chatMsgH).join(''):'<p class="ea-cm-empty">'+(EA.chat.tab==='all'?'まだだれも書きこんでいません。あいさつしてみよう！':EA.chat.tab==='alli'?'連合軍の仲間だけが見られるチャットです。作戦を話し合おう':'まだメッセージはありません')+'</p>'}
-async function chatPull(full){const ch=chatCh();if(!ch)return;if(EA.chat.ch!==ch){EA.chat.ch=ch;EA.chat.list=[];EA.chat.last=0;full=true}
-  const r=await rpc('geo_chat_get',{p_ch:ch,p_after:full?0:EA.chat.last},true);if(!r||!r.ok||EA.chat.ch!==ch)return;const add=(r.list||[]).filter(x=>!EA.chat.list.some(y=>y.id===x.id));if(!add.length&&!full)return;
-  EA.chat.list=EA.chat.list.concat(add).slice(-80);EA.chat.last=Math.max(EA.chat.last,...EA.chat.list.map(x=>x.id),0);cmRender(full);{const box=$('eaChatBox');if(box){const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML=chatListH();if(near||full)box.scrollTop=box.scrollHeight}}if(EA.me)EA.me.chat_n=0;chatBadge()}
-function chatBadge(){const b=$('eaChat');if(!b)return;const n=(EA.me&&EA.me.chat_n)|0;b.innerHTML=ico('chat')+(n?'<span class="ea-badge">'+(n>99?'99+':n)+'</span>':'');b.classList.toggle('ring',n>0)}
-async function openChat(tab,peer){if(!alive())return startFound();cmBind();if(tab)EA.chat.tab=tab;if(peer)EA.chat.peer=peer;tab=EA.chat.tab;
-  if(tab==='dm'&&!EA.chat.peer){const A=await alliLoad();let h='<div class="ea-ph"><span class="ea-ui" style="color:#9fe0ff">'+ico('chat')+'</span><h3>個人チャット<small>話す相手をえらんでください</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>';
-  {const T=await rpc('geo_chat_threads',{},true)||{};EA.chat.th=T;const D=T.dms||[];const mk=myKey();
-    const cand=[];((A&&A.members)||[]).forEach(m=>{if(m.k!==mk)cand.push({uid:m.uid,nm:m.full,flag:m.flag,sub:'連合軍の仲間'})});(EA.world.nations||[]).forEach(n=>{if(n.k!==mk&&n.k.startsWith('u:')&&!cand.some(c=>'u:'+c.uid===n.k))cand.push({uid:n.k.slice(2),nm:n.full,flag:n.flag,sub:(n.title||'')+' '+(n.leader||'')})});
-    h+=(D.length?'<div class="ea-sec">'+ico('chat',14)+'やりとり</div><div class="ea-list">'+D.map(d=>'<button class="ea-li" data-pu="'+d.other+'" data-pn="'+esc2(d.nm)+'">'+flagImg(d.flag,28,19)+'<div class="t"><b>'+esc2(d.nm)+(d.unread?' <span class="ea-chip gold">'+d.unread+'</span>':'')+'</b><small>'+esc2(d.last||'')+'</small></div>'+ico('up',16)+'</button>').join('')+'</div>':'')+
-      '<div class="ea-sec">'+ico('people',14)+'新しく話す</div><input class="ea-in" id="eaChFind" placeholder="国の名前でさがす" style="width:100%;margin-bottom:6px"><div class="ea-list" id="eaChCand">'+cand.slice(0,40).map(c=>'<button class="ea-li" data-pu="'+c.uid+'" data-pn="'+esc2(c.nm)+'">'+flagImg(c.flag,28,19)+'<div class="t"><b>'+esc2(c.nm)+'</b><small>'+esc2(c.sub)+'</small></div>'+ico('send',16)+'</button>').join('')+'</div>';
-    panel('chat:dm',h,true);bindTabs(t=>{if(t==='dm')EA.chat.peer=null;openChat(t)});const pn=$('eaPanel');
-    pn.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>openChat('dm',{uid:b.dataset.pu,nm:b.dataset.pn}));
-    const f=$('eaChFind');f.oninput=()=>{const q=f.value.trim();pn.querySelectorAll('#eaChCand [data-pu]').forEach(b=>b.style.display=!q||b.dataset.pn.includes(q)?'':'none')};return}}
-  const A=tab==='alli'?await alliLoad():EA.alli;let h='<div class="ea-ph"><span class="ea-ui" style="color:#9fe0ff">'+ico('chat')+'</span><h3>チャット<small>やさしい言葉で話そう ・ 個人情報は書かないでね</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    tabsH(tab,[['all','全体','globe'],['alli','連合軍','people'],['dm','個人','send']]);
-  if(tab==='alli'&&(!A||A.none)){h+='<p style="font-size:12.5px;opacity:.85;line-height:1.7">連合軍に入ると、仲間だけのチャットが使えます。</p><div class="ea-row"><button class="ea-b pri big" id="eaChGoA">連合軍をさがす</button></div>';panel('chat:alli',h,true);bindTabs(t=>{if(t==='dm')EA.chat.peer=null;openChat(t)});$('eaChGoA').onclick=()=>openAlli('list');return}
-  if(tab==='dm')h+='<div class="ea-row" style="margin:0 0 6px;align-items:center"><button class="ea-b sm" id="eaChBack">'+ico('back',14)+'もどる</button><b style="flex:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc2(EA.chat.peer.nm||'')+'</b></div>';
-  if(tab==='alli')h+='<div class="ea-chat-top">'+alliTag(A)+'<b>'+esc2(A.name)+'</b><small>Lv'+(A.lv||1)+' ・ '+(A.members||[]).length+'か国</small></div>';
-  const mon=$('eaCM')&&$('eaCM').classList.contains('on');
-  h+='<div class="ea-chatbox" id="eaChatBox">'+(EA.chat.ch===chatCh()?chatListH():'<p class="ea-cm-empty">読みこみ中…</p>')+'</div><div class="ea-row ea-chatin" style="flex-wrap:nowrap"><input class="ea-in" id="eaChIn" maxlength="200" placeholder="メッセージ（200文字まで）" enterkeyhint="send"><button class="ea-b pri" id="eaChGo" style="height:44px">'+ico('send')+'</button></div>'+
-    '<label class="ea-chmini"><input type="checkbox" id="eaChMini" '+(mon?'checked':'')+'> 閉じているときも右下に小さく表示する</label>';
-  panel('chat:'+tab,h,true);bindTabs(t=>{if(t==='dm')EA.chat.peer=null;openChat(t)});const bk=$('eaChBack');if(bk)bk.onclick=()=>{EA.chat.peer=null;openChat('dm')};
-  $('eaChMini').onchange=e=>{if(e.target.checked){$('eaCM').classList.add('on');try{localStorage.setItem('ea_cm','1')}catch(x){}}else cmClose()};
-  const box=$('eaChatBox');box.scrollTop=box.scrollHeight;
-  box.onclick=e=>{const f=e.target.closest('[data-cu]');if(f)chatWho(f.dataset.cu,f.dataset.cn,+f.closest('[data-cid]').dataset.cid)};
-  const go=async()=>{const i=$('eaChIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch)return;_dis('eaChGo',true);const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);_dis('eaChGo',false);if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
-  $('eaChGo').onclick=go;$('eaChIn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()};
-  await chatPull(true);chatTimer()}
-function chatTimer(){clearInterval(EA.chatT);const big0=(EA.panelKey||'').startsWith('chat:');EA.chatT=setInterval(()=>{const big=(EA.panelKey||'').startsWith('chat:')&&EA.panelKey!=='chat:dm';const mini=$('eaCM')&&$('eaCM').classList.contains('on');if(!big&&!mini){clearInterval(EA.chatT);return}const ui=$('eaUI');if(!document.hidden&&ui&&ui.classList.contains('on'))chatPull()},big0?4000:12000)}
-// 右下の小さいチャット（枠なし）
-function cmMsgH(x){const mine=me&&x.uid===me.id;const t=new Date(x.at);const hm=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
-  return '<div class="cm-m'+(mine?' me':'')+'" data-cid="'+x.id+'"><b style="color:'+(x.color||'#ffcf7a')+'" data-cu="'+x.uid+'" data-cn="'+esc2(x.nm||x.pn||'')+'">'+(x.tag?'['+esc2(x.tag)+'] ':'')+esc2(x.nm||x.pn||'？')+'</b>'+esc2(x.b)+'<small>'+hm+'</small></div>'}
-function cmRender(scroll){const log=$('eaCMLog');if(!log)return;const tab=EA.chat.tab;
-  document.querySelectorAll('#eaCM [data-cmt]').forEach(b=>b.classList.toggle('on',b.dataset.cmt===tab));
-  if(tab==='alli'&&(!EA.alli||EA.alli.none)){log.innerHTML='<div class="cm-e">連合軍に入ると仲間とチャットできます</div>';return}
-  if(tab==='dm'&&!EA.chat.peer){const D=(EA.chat.th&&EA.chat.th.dms)||[];log.innerHTML='<div class="cm-d">'+D.slice(0,6).map(d=>'<button data-pu="'+d.other+'" data-pn="'+esc2(d.nm)+'">'+esc2(d.nm)+(d.unread?' ●':'')+'</button>').join('')+'<button data-pick="1">＋ 相手をえらぶ</button></div>';return}
-  const near=log.scrollHeight-log.scrollTop-log.clientHeight<40;
-  log.innerHTML=(tab==='dm'?'<div class="cm-e">'+esc2(EA.chat.peer.nm||'')+' との個人チャット</div>':'')+(EA.chat.list.length?EA.chat.list.slice(-30).map(cmMsgH).join(''):'<div class="cm-e">'+(tab==='all'?'まだメッセージはありません。あいさつしてみよう！':'まだメッセージはありません')+'</div>');
-  if(near||scroll)log.scrollTop=log.scrollHeight}
-async function cmOpen(){const el=$('eaCM');if(!el)return;el.classList.add('on');try{localStorage.setItem('ea_cm','1')}catch(e){}if(EA.chat.tab==='alli')await alliLoad();if(EA.chat.tab==='dm'&&!EA.chat.peer){EA.chat.th=await rpc('geo_chat_threads',{},true)||{}}
-  cmRender(true);await chatPull(true);chatTimer()}
-function cmClose(){const el=$('eaCM');if(el)el.classList.remove('on');try{localStorage.setItem('ea_cm','0')}catch(e){}clearInterval(EA.chatT)}
-function cmPos(){const el=$('eaCM'),t=$('eaTim'),ms=$('eaMis');if(!el)return;const h1=t&&t.children.length?t.offsetHeight:0;const h2=ms&&ms.offsetParent&&getComputedStyle(ms).display!=='none'?ms.offsetHeight:0;const h=Math.max(h1,h2);el.style.bottom='calc(var(--nav) + '+(h?h+18:8)+'px)'}
-function cmBind(){const el=$('eaCM');if(!el||el.dataset.b)return;el.dataset.b=1;cmPos();try{if(window.ResizeObserver){const ro=new ResizeObserver(cmPos);['eaTim','eaMis'].forEach(id=>{const x=$(id);if(x)ro.observe(x)})}}catch(e){}setInterval(cmPos,3000);
-  el.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>{H(4);const t=b.dataset.cmt;if(t==='x')return cmClose();if(t==='dm'&&EA.chat.tab==='dm'&&EA.chat.peer){EA.chat.peer=null}EA.chat.tab=t;cmOpen()});
-  $('eaCMLog').onclick=e=>{H(4);const u=e.target.closest('[data-pu]');if(u){openChat('dm',{uid:u.dataset.pu,nm:u.dataset.pn});return}if(e.target.closest('[data-pick]')){EA.chat.peer=null;openChat('dm');return}openChat(EA.chat.tab)};
-  const go=async()=>{const i=$('eaCMIn');const v=i.value.trim();if(!v)return;const ch=chatCh();if(!ch){advSay(EA.chat.tab==='dm'?'相手をえらんでください':'連合軍に入ると書きこめます');return}_dis('eaCMGo',true);const r=await rpc('geo_chat_send',{p_ch:ch,p_body:v},true);_dis('eaCMGo',false);if(r&&r.ok){i.value='';SFX('tap');await chatPull()}else advSay((r&&r.msg)||'送れませんでした','warn')};
-  $('eaCMGo').onclick=go;$('eaCMIn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()}}
-function chatWho(uid,nm,cid){const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(nm||'')+'</h4><div class="ea-list">'+
+const comms=(()=>{
+  const tabs=[['all','全体','globe'],['alli','連合軍','people'],['dm','個人','send']];
+  const miniPref='ea_chat_map'; // 旧 ea_cm は初回起動でも 1 が保存されたため引き継がない。
+  let view,watching,miniRO,mode=null,frame=0;
+  const fresh=s=>s===EA.chat&&s.gen===generation&&s.wid===EA.wid&&s.owner===myKey();
+  const visible=()=>EA.on&&alive()&&!document.hidden&&!$('eaUI')?.inert&&$('eaUI')?.classList.contains('on');
+  const here=v=>v&&v===view&&fresh(v.s)&&EA.panelKey==='chat:'+v.tab&&v.root===$('eaComms')&&$('eaPanel').classList.contains('on');
+  const alliance=()=>EA.alli&&!EA.alli.none&&EA.alli.id!=null?'a:'+EA.alli.id:null;
+  const count=n=>n>99?'99+':String(n);
+  const name=x=>x.nm||x.pn||'国名なし';
+  const clock=at=>{
+    const d=new Date(at);
+    if(!Number.isFinite(+d))return '';
+    return (d.toDateString()===new Date().toDateString()?'':(d.getMonth()+1)+'/'+d.getDate()+' ')+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')
+  };
+  function state(){
+    if(!EA.chat||!fresh(EA.chat)){
+      let mini=false;try{mini=localStorage.getItem(miniPref)==='1'}catch(e){}
+      EA.chat={owner:myKey(),gen:generation,wid:EA.wid,tab:'all',peer:null,rooms:new Map(),mini,serial:0,th:null};
+    }
+    return EA.chat
+  }
+  function room(s,ch){
+    let r=s.rooms.get(ch);
+    if(r)s.rooms.delete(ch);
+    else r={ch,list:[],last:0,draft:'',revision:0,read:0};
+    s.rooms.set(ch,r);
+    // この世界の下書きを残し、古い履歴から解放する。
+    if(s.rooms.size>12)for(const [k,o] of s.rooms){
+      if(k!==ch&&!o.draft&&!o.sending&&!o.loading){s.rooms.delete(k);break}
+    }
+    return r
+  }
+  function unread(s,ch,n){
+    return (s.rooms.get(ch)?.read||0)>s.threadStart?0:Math.max(0,Number(n)||0)
+  }
+  function counters(s){
+    const th=s.th||{};
+    return {all:unread(s,'all',th.all),alli:unread(s,alliance(),th.alli),
+      dm:(th.dms||[]).reduce((a,d)=>a+unread(s,'u:'+d.other,d.unread),0)}
+  }
+  function badge(){
+    const b=$('eaChat');if(!b)return;
+    const s=alive()&&me?state():null;
+    const c=s&&s.th?counters(s):null;
+    const n=c&&s.meAtRead===EA.me?c.alli+c.dm:Math.max(0,Number(EA.me?.chat_n)||0);
+    if(b.dataset.unread!==String(n)){
+      b.dataset.unread=n;b.innerHTML=ico('chat')+(n?'<span class="ea-badge">'+count(n)+'</span>':'');
+      b.classList.toggle('ring',n>0);b.setAttribute('aria-label',n?'チャット 未読'+n+'件':'チャット')
+    }
+    if(here(view)&&s){
+      for(const [id] of tabs){
+        const n=c?.[id]||0,el=$('ecUnread-'+id),txt=n?count(n):'';
+        if(el&&el.textContent!==txt)el.textContent=txt
+      }
+    }
+    if(!s||watching!==$('eaUI')||s.mounted!==true)mount(s)
+  }
+  function msg(x){
+    const mine=x.uid===me.id,n=esc2(name(x));
+    const who=mine?'':'<button type="button" class="ec-from" data-cu="'+esc2(x.uid)+'" data-cn="'+n+'" aria-label="'+n+'の国情報・個人チャット・通報">'+
+      (x.flag?flagImg(x.flag,27,18):ico('flag',17))+'<b>'+n+'</b>'+(x.tag?'<em>'+esc2(x.tag)+'</em>':'')+
+      (x.pn&&x.nm?'<small>'+esc2(x.pn)+'</small>':'')+'</button>';
+    return '<div class="ec-msg'+(mine?' ec-own':'')+'" data-cid="'+Number(x.id)+'">'+who+
+      '<div><p dir="auto">'+esc2(x.b)+'</p><time>'+clock(x.at)+'</time></div></div>'
+  }
+  function bottom(v){
+    v.stick=true;v.newCount=0;v.jump.hidden=true;v.box.scrollTop=v.box.scrollHeight
+  }
+  function draw(v){
+    const {box,r}=v;
+    if(!r.list.length){
+      const txt=r.fetchError?'メッセージを取得できませんでした':r.loaded?'まだメッセージはありません':'読み込み中…';
+      if(box.textContent!==txt)box.innerHTML='<p class="ec-empty">'+txt+'</p>';
+      return
+    }
+    const add=r.list.filter(x=>+x.id>v.last);
+    if(!add.length)return;
+    if(!v.last)box.replaceChildren();
+    const oldHeight=v.stick?0:box.scrollHeight;
+    while(box.firstElementChild&&+box.firstElementChild.dataset.cid<+r.list[0].id)box.firstElementChild.remove();
+    if(!v.stick)box.scrollTop-=oldHeight-box.scrollHeight;
+    box.insertAdjacentHTML('beforeend',add.map(msg).join(''));v.last=r.last;
+    if(v.stick)bottom(v);
+    else{v.newCount+=add.length;v.jump.querySelector('span').textContent='新着 '+count(v.newCount)+'件';v.jump.hidden=false}
+  }
+  function status(v){
+    const r=v.r,el=$('ecStatus');
+    const text=r.sendError||r.fetchError||'';
+    if(el.textContent!==text)el.textContent=text;
+    if(v.stick&&text)bottom(v)
+  }
+  function compose(v){
+    const {input,go,r}=v;
+    const disabled=!!r.sending||!input.value.trim();
+    if(go.disabled!==disabled)go.disabled=disabled;
+    const pending=!!r.sending;
+    if(go.classList.contains('busy')!==pending){
+      go.classList.toggle('busy',pending);go.setAttribute('aria-label',pending?'送信中':'送信')
+    }
+    const remain=200-input.value.length,txt=remain<=30?'残り'+remain+'文字':'';
+    if(v.count.textContent!==txt)v.count.textContent=txt
+  }
+  // geo_chat_get は既読も記録する。画面に表示しているチャンネルだけを取得する。
+  async function pull(s,r,afterSend=false){
+    if(!visible()||!fresh(s))return;
+    if(r.loading){if(afterSend)r.again=true;return}
+    r.loading=true;
+    const data=await rpc('geo_chat_get',{p_ch:r.ch,p_after:r.last},true);
+    r.loading=false;
+    if(!fresh(s))return;
+    if(data?.ok){
+      r.fetchError='';r.loaded=true;r.read=++s.serial;
+      for(const x of data.list||[])if(+x.id>r.last){r.list.push(x);r.last=+x.id}
+      if(r.list.length>80)r.list.splice(0,r.list.length-80);
+      if(s.th)badge()
+    }else r.fetchError=data?.msg||'受信できません。自動で再接続します';
+    if(here(view)&&view.r===r){
+      if(view.tab==='alli'&&alliance()!==r.ch)return open('alli');
+      if(view.tab==='alli'&&data?.ok===false){
+        EA.alliAt=0;view.r=null;
+        view.body.innerHTML='<div class="ec-empty"><p>連合軍の会話を表示できません</p><button class="ea-b pri" id="eaChGoA">所属を確認</button></div>';
+        $('eaChGoA').onclick=()=>open('alli');return
+      }
+      draw(view);status(view)
+    }
+    if(s.mini&&r.ch==='all')miniLog(r);
+    if(r.again){r.again=false;if(here(view)&&view.r===r)pull(s,r)}
+  }
+  async function threads(s,force=false){
+    if(s.fetching||(!force&&Date.now()-s.threadAt<15000))return;
+    s.fetching=true;
+    const start=++s.serial,T=await rpc('geo_chat_threads',{},true);
+    s.fetching=false;
+    if(!fresh(s))return;
+    if(T?.ok){
+      s.th=T;s.threadAt=Date.now();s.threadStart=start;s.meAtRead=EA.me;s.thError=false;badge()
+    }else s.thError=true;
+    if(here(view)&&view.search)contacts(view)
+  }
+  async function send(v){
+    if(!here(v)||!visible()||v.ime)return;
+    const {s,r,input}=v,raw=input.value,body=raw.replace(/\s+/g,' ').trim(),revision=r.revision;
+    if(!body||r.sending)return;
+    if(v.tab==='alli'&&r.ch!==alliance())return open('alli');
+    r.draft=raw;r.sending=true;r.sendError='';compose(v);status(v);
+    const res=await rpc('geo_chat_send',{p_ch:r.ch,p_body:body},true);
+    r.sending=false;
+    if(!fresh(s))return;
+    if(res?.ok){
+      if(revision===r.revision)r.draft='';
+      s.threadAt=0
+    }else r.sendError=res?.msg||'送信結果を確認できません。履歴を確認してください';
+    // 送信中に書き始めた次の下書きや、切り替え先の入力欄を消さない。
+    if(!here(view)||view.r!==r)return;
+    if(res?.ok){
+      if(revision===r.revision&&view.input.value===raw&&!view.ime){view.input.value='';resizeInput(view)}
+      bottom(view);SFX('tap')
+    }
+    compose(view);status(view);
+    if(res?.ok||!res)pull(s,r,true)
+  }
+  function resizeInput(v){
+    if(v.autoSize||v.resize)return;
+    v.resize=requestAnimationFrame(()=>{
+      v.resize=0;if(!here(v))return;
+      const i=v.input;i.style.height='auto';i.style.height=Math.min(100,i.scrollHeight+2)+'px'
+    })
+  }
+  function bindRoom(v,ch){
+    const r=v.r=room(v.s,ch);
+    v.body.innerHTML='<div class="ec-log"><div id="eaChatBox" aria-label="メッセージ" aria-live="polite" role="log" tabindex="0"></div>'+
+      '<button id="ecJump" type="button" hidden>'+ico('up',16)+'<span>最新へ</span></button></div>'+
+      '<div class="ec-write"><div role="status" id="ecStatus"></div><div class="ec-entry">'+
+      '<textarea id="eaChIn" maxlength="200" rows="1" enterkeyhint="send" autocomplete="off" aria-label="メッセージ、200文字まで" placeholder="'+
+        (v.tab==='dm'?'個人メッセージ':v.tab==='alli'?'連合軍に送信':'全体に送信')+'"></textarea>'+
+      '<button type="button" disabled id="eaChGo" aria-label="送信">'+ico('send',21)+'</button></div>'+
+      '<div class="ec-note"><small>個人情報は書かず、やさしい言葉で</small><span id="ecCount"></span></div></div>';
+    Object.assign(v,{box:$('eaChatBox'),input:$('eaChIn'),go:$('eaChGo'),jump:$('ecJump'),count:$('ecCount'),
+      stick:true,last:0,newCount:0,autoSize:window.CSS?.supports('field-sizing','content')});
+    const {input,go,box,jump}=v;
+    input.value=r.draft;compose(v);draw(v);status(v);if(r.draft)resizeInput(v);
+    jump.onclick=()=>bottom(v);
+    box.onscroll=()=>{
+      const near=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+      if(near===v.stick)return;
+      v.stick=near;v.newCount=0;jump.hidden=near;
+      if(!near)jump.querySelector('span').textContent='最新へ'
+    };
+    box.onclick=e=>{
+      const f=e.target.closest('[data-cu]');
+      if(f&&here(v))chatWho(f.dataset.cu,f.dataset.cn,+f.closest('[data-cid]').dataset.cid)
+    };
+    if(window.ResizeObserver){
+      v.ro=new ResizeObserver(()=>{if(here(v)&&v.stick)bottom(v)});v.ro.observe(box)
+    }
+    input.oninput=()=>{
+      if(!here(v))return;
+      r.draft=input.value;r.revision++;
+      if(r.sendError){r.sendError='';status(v)}
+      compose(v);resizeInput(v)
+    };
+    input.oncompositionstart=()=>{v.ime=true};input.oncompositionend=()=>{v.ime=false};
+    input.onkeydown=e=>{
+      if(e.key!=='Enter'||e.isComposing||e.keyCode===229||v.ime||e.shiftKey)return;
+      e.preventDefault();if(!e.repeat)send(v)
+    };
+    go.onpointerdown=e=>{if(document.activeElement===input)e.preventDefault()};
+    go.onclick=()=>send(v)
+  }
+  const fold=str=>String(str||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).trim();
+  function contacts(v){
+    if(!here(v))return;
+    const s=v.s,q=fold(v.search.value),seen=new Set([myKey()]),recent=[],others=[];
+    const add=(x,list,sub)=>{
+      const id=x.other||x.uid||(x.k?.startsWith('u:')&&x.k.slice(2));
+      if(!id||seen.has('u:'+id))return;
+      const nm=x.nm||x.full||x.name||'国名なし';
+      if(q&&!fold(nm+' '+(x.leader||'')).includes(q))return;
+      seen.add('u:'+id);
+      list.push({id,nm,sub,flag:x.flag,at:x.at,n:unread(s,'u:'+id,x.unread)})
+    };
+    for(const x of s.th?.dms||[])add(x,recent,x.last);
+    for(const x of EA.alli?.members||[])add(x,others,'連合軍の仲間');
+    for(const x of EA.world?.nations||[])if(x.k?.startsWith('u:'))add(x,others,[x.title,x.leader].filter(Boolean).join(' '));
+    const row=x=>{
+      const draft=s.rooms.get('u:'+x.id)?.draft;
+      return '<button type="button" data-pu="'+esc2(x.id)+'" data-pn="'+esc2(x.nm)+'">'+
+        (x.flag?flagImg(x.flag,30,20):ico('flag',20))+'<span><b>'+esc2(x.nm)+'</b><small>'+
+        (draft?'<em>下書き</em> '+esc2(draft):esc2(x.sub||''))+'</small></span>'+
+        (x.n?'<strong>'+count(x.n)+'</strong>':x.at?'<time>'+clock(x.at)+'</time>':'')+'</button>'
+    };
+    const text=(s.thError?'<p class="ec-empty">履歴の読み込みを再試行します</p>':'')+
+      (recent.length?'<h4>最近の会話</h4>'+recent.map(row).join(''):'')+
+      (others.length?'<h4>新しく話す</h4>'+others.slice(0,v.limit).map(row).join(''):'')+
+      (others.length>v.limit?'<button type="button" id="ecMore">さらに表示</button>':'')||
+      '<p class="ec-empty">'+(!s.th?'読み込み中…':q?'一致する国がありません':'まだ話せる国がありません')+'</p>';
+    if(v.results!==text){
+      const prev=v.people.scrollTop;
+      v.people.innerHTML=text;v.people.scrollTop=prev;v.results=text
+    }
+  }
+  function inbox(v){
+    v.body.innerHTML='<input id="eaChFind" type="search" enterkeyhint="search" autocomplete="off" aria-label="国名・プレイヤー名で検索" placeholder="国名・プレイヤー名で検索"><div id="eaChCand"></div>';
+    v.search=$('eaChFind');v.people=$('eaChCand');v.limit=24;
+    v.search.oninput=()=>{
+      clearTimeout(v.findT);v.findT=setTimeout(()=>{v.people.scrollTop=0;v.limit=24;contacts(v)},100)
+    };
+    v.search.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)v.search.blur()};
+    v.people.onclick=e=>{
+      if(e.target.closest('#ecMore')){v.limit+=24;contacts(v);return}
+      const b=e.target.closest('[data-pu]');if(b)open('dm',{uid:b.dataset.pu,nm:b.dataset.pn})
+    };
+    contacts(v);alliLoad().then(()=>contacts(v))
+  }
+  async function join(v){
+    v.body.innerHTML='<p class="ec-empty">連合軍を確認中…</p>';
+    const A=await alliLoad();
+    if(!here(v))return;
+    if(!alliance()){
+      v.body.innerHTML='<div class="ec-empty"><p>'+(A?'連合軍に入ると、仲間だけで話せます':'連合軍の情報が取得できませんでした')+
+        '</p><button class="ea-b pri" id="eaChGoA">'+(A?'連合軍をさがす':'もう一度試す')+'</button></div>';
+      $('eaChGoA').onclick=()=>A?openAlli('list'):open('alli');return
+    }
+    $('ecTitle').textContent=A.name||'連合軍';bindRoom(v,alliance());mode=null;sync()
+  }
+  function open(tab,peer){
+    if(!alive())return startFound();
+    const s=state();
+    if(!tab){tab=s.tab;peer=s.peer}
+    if(!tabs.some(t=>t[0]===tab))tab='all';
+    if(tab!=='dm'||!peer?.uid||'u:'+peer.uid===myKey())peer=null;
+    dispose();navOn('');s.tab=tab;s.peer=peer;
+    const title=peer?peer.nm||'個人チャット':tab==='alli'?'連合軍':tab==='dm'?'個人チャット':'チャット';
+    const head='<section id="eaComms" aria-label="チャット"><div class="ec-head">'+
+      (peer?'<button id="eaChBack" aria-label="会話一覧に戻る">'+ico('back',21)+'</button>':'')+
+      '<div><small>'+esc2(wName())+'</small><h3 id="ecTitle">'+esc2(title)+'</h3></div>'+
+      '<button data-x aria-label="チャットを閉じる">'+ico('x',21)+'</button></div>'+
+      '<div class="ec-tabs" aria-label="送信先">'+tabs.map(([id,label,ic])=>'<button data-tb="'+id+'" aria-pressed="'+(id===tab)+'">'+
+        ico(ic,16)+label+'<strong id="ecUnread-'+id+'"></strong></button>').join('')+
+      (typeof EA.summit==='function'?'<button id="eaChSummit" aria-label="G7 首脳会議を開く">'+ico('gov',16)+'G7</button>':'')+'</div>';
+    const toggle=tab==='all'?'<label class="ec-toggle"><input type="checkbox" id="eaChMini" '+(s.mini?'checked':'')+'>地図に全体チャットを表示</label>':'';
+    panel('chat:'+tab,head+'<div id="ecBody"></div>'+toggle+'</section>',true);
+    const v=view={s,tab,root:$('eaComms'),body:$('ecBody')};
+    $('eaPanel').classList.add('ec-open');
+    v.root.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{
+      if(here(v)&&(b.dataset.tb!==tab||peer)){H(4);open(b.dataset.tb)}
+    });
+    if($('eaChSummit'))$('eaChSummit').onclick=()=>{H(5);EA.summit(()=>{if(fresh(s))open(tab,peer)})};
+    if($('eaChMini'))$('eaChMini').onchange=e=>setMini(s,e.target.checked);
+    if(peer)$('eaChBack').onclick=()=>open('dm');
+    if(tab==='alli')join(v);
+    else if(tab==='dm'&&!peer)inbox(v);
+    else bindRoom(v,peer?'u:'+peer.uid:'all');
+    fit();badge();sync()
+  }
+  // ソフトキーボードに隠れる分だけ入力欄を上げる。
+  function fit(){
+    if(frame||!here(view))return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;if(!here(view))return;
+      const p=$('eaPanel'),vv=window.visualViewport;
+      const keyboard=vv&&Math.abs(vv.scale-1)<.05&&innerHeight-vv.height>90;
+      p.classList.toggle('ec-key',!!keyboard);
+      if(keyboard){
+        p.style.setProperty('--ec-key',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');
+        p.style.setProperty('--ec-height',Math.round(vv.height)+'px')
+      }
+      if(view.stick)bottom(view)
+    })
+  }
+  function dispose(){
+    if(!view)return;
+    view.ro?.disconnect();clearTimeout(view.findT);
+    if(view.resize)cancelAnimationFrame(view.resize);
+    const p=$('eaPanel');
+    p.classList.remove('ec-open','ec-key');
+    p.style.removeProperty('--ec-key');p.style.removeProperty('--ec-height');view=null
+  }
+  function miniLog(r){
+    const el=$('eaCMLog');if(!el)return;
+    const x=r.list.at(-1);
+    const text=x?name(x)+'　'+x.b:r.fetchError?'全体チャットを再接続中':'全体チャットを開く';
+    if(el.textContent!==text)el.textContent=text
+  }
+  function positionMini(){
+    if(!$('eaCM')?.classList.contains('on')||EA.panelKey)return;
+    const h=Math.max($('eaTim')?.offsetHeight||0,$('eaMis')?.offsetHeight||0);
+    $('eaCM').style.bottom='calc(var(--nav) + '+(h?h+18:8)+'px)'
+  }
+  function setMini(s,on){
+    s.mini=on;try{localStorage.setItem(miniPref,on?'1':'0')}catch(e){}
+    mount(s)
+  }
+  function mount(s){
+    const el=$('eaCM'),ui=$('eaUI');if(!el||!ui)return;
+    if(ui!==watching){
+      watching=ui;
+      const obs=new MutationObserver(sync);
+      obs.observe(ui,{attributes:true,attributeFilter:['class','inert']});
+      obs.observe($('eaPanel'),{childList:true});
+      document.addEventListener('visibilitychange',sync);
+      window.addEventListener('resize',fit);
+      window.visualViewport?.addEventListener('resize',fit);
+      window.visualViewport?.addEventListener('scroll',fit);
+      $('eaCMLog').onclick=()=>open('all');
+      $('eaCMClose').onclick=()=>setMini(state(),false);
+      if(window.ResizeObserver)miniRO=new ResizeObserver(positionMini)
+    }
+    if(s)s.mounted=true;
+    miniRO?.disconnect();el.classList.toggle('on',!!s?.mini);
+    if(s?.mini){
+      miniLog(room(s,'all'));
+      for(const id of ['eaTim','eaMis'])if($(id))miniRO?.observe($(id))
+    }
+    sync()
+  }
+  function poll(){
+    const s=EA.chat;
+    if(!visible()||!s||!fresh(s)){sync();return}
+    const v=here(view)?view:null;
+    if(v){
+      if(v.r&&v.tab==='alli'&&alliance()!==v.r.ch)return open('alli');
+      threads(s);
+      if(v.r)pull(s,v.r)
+    }else if(s.mini&&!EA.panelKey)pull(s,room(s,'all'))
+  }
+  function sync(){
+    if(view&&(!here(view)||!EA.on||!alive())){
+      if(view.root===$('eaComms')){
+        if(EA.panelKey?.startsWith('chat:'))closePanel();
+        view.root.remove()
+      }
+      dispose()
+    }
+    const s=EA.chat;
+    const next=visible()&&s&&fresh(s)?(view||(s.mini&&!EA.panelKey?s:null)):null;
+    if(next===mode)return;
+    clearInterval(EA.chatT);mode=next;
+    if(!mode)return;
+    if(view)fit();else positionMini();
+    if(view?.search)s.threadAt=0;
+    poll();EA.chatT=setInterval(poll,view?.r?4000:15000)
+  }
+  return {open,badge}
+})();
+const openChat=EA.openChat=comms.open;
+const chatBadge=comms.badge;
+function chatWho(uid,nm,cid){const scope=generation;const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>'+esc2(nm||'')+'</h4><div class="ea-list">'+
     '<button class="ea-li" data-ww="dm"><span class="ea-ui">'+ico('chat')+'</span><div class="t"><b>個人チャットで話す</b></div></button>'+
     '<button class="ea-li" data-ww="go"><span class="ea-ui">'+ico('pin')+'</span><div class="t"><b>この国を地図で見る</b></div></button>'+
-    '<button class="ea-li" data-ww="rep"><span class="ea-ui" style="color:#ff8a7a">⚠</span><div class="t"><b>このメッセージを通報</b><small>いやな言葉・個人情報など</small></div></button>'+
+    '<button class="ea-li" data-ww="rep"><span class="ea-ui" style="color:#ff8a7a">'+ico('flag')+'</span><div class="t"><b>このメッセージを通報</b><small>いやな言葉・個人情報など</small></div></button>'+
     '</div><div class="ea-row"><button class="ea-b big" id="eaNo">とじる</button></div></div></div>';m.classList.add('on');$('eaNo').onclick=closeModal;
   m.querySelectorAll('[data-ww]').forEach(b=>b.onclick=async()=>{const a=b.dataset.ww;closeModal();if(a==='dm')return openChat('dm',{uid,nm});
-    if(a==='go'){const N=(EA.nat||{})['u:'+uid];const p=N&&P[N.capital];if(p){closePanel();setMode('map');flyTo(p.lon,p.lat,3);selectProv(p.id)}return}
-    if(a==='rep'){if(!await confirmEa('通報する','このメッセージを運営に知らせます','通報する',true))return;const r=await rpc('geo_chat_report',{p_id:cid},true);advSay(r&&r.ok?'通報しました。ありがとう':'通報できませんでした')}})}
+    if(a==='go'){const N=(EA.nat||{})['u:'+uid];const p=N&&P[N.capital??N.cap];if(p){closePanel();setMode('map');flyTo(p.lon,p.lat,3);selectProv(p.id)}else toast('この国を地図に表示できません');return}
+    if(a==='rep'){if(!await confirmEa('通報する','このメッセージを運営に知らせます','通報する',true)||scope!==generation)return;const r=await rpc('geo_chat_report',{p_id:cid},true);if(scope===generation)advSay(r?.msg||(r?.ok?'通報しました。ありがとう':'通報できませんでした'))}})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#eaPanel [data-chat]');if(b){e.stopPropagation();const k=b.dataset.chat;const N=(EA.nat||{})[k]||{};openChat('dm',{uid:k.slice(2),nm:N.full||'相手'})}},true);
 
 /* ===== 連合軍の強化（レベル・金庫・号令・手伝い・記録） ===== */
-const ABUFF={atk:['⚔','総攻撃令','1時間、全員の攻撃 +15%',3000],def:['🛡','鉄壁令','1時間、全員の守り +15%',3000],heal:['💊','全軍治療','全員の軍の体力 +50%',2000]};
-function alliPowerH(A){const off=A.role==='leader'||A.role==='officer';const lv=A.lv||1,need=A.need||300,xp=+A.xp||0;const bf=A.buff||{};const now=srvNow();
-  return '<div class="ea-alv"><div class="ea-alv-l"><b>Lv'+lv+'</b><small>連合軍レベル</small></div><div class="ea-alv-r"><div class="ea-alv-bar"><u style="width:'+(lv>=10?100:Math.min(100,xp/need*100))+'%"></u></div><small>'+(lv>=10?'最大レベル！':'次のLvまで '+Math.max(0,need-xp)+' 経験値')+' ・ 全員の攻撃・守り <b>+'+(A.bonus||0)+'%</b> ・ 合計 '+(A.prov||0)+'州</small></div></div>'+
-    '<p style="font-size:11px;opacity:.7;margin:-2px 0 8px">経験値は、仲間の勝利（占領+20・制圧+8）、寄付（1億ドルで+1）、工事の手伝いでたまります</p>'+
-    '<div class="ea-sec">'+ico('coin',14)+'連合金庫 <b style="color:#ffd36a;margin-left:4px">'+fm(+A.bank||0)+'</b></div><div class="ea-row"><button class="ea-b" data-adon="100">1億ドル寄付</button><button class="ea-b" data-adon="1000">10億ドル寄付</button><button class="ea-b" data-adon="x">金額を入れる</button></div>'+
-    '<div class="ea-sec">📣 号令 <small style="opacity:.7;margin-left:6px">'+(off?'金庫のお金を使って全員を強化':'リーダーと幹部が出せます')+'</small></div><div class="ea-abuffs">'+Object.keys(ABUFF).map(k=>{const B=ABUFF[k];const until=bf[k]?new Date(bf[k]).getTime():0;const on=until>now;
-      return '<button class="ea-abuff'+(on?' on':'')+'" data-abf="'+k+'" '+(!off||on?'disabled':'')+'><span>'+B[0]+'</span><b>'+B[1]+'</b><small>'+(on?'発動中 あと <span data-cd="'+bf[k]+'">…</span>':B[2])+'</small><em>'+fm(B[3])+'</em></button>'}).join('')+'</div>'+
-    '<div class="ea-row"><button class="ea-b ok big" id="eaAHelp">'+ico('hand',15)+'仲間の工事をまとめて手伝う</button></div>'+
-    '<div class="ea-row"><button class="ea-b pri" id="eaAChat">'+ico('chat',15)+'連合軍チャット</button><button class="ea-b" id="eaAInv">'+ico('people',15)+'友だちをさそう</button></div>'}
+const ABUFF={atk:['⚔','総攻撃令','1時間、全員の攻撃 +15%',3000],def:['🛡','鉄壁令','1時間、全員の守り +15%',3000],heal:['💊','全軍治療','戦闘中を除く全軍の体力 +50%',2000]};
+// 寄付は百万ドル単位。使う金額を端数まで確認できるよう、概算表示の fm と区別する。
+function alliMoney(v){
+  return v===0?'0ドル':v<100?v+'百万ドル':(v/100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'億ドル'
+}
+function alliOrderIcon(k){
+  if(k==='atk')return ico('sword',21);
+  const d=k==='def'?'M12 2 3.5 5.5V11Q4 18 12 22 20 18 20.5 11V5.5Z M8 11.5l3 3 5-6':'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z';
+  return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+}
+function alliPowerH(A){
+  const off=A.role==='leader'||A.role==='officer',bank=+A.bank||0;
+  const lv=+A.lv||1,need=+A.need||300,xp=+A.xp||0,progress=lv>=10?100:Math.min(100,Math.max(0,xp/need*100));
+  const bf=A.buff||{},now=srvNow(),effects={atk:'攻撃 +15%・1時間',def:'守り +15%・1時間',heal:'全軍の体力 +50%'};
+  const orders=Object.keys(ABUFF).map(k=>{
+    const B=ABUFF[k],until=bf[k]?new Date(bf[k]).getTime():0,on=until>now;
+    const price=on?'あと <span data-cd="'+esc2(bf[k])+'">'+ftime((until-now)/1000)+'</span>':alliMoney(B[3]);
+    return '<button class="ea-union-action ea-order'+(on?' on':'')+'" data-abf="'+k+'" '+(!off||on?'disabled':'')+'>'+
+      alliOrderIcon(k)+'<b>'+B[1]+'</b><span>'+effects[k]+'</span><strong>'+price+'</strong></button>';
+  }).join('');
+  return '<details class="ea-union-lv"><summary><b>Lv.'+lv+'</b><span class="ea-union-gauge">'+
+    '<span><b>連合軍レベル</b><span>'+(lv>=10?'最高レベル':xp+' / '+need+' 経験値')+'</span></span>'+
+    '<span class="ea-union-bar" role="progressbar" aria-label="連合軍の経験値" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(progress)+'"><i style="width:'+progress+'%"></i></span>'+
+    '<span><span>全員の攻撃・守り <b>+'+(+A.bonus||0)+'%</b></span><span>合計 '+(+A.prov||0)+'州</span></span></span></summary>'+
+    '<p class="ea-union-note">'+(lv<10?'次のレベルまであと'+Math.max(0,need-xp)+'経験値。':'')+'占領で＋20、制圧で＋8、寄付は1億ドルごとに＋1。仲間の工事を手伝っても経験値が入ります。</p></details>'+
+    '<div class="ea-union-social"><button class="ea-union-action" id="eaAChat">'+ico('chat',17)+'連合軍チャット</button>'+
+    (A.demo?'':'<button class="ea-union-action" id="eaAInv">'+ico('people',17)+'友だちを招待</button>')+'</div>'+
+    '<details class="ea-union-vault"><summary>'+ico('coin',18)+'連合金庫 <strong>'+alliMoney(bank)+'</strong><b>寄付する</b></summary>'+
+    '<div class="ea-union-pay"><button class="ea-union-action" data-adon="100">1億</button><button class="ea-union-action" data-adon="1000">10億</button>'+
+    '<label><input id="eaADonation" inputmode="decimal" autocomplete="off" placeholder="金額" aria-label="寄付する金額（億ドル）" maxlength="14">億ドル</label>'+
+    '<button class="ea-union-action" data-adon="x">確認</button></div><p class="ea-union-note">1億ドルから寄付できます。経験値は1億ドルごとに＋1、1回の上限は＋500です。</p></details>'+
+    '<div class="ea-union-orders"><h4>号令 <small>'+(off?'連合金庫から支払い':ico('lock',13)+'リーダー・幹部専用')+'</small></h4>'+orders+'</div>'+
+    '<button class="ea-union-action" id="eaAHelp"'+(A.demo?' disabled':'')+'>'+ico('hand',18)+'仲間の工事をまとめて手伝う<span>'+(A.demo?'対象なし':'時間 −10%')+'</span></button>'
+}
 function alliLogH(A){const L=A.log||[];if(!L.length)return '';return '<div class="ea-sec">'+ico('book',14)+'活動の記録</div><div class="ea-alog">'+L.slice(0,15).map(x=>'<div><span>'+esc2(x.icon||'・')+'</span><p>'+esc2(x.txt)+'</p><time>'+tz(x.at)+'</time></div>').join('')+'</div>'}
-function alliPowerBind(A,pn){pn.querySelectorAll('[data-adon]').forEach(b=>b.onclick=async()=>{let v=b.dataset.adon;if(v==='x'){const s=prompt('寄付する金額（億ドル）','5');if(s==null)return;v=Math.round(parseFloat(s)*100);if(!(v>=100)){advSay('1億ドルから寄付できます');return}}
-    v=+v;if(!await confirmEa('連合金庫に寄付',fm(v)+' を寄付します。連合軍の経験値もたまります','寄付する'))return;const r=await rpc('geo_alli_donate',{p_money:v});if(r&&r.ok){SFX('win');popNote('💰','寄付しました','+'+fm(v)+' → 連合金庫','#ffd36a');EA.alli=null;await refreshMe();openAlli('home')}});
-  pn.querySelectorAll('[data-abf]').forEach(b=>b.onclick=async()=>{const k=b.dataset.abf,B=ABUFF[k];if(!await confirmEa(B[1]+'を発令',B[2]+'（金庫から '+fm(B[3])+'）','発令する'))return;const r=await rpc('geo_alli_buff',{p_kind:k});if(r&&r.ok){SFX('win');celebrate('alli','「'+B[1]+'」発令！',B[2],B[0]);EA.alli=null;openAlli('home')}});
+function alliPowerBind(A,pn){
+  const input=$('eaADonation'),payments=pn.querySelectorAll('[data-adon]');
+  let pending=false;
+  if(input)input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)pn.querySelector('[data-adon="x"]').click()};
+  payments.forEach(b=>b.onclick=async()=>{
+    if(pending)return;
+    const custom=b.dataset.adon==='x',amount=custom?input.value.normalize('NFKC').trim():'';
+    const v=custom?Math.round(Number(amount)*100):+b.dataset.adon;
+    if((custom&&!/^\d+(?:\.\d{1,2})?$/.test(amount))||!Number.isSafeInteger(v)||v<100){
+      advSay('1億ドル以上の金額を小数第2位までで入力してください');return;
+    }
+    pending=true;payments.forEach(x=>x.disabled=true);
+    try{
+      if(!await confirmEa('連合金庫に寄付',alliMoney(v)+'を寄付します。連合軍の経験値 ＋'+Math.min(500,Math.floor(v/100)),'寄付する'))return;
+      const r=await rpc('geo_alli_donate',{p_money:v});
+      if(r&&r.ok){
+        SFX('win');popNote('💰','寄付しました','+'+alliMoney(v)+' → 連合金庫','#ffd36a');
+        EA.alli=null;await refreshMe();if(EA.panelKey==='alli:home')await openAlli('home');
+      }
+    }finally{pending=false;payments.forEach(x=>x.disabled=false)}
+  });
+  pn.querySelectorAll('[data-abf]').forEach(b=>b.onclick=async()=>{
+    if(b.disabled||!['leader','officer'].includes(A.role))return;
+    const k=b.dataset.abf,B=ABUFF[k];
+    if(!await confirmEa(B[1]+'を発令',B[2]+'（金庫から '+alliMoney(B[3])+'）','発令する'))return;
+    b.disabled=true;
+    try{
+      const r=await rpc('geo_alli_buff',{p_kind:k});
+      if(r&&r.ok){SFX('win');celebrate('alli','「'+B[1]+'」発令！',B[2],B[0]);EA.alli=null;if(EA.panelKey==='alli:home')await openAlli('home')}
+    }finally{b.disabled=false}
+  });
   const hp=$('eaAHelp');if(hp)hp.onclick=async()=>{hp.disabled=true;const r=await rpc('geo_alli_help_all',{},true);if(r&&r.ok){SFX('win');popNote('🤝','工事を手伝いました',r.people+'か国・'+r.builds+'件の工事が10%短縮','#9fffb0');EA.alli=null;openAlli('home')}else{advSay((r&&r.msg)||'手伝える工事はありません');hp.disabled=false}};
   const ch=$('eaAChat');if(ch)ch.onclick=()=>openChat('alli');const iv=$('eaAInv');if(iv)iv.onclick=earthInvite}
-async function earthInvite(){let link=location.origin;try{if(typeof appLink==='function')link=appLink()}catch(e){}const txt='アツマル・アースでいっしょに国をつくって、連合軍を組もう！\nこのリンクから入ってね👇\n'+link;
-  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}try{await navigator.clipboard.writeText(txt);advSay('招待リンクをコピーしました。LINEなどに貼ってね')}catch(e){advSay('招待リンク：'+link)}}
+async function earthInvite(){let link=location.origin;try{if(typeof appLink==='function')link=appLink()}catch(e){}const txt=isPlayerWorld()
+    ?'地球戦争で「'+wName()+'」に集まろう！\n「世界」→「サーバー」→「みんなの世界」で「#'+(EA.wid-999999)+'」を検索してね。\n'+link
+    :'アツマル・アースでいっしょに国をつくって、連合軍を組もう！\nこのリンクから入ってね\n'+link;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);toast('招待文をコピーしました')}
+  catch(e){toast(isPlayerWorld()?'共有できませんでした。世界の名前と番号を友だちに伝えてね':'共有できませんでした。アツマルのURLを友だちに伝えてね')}}
 
-(function cmBoot(){const el=$('eaCM');if(!el||!alive()||!EA.me){setTimeout(cmBoot,1500);return}cmBind();let p='1';try{p=localStorage.getItem('ea_cm')||'1'}catch(e){}if(p!=='0')cmOpen()})();
+
 
 /* ===== 資源のくわしい説明・資源さがし ===== */
 const RESUSE={food:['歩兵をつくる（1部隊に1）','歩兵の維持（1部隊 1日0.5）','国民の食事（人口が多いほど多く使う）','足りなくなると安定度が大きく下がる'],
@@ -2018,11 +3415,13 @@ function resDetail(k,prov){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};co
       (mine?'<div class="ea-row"><button class="ea-b ok" data-rdo="build|'+prov+'|'+d.fac+'">'+FACN[d.fac]+'を'+(d.lv?'強化':'建てる')+'</button></div>':ok==='x'&&!EA.mil.get(prov)?'<div class="ea-row"><button class="ea-b ok" data-rdo="claim|'+prov+'">この州を開拓する</button></div>':'<small style="opacity:.75">いまは '+esc2(keyName(ok))+' の土地です</small>')+'</div>'}
   const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4><i class="ea-resdot" style="background:'+RESC[k]+'"></i>'+RESN[k]+'</h4>'+
     '<div class="ea-grid"><div><small>持っている</small><b>'+have.toFixed(1)+'</b></div><div><small>1日にとれる</small><b>+'+pr.toFixed(1)+'</b></div><div><small>1日に使う</small><b>−'+nd.toFixed(1)+'</b></div></div>'+(nd>pr?'<p style="margin:8px 0 0;font-size:12.5px;color:#ffb3a8">⚠ 使う量のほうが多いです。'+(have>0?'このままだと約'+(have/(nd-pr)<1?Math.max(1,Math.round(have/(nd-pr)*24))+'時間':(have/(nd-pr)).toFixed(1)+'日')+'でなくなります':'いま足りていません')+'</p>':'')+ph+
+    (EA.canFreight?'<div class="ea-row"><button class="ea-b" data-rdo="freight|'+k+'">'+ico('send',16)+'入植先へ送る</button></div>':'')+
     '<div class="ea-sec">何に使う？</div><ul class="ea-resl">'+RESUSE[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'</ul>'+
     '<div class="ea-sec">どうやって手に入れる？</div><ul class="ea-resl">'+RESGET[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'<li>市場で買う</li><li>戦闘に勝ったときの戦利品</li><li>同盟国から贈ってもらう</li></ul>'+
     '<div class="ea-row"><button class="ea-b pri" data-rdo="find|'+k+'">🔎 '+RESN[k]+'がある州をさがす</button></div><div class="ea-row"><button class="ea-b" data-rdo="mkt">市場で買う</button><button class="ea-b" id="eaNo">とじる</button></div></div></div>';
   m.classList.add('on');$('eaNo').onclick=closeModal;
   m.querySelectorAll('[data-rdo]').forEach(b=>b.onclick=async()=>{const [a,x,y]=b.dataset.rdo.split('|');closeModal();
+    if(a==='freight'&&EA.canFreight)return EA.openOrbit?.(3,'freight',EA.mode,x);
     if(a==='find')return resFind(x);if(a==='mkt')return openLand('mkt');
     if(a==='claim'){const r=await rpc('geo_claim',{p_prov:+x});if(r&&r.ok){SFX('open');advSay(P[+x].name+'に開拓団を送りました');refreshAll()}return}
     if(a==='build'){const r=await rpc('geo_build',{p_prov:+x,p_kind:y});if(r&&r.ok){SFX('open');advSay(P[+x].name+'で'+FACN[y]+'の工事を始めました');refreshMe()}}})}
@@ -2089,21 +3488,37 @@ document.addEventListener('click',async e=>{const r=e.target.closest&&e.target.c
     m.classList.add('on');$('eaNo').onclick=closeModal;m.querySelectorAll('[data-amc]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.amc];closeModal();if(!p)return;closePanel();setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,2.8));selectProv(p.id)})}},true);
 
 /* ===== 古代兵器（ワールドボス） ===== */
-let BOSSES=[];const BIM={};function bImg(k){const src=IMG['boss_'+k];if(!src)return null;let im=BIM[k];if(!im){im=new Image();im.src=src;BIM[k]=im}return im.complete&&im.naturalWidth?im:null}
+let BOSSES=[];const BIM={};function bImg(k){const src=IMG['boss_'+k];if(!src)return null;let im=BIM[k];if(!im){im=new Image();im.onload=()=>EA.dirty=true;im.src=src;BIM[k]=im}return im.complete&&im.naturalWidth?im:null}
 const BOSSK={golem:{ic:'🗿',c:'#d8b27f',t:'大地を砕く古代の巨人兵器。守りがとても固い（ダメージが入りにくい）'},dragon:{ic:'🐉',c:'#ff5a3c',t:'炎を吐く機械仕掛けの竜。反撃がはげしい（軍の被害が大きい）'},kraken:{ic:'🦑',c:'#5ab0ff',t:'海から現れた巨大な獣。体力がとても多い'}};
 const bossAt=pid=>(EA.world&&EA.world.boss||[]).find(b=>b.prov===pid);
-function drawRad(g,now){if(!EA.rad||!EA.rad.size)return;const t=now/1000,k=1/V.s;for(const id of EA.rad){const p=P[id];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly);if(x<-80||x>V.w+80||y<-80||y>V.h+80)continue;g.save();g.globalAlpha=.9;g.fillStyle='rgba(20,12,8,.8)';g.beginPath();g.arc(x,y,9*k,0,7);g.fill();g.strokeStyle='rgba(255,200,80,'+(0.35+0.4*Math.sin(t*3))+')';g.lineWidth=2*k;g.beginPath();g.arc(x,y,(14+3*Math.sin(t*3))*k,0,7);g.stroke();g.restore()}}
-function drawBosses(g,now){BOSSES=[];const L=(EA.world&&EA.world.boss)||[];for(const b of L){const p=P[b.prov];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly)-6;if(x<-60||x>V.w+60||y<-60||y>V.h+60)continue;const K=BOSSK[b.kind]||BOSSK.golem;const t=now/1000;
-    const R=24+Math.min(10,b.lv*2);const pulse=1+Math.sin(t*3)*.08;
-    g.save();g.globalAlpha=.35+Math.sin(t*3)*.12;g.fillStyle=K.c;g.beginPath();g.arc(x,y,R*1.7*pulse,0,7);g.fill();g.restore();
-    g.lineWidth=3;g.strokeStyle=K.c;g.setLineDash([6,5]);g.lineDashOffset=-t*20;g.beginPath();g.arc(x,y,R+7,0,7);g.stroke();g.setLineDash([]);
+let radRequest=0,radChecked=0;
+async function refreshRad(){
+  const scope=generation,request=++radRequest;
+  const r=await rpc('geo_rad_list',{},true);
+  if(scope!==generation||request!==radRequest||!Array.isArray(r))return;
+  radChecked=Date.now();
+  const before=EA.rad||new Set(),ids=new Set(r.filter(id=>P[id]));
+  if(before.size===ids.size&&r.every(id=>before.has(id)))return;
+  EA.rad=ids;EA.dirty=true;
+  if(EA.panelKey==='prov:'+EA.sel&&before.has(EA.sel)!==ids.has(EA.sel))selectProv(EA.sel,EA.provTab,true)
+}
+function drawRad(g,s,vis){
+  // 州の輪郭をそのまま使い、拡大した時だけ地表の色を少し変える。
+  if(s<=4||!EA.rad?.size)return;
+  g.fillStyle='rgba(99,74,60,'+Math.min(.16,(s-4)*.08)+')';
+  for(const id of EA.rad){const p=P[id];if(p&&vis(p))g.fill(p.path)}
+}
+function drawBosses(g,now){BOSSES=[];const L=(EA.world&&EA.world.boss)||[];for(const b of L){const p=P[b.prov];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly)-6;if(x<-60||x>V.w+60||y<-60||y>V.h+60)continue;const K=BOSSK[b.kind]||BOSSK.golem;const t=now;
+    const R=24+Math.min(10,b.lv*2);const pulse=1+Math.sin(t*2)*.035;
+    g.save();g.globalAlpha=.18+Math.sin(t*2)*.055;g.fillStyle=K.c;g.beginPath();g.arc(x,y,R*1.7*pulse,0,7);g.fill();g.restore();
+    g.lineWidth=1.8;g.strokeStyle=K.c;g.setLineDash([8,5]);g.lineDashOffset=-t*9;g.beginPath();g.arc(x,y,R+7,0,7);g.stroke();g.setLineDash([]);
     g.fillStyle='rgba(20,6,10,.95)';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.lineWidth=3.5;g.strokeStyle='#ffd23f';g.stroke();
     const bi=bImg(b.kind);if(bi){g.save();g.beginPath();g.arc(x,y,R-1.5,0,7);g.clip();const sz=R*2.3;g.drawImage(bi,x-sz/2,y-sz/2+Math.sin(t*2)*1.5,sz,sz);g.restore();g.lineWidth=3.5;g.strokeStyle='#ffd23f';g.beginPath();g.arc(x,y,R,0,7);g.stroke()}
-    else{g.font=Math.round(R*1.15)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(K.ic,x,y+2+Math.sin(t*2)*1.5)}g.textAlign='center';g.textBaseline='middle';
+    else{g.font='800 13px sans-serif';g.fillStyle='#ffc670';g.textAlign='center';g.textBaseline='middle';g.fillText('ボス',x,y+.5)}g.textAlign='center';g.textBaseline='middle';
     g.font='900 10px sans-serif';const lb='Lv'+b.lv;const w=g.measureText(lb).width+10;g.fillStyle='#ffd23f';rr(g,x-w/2,y-R-12,w,13,6.5);g.fill();g.fillStyle='#3a1a00';g.fillText(lb,x,y-R-5.3);
     const bw=R*2.4,f=Math.max(0,Math.min(1,b.hp/b.hpmax));g.fillStyle='rgba(0,0,0,.65)';rr(g,x-bw/2,y+R+5,bw,7,3.5);g.fill();g.fillStyle=f>.5?'#ff4d4d':f>.2?'#ff9a3c':'#ffd23f';rr(g,x-bw/2+1,y+R+6,(bw-2)*f,5,2.5);g.fill();
     BOSSES.push({x,y,b})}
-  if(L.length)EA.dirty=true}
+}
 async function bossPanel(b0){H(6);const I=await rpc('geo_boss_info',{p_id:b0.id},true)||b0;const b=I.id?I:b0;const K=BOSSK[b.kind]||BOSSK.golem;const p=P[b.prov];const f=Math.max(0,Math.min(1,b.hp/b.hpmax));
   const R=I.rank||[];
   panel('boss:'+b.id,'<div class="ea-ph"><span class="ea-ui" style="font-size:22px">'+K.ic+'</span><h3>'+esc2(b.name)+' <span class="ea-chip gold">Lv'+b.lv+'</span><small>'+esc2(p?p.name:'')+' ・ 去るまで <span data-cd="'+b.expires+'">…</span></small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
@@ -2127,38 +3542,57 @@ function bossWatch(){const L=(EA.world&&EA.world.boss)||[];if(EA.bossSeen==null)
   d.querySelector('.go').onclick=()=>{clearTimeout(tm);close();if(!p)return;closePanel();setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,3));setTimeout(()=>bossPanel(b),700)}}
 /* ---------- 建国 ---------- */
 function startFound(){if(!me){toast('ログインしてね');return}if(alive()){EA.found=null;openLand('home');return}if(!EA.me){toast('読みこみ中です。少し待ってね');return}
-  if(!EA.wpicked&&EA.worlds&&!EA.worlds.has&&(EA.worlds.worlds||[]).length>1){worldPicker(startFound);return}
+  if(!EA.wpicked&&EA.worlds&&(!EA.worlds.has||isPlayerWorld())&&(EA.worlds.worlds||[]).length>1){worldPicker(startFound);return}
   EA.found={step:1};setMode('map');closePanel();missionCard();timersDock();hint(((EA.worlds&&(EA.worlds.worlds||[]).length>1)?wName()+'：':'')+'建国する場所をタップ（ベージュ＝まだ誰も治めていない土地）');
   if(V.s<1.6){const m=merc(137,36);V.cx=m[0];V.cy=m[1];V.s=2.2;clampV()}EA.dirty=true;
   advSay('建国できるのは、まだ誰も治めていない土地（ベージュ）です。赤いドクロの武装勢力やCPUの都市国家の土地はえらべません',null,5200)}
-function foundPick(id){const p=P[id];const k=ownerOf(id);EA.sel=id;EA.dirty=true;H(6);const ml=EA.mil.get(id);const cl=EA.claims.get(id);const ok=k==='x'&&!ml&&!cl;
+function foundPick(id){$('eaAdv')?.remove();const p=P[id];const k=ownerOf(id);EA.sel=id;EA.dirty=true;H(6);const ml=EA.mil.get(id);const cl=EA.claims.get(id);const ok=k==='x'&&!ml&&!cl;
   panel('fp:'+id,'<div class="ea-ph"><span class="ea-dot" style="background:'+(ok?XCOL:keyColor(k))+'"></span><h3>'+esc2(p.name)+'<small>'+esc2(p.cn)+' ・ '+TERN[p.terr]+(p.coast?' ・ 海ぞい':'')+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div><div class="ea-grid"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b>'+fm(p.gdp)+'</b></div><div><small>税収の目安／日</small><b>'+fm(p.gdp*.25*.85)+'</b></div><div><small>面積</small><b>'+p.area.toLocaleString()+'km²</b></div></div>'+resChips(p.res,id)+
     (ok?'<p style="font-size:12px;opacity:.8;margin:6px 0">ここから、となりの土地を開拓したり、武装勢力を倒したりして国を広げていきます。'+(p.coast?'海ぞいなので造船所で海の向こうにも行けます。':'')+'</p><div class="ea-row"><button class="ea-b pri big shine" id="eaHere">'+ico('flag')+'この土地で建国する</button></div>':'<p style="font-size:12.5px;opacity:.85">'+(k.startsWith('u:')?'ここにはもう国があります':k.startsWith('c:')?'ここは'+esc2(keyName(k))+'（CPU）の土地です':ml?'武装勢力がいる土地です':'ほかの国が開拓中です')+'。ベージュの土地をえらんでね。</p>'));
   const b=$('eaHere');if(b)b.onclick=()=>{EA.found={step:2,prov:id};hint(null);foundForm()}}
 function foundForm(){const F=EA.found;const N=F.edit&&EA.me&&EA.me.n;
-  F.name=F.name??(N?N.name:'');F.suf=F.suf??(N?'':'共和国');F.full=F.full??(N?N.full_name:'');F.gov=F.gov||(N?N.gov:'rep');F.title=F.title||(N?N.title:'大統領');F.color=F.color||(N?N.color:NATPAL[Math.floor(Math.random()*NATPAL.length)]);F.flag=F.flag||(N?N.flag:{p:'h3',c:['#e63946','#ffffff','#1d3557'],e:'star',ec:'#ffd23f'});F.motto=F.motto??(N?N.motto||'':'');
+  if(N&&F.flag==null){
+    F.flag=N.flag?JSON.parse(JSON.stringify(N.flag)):null;
+    const suffix=SUFFIX.find(s=>N.name+s===N.full_name);
+    F.custom=suffix==null;F.suf=suffix||'';
+  }
+  const group=(k,label,summary='')=>'<details class="ea-config" data-section="'+k+'"'+(F.sections?.includes(k)?' open':'')+'><summary>'+label+'<small>'+esc2(summary)+'</small></summary>';
+  F.name=F.name??(N?N.name:'');F.suf=F.suf??(N?'':'共和国');F.full=F.full??(N?N.full_name:'');F.gov=F.gov||(N?N.gov:'rep');F.title=F.title||(N?N.title:'大統領');F.color=F.color||(N?N.color:NATPAL[Math.floor(Math.random()*NATPAL.length)]);F.flag=F.flag||{p:'h3',c:['#e63946','#ffffff','#1d3557'],e:'star',ec:'#ffd23f'};F.motto=F.motto??(N?N.motto||'':'');
   const fl=F.flag;const COLS=['#e63946','#ffffff','#1d3557','#ffd23f','#2a9d8f','#000000','#f4a261','#3a86ff','#8338ec','#06d6a0','#ff006e','#8d0801'];
   const full=()=>F.custom?F.full:(F.name||'○○')+(F.suf||'');
   panel('found','<div class="ea-ph"><h3>'+(F.edit?'国の設定':'建国する')+'<small>'+(F.edit?'':'場所：'+esc2(P[F.prov].name))+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
     '<div style="display:flex;gap:12px;align-items:center;margin:4px 0 10px"><canvas id="eaFlagPv" width="150" height="100" style="width:96px;height:64px;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.3)"></canvas><div><b id="eaFullPv" style="font-size:17px">'+esc2(full())+'</b><div style="font-size:12px;opacity:.75">'+esc2(F.title)+' '+esc2(me&&me.name||'')+'</div></div></div>'+
-    '<div class="ea-sec">国名（12文字まで）</div><input class="ea-in" id="eaNm" maxlength="12" value="'+esc2(F.name)+'" placeholder="例：アツマル">'+
-    '<div class="ea-sec">正式名称</div><div class="ea-chips">'+SUFFIX.map(s=>'<button class="ea-chip'+(!F.custom&&F.suf===s?' on':'')+'" data-suf="'+s+'">'+s+'</button>').join('')+'<button class="ea-chip'+(F.custom?' on':'')+'" data-suf="__">自由に入力</button></div>'+(F.custom?'<input class="ea-in" id="eaFull" maxlength="24" value="'+esc2(F.full)+'">':'')+
+    '<label class="ea-sec" for="eaNm">国名（12文字まで）</label><input autocomplete="off" class="ea-in" id="eaNm"  maxlength="12" value="'+esc2(F.name)+'" placeholder="例：アツマル">'+
+    group('name',F.edit?'正式名称と元首':'国のしくみ',F.edit?F.title:GOV[F.gov][0])+
+    '<div class="ea-sec">正式名称</div><div class="ea-chips">'+SUFFIX.map(s=>'<button class="ea-chip'+(!F.custom&&F.suf===s?' on':'')+'" data-suf="'+s+'">'+s+'</button>').join('')+'<button class="ea-chip'+(F.custom?' on':'')+'" data-suf="__">自由に入力</button></div>'+(F.custom?'<input class="ea-in" id="eaFull" aria-label="正式名称" maxlength="24" value="'+esc2(F.full)+'">':'')+
     (F.edit?'':'<div class="ea-sec">政治体制</div><div class="ea-sel">'+Object.keys(GOV).map(g=>'<button data-gv="'+g+'" class="'+(F.gov===g?'on':'')+'"><b>'+GOV[g][0]+'</b><small>'+GOV[g][1]+'</small></button>').join('')+'</div>')+
     '<div class="ea-sec">元首の呼び名</div><div class="ea-chips">'+TITLES.map(t=>'<button class="ea-chip'+(F.title===t?' on':'')+'" data-ti="'+t+'">'+t+'</button>').join('')+'</div>'+
+    '</details>'+group('flag','国旗と領土の色')+
     '<div class="ea-sec">地図での国の色</div><div class="ea-sw">'+NATPAL.map(c=>'<button data-col="'+c+'" class="'+(F.color===c?'on':'')+'" style="background:'+c+'"></button>').join('')+'</div>'+
     '<div class="ea-sec">国旗：もよう</div><div class="ea-chips">'+[['h3','横3色'],['v3','縦3色'],['h2','横2色'],['cross','十字'],['diag','ななめ'],['tri','三角'],['border','わく']].map(([k,n])=>'<button class="ea-chip'+(fl.p===k?' on':'')+'" data-fp="'+k+'">'+n+'</button>').join('')+'</div>'+
     [0,1,2].map(i=>'<div class="ea-sec">国旗：色'+(i+1)+'</div><div class="ea-sw">'+COLS.map(c=>'<button data-fc="'+i+'|'+c+'" class="'+(fl.c[i]===c?'on':'')+'" style="background:'+c+'"></button>').join('')+'</div>').join('')+
     '<div class="ea-sec">国旗：しるし</div><div class="ea-chips">'+[['none','なし'],['star','星'],['circle','円'],['moon','月'],['sun','太陽'],['dia','ひし形']].map(([k,n])=>'<button class="ea-chip'+(fl.e===k?' on':'')+'" data-fe="'+k+'">'+n+'</button>').join('')+'</div>'+
-    '<div class="ea-sec">国のモットー（なくてもOK）</div><div style="display:flex;gap:8px;align-items:center"><input class="ea-in" id="eaMotto" maxlength="40" style="flex:1;min-width:0" value="'+esc2(F.motto)+'" placeholder="例：みんなで集まれば強くなる"><button class="ea-chip" id="eaMottoRnd" type="button" style="flex:none">おまかせ</button></div>'+
+    '</details>'+group('motto','国のモットー','任意')+
+    '<label for="eaMotto" class="ea-sec">国のモットー（なくてもOK）</label><div style="display:flex;gap:8px;align-items:center"><input class="ea-in" id="eaMotto" maxlength="40" style="flex:1;min-width:0" value="'+esc2(F.motto)+'" placeholder="例：みんなで集まれば強くなる"><button class="ea-chip" id="eaMottoRnd" type="button" style="flex:none">おまかせ</button></div></details>'+
     '<div class="ea-row" style="margin-top:14px"><button class="ea-b pri big shine" id="eaDoFound">'+(F.edit?'保存する':'建国する！')+'</button></div>',true);
   const pv=$('eaFlagPv').getContext('2d');pv.clearRect(0,0,150,100);flagDraw(pv,fl,150,100);
-  const pnl=$('eaPanel');const re=()=>foundForm();
+  const pnl=$('eaPanel');
+  const re=()=>{
+    F.sections=[...pnl.querySelectorAll('details[open]')].map(el=>el.dataset.section);
+    const y=pnl.scrollTop;foundForm();pnl.scrollTop=y;
+  };
+  const shades={'#e63946':'赤','#ffffff':'白','#1d3557':'紺','#ffd23f':'黄','#2a9d8f':'青緑','#000000':'黒','#f4a261':'橙','#3a86ff':'青','#8338ec':'紫','#06d6a0':'緑','#ff006e':'ピンク','#8d0801':'深紅','#ff5a4e':'朱色','#ff9f1c':'オレンジ','#3ddc97':'緑','#2ec4ff':'水色','#4361ee':'青','#9b5de5':'紫','#f15bb5':'ピンク','#00bbf9':'空色'};
+  pnl.querySelectorAll('[data-col],[data-fc]').forEach(b=>{
+    const [i,col]=b.dataset.fc?.split('|')||['',b.dataset.col];
+    b.setAttribute('aria-label',(i===''?'領土の色':'国旗の色'+(+i+1))+' '+(shades[col]||col));
+    b.setAttribute('aria-pressed',String(b.classList.contains('on')))
+  });
   $('eaNm').oninput=e=>{F.name=e.target.value;$('eaFullPv').textContent=full()};if($('eaFull'))$('eaFull').oninput=e=>{F.full=e.target.value;$('eaFullPv').textContent=full()};$('eaMotto').oninput=e=>F.motto=e.target.value;const _mr=$('eaMottoRnd');if(_mr)_mr.onclick=()=>{const L='知恵こそ国の礎,守りに明日の光あり,信頼が国を強くする,一歩先に勝機あり,繁栄は協力から,備えが未来を守る,焦らず機を見極めよ,平和こそ最大の宝,民の声は国の力,小さな策が大局を変える,同盟は未来への橋,築く力は守る力,強さとは選べること,豊かさは工夫から,地図の先に夢を描け,一手に未来を託せ,堅実な歩みが国を育てる,技術は明日を開く鍵,国境を越えて知恵を結べ,資源を生かし道を開け,誇りは行動で示せ,勝利より信義を重んじよ,変化を読み好機をつかめ,勇気と知恵で進め,民と共に栄えよ,計画は繁栄の始まり,逆境こそ工夫の時,一国の力は結束に宿る,未来は今日の一手から,静かな決断が道を拓く'.split(',');let v;do{v=L[Math.random()*L.length|0]}while(v===F.motto&&L.length>1);F.motto=v;const mi=$('eaMotto');mi.value=v;mi.classList.remove('ea-mpop');void mi.offsetWidth;mi.classList.add('ea-mpop')};
-  pnl.querySelectorAll('[data-suf]').forEach(b=>b.onclick=()=>{if(b.dataset.suf==='__'){F.custom=true;F.full=full()}else{F.custom=false;F.suf=b.dataset.suf}re()});
+  pnl.querySelectorAll('[data-suf]').forEach(b=>b.onclick=()=>{if(b.dataset.suf==='__'){F.full=full();F.custom=true}else{F.custom=false;F.suf=b.dataset.suf}re()});
   pnl.querySelectorAll('[data-gv]').forEach(b=>b.onclick=()=>{F.gov=b.dataset.gv;re()});pnl.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{F.title=b.dataset.ti;re()});
   pnl.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{F.color=b.dataset.col;re()});pnl.querySelectorAll('[data-fp]').forEach(b=>b.onclick=()=>{fl.p=b.dataset.fp;re()});
   pnl.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{const [i,c]=b.dataset.fc.split('|');fl.c[+i]=c;re()});pnl.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{fl.e=b.dataset.fe;re()});
-  $('eaDoFound').onclick=async()=>{const nm=(F.name||'').trim();if(!nm){toast('国名を入れてね');return}const fu=full().trim();_dis('eaDoFound',true);
+  $('eaDoFound').onclick=async()=>{const nm=(F.name||'').trim();if(!nm){$('eaNm').focus();toast('国名を入れてね');return}const fu=full().trim();if(!fu){const field=$('eaFull');if(field){field.closest('details').open=true;field.focus()}toast('正式名称を入れてね');return}_dis('eaDoFound',true);
     if(F.edit){const r=await rpc('geo_set',{p:{name:nm,full:fu,flag:fl,color:F.color,title:F.title,motto:F.motto}});_dis('eaDoFound',false);if(r&&r.ok){advSay('保存しました');EA.found=null;await refreshAll();openLand('home')}return}
     const r=await rpc('geo_found',{p_prov:F.prov,p_name:nm,p_full:fu,p_flag:fl,p_color:F.color,p_gov:F.gov,p_title:F.title});
     if(r&&r.ok){if(F.motto)await rpc('geo_set',{p:{motto:F.motto}},true);const id=F.prov;EA.found=null;closePanel();await refreshAll();foundFx(fu,id)}else _dis('eaDoFound',false)}}
@@ -2168,24 +3602,64 @@ function foundFx(name,id){const p=P[id];setMode('map');flyTo(p.lon,p.lat,4);try{
 /* ---------- 入る・出る・毎フレーム ---------- */
 let pollT=0,uiT=0,lastDraw=0,lastPoll=0,lastMe=0;
 function busyWorld(){const w=EA.world;if(!w)return false;const mk=myKey();let c=false;EA.claims.forEach(x=>{if(x[1]===mk)c=true});if(c)return true;if(w.battles.some(b=>b.att===mk||b.def===mk||isAlly(mk,b.att)))return true;return w.armies.some(a=>a.status==='move'&&(a.k===mk||(w.battles.length&&false)))}
-function animWorld(){const w=EA.world;if(!w)return false;return w.battles.length>0||EA.claims.size>0||w.armies.some(a=>a.status==='move')}
+function mapFrameDelay(){
+  if(EA.fx.length)return 42;
+  if(!atlasMotion.matches){
+    if(EA.plan||EA.target!=null||EA.pickPre?.length)return 55;
+    if(BOSSES.length||armyCache?.view?.wars.length||EA.claims.size)return V.s<1.9?145:80
+  }
+  if(armyCache?.moving||EA.claims.size)return atlasMotion.matches?750:V.s<1.9?230:92;
+  return Infinity
+}
 function soonTimer(){return (EA.timers||[]).some(t=>secLeft(t.d)<90)}
 window.earthEnter=async function(){build();EA.on=true;$('eaUI').classList.add('on');document.body.classList.add('in-earth');glInit();setMode(EA.mode||'globe');
   if(!EA.loaded){loadUI('地図を読みこんでいます…',.1);try{await loadWorld()}catch(e){loadUI('地図の読みこみに失敗しました',-1);return}loadUI(null)}
-  if(!EA.landPath){EA.landPath=new Path2D();P.forEach(p=>EA.landPath.addPath(p.path))}
-  if(me)await loadWid();
-  if(me){const ok=await seedIfNeeded();if(!ok)return}
-  await refreshAll();EA.dirty=true;
+  if(!frontier)try{
+    const {createFrontier}=await import('./earth-frontier.js?v=7');
+    frontier=createFrontier({EA,$,ico,esc:esc2,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openLand,openArmy,openWorld,startFound,switchWorld,wName,isPlayerWorld,navOn,setMode,earthInvite,flagBitmap,resBar,refreshAll,selectProv,pName,fm,rpc,myArm,myLands,findPath,sendArmyList});
+  }catch(e){console.warn('地球戦争の拡張画面を読み込めませんでした')}
+  if(!me&&EA.account){clearWorld(1);EA.account=null;EA.worlds=null}
+  if(me)try{await loadWid()}catch(e){
+    loadUI(null);panel('world-load','<div class="ea-ph"><h3>サーバーに接続できません</h3></div><p>電波の良いところで試してね。</p><div class="ea-row"><button class="ea-b pri big" id="axRetry">再接続</button><button class="ea-b big" id="axOfficial">公式に戻る</button></div>',true);
+    $('axRetry').onclick=()=>{closePanel();window.earthEnter()};$('axOfficial').onclick=()=>{try{localStorage.removeItem(lastServerKey())}catch(e){}$('axRetry').click()};return
+  }
+  if(me&&!isPlayerWorld()){const ok=await seedIfNeeded();if(!ok)return}
+  await refreshAll();EA.dirty=true;if(me&&!alive())frontier?.badge();
   if(alive()){const c=P[EA.me.n.capital];if(c){GL.tlon=c.lon;GL.tlat=c.lat;const m=merc(c.lon,c.lat);V.cx=m[0];V.cy=m[1];V.s=2.6;clampV()}setTimeout(()=>{if(!EA.on)return;let x=false;try{x=!!localStorage.getItem('ea_explain')}catch(e){}if(!x)explain();else setTimeout(()=>{if(EA.on&&!$('eaModal').classList.contains('on'))newMinesNote()},900)},700)}
   else if(me){setTimeout(()=>{if(!EA.on||alive())return;explain()},600)}
-  clearInterval(pollT);pollT=setInterval(()=>{if(!EA.on||document.hidden)return;const now=Date.now();const fast=busyWorld()||soonTimer();if(now-lastPoll>(fast?5000:15000)){lastPoll=now;refreshWorld()}if(now-lastMe>(fast?12000:30000)){lastMe=now;refreshMe()}},1000);
-  clearInterval(uiT);uiT=setInterval(()=>{if(EA.on&&!document.hidden)tickUI()},500)};
-window.earthExit=function(){EA.on=false;clearInterval(pollT);clearInterval(uiT);const u=$('eaUI');if(u)u.classList.remove('on');document.body.classList.remove('in-earth');cancelMove();closeModal()};
-window.earthStep=function(dt){if(!GL.scene)return;
-  if(EA.mode==='globe'){GL.lon+=(GL.tlon-GL.lon)*Math.min(1,dt*6);GL.lat+=(GL.tlat-GL.lat)*Math.min(1,dt*6);GL.dist+=(GL.tdist-GL.dist)*Math.min(1,dt*6);
-    if(!EA.found&&!$('eaPanel').classList.contains('on')&&!$('eaModal').classList.contains('on'))GL.tlon+=dt*1.2;
-    const v=ll2v(GL.lon,GL.lat).multiplyScalar(GL.dist);GL.cam.position.copy(v);GL.cam.up.set(0,1,0);GL.cam.lookAt(0,0,0);GL.cam.aspect=innerWidth/innerHeight;GL.cam.updateProjectionMatrix();
-    GL.mat.uniforms.uSun.value.copy(sunDir());drawOverlay();renderer.render(GL.scene,GL.cam)}
-  else{const now=performance.now();const anim=animWorld()||EA.fx.length||EA.plan||EA.target!=null;if(EA.dirty||(anim&&now-lastDraw>60)){EA.dirty=false;lastDraw=now;drawMap()}}};
+  lastPoll=lastMe=Date.now();clearInterval(pollT);pollT=setInterval(()=>{if(!EA.on||document.hidden||$('eaUI').inert)return;const now=Date.now();if(now-lastPoll<5000&&now-lastMe<12000)return;const fast=busyWorld()||soonTimer();if(now-lastPoll>(fast?5000:15000)){lastPoll=now;refreshWorld()}if(now-lastMe>(fast?12000:30000)){lastMe=now;refreshMe()}},1000);
+  clearInterval(uiT);uiT=setInterval(()=>{if(EA.on&&!document.hidden&&!$('eaUI').inert)tickUI()},500)};
+window.earthExit=function(){stopMapMotion();stopGlobeMotion();atlasWide=atlasTravel=null;EA.on=false;cancelAnimationFrame(moneyAnim);frontier?.reset();if(EA.panelKey?.startsWith('ax-')||EA.panelKey?.startsWith('siege:')||EA.panelKey==='army:branches')closePanel();clearInterval(pollT);clearInterval(uiT);const u=$('eaUI');if(u)u.classList.remove('on');document.body.classList.remove('in-earth');cancelMove();closeModal()};
+window.earthStep=function(dt){if(!GL.scene||document.hidden||EA.panelKey==='ax-orbit')return;
+  // スマホでマップ全体がパネルの下に隠れている間、同じ地球儀を描画し続けない。
+  if((EA.panelKey?.startsWith('ax-')||EA.panelKey==='summit'||EA.panelKey?.startsWith('chat:'))&&innerWidth<=640&&
+    (EA.mode==='map'||(GL.cw===innerWidth&&GL.ch===innerHeight)))return;
+  if(EA.mode==='globe'){
+    const frame=performance.now(),elapsed=frame-(GL.lastFrame||0),reduced=atlasMotion.matches;
+    if(!GL.pressed&&!reduced&&(Math.abs(GL.vlon)>.15||Math.abs(GL.vlat)>.15)){
+      const fade=Math.exp(-10.5*dt),reach=(1-fade)/10.5;
+      GL.tlon+=GL.vlon*reach;GL.tlat=Math.max(-70,Math.min(80,GL.tlat+GL.vlat*reach));
+      GL.vlon*=fade;GL.vlat*=fade;GL.repaint=true;
+    }
+    const direct=GL.pressed||reduced||frame<(GL.movingTo||0)&&GL.tdist===GL.dist;
+    const factor=direct?1:1-Math.exp(-dt*15);
+    GL.lon+=(GL.tlon-GL.lon)*factor;GL.lat+=(GL.tlat-GL.lat)*factor;GL.dist+=(GL.tdist-GL.dist)*factor;
+    if(!GL.pressed&&!reduced&&frame>=(GL.holdTo||0)&&!EA.found&&!$('eaPanel').classList.contains('on')&&!$('eaModal').classList.contains('on'))GL.tlon+=dt*1.2;
+    const rate=Math.abs(GL.tlon-GL.lon)+Math.abs(GL.tlat-GL.lat)+Math.abs(GL.tdist-GL.dist)*90;
+    const fast=frame<(GL.movingTo||0)||rate>1||Math.abs(GL.vlon)>8||Math.abs(GL.vlat)>8;
+    if(GL.mat.uniforms.uFast&&GL.mat.uniforms.uFast.value!==fast){
+      GL.mat.uniforms.uFast.value=fast;GL.repaint=true;
+    }
+    // 視点操作中は入力に追従。自転中は約30fps、静止中は時刻と画像の差分だけを描画。
+    if(!ovDirty&&!GL.repaint&&GL.cw===innerWidth&&GL.ch===innerHeight&&elapsed<(rate>.32?0:rate>.001?31:1000))return;
+    GL.lastFrame=frame;GL.repaint=false;
+    const v=ll2v(GL.lon,GL.lat).multiplyScalar(GL.dist);GL.cam.position.copy(v);GL.cam.up.set(0,1,0);GL.cam.lookAt(0,0,0);const cw=Math.max(1,innerWidth),ch=Math.max(1,innerHeight);
+    // 初期距離4では縦画面の幅の約92%に収め、下のチャットから少し離す。タップ判定も同じカメラ。
+    const lift=Math.round(Math.min(ch*.058,Math.max(0,(ch-.92*cw)/2-150))*Math.min(1,Math.max(0,GL.dist-3)));
+    if(GL.cw!==cw||GL.ch!==ch||GL.lift!==lift){
+      GL.cw=cw;GL.ch=ch;GL.lift=lift;GL.cam.fov=Math.max(38,2*Math.atan(.281*ch/cw)/D2R);
+      GL.cam.setViewOffset(cw,ch,0,lift,cw,ch)}
+    if(!GL.sunAt||frame-GL.sunAt>30000){GL.mat.uniforms.uSun.value.copy(sunDir());GL.sunAt=frame}drawOverlay();renderer.render(GL.scene,GL.cam)}
+  else{stepMapMotion(dt);const now=performance.now();if(EA.dirty||(EA.mapFinish&&now>=EA.mapFinish)||now-lastDraw>=mapFrameDelay()){EA.dirty=false;lastDraw=now;drawMap()}}};
 EA._t={celebrate,popNote,skinShop,vInfo:()=>({V:{cx:V.cx,cy:V.cy,s:V.s,w:V.w,h:V.h},L:myLands().map(l=>[l.id,P[l.id].name,Math.round(wrapX(P[l.id].lx)),Math.round(sy(P[l.id].ly)),P[l.id].bb])}),toggleHome,cpuDip,orgArmy,resPick,explain,setMode,selectProv,foundPick,openLand,openArmy,openDip,openWorld,selectArmy,planMove,flyTo,startFound,showEvent,runCmd,guide,intro,openCmd,facDetail,trainDlg,sendArmyList,scout,missionDetail,refreshAll};
 })();

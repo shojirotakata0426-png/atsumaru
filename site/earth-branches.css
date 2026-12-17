@@ -1,0 +1,136 @@
+/* 軍事の入口と支部。軍の一覧や地図の他の表示は変更しない。 */
+#eaPanel .br-entry {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  text-align: left;
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  border: 1px solid #74dfc74a;
+  border-radius: 13px;
+  color: var(--ea-mint);
+  background: #10313a;
+  font: inherit;
+  box-shadow: var(--ea-depth);
+}
+#eaPanel .br-entry:active { background: #17434b }
+#eaPanel .br-entry svg:last-child { transform: rotate(180deg) }
+#eaPanel .br-entry > span { flex: 1; min-width: 0 }
+#eaPanel .br-entry b { display: block; font-size: 15px; line-height: 1.45 }
+#eaPanel .br-entry small, #eaBranches small { display: block; color: var(--ea-sub); font-size: 12px; line-height: 1.5; font-weight: 500 }
+#eaPanel #brBack { min-width: 42px; min-height: 42px; padding: 0; background: #071724b8; border-color: #dae7f247 }
+#eaBranches {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ea-fg);
+}
+#eaBranches *, #eaPanel .br-entry { box-sizing: border-box }
+#eaBranches p { margin: 5px 0 12px; font-size: 13px; color: var(--ea-sub); line-height: 1.65 }
+#eaBranches [hidden] { display: none !important }
+#eaBranches[aria-busy="true"] { cursor: progress }
+#eaBranches[aria-busy="true"] button { pointer-events: none; filter: saturate(.3); opacity: .7 }
+#brNotice:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--ea-gold);
+  background: #f4c4760c;
+  color: var(--ea-gold);
+  font-size: 13px;
+}
+#eaBranches :is(.br-bar,.br-tools,.br-row,.br-where,.br-arm,.br-control) { display: flex; align-items: center; gap: 8px }
+#eaBranches .br-bar { margin-block: 8px; font-size: 13px; gap: 6px; justify-content: space-between }
+#eaBranches .br-bar > b { flex: 1; min-width: 0; font-size: 14px }
+#eaBranches .br-bar > span:last-child { color: var(--ea-sub); font-size: 12px }
+#eaBranches .br-bar .ea-b.sm { padding-inline: 9px; min-height: 39px; font-size: 12.5px }
+#eaBranches .br-full { width: 100% }
+#eaBranches :is(.br-company,.br-explain) {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--ea-line);
+  border-radius: 15px;
+  background: var(--ea-surface);
+  box-shadow: var(--ea-depth);
+}
+#eaBranches .br-row { justify-content: space-between }
+#eaBranches .br-row b { font-size: 17px; letter-spacing: .02em }
+#eaBranches em { flex: none; max-width: 42%; font-style: normal; font-size: 12px; color: var(--ea-sub) }
+#eaBranches .br-row em { color: var(--ea-gold); font-weight: 600 }
+#eaBranches .br-where { color: var(--ea-sub); font-size: 12.5px; margin: 4px 0 10px; gap: 5px }
+#eaBranches .br-where svg { color: var(--ea-mint) }
+#eaBranches progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border: 0;
+  background: #31505c;
+  color: var(--ea-mint);
+  accent-color: var(--ea-mint);
+  appearance: none;
+  border-radius: 6px;
+}
+#eaBranches progress::-webkit-progress-bar { background: #31505c }
+#eaBranches progress::-webkit-progress-value { background: var(--ea-mint); border-radius: 6px }
+#eaBranches progress::-moz-progress-bar { background: var(--ea-mint); border-radius: 6px }
+#eaBranches .br-tools { margin-top: 13px; gap: 6px }
+#eaBranches .br-tools .ea-b { min-width: 0; flex: 1; min-height: 43px; padding-inline: 3px; font-size: 13px }
+#eaBranches .br-feed { margin: 9px 0 0; color: var(--ea-mint) }
+#eaBranches .br-control { margin: 14px 0 0; justify-content: space-between; padding-block: 8px }
+#eaBranches .br-control small { margin-top: 3px }
+#eaBranches .br-control b { color: var(--ea-mint) }
+#eaBranches #brForm { margin: 0; padding: 0; min-width: 0; border: 0 }
+#eaBranches .br-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+#brForm > label, #brForm .br-grid label { display: block; min-width: 0; color: var(--ea-sub); font-size: 12.5px; margin: 0 0 10px }
+#eaBranches #brForm :is(input:not([type=checkbox]), select) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 10px;
+  margin: 5px 0 0;
+  border: 1px solid #45616c;
+  border-radius: 11px;
+  background: #0e2432;
+  color: var(--ea-fg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+#eaBranches #brForm input::placeholder { color: var(--ea-sub); opacity: .88 }
+#eaBranches #brForm :is(#brHint,#brCapacity) { margin-top: -3px; font-size: 12px }
+#eaBranches #brRows { margin: 8px 0; border-top: 1px solid var(--ea-rule) }
+#eaBranches .br-arm {
+  min-height: 55px;
+  padding: 8px 7px;
+  gap: 11px;
+  border-bottom: 1px solid var(--ea-rule);
+  cursor: pointer;
+}
+#eaBranches .br-arm > span { min-width: 0; flex: 1 }
+#eaBranches .br-arm > span b { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+#eaBranches .br-arm:has(input:checked) { background: #74dfc711 }
+#eaBranches .br-arm input { margin: 0; flex: none; width: 20px; height: 20px; accent-color: var(--ea-mint) }
+#eaBranches .br-save {
+  position: sticky;
+  bottom: -16px;
+  padding: 10px 0 12px;
+  background: var(--ea-deep);
+  border-top: 1px solid var(--ea-line);
+  z-index: 1;
+}
+#eaBranches .ea-b.br-drop { width: 100%; margin-bottom: 12px; color: var(--ea-red); background: none; border-color: #ff99894e }
+#eaBranches .br-explain { margin: 12px 0 }
+#eaBranches .br-explain p { margin: 5px 0 0 }
+@media (max-width: 350px) {
+  #eaBranches .br-company { padding: 11px }
+  #eaBranches .br-grid { gap: 7px }
+  #eaBranches .br-tools .ea-b { font-size: 12.5px }
+  #eaBranches .br-bar .ea-b.sm { padding-inline: 7px }
+}
