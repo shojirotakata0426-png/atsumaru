@@ -438,7 +438,7 @@ body.playing .app{display:none}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="./asobi.js" defer></script>
+<script src="./asobi.js?v=play2" defer></script>
 <script>
 /*CORE*/
 var CORE=(function(){
@@ -1066,7 +1066,7 @@ function applyCfgUI(){
   var c=CFG.cpu;$("tSp").value=c[0];$("tRd").value=c[1];$("tAt").value=c[2];$("oSp").textContent=c[0];$("oRd").textContent=c[1];$("oAt").textContent=c[2];
   $("tuneSum").textContent=(CFG.lv>=0?LVN[CFG.lv]:"カスタム")+"（"+c.join("・")+"）";
   $("asobiHint").hidden=TEST;
-  $("asobiHint").innerHTML=CFG.lv<0?"カスタムは、あそびばポイントの対象外です。":"<b>"+LN(CFG)+"CPUに勝つと、あそびばで"+[5,10,25,50][CFG.lv]+"pt</b><br>今日の最高をこえた分をプラス！";
+  $("asobiHint").innerHTML=CFG.lv<0?"カスタムは、あそびばポイントの対象外です。":"<b>"+LN(CFG)+"CPUに勝つと、あそびばで"+[5,10,25,50][CFG.lv]+"pt</b><br>今日の最高との差を加算。負けてもプレイ分が入るよ！";
   $("cpuOpt").hidden=CFG.mode!=="cpu";$("pOpt").hidden=CFG.mode!=="2p";$("onOpt").hidden=CFG.mode!=="online";
   $("mochiSw").checked=CFG.mochi;$("catSw").checked=CFG.cat;
   $("start").hidden=$("startNote").hidden=CFG.mode==="online";
@@ -1179,11 +1179,11 @@ function handleEvents(){
   }
   ev.length=0;
 }
-function setPause(on){if(!running)return;if(INFO&&INFO.online){$("pause").hidden=!on;$("restart").hidden=true;$("resume").textContent="つづける";if(on)$("pScore").textContent="オンライン対戦中は止まりません";return;}$("restart").hidden=false;paused=on;$("pause").hidden=!on;if(on){$("pScore").textContent=(INFO.cpu?"あなた ":INFO.n0+" ")+M.score[0]+" - "+M.score[1]+(INFO.cpu?" CPU":" "+INFO.n1);}else{last=performance.now();acc=0;}}
+function setPause(on){if(!running)return;if(INFO&&INFO.online){$("pause").hidden=!on;$("restart").hidden=true;$("resume").textContent="つづける";if(on)$("pScore").textContent="オンライン対戦中は止まりません";return;}$("restart").hidden=false;paused=on;if(M.asobiGoals)window.Asobi?.pause?.(on);$("pause").hidden=!on;if(on){$("pScore").textContent=(INFO.cpu?"あなた ":INFO.n0+" ")+M.score[0]+" - "+M.score[1]+(INFO.cpu?" CPU":" "+INFO.n1);}else{last=performance.now();acc=0;}}
 $("pauseBtn").addEventListener("click",function(){setPause(true);});
 $("resume").addEventListener("click",function(){audio();setPause(false);});
 $("restart").addEventListener("click",function(){startMatch();});
-$("quit").addEventListener("click",function(){var o=INFO&&INFO.online;stopGame();if(o)NET.leave();show("top");});
+$("quit").addEventListener("click",function(){var o=INFO&&INFO.online;window.Asobi?.cancel?.();stopGame();if(o)NET.leave();show("top");});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&running&&!paused&&!(INFO&&INFO.online))setPause(true);});
 document.addEventListener("keydown",function(e){if(!running)return;if(e.key==="Escape"||e.key===" "||e.key==="p"){e.preventDefault();setPause(!paused);}});
 window.addEventListener("resize",function(){if(running&&R)R.resize();if(DR&&$("top").classList.contains("on")){DR.resize();if(RM&&DM)DR.render(DM,0,null);}});
@@ -1192,7 +1192,7 @@ window.addEventListener("resize",function(){if(running&&R)R.resize();if(DR&&$("t
 var cv=$("cv");
 function ptr(e){var b=cv.getBoundingClientRect();return R.toLogical(e.clientX-b.left,e.clientY-b.top);}
 function sideFor(L){if(INFO&&INFO.online)return INFO.side;return (!M||M.mode==="cpu")?0:(L.y>TH/2?0:1);}
-function setT(side,L){if(!M)return;if(INFO&&INFO.online&&INFO.side===1){NET.input(L);return;}var m=M.m[side];m.tx=L.x;m.ty=L.y;}
+function setT(side,L){if(!M)return;if(side===0&&M.asobiGoals)M.asobiMoved=true;if(INFO&&INFO.online&&INFO.side===1){NET.input(L);return;}var m=M.m[side];m.tx=L.x;m.ty=L.y;}
 cv.addEventListener("pointerdown",function(e){
   if(!running||paused)return;e.preventDefault();audio();
   var L=ptr(e),s=sideFor(L);ptrSide[e.pointerId]=s;owner[s]=e.pointerId;try{cv.setPointerCapture(e.pointerId);}catch(er){}setT(s,L);
@@ -1434,10 +1434,10 @@ function finish(){
   stopGame();
   hsAdd(rec);bestAdd(rec);
   openResult(rec,true);
-  if(M.asobiGoals&&M.winner===0&&rec.a===rec.pts&&rec.b<rec.a){
+  if(M.asobiGoals&&(M.winner===0||M.winner===1)){
     var entry=document.createElement("div");
     $("asobiPoints").appendChild(entry);
-    window.Asobi?.finish({a:rec.a,b:rec.b,flow:rec.flow,dur:rec.dur,hits:rec.hits,goals:M.asobiGoals},entry);
+    window.Asobi?.finish({a:rec.a,b:rec.b,flow:rec.flow,dur:rec.dur,hits:rec.hits,goals:M.asobiGoals,moved:!!M.asobiMoved},entry);
   }
 }
 var RES=null,RESMINE=true;

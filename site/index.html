@@ -2861,7 +2861,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 (function(){var E=window.__amErrs=[];function add(m,s,l){try{E.push({m:String(m||'').slice(0,200),s:String(s||'').split('/').pop().slice(0,60),l:l||0,t:Date.now()});if(E.length>8)E.shift()}catch(e){}}
 addEventListener('error',function(e){if(e&&e.target&&e.target!==window&&e.target.src){add('load fail',e.target.src,0);return}add(e&&e.message,e&&e.filename,e&&e.lineno)},true);
 addEventListener('unhandledrejection',function(e){var r=e&&e.reason;add('promise: '+(r&&r.message||r),'',0)})})();</script>
-<script src="/asobi.js" defer></script>
+<script src="/asobi.js?v=play2" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -9089,7 +9089,7 @@ function arcOpen(id,mode){const d=ARC[id];const key=mode==='daily'?'fitd'+jstDay
     if(AR.run&&!AR.over)d.step(AR.S,dt);d.draw(c,AR.S,W,H,AR.run);
     const se=$('arScore');if(se&&AR.run)se.textContent=AR.S.score|0;
     requestAnimationFrame(f)})(last)}
-function arcClose(){if(AR)AR.dead=true;AR=null;SB().style.padding='';onkeydown=null}
+function arcClose(){if(AR?.id==='stack')window.Asobi?.cancel?.();if(AR)AR.dead=true;AR=null;SB().style.padding='';onkeydown=null}
 function arcStart(){const cv=$('arCv');$('arOv').classList.add('hide');AR.run=true;AR.over=false;AR.S={W:cv.clientWidth,H:cv.clientHeight,score:0,t:0};AR.d.init(AR.S);sfx.open();
   if(AR.id==='stack')try{window.Asobi?.start('stack',{})}catch(e){}
 }
@@ -9105,7 +9105,7 @@ async function arcOver(){if(!AR||AR.over)return;AR.over=true;instNudgeGame();con
   if(id==='stack'){
     const entry=document.createElement('div');entry.className='stack-points';
     ov.querySelector('.jp-btns').before(entry);
-    if(score<10)entry.textContent='あと'+(10-score)+'段で、あそびばポイントの対象！';
+    if(score===0){window.Asobi?.cancel?.();entry.textContent='1段以上積んでプレイボーナスをもらおう！'}
     else try{
       window.Asobi?.finish({score,blocks:AR.S.blocks.length-1,bonus:AR.S.bonus,duration:AR.S.t},entry)
     }catch(e){entry.textContent='あそびばにつながりませんでした'}
@@ -9117,7 +9117,7 @@ function arcStars(c,W,H,t,off){c.fillStyle='#fff';ARSTARS.forEach(s=>{c.globalAl
 
 /* ---- ツミアゲ！ ---- */
 ARC.stack={name:'ツミアゲ！',sub:'縦と横からくるブロックを積むタワー',icon:'🧱',col:'rgba(255,170,110,.15)',kick:'TSUMIAGE!',unit:'段',hint:'タップでブロックを止めよう',
-  rules:['ブロックが <b>横から・奥から</b> 交互にすべってくる。<b>タップで止める</b>','はみ出た部分は切れて落ちる。<b>ぴったり</b>なら大きさそのまま、3連続で<b>少し広がる</b>','<b>金のブロック</b>をぴったり止めると +5段ボーナス','10段ごとに<b>スピードが変わる</b>。50段からは<b>フェイント</b>（とちゅうで速さが変わる）も','<b>あそびばポイント</b>は10段ごとに1pt。結果画面で受け取ろう。今日のベストを更新すると差の分がもらえるよ（1日50ptまで）'],
+  rules:['ブロックが <b>横から・奥から</b> 交互にすべってくる。<b>タップで止める</b>','はみ出た部分は切れて落ちる。<b>ぴったり</b>なら大きさそのまま、3連続で<b>少し広がる</b>','<b>金のブロック</b>をぴったり止めると +5段ボーナス','10段ごとに<b>スピードが変わる</b>。50段からは<b>フェイント</b>（とちゅうで速さが変わる）も','<b>あそびばポイント</b>は10段ごとに1pt。今日のベストを更新した分が入るよ（最大50pt）。1段から回数と時間も記録！'],
   bh:16,
   init(S){S.blocks=[{x:-70,z:-70,w:140,d:140}];S.speed=150;S.cam=0;S.camT=0;S.chips=[];S.combo=0;S.flash=0;S.hue=Math.random()*360;S.bonus=0;S.popT=0;S.pops=[];this.next(S)},
   next(S){const top=S.blocks[S.blocks.length-1],n=S.blocks.length,ax=n%2?'x':'z';const gold=n>4&&Math.random()<.12;

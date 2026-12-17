@@ -495,23 +495,27 @@ window.ignition10=()=>{
   $('homeTour9').addEventListener('click',()=>{guide.open=true;guide.scrollIntoView({block:'nearest'})})
  }
 })()
-</script><script src="./assets/q47-r170-9.js?r=4147dcb3ee"></script><script src="./assets/atsumaru-1.js" defer></script>
-<script src="./asobi.js" defer></script>
+</script><script src="./assets/q47-r170-9.js?r=4147dcb3ee-ap2"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./asobi.js?v=play2" defer></script>
 <script>
 (() => {
   let mode = null;
-  addEventListener('q47:start', ({detail}) => {
+  const onStart = ({detail,type}) => {
     mode = detail.mode;
-    if (mode === 'solo' || mode === 'race') window.Asobi?.start('race', {mode});
-  });
-  addEventListener('q47:finish', ({detail}) => {
+    if (mode === 'solo' || mode === 'race') window.Asobi?.start('race', {mode,practice:type==='asobi:start'});
+  };
+  const onFinish = ({detail}) => {
     if (mode !== detail.mode || (mode !== 'solo' && mode !== 'race')) return;
     mode = null;
     // 次の完走時に #stats ごと更新。リプレイでは同じボタンを保つ。
     const slot = document.createElement('aside');
     document.getElementById('stats').appendChild(slot);
     window.Asobi?.finish({ms: detail.ms, place: detail.place}, slot);
-  });
+  };
+  for(const prefix of ['q47','asobi']){
+    addEventListener(prefix+':start',onStart);
+    addEventListener(prefix+':finish',onFinish);
+  }
 })();
 </script>
 </body></html>
