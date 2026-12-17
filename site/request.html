@@ -41,13 +41,14 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 <div class="hero"><span class="bulb">💡</span><h1>アツマルへのリクエスト</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
 
 <div class="card" id="form">
+  <div style="margin-bottom:16px;font-size:13px;line-height:1.6">ここに送った内容はみんなに公開されます。本名や連絡先は書かないでね。<a href="./?bug=1" style="display:block;padding:12px 0;color:inherit;font-weight:bold;text-decoration:underline">運営にだけ相談する（別の画面で入力）</a></div>
   <p class="lbl">なにについて？</p>
   <div class="cats" id="cats"></div>
   <textarea id="body" maxlength="600" placeholder=""></textarea>
   <div class="ideas" id="ideas"></div>
   <input id="name" maxlength="20" placeholder="なまえ（なくてもOK）" style="display:none">
-  <div class="row"><span id="hint">送った内容はつくった人にとどくよ</span><span><b id="n">0</b>/600</span></div>
-  <button class="send" id="send">💌 送る</button>
+  <div class="row"><span id="hint">みんなに公開されるよ</span><span><b id="n">0</b>/600</span></div>
+  <button class="send" id="send">公開して送る</button>
   <p class="who" id="who"></p>
 </div>
 <div class="card done" id="done"><div class="big">🎉</div><b>とどいた！ありがとう！</b><p>みんなのリクエストは下にのってるよ。<br>同じ気持ちのものには「それな！」してね</p><button id="again">もうひとつ送る</button></div>
@@ -74,7 +75,7 @@ $('body').oninput=upd;
 $('send').onclick=async()=>{const b=$('body').value.trim();if(b.length<2){toast('ひとことでいいので書いてね');$('body').focus();return}
   const btn=$('send');btn.disabled=true;btn.textContent='送ってます…';
   const{data,error}=await sb.rpc('req_submit',{p_cat:cat,p_body:b,p_name:$('name').value.trim()||null});
-  btn.disabled=false;btn.textContent='💌 送る';
+  btn.disabled=false;btn.textContent='公開して送る';
   if(error||!data||!data.ok){toast((data&&data.msg)||'送れなかった…もう一度ためしてね');return}
   $('body').value='';upd();$('form').style.display='none';$('done').style.display='block';try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}load()};
 $('again').onclick=()=>{$('done').style.display='none';$('form').style.display='';$('body').focus()};
