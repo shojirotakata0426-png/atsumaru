@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>アツマル｜地球戦争 先行プレイ</title>
+<meta property="og:title" content="アツマルで地球戦争を遊ぼう">
+<meta property="og:description" content="招待リンクから初めて登録すると、2人とも先行プレイできます。">
+<meta property="og:image" content="https://atsumaru-7sn.pages.dev/lp/earth.webp">
+<link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.7 system-ui,"Hiragino Kaku Gothic ProN",sans-serif;color:#f2f6ff;background:#070d1c}
+body{margin:0;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,520px);margin:auto;overflow-wrap:anywhere;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;padding:calc(14px + env(safe-area-inset-top)) 6% 10px}
+header img{border-radius:9px}header span{margin-left:auto;color:#a4dffb;font-size:12px;font-weight:650;letter-spacing:.08em}
+figure{margin:0;position:relative}
+figure img{width:100%;display:block;height:clamp(120px,22svh,204px);object-fit:cover;object-position:51% 50%;mask-image:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
+section,footer{margin:0 6%}
+small,#time,footer,.note{font-size:12px;color:#abbad1}
+#time{font-variant-numeric:tabular-nums;color:#89dcff;font-weight:650}
+h1{margin:.2em 0 .4em;font-size:clamp(21px,6.15vw,30px);letter-spacing:-.035em;line-height:1.35}
+p{color:#ced9ec;margin:8px 0 14px;font-size:14px}
+b{color:#fff}
+h2{font-size:17px;margin:0 0 6px}
+button,input{font:inherit;color:inherit;width:100%;border:0;border-radius:14px;padding:12px 14px;font-size:16px}
+button{cursor:pointer;background:#1b2a44;font-weight:750;min-height:48px;margin-top:7px;touch-action:manipulation}
+button.main{background:#a5e6ff;color:#041a2e;box-shadow:inset 0 -2px 0 #66b9dc}
+button:active{transform:translateY(1px)}button:disabled{opacity:.55}
+button.link{background:none;color:#a8daff;font-size:14px;min-height:44px;padding:6px;margin:0}
+input{background:#101e34;border:1px solid #364b67;padding:10px 12px;margin-top:4px}
+label{display:block;margin:9px 0;font-size:13px}
+#panel{padding:12px 0 6px}#panel p{margin:6px 0}
+#msg{color:#ffd396;font-size:13px;margin:5px 0;text-align:center}
+#ask{border-top:1px solid #26344c;padding:16px 0 5px;margin-top:10px}
+#ask b{color:#bddffb}
+#ask p{margin:5px 0 9px;color:#b0bfd6;font-size:13px}
+footer{display:flex;gap:16px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:3px}footer a{padding:9px 0}
+code{color:#bde9ff}#url{font-size:13px}
+@media(min-width:560px){main{padding:16px 0}figure img{border-radius:18px}}
+@media(max-height:630px){figure img{height:106px}header{padding-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/icon-192.png" alt="" width="32" height="32">アツマル<span>招待制 先行プレイ</span></header>
+<figure><img src="/lp/earth.webp" alt=""></figure>
+<section>
+<div id="time">通常公開の予定を確認中…</div>
+<h1 id="headline">現在アップデート中です</h1>
+<p id="desc">通常公開まで数日かかる場合があります。友だちを1人招待して、その人がリンクから初めて登録すると、<b>2人ともすぐにアツマルで遊べます。</b></p>
+<div id="panel">登録状況を確認しています…</div>
+<div id="msg" role="status"></div>
+<div id="ask"><b id="news">地球戦争の超大型アップデートに向けて</b>
+<p>テストに協力してくれる人は、先行プレイで地球戦争を遊んでみてください。楽しかったことや、操作に迷ったところを「世界」→「地球戦争の意見箱」から教えてね。</p></div>
+</section>
+<footer><a href="/terms" target="_blank" rel="noopener">利用規約</a><a href="/privacy" target="_blank" rel="noopener">プライバシー</a><a href="/delete-account" target="_blank" rel="noopener">アカウント削除</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), panel=el('panel'), msg=el('msg');
+const invite=new URLSearchParams(location.search).get('join')||'';
+const desc=el('desc').innerHTML;
+let sb,session,from='',poll=0,busy=false,mode='',until=0;
+function screen(state,html){
+ clearTimeout(poll);mode=state;panel.innerHTML=html;msg.textContent='';
+}
+function bind(id,fn){el(id).onclick=async e=>{e.preventDefault();if(busy)return;busy=true;const b=e.currentTarget;b.disabled=true;msg.textContent='';
+ try{await fn()}catch(err){msg.textContent=err.message==='login'?'ログインを確認できません。もう一度開いてください。':'通信を確認して、もう一度試してね。'}
+ finally{b.disabled=false;busy=false}}}
+async function api(action,data={}){
+ const opt={cache:'no-store',signal:AbortSignal.timeout(16000)};
+ if(action){
+   if(sb)session=(await sb.auth.getSession()).data.session;
+   opt.method='POST';opt.headers={'Content-Type':'application/json'};
+   if(session)opt.headers.Authorization='Bearer '+session.access_token;
+   opt.body=JSON.stringify({action,invite,...data});
+ }
+ const res=await fetch('/api/early',opt);
+ if(!res.ok)throw Error(res.status===401?'login':'network');
+ const d=await res.json();
+ if(d.active===false){const u=new URL(location.href);u.pathname='/';u.searchParams.delete('join');location.replace(u.href);throw Error('ended')}
+ return d;
+}
+function retry(){
+ screen('error','<p>登録状況を確認できませんでした。通信を確認してね。</p><button id="again">もう一度確認する</button>');
+ bind('again',()=>location.reload());
+}
+function welcome(){
+ if(from){
+   el('headline').textContent='招待が届いています';
+   el('desc').textContent='@'+from+' さんからの招待です。初めて登録すると2人ともアツマルで遊べます。あなたから別の人を招待する必要はありません。';
+ }
+ screen('welcome','<button class="main" id="new">'+(from?'招待を受けて新規登録':'登録して友だちを招待する')+'</button><button class="link" id="login">登録済みのIDと合言葉でログイン</button>');
+ bind('new',()=>form(true));bind('login',()=>form(false));
+}
+function form(create){
+ screen('form','<form id="account"><h2>'+(create?'アカウントを作成':'前のアカウントでログイン')+'</h2>'+
+ (create?'<label>ニックネーム（10文字まで・本名は使わないでね）<input id="name" required maxlength="10" autocomplete="off"></label>':'')+
+ '<label>ID（半角英数字と _ で3〜15文字）<input id="handle" autocapitalize="none" spellcheck="false" required maxlength="16" autocomplete="'+(create?'off':'username')+'"></label>'+
+ (create?'<p class="note">登録すると<a target="_blank" rel="noopener" href="/terms">利用規約</a>に同意したことになります。'+(from?'招待者と自動でフレンドになります。':'登録後に専用の招待リンクが発行されます。')+'</p>':'<label>合言葉<input id="pw" type="password" required maxlength="64" autocomplete="current-password"></label>')+
+ '<button class="main" id="submit">'+(create?(from?'登録して先行プレイ':'登録して招待リンクを作る'):'ログイン')+'</button></form><button class="link" id="back">戻る</button>');
+ bind('back',welcome);
+ const send=async()=>{
+  const handle=el('handle').value.trim().replace(/^@/,'').toLowerCase();
+  if(!/^[a-z0-9_]{3,15}$/.test(handle)){msg.textContent='IDは半角英数字と _ で3〜15文字です。';return}
+  if(create){
+   const name=el('name').value.trim();
+   if(!name){msg.textContent='ニックネームを入力してね。';return}
+   if((await sb.auth.getSession()).data.session){
+     const prior=await api('status');
+     if(!prior.register)return show(prior);
+   }
+   const {data,error}=await sb.rpc('handle_available',{h:handle});
+   if(error)throw error;
+   if(!data){msg.textContent='そのIDは使われています。別のIDを選んでね。';return}
+   session=(await sb.auth.getSession()).data.session;
+   if(!session){
+     const result=await sb.auth.signInAnonymously();
+     if(result.error){msg.textContent='登録できませんでした。少し待ってから試してね。';return}
+   }
+   const d=await api('register',{handle,name});
+   if(d.taken||d.invalidForm){msg.textContent='ニックネームとIDを確認してね。';return}
+   return show(d);
+  }
+  const {data:email,error}=await sb.rpc('acct_login_email',{p_handle:handle});
+  if(error)throw error;
+  if(!email||(await sb.auth.signInWithPassword({email,password:el('pw').value})).error){msg.textContent='IDと合言葉を確認してね。';return}
+  await check();
+ };
+ bind('submit',send);
+ el('account').onsubmit=e=>{e.preventDefault();el('submit').click()};
+}
+function openGame(game){
+ const url=new URL(location.href);url.pathname='/';url.searchParams.delete('join');url.searchParams.delete('inv');
+ if(game)url.search='?earlyEarth=1';
+ location.replace(url.href);
+}
+function show(d){
+ if(d.retry){retry();return}
+ if(d.invalid){
+   screen('invalid','<p>この招待は使えません。新しいリンクを送ってもらってね。</p><a href="/">招待なしで開く</a>');return
+ }
+ if(d.allowed){
+   el('headline').textContent='2人とも遊べるようになりました';
+   el('desc').textContent='地球戦争を遊んだら、「世界」から感想を送ってね。';
+   screen('allowed','<button class="main" id="earth">地球戦争を遊ぶ</button><button id="home">アツマルに入る</button><p class="note">同じブラウザで遊んでね。機種変更の前にマイページから合言葉を設定できます。</p>');
+   bind('earth',()=>openGame(true));bind('home',()=>openGame(false));return
+ }
+ if(d.register){if(invite&&!from){show({invalid:true});return}welcome();return}
+ if(!d.link){
+   screen('id','<label>招待するためにIDを設定してね（半角英数字と _ で3〜15文字）<input id="handle" maxlength="15" autocapitalize="none"></label><button id="set">IDを設定して招待する</button>');
+   bind('set',async()=>{const handle=el('handle').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,15}$/.test(handle)){msg.textContent='IDの形式を確認してね。';return}
+     const result=await api('setHandle',{handle});if(result.taken){msg.textContent='このIDは使用中です。';return}show(result)});
+   return
+ }
+ if(mode!=='wait'||el('who').textContent!=='@'+d.handle){
+  el('headline').textContent='現在アップデート中です';el('desc').innerHTML=desc;
+  const link=location.origin+'/?join='+encodeURIComponent(d.link);
+  screen('wait','<h2><code id="who"></code> の招待リンク</h2>'+
+   (d.existing?'<p>登録済みのため、この招待では解放されません。自分のリンクで初めての友だちを誘ってね。</p>':'')+
+   '<button class="main" id="share">友だちを1人招待する</button><button id="copy">リンクをコピー</button><input readonly hidden id="url" aria-label="招待リンク"><p class="note">友だちの登録を待っています。反映に1分ほどかかる場合があります。</p><button class="link" id="check">登録状況を確認する</button>');
+  el('who').textContent='@'+d.handle;
+  const copy=async()=>{try{await navigator.clipboard.writeText(link);msg.textContent='招待リンクをコピーしました。友だちに送ってね。'}
+  catch{const f=el('url');f.hidden=false;f.value=link;f.select();msg.textContent='リンクを長押ししてコピーしてね。'}};
+  bind('share',async()=>{if(!navigator.share)return copy();try{await navigator.share({title:'アツマル',text:'アツマルで地球戦争を遊ぼう！ このリンクから初めて登録すると2人とも先行プレイできるよ。',url:link})}catch(e){if(e.name!=='AbortError')return copy()}});
+  bind('copy',copy);
+  bind('check',async()=>{await check();if(mode==='wait')msg.textContent='まだ登録が確認できません。'});
+ }
+ clearTimeout(poll);poll=setTimeout(refresh,20000);
+}
+async function check(){show(await api('status'))}
+async function refresh(){
+ if(document.hidden||mode!=='wait')return;
+ if(busy){poll=setTimeout(refresh,3000);return}
+ busy=true;try{await check()}catch{msg.textContent='通信を確認中です。';poll=setTimeout(refresh,25000)}finally{busy=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(until&&Date.now()>=until)location.reload();else refresh()}});
+async function start(){
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+ const config=await api();
+ until=config.end;
+ el('time').textContent='通常公開予定　'+new Intl.DateTimeFormat('ja-JP',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'}).format(new Date(until))+'（日本時間）';
+ if(config.updated)el('news').textContent='地球戦争が超大型アップデート！';
+ setTimeout(()=>api().catch(()=>{}),Math.max(3000,until-Date.now()+1000));
+ sb=supabase.createClient('https://xzofibxlfescszjhrjyd.supabase.co','sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl');
+ session=(await sb.auth.getSession()).data.session;
+ if(invite){
+   const info=await api('lookup');from=info.from||'';
+   if(!from&&!session)return show(info);
+ }
+ if(session)return check();
+ welcome();
+}
+start().catch(retry);
+</script>
+</body></html>

@@ -1,8 +1,8 @@
 // アツマル service worker：アプリ本体とライブラリを保存して、起動を速くする
-const CACHE='atsumaru-v268';      // 本体（index.html など）。版ごとに入れかえ
+const CACHE='atsumaru-v270-early';      // 本体（index.html など）。版ごとに入れかえ
 const LIB='atsumaru-lib1';        // 外部ライブラリ・フォント。版が変わっても消さない
 const ST='atsumaru-st1';          // 画像・地図データ・?v=つきのJS。版が変わっても消さない
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const SHELL=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==LIB&&k!==ST).map(k=>caches.delete(k)))));self.clients.claim()});
 const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
@@ -13,6 +13,8 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(req).then(r=>r||fetch(req).then(res=>put(LIB,req,res))));return}
   if(u.origin!==self.location.origin)return;
   const p=u.pathname;
+  if(p==='/api/early'||/^\/(?:index(?:\.html)?\/?)?$/.test(p)){
+    e.respondWith(fetch(req,{cache:'no-store'}).catch(()=>new Response('通信を確認して、もう一度開いてください。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})));return}
   if(/manifest\.json$/.test(p)||/\.html$|\/$/.test(p)||req.mode==='navigate'){ // 本体：最新を優先。3.5秒かかったら保存版で先に開く
     e.respondWith(new Promise(ok=>{let done=false;
       const net=fetch(req).then(res=>{put(CACHE,req,res);if(!done){done=true;ok(res)}return res}).catch(()=>null);

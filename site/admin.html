@@ -74,6 +74,7 @@ td.num{font-family:var(--en);text-align:right;white-space:nowrap}
 @keyframes sk{to{background-position:-200% 0}}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:#fff;color:#111;font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
+#earth-inbox button{background:#203a56;border:1px solid #496789;border-radius:12px;padding:8px 14px;color:#def0ff;min-height:44px;font:inherit}
 </style>
 </head>
 <body>
@@ -99,6 +100,16 @@ function aidgHTML(g){return '<div class="aidg">'+esc(g.t).split('\n').map(l=>l.t
 function bars(arr){const mx=Math.max(1,...arr.map(x=>x.n));return '<div class="bars">'+arr.map(x=>'<div class="b"><s>'+x.n+'</s><i style="height:'+(x.n/mx*80+2)+'%"></i><em>'+md(x.d)+'</em></div>').join('')+'</div>'}
 function hbars(obj,limit){const e=Array.isArray(obj)?obj:Object.entries(obj||{}).map(([k,n])=>({k,n}));e.sort((a,b)=>b.n-a.n);const list=e.slice(0,limit||12);const mx=Math.max(1,...list.map(x=>x.n));
   return '<div class="hb">'+list.map(x=>'<span class="l">'+esc(EVN[x.k]||x.k)+'</span><span class="t"><i style="width:'+(x.n/mx*100)+'%"></i></span><span class="n">'+x.n+'</span>').join('')+'</div>'}
+let earthMessages=[],earthError=false;
+async function loadEarthFeedback(){
+ const {data,error}=await sb.from('feedback').select('id,category,rating,body,status,created_at').eq('page','earth').order('created_at',{ascending:false}).limit(100);
+ earthError=!!error;earthMessages=data||[];
+}
+function earthInbox(){
+ const labels={idea:'アイデア',bug:'不具合',love:'よかった点',other:'その他'};
+ return '<div class="card" id="earth-inbox"><h2>地球戦争の意見箱 <span class="tg">最新100件</span></h2>'+
+ (earthError?'読み込めませんでした':earthMessages.map(f=>'<div class="msg"><b>'+esc(labels[f.category])+'</b> '+(f.rating?'★'+esc(f.rating):'')+' <span class="muted">'+ago(f.created_at)+'</span><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(f.body)+'</p>'+(f.status==='done'?'<span class="pill done">対応済み</span>':'<button data-earth-done="'+Number(f.id)+'">対応済みにする</button>')+'</div>').join('')||'<div class="muted">まだありません</div>')+'</div>';
+}
 function render(){const d=D,u=d.users,e=d.earth,bz=d.biz,sv=d.survey||{},rq=d.req;
   $('upd').textContent='更新 '+new Date(d.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
   const reqs=rq.list.filter(r=>reqFilter==='all'||r.status===reqFilter||(reqFilter==='new'&&r.status==='doing'));
@@ -131,7 +142,14 @@ function render(){const d=D,u=d.users,e=d.earth,bz=d.biz,sv=d.survey||{},rq=d.re
     '<div class="two" style="margin-top:12px"><div><div class="muted" style="margin-bottom:6px">いちばん遊ぶ</div>'+hbars(sv.most)+'</div><div><div class="muted" style="margin-bottom:6px">こまっていること</div>'+hbars(sv.hard)+'</div>'+
     '<div><div class="muted" style="margin-bottom:6px">ほしいゲーム</div>'+hbars(sv.want)+'</div><div><div class="muted" style="margin-bottom:6px">年代</div>'+hbars(sv.age)+'</div></div>'+
     ((sv.msgs||[]).filter(m=>m&&m.trim()).length?'<div class="muted" style="margin:12px 0 4px">ひとこと・変えてほしいこと</div>'+sv.msgs.filter(m=>m&&m.trim()).map(m=>'<div class="msg">'+esc(m.replace(/^ \/ /,''))+'</div>').join(''):'')+'</div>'+
+  earthInbox()+
   '<div class="card"><h2>ご意見（旧窓口） <span class="tg">FEEDBACK</span></h2>'+(d.fb.length?d.fb.map(f=>'<div class="msg"><span class="pill '+esc(f.status==='done'?'done':'new')+'">'+esc(f.status||'new')+'</span> '+esc(f.body)+' <span class="muted">'+esc(f.name||'')+'・'+ago(f.created_at)+'</span></div>').join(''):'<div class="muted">まだありません</div>')+'</div>';
+  document.querySelectorAll('[data-earth-done]').forEach(b=>b.onclick=async()=>{
+    const id=Number(b.dataset.earthDone);b.disabled=true;
+    const {error}=await sb.from('feedback').update({status:'done'}).eq('id',id).eq('page','earth').select('id').single();
+    if(error){toast('更新できませんでした');b.disabled=false;return}
+    const item=earthMessages.find(f=>Number(f.id)===id);if(item)item.status='done';render();
+  });
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{reqFilter=b.dataset.f;render()});
   const dg=$('aiDigest');if(dg)dg.onclick=async()=>{dg.disabled=true;dg.textContent='AIがまとめています…';const r=await aiAsk('admin_digest',{});dg.disabled=false;dg.textContent='AIで未対応をまとめる';
     if(r&&r.ok){AIDG={t:String(r.out),at:Date.now()};$('aiDg').innerHTML=aidgHTML(AIDG)}else toast((r&&r.msg)||'AIにつながりませんでした')};
@@ -147,7 +165,7 @@ async function save(id,status,reply){delete AIDRAFT[id];const{data,error}=await 
 async function load(){const{data:s}=await sb.auth.getSession();if(!s.session){$('app').innerHTML='<div class="gate"><b>運営専用です</b><span>アツマルにログインした端末で開いてください</span></div>';$('upd').textContent='';return}
   const{data,error}=await sb.rpc('admin_dash');
   if(error||!data){$('app').innerHTML='<div class="gate"><b>運営専用です</b><span>このページは運営メンバーだけが見られます</span></div>';$('upd').textContent='';return}
-  D=data;render()}
+  await loadEarthFeedback();D=data;render()}
 $('rf').onclick=()=>{toast('更新中…');load()};
 load();setInterval(()=>{if(!document.hidden&&!document.querySelector('.req textarea'))load()},60000);
 </script>

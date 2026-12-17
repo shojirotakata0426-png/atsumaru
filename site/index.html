@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v269',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>
+if(window.earlyUser){
+ try{
+  const session=JSON.parse(localStorage.getItem('sb-xzofibxlfescszjhrjyd-auth-token')||'null');
+  if(session?.user?.id!==window.earlyUser){
+   document.documentElement.hidden=true;
+   location.replace('/early'+location.search);
+  }else{
+   localStorage.setItem('am_restart1','1');
+   localStorage.setItem('am_v140_intro','1');
+  }
+ }catch{location.replace('/early')}
+}
+</script>
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v270',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2744,6 +2758,10 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 .q-res-ic{display:block;width:88px;height:88px;margin:2px auto -6px;object-fit:contain;animation:qResIc .62s cubic-bezier(.2,1.3,.4,1) both}@keyframes qResIc{from{opacity:0;transform:translateY(-14px) scale(.86)}to{opacity:1;transform:none}}.q-hg{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-right:4px}body.lowfx .q-res-ic{animation-duration:.01s}@media (prefers-reduced-motion:reduce){.q-res-ic{animation:none}}
 </style>
 <link rel="stylesheet" href="orbit.css?v=2">
+<style>
+body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-height:92dvh}
+#sheet[data-k=feedback] #fbBody{font-size:16px}
+</style>
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
 <noscript><div style="padding:24px;color:#fff;font-family:sans-serif"><h1>アツマル｜友だちと遊べる無料パーティーゲーム</h1><img src="https://atsumaru-7sn.pages.dev/atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" width="1200" height="630" style="max-width:100%;height:auto"><p>アツマルは、スマホやパソコンのブラウザですぐ遊べる無料のオンラインゲームです。アプリのインストールはいりません。</p><h2>遊べるゲーム</h2><ul><li>ミヤブレ！（ワードウルフ）：ひとりだけ違うお題を持つウルフを話し合いで見つける</li><li>ツナゲ！（伝言お絵かき）：お題→絵→答え→絵…と回して、どう変わるか楽しむ</li><li>ハヤオセ！（早押しクイズ）</li><li>お絵かきクイズ</li><li>アワセロ！（毎日のお題でシンクロ）</li><li>一歩の育毛日記（育成ゲーム・ボスバトル）</li><li>ビジネスの星（株・FX・競馬・パチンコの経済ゲーム）</li><li>バトル星（オンライン対戦バトロワ）</li></ul><p>JavaScriptを有効にすると遊べます。</p></div><p><a href="games/">ゲーム一覧</a> ・ <a href="about.html">アツマルとは</a> ・ <a href="terms.html">利用規約</a> ・ <a href="privacy.html">プライバシーポリシー</a></p></noscript>
@@ -3334,7 +3352,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=268';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=269-feedback';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5613,12 +5631,33 @@ function issuePassport(){return new Promise(res=>{const pp=$('pp');$('obScroll')
 function renderMe(){$('meAv').innerHTML=avH(me.avatar,'xl');$('meName').textContent=me.name}
 
 const bootTO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+// 通常公開の画面を開いたままの端末も、開始時と復帰時に状態を確認する。
+(function(){
+ let busy=false;
+ async function sync(){
+  if(busy||document.hidden)return;
+  if(window.earlyUser){
+   if((await sb.auth.getSession()).data.session?.user?.id!==window.earlyUser)location.replace('/early');
+   return;
+  }
+  busy=true;
+  try{const r=await fetch('/api/early',{cache:'no-store'});if(r.ok&&(await r.json()).active)location.reload()}catch{}finally{busy=false}
+ }
+ setTimeout(sync,2000);setInterval(sync,60000);
+ addEventListener('pageshow',e=>{if(e.persisted)sync()});
+ document.addEventListener('visibilitychange',sync);
+})();
 const hasSbTok=()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))}catch(_){return false}};
 async function boot(tries){tries=tries||0;if(!tries)loadPop();
   if(!tries&&!me&&hasSbTok()){try{const c=JSON.parse(localStorage.getItem('am_me1')||'null');if(c&&c.id){me=c;renderMe();updateChrome()}}catch(e){}}
   try{const {data:{session}}=await bootTO(sb.auth.getSession(),8000);
+    if(window.earlyUser&&session?.user?.id!==window.earlyUser){location.replace('/early');return}
     if(session){const {data,error}=await bootTO(sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),8000);if(error)throw error;
-      if(data){me=data;try{localStorage.setItem('am_me1',JSON.stringify(data))}catch(e){}try{window.Sentry&&Sentry.setUser({id:data.id})}catch(e){}renderMe();goOnline();updateChrome();bootErr(false);if(!me.handle)setTimeout(()=>showOnb('id'),800);return}}
+      if(data){me=data;try{localStorage.setItem('am_me1',JSON.stringify(data))}catch(e){}try{window.Sentry&&Sentry.setUser({id:data.id})}catch(e){}renderMe();goOnline();updateChrome();bootErr(false);
+      if(window.earlyUser&&new URLSearchParams(location.search).get('earlyEarth')==='1'){
+        history.replaceState(null,'','/');setTimeout(()=>{if(me&&view!=='earth')goEarth()},1200)
+      }
+      if(!me.handle)setTimeout(()=>showOnb('id'),800);return}}
     else if(hasSbTok()){ // ログインの記録はあるのに確認できない＝サーバーが混んでいる。新規登録画面は出さない（別アカウントになってしまうため）
       if(tries>=1)bootErr(true);if(tries<6)setTimeout(()=>boot(tries+1),[1500,3000,5000,8000,12000,15000][tries]);return}
   }catch(e){console.warn('boot',e);
@@ -8059,19 +8098,20 @@ function openNotifs(){hap();openSheet('notif',{icon:'bell',title:'お知らせ',
 /* ================= ご意見箱 ================= */
 const FB_CAT=[['idea','アイデア','こんな機能がほしい','star','#ffcf5a'],['bug','バグ報告','うまく動かない','info','#ff7a6a'],['love','すき！','気に入ったところ','heart','#ff8fb5'],['other','その他','なんでも','mail','#9bd0ff']];
 const FB_RATE=['','いまいち…','ふつう','いいね','すごくいい！','さいこう！'];
-function openFeedback(){openSheet('feedback',{icon:'mail',title:'ご意見箱',sub:'つくった人に直接とどきます',color:'rgba(255,122,69,.15)'});let cat='idea',rate=0;
+function openFeedback(target){const earth=target==='earth';if(!me)return toast('ログインしてから送ってね');openSheet('feedback',{icon:'mail',title:earth?'地球戦争の意見箱':'ご意見箱',sub:earth?'運営だけが読みます。個人情報は書かないでね':'つくった人に直接とどきます',color:'rgba(255,122,69,.15)'});let cat='idea',rate=0;
   $('shBody').innerHTML='<div class="stg"><div class="sec-t" style="margin-top:0">どんな内容？</div><div class="fb-cats">'+FB_CAT.map(([k,n,d,ic,c])=>'<button data-cat="'+k+'" class="'+(k==='idea'?'sel':'')+'" style="--fc:'+c+'"><i>'+ICON[ic]+'</i><b>'+n+'</b><span>'+d+'</span></button>').join('')+'</div>'+
-    '<div class="sec-t">アツマルの満足度</div><div class="card fb-rate"><div class="stars" id="fbStars">'+[1,2,3,4,5].map(i=>'<button data-r="'+i+'">'+ICON.star+'</button>').join('')+'</div><div class="fb-rl" id="fbRl">タップしてえらんでね</div></div>'+
-    '<div class="sec-t">メッセージ</div><div class="card" style="margin-top:0"><textarea id="fbBody" maxlength="1000" placeholder="こんなゲームがほしい、ここが使いにくい、など何でもどうぞ"></textarea><div class="fb-n"><span id="fbN">0</span> / 1000</div></div>'+
-    '<div class="btns"><button class="cta fb-send" id="fbGo">'+ICON.send+' 送る</button></div><div class="note">名前（'+esc(me.name)+(me.handle?' @'+esc(me.handle):'')+'）といっしょに届きます</div></div>';
+    '<div class="sec-t">'+(earth?'地球戦争の満足度（任意）':'アツマルの満足度')+'</div><div class="card fb-rate"><div class="stars" id="fbStars">'+[1,2,3,4,5].map(i=>'<button aria-label="星'+i+'つ" data-r="'+i+'">'+ICON.star+'</button>').join('')+'</div><div class="fb-rl" id="fbRl">タップしてえらんでね</div></div>'+
+    '<div class="sec-t">メッセージ</div><div class="card" style="margin-top:0"><textarea id="fbBody" aria-label="メッセージ" maxlength="1000" placeholder="'+(earth?'どの場面で、何を感じた？ 例：建国後、次に何をするか迷った':'こんなゲームがほしい、ここが使いにくい、など何でもどうぞ')+'" ></textarea><div class="fb-n"><span id="fbN">0</span> / 1000</div></div>'+
+    '<div role="status" id="fbErr" style="color:#ffba9f;font-size:13px"></div><div class="btns"><button class="cta fb-send"  id="fbGo">'+ICON.send+' 送る</button></div><div class="note">名前（'+esc(me.name)+(me.handle?' @'+esc(me.handle):'')+'）といっしょに届きます</div></div>';
   document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('sel',x===b));sfx.tap()});
   document.querySelectorAll('#fbStars button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('#fbStars button').forEach((x,i)=>{x.classList.toggle('on',+x.dataset.r<=rate);x.style.transitionDelay=(i*.04)+'s'});const rl=$('fbRl');rl.textContent=FB_RATE[rate];rl.classList.remove('pop');void rl.offsetWidth;rl.classList.add('pop');hap();blip(500+rate*90,.08,.04,'triangle')});
   $('fbBody').oninput=e=>$('fbN').textContent=e.target.value.length;
-  $('fbGo').onclick=async()=>{const body=$('fbBody').value.trim();if(!body){toast('メッセージを書いてね');$('fbBody').focus();return}const btn=$('fbGo');btn.disabled=true;
-    const{error}=await sb.from('feedback').insert({category:cat,rating:rate||null,body,page:'me',ua:navigator.userAgent.slice(0,300)});
-    if(error){btn.disabled=false;toast('送れませんでした（setup_v3.sql を実行してね）');return}
+  $('fbGo').onclick=async()=>{const body=$('fbBody').value.trim();if(!body){toast('メッセージを書いてね');$('fbBody').focus();return}const btn=$('fbGo'),err=$('fbErr');err.textContent='';btn.disabled=true;
+    try{const{error}=await sb.from('feedback').insert({category:cat,rating:rate||null,body,page:earth?'earth':'me',ua:navigator.userAgent.slice(0,300)});if(error)throw error}
+    catch(e){btn.disabled=false;err.textContent='送れませんでした。通信を確認して、もう一度送ってね';return}
+    if(!btn.isConnected)return;
     const plane=document.createElement('div');plane.className='plane';plane.innerHTML=ICON.send;const r=btn.getBoundingClientRect();plane.style.left=(r.left+r.width/2-16)+'px';plane.style.top=(r.top+r.height/2-16)+'px';document.body.appendChild(plane);blip(660,.3,.04,'sine');setTimeout(()=>plane.remove(),1100);
-    setTimeout(()=>{$('shBody').innerHTML='<div class="thanks hk-host"><div class="th-paper"><small class="mono">FEEDBACK RECEIVED</small><b>ご意見、たしかに受け取りました</b><span>ありがとう！アツマルをもっと楽しくするために、ひとつずつ読んでいます。</span><div class="th-slot" id="thSlot"></div></div><button class="ghost" id="fbClose">とじる</button></div>';
+    setTimeout(()=>{if(!btn.isConnected||sheetKind!=='feedback')return;$('shBody').innerHTML='<div class="thanks hk-host"><div class="th-paper"><small class="mono">FEEDBACK RECEIVED</small><b>ご意見、たしかに受け取りました</b><span>ありがとう！'+(earth?'地球戦争の改善に役立てます。':'アツマルをもっと楽しくするために、ひとつずつ読んでいます。')+'</span><div class="th-slot" id="thSlot"></div></div><button class="ghost" id="fbClose">とじる</button></div>';
       setTimeout(()=>{const sl=$('thSlot');if(sl)pressHanko(sl,'受付',null,w=>{sl.innerHTML='<div class="sc-done fresh">'+hankoSVG('受付')+'</div>';w.remove()})},350);$('fbClose').onclick=()=>closeSheet()},700)}}
 
 /* ================= 運営パネル ================= */
@@ -8250,6 +8290,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
       '<button class="row" id="rowNews"><span class="ri">'+ICON.info+'アップデートのお知らせ</span><em>›</em></button></div>'+
     '<div class="sec-t">実績 <em class="pill-n">'+nb+' / '+BADGES.length+'</em></div><div class="bprog"><i style="width:'+Math.round(nb/BADGES.length*100)+'%"></i></div><div class="bgrid">'+BADGES.map(b=>{const got=myBadges.has(b.id);return '<button class="bcell'+(got?'':' lock')+'" data-b="'+b.id+'">'+badgeHTML(b,'m',!got)+'<span>'+esc(got?b.name:'？？？')+'</span></button>'}).join('')+'</div>'+
     '<div class="sec-t">アツマル</div><div class="list">'+
+      '<button class="row" id="rowEarthFb"><span class="ri">'+ICON.mail+'地球戦争の意見箱</span><em>›</em></button>'+
       '<button class="row" id="rowFb"><span class="ri">'+ICON.mail+'ご意見・要望を送る</span><em>›</em></button>'+
       '<button class="row" id="rowInvite"><span class="ri">'+ICON.heart+'友だちを招待する</span><em class="ri-gift">Gと称号がもらえる ›</em></button>'+
       '<button class="row" id="rowAdmin" style="display:none"><span class="ri" style="color:var(--cyan)">'+ICON.trophy+'運営パネル（ご意見を読む）</span><em>›</em></button>'+
@@ -8266,7 +8307,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
     if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;return}
     const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);dialog('ホーム画面に追加',ios?'Safariの下にある「共有」ボタン（□に↑）→「ホーム画面に追加」をタップしてね':'ブラウザのメニュー（︙）→「ホーム画面に追加」または「アプリをインストール」をタップしてね',[{label:'OK',fn:()=>{}}])};
   $('rowBlock').onclick=()=>{if(!blocked.size){toast('ブロック中の人はいないよ');return}dialog('ブロックをぜんぶ解除する？','ブロックした人の発言がまた見えるようになります',[{label:'解除する',danger:true,fn:()=>{blocked.clear();saveBlocked();chatLoaded=false;renderMePage();toast('解除しました')}}])};
-  $('rowFb').onclick=openFeedback;$('rowAdmin').onclick=openAdmin;$('rowDel').onclick=openDelAccount;$('rowPush').onclick=openPush;pushStatus().then(st=>{const v=$('pushV');if(v)v.textContent=st==='on'?'オン ›':st==='denied'?'ブロック中 ›':st==='na'?'×':'オフ ›'});
+  $('rowEarthFb').onclick=()=>openFeedback('earth');$('rowFb').onclick=openFeedback;$('rowAdmin').onclick=openAdmin;$('rowDel').onclick=openDelAccount;$('rowPush').onclick=openPush;pushStatus().then(st=>{const v=$('pushV');if(v)v.textContent=st==='on'?'オン ›':st==='denied'?'ブロック中 ›':st==='na'?'×':'オフ ›'});
   $('rowInvite').onclick=openInvite;$('rowGfx').onclick=()=>{const order=['auto','high','low'];PERF.mode=order[(order.indexOf(PERF.mode)+1)%3];try{localStorage.setItem('atsumaru_gfx',PERF.mode);localStorage.removeItem('atsumaru_gfx_auto')}catch(e){}applyGfx(PERF.mode==='low');PERF.done=PERF.mode!=='auto';PERF.n=0;PERF.t=0;$('gfxV').textContent={auto:'自動',high:'きれい',low:'かるい'}[PERF.mode]+' ›';sfx.tap()};const _oldInv=()=>shareText('アツマル — みんなが集まる星系\nアワセロ！、ハヤオセ！、ミヤブレ！、ツナゲ！、アテロ！…いっしょに遊ぼう！'+(me.handle?'\nぼくのID：@'+me.handle:'')+'\n'+appLink());
   document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{const b=BADGES.find(y=>y.id===x.dataset.b);if(myBadges.has(b.id)){badgeQ.length=0;badgeToast(b)}else toast('ひみつの実績：'+b.desc)});
   checkAdmin().then(a=>{const r=$('rowAdmin');if(r&&a)r.style.display='flex'});
@@ -8633,7 +8674,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 var INV_KEY='atsumaru_inv',CFG={},INVD=null;
 (function(){const q=new URLSearchParams(location.search);const v=(q.get('inv')||'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,15);
   if(v){try{if(!localStorage.getItem(INV_KEY))localStorage.setItem(INV_KEY,v)}catch(e){}q.delete('inv');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''))}})();
-function appLink(k,v){const p=[];if(k)p.push(k+'='+encodeURIComponent(v));if(me&&me.handle)p.push('inv='+me.handle);return location.origin+location.pathname+(p.length?'?'+p.join('&'):'')}
+function appLink(k,v){const p=[];if(k)p.push(k+'='+encodeURIComponent(v));if(me&&me.handle)p.push(window.earlyInvite&&Date.now()<window.earlyEnd?'join='+window.earlyInvite:'inv='+me.handle);return location.origin+location.pathname+(p.length?'?'+p.join('&'):'')}
 function addTickets(n){const ip=ipLoadLocal();ip.tickets=(ip.tickets||0)+n;try{localStorage.setItem(IP_KEY,JSON.stringify(ip))}catch(e){}if(IP)IP.tickets=ip.tickets}
 async function loadConfig(){try{const{data}=await sb.from('app_config').select('key,value');if(Array.isArray(data))data.forEach(r=>CFG[r.key]=r.value)}catch(e){}}
 var POP=0;async function loadPop(){try{const{data}=await sb.rpc('population');if(typeof data==='number'&&data>0){POP=data;const e=$('wdPop');if(e){e.innerHTML='人口 <em>'+data.toLocaleString()+'</em>人';}}}catch(e){}}
@@ -10112,6 +10153,8 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'地球戦争の意見箱',items:[['','地球戦争を遊んで感想を送ろう','「世界」かマイページから、地球戦争だけの意見箱を開けます。']]},
+
  {date:'相談の送り先を選びやすく・貸したお金の一覧',items:[
  ['💡','要望箱から個別相談へ','ほかの人に見せたくない質問は「運営にだけ相談する」から送れます。同じ端末で相談履歴を見られるので、共用のスマホでは気をつけてね。'],
  ['💰','ビジネスの星','貸したお金と借りる申しこみを分けて、相手ごとの元金と利子込みの金額を見やすくしました。'],
@@ -10744,7 +10787,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'269',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'270',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
