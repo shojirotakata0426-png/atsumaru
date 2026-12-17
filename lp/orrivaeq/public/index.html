@@ -173,9 +173,13 @@ body[data-state=city]>:is(#tools,#keyhelp,#shade,header,#home,#hud,#prefs,#pause
 #touch button[data-drive=drift]{position:absolute;right:0;bottom:calc(100% + 8px);height:54px;color:#88fff3;border-color:#88fff3;background:#042228c9}
 #touch button[data-drive=drift].pressed{background:#17a0a0;color:white}
 #home>*{flex-shrink:0}#home .subtitle{margin-bottom:clamp(6px,2.5vh,22px)}
-#result{max-height:84dvh}#stats div{padding:6px 0}#result .display{font-size:clamp(33px,7.5vh,64px)}
+#result{max-height:min(84dvh,calc(100dvh - var(--top) - var(--bottom) - 46px))}
+@media(orientation:landscape){
+ #result{top:calc((100dvh + var(--top) + 46px - var(--bottom)) / 2);width:clamp(238px,34vw,316px)}
+}
+#stats div{padding:6px 0}#result .display{font-size:clamp(33px,7.5vh,64px)}
 @media(orientation:portrait){#advice{top:28%}#touch button[data-drive=drift]{height:49px}#home .subtitle{margin-bottom:auto}}
-@media(max-height:540px) and (orientation:landscape){#home{top:51%;max-height:94dvh}#home .display{font-size:14vh}#home .subtitle{font-size:12px;margin:0 0 4px}#city{height:33px;font-size:12px;margin-top:5px;padding:0 8px}#city b{font-size:9px}#condition{top:calc(var(--top) + 67px);font-size:11px}#touch button[data-drive=drift]{right:calc(100% - min(12vw,105px,21vh));bottom:calc(min(13vw,90px,19vh) + 6px);height:40px;right:calc(min(12vw,105px,21vh) + 7px)}.sheet{display:block}#result{top:50%;max-height:92dvh}#home .modes button{font-size:10px}}
+@media(max-height:540px) and (orientation:landscape){#home{top:51%;max-height:94dvh}#home .display{font-size:14vh}#home .subtitle{font-size:12px;margin:0 0 4px}#city{height:33px;font-size:12px;margin-top:5px;padding:0 8px}#city b{font-size:9px}#condition{top:calc(var(--top) + 67px);font-size:11px}#touch button[data-drive=drift]{right:calc(100% - min(12vw,105px,21vh));bottom:calc(min(13vw,90px,19vh) + 6px);height:40px;right:calc(min(12vw,105px,21vh) + 7px)}.sheet{display:block}#home .modes button{font-size:10px}}
 .modes{background:#09131dc9}#garage{display:flex;justify-content:space-between;align-items:center;border-radius:6px;background:#090f19c9;border:1px solid #ffffff38;font-size:13px}#garage button{font:26px/38px system-ui;width:44px;color:#ffb891}#home .subtitle{font-size:0}#home .subtitle:before{content:'DRIVING CLUB';font-size:13px;letter-spacing:.23em}
 @media(max-height:540px) and (orientation:landscape){#home .subtitle,#home .kicker{display:none}#home h1{font-size:12vh!important;margin:0}#home{width: min(38vw,330px);top:50%;max-height:97dvh}#garage button{line-height:29px}#garage{font-size:11px}#home .action{height:36px}#home .plain{height:26px}#amx-row{margin-top:3px!important}#home .details{height:25px}}
 #finishFilm{display:none;position:absolute;inset:0;z-index:6;background:linear-gradient(#061120a8,transparent 47%,transparent 75%,#040814bb);border-block:4vh solid #070a0ed9;pointer-events:none;text-align:center}
@@ -342,4 +346,22 @@ body.inspecting :is(#home,header,#shade,#tools,#keyhelp){display:none!important}
 <footer id="amx-foot">ORRIVAEQ Q47 は <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_footer" target="_blank" rel="noopener">アツマル</a> の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営 ／ <a href="https://atsumaru-7sn.pages.dev/?from=orrivaeq_contact" target="_blank" rel="noopener">お問い合わせ</a> ／ <a href="./licenses.txt" target="_blank" rel="noopener">ライセンス</a></footer>
 </div></div>
 <script src="./assets/coast-2.js"></script><script src="./assets/city-4.js"></script><script src="./assets/q47-r170-6.js"></script><script src="./assets/atsumaru-1.js" defer></script>
+<script src="./asobi.js" defer></script>
+<script>
+(() => {
+  let mode = null;
+  addEventListener('q47:start', ({detail}) => {
+    mode = detail.mode;
+    if (mode === 'solo' || mode === 'race') window.Asobi?.start('race', {mode});
+  });
+  addEventListener('q47:finish', ({detail}) => {
+    if (mode !== detail.mode || (mode !== 'solo' && mode !== 'race')) return;
+    mode = null;
+    // 次の完走時に #stats ごと更新。リプレイでは同じボタンを保つ。
+    const slot = document.createElement('aside');
+    document.getElementById('stats').appendChild(slot);
+    window.Asobi?.finish({ms: detail.ms, place: detail.place}, slot);
+  });
+})();
+</script>
 </body></html>
