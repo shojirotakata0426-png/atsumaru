@@ -104,7 +104,7 @@ function modal(title,top,html){
  if(!$('panel').open)$('panel').showModal();
 }
 $('rules').onclick=()=>{
- modal('遊び方','ひと筆の旅','<div class="legend">'+legend()+'</div><p>桜から上下左右になぞって、<br>若葉、紅葉、雪の順に結ぼう。<br><b>すべてのマスを一度ずつ</b>通れば完成！</p><p>指を離しても、続きから遊べるよ。<br>隣のマスをタップしてもOK。<br>線を逆になぞると戻れるよ。</p><button class="primary" id="ok">わかった</button>');
+ modal('遊び方','ひと筆の旅','<div class="legend">'+legend()+'</div><p>桜から光の道をなぞって、<br>若葉、紅葉、雪の順に結ぼう。<br><b>舟も季節の印も一度ずつ</b>通れば完成！</p><p>指を離しても、続きから遊べるよ。<br>光の道の先をタップしてもOK。<br>線を逆になぞると戻れるよ。</p><button class="primary" id="ok">わかった</button>');
  $('ok').onclick=()=>$('panel').close();
 };
 function choose(album=false){
@@ -128,13 +128,8 @@ function begin(i,fresh=false){
  screen('play');
  $('chapter').textContent=seasons[Math.floor(i/6)]+'の章　・　第'+(i+1)+'問';
  $('number').textContent=titles[i];
- const {w,h,marks}=level;
- $('board').style.setProperty('--ratio',w/h);$('board').style.setProperty('--w',w);$('board').style.setProperty('--h',h);
- $('thread').setAttribute('viewBox','0 0 '+100*w+' '+100*h);
- $('cells').innerHTML=Array.from({length:w*h},(_,j)=>{
-  const k=marks.indexOf(j);
-  return level.path.includes(j)?'<button class="tile" id="t'+j+'" data-cell="'+j+'" aria-label="'+(Math.floor(j/w)+1)+'行'+(j%w+1)+'列 '+(labels[k]||'')+'">'+(icons[k]||'')+'</button>':'<div></div>';
- }).join('');
+ const {marks}=level;
+ layLake();
  path=[marks[0]];
  if(!fresh&&resume?.stage===i&&Array.isArray(resume.path)&&resume.path.length<level.path.length){
   for(const j of resume.path.slice(1)){
@@ -152,7 +147,7 @@ function message(t){
 }
 function promptMove(){
  const left=level.path.length-path.length;
- $('message').textContent=won?'四季がつながった！':path.length===1?'桜からなぞって、全マスを一度ずつ':left===1?'最後は雪へ！':'次は'+labels[passed()]+'へ　あと'+left+'マス';
+ $('message').textContent=won?'四季がつながった！':path.length===1?'桜から、すべての灯りを一度ずつ':left===1?'最後は雪へ！':'次は'+labels[passed()]+'へ　あと'+left+'つ';
 }
 function passed(){return level.marks.filter(x=>path.includes(x)).length}
 const xy=i=>[i%level.w,Math.floor(i/level.w)];
@@ -167,18 +162,68 @@ function checkpoint(){
  clearTimeout(saveTimer);
  if(drag&&!won)saveTimer=setTimeout(flush,160);else save();
 }
-// Round the thread at each bend without cutting across a tile.
-function silk(){
- const pts=path.map(i=>xy(i).map(v=>v*100+50));
- const point=(p,q)=>p.map((v,k)=>v+(q[k]-v)*.27);
- let line='M'+pts[0];
- for(let i=1;i<pts.length-1;i++){
-  const p=pts[i];line+='L'+point(p,pts[i-1])+'Q'+p+' '+point(p,pts[i+1]);
+// The map is a graph. Grid indices stay stable for old saves and keyboard navigation.
+let places=[],links=[];
+const boat=`<svg viewBox="0 0 100 80" aria-hidden="true" stroke-linejoin="round">
+ <path fill="#94b6dc" d="M5 25L32 36 49 8 69 35 96 23 73 69 29 69Z"/>
+ <path fill="#fffbe5" d="M26 47L49 8 49 53Z"/>
+ <path fill="#bbd9ff" d="M49 8L75 46 49 53Z"/>
+ <path fill="#779bce" d="M5 25L49 51 96 23 73 69 29 69Z"/>
+ <path fill="#d4ebff" d="M5 25L49 51 29 69Z"/>
+ <path fill="#fff7e0" d="M49 51L96 23 73 69Z"/>
+ <path fill="#a2c4e9" d="M29 69L49 51 73 69Z"/>
+ <path stroke="#fffadd" stroke-width="2.5" fill="none" d="M5 25L49 51 96 23M29 69L49 51 73 69"/>
+ <path fill="#fff" d="M49 25l2 7 6 2-6 2-2 7-2-7-6-2 6-2Z"/>
+</svg>`;
+function layLake(){
+ const {w,h,marks}=level;
+ const vb='0 0 '+100*w+' '+100*h;
+ for(const id of ['thread','channels'])$(id).setAttribute('viewBox',vb);
+ board.style.setProperty('--w',w);board.style.setProperty('--h',h);
+ board.style.setProperty('--ratio',w/h);
+ places=Array.from({length:w*h},(_,i)=>{
+  if(stage===0)return [[51,69],[137,32],[243,54],[80,164],[172,131],[264,155],[36,249],[126,226],[228,262]][i];
+  const [x,y]=xy(i),t=stage*2.26;
+  const dx=Math.sin(t+y*1.69)*13+Math.cos(t*.63+x*2.8+y)*6;
+  const dy=Math.sin(t*.82+x*1.77)*14+Math.cos(x+y*2.93+t)*6;
+  return [Math.round(x*100+50+dx),Math.round(y*100+50+dy)];
+ });
+ links=[];
+ const nodes=[];
+ for(let i=0;i<w*h;i++){
+  if(!level.path.includes(i))continue;
+  const k=marks.indexOf(i),[x,y]=places[i];
+  nodes.push('<button id="t'+i+'" class="float" data-cell="'+i+'" style="left:'+x/w+'%;top:'+y/h+'%;--phase:-'+(i%9)*.36+'s" aria-label="'+(Math.floor(i/w)+1)+'行'+(i%w+1)+'列 '+(labels[k]||'舟')+'"><span class="wake"></span><span class="object">'+(icons[k]||boat)+'</span></button>');
+  for(const j of [i+1,i+w]){
+   if(!level.path.includes(j)||(j===i+1&&j%w===0))continue;
+   const [u,v]=places[j],bend=.10*Math.sin(i*1.73+j*2.47+stage)+.035;
+   const curve=' Q'+[(x+u)*.5-(v-y)*bend,(y+v)*.5+(u-x)*bend]+' ';
+   links.push({i,j,curve});
+  }
  }
- const [x,y]=pts.at(-1);
- if(pts.length>1)line+='L'+[x,y];
- const tip=level.marks.includes(path.at(-1))?'':'<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff8dc" stroke="#eea337" stroke-width="3"/>';
- return '<g class="aura" fill="none" stroke-linecap="round"><path d="'+line+'" stroke="#e59531" stroke-width="8"/><path d="'+line+'" stroke="#fff3ae" stroke-width="4"/>'+tip+'</g>';
+ $('cells').innerHTML=nodes.join('');
+ $('channels').innerHTML=links.map(({i,j,curve})=>'<path d="M'+places[i]+curve+places[j]+'"/>').join('')+'<path id="trailing"/>';
+}
+function silk(){
+ const tip=path.at(-1);
+ let d='M'+places[path[0]];
+ for(let n=1;n<path.length;n++){
+  const a=path[n-1],b=path[n];
+  const edge=links.find(o=>o.i===Math.min(a,b)&&o.j===Math.max(a,b));
+  d+=edge.curve+places[b];
+ }
+ const next=level.marks[passed()];
+ $('trailing').removeAttribute('d');
+ const available=[];
+ links.forEach(({i,j},k)=>{
+  const other=i===tip?j:j===tip?i:-1;
+  const enabled=other>=0&&!path.includes(other)&&(!level.marks.includes(other)||(other===next&&(next!==level.marks[3]||path.length===level.path.length-1)));
+  if(enabled)available.push(other);
+  const line=$('channels').children[k];
+  line.setAttribute('class',enabled?(i===tip?'open':'open reverse'):path.includes(i)||path.includes(j)?'closed':'');
+ });
+ $('thread').innerHTML=path.length===1?'':'<g class="aura" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#f49d4d" stroke-width="5"/><path d="'+d+'" stroke="#fff3b9" stroke-width="2.3"/></g>';
+ return available;
 }
 function draw(){
  checkpoint();
@@ -188,14 +233,16 @@ function draw(){
  if($('sequence').dataset.n!==String(n)){
   $('sequence').dataset.n=n;$('sequence').innerHTML=legend(n);
  }
- $('count').textContent=path.length+' / '+level.path.length+' マス';
+ $('count').textContent='灯り　'+path.length+' / '+level.path.length;
+ const available=silk();
+ if(!won&&!available.length)message('行き止まり。金の糸を戻してみよう');
  for(const j of level.path){
-  const c='tile'+(level.marks.includes(j)?' crest':'')+(path.includes(j)?' used':'')+(j===tip?' tip':'');
+  const c='float'+(available.includes(j)?' near':'')+(level.marks.includes(j)?' crest':'')+(path.includes(j)?' used':'')+(j===tip?' tip':'');
   if(tile(j).className!==c)tile(j).className=c;
  }
- $('thread').innerHTML=silk();
+
  $('undo').disabled=path.length===1||won;$('hint').disabled=$('reset').disabled=won;
- clearTimeout(timer);promptMove();
+ if(won||available.length){clearTimeout(timer);promptMove()}
 }
 function bloom(j){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -207,12 +254,12 @@ function bloom(j){
 function step(j){
  if(won||!level.path.includes(j)||j===path.at(-1))return;
  const [x,y]=xy(j),[a,b]=xy(path.at(-1));
- if(Math.abs(x-a)+Math.abs(y-b)!==1)return message('線の先から、上下左右に進もう');
+ if(Math.abs(x-a)+Math.abs(y-b)!==1)return message('光の道でつながった先へ進もう');
  if(j===path.at(-2))return undo();
- if(path.includes(j))return message('同じマスは一度だけ。線を戻してみよう');
+ if(path.includes(j))return message('通った灯りは一度だけ。線を戻そう');
  const mark=level.marks.indexOf(j);
  if(mark>=0&&mark!==passed())return message('先に'+labels[passed()]+'を通ろう');
- if(mark===3&&path.length+1!==level.path.length)return message('雪は最後。他のマスを先に通ろう');
+ if(mark===3&&path.length+1!==level.path.length)return message('雪は最後。ほかの灯りを先に通ろう');
  path.push(j);note((path.length-1)%8);
  if(mark>0){note(7,.13);bloom(j)}
  won=path.length===level.path.length;draw();
@@ -253,14 +300,18 @@ $('reset').onclick=()=>{path.length=1;draw()};
 $('hint').onclick=()=>{
  usedHint=true;checkpoint();
  const wrong=path.findIndex((id,i)=>id!==level.path[i]);
- if(wrong!==-1){tile(path[wrong-1]).classList.add('hinted');message('緑のマスまで線を戻してみよう')}
- else{tile(level.path[path.length]).classList.add('hinted');message('次は緑のマスへ')}
+ if(wrong!==-1){tile(path[wrong-1]).classList.add('hinted');message('緑の光まで線を戻してみよう')}
+ else{tile(level.path[path.length]).classList.add('hinted');message('次は緑の光へ')}
 };
 const board=$('board');
-function cell(e){
- const r=board.getBoundingClientRect(),x=(e.clientX-r.left)*level.w/r.width,y=(e.clientY-r.top)*level.h/r.height;
- if(x<0||x>=level.w||y<0||y>=level.h)return -1;
- return Math.floor(x)+level.w*Math.floor(y);
+function cell(e,r=board.getBoundingClientRect()){
+ const x=(e.clientX-r.left)*100*level.w/r.width,y=(e.clientY-r.top)*100*level.h/r.height;
+ let best=-1,dist=e.type==='pointerdown'?53:40;
+ for(const id of level.path){
+  const [a,b]=places[id],d=Math.hypot(x-a,y-b);
+  if(d<dist){best=id;dist=d}
+ }
+ return best;
 }
 board.onpointerdown=e=>{
  if(won||drag||e.button!==0)return;
@@ -269,7 +320,13 @@ board.onpointerdown=e=>{
 };
 board.onpointermove=e=>{
  if(drag?.id!==e.pointerId)return;
- const j=cell(e);if(j<0||j===drag.last)return;
+ const r=board.getBoundingClientRect();
+ const x0=(e.clientX-r.left)*100*level.w/r.width,y0=(e.clientY-r.top)*100*level.h/r.height;
+ const [tx,ty]=places[path.at(-1)];
+ const length=Math.hypot(x0-tx,y0-ty);
+ const ratio=Math.min(1,70/Math.max(1,length));
+ $('trailing').setAttribute('d',length>18&&length<122?'M'+[tx,ty]+'L'+[tx+ratio*(x0-tx),ty+ratio*(y0-ty)]:'');
+ const j=cell(e,r);if(j<0||j===drag.last)return;
  drag.last=j;
  const [x,y]=xy(path.at(-1)),[a,b]=xy(j);
  if(a!==x&&b!==y)return;
@@ -278,7 +335,7 @@ board.onpointermove=e=>{
   const old=path.at(-1);step(old+d);if(old===path.at(-1))break;
  }
 };
-board.onlostpointercapture=board.onpointercancel=board.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;flush()}};
+board.onlostpointercapture=board.onpointercancel=board.onpointerup=e=>{if(drag?.id===e.pointerId){drag=null;$('trailing').removeAttribute('d');flush()}};
 board.onclick=e=>{if(e.detail===0&&e.target.dataset.cell!=null)step(+e.target.dataset.cell)};
 document.addEventListener('keydown',e=>{
  if($('play').hidden||$('panel').open||won)return;
