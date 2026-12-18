@@ -362,3 +362,31 @@ body:not(.mobile) #prefs .padSetting9{display:none}
  #result #detail9:not([hidden]){margin-bottom:3px}
  body[data-state=result] #result{column-gap:14px}
 }
+
+/* Keep the driving line clear. Dock the turn and its warning under the map. */
+@media (orientation:portrait){
+ #hud{--map11:min(28vw,13dvh,140px);--nav11:calc(var(--top9) + 51px + var(--map11) * .696)}
+ #hud #map canvas{width:var(--map11);display:block}
+ #hud #nav9,#hud #advice,#hud:has(#nav9:not([hidden])) #advice{
+   left:auto;right:var(--right9);transform:none;top:var(--nav11);max-width:43vw;
+   text-align:right;letter-spacing:0;line-height:1.2;white-space:normal
+ }
+ #hud #nav9{width:min(128px,42vw);padding:4px 7px;clip-path:none;justify-content:space-between;gap:3px;border-radius:3px}
+ #hud #nav9 svg{width:25px;height:25px;flex:none}
+ #hud #nav9 small{white-space:nowrap;font-size:11px;display:block;line-height:14px}
+ #hud #nav9 strong{font-size:16px;line-height:17px}
+ #hud #advice{font-size:12px;padding:4px 8px}
+ #hud:has(#nav9:not([hidden])) #advice{top:calc(var(--nav11) + 41px)}
+ #hud #clock{min-width:min(39vw,152px);max-width:46vw;padding:0 4px 4px 0}
+ #hud #elapsed{font-size:clamp(21px,3.45dvh,29px);margin:3px 0 2px 6px}
+ #hud #sectorline{padding-left:6px;font-size:11px}
+ #hud #condition{margin:3px 0 0 6px;padding-top:3px}
+ #hud #tower9{font-size:11px}
+ #hud #tower9 li.self9{display:none}
+ #hud #tower9 li{min-height:17px}
+}
+@media (orientation:portrait) and (max-height:680px){
+ #hud:has(#nav9:not([hidden])) #map{visibility:hidden}
+ #hud:has(#nav9:not([hidden])){--nav11:calc(var(--top9) + 49px)}
+ #hud #elapsed{font-size:20px}
+}
