@@ -118,7 +118,7 @@ const lastServerKey=()=>'ea_server_'+me.id;
 function clearWorld(w){
   endNukeAim();nukePolicy=null;nukePending=null;nukeBusy=false;clearTimeout(nukeClock);
   EA.isAdmin=undefined;EA.adminQ=0;
-  ARMS=[];BOSSES=[];armyCache=null;EA.mapFinish=0;EA.viewAt=null;atlasTravel=atlasWide=null;stopMapMotion();stopGlobeMotion();
+  ARMS=[];BOSSES=[];armyCache=null;countryPins.clear();labelBand=-1;EA.mapFinish=0;EA.viewAt=null;atlasTravel=atlasWide=null;stopMapMotion();stopGlobeMotion();
   generation++;
   frontier?.reset(); clearInterval(EA.chatT);clearTimeout(EA.bpT);clearTimeout(EA.autoT);
   cancelAnimationFrame(moneyAnim);shownMoney=null;prevMe=null;if($('eaTim'))delete $('eaTim').dataset.expanded;
@@ -579,7 +579,9 @@ function floatProv(id,t,col){const p=P[id];if(EA.mode!=='map'){floatAt(innerWidt
 /* ---------- 上の表示 ---------- */
 let shownMoney=null,moneyAnim=0;
 function hud(){const n=$('eaNat');if(!n)return;const m=EA.me;
-  if(alive()){const N=m.n,st=m.st||{};n.innerHTML=flagImg(N.flag,30,20)+'<div style="min-width:0"><b>'+esc2(N.full_name)+'</b><small>'+esc2(N.title)+' '+esc2(me&&me.name||'')+' ・ 安定度 '+Math.round(N.stab)+' ・ '+(st.prov||0)+'州</small></div>';
+  // 同じ国情報の再受信で上部の国旗を作り直さない。
+  const showNation=html=>{if(n._eaTitle!==html){n.innerHTML=html;n._eaTitle=html}};
+  if(alive()){const N=m.n,st=m.st||{};showNation(flagImg(N.flag,30,20)+'<div style="min-width:0"><b>'+esc2(N.full_name)+'</b><small>'+esc2(N.title)+' '+esc2(me&&me.name||'')+' ・ 安定度 '+Math.round(N.stab)+' ・ '+(st.prov||0)+'州</small></div>');
     $('eaPw').querySelector('b').textContent=(st.pw||0).toLocaleString();
     const tgt=+N.money;if(shownMoney==null)shownMoney=tgt;const from=shownMoney;const t0=performance.now();cancelAnimationFrame(moneyAnim);
     // 全資源を毎フレーム作り直さず、変化のある金額だけを更新する。
@@ -600,7 +602,7 @@ function hud(){const n=$('eaNat');if(!n)return;const m=EA.me;
     }
     if(tgt-from>=50&&from>0)floatAt(70,(88+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t'))||0)),'+'+fm(tgt-from),'#9ff0c0');
     const ev=(m.events||[]).length;const bl=$('eaBell');bl.innerHTML=ico('bell')+(ev?'<span class="ea-badge">'+ev+'</span>':'');bl.classList.toggle('ring',ev>0);chatBadge()}
-  else{n.innerHTML='<div><b>まだ国がありません</b><small>まだ誰も治めていない土地をえらんで建国しよう</small></div>';$('eaPw').querySelector('b').textContent='—';$('eaRes').innerHTML='';$('eaBell').innerHTML=ico('bell')}
+  else{showNation('<div><b>まだ国がありません</b><small>まだ誰も治めていない土地をえらんで建国しよう</small></div>');$('eaPw').querySelector('b').textContent='—';$('eaRes').innerHTML='';$('eaBell').innerHTML=ico('bell')}
   $('eaView').innerHTML=ico(EA.mode==='map'?'globe':'map')}
 let legT=0;function legend(){const l=$('eaLegend');if(!l)return;l.classList.toggle('on',EA.pol);clearTimeout(legT);legT=setTimeout(()=>l.classList.remove('on'),3200)}
 function resBar(){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};const pr=st.prod||{},nd=st.need||{};
@@ -819,7 +821,7 @@ function atlasPlacement(c,view,w,h){
   if(scale>view.maxScale||dx>.001||dy>.001||dx+c.width*scale<w-.001||dy+c.height*scale<h-.001)return null;
   return {c,dx,dy,scale};
 }
-function atlasBackdrop(g,now,mk){
+function atlasBackdrop(g,mk){
   const stamp=performance.now(),w=mctx.canvas.width,h=mctx.canvas.height;
   if(!w||!h)return;
   const padPx=Math.round(52*V.dpr),key=[V.w,V.h,V.dpr,EA.pol,EA.resHL,mk,EA.home,EA.wid].join('|');
@@ -845,7 +847,7 @@ function atlasBackdrop(g,now,mk){
       const tw=Math.ceil(V.w*ratio)+pad*2,th=Math.ceil(V.h*ratio)+pad*2;
       if(c.width!==tw||c.height!==th){c.width=tw;c.height=th}
       atlasTravel={c,...EA.viewAt,pixelScale:V.s*ratio,maxScale:1.65*V.dpr/ratio,key,world:EA.world};
-      paintAtlas(c,ratio,pad,true,mk,now);
+      paintAtlas(c,ratio,pad,true,mk);
       place=atlasPlacement(c,atlasTravel,w,h);
     }
   }
@@ -855,7 +857,7 @@ function atlasBackdrop(g,now,mk){
     if(c.width!==w+2*padPx||c.height!==h+2*padPx){c.width=w+2*padPx;c.height=h+2*padPx}
     EA.baseView={...EA.viewAt,pixelScale:V.s*V.dpr,maxScale:1.24,key};
     EA.baseW=EA.world;EA.baseDirty=false;
-    paintAtlas(c,V.dpr,padPx,false,mk,now);
+    paintAtlas(c,V.dpr,padPx,false,mk);
     place={c,dx:-padPx,dy:-padPx,scale:1};
   }
   if(!busy)EA.mapFinish=0;
@@ -886,7 +888,7 @@ function atlasOverview(mk){
   atlasWide={c,style,world:EA.world,stamp};
   return c;
 }
-function paintAtlas(canvas,ratio,padPx,preview,mk,now){
+function paintAtlas(canvas,ratio,padPx,preview,mk){
   const g=canvas.getContext('2d',{alpha:false}),s=V.s,pad=padPx/ratio;
   g.setTransform(ratio,0,0,ratio,padPx,padPx);
   atlasSea(g,pad);
@@ -903,8 +905,6 @@ function paintAtlas(canvas,ratio,padPx,preview,mk,now){
       atlasLand(g,s,paths,vis,preview,mk);
     }
   }
-  g.setTransform(ratio,0,0,ratio,padPx,padPx);
-  drawLabels(g,now);
 }
 function atlasLand(g,s,paths,vis,preview,mk){
     if(EA.pol){
@@ -932,7 +932,7 @@ function atlasLand(g,s,paths,vis,preview,mk){
 function drawMap(){
   if(!mctx||EA.mode!=='map')return;
   const g=mctx,s=V.s,now=atlasMotion.matches?0:performance.now()/1000,mk=myKey();
-  atlasBackdrop(g,now,mk);
+  atlasBackdrop(g,mk);
   if(EA.home)homeDim(g,s,mk);
   for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<0||x0>V.w)continue;
     g.setTransform(V.dpr*s,0,0,V.dpr*s,V.dpr*x0,V.dpr*(-V.cy*s+V.h/2));
@@ -953,13 +953,16 @@ function drawMap(){
     if(EA.plan&&EA.plan.path){g.strokeStyle='#ffd17d';g.lineWidth=3/s;g.setLineDash([7/s,6/s]);g.lineDashOffset=-now*20/s;g.beginPath();const a0=P[EA.plan.from];g.moveTo(a0.lx,a0.ly);{let px=a0.lx;EA.plan.path.forEach(id=>{const q=P[id];let dx=q.lx-px;if(Math.abs(dx)>S/2)dx-=Math.sign(dx)*S;px+=dx;g.lineTo(px,q.ly)})}g.save();g.setLineDash([]);g.strokeStyle='rgba(24,29,32,.68)';g.lineWidth=4.7/s;g.stroke();g.restore();g.stroke();g.setLineDash([])}
     drawFront(g,s,now);fxDraw(g,s,now);
   }
-  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawBosses(g,now);drawArmies(g,now);drawPickRing(g,now);if(EA.home)homeBadges(g)}
+  // 地形用の余白や縮尺を引き継がず、名前は現在の画面座標で重ねる。
+  g.setTransform(V.dpr,0,0,V.dpr,0,0);drawLabels(g);drawBosses(g,now);drawArmies(g,now);drawPickRing(g,now);if(EA.home)homeBadges(g)}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function skull(g,x,y,r,lv){g.save();g.translate(x,y);g.fillStyle='rgba(20,6,6,.85)';g.beginPath();g.arc(0,0,r+3,0,7);g.fill();g.strokeStyle='#ff6a5a';g.lineWidth=1.6;g.stroke();
   g.fillStyle='#ffe0d8';g.beginPath();g.arc(0,-r*.15,r*.62,0,7);g.fill();g.fillRect(-r*.36,r*.2,r*.72,r*.42);g.fillStyle='#2a0808';g.beginPath();g.arc(-r*.24,-r*.18,r*.17,0,7);g.arc(r*.24,-r*.18,r*.17,0,7);g.fill();
   for(let i=0;i<lv;i++){g.fillStyle='#ff6a5a';g.beginPath();g.arc((i-(lv-1)/2)*5,r+7,1.9,0,7);g.fill()}g.restore()}
 // 優先度は戦場・部隊 > プレイヤー > 資源 > CPU > 州名 > 都市。縮小時は文字の重なりを抑える。
-function drawLabels(g,now){
+let countryPins=new Map(),labelBand=-1;
+function drawLabels(g){
+  g.save();
   const s=V.s,boxes=mapObstacles.slice(),NL=natLabels(g,s),world=EA.world||{};
   const visible=(x,y,r=60)=>x>-r&&x<V.w+r&&y>-r&&y<V.h+r;
   const free=(x,y,w,h)=>!boxes.some(b=>x+w/2>b[0]&&x-w/2<b[2]&&y+h/2>b[1]&&y-h/2<b[3]);
@@ -967,36 +970,33 @@ function drawLabels(g,now){
   const reserve=(id,dy,w,h)=>{const p=P[id];if(!p)return;const x=wrapX(p.lx),y=sy(p.ly)+dy;if(visible(x,y))keep(x,y,w,h)};
   const label=(text,x,y,ink,halo)=>{g.strokeStyle=halo||'rgba(8,26,37,.7)';g.lineWidth=3;g.strokeText(text,x,y);g.fillStyle=ink;g.fillText(text,x,y)};
   const box=(x,y,w,h,c,edge,r=5)=>{rr(g,x-w/2,y-h/2,w,h,r);g.fillStyle=c;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;g.stroke()}};
-  g.save();g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
   const layout=armyView();
   for(const m of layout.marks)keep(m.x,m.y,m.small?47:54,m.small?24:58);
   for(const b of world.boss||[])reserve(b.prov,-8,82,100);
   for(const b of layout.wars)keep(b.x,b.y,60,58);
-  let militia=0;
-  if(!EA.hideArmies&&s>=1.5)EA.mil.forEach((lv,id)=>{
-    if(EA.ownMap.has(id))return;const p=P[id];const x=wrapX(p.lx),y=sy(p.ly)-(s>=2.8?6:0);
-    if(!visible(x,y,20)||militia>=(s<2.5?10:30)||!free(x,y,26,32))return;militia++;skull(g,x,y,Math.min(9,5+s*.8),lv);keep(x,y+2,23,29)
-  });
   let nameCount=0;
-  const nameLimit=s<.8?3:s<1.45?5:s<3.4?8:18;
-  NL.sort((a,b)=>b.me-a.me||b.main-a.main).forEach(l=>{
-    if(!l.me&&nameCount>=nameLimit)return;
+  const pins=new Map(),offsets=[[0,0],[0,-21],[0,30],[.55,-8],[-.55,-8],[0,64],[.6,46],[-.6,46],[0,-48],[0,86]];
+  // ピンチ中に倍率が境目で小さく揺れても、表示枠を増減しない。
+  const steps=[.8,1.45,3.4];
+  if(labelBand<0)labelBand=steps.filter(t=>s>=t).length;
+  while(labelBand<steps.length&&s>=steps[labelBand]*1.035)labelBand++;
+  while(labelBand>0&&s<steps[labelBand-1]*.965)labelBand--;
+  const nameLimit=[3,5,8,18][labelBand];
+  // データの取得順に左右されず、自国、選択した国、表示中の国を優先する。
+  NL.sort((a,b)=>b.me-a.me||b.focus-a.focus||Number(!!b.prev)-Number(!!a.prev)||b.main-a.main||b.area-a.area||a.id-b.id).forEach(l=>{
+    if(nameCount>=nameLimit||pins.has(l.key))return;
     const N=l.N,tag=l.main&&N.al&&N.al.tag,fw=l.main?21:15,fh=l.main?14:10,w=l.tw+fw+18,h=l.main?25:20;
     const ax=l.x,ay=l.y+(l.main?40:14),extra=tag?15:0;
-    let x=ax,y=l.y,found=false;
-    for(const [dx,dy] of [[0,0],[0,-21],[0,30],[.55,-8],[-.55,-8],[0,64],[.6,46],[-.6,46]]){
-      const nx=Math.max(w/2+5,Math.min(V.w-w/2-5,ax+dx*w)),ny=l.y+dy;
-      if(Math.abs(nx-ax)>w*.82||ny<0||ny>V.h||!free(nx,ny-extra/2,w+6,h+extra+6))continue;
-      x=nx;y=ny;found=true;break
+    let x,y;
+    const slots=l.me||l.focus?[...offsets,[0,-78],[0,113],[.78,80],[-.78,80]]:offsets;
+    const choices=l.prev?[l.prev.offset,...slots]:slots;
+    for(const offset of choices){
+      const [dx,dy]=offset,nx=Math.max(w/2+5,Math.min(V.w-w/2-5,ax+dx*w)),ny=l.y+dy;
+      if(Math.abs(nx-ax)>w*.82||ny<h/2+extra+3||ny>V.h-h/2-3||!free(nx,ny-extra/2,w+6,h+extra+6))continue;
+      x=nx;y=ny;pins.set(l.key,{id:l.id,offset});break
     }
-    if(!found&&l.me&&l.main){
-      for(const offset of [-48,86,-78,113]){
-        const nx=Math.max(w/2+5,Math.min(V.w-w/2-5,ax)),ny=l.y+offset;
-        if(ny<19||ny>V.h-19||!free(nx,ny-extra/2,w+6,h+extra+6))continue;
-        x=nx;y=ny;found=true;break
-      }
-    }
-    if(!found)return;
+    if(x==null)return;
     nameCount++;keep(x,y-extra/2,w+6,h+extra+6);
     const edge=l.me?'#81e6cf':'rgba(239,245,236,.5)';
     if(Math.abs(y-ay)>19||Math.abs(x-ax)>w/2){
@@ -1008,6 +1008,12 @@ function drawLabels(g,now){
     g.font=l.main?'900 13px sans-serif':'800 10.5px sans-serif';g.fillStyle='#fffbed';g.fillText(N.name,x+fw/2+2,y+.5);
     if(tag){g.font='800 10px sans-serif';const wt=g.measureText(tag).width+14;
       box(x,y-20,wt,14,'#142535',N.al.color||edge,4);g.fillStyle='#f6f3e9';g.fillText(tag,x,y-19.5)}
+  });
+  countryPins=pins;
+  let militia=0;
+  if(!EA.hideArmies&&s>=1.5)EA.mil.forEach((lv,id)=>{
+    if(EA.ownMap.has(id))return;const p=P[id];const x=wrapX(p.lx),y=sy(p.ly)-(s>=2.8?6:0);
+    if(!visible(x,y,20)||militia>=(s<2.5?10:30)||!free(x,y,26,32))return;militia++;skull(g,x,y,Math.min(9,5+s*.8),lv);keep(x,y+2,23,29)
   });
   if(EA.resHL&&s>=1.35){
     const k=EA.resHL,ri=RES.indexOf(k),col=RESC[k];g.font='800 11px sans-serif';
@@ -1022,11 +1028,11 @@ function drawLabels(g,now){
   // 同じ縮尺ではGDPの高い都市国家のラベルを先に置く。
   const cand=[];const big=s<1.6;
   EA.cpuCap.forEach((code,id)=>{
-    if(EA.ownMap.has(id))return;const p=P[id];if(big&&p.gdp<350000)return;
-    const w=(p.bb[2]-p.bb[0])*s;if(!big&&w<34)return;
-    const x=wrapX(p.lx),y=sy(p.ly);if(visible(x,y))cand.push([p.gdp,code,x,y])
+    if(EA.ownMap.has(id))return;const p=P[id],w=(p.bb[2]-p.bb[0])*s;
+    if(p.gdp<350000&&(big||w<34))return;
+    const x=wrapX(p.lx),y=sy(p.ly);if(visible(x,y))cand.push([p.gdp,code,x,y,id])
   });
-  cand.sort((a,b)=>b[0]-a[0]);cand.forEach(([gd,code,x,y])=>{
+  cand.sort((a,b)=>b[0]-a[0]||a[4]-b[4]);cand.forEach(([gd,code,x,y])=>{
     if(nameCount>=nameLimit)return;
     const nm=cpuName(code);g.font='700 '+(s>=3?12:11)+'px sans-serif';
     const w=g.measureText(nm).width+36;if(x<w/2||x>V.w-w/2||!free(x,y,w+6,24))return;nameCount++;keep(x,y,w+6,24);
@@ -1060,13 +1066,55 @@ function drawLabels(g,now){
 }
 function natClusters(){if(EA._nlW===EA.world&&EA._nl)return EA._nl;const out={},seen=new Set();
   EA.ownMap.forEach((k,id)=>{if(!k.startsWith('u:')||seen.has(id))return;const st=[id],cl=[];seen.add(id);while(st.length){const c=st.pop();cl.push(c);for(const nb of P[c].nb){if(!seen.has(nb)&&EA.ownMap.get(nb)===k){seen.add(nb);st.push(nb)}}}
-    let x=0,y=0,w=0;cl.forEach(i=>{const p=P[i],a=Math.max(1,p.area);x+=p.lx*a;y+=p.ly*a;w+=a});x/=w;y/=w;let best=cl[0],bd=1e18;cl.forEach(i=>{const p=P[i],d=(p.lx-x)**2+(p.ly-y)**2;if(d<bd){bd=d;best=i}});
+    let x=0,y=0,w=0;cl.forEach(i=>{const p=P[i],a=Math.max(1,p.area);x+=p.lx*a;y+=p.ly*a;w+=a});x/=w;y/=w;let best=cl[0],bd=1e18;cl.forEach(i=>{const p=P[i],d=(p.lx-x)**2+(p.ly-y)**2;if(d<bd||d===bd&&i<best){bd=d;best=i}});
     const N=EA.nat[k];(out[k]||(out[k]=[])).push({ids:cl,area:w,at:best,cap:!!(N&&cl.includes(N.capital))})});
-  for(const k in out)out[k].sort((a,b)=>(b.cap-a.cap)||(b.area-a.area));EA._nl=out;EA._nlW=EA.world;return out}
-function natLabels(g,s){const L=[];if(!EA.nat||!EA.world)return L;const mk=myKey(),C=natClusters();
-  for(const k in C){const N=EA.nat[k];if(!N)continue;C[k].forEach((c,i)=>{const p=P[c.at];if(i>0&&(p.bb[2]-p.bb[0])*s<26&&s<2)return;const x=wrapX(p.lx),y=sy(p.ly)-(i?14:40);if(x<-80||x>V.w+80||y<-30||y>V.h+30)return;
-    g.font=i?'800 10.5px sans-serif':'900 13px sans-serif';const tw=g.measureText(N.name).width;L.push({N,x,y,tw,main:i===0,me:k===mk,r:i?[x-tw/2-20,y-10,x+tw/2+8,y+10]:[x-tw/2-29,y-15,x+tw/2+11,y+15]})})}
-  return L}
+  for(const k in out)out[k].sort((a,b)=>(b.cap-a.cap)||(b.area-a.area)||a.at-b.at);EA._nl=out;EA._nlW=EA.world;return out}
+function natLabels(g,s){
+  const L=[];if(!EA.nat||!EA.world)return L;
+  const mk=myKey(),clusters=natClusters(),sel=EA.sel,focus=sel==null?null:EA.ownMap.get(sel);
+  const visible=id=>{
+    const p=P[id],x=wrapX(p.lx),y=sy(p.ly);
+    return x>=0&&x<=V.w&&y>=0&&y<=V.h&&!mapObstacles.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])
+  };
+  for(const key in clusters){
+    const N=EA.nat[key];if(!N)continue;
+    const prev=countryPins.get(key);
+    // 広い領土では中心が外に出ても、画面内の同じ国の州に国旗を残す。
+    let id,group;
+    for(const c of clusters[key]){
+      if(key===focus&&c.ids.includes(sel)&&visible(sel)){id=sel;group=c;break}
+      if(prev&&c.ids.includes(prev.id)&&visible(prev.id)){id=prev.id;group=c;if(key!==focus)break}
+      if(id!=null)continue;
+      let candidate=c.at;
+      if(!visible(candidate)){
+        let best=Infinity;
+        for(const i of c.ids){
+          if(!visible(i))continue;
+          const p=P[i],d=mapDx(p.lx-V.cx)**2+(p.ly-V.cy)**2;
+          if(d<best||d===best&&i<candidate){best=d;candidate=i}
+        }
+        if(best===Infinity)continue
+      }
+      id=candidate;group=c;
+      if(!prev&&key!==focus)break
+    }
+    if(id==null)continue;
+    const p=P[id],main=group===clusters[key][0]||key===mk||key===focus;
+    g.font=main?'900 13px sans-serif':'800 10.5px sans-serif';
+    L.push({N,key,id,x:wrapX(p.lx),y:sy(p.ly)-(main?40:14),main,area:group.area,
+      tw:g.measureText(N.name).width,me:key===mk,focus:key===focus,prev:prev?.id===id?prev:null})
+  }
+  // 拡大して州の中心が画面外でも、実際に中央を覆う領土を表示。
+  if(s>=2.8&&EA.ownMap.size){
+    const id=provAtW(V.cx,V.cy),key=id==null?null:EA.ownMap.get(id),N=EA.nat[key];
+    if(N&&!L.some(l=>l.key===key)){
+      g.font='900 13px sans-serif';
+      L.push({N,key,id,x:V.w/2,y:V.h/2-40,main:true,area:P[id].area,tw:g.measureText(N.name).width,
+        me:key===mk,focus:true,prev:null})
+    }
+  }
+  return L
+}
 // 部隊：州ごと・持ち主ごとに1つにまとめる（移動中はなめらかに動く）
 let ARMS=[];
 const UL={inf:'歩',art:'砲',arm:'戦',air:'空',nav:'艦'};
