@@ -218,7 +218,7 @@ async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if
   oldB.forEach(p=>{if(!EA.bat.has(p))fxEnd(p)});
   try{if(warPrev&&warPrev.length)warWinCheck(warPrev,old)}catch(e){}
   EA.dirty=true;ovDirty=true;hud();try{alertCheck()}catch(e){}try{bossWatch()}catch(e){}}
-async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;EA.me=m;if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('dot',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
+async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;EA.me=m;if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('ea-has-report',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
 async function refreshAll(){await Promise.all([refreshWorld(),refreshMe()])}
 const myKey=()=>me?'u:'+me.id:'';
 const alive=()=>!!(EA.me&&EA.me.n&&EA.me.n.alive);
@@ -490,7 +490,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 .ea-gcard{--rc:#9ab;perspective:600px;opacity:0;animation:gin .55s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}.ea-gcard .in{display:flex;flex-direction:column;align-items:center;gap:3px}.ea-gcard b{font-size:10px;line-height:1.2}.ea-gcard small{font-size:9.5px;color:#ffcf4a;font-weight:800}
 @keyframes gin{0%{opacity:0;transform:translateY(16px) rotateY(90deg) scale(.7)}100%{opacity:1;transform:none}}
 .ea-li.unread{border-color:rgba(255,207,74,.5);background:rgba(255,207,74,.08)}
-#eaNav button.dot{position:relative}#eaNav button.dot::after{content:'';position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 2px #0b1430}
+#eaNav button.ea-has-report{position:relative}#eaNav button.ea-has-report::after{content:'';position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 2px #0b1430}
 #eaModal.rp-on{align-items:stretch;justify-content:stretch;padding:0}
 .ea-rp{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#2b1b2e,#070a16 70%);padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden}
 .rp-top{display:flex;align-items:center;gap:8px}.rp-top h4{flex:1;margin:0;font-size:18px}.rp-top small{position:absolute;top:calc(env(safe-area-inset-top) + 2px);left:14px;font-size:10.5px;opacity:.65}
@@ -527,7 +527,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 /* ---------- 画面の骨組み ---------- */
 function build(){if($('eaUI'))return;css();
  for(const file of ['earth-atlas','earth-frontier','earth-summit','earth-comms','earth-polish','earth-orbit','earth-siege','earth-branches']){
-    const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v=7';document.head.appendChild(link)
+    const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-atlas'||file==='earth-polish'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
  const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=7';document.head.appendChild(preload);
