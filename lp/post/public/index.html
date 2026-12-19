@@ -393,8 +393,6 @@ body:has(.ans-ov,.st-ov,.sh-ov,.ba-ov,.selgo,.tut-ov,.lg-ov) #previewBack{displa
 body.demo .lnk,body.demo #iShare,body.demo #iHub,body.demo .howig,body.demo .atm,body.demo .st-how,body.demo [data-rep]{display:none}
 body.demo .bh-btns{grid-template-columns:1fr}
 
-#playMail{position:absolute;inset:auto -5px auto auto;top:calc(clamp(255px,69vw,330px) - 52px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;padding:0;border:none;background:none;touch-action:manipulation}
-#playMail svg{width:34px;height:34px;border-radius:50%;padding:6px;background:#142b43e6;color:#fffdf5;border:1px solid #fffbf366}
 @media(max-width:340px){.hd .brand{font-size:16px;gap:5px}.hero h1{letter-spacing:0}}
 
 #stSave{background-color:var(--acc);color:#fff}
@@ -519,10 +517,6 @@ const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 const quietUI=()=>document.documentElement.classList.contains('still');
 function setMotion(off){
   document.documentElement.classList.toggle('still',off);
-  const bt=$('playMail');
-  if(!bt)return;
-  bt.setAttribute('aria-label',off?'アニメーションを再生':'アニメーションを止める');
-  bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+(off?'M7 4L20 12 7 20Z':'M6 5h4v14H6z M14 5h4v14h-4z')+'"/></svg>';
 }
 setMotion(motionPreference.matches);
 motionPreference.addEventListener?.('change',ev=>setMotion(ev.matches));
@@ -726,13 +720,11 @@ let MYBOX=null;
 async function myBox(){if(MYBOX!==null)return MYBOX;try{await ensureAuth();const{data}=await sb.rpc('hp_inbox');MYBOX=data&&data.box?data:false}catch(e){MYBOX=false}return MYBOX}
 /* ---- ホーム ---- */
 async function home(){show('vHome');const v=$('vHome');v.innerHTML='<div class="spin"></div>';const mb=await myBox();if(mb){inbox();return}
-  v.innerHTML='<div class="stg"><div class="hero"><button class="village" type="button" aria-label="ポストをタップして手紙を入れる">'+eveningTown()+'<span class="pbox">'+POSTSVG+'</span></button><button id="playMail" type="button"></button><h1>ひみつの手紙、届けよう。</h1><p>'+(tryPost?'この画面だけで、質問と回答を試せます。<br>再読み込みすると手紙は消えます。':'自分だけのポストに匿名の質問が届くよ。<br>回答は画像にして、ストーリーにも。')+'</p></div>'+
+  v.innerHTML='<div class="stg"><div class="hero"><button class="village" type="button" aria-label="ポストをタップして手紙を入れる">'+eveningTown()+'<span class="pbox">'+POSTSVG+'</span></button><h1>ひみつの手紙、届けよう。</h1><p>'+(tryPost?'この画面だけで、質問と回答を試せます。<br>再読み込みすると手紙は消えます。':'自分だけのポストに匿名の質問が届くよ。<br>回答は画像にして、ストーリーにも。')+'</p></div>'+
   '<div class="card form"><label class="lbl" style="margin-top:0" for="hName">ニックネーム</label><input class="inp" id="hName" maxlength="10" placeholder="例：ゆう"><label class="lbl" for="hBio">ひとこと（任意）</label><input class="inp" id="hBio" maxlength="60" placeholder="なんでも気軽に送ってね"><label class="agree"><input type="checkbox" id="hAgree"><span><button data-lg="terms">利用規約</button>に同意します（13歳以上）</span></label><button class="btn" id="hOpen">ポストを設置する</button></div>'+
   '<p class="muted center" style="font-size:12px;margin-top:14px">ひどい言葉は自動で止まります。送った人をブロックすることもできます</p>'+atsumaruCard('post_home')+footer()+'</div>';
-  setMotion(quietUI());
-  $('playMail').onclick=()=>setMotion(!quietUI());
   v.querySelector('.village').onclick=()=>{
-    if(quietUI()){toast('右下の再生ボタンで手紙が動くよ');return}
+    if(quietUI())return
     hap(12);
     v.querySelectorAll('.mailbox *').forEach(el=>el.getAnimations?.().forEach(a=>{a.currentTime=0;a.play()}));
   };
