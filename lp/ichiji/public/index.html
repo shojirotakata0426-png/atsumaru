@@ -200,6 +200,28 @@ body,.sheet{
 @media(prefers-reduced-motion:reduce){.drop{animation:none}.on .hanko{animation:none;opacity:.9;transform:rotate(-8deg)}}
 
 </style>
+<style>
+
+
+#sampleInk{display:block;position:relative;width:1em;height:1em}
+#sampleInk.writing{color:transparent}
+#sampleInk canvas{position:absolute;inset:0;width:100%;height:100%}
+.vlist{gap:clamp(1px,1.5vw,9px);margin:0 auto 17px;opacity:1}
+.vlist button{display:block;font:700 21px var(--mincho,serif);background:transparent;border:1px solid #926f4244;border-radius:2px;color:#574532;width:clamp(36px,11.5vw,44px);height:44px}
+.vlist button[aria-pressed=true]{color:#a42316;border:3px double currentColor;transform:rotate(-5deg)}
+.hero{height:clamp(230px,34svh,295px)}
+.enso{height:100%;width:auto;max-width:100%}
+.hero-k{font-size:clamp(105px,15.8svh,132px)}
+.hero-k small{margin-top:9px}
+@media(prefers-reduced-motion:no-preference){
+ .enso path{animation-duration:1.42s}
+ .on .hanko{animation-delay:.87s}
+ .on .rtitle,.on .rbody{animation:fade .46s .82s backwards}
+ .vlist button{animation:tryInk .38s var(--wait) backwards}
+ @keyframes tryInk{from{transform:translateY(-8px);opacity:0}}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -228,13 +250,14 @@ body,.sheet{
       </g>
       <g fill="#b28b47" transform="rotate(22 155 155)"><rect x="203" y="14" width="8" height="6"/><rect x="214" y="21" width="4" height="4"/><rect x="91" y="274" width="6" height="9"/><rect x="84" y="285" width="5" height="3"/></g>
     </svg>
-    <div class="hero-k">年<small>二〇二六</small></div>
+    <div class="hero-k"><span id="sampleInk" aria-hidden="true">年</span><small>二〇二六</small></div>
   </div>
+  <div class="vlist" role="group" aria-label="字を選んで試し書き"><button aria-label="「挑」を試し書き" aria-pressed="false">挑</button><button aria-label="「縁」を試し書き" aria-pressed="false">縁</button><button aria-label="「笑」を試し書き" aria-pressed="false">笑</button><button aria-label="「芽」を試し書き" aria-pressed="false">芽</button><button aria-label="「旅」を試し書き" aria-pressed="false">旅</button><button aria-label="「燃」を試し書き" aria-pressed="false">燃</button></div>
   <h1>ことしの一字</h1>
   <p class="lead">10の質問に答えるだけ。<br>あなたの一年を、漢字ひと文字に。</p>
   <button class="btn btn-ink" id="start">診断をはじめる</button>
   <p class="note">所要時間 およそ1分 ／ 名前などの入力はありません</p>
-  <div class="vlist" aria-hidden="true"><span>挑</span><span>縁</span><span>笑</span><span>芽</span><span>旅</span><span>燃</span></div>
+  
 </section>
 
 <section id="quiz" class="screen">
@@ -473,7 +496,9 @@ var hand="0232 101918 0433 ", thread="200221 31230233 2334 1419 0608 2537 ",
     tree="1595 4459 4508 4598", pair="4191 4393 5096 7396 4595 4797 4999",
     market="4292 6064 5383 4546 459596 577508 77799998",
     bird="5113 3239 6072 3292 6298 3494 3696 3898";
+window.previewInk=writeInk;
 var brushMap={
+ 年:"2003 2191 1273 2326 0595 5159",
  挑:hand+"4163 6397 4466 6394 823899 82899798",
  楽:"5041 3134 316164 3262 3464 0122 0423 9272 7384 "+tree,
  縁:thread+"518173 5282 4494 6445 65867968 756648 756849 9586 7599",
@@ -536,8 +561,8 @@ var brushMap={
  爆:fire+"5253 529293 5191 5393 4494 5556 7576 4696 5547 7597 4758 4958 666958 9788 7899",
  集:"4013 2225 5061 2292 5355 2393 2494 2595 0696 4549 4609 4699"
 };
-function writeInk(letter){
-  var host=$("rk");
+function writeInk(letter,host){
+  host=host||$("rk");
   if(reduce||!brushMap[letter])return;
   var sheet=document.createElement("canvas"),size=320;
   sheet.width=sheet.height=size;
@@ -578,7 +603,7 @@ function writeInk(letter){
   var frame=0,start=performance.now();
   function stroke(now){
     if(!sheet.isConnected)return;
-    var end=Math.min(60,1+Math.floor((now-start)/12));
+    var end=Math.min(60,1+Math.floor((now-start)/(host.id==="sampleInk"?18:14)));
     while(frame<end){
       times[frame++].forEach(function(i){
         data[i]=original[i]; data[i-1]=original[i-1]; data[i-2]=original[i-2]; data[i-3]=original[i-3];
@@ -723,6 +748,21 @@ try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 $("hsb").addEventListener("click",hsOpen);(function(){var n=hsGet().length;if(n)$("hsb").textContent="これまでの結果（"+n+"）";})();
 var p = new URLSearchParams(location.search).get("k");
 if (p && ORDER.indexOf(p)>=0) openResult(p, false);
+})();
+</script>
+<script>
+(()=>{
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ 
+ const sample=document.getElementById('sampleInk'),buttons=[...document.querySelectorAll('.vlist button')];
+ function paint(k){
+  sample.classList.remove('writing');sample.textContent=k;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+  if(!quiet.matches)window.previewInk(k,sample);
+ }
+ buttons.forEach((b,i)=>{b.style.setProperty('--wait',(.48+i*.075)+'s');b.onclick=()=>paint(b.getAttribute('aria-pressed')==='true'?'年':b.textContent)});
+ paint('年');
+
 })();
 </script>
 </body>
