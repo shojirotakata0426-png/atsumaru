@@ -205,6 +205,22 @@ h1{font-size:clamp(31px,9vw,38px);letter-spacing:.11em;text-indent:.11em}
 @media(prefers-reduced-motion:reduce){#well i,.on .chip,.chip canvas,.palette,.drops i{animation:none!important}.drops i:nth-child(2){transform:translateX(12px)}}
 
 </style>
+<style>
+
+
+.palette{cursor:pointer;touch-action:manipulation;animation:none}
+#paletteInk{position:relative;aspect-ratio:1;isolation:isolate}
+.palette{overflow:clip}
+#paletteInk canvas{position:absolute;width:40%}
+@media(prefers-reduced-motion:no-preference){
+ #paletteInk{animation:turnWheel 72s linear infinite}
+ #paletteInk canvas{animation:pigmentDrop .58s var(--t) cubic-bezier(.16,.84,.3,1.25) both}
+ .chip>div,.chip .hex{animation:fade .38s .45s backwards}
+ @keyframes pigmentDrop{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
+ @keyframes turnWheel{to{transform:rotate(360deg)}}
+}
+
+</style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -212,9 +228,9 @@ h1{font-size:clamp(31px,9vw,38px);letter-spacing:.11em;text-indent:.11em}
 
 <section id="top" class="screen on">
   <div class="top-bar"><span>性格の色 診断</span><span>全100色</span></div>
-  <div class="palette" id="palette" aria-hidden="true"><canvas id="paletteInk" width="640" height="640"></canvas><b>あなたは<br>何色？</b></div>
+  <div class="palette" id="palette" role="button" tabindex="0" aria-label="絵の具を混ぜ直す"><div id="paletteInk"></div><b>あなたは<br>何色？</b></div>
   <h1>ココロノイロ</h1>
-  <p class="lead">10の質問に答えると、<br>あなたの性格をあらわす色が見つかります。</p>
+  <p class="lead">10の質問に答えると、<br>あなたの性格を色で表します。</p>
   <button class="btn btn-main" id="start">診断する</button>
   <p class="note">およそ1分 ／ 名前などの入力はありません</p>
 </section>
@@ -470,13 +486,17 @@ function wash(ctx,cx,cy,radius,color,seed){
   ctx.restore();
 }
 (function(){
-  var c=$("paletteInk"),ctx=c.getContext("2d");
-  if(!ctx)return;
+  var c=$("paletteInk");
   var colors=["#e36149","#fa9842","#f4c039","#9bba54","#48ad81","#209caa","#3373b6","#414584","#ae6381","#dd435a"];
-  ctx.globalCompositeOperation="multiply";
   colors.forEach(function(color,i){
-    var a=i*Math.PI*2/colors.length-1.86;
-    wash(ctx,320+Math.cos(a)*196,320+Math.sin(a)*196,85,color,i*53+1);
+    var a=i*Math.PI*2/colors.length-1.86, dot=document.createElement("canvas");
+    dot.width=dot.height=256;
+    var ctx=dot.getContext("2d");if(!ctx)return;
+    dot.style.left=(30+Math.cos(a)*30.625)+"%";dot.style.top=(30+Math.sin(a)*30.625)+"%";
+    dot.style.setProperty("--dx",(-Math.cos(a)*76)+"%");dot.style.setProperty("--dy",(-Math.sin(a)*76)+"%");
+    dot.style.setProperty("--t",(.09*i)+"s");
+    wash(ctx,128,128,85,color,i*53+1);
+    c.appendChild(dot);
   });
 })();
 var pigment=["#ed735b","#ecaa42","#45aa9f","#3375a4","#ad668c"];
@@ -693,6 +713,16 @@ $("wheel").addEventListener("click",function(e){ var b=e.target.closest("button"
 if (VS){ var st=$("start"); if(st) st.insertAdjacentHTML("beforebegin",'<div class="vsb">友だちのココロノイロは<br><b style="color:'+C[VS].h+'">●</b> '+C[VS].n+'。あなたは何色？</div>'); }
 var q=new URLSearchParams(location.search).get("c");
 if (q && ORDER.indexOf(q)>=0) openResult(q,false);
+})();
+</script>
+<script>
+(()=>{
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ 
+ const palette=document.getElementById('palette');
+ palette.onclick=()=>{if(!quiet.matches)palette.querySelectorAll('canvas').forEach(dot=>dot.getAnimations().forEach(a=>a.currentTime=0))};
+ palette.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();palette.click()}};
+
 })();
 </script>
 </body>
