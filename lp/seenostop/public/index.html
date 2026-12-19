@@ -202,7 +202,7 @@ input{font:inherit}
 .rv-head span{font-family:var(--mono);font-size:14px;color:var(--ink2)}
 .rv-head b.g{font-size:26px;color:var(--red)}
 .scale svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
-.pin{animation:drop .62s cubic-bezier(.3,1.5,.55,1) both}
+.pin{animation:drop .36s cubic-bezier(.3,1.5,.55,1) both}
 @keyframes drop{from{transform:translateY(-150px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 .rv-miss{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:4px;font-weight:700}
 .rlist{list-style:none;margin-top:8px}
@@ -310,6 +310,29 @@ footer nav a.go{background:var(--ink);color:#fff}
 @media (prefers-reduced-motion: reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+.hero h1{font-weight:900;letter-spacing:-.045em}
+.hero h1 .b{font-size:clamp(48px,16vw,68px)}
+.hero h1 .a{font-size:20px;letter-spacing:.02em}
+.hero h1 .b em{background:repeating-linear-gradient(90deg,#b8ac97 0 1px,transparent 1px 8px) left bottom/100% 6px no-repeat;padding-bottom:3px}
+.hero .lead{margin-top:19px}
+.codejoin{grid-template-columns:minmax(0,1fr) 92px}.codejoin input{min-width:0}
+.dev{background:linear-gradient(160deg,#53545a 0%,#28292f 33%,#16181e 75%,#303036);box-shadow:inset 0 2px 1px #ffffff50,inset 0 -3px 1px #15171b,0 4px #101115,0 11px 15px #20190838}
+.dev:before{background:repeating-linear-gradient(90deg,#454951 0 2px,#22262d 2px 4px);box-shadow:inset 0 3px #686871}
+.dev:after{box-shadow:inset 0 3px #ff825c}
+.dev .brand{color:#d5d6dc}
+.lcd{box-shadow:inset 0 3px 6px #191d0f85,inset 0 0 0 2px #1718159e,0 1px #fff6}
+.lcd:after{background:linear-gradient(115deg,#fff3,transparent 31%,#fff2 31% 35%,transparent 35%),repeating-linear-gradient(transparent 0 2px,#3b3d240a 2px 3px)}
+.stop{background:radial-gradient(ellipse at 34% 0,#ff9167,#eb4118 49%,#bc2e0d);font-weight:900;text-shadow:0 2px 1px #981f00}
+.stop:before{box-shadow:inset 0 3px 6px #a41d1c55}
+.amshare{background:#1c2024}.amshare small,.amshare p{color:#deebc7}
+.btn.red{background:#cc3511}.entry{margin-top:16px}
+.aw{border-left:6px solid #d49c28;box-shadow:0 3px 0 #d5cdbd}
+.aw .md{filter:drop-shadow(1px 2px 0 #0002)}
+.timing{margin:18px 0;padding:16px 15px 19px;border:2px solid var(--ink);border-top:6px solid var(--red);background:#fffdf3;box-shadow:0 4px 0 #231d142b}
+.timing h2{font-size:17px}
+.timing p{display:flex;flex-wrap:wrap;gap:6px 12px;border-block:1px dashed #928976;margin:12px 0;padding:11px 0;font-size:13px;align-items:center}
+.timing p span:first-child{width:100%;font-weight:800}
+.timing b{font-family:var(--mono);font-size:18px}
 </style>
 </head>
 <body>
@@ -332,6 +355,11 @@ footer nav a.go{background:var(--ink);color:#fff}
     <h1><span class="a">ぴったり止めろ、</span><span class="b">せーの<br><em>ストップ</em></span></h1>
     <p class="lead">全員の画面で、同時にタイマーが動く。<br>「ぴったり <b>4.37</b> 秒」で止めた人の勝ち。<br>ルールは毎ラウンド変わる、全8ラウンド。</p>
     <div id="vsSlot"></div>
+    <section id="incoming" class="timing" hidden>
+      <h2>友だちからの一発勝負</h2>
+      <p id="incomingInfo"></p>
+      <button type="button" id="acceptTrial" class="btn red">同じ目標で練習する</button>
+    </section>
     <div class="dev demo"><div class="lcd"><canvas id="demo" aria-label="ストップウォッチの見本"></canvas></div><div class="brand"><span>SEENO</span><span>1/100 SEC</span></div></div>
   </div>
   <div class="entry card">
@@ -441,6 +469,11 @@ footer nav a.go{background:var(--ink);color:#fff}
     <div id="cmp"></div>
 
     <div id="shareArea">
+      <section class="timing" id="trial" hidden>
+        <h2>いちばん近かった一回で勝負</h2>
+        <p id="trialInfo"></p>
+        <button type="button" class="btn red" id="sendTrial">同じ目標のリンクをコピー</button>
+      </section>
       <div class="card">
         <h3 id="shH">友だちに挑戦状を送る</h3>
         <p class="s" id="shS">リンクから来た友だちには、あなたの平均誤差が「挑戦状」として出ます。</p>
@@ -692,7 +725,7 @@ function paintLCD(cv,V){
     var D=V.dots, K=D.K, sp=Math.min(30,(w-2*pad)/K), r0=Math.min(9.5,sp*.34), x0=w/2-sp*(K-1)/2, cy=Y+H*.5;
     for(var i=0;i<K;i++){ var cx=x0+i*sp, tgt=i===K-1;
       x.beginPath(); x.arc(cx,cy,r0,0,7); x.fillStyle=SEGOFF; x.fill();
-      if(i<4 && D.t>=i*D.p){ var pulse=Math.max(0,1-(D.t-i*D.p)/260); x.beginPath(); x.arc(cx,cy,r0*(1+pulse*.45),0,7); x.fillStyle=SEGON; x.globalAlpha=.55+pulse*.45; x.fill(); x.globalAlpha=1; }
+      if(i<4 && D.t>=i*D.p){ var pulse=reduce?0:Math.max(0,1-(D.t-i*D.p)/260); x.beginPath(); x.arc(cx,cy,r0*(1+pulse*.45),0,7); x.fillStyle=SEGON; x.globalAlpha=.55+pulse*.45; x.fill(); x.globalAlpha=1; }
       if(tgt){ x.lineWidth=2.4; x.strokeStyle=SEGON; x.beginPath(); x.arc(cx,cy,r0+5,0,7); x.stroke(); }
       x.font="700 10px "+MONO; x.textAlign="center"; x.fillStyle=SEGON; x.globalAlpha=tgt?1:.55; x.fillText(String(i+1),cx,cy+r0+(tgt?9:5)); x.globalAlpha=1;
     }
@@ -702,6 +735,13 @@ function paintLCD(cv,V){
     x.font="800 12px "+SANS; x.textAlign="left"; x.textBaseline="alphabetic"; x.fillStyle=SEGON; x.fillText(V.unit||"秒",X+Lw+7,Y+H);
   }
   if(V.gauge!=null){
+    // 数字の下で針が進み方に連動。数字の表示や判定時刻はそのまま。
+    if(!V.msg){
+      x.fillStyle=SEGOFF;x.fillRect(w*.22,h-14,w*.56,3);
+      x.fillStyle=SEGON;x.fillRect(w/2-1,h-18,2,11);
+      var speed=Math.min(2,reduce?Math.round(V.gauge*5)/5:V.gauge);
+      x.fillRect(w*.22+w*.28*speed-3,h-17,6,9);
+    }
     var n=Math.max(1,Math.min(6,Math.round(V.gauge*2.6))); x.textBaseline="top";
     for(var j=0;j<6;j++){ var gx=w/2-30+j*11; x.fillStyle=j<n?SEGON:SEGOFF; x.beginPath(); x.moveTo(gx,9); x.lineTo(gx+6,14.5); x.lineTo(gx,20); x.lineTo(gx+3,14.5); x.closePath(); x.fill(); }
   }
@@ -1003,7 +1043,7 @@ function beginRound(r,it,lead,o){
   show("game");
   $("game").className="screen on st-intro"+(Play.spec?" st-spec":"");
   $("gSpec").hidden=!Play.spec; $("reacts").hidden=Mode!=="online";
-  $("gRound").innerHTML=(r+1)+"<small>/8</small>";
+  $("gRound").innerHTML=o.trial?"一発勝負":(r+1)+"<small>/8</small>";
   $("gInfo").textContent = Mode==="online" ? "部屋 "+On.code+"・"+On.G.roster.length+"人" : "ひとり練習";
   $("gLeave").textContent = Mode==="online" ? "部屋を出る" : "やめる";
   $("rIcon").innerHTML=icon(it.k); $("rName").textContent=RULES[it.k].name; $("rDesc").textContent=RULES[it.k].desc;
@@ -1023,7 +1063,7 @@ function beginRound(r,it,lead,o){
   frame();
 }
 function view(it,t,P){
-  var V={top:"R"+(P.r+1)+"/8",label:RULES[it.k].name,main:null,a:1};
+  var V={top:P.o&&P.o.trial?"一発勝負":"R"+(P.r+1)+"/8",label:RULES[it.k].name,main:null,a:1};
   if(P.done){
     V.main = P.val===null ? null : segTime(P.val);
     V.msg = P.diff===null ? "時間切れ" : sgn3(P.diff)+"秒";
@@ -1040,7 +1080,7 @@ function view(it,t,P){
     case "y": V.main=segTime(warpD(it,t)); V.gauge=wSpeed(it.w,t/1000); break;
     case "h": V.main=segTenth(t); break;
     case "c": var rem=it.T-t; if(rem>it.hide-350){ V.main=segTime(Math.max(0,rem)); if(rem<it.hide) V.a=Math.max(0,1-(it.hide-rem)/350); } else V.msg="0.00の瞬間に"; break;
-    case "w": if(P.p1===null){ V.main=(Math.floor(t/450)%2)?" 0.00":null; V.msg="1回目でスタート"; } else { V.spin=t-P.p1; V.main="88.88"; V.msg="計測中"; } break;
+    case "w": if(P.p1===null){ V.main=(reduce||Math.floor(t/450)%2)?" 0.00":null; V.msg="1回目でスタート"; } else { V.spin=reduce?0:t-P.p1; V.main=reduce?null:"88.88"; V.msg="計測中"; } break;
     case "r": V.dots={K:it.K,p:it.p,t:t}; break;
     case "f": var vis=t<1000; if(!vis) for(var i=0;i<it.fl.length;i++){ if(t>=it.fl[i] && t<it.fl[i]+140){ vis=true; break; } } if(vis) V.main=segTime(t); break;
   }
@@ -1052,7 +1092,7 @@ function frame(){
   paintLCD($("lcd"),view(it,t,P));
   if(it.k==="h" && !P.done){
     if(t>=it.rev && !P.hRev){ P.hRev=true; $("target").innerHTML=targetHTML(it,true); Snd.tone(1760,120,"square",.04); }
-    else if(t<it.rev && t>-1500 && performance.now()-P.lastQ>70){ P.lastQ=performance.now(); var q=$("target").querySelector("b.q"); if(q) q.textContent=Math.floor(Math.random()*9+1)+"."+Math.floor(Math.random()*10)+Math.floor(Math.random()*10); }
+    else if(!reduce && t<it.rev && t>-1500 && performance.now()-P.lastQ>70){ P.lastQ=performance.now(); var q=$("target").querySelector("b.q"); if(q) q.textContent=Math.floor(Math.random()*9+1)+"."+Math.floor(Math.random()*10)+Math.floor(Math.random()*10); }
   }
   if(!P.done) raf=requestAnimationFrame(frame);
 }
@@ -1061,7 +1101,7 @@ function press(ev){
   var P=Play; if(!P || P.done || P.spec || curScreen!=="game") return;
   var ts=evTime(ev), t=ts-P.t0, it=P.it;
   var dv=$("dev"), sb=$("stop"); sb.classList.add("down"); dv.classList.add("push"); setTimeout(function(){ sb.classList.remove("down"); dv.classList.remove("push"); },120);
-  if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+  if(!reduce&&navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
   if(t<0){ sb.classList.remove("shake"); void sb.offsetWidth; sb.classList.add("shake"); $("cue").className="cue sm"; $("cue").textContent="まだ！ 「せーの」のあとで"; Snd.tone(180,120,"sawtooth",.04); return; }
   Snd.click();
   if(it.k==="w"){
@@ -1099,7 +1139,7 @@ function scaleSVG(pins,opt){
   var W=360, L=22, Rr=338, cx=(L+Rr)/2, live=pins.filter(function(p){ return p.d!==null && !p.ghost; });
   var R=niceRange(pins.filter(function(p){return !p.ghost;}).map(function(p){ return p.d; }).concat(opt.extra||[]));
   var X=function(d){ var v=Math.max(-R,Math.min(R,d)); return cx+v/R*(Rr-cx); };
-  var lab=live.map(function(p){ var t=p.nm+" "+sgn3(p.d); var w=Math.min(150,t.length*7.2+14); return {p:p,x:X(p.d),w:w,t:t}; });
+  var lab=live.map(function(p){ var t=p.nm+" "+sgn3(p.d); var w=Math.min(174,p.nm.length*11+sgn3(p.d).length*7.2+20); return {p:p,x:X(p.d),w:w,t:t}; });
   lab.sort(function(a,b){ return a.x-b.x; });
   var rows=[]; lab.forEach(function(a){ var lx=Math.max(2,Math.min(W-2-a.w,a.x-a.w/2)); a.lx=lx; for(var r=0;;r++){ if(rows[r]===undefined || rows[r]+6<lx){ rows[r]=lx+a.w; a.row=r; break; } } });
   var nr=Math.max(1,rows.length), top=14, axisY=top+nr*26+34, H=axisY+40;
@@ -1110,18 +1150,21 @@ function scaleSVG(pins,opt){
   s+='<rect x="'+(cx-2)+'" y="'+(axisY-16)+'" width="4" height="32" fill="#ff4a1c"/>';
   s+='<text x="'+L+'" y="'+(H-2)+'" font-size="10" fill="#8c877c" font-weight="800" font-family=\'M PLUS 1p,sans-serif\'>← はやい</text><text x="'+Rr+'" y="'+(H-2)+'" font-size="10" text-anchor="end" fill="#8c877c" font-weight="800" font-family=\'M PLUS 1p,sans-serif\'>おそい →</text><text x="'+cx+'" y="'+(H-2)+'" font-size="10" text-anchor="middle" fill="#ff4a1c" font-weight="800" font-family=\'M PLUS 1p,sans-serif\'>ぴったり</text>';
   pins.filter(function(p){ return p.ghost && p.d!==null; }).forEach(function(p){ s+='<circle cx="'+X(p.d).toFixed(1)+'" cy="'+axisY+'" r="4" fill="rgba(23,24,28,.28)"/>'; });
+  var labels="";
   var order=lab.slice().sort(function(a,b){ return Math.abs(b.p.d)-Math.abs(a.p.d); });
   order.forEach(function(a,i){
-    var hy=top+(nr-1-a.row)*26+22, col=a.p.color, delay=(opt.instant?0:i*420+200);
+    var hy=top+(nr-1-a.row)*26+22, col=a.p.color, delay=(opt.instant?0:i*45+50);
     a.delay=delay;
     s+='<g class="pin" style="animation-delay:'+delay+'ms">';
     s+='<line x1="'+a.x.toFixed(1)+'" y1="'+(hy+6)+'" x2="'+a.x.toFixed(1)+'" y2="'+(axisY-2)+'" stroke="'+col+'" stroke-width="2.5"/>';
     s+='<path d="M'+(a.x-6).toFixed(1)+' '+(axisY-13)+'L'+(a.x+6).toFixed(1)+' '+(axisY-13)+'L'+a.x.toFixed(1)+' '+(axisY-1)+'Z" fill="'+col+'" stroke="#17181c" stroke-width="1.5"/>';
-    s+='<rect x="'+a.lx.toFixed(1)+'" y="'+(hy-12)+'" width="'+a.w.toFixed(1)+'" height="20" rx="6" fill="'+col+'" stroke="#17181c" stroke-width="'+(a.p.me?2.5:1.5)+'"/>';
-    s+='<text x="'+(a.lx+a.w/2).toFixed(1)+'" y="'+(hy+2.5)+'" font-size="11" text-anchor="middle" fill="#fff" font-weight="800" font-family=\'M PLUS 1p,sans-serif\'>'+esc(a.t)+'</text>';
     s+='</g>';
+    labels+='<g class="pin" style="animation-delay:'+delay+'ms">';
+    labels+='<rect x="'+a.lx.toFixed(1)+'" y="'+(hy-12)+'" width="'+a.w.toFixed(1)+'" height="20" rx="6" fill="'+col+'" stroke="#17181c" stroke-width="'+(a.p.me?2.5:1.5)+'"/>';
+    labels+='<text x="'+(a.lx+a.w/2).toFixed(1)+'" y="'+(hy+2.5)+'" font-size="11" text-anchor="middle" fill="#fff" font-weight="800" font-family=\'M PLUS 1p,sans-serif\'>'+esc(a.t)+'</text>';
+    labels+='</g>';
   });
-  s+='</svg>';
+  s+=labels+'</svg>';
   return {svg:s,order:order};
 }
 function playDrops(order){ if(reduce) return; order.forEach(function(a,i){ Snd.drop(a.delay+380,i); }); }
@@ -1141,7 +1184,7 @@ function showRevealOnline(r){
   var miss=rows.filter(function(a){ return a.d===null; }).map(function(a){ return rosterInfo(a.id).nm+(peerAlive(a.id)?"":"（退出）"); });
   $("rvMiss").textContent=miss.length?"押さなかった："+miss.join("、"):"";
   $("rvTip").hidden=true;
-  var tot=standings(G,ids,r), base=sc.order.length*420+700;
+  var tot=standings(G,ids,r), base=sc.order.length*45+390;
   $("rList").innerHTML=rows.map(function(a,i){ var info=rosterInfo(a.id), tt=0; tot.forEach(function(x){ if(x.id===a.id) tt=x.pts; });
     return '<li class="'+(a.id===MYID?'me':'')+'" style="animation-delay:'+(reduce?0:base+i*90)+'ms"><span class="rk">'+(a.d===null?"-":a.rank)+'</span><span class="nm"><i style="background:'+COLORS[info.ci]+'"></i><span>'+esc(info.nm)+'</span></span><span class="df">'+sgn3(a.d)+'</span><span class="gn'+(a.gain?'':' z')+'">+'+a.gain+'</span><span class="tt">'+tt+'</span></li>'; }).join("");
   var wait=revealMs(G.roster.length);
@@ -1152,6 +1195,64 @@ function showRevealOnline(r){
   var me=rows.filter(function(a){ return a.id===MYID; })[0];
   if(me && me.rank===1 && me.d!==null) setTimeout(function(){ Snd.win(); },base);
   setTimeout(function(){ var el=$("reveal"); if(el && !el.hidden && el.scrollIntoView) el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); },reduce?0:450);
+}
+
+/* 一発勝負。個人名・部屋・順位は含めず、この回の表示条件だけ再現する */
+function trialCode(it,d){
+  var extra=[];
+  if(it.k==="b"||it.k==="c") extra=[it.hide];
+  else if(it.k==="h") extra=[it.rev];
+  else if(it.k==="r") extra=[it.p,it.K];
+  else if(it.k==="y") extra=it.w.map(function(v){return Math.round(v*1000);});
+  else if(it.k==="f") extra=it.fl;
+  return [it.k,it.T,d].concat(extra).join(".");
+}
+function parseTrial(raw){
+  if(!raw||raw.length>128||!/^([nbyhcwrf])\.\d{4}\.-?\d{1,5}(?:\.\d{1,4})*$/.test(raw))return null;
+  var fields=raw.split("."),k=fields.shift(),t=+fields.shift(),d=+fields.shift(),a=fields.map(Number);
+  var it={k:k,T:t},limits={n:[3000,7000],b:[4500,8000],y:[4000,6500],h:[4000,8000],c:[5000,8500],w:[1500,4500],r:[3150,7300],f:[5000,8500]};
+  if(t<limits[k][0]||t>limits[k][1]||(k!=="r"&&t%10)||d< -t||d>10000)return null;
+  if(k==="b"||k==="c"){
+    if(a.length!==1||a[0]<(k==="b"?1200:1800)||a[0]>(k==="b"?2200:3000))return null;
+    it.hide=a[0];
+  }else if(k==="h"){
+    if(a.length!==1||t-a[0]<800||t-a[0]>1500)return null;
+    it.rev=a[0];
+  }else if(k==="r"){
+    if(a.length!==2||a[0]<450||a[0]>730||a[1]<8||a[1]>11||a[0]*(a[1]-1)!==t)return null;
+    it.p=a[0];it.K=a[1];
+  }else if(k==="y"){
+    var bounds=[[380,600],[140,300],[0,6280],[140,280],[500,900],[0,6280]];
+    if(a.length!==6||a.some(function(v,i){return v<bounds[i][0]||v>bounds[i][1];}))return null;
+    it.w=a.map(function(v){return v/1000;});
+  }else if(k==="f"){
+    if(!a.length||a.length>13||a.some(function(v,i){var step=v-(i?a[i-1]:1000);return step<550||step>1300||v>t-850;}))return null;
+    it.fl=a;
+  }else if(a.length)return null;
+  return {it:it,d:d};
+}
+function writeTrial(el,it,d){
+  el.innerHTML='<span>'+esc(RULES[it.k].name)+'</span><span>目標 <b>'+sec3(it.T)+'</b> 秒</span><span>誤差 <b>'+sgn3(d)+'</b> 秒</span>';
+}
+function prepareTrial(plan){
+  var best=specialty(Rec.rows),box=$("trial");
+  box.hidden=true;
+  if(!best)return;
+  var it=plan[Rec.rows.indexOf(best)],code=trialCode(it,best.d);
+  if(!parseTrial(code))return;
+  writeTrial($("trialInfo"),it,best.d);
+  $("sendTrial").onclick=function(){ copy(SITE+"?trial="+code); };
+  box.hidden=false;
+}
+var incoming=!VS&&!Q.has("room")&&!Q.has("k")?parseTrial(Q.get("trial")):null;
+if(incoming){
+  writeTrial($("incomingInfo"),incoming.it,incoming.d);
+  $("incoming").hidden=false;
+  $("acceptTrial").onclick=function(){
+    Snd.init();leaveRoom(true);Mode="solo";
+    Solo.plan=[incoming.it];Solo.res=[];
+    beginRound(0,incoming.it,LEAD-1200,{trial:true});
+  };
 }
 
 /* ---------- ひとり練習 ---------- */
@@ -1170,7 +1271,8 @@ function showRevealSolo(r){
   $("game").className="screen on st-rev";
   var pins=[{id:MYID,nm:"あなた",color:COLORS[0],d:d,me:true}];
   for(var i=0;i<r;i++) pins.push({ghost:true,d:Solo.res[i]});
-  var sc=scaleSVG(pins,{band:VS?VS.avg:0,extra:VS?[VS.avg]:[]});
+  if(Play.o.trial)pins.push({nm:"友だち",d:incoming.d,color:COLORS[1]});
+  var sc=scaleSVG(pins,{instant:Play.o.trial,band:VS?VS.avg:0,extra:VS?[VS.avg]:[]});
   $("scale").innerHTML=sc.svg; playDrops(sc.order);
   $("rvTitle").className="g"; $("rvTitle").textContent=gradeOf(d); $("rvSub").textContent=d===null?"":sgn3(d)+"秒";
   $("rvMiss").textContent = r>0 ? "灰色の点は、これまでのラウンドのあなた" : "";
@@ -1180,11 +1282,18 @@ function showRevealSolo(r){
   else tip.textContent=sec3(d)+"秒"+(d<0?"はやかった":"おそかった")+"。"+({n:"数字を見ていても、指が動くまでに少しかかります。",b:"消えたあとは、心の中で数え続けるのがコツ。",y:"速さの矢印が多いときは、早めに構えよう。",h:"発表されたら、0.1秒の位をよく見て。",c:"消えた瞬間の残りを、頭の中で数えて。",w:"1回目と2回目、同じ指で押すと安定します。",r:"光が消えても、体でリズムを刻み続けて。",f:"見えた数字から、次に見えるまでを想像して。"})[it.k];
   $("rList").innerHTML=""; $("rvNext").hidden=true;
   var bn=$("bNext"); bn.hidden=false; bn.textContent = r<ROUNDS-1 ? "つぎのラウンドへ（"+(r+2)+"/8）" : "結果を見る";
+  if(Play.o.trial){
+    $("rvMiss").textContent="友だちの誤差 "+sgn3(incoming.d)+" 秒";
+    bn.textContent="同じ目標でもう一回";
+    $("gLeave").textContent="トップへ";
+    if(d!==null) $("rvTitle").textContent=Math.abs(d)===Math.abs(incoming.d)?"引き分け":Math.abs(d)<Math.abs(incoming.d)?"あなたの勝ち！":"友だちの勝ち";
+  }
   $("reveal").hidden=false; ptsUI();
   if(d!==null && Math.abs(d)<30) setTimeout(function(){ Snd.win(); },600);
 }
 $("bNext").addEventListener("click",function(){
   if(Mode!=="solo" || !Play) return; var r=Play.r;
+  if(Play.o.trial){ $("acceptTrial").click(); return; }
   if(r<ROUNDS-1) beginRound(r+1,Solo.plan[r+1],LEAD-1200,{online:false});
   else { stopRound(); showFinalSolo(); }
 });
@@ -1245,6 +1354,7 @@ function finalCommon(mode){
   show("final");
   $("fOnline").hidden = mode!=="online"; $("fSolo").hidden = mode!=="solo"; $("fTop").hidden = mode!=="view";
   $("fLeave").hidden = mode!=="online";
+  $("trial").hidden=true;
   $("shareArea").hidden = mode==="view";
 }
 function showFinalSolo(){
@@ -1256,6 +1366,7 @@ function showFinalSolo(){
   $("fKick").textContent="ひとり練習・8ラウンド";
   $("fTitle").textContent = nb && b!==null ? "ベスト更新！ 平均 "+sec3(avg)+" 秒" : "平均誤差 "+sec3(avg)+" 秒";
   renderRec(false); renderCmp(); setShare();
+  prepareTrial(Solo.plan);
   hsAdd("練習 平均"+sec3(avg)+"秒（"+Rec.title+"）",viewUrl());
   bestLine(); Snd.fan();
 }
@@ -1282,6 +1393,7 @@ function showFinalOnline(){
     var rows=G.plan.map(function(it,i){ return {k:it.k,d:num(G.res[i]&&G.res[i][MYID])}; });
     Rec={mode:"online",rows:rows,avg:me.avg,rank:me.rank,n:L.length,title:titleOf(me.avg)};
     renderRec(false); renderCmp(); setShare();
+    prepareTrial(G.plan);
     var key=G.gid; if(On.savedGid!==key){ On.savedGid=key; hsAdd("対戦 "+L.length+"人中"+me.rank+"位・平均"+sec3(me.avg)+"秒",viewUrl()); }
     if(me.rank===1) Snd.fan(); else Snd.win();
   }
