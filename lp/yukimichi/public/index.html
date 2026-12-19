@@ -797,7 +797,16 @@ function nightSky(x,W,H){
     x.fillStyle="#f6be5e";x.fillRect(l+3,y+2,2,2);if(j%2)x.fillRect(l+7,y+2,2,2)
   }
 }
+var townVisible=true;
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+  townVisible=entries[entries.length-1].isIntersecting;
+  if(townVisible&&curScr==="s-top")heroStart();
+}).observe($("heroCv"));
+document.addEventListener("visibilitychange",function(){
+  if(townVisible&&!document.hidden&&curScr==="s-top")heroStart();
+});
 function heroFrame(t){
+  if(!townVisible||document.hidden){hero.raf=0;return;}
   var cv=$("heroCv"), W=cv.clientWidth, H=cv.clientHeight; if(!W){ hero.raf=0; return; }
   var d=Math.min(2,window.devicePixelRatio||1); if(cv.width!==Math.round(W*d)){ cv.width=Math.round(W*d); cv.height=Math.round(H*d); }
   var x=cv.getContext("2d"); x.setTransform(d,0,0,d,0,0); var m=hero.m;
