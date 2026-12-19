@@ -287,6 +287,7 @@ body::before{background-size:24px 24px;opacity:.55}
 .scope .sweep{filter:drop-shadow(0 0 3px #50f5bf)}
 .hero p{max-width:24em;margin:8px auto 0;text-wrap:balance}
 
+[data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -680,5 +681,28 @@ async function shot({big,title,sub,mode}){try{await document.fonts.load('400 80p
 function route(){const c=qp('c');if(c)chPage(c);else{home();}}
 addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
 </script>
-</body>
+<script>
+(function(){
+  var target=null, onscreen=true;
+  function refresh(){
+    if(!target)return;
+    var editing=document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]");
+    target.toggleAttribute("data-resting",document.hidden||!onscreen||editing);
+  }
+  var ob=window.IntersectionObserver&&new IntersectionObserver(function(ev){
+    onscreen=ev[ev.length-1].isIntersecting;refresh();
+  });
+  function attach(){
+    var found=document.querySelector(".scope");
+    if(found===target)return;
+    if(ob)ob.disconnect();target=found;
+    if(ob&&target)ob.observe(target);refresh();
+  }
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("focusin",refresh);
+  document.addEventListener("focusout",function(){requestAnimationFrame(refresh)});
+  attach();
+  new MutationObserver(attach).observe(document.getElementById("vHome"),{childList:true});
+})();
+</script></body>
 </html>
