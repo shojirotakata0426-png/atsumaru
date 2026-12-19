@@ -202,7 +202,7 @@ input{font:inherit}
 .rv-head span{font-family:var(--mono);font-size:14px;color:var(--ink2)}
 .rv-head b.g{font-size:26px;color:var(--red)}
 .scale svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
-.pin{animation:drop .36s cubic-bezier(.3,1.5,.55,1) both}
+.pin{animation:drop .62s cubic-bezier(.3,1.5,.55,1) both}
 @keyframes drop{from{transform:translateY(-150px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 .rv-miss{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:4px;font-weight:700}
 .rlist{list-style:none;margin-top:8px}
@@ -333,6 +333,10 @@ footer nav a.go{background:var(--ink);color:#fff}
 .timing p{display:flex;flex-wrap:wrap;gap:6px 12px;border-block:1px dashed #928976;margin:12px 0;padding:11px 0;font-size:13px;align-items:center}
 .timing p span:first-child{width:100%;font-weight:800}
 .timing b{font-family:var(--mono);font-size:18px}
+.dev.demo{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dev.demo:active:after{transform:translateY(4px) rotate(12deg)}
+.demo #quickHelp{font-weight:800;letter-spacing:.04em;font-size:11px;color:#fff3c8}
+.hero .lead{font-size:14px;line-height:1.75}
 </style>
 </head>
 <body>
@@ -360,7 +364,7 @@ footer nav a.go{background:var(--ink);color:#fff}
       <p id="incomingInfo"></p>
       <button type="button" id="acceptTrial" class="btn red">同じ目標で練習する</button>
     </section>
-    <div class="dev demo"><div class="lcd"><canvas id="demo" aria-label="ストップウォッチの見本"></canvas></div><div class="brand"><span>SEENO</span><span>1/100 SEC</span></div></div>
+    <div class="dev demo" role="button" tabindex="0" aria-label="目標に合わせて時計を止める"><div class="lcd"><canvas id="demo" aria-label="タップで止められる時計"></canvas></div><div class="brand"><span id="quickHelp">時計をタップで止める</span><span>1/100 SEC</span></div></div>
   </div>
   <div class="entry card">
     <h2>友だちと対戦する</h2>
@@ -775,16 +779,32 @@ if(VS){ $("vsSlot").innerHTML='<div class="vsb">友だちの平均誤差は <b>'
 
 /* 見本の時計 */
 var Demo={t0:0,T:3000,stop:0,hold:0,run:true};
-function demoNew(){ var R=Math.random; Demo.T=Math.round((2000+R()*3000)/10)*10; Demo.stopAt=Demo.T+Math.round((R()-.5)*260); Demo.t0=performance.now()+700; Demo.hold=0; }
+function demoNew(){ var R=Math.random; Demo.T=Math.round((2000+R()*3000)/10)*10; Demo.stopAt=Demo.T+1650; Demo.tapped=false; Demo.t0=performance.now()+700; Demo.hold=0; }
 function demoFrame(){
-  if(curScreen!=="top"){ requestAnimationFrame(demoFrame); return; }
-  var now=performance.now(), t=now-Demo.t0, V={top:"目標 "+segTime(Demo.T).trim(),label:"れんしゅう"};
-  if(reduce){ V.main=segTime(Demo.T); V.msg="ぴったり"; paintLCD($("demo"),V); return; }
+  if(curScreen!=="top"){ Demo.manual=false; if(!reduce)requestAnimationFrame(demoFrame); return; }
+  var now=performance.now(), t=now-Demo.t0, V={top:"目標 "+segTime(Demo.T).trim(),label:"おためし"};
+  if(reduce&&!Demo.manual){ V.main=segTime(Demo.T); V.msg="タップで計測"; paintLCD($("demo"),V); return; }
+  if($("demo").clientWidth>245)V.gauge=Math.max(0,Math.min(t,Demo.stopAt)/Demo.T);
   if(t<0) V.main=" 0.00";
   else if(t<Demo.stopAt) V.main=segTime(t);
-  else { V.main=segTime(Demo.stopAt); var d=Demo.stopAt-Demo.T; V.msg=(Math.abs(d)<10?"ぴったり！ ":"")+sgn3(d)+"秒"; if(!Demo.hold) Demo.hold=now; if(now-Demo.hold>2000) demoNew(); }
+  else { V.main=segTime(Demo.stopAt); var d=Demo.stopAt-Demo.T;
+    V.msg=!Demo.tapped?"もう一度！":(Math.abs(d)<10?"ぴったり！ ":d<0?"早い ":"遅い ")+sgn3(d)+"秒";
+    if(!Demo.hold) Demo.hold=now;
+    if(now-Demo.hold>1700){Demo.manual=false;demoNew();} }
   paintLCD($("demo"),V); requestAnimationFrame(demoFrame);
 }
+var quickWatch=document.querySelector(".dev.demo");
+function tryWatch(){
+  if(curScreen!=="top")return;
+  if(reduce&&!Demo.manual){Demo.manual=true;demoNew();demoFrame();return}
+  if(Demo.hold){demoNew();return}
+  var diff=performance.now()-Demo.t0;
+  if(diff<0||Demo.tapped)return;
+  Demo.stopAt=Math.floor(diff);Demo.tapped=true;
+}
+quickWatch.addEventListener("click",tryWatch);
+quickWatch.addEventListener("keydown",function(e){if(!e.repeat&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tryWatch();}});
+if(reduce)$("quickHelp").textContent="タップで開始・停止";
 demoNew(); requestAnimationFrame(demoFrame);
 
 /* ---------- 通信（Net） ---------- */
