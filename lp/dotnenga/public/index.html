@@ -167,7 +167,7 @@ a{color:inherit}
 .env.opening .seal{transform:scale(1.7) rotate(20deg);opacity:0}
 .env.opening .flap{transform:rotateX(180deg);z-index:1}
 .env.opening .letter{transform:translateY(-56%)}
-.env:not(.opening){animation:bob .45s ease-out 1}
+#s-open .env:not(.opening){animation:bob 2.7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1deg)}}
 .tap{text-align:center;font-family:var(--dot);font-size:15px;letter-spacing:.12em;margin-top:24px;}
 
@@ -259,6 +259,16 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
 .env-preview .btn{margin:auto;min-width:160px}
 .env-preview:not([open]){display:none}
 @media(max-width:355px){.stage .sprig{left:-32px;width:41px}}
+
+#s-open .tap{animation:invite 2.2s ease-in-out infinite}
+@keyframes invite{50%{opacity:.6}}
+#nextSample{padding:0;isolation:isolate}
+#nextSample::before{content:"";position:absolute;inset:1px;background:#f7ead2 var(--stock,none);border:1px solid #bc9c66;z-index:-1;transform:rotate(5deg);box-shadow:1px 5px 8px #43210e1c}
+#nextSample .sprig{animation:bloom 4s ease-in-out infinite;transform-origin:0 100%}
+@keyframes bloom{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-8deg)}78%{transform:rotate(3deg)}}
+@media(max-height:750px){#nextSample{width:min(58vw,28vh)}.hero{padding-top:9px}.lead{line-height:1.58}}
+@media(prefers-reduced-motion:reduce){#s-open .tap,#nextSample .sprig,#s-open .env:not(.opening){animation:none}}
+
 </style>
 </head>
 <body>
@@ -287,7 +297,7 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
     </svg>
   </button>
   <p class="next-sample">タップで次の見本へ</p>
-  <p class="lead">指でドットを打って、<b>2027年の年賀状</b>を作ろう。<br>できたら<b>リンクで届けられます</b>。<br>受けとった人は封筒をひらいて、返事も書けます。</p>
+  <p class="lead">指で描いた年賀状を<b>リンクでお届け。</b><br>封筒をひらくと、返事も書けるよ。</p>
   <div id="gotSlot"></div>
   <div class="stack">
     <button class="btn red big" id="startNew">年賀状をつくる</button>
@@ -816,7 +826,7 @@ function copy(text,msg){
 function fallback(text,ok){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
 
 /* ---------- トップのアニメ ---------- */
-var heroRaf=0, heroIdx=0, heroStartT=0;
+var heroRaf=0, heroIdx=0, heroStartT=0, heroTimer=0, heroInView=true;
 var HERO_SAMPLES=[{t:0,g:1,th:0,m:"今年もいっぱい遊ぼう"},{t:4,g:0,th:3,m:"",v:1},{t:9,g:3,th:6,m:"めえ"},{t:5,g:14,th:5,m:"",v:1},{t:2,g:16,th:7,m:"いい一年に！"},{t:7,g:10,th:2,m:"",v:1},{t:3,g:11,th:4,m:"福がきますように"}];
 function heroCard(k){ var h=HERO_SAMPLES[k%HERO_SAMPLES.length]; return {px:TPX[h.t],theme:h.th,greet:h.g,vert:h.v||0,from:"",to:"",msg:h.m,day:0}; }
 function revealOrder(px,seed){ var R=rng(seed), idx=[], key={}; for(var i=0;i<GN;i++) if(px[i]){ idx.push(i); var xx=i%GW-11.5, yy=Math.floor(i/GW)-11.5; key[i]=Math.sqrt(xx*xx+yy*yy)+R()*5; } idx.sort(function(a,b){ return key[a]-key[b]; }); var pos={}; idx.forEach(function(v,k){ pos[v]=k; }); return {n:idx.length,pos:pos}; }
@@ -826,14 +836,30 @@ function heroFrame(){
   needFonts(d);
   if(RM){ drawCard(x,W,d);heroRaf=0;return; }
   if(!heroFrame.ord||heroFrame.k!==heroIdx){ heroFrame.ord=revealOrder(d.px,heroIdx+3); heroFrame.k=heroIdx; }
-  var ord=heroFrame.ord, dur=425;
-  drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/220; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/220))});
-  if(el>730){ drawCard(x,W,d);heroRaf=0;return; }
+  var ord=heroFrame.ord, dur=1180;
+  drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/220; return t<=0?0:t>=1?1:easeBack(t); },ta:.4+.6*Math.max(0,Math.min(1,(el-450)/650))});
+  if(el>dur+240){
+    drawCard(x,W,d);heroRaf=0;
+    if(heroInView)heroTimer=setTimeout(function(){if(!document.hidden&&curScr==="s-top"&&heroInView){heroIdx++;heroStart()}},3800);
+    return;
+  }
   heroRaf=requestAnimationFrame(heroFrame);
 }
 $("nextSample").addEventListener("click",function(){ heroIdx++;heroStart(); });
-function heroStart(){ heroStop(); heroStartT=performance.now(); heroRaf=requestAnimationFrame(heroFrame); }
-function heroStop(){ if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+function heroStart(){
+  heroStop();heroStartT=performance.now()-140;
+  if(!RM&&$("hero").animate)$("hero").animate([{transform:"translate(4%, -2%) rotate(2deg)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.12,.81,.24,1.1)"});
+  heroFrame();
+}
+function heroStop(){ clearTimeout(heroTimer); if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+function wakeCard(){
+  if(curScr!=="s-top"||!heroInView||document.hidden){heroStop();return}
+  if(!heroRaf)heroStart()
+}
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+  var v=entries[0].isIntersecting;if(heroInView===v)return;heroInView=v;wakeCard();
+}).observe($("hero"));
+document.addEventListener("visibilitychange",wakeCard);
 (function(){ var g=$("gal"); TPX.slice(0,14).forEach(function(px,k){ if(k>=14) return; var c=document.createElement("canvas"); drawPix(c,px,48); c.title=TPL[k].name; g.appendChild(c); }); })();
 
 /* ---------- キャンバス（ドット絵） ---------- */
