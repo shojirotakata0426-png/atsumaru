@@ -353,6 +353,9 @@ body{background:radial-gradient(ellipse 70% 340px at 50% 230px,#fffdf8,#fff2eb 8
 }
 
 </style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -815,6 +818,47 @@ const chName=(k,g)=>chInfo(k,g)[0];
 function gTabs(id){return '<div class="gtabs" id="'+id+'">'+GN.map(x=>'<button data-g="'+x[0]+'" class="'+(G===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'}
 function bindG(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{hap();G=b.dataset.g;ls.set('koi_g2',G);fn()})}
 /* ---- ホーム ---- */
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
 function home(){show('vHome');const vt=qp('t'),vn=qp('n');const from=vt&&TY[vt]?{t:vt,n:(vn||'').slice(0,12)}:null;if(from)ls.set('koi_from',from);
   $('vHome').innerHTML='<div class="stg"><div class="hero"><div class="orb" role="button" tabindex="0" aria-label="キャラクターを変えてみる"><svg class="garden" viewBox="0 0 300 200" aria-hidden="true"><defs><g id="petal"><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(0)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(72)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(144)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(216)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(288)" fill="currentColor"/><circle r="5" fill="#e6ad5b"/></g><g id="sprig"><path d="M152 186Q58 180 64 65Q66 48 77 35" stroke-width="2" stroke="#73a18a" fill="none"/><path d="M77 137Q47 134 31 112Q63 109 77 137M98 166Q84 170 62 153Q87 148 98 166M76 134Q66 108 88 99Q94 119 76 134M62 94Q44 92 43 66Q63 73 62 94M72 46Q66 31 87 18Q89 37 72 46" fill="#8cb69a"/><use href="#petal" transform="translate(106 166) scale(.79)" color="#eb7a89"/><use href="#petal" transform="translate(57 98) scale(.65)" color="#fff"/><use href="#petal" transform="translate(68 61) scale(.95)" color="#feacb4"/><use href="#petal" transform="translate(98 26) scale(.49)" color="#fff"/><path fill="#bc8544" d="M30 82l2 8 5 2-5 2-2 8-2-8-5-2 5-2zM132 12l2 5 4 1-4 1-2 6-2-6-4-1 4-1Z"/></g></defs><circle fill="#fffaf2" stroke="#e6bf87" stroke-dasharray="3 4" cx="150" cy="98" r="86"/><g class="spray"><use href="#sprig"/></g><g transform="translate(300 -4) scale(-1 1)"><g class="spray east"><use href="#sprig"/></g></g><g fill="#dd5a72"><path class="valentine" d="M34 134Q17 121 24 116Q29 112 34 119Q39 112 44 116Q51 121 34 134Z"/><path class="valentine" d="M225 71Q208 58 215 53Q220 49 225 56Q230 49 235 53Q242 58 225 71Z"/></g></svg><div class="h hc" id="heroCh">'+charSVG('PTCR',G)+'</div></div>'+
     '<div class="sub">KOI NO SHIRUBE</div><div class="ttl">恋のしるべ</div><p>20の質問で、恋のスタイルを16タイプに。<br>キャラと、心の奥まで深掘りします。</p></div>'+
@@ -827,11 +871,17 @@ function home(){show('vHome');const vt=qp('t'),vn=qp('n');const from=vt&&TY[vt]?
   let featured='PTCR';
   const orb=$('vHome').querySelector('.orb');
   function refresh(){ $('heroCh').innerHTML=charSVG(featured,G) }
-  orb.onclick=()=>{const keys=Object.keys(TY);featured=keys[(keys.indexOf(featured)+1)%keys.length];refresh();hap(8)};
+  function nextPortrait(){
+    const keys=Object.keys(TY);
+    featured=keys[(keys.indexOf(featured)+1)%keys.length];
+    refresh();
+  }
+  const pinPortrait=playArtwork(orb,2800,nextPortrait);
+  orb.onclick=()=>{pinPortrait();nextPortrait();hap(8)};
   orb.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();orb.click()}};
   const list=()=>{$('tyList').innerHTML=Object.keys(TY).map(k=>'<button data-k="'+k+'"><div class="tc">'+charSVG(k,G)+'</div><b>'+esc(chName(k))+'</b><span>'+esc(TY[k][1])+'</span></button>').join('');$('tyList').querySelectorAll('button').forEach(b=>b.onclick=()=>preview(b.dataset.k));refresh()};
-  document.querySelectorAll('#sexs button').forEach(b=>b.onclick=()=>{hap();SEX=b.dataset.s;ls.set('koi_sex',SEX);document.querySelectorAll('#sexs button').forEach(x=>x.classList.toggle('on',x===b));list()});
-  list();bindG('hg',()=>{document.querySelectorAll('#hg button').forEach(b=>b.classList.toggle('on',b.dataset.g===G));list()});
+  document.querySelectorAll('#sexs button').forEach(b=>b.onclick=()=>{pinPortrait();hap();SEX=b.dataset.s;ls.set('koi_sex',SEX);document.querySelectorAll('#sexs button').forEach(x=>x.classList.toggle('on',x===b));list()});
+  list();bindG('hg',()=>{pinPortrait();document.querySelectorAll('#hg button').forEach(b=>b.classList.toggle('on',b.dataset.g===G));list()});
   $('kGo').onclick=()=>{const n=$('kName').value.trim();if(!n){toast('ニックネームを入れてね');return}ls.set('koi_name',n);A=[];qi=0;hap(15);ask()};
   const l=$('kLast');if(l)l.onclick=()=>{const r=ls.get('koi_res');result(r.code,r.sc,r.name)}}
 function preview(k){const t=TY[k];lgSheet(t[1],'<div class="pv"><div class="pv-c" style="background:linear-gradient(150deg,'+t[5]+','+t[6]+')">'+charSVG(k,G)+'</div><b>'+esc(chName(k))+'</b><p>'+esc(t[2])+'</p><p class="muted">あなたのタイプは、診断でわかるよ</p></div>')}
