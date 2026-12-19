@@ -466,6 +466,33 @@ a{color:inherit}
 .pq .chips{grid-template-columns:repeat(4,1fr);gap:6px}.pq .chips button{padding:8px 4px;font-size:12.5px}.pq .chips button.on{border-color:var(--ai);color:var(--ai);box-shadow:0 0 0 1px var(--ai)}
 @keyframes pqIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
+
+/* ことしのツナガル（2026ふりかえり） */
+.rvb{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;position:relative;overflow:hidden;animation:up .45s ease both}
+.rvb .rvb-y{font-family:var(--min);font-size:22px;line-height:1;color:var(--shu);letter-spacing:.02em;border-right:1px solid var(--line);padding-right:12px}
+.rvb b{display:block;font-family:var(--min);font-size:15px}.rvb small{color:var(--sub);font-size:12px}.rvb .sp{flex:1}
+.rvb .rvb-x{border:0;background:none;color:var(--sub);font-size:18px;width:32px;height:32px;border-radius:50%}
+.rv-w{padding:6px 14px 40px}
+.rv-c{margin:12px 0 0;padding:20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.8,.3,1)}
+.rv-c.in{opacity:1;transform:none}
+.rv-c h3{margin:0 0 12px;font-family:var(--min);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.rv-c h3 i{font-style:normal;font-size:11px;color:var(--shu);border:1px solid var(--shu);border-radius:4px;padding:0 5px;line-height:18px}
+.rv-cover{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center;padding:30px 18px 26px}
+.rv-cover .y{font-family:var(--min);font-size:54px;line-height:1;letter-spacing:.04em}
+.rv-cover .y span{display:inline-block;opacity:0;transform:translateY(10px)}.rv-cover.in .y span{animation:rvY .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rvY{to{opacity:1;transform:none}}
+.rv-cover .t{margin-top:10px;font-family:var(--min);font-size:18px}.rv-cover .n{margin-top:14px;font-size:13px;opacity:.75}
+.rv-cover .ln{display:block;height:1px;width:0;margin:16px auto 0;background:var(--shu);transition:width .7s ease .35s}.rv-cover.in .ln{width:64%}
+.rv-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv-g div{padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line2)}
+.rv-g b{display:block;font-family:var(--min);font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.rv-g small{color:var(--sub);font-size:12px}
+.rv-g .wide{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}.rv-g .wide b{font-size:34px;color:var(--shu)}
+.rv-tags{display:flex;flex-wrap:wrap;gap:8px}.rv-tags a{padding:6px 12px;border-radius:999px;border:1px solid var(--ai);color:var(--ai);text-decoration:none;font-weight:700;font-size:14px;opacity:0;transform:translateY(6px)}
+.rv-c.in .rv-tags a{animation:rvY .4s ease both}
+.rv-note{color:var(--sub);font-size:12.5px;margin:10px 0 0;line-height:1.7}
+.rv-end{text-align:center}.rv-end .btn{display:inline-flex;margin:0 auto}.rv-end p{font-family:var(--min);font-size:15px;margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.rv-c{opacity:1;transform:none;transition:none}.rv-cover .y span,.rv-tags a{opacity:1;transform:none;animation:none}.rv-cover .ln{width:64%;transition:none}}
 </style>
 </head>
 <body>
@@ -549,7 +576,7 @@ function route(){clearInterval(POLL);POLL=null;var npl=document.querySelector(".
   var cb=document.querySelector(".cbar");if(cb)cb.remove();var tn=document.getElementById("thNew");if(tn)tn.remove();
   if(k==="home")return vHome();if(k==="search")return vSearch(h[1]||"");if(k==="notifs")return vNotifs();if(k==="dm")return h[1]?vThread(h[1]):vDms();
   if(k==="p")return vPost(+h[1]);if(k==="u")return vProfile(h[1]);if(k==="f")return vFollows(h[1],h[2]);if(k==="me"){return ME?vProfile(ME.id):(needLogin(),vHome())}
-  if(k==="rules")return vRules();if(k==="saved")return vSaved();if(k==="edit")return vEdit();vHome()}
+  if(k==="rules")return vRules();if(k==="saved")return vSaved();if(k==="review")return vReview();if(k==="edit")return vEdit();vHome()}
 function topbar(title,back){return '<div class="top">'+(back?'<button class="back" onclick="history.length>1?history.back():location.hash=\'#/\'">'+I.back+'</button><h1>'+esc(title)+'</h1>':'<div class="logo">'+LOGO+'ツナガル</div>')+'<span class="sp"></span>'+(back?'':(ME?'<button onclick="location.hash=\'#/me\'" aria-label="マイページ">'+avatar(ME,34)+'</button>':'<button class="btn sm" onclick="login()">ログイン</button>'))+'</div>'}
 /* ---------- ホーム ---------- */
 var HMODE=localStorage.getItem("tg_hm2")||"new";
@@ -557,7 +584,7 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button></div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button></div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
@@ -670,6 +697,34 @@ function bmToggle(p,b){var a=bmList(),id=+p.id,i=a.indexOf(id),on=i<0;if(on){a.u
   document.querySelectorAll('.post[data-id="'+id+'"] .bmk').forEach(function(x){x.classList.toggle("on",on);x.classList.remove("pop");void x.offsetWidth;if(on)x.classList.add("pop")});
   toast(on?"しおりをはさみました（設定から見られます）":"しおりをはずしました");if(!on&&CUR==="saved"){var el=document.querySelector('#svd .post[data-id="'+id+'"]');if(el){el.classList.add("bye");setTimeout(function(){el.remove();if(!document.querySelector("#svd .post"))$("svd").innerHTML=bmEmpty()},260)}}}
 function bmEmpty(){return '<div class="empty"><b>しおりはまだありません</b>あとで読みたい投稿の右下にある、しおりのマークをおしてね。<br>しおりは自分にしか見えません。</div>'}
+
+/* ことしのツナガル（2026ふりかえり）：12/20〜1/15 */
+function rvOpen(){var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);return d>="2026-12-20"&&d<="2027-01-15"}
+function rvBanner(){if(!ME||!rvOpen())return "";try{if(localStorage.getItem("tg_rvx")==="1")return ""}catch(e){}
+  return '<a class="rvb" href="#/review"><span class="rvb-y">2026</span><span><b>ことしのツナガル</b><small>投稿・いいね・つながりをふりかえる</small></span><span class="sp"></span><button class="rvb-x" type="button" aria-label="かくす" onclick="event.preventDefault();event.stopPropagation();try{localStorage.setItem(\'tg_rvx\',\'1\')}catch(e){};this.parentNode.remove()">×</button></a>'}
+function rvCount(root){var still=matchMedia("(prefers-reduced-motion: reduce)").matches;root.querySelectorAll("[data-cu]").forEach(function(b,k){var v=+b.dataset.cu;b.textContent=String(v);if(still||v<2)return;var t0=performance.now()+180+k*70,D=Math.min(900,320+v*10);b.textContent="0";(function st(t){var x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);b.textContent=String(Math.round(v*e));if(x<1)requestAnimationFrame(st)})(performance.now())})}
+async function vReview(){setNav("");if(!ME){needLogin();return vHome()}
+  APP.innerHTML=topbar("ことしのツナガル",1)+'<div class="rv-w" id="rvw">'+skel(2)+'</div>';
+  var r=null;try{r=await rpc("tg_review")}catch(e){}if(CUR!=="review")return;var w=$("rvw");
+  if(!r||!r.ok){w.innerHTML='<p class="rv-note" style="text-align:center;padding:30px 0">読みこめませんでした。時間をおいて、もう一度ひらいてください。</p>';return}
+  var nm=(r.user&&r.user.name)||"あなた",f=r.first?new Date(r.first):null;
+  var h='<section class="rv-c rv-cover"><div class="y">'+"2026".split("").map(function(c,i){return '<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>'}).join("")+'</div><div class="t">'+esc(nm)+'さんの ことしのツナガル</div>'+
+    '<div class="n">'+(f?"はじめての投稿："+(f.getMonth()+1)+"月"+f.getDate()+"日":"まだ投稿はありません")+'</div><i class="ln"></i></section>';
+  h+='<section class="rv-c"><h3><i>壱</i>書いたもの</h3><div class="rv-g"><div class="wide"><b data-cu="'+(r.posts|0)+'">'+(r.posts|0)+'</b><small>件の投稿</small></div>'+
+    '<div><b data-cu="'+(r.photos|0)+'">'+(r.photos|0)+'</b><small>写真つきの投稿</small></div><div><b data-cu="'+(r.moments|0)+'">'+(r.moments|0)+'</b><small>ひとこま</small></div>'+
+    '<div><b data-cu="'+(r.cmts|0)+'">'+(r.cmts|0)+'</b><small>書いたコメント</small></div><div><b data-cu="'+(r.days|0)+'">'+(r.days|0)+'</b><small>書きこんだ日</small></div></div></section>';
+  h+='<section class="rv-c"><h3><i>弐</i>とどいたもの・送ったもの</h3><div class="rv-g"><div class="wide"><b data-cu="'+(r.likes|0)+'">'+(r.likes|0)+'</b><small>受け取ったいいね</small></div>'+
+    '<div><b data-cu="'+(r.got_cmts|0)+'">'+(r.got_cmts|0)+'</b><small>もらったコメント</small></div><div><b data-cu="'+(r.gave_likes|0)+'">'+(r.gave_likes|0)+'</b><small>送ったいいね</small></div></div></section>';
+  h+='<section class="rv-c"><h3><i>参</i>つながり</h3><div class="rv-g"><div><b data-cu="'+(r.followers|0)+'">'+(r.followers|0)+'</b><small>フォロワー</small></div><div><b data-cu="'+(r.following|0)+'">'+(r.following|0)+'</b><small>フォロー中</small></div></div>'+
+    ((r.followers|0)+(r.following|0)?'':'<p class="rv-note">「さがす」から、好きなことが同じ人を見つけてみよう。</p>')+'</section>';
+  var tg=r.tags||[];if(tg.length)h+='<section class="rv-c"><h3><i>四</i>よく使ったタグ</h3><div class="rv-tags">'+tg.map(function(t,i){return '<a href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(120+i*80)+'ms">#'+esc(t)+'</a>'}).join("")+'</div></section>';
+  if(r.top&&r.top.id)h+='<section class="rv-c"><h3><i>'+(tg.length?"五":"四")+'</i>いちばん反応があった投稿</h3><div id="rvTop"></div></section>';
+  h+='<section class="rv-c rv-end"><p>来年も、好きなことでつながろう。</p><button class="btn" id="rvPost">ふりかえりを投稿する</button><p class="rv-note">数字は2026年の分です（非表示になったものはふくみません）。フォロワーは今の人数です。</p></section>';
+  w.innerHTML=h;
+  if(r.top&&r.top.id){var tb=$("rvTop");if(tb){var el=postEl(r.top);el.style.margin="0";tb.appendChild(el)}}
+  $("rvPost").onclick=function(){compose(null,"ことしのツナガル\n投稿 "+(r.posts|0)+"件 ・ 受け取ったいいね "+(r.likes|0)+" ・ 書きこんだ日 "+(r.days|0)+"日\n来年もよろしくね\n\n#ことしのツナガル")};
+  var cs=w.querySelectorAll(".rv-c");var show=function(c){if(c.classList.contains("in"))return;c.classList.add("in");rvCount(c)};
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.18});cs.forEach(function(c,i){if(i<2)setTimeout(function(){show(c)},i*120);else io.observe(c)})}else cs.forEach(show)}
 async function vSaved(){setNav("");if(!ME){needLogin();return vHome()}APP.innerHTML=topbar("しおり",1)+'<p class="svd-note">しおりは、この端末にだけ保存されます。ほかの人には見えません。</p><div id="svd">'+skel(3)+'</div>';
   var ids=bmList().slice(0,40),box=$("svd");if(!ids.length){box.innerHTML=bmEmpty();return}
   var res=await Promise.all(ids.map(function(id){return rpc("tg_post_get",{p_id:id}).catch(function(){return null})}));
@@ -922,7 +977,7 @@ var COLORS=["#b8402e","#2c4a6b","#a8834a","#4f7a5a","#6b4c7a","#8a5a3c","#3d6f7a
 function vEdit(){if(!ME)return vHome();setNav("");APP.innerHTML=topbar("プロフィールを編集",1)+'<div style="padding:16px"><div style="display:flex;align-items:center;gap:12px">'+avatar(ME,64)+'<div><b>'+esc(ME.name)+'</b><div class="note" style="margin:0">名前とアイコンは、アツマルで変えられます</div></div></div><label class="lbl">自己紹介（160文字まで）</label><textarea class="inp" id="eB" rows="4" maxlength="160">'+esc(ME.bio||"")+'</textarea><label class="lbl">テーマの色</label><div class="colors" id="eC">'+COLORS.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===ME.color?"on":"")+'"></button>'}).join("")+'</div><button class="btn" style="width:100%;margin-top:22px;height:48px" id="eS">保存する</button><a class="btn sub" style="width:100%;margin-top:8px;text-decoration:none" href="'+ATSUMARU+'" target="_blank" rel="noopener">アツマルで名前・アイコンを変える</a></div>';
   var col=ME.color;document.querySelectorAll("#eC button").forEach(function(b){b.onclick=function(){col=b.dataset.c;document.querySelectorAll("#eC button").forEach(function(x){x.classList.toggle("on",x===b)})}});
   $("eS").onclick=async function(){try{ME=Object.assign(ME,await rpc("tg_prof_set",{p_bio:$("eB").value,p_color:col}));toast("保存しました");location.hash="#/me"}catch(e){err(e)}}}
-function settings(){sheet('<h3>設定</h3><div class="menu"><button onclick="location.hash=\'#/edit\'" data-x>プロフィールを編集</button><button onclick="location.hash=\'#/saved\'" data-x>しおり（あとで読む）</button><button onclick="location.hash=\'#/rules\'" data-x>ルールと安全のために</button><a href="'+ATSUMARU+'" target="_blank" rel="noopener" style="display:flex;align-items:center;height:50px;padding:0 6px;font-weight:700;border-bottom:1px solid var(--line);text-decoration:none">アツマルで遊ぶ</a><button class="dan" data-a="out">ログアウト</button><button data-x>とじる</button></div>',function(ov,close){ov.querySelector("[data-a=out]").onclick=async function(){close();try{await rpc("tg_logout")}catch(e){}ME=null;toast("ログアウトしました");location.hash="#/"}})}
+function settings(){sheet('<h3>設定</h3><div class="menu"><button onclick="location.hash=\'#/edit\'" data-x>プロフィールを編集</button><button onclick="location.hash=\'#/saved\'" data-x>しおり（あとで読む）</button>'+(rvOpen()?'<button onclick="location.hash=\'#/review\'" data-x>ことしのツナガル（2026ふりかえり）</button>':'')+'<button onclick="location.hash=\'#/rules\'" data-x>ルールと安全のために</button><a href="'+ATSUMARU+'" target="_blank" rel="noopener" style="display:flex;align-items:center;height:50px;padding:0 6px;font-weight:700;border-bottom:1px solid var(--line);text-decoration:none">アツマルで遊ぶ</a><button class="dan" data-a="out">ログアウト</button><button data-x>とじる</button></div>',function(ov,close){ov.querySelector("[data-a=out]").onclick=async function(){close();try{await rpc("tg_logout")}catch(e){}ME=null;toast("ログアウトしました");location.hash="#/"}})}
 /* ---------- さがす ---------- */
 async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
   var inp=$("sQ"),t;var run=async function(){var v=inp.value.trim().replace(/^[#@]/,"");try{var r=await rpc("tg_search",{p_q:v});var box=$("sr");box.innerHTML="";

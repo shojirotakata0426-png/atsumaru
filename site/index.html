@@ -15,7 +15,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v274',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v275',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -3352,7 +3352,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=274';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=275';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -4676,7 +4676,7 @@ async function bzFriends(){const b=$('bzBody');b.innerHTML='<div class="bz-card"
   b.innerHTML=(F?'<div class="bz-card'+(F.claimed||!F.amount?'':' hot')+'"><h5>🤝 なかまの日給</h5><div class="bz-fr"><span>最近来た友だち <b>'+F.n+'人</b> × 1,500 ＝ <b>'+yen(F.amount)+'</b>（10人まで）</span><div><button class="mini ok" id="bzFb"'+(F.claimed||!F.amount?' disabled':'')+'>'+(F.claimed?'受けとりずみ':'受けとる')+'</button></div></div><p class="bz-note">友だちが多くて、よく遊んでいるほど、毎日もらえるお金がふえるよ。毎日0時にリセット。</p></div>':'')+(inReq.length?'<div class="bz-card hot"><h5>お金を貸してほしいと言われているよ</h5>'+inReq.map(l=>'<div class="bz-fr">'+av(l.other_avatar,l.other_name)+'<span>'+yen(l.principal)+' ・ 利子'+l.rate+'%/日 ・ '+l.days+'日'+(l.note?' ・「'+esc(l.note)+'」':'')+'</span><div><button class="mini ok" data-la="'+l.id+'">貸す</button><button class="mini" data-ld="'+l.id+'">ことわる</button></div></div>').join('')+'</div>':'')+
     (dIn.length?'<div class="bz-card hot"><h5>投資バトルを申しこまれているよ</h5>'+dIn.map(d=>'<div class="bz-fr">'+av(d.other_avatar,d.other_name)+'<span>'+duelHL(d.hours||168)+'勝負 ・ 賭け金 '+yen(d.stake)+'（勝てば '+yen(d.stake*2)+'）</span><div><button class="mini ok" data-da="'+d.id+'">受ける</button><button class="mini" data-dd="'+d.id+'">ことわる</button></div></div>').join('')+'</div>':'')+
     (owe.length?'<div class="bz-card"><h5>借りているお金</h5>'+owe.map(l=>{const late=new Date(l.due)<new Date();return '<div class="bz-fr">'+av(l.other_avatar,l.other_name)+'<span>いま返すと <b>'+yen(l.owed)+'</b> ・ 期限 '+bzDate(l.due)+(late?' <em class="dn">おくれてる！</em>':'')+'</span><div><button class="mini ok" data-lr="'+l.id+'">返す</button></div></div>'}).join('')+'<p class="bz-note">利子は1日ごとにふえるよ。期限までに返すと信用スコア+5、おくれると-15</p></div>':'')+
-    (lend.length?'<div class="bz-card"><h5>貸しているお金（表示中 '+lend.length+'件）</h5><p class="bz-note">直近60日以内の取引から最大40件を取得。金額はゲーム内のお金です。</p>'+lend.map(l=>'<div class="bz-fr">'+av(l.other_avatar,l.other_name)+'<span style="overflow-wrap:anywhere">貸した額 <b>'+yen(l.principal)+'</b><br>利子込み <b>'+yen(l.owed)+'</b><br>期限 '+bzDate(l.due)+(new Date(l.due)<new Date()?' <em class="dn">期限すぎ</em>':'')+'</span></div>').join('')+'</div>':'')+
+    (lend.length?'<div class="bz-card"><h5>貸しているお金（表示中 '+lend.length+'件）</h5><p class="bz-note">返し終わっていない取引は日付に関係なく先に表示。終わった取引は直近60日分（全部で60件まで）。金額はゲーム内のお金です。</p>'+lend.map(l=>'<div class="bz-fr">'+av(l.other_avatar,l.other_name)+'<span style="overflow-wrap:anywhere">貸した額 <b>'+yen(l.principal)+'</b><br>利子込み <b>'+yen(l.owed)+'</b><br>期限 '+bzDate(l.due)+(new Date(l.due)<new Date()?' <em class="dn">期限すぎ</em>':'')+'</span></div>').join('')+'</div>':'')+
     (myReq.length?'<div class="bz-card"><h5>借りる申しこみ中</h5>'+myReq.map(l=>'<div class="bz-fr">'+av(l.other_avatar,l.other_name)+'<span>'+yen(l.principal)+' を申しこみ中…</span></div>').join('')+'</div>':'')+
     (dAct.length?'<div class="bz-card"><h5>投資バトル中</h5>'+dAct.map(d=>'<div class="bz-duel">'+av(d.other_avatar,d.other_name)+'<div class="bz-vs"><span class="'+(d.my_pct>=d.other_pct?'up':'dn')+'">じぶん '+(d.my_pct>=0?'+':'')+d.my_pct+'%</span><span>あいて '+(d.other_pct>=0?'+':'')+d.other_pct+'%</span></div><small>のこり '+bzLeft(d.ends_at)+' ・ 賭け金 '+yen(d.stake)+'</small></div>').join('')+'</div>':'')+
     (dDone.length?'<div class="bz-card"><h5>バトルの結果</h5>'+dDone.map(d=>'<div class="bz-tx"><span>vs '+esc(d.other_name)+'</span><b class="'+(d.i_won?'up':'dn')+'">'+(d.i_won?'勝ち +'+yen(d.stake*2):'負け')+'</b></div>').join('')+'</div>':'')+
@@ -5556,7 +5556,7 @@ function focusOn(id){sfx.open();setFocus(id);amTrack('game_'+id);
   if(ARC[id]){arcSheet(id);return}
   if(id==='sync')openSync();else if(id==='quiz')openQuizSheet();else if(id==='ippo')openIppoSheet();else if(id==='chain')openChainSheet();else if(id==='draw')openDqSheet();else if(id==='jump')openJumpSheet();else if(id==='rogue')openRogueSheet();else openMysSheet()}
 $('galBtn').onclick=()=>{hap();sfx.tap();if(sheet.classList.contains('on'))closeSheet();tab='home';view==='galaxy'?goHomeWarp():warpTo('galaxy')};
-$('todayCard').onclick=()=>{hap();focusOn('sync')};
+$('todayCard').onclick=()=>{hap();const it=TDC.items[TDC.i];if(it&&it.go)it.go();else focusOn('sync')};
 $('bellBtn').onclick=()=>openNotifs();
 var arrived=false;function goHomeWarp(){hap(15);warpTo('system',()=>{try{localStorage.setItem('am_entered','1')}catch(e){}if(!arrived){arrived=true;afterArrive();loginBonus();setTimeout(giftCheck,2500);maybeTour();maybeGalGuide();maybeInstallCard();misBadge()}})}
 (function(){const tr=$('galBack'),kn=$('wdKnob'),fl=$('wdFill');let drag=null,busy=false,tick=0;
@@ -5826,12 +5826,28 @@ function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>orbitStart(b.dataset.g));
   document.querySelectorAll('#playList [data-pin]').forEach(b=>b.onclick=()=>orbitToggle(b));
   orbitShelf();playSegBind();bindMis();growMount('play')}
+var TDC={items:[],i:0,t:0};
 function renderToday(){
   const question=document.querySelector('#playList .pn-today p');
   const action=document.querySelector('#playList .pn-today .ans');
   if(question)question.textContent=syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう';
   if(action&&action.firstChild)action.firstChild.textContent=syncDone?'結果を見る':'答える';
-  const el=$('todayCard');if(!el)return;el.innerHTML='<div class="tc-ic">'+ICON.globe+'</div><div class="tc-t"><small>今日のアワセロ！'+(syncDone?' ・ 回答ずみ':'')+'</small><b>'+esc(syncInfo?syncInfo.prompt:'読み込み中…')+'</b></div><div class="tc-go">'+(syncDone?'結果':'答える')+'</div>'}
+  const el=$('todayCard');if(!el)return;
+  /* v275：ホームの「きょうのこと」を順番に見せる */
+  const W=window._wnSt,items=[];
+  if(W&&W.open&&!W.got)items.push({k:'wn',ic:'<img src="img/w_globe.webp" alt="" width="34" height="36">',s:'冬休みイベント ・ '+((W.n|0)+1)+'日目',b:(jstDay()==='2026-12-25'||jstDay()==='2027-01-01')?'特別な日のボーナス（G 100）':'きょうのボーナスを受け取ろう',g:'受け取る',go:()=>openWinter()});
+  items.push({k:'sync',ic:ICON.globe,s:'今日のアワセロ！'+(syncDone?' ・ 回答ずみ':''),b:syncInfo?syncInfo.prompt:'読み込み中…',g:syncDone?'結果':'答える',go:()=>focusOn('sync')});
+  items.push({k:'fit',ic:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>',s:'ハメロ！ きょうのチャレンジ',b:'全員同じ順番のブロックで60秒',g:'あそぶ',go:()=>focusOn('fit')});
+  TDC.items=items;if(TDC.i>=items.length)TDC.i=0;tcDraw(false)}
+function tcHtml(it){return '<div class="tc-ic'+(it.k==='wn'?' wn':'')+'">'+it.ic+'</div><div class="tc-t"><small>'+esc(it.s)+'</small><b>'+esc(it.b)+'</b></div><div class="tc-go">'+esc(it.g)+'</div>'}
+function tcDraw(anim){const el=$('todayCard');if(!el||!TDC.items.length)return;const it=TDC.items[TDC.i];
+  const dots=TDC.items.length>1?'<span class="tc-dots">'+TDC.items.map((_,i)=>'<i class="'+(i===TDC.i?'on':'')+'"></i>').join('')+'</span>':'';
+  const still=!anim||settings.motion===false||document.body.classList.contains('lowfx')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cur=el.querySelector('.tc-in');
+  if(still||!cur){el.innerHTML='<span class="tc-in">'+tcHtml(it)+'</span>'+dots;return}
+  cur.classList.add('out');setTimeout(()=>{el.innerHTML='<span class="tc-in in">'+tcHtml(it)+'</span>'+dots},230)}
+function tcNext(){if(TDC.items.length<2||document.hidden)return;const el=$('todayCard');if(!el||!el.classList.contains('show'))return;TDC.i=(TDC.i+1)%TDC.items.length;tcDraw(true)}
+setInterval(tcNext,6500);
 let syncDone=false;
 function applyMotion(){document.body.classList.toggle('no-motion',settings.motion===false)}
 function applyFont(){document.documentElement.style.fontSize={s:'14px',m:'',l:'18px'}[settings.font||'m']||'';document.body.classList.remove('fz-s','fz-l');if(settings.font&&settings.font!=='m')document.body.classList.add('fz-'+settings.font)}
@@ -8134,6 +8150,8 @@ async function openAdmin(){openSheet('admin',{icon:'mail',title:'運営パネル
 
 /* ================= 冬休みイベント（2026/12/20〜2027/1/7） ================= */
 const WINT={from:'2026-12-20',to:'2027-01-07',cupFrom:'2026-12-26',cupTo:'2026-12-31'};
+const WN_FLAKE='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.6 4.4 12 6.6l2.4-2.2M9.6 19.6 12 17.4l2.4 2.2M4.9 10.3l3.1.9-.7 3.1M19.1 13.7l-3.1-.9.7-3.1M4.9 13.7l3.1-.9-.7-3.1M19.1 10.3l-3.1.9.7 3.1"/></g></svg>';
+function wnCount(el,to,fmt,delay){const still=settings.motion===false||document.body.classList.contains('lowfx')||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still){el.textContent=fmt(to);return}const t0=performance.now()+(delay||0),D=700;el.textContent=fmt(0);(function st(t){const x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);el.textContent=fmt(Math.round(to*e));if(x<1)requestAnimationFrame(st);else el.parentNode.classList.add('done')})(performance.now())}
 function jstDay(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
 function wnOpen(){const d=jstDay();return d>=WINT.from&&d<=WINT.to}
 function wnSoon(){const d=jstDay();return d>='2026-12-10'&&d<WINT.from}
@@ -8142,21 +8160,29 @@ function wnSnow(){if(document.getElementById('wnSnow')||!(wnOpen()||wnSoon()))re
 function wnRow(){if(!(wnOpen()||wnSoon()))return '';const d=Math.max(0,Math.round((Date.parse(WINT.from+'T00:00:00+09:00')-Date.now())/864e5));return '<button class="wn-row" type="button" onclick="hap();openWinter()"><img class="wn-row-art" src="img/w_globe.webp" alt="" width="54" height="56" loading="lazy"><span class="wn-row-k">WINTER</span><b>冬休みイベント</b><small>'+(wnOpen()?'毎日ボーナス受け取り中・1/7まで':'12/20から・あと'+Math.max(1,d)+'日')+'</small><em>›</em></button>'}
 function wnFabHidden(){try{return localStorage.getItem('am_wnfab')===jstDay()}catch(e){return false}}
 function wnFab(){if(document.getElementById('wnFab')||!(wnOpen()||wnSoon())||wnFabHidden())return;const b=document.createElement('button');b.id='wnFab';b.innerHTML='<img class="wn-fi" src="img/w_flake_star.webp" alt="" width="30" height="30"><b>'+(wnOpen()?'冬休み':'もうすぐ')+'</b><i class="wn-x" role="button" aria-label="きょうはかくす">×</i>';b.onclick=e=>{if(e.target.closest('.wn-x')){e.stopPropagation();hap(6);try{localStorage.setItem('am_wnfab',jstDay())}catch(_){}b.style.opacity='0';b.style.transform='scale(.8)';setTimeout(()=>b.remove(),240);toast('冬休みイベントは「あそぶ」からも開けるよ');return}openWinter()};document.body.appendChild(b)}
-async function openWinter(){openSheet('winter',{icon:'star',title:'❄️ 冬休みイベント',sub:'12/20〜1/7',color:'rgba(140,200,255,.18)'});$('shBody').innerHTML='<div class="empty"><b>読みこみ中…</b></div>';
+async function openWinter(){openSheet('winter',{icon:'star',title:'冬休みイベント',sub:'12/20〜1/7',color:'rgba(140,200,255,.18)'});$('shBody').innerHTML='<div class="empty"><b>読みこみ中…</b></div>';
   let st=null;try{const{data}=await sb.rpc('winter_state');st=data}catch(e){}if(!st){$('shBody').innerHTML='<div class="empty"><b>読みこめなかった</b></div>';return}
   const days=[];for(let t=Date.parse(WINT.from+'T00:00:00Z');t<=Date.parse(WINT.to+'T00:00:00Z');t+=864e5)days.push(new Date(t).toISOString().slice(0,10));const got=new Set(st.days||[]);const today=st.day;
-  const cal='<div class="wn-cal">'+days.map(d=>{const sp=d==='2026-12-25'?'🎄':d==='2027-01-01'?'🎍':'';return '<span class="'+(got.has(d)?'got ':'')+(d===today?'today ':'')+(d<today&&!got.has(d)?'miss':'')+'"><small>'+(+d.slice(5,7))+'/'+(+d.slice(8))+'</small><b>'+(got.has(d)?'⛄':sp||'❄')+'</b></span>'}).join('')+'</div>';
+  const cal='<div class="wn-cal">'+days.map(d=>{const sp=d==='2026-12-25'?'🎄':d==='2027-01-01'?'🎍':'';return '<span data-d="'+d+'" class="'+(got.has(d)?'got ':'')+(d===today?'today ':'')+(sp?'sp ':'')+(d<today&&!got.has(d)?'miss':'')+'"><small>'+(+d.slice(5,7))+'/'+(+d.slice(8))+'</small><b>'+WN_FLAKE+'</b></span>'}).join('')+'</div>';
   const cup=(st.cup||[]).map((x,i)=>'<div class="wn-r'+(x.me?' me':'')+'"><em>'+(i+1)+'</em>'+avH(x.avatar)+'<b>'+esc(x.name)+'</b><span>'+yen(x.amt)+'</span></div>').join('');
-  $('shBody').innerHTML='<div class="stg"><div class="wn-hero"><img class="wn-art a1" src="img/w_globe.webp" alt="" width="96" height="100"><b>冬休みボーナス</b><small>期間中、毎日1回受け取れる。G 30＋ゲーム内のお金 100万円<br>🎄12/25と🎍1/1は G 100＋500万円！</small></div>'+cal+
-    (st.open?(st.got?'<button class="ghost" disabled style="width:100%">✅ きょうの分は受け取ったよ（'+st.n+'日目）</button>':'<button class="cta" id="wnGet" style="width:100%">🎁 きょうのボーナスを受け取る</button>'):'<button class="ghost" disabled style="width:100%">12月20日からスタート！</button>')+
-    '<div class="sec-t">🏅 もらえる称号</div><div class="wn-tt">'+[['w_mittens','3日','雪あそび'],['winter_trophy','7日','雪だるま職人'],['winter_medal','14日','冬休みマスター'],['winter_gift','12/25','サンタの友だち'],['w_flake_star','1/1','初日の出']].map((x,i)=>'<span style="--i:'+i+'"><img src="img/'+x[0]+'.webp" alt="" width="26" height="26" loading="lazy"><em>'+x[1]+'</em>「'+x[2]+'」</span>').join('')+'</div>'+
+  $('shBody').innerHTML='<div class="stg"><div class="wn-hero"><img class="wn-art a1" src="img/w_globe.webp" alt="" width="96" height="100"><b>冬休みボーナス</b><small>期間中、毎日1回受け取れる。G 30＋ゲーム内のお金 100万円<br>12/25と1/1は特別な日。G 100＋500万円！</small></div>'+cal+
+    (st.open?(st.got?'<button class="ghost" disabled style="width:100%">きょうの分は受け取ったよ（'+st.n+'日目）</button>':'<button class="cta" id="wnGet" style="width:100%">きょうのボーナスを受け取る</button>'):'<button class="ghost" disabled style="width:100%">12月20日からスタート！</button>')+
+    '<div class="sec-t">もらえる称号</div><div class="wn-tt">'+[['w_mittens','3日','雪あそび'],['winter_trophy','7日','雪だるま職人'],['winter_medal','14日','冬休みマスター'],['winter_gift','12/25','サンタの友だち'],['w_flake_star','1/1','初日の出']].map((x,i)=>'<span style="--i:'+i+'"><img src="img/'+x[0]+'.webp" alt="" width="26" height="26" loading="lazy"><em>'+x[1]+'</em>「'+x[2]+'」</span>').join('')+'</div>'+
     '<div class="sec-t wn-cupt"><img src="img/star_medal.webp" alt="" width="28" height="28" loading="lazy">アツマル杯（12/26〜12/31）</div><p class="note" style="text-align:left">期間中に競馬の馬券で当てた金額の合計で競うよ。1位「アツマル杯 優勝」、3位まで「入賞」、10位まで「出場」の称号。1月1日に発表！</p>'+
     (st.cup_done?'<div class="wn-rk">'+st.cup_done.map(x=>'<div class="wn-r"><em>'+x.k+'</em><b>'+esc(x.name)+'</b><span>'+yen(x.amt)+'</span></div>').join('')+'</div>':cup?'<div class="wn-rk">'+cup+'</div>':'<p class="note">'+(st.cup_open?'まだだれも当てていないよ。一番乗りをねらおう！':'12月26日から始まるよ')+'</p>')+
-    (st.cup_open?'<button class="ghost" style="width:100%;margin-top:10px" id="wnRace">🏇 競馬へ行く</button>':'')+'</div>';
-  const g=$('wnGet');if(g)g.onclick=async()=>{g.disabled=true;const{data:r}=await sb.rpc('winter_claim');if(!r||!r.ok){toast((r&&r.msg)||'受け取れなかった');g.disabled=false;return}confetti&&confetti(90);sfx.win&&sfx.win();hap([30,40,30]);
-    toast('🎁 G '+r.coins+' と '+yen(r.cash)+' を受け取った！'+(r.titles&&r.titles.length?' 称号ゲット！':''));try{acLoad()}catch(e){}try{localStorage.setItem('am_wnfab',jstDay());const f=document.getElementById('wnFab');if(f)f.remove()}catch(e){}openWinter()};
+    (st.cup_open?'<button class="ghost" style="width:100%;margin-top:10px" id="wnRace">競馬へ行く</button>':'')+'</div>';
+  const g=$('wnGet');if(g)g.onclick=async()=>{g.disabled=true;const{data:r}=await sb.rpc('winter_claim');if(!r||!r.ok){toast((r&&r.msg)||'受け取れなかった');g.disabled=false;return}sfx.win&&sfx.win();hap([30,40,30]);
+    try{acLoad()}catch(e){}try{localStorage.setItem('am_wnfab',jstDay());const f=document.getElementById('wnFab');if(f)f.remove()}catch(e){}
+    try{if(window._wnSt){window._wnSt.got=true;window._wnSt.n=r.n}renderToday()}catch(e){}
+    /* v275：受け取りの演出（きょうのマスに雪のしるしが押されて、数字が数え上がる） */
+    const cell=document.querySelector('.wn-cal span[data-d="'+st.day+'"]');if(cell){cell.classList.add('got','stamp')}
+    const tt=(r.titles||[]).map(k=>TITLES[k]?TITLES[k][0]:'').filter(Boolean);
+    const man=v=>v>=10000?(Math.round(v/1000)/10).toLocaleString('ja-JP')+'万円':yen(v)+'円';
+    const box=document.createElement('div');box.className='wn-got';box.innerHTML='<small>'+r.n+'日目のボーナス</small><div class="wn-got-r"><span><b id="wnGc">0</b><em>G</em></span><span><b id="wnYc">0</b><em>ゲーム内のお金</em></span></div>'+(tt.length?'<p class="wn-got-t">称号「'+tt.map(esc).join('」「')+'」を手に入れた</p>':'');
+    g.replaceWith(box);wnCount($('wnGc'),r.coins,v=>'+'+v,260);wnCount($('wnYc'),r.cash,v=>'+'+man(v),380);
+    if(tt.length)setTimeout(()=>{try{confetti&&confetti(60)}catch(e){}},900)};
   const wr=$('wnRace');if(wr)wr.onclick=()=>{closeSheet();BZ.tab='race';goBiz()}}
-function wnBoot(){try{wnSnow();wnFab();if(wnOpen()){sb.rpc('winter_state').then(({data})=>{if(data&&data.open&&!data.got)setTimeout(()=>toastAct('❄️ 冬休みボーナスが受け取れるよ','受け取る',openWinter),2500)})}}catch(e){}}
+function wnBoot(){try{wnSnow();wnFab();if(wnOpen()){sb.rpc('winter_state').then(({data})=>{if(data){window._wnSt=data;TDC.i=0;try{renderToday()}catch(e){}}if(data&&data.open&&!data.got)setTimeout(()=>toastAct('冬休みボーナスが受け取れるよ','受け取る',openWinter),2500)})}}catch(e){}}
 /* ================= v214：冬の星空フェス（2026/12/12〜12/17） ================= */
 const SF={from:'2026-12-12',to:'2026-12-17',show:'2026-12-05',end:'2026-12-19',goal:12,mid:6,st:null,busy:0,games:['quiz','fit','sync','stack','merge','dodge','jump','mystery','chain']};
 function sfOpen(){const d=jstDay();return d>=SF.from&&d<=SF.to}
@@ -8584,7 +8610,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['tsuriai','orrivaeq','hoshidome','machigai','tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic','furudome','yukikoro','lunafelt','shikimusubi-atm'];
+const LP_HOSTS=['karakuridayori','tsuriai','orrivaeq','hoshidome','machigai','tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic','furudome','yukikoro','lunafelt','shikimusubi-atm'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -10154,6 +10180,12 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'冬休みイベントがスタート・ホームに「きょうのこと」',items:[
+  ['','冬休みイベントがはじまりました（1/7まで）','毎日1回、G 30 とゲーム内のお金100万円が受け取れます。12/25と1/1は特別な日で、G 100＋500万円。受け取ると、カレンダーのその日に雪のしるしが押されて、もらった数が数え上がります'],
+  ['','ホームの「きょうのこと」','ホームの上の札が、冬休みボーナス（まだのとき）・今日のアワセロ！・ハメロ！のきょうのチャレンジを順番に見せるようになりました。押すとそのまま開きます'],
+  ['','ビジネスの星：貸したお金の一覧','返し終わっていない貸し借りは、日付に関係なくいちばん上に出るようにしました（前は60日より前のものが見えなくなることがありました）'],
+  ['','ツナガル：ことしのツナガル','2026年のふりかえりができました。投稿・受け取ったいいね・書きこんだ日・よく使ったタグ・いちばん反応があった投稿を見返せます（1/15まで。ホームの札か、設定から）'],
+ ]},
  {date:'地球戦争：バラバラに取り返す・汚染された州が見やすく',items:[
   ['','バラバラに取り返す','自動の軍団に新しい動き方。軍が1つずつ別々に、自分の州に入った敵・うばわれた州・近くのボスへ向かいます。同じ州に重ならないように分かれます（要望箱から）'],
   ['','汚染された州が分かりやすく','核のあとで使えなくなった州を、地図のどの大きさでも黄土色の斜線と点線のふちで表すようにしました（意見箱から）'],
@@ -10799,7 +10831,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'274',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'275',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -10889,6 +10921,31 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 .pn-g:active,.pn-big:active,.pn-today:active{transform:scale(.975)}
 .me-stats b,.mis-ring span{font-variant-numeric:tabular-nums}
 .row em{white-space:nowrap;flex:none;margin-left:10px}
+
+/* v275：ホームの「きょうのこと」 */
+#todayCard .tc-in{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+#todayCard .tc-in.in{animation:tcIn .34s cubic-bezier(.2,.8,.3,1) both}#todayCard .tc-in.out{animation:tcOut .22s ease both}
+@keyframes tcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes tcOut{to{opacity:0;transform:translateY(-6px)}}
+#todayCard .tc-ic.wn{background:rgba(140,200,255,.14)}#todayCard .tc-ic.wn img{width:32px;height:34px;object-fit:contain}
+#todayCard .tc-dots{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;gap:4px}
+#todayCard .tc-dots i{width:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);transition:background .3s,width .3s}#todayCard .tc-dots i.on{width:16px;background:rgba(255,210,58,.85)}
+@media (prefers-reduced-motion:reduce){#todayCard .tc-in.in,#todayCard .tc-in.out{animation:none}}
+body.no-motion #todayCard .tc-in.in,body.no-motion #todayCard .tc-in.out{animation:none}
+
+/* v275：冬休みカレンダーと受け取り演出 */
+.wn-cal span b{display:flex;align-items:center;justify-content:center;height:20px;color:rgba(200,225,255,.35)}
+.wn-cal span.got b{color:#bfe3ff}.wn-cal span.sp small{color:#ffd34d;font-weight:700}.wn-cal span.sp:not(.got) b{color:rgba(255,211,77,.55)}
+.wn-cal span.stamp b{animation:wnStamp .5s cubic-bezier(.2,1.3,.4,1) both}@keyframes wnStamp{from{opacity:0;transform:scale(1.7) rotate(-20deg)}to{opacity:1;transform:none}}
+.wn-cal span.stamp{animation:wnCell .9s ease both}@keyframes wnCell{0%{background:rgba(255,255,255,.05)}35%{background:rgba(190,225,255,.5)}100%{background:rgba(140,200,255,.25)}}
+.wn-got{padding:12px 14px;border-radius:16px;background:rgba(140,200,255,.12);border:1px solid rgba(160,210,255,.3);animation:wnGot .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes wnGot{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wn-got small{display:block;font-size:11px;opacity:.75;letter-spacing:.08em}
+.wn-got-r{display:flex;gap:10px;margin-top:6px}.wn-got-r span{flex:1;display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18)}
+.wn-got-r b{font-size:22px;font-variant-numeric:tabular-nums;color:#ffd34d;transition:transform .3s}.wn-got-r span.done b{animation:wnPop .32s ease}@keyframes wnPop{50%{transform:scale(1.06)}}
+.wn-got-r em{font-style:normal;font-size:11px;opacity:.7}
+.wn-got-t{margin:8px 0 0;font-size:13px;color:#ffe9a8;animation:wnGot .4s ease .8s both}
+@media (prefers-reduced-motion:reduce){.wn-cal span.stamp,.wn-cal span.stamp b,.wn-got,.wn-got-t,.wn-got-r span.done b{animation:none}}
+body.no-motion .wn-cal span.stamp,body.no-motion .wn-cal span.stamp b,body.no-motion .wn-got,body.lowfx .wn-cal span.stamp,body.lowfx .wn-got{animation:none}
 #todayCard:empty{display:none!important}
 @media (max-width:460px){#top .logo-t{display:none}#top{gap:8px}#top>*:not(.grow){flex-shrink:0}}
 /* v213：銀河の下の「バトル・ビジネス・あそびば・地球」が画面からはみ出さないように。せまい画面ではアイコンの下に名前をならべる */
@@ -11375,7 +11432,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=274" defer></script>
+<script src="v140.js?v=275" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
