@@ -172,7 +172,7 @@ body.playing{overflow:hidden;position:fixed;inset:0;width:100%}
 .passBtn.no{animation:no .3s}
 @keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #play.shake{animation:shake .45s}
-@keyframes shake{40%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes shake{18%{transform:translate(-4px,2px)}38%{transform:translate(4px,-2px)}58%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
 .ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,20,32,.82)}
 .ov.on{display:flex}
 .cdNum{font-family:var(--hd);font-size:120px;line-height:1;color:var(--mus);text-shadow:5px 5px 0 var(--red)}
@@ -304,6 +304,8 @@ body.playing .mute{display:none}
  .mtools .btn{padding-inline:6px;font-size:14px}.mnm{padding:0 5px;font-size:16px}.mrow{gap:4px}
 }
 @media(max-width:350px){.hero{padding-top:50px}.mno{width:12px}.ib{width:31px}}
+#heroCv{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-height:740px){#heroCv{width:194px;height:171px}.lead{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -649,7 +651,7 @@ function drawBomb(x,cx,cy,r,o){
   x.translate(hasMark?-.13:0,hasMark?-.48:-.07); x.rotate(-.1);
   x.scale(hasMark ? .74 : 1,hasMark ? .74 : 1);
   for(var sign=-1;sign<=1;sign+=2){
-    x.fillStyle="#ffecd1";x.beginPath();x.ellipse(.3*sign,-.04,.079,.132,0,0,Math.PI*2);x.fill();
+    x.fillStyle="#ffecd1";x.beginPath();x.ellipse(.3*sign,-.04,.079,o.blink ? .023 : .132,0,0,Math.PI*2);x.fill();
     x.fillStyle="#f47852";x.beginPath();x.ellipse(.49*sign,.133,.1,.055,0,0,Math.PI*2);x.fill();
   }
   x.strokeStyle="#ffecd1";x.lineWidth=.05;x.beginPath();x.arc(0,.083,.123,.26,Math.PI-.26);x.stroke();
@@ -672,21 +674,30 @@ function sparkGlow(x,p,r,t){ var rr=r*(0.16+0.03*Math.sin(t*5)+0.02*Math.sin(t*3
   function fr(now){
     var dt=Math.min(0.05,(now-(lt||now))/1000); lt=now; t+=dt;
     x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
-    var beat=RM||t>=.76?0:Math.sin(t/.76*Math.PI),bob=-beat*5;
+    var beat=RM?0:Math.sin(t*3.35),jump=RM?0:Math.max(0,1-(now-bounced)/680);
+    var hop=Math.sin(jump*Math.PI),bob=-beat*4-23*hop;
+    var turn=jump>0?Math.sin(jump*Math.PI*2)*.24:beat*.07;
+    x.save();x.translate(W/2-10,H*.66);x.rotate(turn);x.translate(10-W/2,-H*.66);
     // 紙片と、活版印刷の放射線
     x.save();x.translate(W/2-10,H*.66);x.rotate(-.1);
     for(var j=0;j<16;j++){
       x.rotate(Math.PI/8);if(j>=11&&j<=13)continue;
       x.fillStyle=["#f2b832","#e35b43","#49b7a4","#ebd4a3"][j%4];
-      x.fillRect(70+(j%3)*6+beat*5,-2,j%3?9:20,4);
+      x.fillRect(70+(j%3)*6+beat*4+hop*9,-2,j%3?9:20,4);
     }
     x.restore();
-    var tip=drawBomb(x,W/2-10,H*0.66+bob,52,{f:1-.27*Math.min(1,t/.76),s:1+beat*0.035,ci:-1,glow:0.22});
-    if(tip && !RM){ if(t<.44) sp.emit(tip.x,tip.y,2); sp.step(dt); sp.draw(x,1.6); sparkGlow(x,tip,52,t); } else if(tip) sparkGlow(x,tip,52,0);
-    if(!RM && t<.8 && $("top").classList.contains("on")) requestAnimationFrame(fr); else heroOn=false;
+    var tip=drawBomb(x,W/2-10,H*0.66+bob,52,{f:.786+.11*Math.cos(t*2.1),s:1+beat*.022+hop*.08,ci:-1,glow:.22+.08*beat,blink:!RM&&(t%3.7>3.53||hop>.94)});
+    if(tip && !RM){ if(t>=nextSpark){sp.emit(tip.x,tip.y,hop>.55?5:2,.63+hop*.4);nextSpark=t+.075;} sp.step(dt); sp.draw(x,1.6); sparkGlow(x,tip,52,t); } else if(tip) sparkGlow(x,tip,52,0);
+    x.restore();
+    if(!RM && visible && $("top").classList.contains("on")) requestAnimationFrame(fr); else heroOn=false;
   }
-  var heroOn=false;
-  window.__hero=function(){ if(heroOn) return; heroOn=true; lt=0; t=0; sp.a=[]; requestAnimationFrame(fr); };
+  var heroOn=false,bounced=-1000,nextSpark=0,visible=true;
+  cv.addEventListener("click",function(){if(!RM)bounced=performance.now();});
+  if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+    visible=entries[0].isIntersecting;
+    if(visible && !heroOn && $("top").classList.contains("on")) window.__hero();
+  }).observe(cv);
+  window.__hero=function(){ if(heroOn) return; heroOn=true; lt=0; t=0; nextSpark=0; sp.a=[]; requestAnimationFrame(fr); };
 })();
 
 /* ===== 画面 ===== */
