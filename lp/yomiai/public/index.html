@@ -285,6 +285,7 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
   94%{transform:translateY(4px) rotate(9deg)}
  }
 }
+[data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -899,5 +900,28 @@ const hand=document.querySelector('.logo .cards');
 hand.addEventListener('click',()=>{hand.classList.add('restart');void hand.offsetHeight;hand.classList.remove('restart')});
 })();
 </script>
-</body>
+<script>
+(function(){
+  var target=null, onscreen=true;
+  function refresh(){
+    if(!target)return;
+    var editing=document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]");
+    target.toggleAttribute("data-resting",document.hidden||!onscreen||editing);
+  }
+  var ob=window.IntersectionObserver&&new IntersectionObserver(function(ev){
+    onscreen=ev[ev.length-1].isIntersecting;refresh();
+  });
+  function attach(){
+    var found=document.querySelector(".logo .cards");
+    if(found===target)return;
+    if(ob)ob.disconnect();target=found;
+    if(ob&&target)ob.observe(target);refresh();
+  }
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("focusin",refresh);
+  document.addEventListener("focusout",function(){requestAnimationFrame(refresh)});
+  attach();
+  
+})();
+</script></body>
 </html>
