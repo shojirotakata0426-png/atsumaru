@@ -223,6 +223,15 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
 @media(max-width:360px){.sub-t{font-size:11.5px}.mode b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+.snowScore{display:flex;justify-content:space-between;align-items:center;margin:1px 8px 0;font-size:11px;color:#40627b;letter-spacing:.06em}
+.snowScore b{position:relative;font:900 17px/1.45 system-ui;min-width:58px;color:#b03825;background:#fff;border-radius:17px;box-shadow:0 2px 0 #bbd2df;text-align:center}
+.snowScore b:last-child{color:#245da2}.snowScore b:before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:9px;height:9px;margin-right:4px}
+@media(prefers-reduced-motion:no-preference){
+ .hero .logo svg{animation:logoRoll 6s infinite}
+ @keyframes logoRoll{0%,68%,100%{transform:none}80%{transform:translateX(-14px) rotate(-48deg)}91%{transform:translateX(3px) rotate(10deg)}}
+}
+
 </style>
 </head>
 <body>
@@ -252,8 +261,9 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
     <p id="vsMsg"></p>
     <button class="big-btn red" id="vsGo">同じ雪原で勝負する</button>
   </div>
-  <div class="demo"><canvas id="demoCv"></canvas></div>
-  <p class="lead">指でドラッグした方に、雪玉は<b>止まるまで</b>ころがる。通った道の雪はぜんぶあなたのもの。<br>8回ずつころがして、大きいほうの勝ち。</p>
+  <div class="demo"><canvas id="demoCv" aria-label="雪を集め合う見本"></canvas>
+   <div class="snowScore"><b id="sRed">0</b><span>CPUどうしの見本</span><b id="sBlue">0</b></div></div>
+  <p class="lead">指でなぞった方に、<b>止まるまで</b>ころがる。<br>道の雪を集めて、8手で大きくしよう。</p>
   <button class="big-btn red" id="relayBtn">友だちと勝負する<small>リンクを送りあって、1手ずつ交互に</small></button>
   <div class="modes">
     <button class="mode" id="localBtn"><svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="5" fill="#253445"/><rect x="12" y="7" width="16" height="25" rx="2" fill="#e6eff6"/><circle cx="17" cy="14" r="3.4" fill="#e0583f"/><circle cx="23" cy="25" r="3.4" fill="#3b78d8"/></svg><b>このスマホでふたり</b><span>となりの人と交代で</span></button>
@@ -669,10 +679,10 @@ Scene.prototype.impact=function(a,now){ var bd=this.bd, cs=bd.cs, last=a.path[a.
   a.mv=[Math.sign(e[0]-f[0]),Math.sign(e[1]-f[1])]; v.land=now; v.landK=last.t===DRIFT?1.4:Math.min(1.2,.6+a.path.length*.12); a.bump=last.t!==DRIFT;
   var x0=last.i%N, y0=(last.i/N)|0, nx=x0+DX[a.d], ny=y0+DY[a.d];
   if(!RM&&last.t!==DRIFT)this.spray(e[0]+a.mv[0]*cs*.22,e[1]+a.mv[1]*cs*.22,2,a);
-  if(last.t===DRIFT){ this.shake={t0:now,amp:3}; if(!RM) for(var q=0;q<24;q++){ var an=Math.random()*Math.PI*2, sp=1+Math.random()*2.8; this.parts.push({x:e[0],y:e[1]+cs*.15,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp*.55-1.8,l:1.1,r:cs*(.03+Math.random()*.045),g:.12}); } try{ if(navigator.vibrate) navigator.vibrate(30); }catch(er){} return; }
+  if(last.t===DRIFT){ this.shake={t0:now,amp:3}; if(!RM) for(var q=0;q<24;q++){ var an=Math.random()*Math.PI*2, sp=1+Math.random()*2.8; this.parts.push({x:e[0],y:e[1]+cs*.15,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp*.55-1.8,l:1.1,r:cs*(.03+Math.random()*.045),g:.12}); } try{ if(this!==DS&&navigator.vibrate) navigator.vibrate(30); }catch(er){} return; }
   if(nx<0||ny<0||nx>=N||ny>=N){ if(a.path.length>=3) this.shake={t0:now,amp:1.6}; return; }
   var j=ny*N+nx, t=bd.dc[j];
-  if(t===TREE){ bd.hits[j]=now; var tp=bd.pos(j); if(!RM) for(var q2=0;q2<14;q2++) this.parts.push({x:tp[0]+(Math.random()-.5)*cs*.55,y:tp[1]-cs*(.25+Math.random()*.55),vx:(Math.random()-.5)*.7,vy:Math.random()*.4,l:1.3,r:cs*(.022+Math.random()*.03),g:.05}); try{ if(navigator.vibrate) navigator.vibrate(15); }catch(er){} }
+  if(t===TREE){ bd.hits[j]=now; var tp=bd.pos(j); if(!RM) for(var q2=0;q2<14;q2++) this.parts.push({x:tp[0]+(Math.random()-.5)*cs*.55,y:tp[1]-cs*(.25+Math.random()*.55),vx:(Math.random()-.5)*.7,vy:Math.random()*.4,l:1.3,r:cs*(.022+Math.random()*.03),g:.05}); try{ if(this!==DS&&navigator.vibrate) navigator.vibrate(15); }catch(er){} }
   else if(t===ROCK){ bd.hits[j]=now; if(a.path.length>=3) this.shake={t0:now,amp:1.6}; }
   else if(j===this.disp.p[1-a.who]){ this.viz[1-a.who].wob=now; } };
 Scene.prototype.balls=function(now){ var bd=this.bd, cs=bd.cs, res=[], d=this.disp, a=this.anim, gw=this.glowFor?this.glowFor():-1;
@@ -1123,13 +1133,30 @@ function illus(){ var cs=22;
 /* ホームのデモ（CPUどうしで自動） */
 var DB=new Board($("demoCv"),{max:340}), DS=new Scene(DB), demo=null, demoRaf=0;
 DS.ambient=true;
+DS.glowFor=function(){return demo&&!DS.anim&&!over(demo.st)?toMove(demo.st):-1};
+function showDemoScore(){
+  $("sRed").textContent=DS.disp.s[0];$("sBlue").textContent=DS.disp.s[1];
+}
+DS.onCell=showDemoScore;
 function startDemo(){ if(demoRaf) return; DB.layout(); newDemo(); demoRaf=requestAnimationFrame(demoLoop); }
-function newDemo(){ var b=genBoard(randSeed()); demo={st:newState(b),tr:new Array(N*N).fill(-1),next:performance.now()+900}; DS.set(demo.st,demo.tr); DS.parts=[]; DS.floats=[]; }
+function newDemo(){ var b=genBoard(randSeed()); demo={st:newState(b),tr:new Array(N*N).fill(-1),next:performance.now()+900}; DS.set(demo.st,demo.tr); showDemoScore(); DS.parts=[]; DS.floats=[]; }
 function demoLoop(now){ demoRaf=0; if($("s-home").hidden) return; var D=demo;
   if(!RM&&!DS.anim&&now>D.next){ if(over(D.st)){ newDemo(); demo.next=now+1200; }
-    else { var w=toMove(D.st), d=cpuMove(D.st,1,Math.random); if(d<0){ apply(D.st,-1); D.next=now+500; }
+    else { var w=toMove(D.st), d=D.plan==null?cpuMove(D.st,1,Math.random):D.plan; D.plan=null; if(d<0){ apply(D.st,-1); D.next=now+500; }
       else { var p=path(D.st,w,d), from=D.st.p[w]; apply(D.st,d); D.next=Infinity; DS.roll(w,p,from,d,function(){ DS.sync(D.st); D.next=performance.now()+(RM?1600:650); }); } } }
-  DS.frame(now); demoRaf=requestAnimationFrame(demoLoop); }
+  DS.frame(now,{under:function(x,bd){
+    if(DS.anim||over(D.st)||D.next-now>470||RM)return;
+    var who=toMove(D.st), plan=D.plan;
+    if(plan==null)D.plan=plan=cpuMove(D.st,1,Math.random);
+    if(plan<0)return;
+    var dots=path(D.st,who,plan), f=1-(D.next-now)/470;
+    x.save();x.fillStyle=COL2[who];
+    dots.forEach(function(tile,i){
+      var pos=bd.pos(tile.i);
+      x.globalAlpha=Math.min(1,Math.max(0,f*dots.length-i))*.85;
+      x.beginPath();x.arc(pos[0],pos[1],bd.cs*.084,0,Math.PI*2);x.fill();
+    });x.restore();
+  }});demoRaf=requestAnimationFrame(demoLoop); }
 
 /* フッター */
 document.querySelectorAll(".ftbox").forEach(function(b){ b.innerHTML='<div class="ft"><div class="ft-links"><a href="'+atsuUrl("footer")+'">アツマルで遊ぶ<span>友だちとオンラインで遊べるミニゲーム集</span></a><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a></div><p>ゆきころ は アツマル の仲間のサイトです<br>無料・登録不要。勝負はリンクの中に入っていて、どこにも保存しません。</p></div>'; });
