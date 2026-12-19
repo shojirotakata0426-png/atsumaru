@@ -703,6 +703,32 @@ function home(){show('vHome');let th=0,occ=OCC[0];const mine=ls.get('yose_mine',
     mount.querySelector('.to').textContent=($('yTo').value.trim()||'さくら')+' へ';
     mount.querySelector('.tt').textContent=$('yTitle').value.trim()||'おめでとう';
   }
+  // 見本の付箋だけを順番に手前へ。入力内容と本物の色紙は変更しない。
+  let noteTimer=0,idx=0,paused=false;
+  function noteCycle(){
+    if(quietUI()||paused)return;
+    noteTimer=setTimeout(()=>{
+      if(!mount.isConnected||!mount.getClientRects().length)return;
+      const r=mount.getBoundingClientRect();
+      if(!document.hidden&&r.top<innerHeight&&r.bottom>0&&!document.querySelector('.zoom,.tut-ov,.lg-ov')&&!quietUI()){
+        const cards=mount.querySelectorAll('.cd'),card=cards[idx++%cards.length];
+        if(card&&card.animate){
+          const box=card.getBoundingClientRect();
+          const dx=r.left+r.width/2-box.left-box.width/2,dy=r.top+r.height/2-box.top-box.height/2;
+          const mid='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(2.45)';
+          card.style.zIndex=8;
+          const a=card.animate([{offset:0,transform:getComputedStyle(card).transform},{offset:.23,transform:mid},{offset:.76,transform:mid},{offset:1,transform:getComputedStyle(card).transform}],{duration:2480,easing:'ease-in-out'});
+          a.onfinish=a.oncancel=()=>{card.style.zIndex=2};
+          mount.stopPreview=()=>a.cancel();
+        }
+      }
+      noteCycle();
+    },3600);
+  }
+  const stopCycle=()=>{paused=true;clearTimeout(noteTimer);if(mount.stopPreview)mount.stopPreview()};
+  $('vHome').addEventListener('focusin',e=>{if(!mount.contains(e.target))stopCycle()},{once:true});
+  mount.addEventListener('pointerdown',()=>{paused=true;clearTimeout(noteTimer)},{once:true});
+  noteCycle();
   demoBoard();$('yTo').oninput=$('yTitle').oninput=previewTitle;
   document.querySelectorAll('#occ button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#occ button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('yTitle').value=b.textContent;previewTitle();hap()});
   document.querySelectorAll('#ths button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ths button').forEach(x=>x.classList.remove('on'));b.classList.add('on');th=+b.dataset.i;mount.innerHTML=boardHTML({to_name:'',title:'',theme:th},sample);demoBoard();previewTitle();hap()});
