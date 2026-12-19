@@ -260,11 +260,18 @@ body{background:radial-gradient(ellipse 95% 440px at 50% 145px,#244946,var(--bg)
 .hero .stage::before{content:'';position:absolute;inset:0 -7px 4px;z-index:-1;border:1px solid #e9ce8880;border-radius:49% 49% 10% 10%;box-shadow:inset 0 0 0 5px #143633, inset 0 0 0 6px #e9ce884d,inset 0 0 42px #03191a70}
 .hero h1{margin-top:12px;letter-spacing:.04em}
 .how i svg{display:block;color:#ffe097;width:28px}
-.snow i{animation:settle .64s ease-out backwards}
+.snow i{animation:fall linear infinite;top:-9px}
+@media(prefers-reduced-motion:reduce){.snow i{top:var(--rest)}}
 @keyframes settle{from{transform:translate(-5px,-15px);opacity:0}}
-.orn .sw,.orn.newp .sw{animation:hang .6s ease-out backwards}
+.orn .sw,.orn.newp .sw{animation:hang .72s ease-out backwards,sway var(--period,3s) .72s ease-in-out infinite}
+.orn.newp .sw{animation-duration:.95s,var(--period,3s)}
+.hero .stage{touch-action:manipulation;cursor:pointer}
+.hero .stage:focus-visible{outline:2px solid var(--gold)}
+.hero .stage svg{display:block}
+.hero .tree-caption{font-size:12px;letter-spacing:.06em;margin-top:9px;color:#f5d991}
+.styles .tw{animation:none}
 @keyframes hang{0%{transform:rotate(-18deg) scale(.65)}48%{transform:rotate(8deg)}72%{transform:rotate(-4deg)}}
-.tw{animation:lightWick .55s ease-out backwards}
+.tw{animation:tw 2.7s ease-in-out infinite}
 @keyframes lightWick{from{opacity:.12}}
 .msg>svg{animation:ornOpen .5s cubic-bezier(.15,1.4,.27,1) backwards;filter:drop-shadow(0 8px 5px #021d214d)}
 .msg .card2{transform-origin:top;animation:note .4s .14s backwards}
@@ -274,12 +281,13 @@ body{background:radial-gradient(ellipse 95% 440px at 50% 145px,#244946,var(--bg)
 .btn.sub{box-shadow:0 3px #061a1b}
 .hero .stage::after{content:'';position:absolute;inset:28% 7px 7%;z-index:-1;opacity:.42;background:#4a8079;clip-path:polygon(0 68%,14% 51%,22% 60%,41% 31%,66% 59%,81% 42%,100% 72%,100% 94%,0 94%)}
 
+.hd .hd-help{width:auto;min-height:40px;padding:0 13px;border-radius:20px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./"><i style="background:#2fa86a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l6 8h-3l5 7H4l5-7H6z"/><rect x="10.5" y="17" width="3" height="4"/></svg></i>ツリデコ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <header class="hd"><a class="brand" href="./"><i style="background:#2fa86a"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l6 8h-3l5 7H4l5-7H6z"/><rect x="10.5" y="17" width="3" height="4"/></svg></i>ツリデコ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">使い方</button></header>
   <section class="view" id="vHome"></section>
   <section class="view" id="vTree"></section>
 </div>
@@ -516,7 +524,10 @@ const mix=(h,k)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255
 const dk=(h,k)=>mix(h,k);
 let _gid=0;const uid=p=>(p||'u')+(++_gid);
 function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-const ORNIMG=[];(async()=>{try{const r=await Promise.all(Array.from({length:12},(_,i)=>fetch('assets/orn/'+i+'.png?v=1').then(x=>x.ok?x.blob():null).then(b=>b?new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}):null)));if(r.every(Boolean)){r.forEach((u,i)=>ORNIMG[i]=u);try{if(T&&document.querySelector('#stg'))render()}catch(e){}}}catch(e){}})();
+const ORNIMG=[];(async()=>{try{const r=await Promise.all(Array.from({length:12},(_,i)=>fetch('assets/orn/'+i+'.png?v=1').then(x=>x.ok?x.blob():null).then(b=>b?new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}):null)));if(r.every(Boolean)){r.forEach((u,i)=>ORNIMG[i]=u);
+    document.querySelectorAll('#vHome .hero .stage .orn .sw').forEach((el,i)=>{
+      el.innerHTML=ornSVG([0,2,3,6,5,7,4,9,1,10,8,11][i],0,1.35)
+    });try{if(T&&document.querySelector('#stg'))render()}catch(e){}}}catch(e){}})();
 function ornSVG(kind,ci,s){if(ORNIMG[kind]){s=s||1;const w=30*s,h=38*s;return '<image href="'+ORNIMG[kind]+'" x="'+(-w/2).toFixed(1)+'" y="'+(-10*s).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" preserveAspectRatio="xMidYMin meet"/>'}return ornSVG0(kind,ci,s)}
 function ornSVG0(kind,ci,s){const c=OC[ci]||OC[0],hi=mix(c,1.55),lo=mix(c,.5),d=mix(c,.72);s=s||1;const g=uid('o');let b='',df='';
   const ball='<radialGradient id="'+g+'b" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="'+hi+'"/><stop offset=".6" stop-color="'+c+'"/><stop offset="1" stop-color="'+lo+'"/></radialGradient>';
@@ -596,7 +607,7 @@ function treeSVG(st,orns,page,opts){opts=opts||{};const g=uid('t');const t=TS[st
   // 電球
   const LC=['#ffd34d','#ff6a5a','#6ac8ff','#9aff8a','#ff9ad8'];
   for(let i=0;i<12;i++){const ti=Math.floor(R()*5),tr=tiers[ti],y=tr[0]+14+R()*(tr[1]-tr[0]-18),half=tr[2]*((y-tr[0])/(tr[1]-tr[0]))*.78,x=150+(R()*2-1)*half;const col=st===3?'#fff3c0':LC[i%5];
-    s+='<g class="tw" style="animation-delay:'+(i%8*.032).toFixed(2)+'s"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="'+col+'" opacity=".22"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="'+col+'"/><circle cx="'+(x-.6).toFixed(1)+'" cy="'+(y-.7).toFixed(1)+'" r=".8" fill="#fff"/></g>'}
+    s+='<g class="tw" style="animation-delay:'+(-i*.37).toFixed(2)+'s"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="'+col+'" opacity=".22"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="'+col+'"/><circle cx="'+(x-.6).toFixed(1)+'" cy="'+(y-.7).toFixed(1)+'" r=".8" fill="#fff"/></g>'}
   // 足もとのプレゼント
   const box=(x,y,w,h,col,rib)=>'<path d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z" fill="'+col+'"/><path d="M'+(x+w)+' '+y+'l6 -4v'+h+'l-6 4z" fill="'+mix(col,.6)+'"/><path d="M'+x+' '+y+'l6 -4h'+w+'l-6 4z" fill="'+mix(col,1.3)+'"/><rect x="'+(x+w/2-2)+'" y="'+y+'" width="4" height="'+h+'" fill="'+rib+'"/><path d="M'+(x+w/2)+' '+y+'c-6-7-11-1-5 0M'+(x+w/2)+' '+y+'c6-7 11-1 5 0" stroke="'+rib+'" stroke-width="2.4" fill="none"/>';
   s+=box(92,334,26,18,'#3a6ac8','#ffd34d')+box(182,330,30,22,'#c83a4a','#fff')+box(118,342,18,12,'#4ac88a','#ff6a8a');
@@ -605,22 +616,23 @@ function treeSVG(st,orns,page,opts){opts=opts||{};const g=uid('t');const t=TS[st
   {let f='';for(let i=0;i<5;i++){const a0=-Math.PI/2+i*2*Math.PI/5,a1=a0+Math.PI/5,a2=a0-Math.PI/5;const P=(a,rr)=>(Math.cos(a)*rr).toFixed(2)+' '+(Math.sin(a)*rr).toFixed(2);f+='<path d="M0 0L'+P(a0,19)+'L'+P(a1,8)+'z" fill="#fff2a0"/><path d="M0 0L'+P(a0,19)+'L'+P(a2,8)+'z" fill="#d89a18"/>'}s+=f}
   s+='<circle r="2.4" fill="#fff"/></g>';
   const P=(orns||[]).slice(page*12,page*12+12);
-  P.forEach((o,i)=>{const[x,y]=SLOTS[i];s+='<g class="orn'+(opts.fresh===o.id?' newp':'')+'" data-i="'+(page*12+i)+'" transform="translate('+x+' '+y+')"><g class="sw" style="animation-delay:'+(i%6)*28+'ms">'+ornSVG(o.kind,o.color,1.35)+'</g>'+(opts.names?'<text x="0" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".45" stroke-width="2.4" paint-order="stroke">'+esc(o.nick).slice(0,8)+'</text>':'')+'</g>'});
+  P.forEach((o,i)=>{const[x,y]=SLOTS[i];s+='<g class="orn'+(opts.fresh===o.id?' newp':'')+'" data-i="'+(page*12+i)+'" transform="translate('+x+' '+y+')"><g class="sw" style="--period:'+(2.6+i%4*.37)+'s;animation-delay:'+(i%6)*76+'ms,'+(i%6*76+720)+'ms">'+ornSVG(o.kind,o.color,1.35)+'</g>'+(opts.names?'<text x="0" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".45" stroke-width="2.4" paint-order="stroke">'+esc(o.nick).slice(0,8)+'</text>':'')+'</g>'});
   return s+'</svg>'}
 /* ---------- 雪 ---------- */
 (function(){
   const sky=$('snow'),random=rng(1225);
-  for(let i=0;i<54;i++){
+  for(let i=0;i<35;i++){
     const fleck=document.createElement('i'),size=1+random()*3;
-    fleck.style.cssText='left:'+random()*100+'%;top:'+random()*100+'%;width:'+size+'px;height:'+size+'px;opacity:'+(random()*.4+.2)+';animation-delay:'+(i%5)*28+'ms';
+    fleck.style.cssText='left:'+random()*100+'%;--rest:'+random()*100+'%;--dx:'+(random()*100-50)+'px;width:'+size+'px;height:'+size+'px;opacity:'+(random()*.4+.2)+';animation-delay:-'+(random()*24)+'s;animation-duration:'+(27-size*4+random()*3)+'s';
     sky.appendChild(fleck)
   }
 })();
 /* ---------- ホーム ---------- */
 let MYCODE=ls.get('td_code','');
 async function home(){show('vHome');let st=ls.get('td_style',0),now=false;const v=$('vHome');
-  v.innerHTML='<div class="hero"><div class="stage" style="max-width:240px;margin:0 auto">'+treeSVG(0,[{id:1,kind:0,color:0},{id:2,kind:2,color:1},{id:3,kind:3,color:1},{id:4,kind:6,color:3},{id:5,kind:5,color:2},{id:6,kind:7,color:0},{id:7,kind:4,color:0},{id:8,kind:9,color:0},{id:9,kind:1,color:5},{id:10,kind:10,color:2},{id:11,kind:8,color:0},{id:12,kind:11,color:4}],0)+'</div>'+
-    '<h1>みんなで飾る<br><em>じぶんのツリー</em></h1><p>リンクを送ると、友だちがメッセージつきの飾りをつけてくれる。中身はクリスマスに開封！</p></div>'+
+  const demoOrns=[{id:1,kind:0,color:0},{id:2,kind:2,color:1},{id:3,kind:3,color:1},{id:4,kind:6,color:3},{id:5,kind:5,color:2},{id:6,kind:7,color:0},{id:7,kind:4,color:0},{id:8,kind:9,color:0},{id:9,kind:1,color:5},{id:10,kind:10,color:2},{id:11,kind:8,color:0},{id:12,kind:11,color:4}];
+  v.innerHTML='<div class="hero"><div class="stage" role="button" tabindex="0" aria-label="次のツリーのデザイン" style="max-width:250px;margin:0 auto">'+treeSVG(st,demoOrns,0)+'</div><p class="tree-caption">タップで着せかえ　<span id="treeType">'+TS[st][0]+'</span>　›</p>'+
+    '<h1>みんなで飾る<br><em>じぶんのツリー</em></h1><p>友だちと飾りに手紙をしのばせよう。<br>すぐ読む？　クリスマスまで待つ？</p></div>'+
     (MYCODE?'<div class="card own-cta"><b>あなたのツリー</b><p>飾りがいくつ増えたか見にいこう</p><a class="btn" href="?t='+esc(MYCODE)+'">じぶんのツリーを見る</a></div>':'')+
     '<div class="card form"><p class="lbl">なまえ（ツリーに表示されるよ）</p><input class="inp" id="nm" maxlength="16" placeholder="例：しょうじろう" value="'+esc(ls.get('td_name',''))+'">'+
     '<p class="lbl">デザイン</p><div class="styles">'+TS.map((t,i)=>'<button data-s="'+i+'" class="'+(i===st?'on':'')+'">'+treeSVG(i,[],0).replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ')+t[0]+'</button>').join('')+'</div>'+
@@ -628,7 +640,12 @@ async function home(){show('vHome');let st=ls.get('td_style',0),now=false;const 
     '<button class="btn" id="mk" style="margin-top:16px">'+(MYCODE?'ツリーを作りなおす（飾りはのこる）':'ツリーをつくる')+'</button></div>'+
     '<div class="how"><div><i><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L5 11h3l-5 7h18l-5-7h3zM12 18v4"/></svg></i><span><b>ツリーをつくる</b>なまえとデザインをえらぶだけ・登録なし</span></div><div><i><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l3-3a5.7 5.7 0 0 1 8 8l-3 3M15 17l-3 3a5.7 5.7 0 0 1-8-8l3-3M8 16l8-8"/></svg></i><span><b>リンクやストーリーで送る</b>友だちが飾りとメッセージをつけてくれる</span></div><div><i><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c6-3-1-12 9-13 10 1 3 10 9 13zM10 20a2 2 0 0 0 4 0M12 4V2"/></svg></i><span><b>クリスマスに開封</b>12月25日に、ぜんぶのメッセージが読める</span></div></div>'+
     atsumaruCard('tree_home')+footer();
-  v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{hap();st=+b.dataset.s;v.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+  const stage=v.querySelector('.hero .stage');
+  stage.onclick=()=>v.querySelectorAll('[data-s]')[(st+1)%TS.length].click();
+  stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stage.click()}};
+  v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{hap();st=+b.dataset.s;
+    stage.innerHTML=treeSVG(st,demoOrns,0);$('treeType').textContent=TS[st][0];
+v.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
   v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{hap();now=b.dataset.n==='1';v.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b))});
   $('mk').onclick=async()=>{const name=$('nm').value.trim();if(!name){toast('なまえを入れてね');$('nm').focus();return}const b=$('mk');b.disabled=true;
     try{await ensureAuth();const{data,error}=await sb.rpc('td_open',{p_name:name,p_style:st,p_now:now});if(error)throw error;amTrack('create');MYCODE=data;ls.set('td_code',data);ls.set('td_name',name);ls.set('td_style',st);confetti(80);history.pushState(null,'','?t='+data);route()}
@@ -698,7 +715,7 @@ async function storyTree(){hap(10);toast('画像をつくっています…');tr
   g.fillStyle='#a9b4d6';g.font='700 28px "Zen Kaku Gothic New"';g.fillText('ツリデコ ・ みんなで飾るクリスマスツリー',540,1880);
   c.toBlob(b=>{try{navigator.clipboard&&navigator.clipboard.writeText(treeURL()).catch(()=>{})}catch(e){}imgSheet(b,'tree-deco.png','');toast('リンクもコピーしたよ。ストーリーのリンクスタンプに貼ってね')},'image/png')}
 /* ---------- ルーティング ---------- */
-function route(){const t=qp('t');if(t)tree(t);else{home();setTimeout(()=>{if(!qp('t'))tutorial(SITE.tutorial)},700)}}
+function route(){const t=qp('t');if(t)tree(t);else{home()}}
 addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
 </script>
 </body>
