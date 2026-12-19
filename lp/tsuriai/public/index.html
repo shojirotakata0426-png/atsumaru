@@ -226,6 +226,7 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
  @keyframes support{0%,78%,100%{transform:none}18%{transform:translateX(26px)}45%{transform:translateX(-26px)}64%{transform:translateX(8px)}}
  @keyframes seek{0%,80%,100%{transform:none}18%{transform:translate(21px,-10px) rotate(-11deg)}45%{transform:translate(-24px,-8px) rotate(9deg)}63%{transform:translateY(-4px)}}
 }
+[data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -961,5 +962,28 @@ svg.addEventListener('lostpointercapture',e=>{
 });
 })();
 </script>
-</body>
+<script>
+(function(){
+  var target=null, onscreen=true;
+  function refresh(){
+    if(!target)return;
+    var editing=document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]");
+    target.toggleAttribute("data-resting",document.hidden||!onscreen||editing);
+  }
+  var ob=window.IntersectionObserver&&new IntersectionObserver(function(ev){
+    onscreen=ev[ev.length-1].isIntersecting;refresh();
+  });
+  function attach(){
+    var found=document.querySelector(".hero .lg");
+    if(found===target)return;
+    if(ob)ob.disconnect();target=found;
+    if(ob&&target)ob.observe(target);refresh();
+  }
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("focusin",refresh);
+  document.addEventListener("focusout",function(){requestAnimationFrame(refresh)});
+  attach();
+  
+})();
+</script></body>
 </html>
