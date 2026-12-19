@@ -273,6 +273,20 @@ body::before{background-size:24px 24px;opacity:.55}
 .p-go .st,.p-wait .st{line-height:1}
 @media(prefers-reduced-motion:reduce){.p-foul{background:var(--bg);color:#ffbfa9}}
 
+
+.scope .trace{stroke:#419278;animation:none}.scope .sweep{stroke:#b3ffe8;stroke-width:3.4}
+.scope .meter,.scope .spark{transform-origin:166px 54px}
+@media(prefers-reduced-motion:no-preference){
+ .scope .spark{animation:energize 2.65s infinite}
+ .scope .sweep{stroke-dasharray:66 430;animation:scanTrace 2.65s linear infinite}
+ .scope .meter{animation:dialTurn 15s linear infinite}
+ @keyframes scanTrace{0%{stroke-dashoffset:76}87%,100%{stroke-dashoffset:-415}}
+ @keyframes dialTurn{to{transform:rotate(1turn)}}
+ @keyframes energize{0%,26%,50%,100%{transform:none}34%{transform:scale(1.13) rotate(4deg)}42%{transform:scale(.97) rotate(-1deg)}}
+}
+.scope .sweep{filter:drop-shadow(0 0 3px #50f5bf)}
+.hero p{max-width:24em;margin:8px auto 0;text-wrap:balance}
+
 </style>
 </head>
 <body>
@@ -551,10 +565,10 @@ const hiddenOpen=()=>ME_.plays>=3||(ME_.best&&ME_.best<260);
 const myName=()=>ls.get('rx_name','');
 /* ---- ホーム ---- */
 async function home(){show('vHome');stat();const r=ruleToday();const tt=ME_.best?titleOf(ME_.best):null;
-  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="scope" viewBox="0 0 332 110" aria-hidden="true"><g stroke="#488381" stroke-width="1" fill="none"><path d="M5 53H327M166 0v107" stroke-dasharray="2 6"/><circle cx="166" cy="54" r="46" stroke-dasharray="1 4" stroke-width="5"/><path d="M4 22v-9h9m306 0h9v9M4 86v9h9m306 0h9v-9"/></g><path class="trace" d="M14 54h42l7-6 8 18 10-32 9 20h45l8-5 10 9m37-4h44l8-9 10 23 9-38 8 24h49" stroke="#58e7be" fill="none" stroke-width="2.4" stroke-linejoin="round"/><path d="M172 18l-30 40h19l-5 31 35-45h-22Z" fill="#56ffc4"/><path d="M172 18l-3 26-8 14h-19z" fill="#cafee8"/></svg><h1>はんのうラボ</h1><p>反射神経を、はかって、きそって、自慢しよう。</p></div>'+
+  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="scope" viewBox="0 0 332 110" aria-hidden="true"><g stroke="#488381" stroke-width="1" fill="none"><path d="M5 53H327M166 0v107" stroke-dasharray="2 6"/><circle class="meter" cx="166" cy="54" r="46" stroke-dasharray="1 4" stroke-width="5"/><path d="M4 22v-9h9m306 0h9v9M4 86v9h9m306 0h9v-9"/></g><path class="trace" id="impulse" d="M14 54h42l7-6 8 18 10-32 9 20h45l8-5 10 9m37-4h44l8-9 10 23 9-38 8 24h49" stroke="#58e7be" fill="none" stroke-width="2.4" stroke-linejoin="round"/><use class="sweep" href="#impulse" stroke-linecap="round"/><g class="spark"><path d="M172 18l-30 40h19l-5 31 35-45h-22Z" fill="#56ffc4"/><path d="M172 18l-3 26-8 14h-19z" fill="#cafee8"/></g></svg><h1>はんのうラボ</h1><p>緑に変わったら、すぐタップ。<br>何ミリ秒で反応できる？</p></div>'+
     '<div class="me"><div><b>'+(ME_.best||'—')+'</b><span>ベスト(ms)</span></div><div><b>'+(ME_.best?ageOf(ME_.best)+'歳':'—')+'</b><span>反射神経年齢</span></div><div class="fire"><b>'+(ME_.streak||0)+'</b><span>連続日数</span></div><div><b>'+ME_.badges.length+'/8</b><span>バッジ</span></div></div>'+
     (tt?'<div class="ttlbar"><i>'+tt[2]+'</i><div><b>'+tt[1]+'</b><span>いまの称号。もっと速くなると変わるよ</span></div></div>':'')+
-    '<label class="lbl">ニックネーム（ランキング用）</label><input class="inp" id="nm" maxlength="12" placeholder="例：ゆう" value="'+esc(myName())+'">'+
+    '<label class="lbl">ニックネーム（ランキング用）</label><input class="inp" id="nm" maxlength="10" placeholder="例：ゆう" value="'+esc(myName())+'">'+
     '<button class="btn big" id="goC">反応テスト（5回）</button>'+
     '<button class="mode daily" id="goD"><div class="ic"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></div><div><b>今日のお題：'+esc(r.name)+'</b><span>'+esc(r.desc)+'</span></div><em>毎日かわる</em></button>'+
     '<button class="mode vs" id="goV"><div class="ic"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 1 13 17m-7-3 5-5M21 3l-5 1-2 3M3 21l6-8m1 5-5-5"/></svg></div><div><b>友だちに挑戦状</b><span>'+(ME_.best?'テストの記録で挑戦状をつくって、友だちと勝負':'まず反応テストを1回やろう')+'</span></div></button>'+
@@ -663,7 +677,7 @@ async function shot({big,title,sub,mode}){try{await document.fonts.load('400 80p
   g.fillStyle='#eef1ff';g.font='700 42px "Zen Kaku Gothic New",sans-serif';fitText(g,sub,540,950,900);
   g.fillStyle='#ff4f9a';g.font='400 40px "Dela Gothic One","Zen Maru Gothic"';g.fillText('あなたは何ms？',540,1100);
   g.font='400 46px "Dela Gothic One","Zen Maru Gothic"';const lg=g.createLinearGradient(380,0,700,0);lg.addColorStop(0,'#39ff9c');lg.addColorStop(1,'#4fb6ff');g.fillStyle=lg;g.fillText('はんのうラボ',540,1230);g.fillStyle='#9aa1c7';g.font='500 26px ui-monospace,monospace';fitText(g,hostLabel(),540,1290,900);return toBlob(c)}
-function route(){const c=qp('c');if(c)chPage(c);else{home();setTimeout(()=>tutorial(SITE.tutorial),600)}}
+function route(){const c=qp('c');if(c)chPage(c);else{home();}}
 addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
 </script>
 </body>
