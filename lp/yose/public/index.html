@@ -397,11 +397,22 @@ body{background:repeating-linear-gradient(83deg,#ae805508 0 1px,transparent 1px 
 .env{filter:drop-shadow(0 14px 12px #6e321d40)}
 .env .lt{transition-duration:.45s;transition-delay:.22s}
 
+.hd .hd-help{width:auto;min-height:40px;padding:0 13px;border-radius:20px;font-size:13px}
+
+.hero .bwrap{width:min(74vw,292px);margin-top:16px}
+.hero .bwrap .cd{animation:pasteNote .49s cubic-bezier(.18,.9,.25,1.2) backwards,liftNote 6.4s ease-in-out infinite;transform-origin:50% 10%;touch-action:manipulation}
+.hero .bwrap .ttl{overflow-wrap:anywhere}
+.hero .bwrap .cd:focus-visible{outline:3px solid #1e7b8a}
+@keyframes pasteNote{0%{opacity:0;transform:translate(-50%,-110%) rotate(12deg) scale(1.4)}80%{opacity:1;transform:translate(-50%,-46%) rotate(var(--r)) scale(.97)}}
+@keyframes liftNote{0%,16%,100%{translate:0 0}7%{translate:0 -3px;rotate:-4deg}}
+.hero .y-note{font-size:12px;font-weight:700;color:#8e5342;margin-top:20px}
+.hero h1{margin-top:12px}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./"><i style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></i>よせがき色紙</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <header class="hd"><a class="brand" href="./"><i style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></i>よせがき色紙</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">使い方</button></header>
   <section class="view" id="vHome"></section>
   <section class="view" id="vBoard"></section>
 </div>
@@ -670,7 +681,8 @@ function boardHTML(b,list,opt){opt=opt||{};const t=+b.theme||0;const LA=layoutAl
 /* ---- ホーム ---- */
 function home(){show('vHome');let th=0,occ=OCC[0];const mine=ls.get('yose_mine',[]);
   const sample=[{id:1,name:'ゆう',body:'いつもありがと〜！',style:0,color:0,sticker:1},{id:2,name:'りな',body:'これからもよろしく',style:2,color:1},{id:3,name:'けんた',body:'',style:4,color:2,doodle:[{c:1,w:8,p:[60,80,80,60,100,80,120,60,140,80]},{c:0,w:6,p:[70,130,100,150,130,130]}]},{id:4,name:'まい',body:'最高の1年に！',style:1,color:3,sticker:2}];
-  $('vHome').innerHTML='<div class="stg"><div class="hero"><div class="bwrap">'+boardHTML({to_name:'さくら',title:'おめでとう',theme:0},sample)+'</div><h1>みんなの気持ちを、<br>1枚の色紙に。</h1><p>リンクを送るだけで、みんながスマホから書ける寄せ書き。付箋も手紙も、らくがきもOK。</p></div>'+
+  sample.push({id:5,name:'そら',body:'またあそぼう！',style:1,color:2},{id:6,name:'はる',body:'ずっと友だち',style:0,color:3,sticker:1},{id:7,name:'なつ',body:'笑顔がすてき',style:2,color:2},{id:8,name:'ゆき',body:'元気でね！',style:0,color:1});
+  $('vHome').innerHTML='<div class="stg"><div class="hero"><div class="bwrap">'+boardHTML({to_name:'さくら',title:'おめでとう',theme:0},sample)+'</div><p class="y-note">見本のふせんをタップして読んでみて</p><h1>みんなの気持ちを、<br>1枚の色紙に。</h1><p>リンクを送るだけで、みんながスマホから書ける寄せ書き。付箋も手紙も、らくがきもOK。</p></div>'+
     '<div class="pts"><div><b><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19a9.5 9.5 0 1 1 4-8c0 6-9 0-4 8zM7 11h.5M10 7h.5M15 7h.5M7 15h.5"/></svg></b>8つの<br>デザイン</div><div><b><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l2-6L17 3l4 4L9 19zM14 6l4 4M4 15l5 5M13 21h8"/></svg></b>らくがき<br>できる</div><div><b><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 21V8C8-3 0 8 12 8c12 0 4-11 0 0"/></svg></b>贈る演出<br>つき</div></div>'+
     '<label class="lbl">だれに贈る？</label><input class="inp" id="yTo" maxlength="20" placeholder="例：さくら先輩">'+
     '<label class="lbl">タイトル</label><input class="inp" id="yTitle" maxlength="30" value="'+esc(occ)+'"><div class="occ" id="occ" style="margin-top:8px">'+OCC.map((o,i)=>'<button class="'+(i?'':'on')+'">'+esc(o)+'</button>').join('')+'</div>'+
@@ -678,8 +690,22 @@ function home(){show('vHome');let th=0,occ=OCC[0];const mine=ls.get('yose_mine',
     '<div style="margin-top:18px"><button class="btn" id="yGo">色紙をつくる</button></div>'+
     (mine.length?'<div class="lbl" style="margin-top:22px">つくった色紙</div><div class="card">'+mine.map(m=>'<a href="?y='+esc(m.c)+'" style="display:flex;padding:14px 16px;border-bottom:1.5px solid var(--line);text-decoration:none;font-weight:700;font-size:14px">'+esc(m.t)+'<span style="margin-left:auto;color:var(--sub);font-weight:400">ひらく ›</span></a>').join('')+'</div>':'')+
     atsumaruCard('yose_home')+footer()+'</div>';
-  document.querySelectorAll('#occ button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#occ button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('yTitle').value=b.textContent;hap()});
-  document.querySelectorAll('#ths button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ths button').forEach(x=>x.classList.remove('on'));b.classList.add('on');th=+b.dataset.i;hap()});
+  const mount=$('vHome').querySelector('.bwrap');
+  function demoBoard(){
+    mount.querySelectorAll('.cd').forEach((el,i)=>{
+      const m=sample.find(s=>s.id==el.dataset.id);
+      el.style.animationDelay=(.12+i*.16)+'s,'+(2+i*.67)+'s';
+      el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',m.name+' の見本を読む');
+      el.onclick=()=>zoom(m);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}};
+    });
+  }
+  function previewTitle(){
+    mount.querySelector('.to').textContent=($('yTo').value.trim()||'さくら')+' へ';
+    mount.querySelector('.tt').textContent=$('yTitle').value.trim()||'おめでとう';
+  }
+  demoBoard();$('yTo').oninput=$('yTitle').oninput=previewTitle;
+  document.querySelectorAll('#occ button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#occ button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('yTitle').value=b.textContent;previewTitle();hap()});
+  document.querySelectorAll('#ths button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ths button').forEach(x=>x.classList.remove('on'));b.classList.add('on');th=+b.dataset.i;mount.innerHTML=boardHTML({to_name:'',title:'',theme:th},sample);demoBoard();previewTitle();hap()});
   $('yGo').onclick=async()=>{const to=$('yTo').value.trim(),title=$('yTitle').value.trim();if(!to){toast('贈る相手を入れてね');$('yTo').focus();return}if(!title){toast('タイトルを入れてね');return}const b=$('yGo');b.disabled=true;
     try{await ensureAuth();const{data:code,error}=await sb.rpc('ys_create',{p_to:to,p_title:title,p_theme:th});if(error)throw error;const m=ls.get('yose_mine',[]);m.unshift({c:code,t:to+'へ「'+title+'」'});ls.set('yose_mine',m.slice(0,10));history.replaceState(null,'','?y='+code);confetti(60);board(code,true)}catch(e){toast(friendlyErr(e));b.disabled=false}}}
 /* ---- 色紙 ---- */
@@ -824,7 +850,7 @@ async function img(){try{await Promise.all(['400 30px "Yomogi"','600 40px "Klee 
     g.textAlign='right';g.globalAlpha=.8;g.fillStyle=txtCol;g.font='400 '+fs*.85+'px '+FF[+m.font||0];g.fillText(m.name,x0+W-pad,y+lh*.95);g.globalAlpha=1;
     if(m.sticker&&STK[m.sticker]){const im=await loadImg(STKU(m.sticker));if(im)g.drawImage(im,x0+W-3.8*u,y0-2.6*u,6*u,6*u)}g.restore()}
   g.textAlign='center';g.fillStyle=t===2||t===3?'rgba(255,255,255,.55)':'rgba(59,47,34,.45)';g.font='500 '+1.5*u+'px ui-monospace,monospace';g.fillText('よせがき色紙  '+hostLabel(),S/2,S-(t===3?4.2:3.2)*u);return toBlob(c)}
-function route(){const y=qp('y');if(y)board(y,false,!!qp('gift'));else{home();setTimeout(()=>tutorial(SITE.tutorial),600)}}
+function route(){const y=qp('y');if(y)board(y,false,!!qp('gift'));else{home()}}
 addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
 </script>
 </body>
