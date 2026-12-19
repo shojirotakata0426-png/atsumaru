@@ -302,6 +302,7 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hd .hd-help{width:auto;min-height:40px;padding:0 13px;border-radius:20px;font-size:13px}
 
+#demoPhoto.still *{animation-play-state:paused!important}
 #demoPhoto{cursor:pointer;touch-action:manipulation;width:min(76vw,294px)}
 #demoPhoto:focus-visible{outline:3px solid #24665d}
 #heroStamp{animation-delay:3.1s;width:64px;height:64px;bottom:-20px;right:-19px} #heroStamp text{fill:#c1343d}
@@ -667,7 +668,24 @@ function pmMarkCanvas(m,N,mode){const W=N*GPX;const c=document.createElement('ca
   h+='<path d="'+contour+'" fill="none" stroke="#c85256" stroke-dasharray="2 3" stroke-width="2"/>';
   order.forEach((i,k)=>{h+='<g transform="translate('+((i%3)*80)+' '+(Math.floor(i/3)*80)+')"><g class="t" style="animation-delay:'+(k*.21+.1)+'s">'+person(i)+'</g></g>'});
   h+='<path class="traced" opacity=".9" pathLength="1" d="'+contour+'" fill="none" stroke="#fffbe2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>';
+  let loop=0,visible=true;
+  function canShow(){
+    return visible&&!document.hidden&&photo.getClientRects().length&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  }
+  function queue(){
+    clearTimeout(loop);
+    if(canShow())loop=setTimeout(()=>{
+      if(!canShow())return;
+      if(document.activeElement.matches('textarea,input,select')||document.querySelector('.tut-ov,.lg-ov'))queue();
+      else replay();
+    },7400);
+  }
+  if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;photo.classList.toggle('still',!visible);queue()
+  }).observe(photo);
+  document.addEventListener('visibilitychange',queue);
   function replay(){
+    queue();
     svg.innerHTML=h;
     const stamp=$('heroStamp');stamp.style.animation="none";void stamp.offsetWidth;stamp.style.removeProperty("animation");
   }
