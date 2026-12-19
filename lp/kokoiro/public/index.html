@@ -221,6 +221,9 @@ h1{font-size:clamp(31px,9vw,38px);letter-spacing:.11em;text-indent:.11em}
 }
 
 </style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -719,8 +722,51 @@ if (q && ORDER.indexOf(q)>=0) openResult(q,false);
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
  const palette=document.getElementById('palette');
- palette.onclick=()=>{if(!quiet.matches)palette.querySelectorAll('canvas').forEach(dot=>dot.getAnimations().forEach(a=>a.currentTime=0))};
+ const reseed=()=>{if(!quiet.matches)palette.querySelectorAll('canvas').forEach(dot=>dot.getAnimations().forEach(a=>a.currentTime=0))};
+ playArtwork(palette,6300,reseed);
+ palette.onclick=reseed;
  palette.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();palette.click()}};
 
 })();
