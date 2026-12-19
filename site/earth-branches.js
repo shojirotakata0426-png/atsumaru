@@ -1,7 +1,7 @@
 /* 地球戦争 | 支部は既存の軍団と同じ編成。集結・自動補充はサーバーの行軍と総司令部に任せる。 */
 export function createBranches({EA,$,esc,ico,rpc,alive,myArm,myLands,pName,findPath,refreshAll,panel,navOn,openArmy,confirmEa,H,toast}){
   let current=null;
-  const labels={hold:'集結・待機',defend:'本拠地を防衛',attack:'自動攻撃',conquer:'CPUを攻撃',conquerp:'自動攻撃',scatter:'分散攻撃',scatterc:'CPUを分散攻撃',reclaim:'奪還・討伐',raid:'討伐',raids:'分散討伐'};
+  const labels={hold:'集結・待機',defend:'本拠地を防衛',attack:'自動攻撃',conquer:'CPUを攻撃',conquerp:'自動攻撃',scatter:'分散攻撃',scatterc:'CPUを分散攻撃',reclaim:'奪還・討伐',scatterr:'分散奪還',raid:'討伐',raids:'分散討伐'};
   const units={inf:'歩兵',art:'砲兵',arm:'機甲',air:'航空',nav:'艦隊'};
   const total=a=>Object.values(a.units||{}).reduce((n,x)=>n+Number(x),0);
   const live=s=>current===s&&EA.on&&EA.wid===s.wid&&alive()&&EA.me.n.uid===s.uid&&EA.panelKey==='army:branches'&&s.root===$('eaBranches')&&$('eaPanel').classList.contains('on');

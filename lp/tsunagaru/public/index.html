@@ -232,6 +232,22 @@ a{color:inherit}
 .msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:18px 18px 6px 18px}.dmq{display:flex;gap:9px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--line);white-space:normal;min-width:180px;max-width:100%}.msg.me .dmq{border-color:rgba(255,255,255,.2)}.dmq.in{animation:dmqIn .36s cubic-bezier(.2,.8,.3,1) both}.dmq.ld .dmq-l{opacity:.6}@keyframes dmqIn{from{opacity:.25;transform:translateY(4px)}}.dmq-im{flex:none;width:44px;height:44px;border-radius:9px;background:var(--soft) center/cover no-repeat}.dmq-tx{display:flex;flex-direction:column;min-width:0;gap:2px}.dmq-u{display:flex;align-items:center;gap:6px;font-size:12px}.dmq-u b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmq-b{font-size:13px;line-height:1.5;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dmq-l{font-size:12.5px;color:var(--sub)}.dsp-h{display:flex;flex-direction:column;margin-bottom:10px}.dsp-h b{font-family:var(--min);font-size:17px}.dsp-h small{color:var(--sub);font-size:12px}.dsp-q{margin:0 0 10px;pointer-events:none}.dsp-l{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none;min-height:96px}.dsp-u{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;position:relative;animation:dspIn .32s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*.035s)}.dsp-u span{font-size:11.5px;max-width:66px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dsp-u i{position:absolute;top:2px;right:10px;width:16px;height:16px;border-radius:50%;background:var(--shu);transform:scale(0);transition:transform .22s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 2px var(--card)}.dsp-u.on i{transform:scale(1)}.dsp-u.on span{color:var(--shu);font-weight:700}.dsp-u:active{transform:scale(.94)}@keyframes dspIn{from{opacity:0;transform:translateX(10px)}}#dspT{margin-top:6px;resize:none}#dspGo{width:100%;margin-top:10px}@media (prefers-reduced-motion:reduce){.dmq.in,.dsp-u{animation:none}.dsp-u i{transition:none}}
 .msg img{display:block;max-width:220px;width:100%;border-radius:12px}
 .msg-t{font-size:10.5px;color:var(--sub);align-self:center;margin:8px 0 2px;letter-spacing:.06em}
+.msg.st{animation:none}
+.msg.nw{animation:msgIn .32s cubic-bezier(.2,.8,.25,1) both;transform-origin:0 100%}
+.msg.me.nw{transform-origin:100% 100%}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.msg.ju{margin-top:-3px}
+.msg.ju:not(.me){border-top-left-radius:6px}.msg.jd:not(.me){border-bottom-left-radius:6px}
+.msg.me.ju{border-top-right-radius:6px}.msg.me.jd{border-bottom-right-radius:6px}
+.msg.pend{opacity:.55}
+.msg-h{font-size:10px;color:var(--sub);margin:-2px 6px 2px;align-self:flex-start;letter-spacing:.04em}
+.msg-h.me{align-self:flex-end}
+.msg-rd{font-size:10.5px;color:var(--ai);align-self:flex-end;margin:-1px 6px 0;letter-spacing:.08em}
+.msg-rd.nw{animation:rdIn .4s ease both}
+@keyframes rdIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+.th-new{position:fixed;left:50%;bottom:calc(var(--nav) + 70px);transform:translateX(-50%);z-index:30;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:inherit;font-size:12.5px;padding:8px 16px;border-radius:999px;animation:thNew .3s ease both}
+@keyframes thNew{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.msg.nw,.msg-rd.nw,.th-new{animation:none}}
 .req{margin:12px;padding:14px 16px;border-radius:16px;background:#fbf1ea;border:1px solid #ecd2c4;font-size:13.5px}
 .req .btns{display:flex;gap:8px;margin-top:10px}
 .ib{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);flex:0 0 auto;background:#fffdf8}
@@ -530,7 +546,7 @@ document.querySelectorAll(".nav [data-go]").forEach(function(b){b.onclick=functi
   if((k==="notifs"||k==="dm")&&needLogin())return;
   var h="#/"+(k==="home"?"":k);if(location.hash===h||(k==="home"&&(location.hash===""||location.hash==="#/"))){scrollTo({top:0,behavior:"smooth"});route();}else location.hash=h}});
 function route(){clearInterval(POLL);POLL=null;var npl=document.querySelector(".newpill");if(npl)npl.remove();var h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);var k=h[0]||"home";CUR=k;scrollTo(0,0);
-  var cb=document.querySelector(".cbar");if(cb)cb.remove();
+  var cb=document.querySelector(".cbar");if(cb)cb.remove();var tn=document.getElementById("thNew");if(tn)tn.remove();
   if(k==="home")return vHome();if(k==="search")return vSearch(h[1]||"");if(k==="notifs")return vNotifs();if(k==="dm")return h[1]?vThread(h[1]):vDms();
   if(k==="p")return vPost(+h[1]);if(k==="u")return vProfile(h[1]);if(k==="f")return vFollows(h[1],h[2]);if(k==="me"){return ME?vProfile(ME.id):(needLogin(),vHome())}
   if(k==="rules")return vRules();if(k==="saved")return vSaved();if(k==="edit")return vEdit();vHome()}
@@ -935,19 +951,30 @@ async function vDms(){setNav("dm");if(!ME){vHome();return}APP.innerHTML=topbar()
     $("dl").innerHTML=(DMTAB==="req"?'<p class="note" style="padding:0 14px">フォローしていない人からのメッセージです。返事をするまで、相手には既読がつかず、写真も届きません。</p>':'')+(list.length?list.map(function(x){return '<a class="row'+(x.unread?" unread":"")+'" href="#/dm/'+esc(x.user.id)+'" style="text-decoration:none">'+avatar(x.user,50)+'<span class="tx"><b>'+esc(x.user.name)+'</b><small>'+(x.from_me?"あなた：":"")+(x.img&&!x.last?"写真":esc(String(x.last||"").replace(DMQ_RE,"［投稿］")))+' ・ '+ago(x.at)+'</small></span>'+(x.unread?'<span class="dot"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">'+(DMTAB==="req"?"リクエストはありません":"まだメッセージはありません。<br>気になる人のページから話しかけてみよう")+'</div>')}catch(e){err(e)}}
 async function vThread(uid){setNav("dm");if(!ME){vHome();return}APP.innerHTML='<div class="top"><button class="back" onclick="location.hash=\'#/dm\'">'+I.back+'</button><a id="thU" href="#/u/'+esc(uid)+'" style="display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0"></a></div><div id="rq"></div><div class="thread" id="th"><div class="spin"></div></div>';
   var bar=document.createElement("div");bar.className="cbar";bar.innerHTML='<div class="in"><label class="ib">'+I.img+'<input type="file" id="mF" accept="image/*" hidden></label><textarea id="mIn" rows="1" maxlength="500" placeholder="メッセージ…"></textarea><button class="send" id="mGo" disabled>送信</button></div>';document.body.appendChild(bar);
-  var last=0,first=true;
+  var last=0,lastRd=false,first=true,seen={},quiet=false;
   var draw=function(r){var u=r.user;if(!u){$("th").innerHTML='<div class="empty">ユーザーが見つかりません</div>';return}
     $("thU").innerHTML=avatar(u,32)+'<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(u.name)+'</b>';
     $("rq").innerHTML=r.request?'<div class="req"><b>'+esc(u.name)+'さんからのメッセージリクエスト</b><br>返事をすると、ふつうのメッセージになります。知らない人に個人情報や写真を送らないでね。<div class="btns"><button class="btn sm sub" id="rqB">ブロック</button><button class="btn sm sub" id="rqR">通報</button></div></div>':(u.blocked||u.blocked_me?'<div class="req">この人とはメッセージできません</div>':'');
     var rb=$("rqB");if(rb)rb.onclick=function(){confirmSheet(u.name+"さんをブロックしますか？","ブロックする",async function(){await rpc("tg_block",{p_uid:uid,p_on:true});location.hash="#/dm"})};var rr=$("rqR");if(rr)rr.onclick=function(){report("user",uid)};
     var th=$("th");var ms=r.msgs;if(!ms.length){th.innerHTML='<div class="empty" style="padding:30px">'+esc(u.name)+'さんに、最初のメッセージを送ってみよう。<br><small>返事をもらうまでは3通まで・写真なし</small></div>';return}
-    var nl=ms.length?ms[ms.length-1].id:0;if(nl===last)return;last=nl;var lastT=0;
-    th.innerHTML=ms.map(function(m){var t=new Date(m.at).getTime(),sep=t-lastT>3600000?'<div class="msg-t">'+ago(m.at)+'</div>':'';lastT=t;return sep+'<div class="msg'+(m.mine?" me":"")+'">'+(m.image?'<img src="'+esc(pub(m.image))+'" onclick="lightbox(this.src)">':'')+(m.body?dmBody(m.body):'')+'</div>'}).join("")+(ms[ms.length-1].mine&&ms[ms.length-1].read?'<div class="msg-t" style="align-self:flex-end">既読</div>':'');
-    dmqFill(th);if(first||true)setTimeout(function(){scrollTo(0,document.body.scrollHeight)},30);first=false};
+    var lm=ms[ms.length-1],nl=lm.id,rd=!!(lm.mine&&lm.read);if(nl===last&&rd===lastRd)return;
+    var near=first||(innerHeight+scrollY>=document.body.scrollHeight-160),fresh=false,lastT=0,hm=function(at){var d=new Date(at);return d.getHours()+":"+("0"+d.getMinutes()).slice(-2)};
+    th.innerHTML=ms.map(function(m,i){var t=new Date(m.at).getTime(),pv=ms[i-1],nx=ms[i+1],sep=t-lastT>3600000?'<div class="msg-t">'+ago(m.at)+'</div>':'';
+      var joinU=pv&&pv.mine===m.mine&&!sep&&t-new Date(pv.at).getTime()<180000,joinD=nx&&nx.mine===m.mine&&new Date(nx.at).getTime()-t<180000&&new Date(nx.at).getTime()-t<=3600000;
+      var nw=!first&&!seen[m.id]&&!(quiet&&m.mine);if(nw&&!m.mine)fresh=true;seen[m.id]=1;lastT=t;
+      return sep+'<div class="msg'+(m.mine?" me":"")+(joinU?" ju":"")+(joinD?" jd":"")+(nw?" nw":" st")+'">'+(m.image?'<img src="'+esc(pub(m.image))+'" onclick="lightbox(this.src)">':'')+(m.body?dmBody(m.body):'')+'</div>'+(joinD?'':'<div class="msg-h'+(m.mine?" me":"")+'">'+hm(m.at)+'</div>')}).join("")+(rd?'<div class="msg-rd'+(lastRd?"":" nw")+'">既読</div>':'');
+    last=nl;lastRd=rd;quiet=false;dmqFill(th);
+    if(near||lm.mine)setTimeout(function(){scrollTo({top:document.body.scrollHeight,behavior:first||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},30);
+    else if(fresh)newPill();
+    first=false};
+  var newPill=function(){var b=$("thNew");if(!b){b=document.createElement("button");b.id="thNew";b.className="th-new";b.textContent="新しいメッセージ";b.onclick=function(){b.remove();scrollTo({top:document.body.scrollHeight,behavior:"smooth"})};document.body.appendChild(b);var off=function(){if(innerHeight+scrollY>=document.body.scrollHeight-160){b.remove();removeEventListener("scroll",off)}};addEventListener("scroll",off,{passive:true})}};
   var load=async function(){try{draw(await rpc("tg_dm_thread",{p_uid:uid,p_after:null}))}catch(e){if(first)err(e)}};
   await load();POLL=setInterval(function(){if(!document.hidden)load()},5000);
   var ta=$("mIn"),go=$("mGo");ta.oninput=function(){go.disabled=!ta.value.trim();ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"};
-  var send=async function(img){go.disabled=true;try{var r=await rpc("tg_dm_send",{p_uid:uid,p_body:ta.value,p_image:img||null});ta.value="";ta.style.height="";draw(r);hap(10)}catch(e){err(e)}go.disabled=!ta.value.trim()};
+  var send=async function(img){go.disabled=true;var body=ta.value,th=$("th"),pend=null;
+    if(body.trim()&&th&&!img){pend=document.createElement("div");pend.className="msg me nw pend";pend.textContent=body;th.appendChild(pend);ta.value="";ta.style.height="";setTimeout(function(){scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},20)}
+    try{var r=await rpc("tg_dm_send",{p_uid:uid,p_body:body,p_image:img||null});if(!pend){ta.value="";ta.style.height=""}if(pend){pend.remove();quiet=true}last=0;draw(r);hap(10)}
+    catch(e){if(pend){pend.remove();if(!ta.value)ta.value=body}err(e)}go.disabled=!ta.value.trim()};
   go.onclick=function(){send(null)};
   $("mF").onchange=async function(e){var f=e.target.files[0];e.target.value="";if(!f)return;toast("写真を送っています…");try{var b=await shrink(f);var p=await upload(b);await send(p)}catch(x){err(x)}}}
 /* ---------- ルール ---------- */

@@ -324,7 +324,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 .au-more{margin-top:12px;font-size:12.5px}.au-more summary{cursor:pointer;opacity:.75;padding:6px 2px}
 .au-card{margin-bottom:6px;align-items:flex-start;animation:auIn .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}.au-card.off{opacity:.55}
 @keyframes auIn{from{opacity:0;transform:translateY(6px)}}
-.au-mode{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:9px;margin-left:4px;vertical-align:1px;background:rgba(255,255,255,.1)}.au-mode.m-attack{background:rgba(255,107,90,.22);color:#ffb3a8}.au-mode.m-defend{background:rgba(70,200,140,.2);color:#9ff0c0}.au-mode.m-conquer,.au-mode.m-conquerp,.au-mode.m-scatter,.au-mode.m-scatterc,.au-mode.m-raid,.au-mode.m-raids{background:rgba(255,80,60,.3);color:#ffc2b8}.au-mode.m-reclaim{background:rgba(255,190,70,.22);color:#ffe0a0}.au-mode.m-hold{background:rgba(120,160,255,.2);color:#b9cbff}
+.au-mode{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:9px;margin-left:4px;vertical-align:1px;background:rgba(255,255,255,.1)}.au-mode.m-attack{background:rgba(255,107,90,.22);color:#ffb3a8}.au-mode.m-defend{background:rgba(70,200,140,.2);color:#9ff0c0}.au-mode.m-conquer,.au-mode.m-conquerp,.au-mode.m-scatter,.au-mode.m-scatterc,.au-mode.m-raid,.au-mode.m-raids{background:rgba(255,80,60,.3);color:#ffc2b8}.au-mode.m-reclaim,.au-mode.m-scatterr{background:rgba(255,190,70,.22);color:#ffe0a0}.au-mode.m-hold{background:rgba(120,160,255,.2);color:#b9cbff}
 .au-msg{color:#ffd38a!important;opacity:.95}
 .au-btns{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}.au-btns .ea-b{padding:6px 10px;font-size:12px}
 .au-mc .ea-ev-b{max-height:82vh;overflow:auto;text-align:left}
@@ -530,7 +530,7 @@ function build(){if($('eaUI'))return;css();
     const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-atlas'||file==='earth-polish'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
- const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=7';document.head.appendChild(preload);
+ const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=8';document.head.appendChild(preload);
  const u=document.createElement('div');u.id='eaUI';u.innerHTML=
  '<canvas id="eaMap"></canvas><div id="eaGlobeHit"></div>'+
  '<div id="eaTop"><button class="ea-b" id="eaBack" aria-label="もどる">'+ico('back')+'</button><button class="ea-nat" id="eaNat" style="color:inherit;font-family:inherit;text-align:left"></button><div class="ea-pw" id="eaPw"><small>総合戦力</small><b>0</b></div></div>'+
@@ -1840,7 +1840,7 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b id="sgGDP">'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?Math.round(defEst(id,pi)||0):'…')+'</b></div></div>'+resChips(p.res,id);
   if(EA.rad?.has(id)){
     if(!quiet&&Date.now()-radChecked>5000)refreshRad();
-    h+='<div class="ea-sec">'+ico('clock',15)+'汚染のため利用停止中</div><p style="font-size:13px;line-height:1.65;margin:0 0 8px">汚染が解けるまで建国・開拓・建設・訓練はできません。</p>';
+    h+='<div class="ea-sec">'+ico('clock',15)+'汚染のため利用停止中</div><p style="font-size:13px;line-height:1.65;margin:0 0 8px">汚染が解けるまで建国・開拓・建設・訓練はできません。地図では、黄土色の斜線と点線のふちで表しています。</p>';
     panel('prov:'+id,h);return
   }
   if(alive()&&k!=='x'&&EA.siege)h+='<button type="button" id="sgBadge" hidden></button>';
@@ -2464,7 +2464,7 @@ function navOn(v){$('eaNav').querySelectorAll('[data-nv]').forEach(b=>b.classLis
 const tabsH=(cur,list)=>'<div class="ea-tabs">'+list.map(t=>'<button data-tb="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+ico(t[2],15)+t[1]+'</button>').join('')+'</div>';
 function bindTabs(fn){$('eaPanel').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{H(5);fn(b.dataset.tb)})}
 /* ===== 自動：軍団（まとめて自動で動く）と自動生産 ===== */
-const AMODE={conquerp:['攻める（旧）','攻めると同じです'],defend:['守る','本拠地のまわり（4つ先まで）に敵が来たら迎えうち、いなければ本拠地にもどります'],attack:['攻める','すぐ近く（となりの州から約1500km以内）の勝てそうな国に自動で宣戦し、州を取ったら次の州へ。プレイヤーの国もねらいます（同盟・条約中・保護期間中の国はねらいません）'],conquer:['攻める（CPUだけ）','上と同じで、CPUの国だけをねらいます'],scatter:['バラバラに攻める','軍団の軍が1つずつ別々に、近くの勝てそうな州をねらいます。同じ州に重ならないように分かれて、取ったらそれぞれ次へ。プレイヤーの国もねらいます'],scatterc:['バラバラに攻める（CPUだけ）','上と同じで、CPUの国だけをねらいます'],raid:['武装勢力を潰す','近くの武装勢力（中立の荒くれ者）を次々に潰しに行きます。宣戦布告はいりません'],raids:['バラバラに武装勢力を潰す','軍団の軍が1つずつ別々に、近くの武装勢力を潰しに行きます。同じ相手に重ならないように分かれます'],reclaim:['取り返す・討伐','自分の州に入った敵 → うばわれた州（30日以内）→ 近くのボス、の順に向かいます'],hold:['集まって待機','本拠地に集まって待ちます']};
+const AMODE={conquerp:['攻める（旧）','攻めると同じです'],defend:['守る','本拠地のまわり（4つ先まで）に敵が来たら迎えうち、いなければ本拠地にもどります'],attack:['攻める','すぐ近く（となりの州から約1500km以内）の勝てそうな国に自動で宣戦し、州を取ったら次の州へ。プレイヤーの国もねらいます（同盟・条約中・保護期間中の国はねらいません）'],conquer:['攻める（CPUだけ）','上と同じで、CPUの国だけをねらいます'],scatter:['バラバラに攻める','軍団の軍が1つずつ別々に、近くの勝てそうな州をねらいます。同じ州に重ならないように分かれて、取ったらそれぞれ次へ。プレイヤーの国もねらいます'],scatterc:['バラバラに攻める（CPUだけ）','上と同じで、CPUの国だけをねらいます'],raid:['武装勢力を潰す','近くの武装勢力（中立の荒くれ者）を次々に潰しに行きます。宣戦布告はいりません'],raids:['バラバラに武装勢力を潰す','軍団の軍が1つずつ別々に、近くの武装勢力を潰しに行きます。同じ相手に重ならないように分かれます'],reclaim:['取り返す・討伐','自分の州に入った敵 → うばわれた州（30日以内）→ 近くのボス、の順に向かいます'],scatterr:['バラバラに取り返す','軍団の軍が1つずつ別々に、自分の州に入った敵 → うばわれた州（30日以内）→ 近くのボス、の順に向かいます。同じ州に重ならないように分かれます'],hold:['集まって待機','本拠地に集まって待ちます']};
 const armTot=a=>Object.values(a.units||{}).reduce((s,v)=>s+(v|0),0);
 const pName=id=>id!=null&&P[id]?P[id].name:'—';
 async function autoLoad(){let box=$('eaAuto');if(!box)return;const [d,hq,cv]=await Promise.all([rpc('geo_auto_list',{},true),rpc('geo_hq_get',{},true),rpc('geo_carrier_info',{},true)]);box=$('eaAuto');if(!box)return;if(!d){box.innerHTML='<div class="ea-li"><div class="t"><b>読みこめませんでした</b><small>電波のよいところでもう一度ひらいてね</small></div></div>';return}
@@ -3550,11 +3550,25 @@ async function refreshRad(){
   EA.rad=ids;EA.dirty=true;
   if(EA.panelKey==='prov:'+EA.sel&&before.has(EA.sel)!==ids.has(EA.sel))selectProv(EA.sel,EA.provTab,true)
 }
+let radPat=null;
+function radPattern(g){
+  // 汚染された州：くすんだ黄土色の斜線。どの拡大でも見分けられる濃さにする。
+  if(radPat)return radPat;
+  try{const c=document.createElement('canvas');c.width=c.height=10;const x=c.getContext('2d');
+    x.strokeStyle='rgba(214,176,72,.55)';x.lineWidth=1.6;x.beginPath();x.moveTo(-2,12);x.lineTo(12,-2);x.moveTo(-2,2);x.lineTo(2,-2);x.moveTo(8,12);x.lineTo(12,8);x.stroke();
+    radPat=g.createPattern(c,'repeat')}catch(e){radPat='rgba(214,176,72,.3)'}
+  return radPat
+}
 function drawRad(g,s,vis){
-  // 州の輪郭をそのまま使い、拡大した時だけ地表の色を少し変える。
-  if(s<=4||!EA.rad?.size)return;
-  g.fillStyle='rgba(99,74,60,'+Math.min(.16,(s-4)*.08)+')';
-  for(const id of EA.rad){const p=P[id];if(p&&vis(p))g.fill(p.path)}
+  if(!EA.rad?.size)return;
+  const pat=radPattern(g),lw=1.4/s;
+  if(pat&&pat.setTransform&&typeof DOMMatrix!=='undefined'){try{pat.setTransform(new DOMMatrix().scale(1/s))}catch(e){}}
+  g.save();
+  for(const id of EA.rad){const p=P[id];if(!p||!vis(p))continue;
+    g.fillStyle='rgba(84,64,36,.34)';g.fill(p.path);
+    g.fillStyle=pat;g.fill(p.path);
+    g.strokeStyle='rgba(232,192,84,.75)';g.lineWidth=lw;g.setLineDash&&g.setLineDash([4/s,3/s]);g.stroke(p.path)}
+  g.setLineDash&&g.setLineDash([]);g.restore()
 }
 function drawBosses(g,now){BOSSES=[];const L=(EA.world&&EA.world.boss)||[];for(const b of L){const p=P[b.prov];if(!p)continue;const x=wrapX(p.lx),y=sy(p.ly)-6;if(x<-60||x>V.w+60||y<-60||y>V.h+60)continue;const K=BOSSK[b.kind]||BOSSK.golem;const t=now;
     const R=24+Math.min(10,b.lv*2);const pulse=1+Math.sin(t*2)*.035;
@@ -3663,7 +3677,7 @@ function soonTimer(){return (EA.timers||[]).some(t=>secLeft(t.d)<90)}
 window.earthEnter=async function(){build();EA.on=true;$('eaUI').classList.add('on');document.body.classList.add('in-earth');glInit();setMode(EA.mode||'globe');
   if(!EA.loaded){loadUI('地図を読みこんでいます…',.1);try{await loadWorld()}catch(e){loadUI('地図の読みこみに失敗しました',-1);return}loadUI(null)}
   if(!frontier)try{
-    const {createFrontier}=await import('./earth-frontier.js?v=7');
+    const {createFrontier}=await import('./earth-frontier.js?v=8');
     frontier=createFrontier({EA,$,ico,esc:esc2,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openLand,openArmy,openWorld,startFound,switchWorld,wName,isPlayerWorld,navOn,setMode,earthInvite,flagBitmap,resBar,refreshAll,selectProv,pName,fm,rpc,myArm,myLands,findPath,sendArmyList});
   }catch(e){console.warn('地球戦争の拡張画面を読み込めませんでした')}
   if(!me&&EA.account){clearWorld(1);EA.account=null;EA.worlds=null}

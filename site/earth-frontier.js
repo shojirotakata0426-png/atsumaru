@@ -1,4 +1,4 @@
-import {createBranches} from './earth-branches.js?v=5';
+import {createBranches} from './earth-branches.js?v=6';
 import {createSiege} from './earth-siege.js?v=5';
 import {createOrbit} from './earth-orbit.js?v=7';
 import {createSummit} from './earth-summit.js?v=2';
