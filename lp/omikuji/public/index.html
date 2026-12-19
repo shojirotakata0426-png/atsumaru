@@ -257,6 +257,9 @@ h1{font-size:clamp(34px,11vw,44px);margin-top:4px;text-indent:.18em;text-shadow:
 }
 
 </style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -835,7 +838,7 @@ function showGuess(id){
 /* はじめの表示 */
 $("eto").textContent=ETO+"年"; $("yearLine").textContent=kanNum(Y)+"年の札";
 var mi=hash(dayKey())%MOTTO.length; $("motto").textContent=MOTTO[mi];
-if(!reduce) setInterval(function(){ var m=$("motto"); if(!$("top").classList.contains("on")) return; m.style.opacity=0; setTimeout(function(){ mi=(mi+1)%MOTTO.length; m.textContent=MOTTO[mi]; m.style.opacity=1; },500); },4200);
+if(!reduce) setInterval(function(){ var m=$("motto"); if(document.hidden||!$("top").classList.contains("on")||document.querySelector('#top .hero[data-still]')) return; m.style.opacity=0; setTimeout(function(){ mi=(mi+1)%MOTTO.length; m.textContent=MOTTO[mi]; m.style.opacity=1; },500); },4200);
 if(VS){ var vc=C[VS-1]; $("vsSlot").innerHTML='<div class="vsb">友だちは第'+kan(VS)+'番「<b>'+vc[0]+'</b>」をひきました。あなたは？</div>'; }
 try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 (function(){ var n=hsGet().length; if(n) $("hsb").textContent="これまでの結果（"+n+"）"; })();
@@ -852,7 +855,49 @@ else if(!VS && Number.isInteger(guess) && guess>=1 && guess<=N) showGuess(guess)
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
  const scene=document.querySelector('#top .hero');
+ playArtwork(scene);
  scene.onclick=()=>{if(!quiet.matches)scene.querySelector('#heroTube').getAnimations({subtree:true}).forEach(a=>{if(a.animationName!=='fade')a.currentTime=680})};
  scene.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();scene.click()}};
 
