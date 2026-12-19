@@ -9,7 +9,7 @@
 <title>アタマノナカ — 名前でわかる、頭の中の地図</title>
 <meta name="description" content="名前を入れると、その人の頭の中をのぞける地図ができる。友だちとくらべたり、今日のアタマを見たりできる無料の診断。">
 <meta property="og:title" content="アタマノナカ">
-<meta property="og:description" content="名前を入れるだけ。あの人の頭の中、のぞいてみる？">
+<meta property="og:description" content="名前を入れて、頭の中をのぞいてみよう。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://nonai.pages.dev/og.png"><meta property="og:url" content="https://nonai.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161616'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='900'%3E頭%3C/text%3E%3C/svg%3E">
@@ -247,23 +247,46 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 @media(prefers-reduced-motion:reduce){.stage.scanning .scan{display:none}}
 
 </style>
+<style>
+.hd .hd-help{width:auto;padding:0 14px;font-size:13px;min-height:40px;border-radius:22px}
+
+.specimen{cursor:pointer;touch-action:manipulation}
+.specimen .beam{opacity:0}
+.specimen .pupil,.specimen .thoughts text{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .specimen .pupil{animation:eye 4.2s infinite}
+ .specimen .beam{animation:probe 4.2s ease-in-out infinite}
+ .specimen .thoughts text{animation:thought 4.2s .13s ease-out infinite}
+ .specimen .thoughts text:nth-child(2){animation-delay:.38s}
+ .specimen .thoughts text:nth-child(3){animation-delay:.2s}
+ .specimen .thoughts text:nth-child(4){animation-delay:.31s}
+ .mode button.on{animation:mode .25s ease-out}
+ #out .deepc .k{animation:vin .4s .45s backwards}
+ #out .who{animation:vin .45s .2s backwards}
+ @keyframes mode{from{opacity:.55;transform:scale(.91)}}
+ @keyframes thought{0%{opacity:0;transform:scale(.6)}6%{opacity:1;transform:scale(1.12)}13%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.82)}}
+ @keyframes probe{0%{opacity:0;transform:translateY(-10px)}7%{opacity:.95}31%,100%{opacity:0;transform:translateY(108px)}}
+ @keyframes eye{0%,58%,64%,100%{transform:scaleY(1)}61%{transform:scaleY(.08)}}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">頭</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">頭</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
   <section class="view on" id="vMain">
-    <div class="hero stg"><svg class="specimen" viewBox="0 0 324 184" aria-hidden="true">
-  <defs><path id="lobe" d="M95 89Q87 48 117 43Q121 21 146 29Q164 14 184 32Q206 28 210 49Q237 59 219 90Q210 103 198 97L189 112Q177 117 167 99L136 93Q121 102 114 90Q103 97 95 89Z"/></defs>
+    <div class="hero stg"><svg class="specimen" viewBox="0 0 324 184" role="button" tabindex="0" aria-label="頭の中のサンプルを切り替える">
+  <defs><clipPath id="brainOutline"><use href="#lobe"/></clipPath><linearGradient id="brainLight" x2="0" y2="1"><stop stop-color="#ffda7e" stop-opacity="0"/><stop offset="1" stop-color="#ffdf99" stop-opacity=".8"/></linearGradient><path id="lobe" d="M95 89Q87 48 117 43Q121 21 146 29Q164 14 184 32Q206 28 210 49Q237 59 219 90Q210 103 198 97L189 112Q177 117 167 99L136 93Q121 102 114 90Q103 97 95 89Z"/></defs>
   <g fill="none" stroke="#303333" stroke-width="2" stroke-linejoin="round">
     <path d="M137 170v-22q-3-5-22-3-12 0-11-11v-12l-12-3q-4-2 5-12Q64 63 106 23C164-23 256 11 237 94q-3 19-26 36-7 7 0 40Z" fill="#ffe5bc"/>
     <use href="#lobe" fill="#ec6043"/>
     <path d="M143 32q-4 20 9 22t8 42M199 39q-20 12-17 31 1 12-2 27M102 65l18 5 10-12M189 68l25 9M122 69l-2 13" stroke="#ffdbaf" stroke-width="3"/>
     <path d="M102 102l9-3m-4 28h11m84-17q17-10 20 2-1 10-13 11M83 171h152M22 57h42l41 18M194 44l42-18h66m-71 112h72" stroke-width="1.2"/>
-  </g><circle cx="110" cy="107" r="3"/><g font-family="serif" font-size="20" font-weight="bold" fill="#252022">
+  </g><circle class="pupil" cx="110" cy="107" r="3"/><g font-family="serif" font-size="20" font-weight="bold" fill="#252022">
     <text x="19" y="49">本音</text><text x="257" y="19">夢中</text><text x="259" y="130">秘密</text>
-  </g><g fill="#fff9d4" font-family="serif" font-weight="bold" font-size="24">
+  </g><g clip-path="url(#brainOutline)"><g class="beam"><rect x="87" y="0" width="148" height="26" fill="url(#brainLight)"/><path d="M87 26h148" stroke="#fffbe9" stroke-width="1.5"/></g></g><g class="thoughts" fill="#fff9d4" font-family="serif" font-weight="bold" font-size="24">
     <text x="116" y="54">夢</text><text x="131" y="82">食</text><text x="155" y="51">眠</text><text x="189" y="68">恋</text>
-  </g></svg><h1>アタマ<span>ノ</span>ナカ</h1><p>名前を入れるだけ。あの人の頭の中、のぞいてみる？</p></div>
+  </g></svg><h1>アタマ<span>ノ</span>ナカ</h1><p>名前を入れて、頭の中をのぞいてみよう。</p></div>
     <div class="mode" id="mode"><button data-m="one" class="on">ひとり</button><button data-m="two">くらべる</button><button data-m="day">今日のアタマ</button></div>
     <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="名前を入れてね" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
     <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="16" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="16" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
@@ -652,8 +675,22 @@ function setMode(m){MODE=m;document.querySelectorAll('#mode button').forEach(b=>
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{hap();setMode(b.dataset.m)});
 $('go').onclick=one;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)one()});$('go2').onclick=two;
 $('atm').innerHTML=atsumaruCard('atama','頭の中をのぞいたら、つぎは遊ぼう');$('ft').innerHTML=footer();drawHist();
-setTimeout(()=>{if(!qp('n')&&!qp('a'))tutorial(SITE.tutorial)},600);
+
 (function(){const n=qp('n'),a=qp('a'),b=qp('b');if(a&&b){setMode('two');$('nmA').value=a.slice(0,16);$('nmB').value=b.slice(0,16);two()}else if(n){if(qp('d'))setMode('day');$('nm').value=n.slice(0,16);one()}})();
+</script>
+<script>
+(()=>{
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ 
+ const art=document.querySelector('.specimen'), labels=art.querySelectorAll('.thoughts text');
+ const alternates=['夢食眠恋','遊犬金旅','友楽飯音','空好猫海'];
+ let index=0;
+ function swap(){index=(index+1)%alternates.length;labels.forEach((el,i)=>el.textContent=alternates[index][i])}
+ art.onclick=()=>{swap();if(!quiet.matches)art.getAnimations({subtree:true}).forEach(a=>a.currentTime=0)};
+ art.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();art.click()}};
+ document.querySelectorAll('.inbox input').forEach(input=>input.addEventListener('change',swap));
+
+})();
 </script>
 </body>
 </html>
