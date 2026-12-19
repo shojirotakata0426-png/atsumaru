@@ -300,22 +300,34 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
 .shareArt a{flex:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:12px;padding:6px;border-radius:12px;color:inherit;border:1px solid currentColor;touch-action:manipulation}
 .shareArt a:active{opacity:.7}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hd .hd-help{width:auto;min-height:40px;padding:0 13px;border-radius:20px;font-size:13px}
+
+#demoPhoto{cursor:pointer;touch-action:manipulation;width:min(76vw,294px)}
+#demoPhoto:focus-visible{outline:3px solid #24665d}
+#heroStamp{animation-delay:3.1s;width:64px;height:64px;bottom:-20px;right:-19px} #heroStamp text{fill:#c1343d}
+#heroArt .traced{animation:tracePose 1.1s 2s ease-in-out backwards;stroke-dasharray:1}
+@keyframes tracePose{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#heroArt .t{animation:tIn .49s cubic-bezier(.22,1.3,.4,1) backwards,poseWave 8s ease-in-out infinite}
+@keyframes poseWave{0%,47%,55%,100%{translate:0 0}51%{translate:0 -2px}}
+.hero .playAgain{margin-top:22px;font-size:12px;font-weight:700}
+.hero h1{margin-top:12px}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3v18M3 12h18"/></svg></i>ポーズモザイク</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <header class="hd"><a class="brand" href="./"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3v18M3 12h18"/></svg></i>ポーズモザイク</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">使い方</button></header>
 
   <!-- ホーム -->
   <section class="view" id="vHome">
     <div class="hero">
-      <div class="mz">
+      <div class="mz" id="demoPhoto" role="button" tabindex="0" aria-label="ポーズの見本を再生する">
         <div class="mz-h"><b>3年2組モザイク</b><span>9人・ハート</span></div>
         <svg class="art" id="heroArt" viewBox="0 0 240 240"></svg>
         <div class="stamp" id="heroStamp"></div>
       </div>
-      <h1>みんなのポーズで、<br><em>1まいの絵</em>に。</h1>
-      <p>絵の線をマスに分けて、ひとり1マスずつ線にそってポーズ。全部そろうと、みんなで描いた1まいの絵が完成するよ。</p>
+      <p class="playAgain">タップでもう一度見る</p><h1>みんなのポーズで、<br><em>1まいの絵</em>に。</h1>
+      <p>ひとり1マス、線にそってポーズ。<br>写真がそろうと絵ができあがるよ。</p>
     </div>
     <div style="margin-top:24px"><button class="btn" id="goMake"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>へやをつくる（1分）</button><p class="muted center" style="font-size:11.5px;margin:10px 0 0">登録なし・無料 ／ 4・9・16人で遊べる ／ タイマー撮影つき</p></div>
     <div class="how"><div><b>1</b><span>絵とマスを<br>えらぶ</span></div><div><b>2</b><span>リンクを<br>みんなに配る</span></div><div><b>3</b><span>線にそって<br>ポーズで撮影</span></div></div>
@@ -619,14 +631,48 @@ function pmMarkCanvas(m,N,mode){const W=N*GPX;const c=document.createElement('ca
   m.p.forEach(d=>g.stroke(new Path2D(d)));g.setTransform(1,0,0,1,0,0);return c}
 
 /* ---------- ホームの見本アニメ ---------- */
-(function heroArt(){const svg=$('heroArt');const cols=[['#f6b38f','#e98aa6'],['#9cc7ff','#7b8cf0'],['#ffd27a','#f59f6b'],['#b8e0c2','#5fb894'],['#d9b8ff','#9b7cf0'],['#ffc4c4','#f48fb1'],['#a7e3f0','#5fb3d9'],['#ffe0a3','#e8b85a'],['#c8d0ff','#8d96e8']];
-  let h='<defs>';cols.forEach((c,i)=>{h+='<linearGradient id="hg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><clipPath id="hc'+i+'"><rect x="'+((i%3)*80+3)+'" y="'+(Math.floor(i/3)*80+3)+'" width="74" height="74" rx="12"/></clipPath>'});
-  h+='<path id="hh" d="'+PM_HEART+'" transform="translate(20 16) scale(2)"/></defs>';
-  for(let i=0;i<9;i++)h+='<rect x="'+((i%3)*80+3)+'" y="'+(Math.floor(i/3)*80+3)+'" width="74" height="74" rx="12" fill="#f3ecfb"/>';
-  h+='<use href="#hh" fill="none" stroke="rgba(255,79,154,.5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+(function heroArt(){
+  const svg=$('heroArt'),photo=$('demoPhoto');
+  // 1マスごとに、ポーズの肩・ひじ・指先をつないだ見本
+  const poses=[
+    [42,30,26,81,26,52,59,43,82,43],
+    [40,37,-1,43,19,50,61,50,81,43],
+    [38,30,-1,43,21,43,54,52,54,81],
+    [54,33,26,-1,32,32,62,70,70,81],
+    [40,44,17,8,12,29,68,29,63,8],
+    [26,33,10,81,18,70,48,32,54,-1],
+    [38,36,13,54,21,64,61,21,70,0],
+    [40,59,-2,5,19,19,61,19,82,5],
+    [42,36,10,0,19,21,59,64,67,54]
+  ];
+  const contour='M120 62C68 15 13 46 28 98Q32 132 73 160L120 195L167 160Q208 132 212 98C227 46 172 15 120 62Z';
+  const colors=['#f9ce87' ,'#b6dce0','#f8c7b1','#c5dbaf','#f8c0ce','#beceef','#f3c4a4','#a8dcd4','#efd197'];
+  const shirts=['#304e73','#ab413d','#217463','#b54e2c','#584270','#c5473a','#447a9a','#165c52','#743b51'];
+  function person(i){
+    const [x,y,lx,ly,el,ey,er,ry,rx,rY]=poses[i],skin=['#ffd9b1','#e49972','#ffca9f'][i%3],hair=['#3f302b','#623b2d','#282833','#402720'][i%4],shirt=shirts[i];
+    const arm=(a,b,c,d,q)=>'<path d="M'+(x+q*9)+' '+(y+18)+' L'+c+' '+d+' L'+a+' '+b+'" fill="none" stroke="'+shirt+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+a+'" cy="'+b+'" r="5.5" fill="'+skin+'"/>';
+    return '<g clip-path="url(#clipPhoto)"><rect width="80" height="80" fill="'+colors[i]+'"/><path d="M0 6L60 80H0Z" fill="#fff" opacity=".15"/><circle cx="72" cy="11" r="22" fill="#fff" opacity=".24"/>'+
+      '<g transform="translate('+x+' '+y+')">'+
+      (i%3===1?'<circle cx="10" cy="-11" r="7" fill="'+hair+'"/>':'')+
+      '<path d="M-16 50L-14 21Q-13 12 0 12Q13 12 14 21L16 50Z" fill="'+shirt+'"/><path d="M-8 14Q0 27 8 14" fill="#f6eee3"/>'+
+      '<ellipse cy="-2" rx="15" ry="15.5" fill="'+hair+'"/><ellipse cy="2" rx="13" ry="13.5" fill="'+skin+'"/>'+
+      '<path d="'+(i%2?'M-13 2Q-16 -15 0 -16Q16 -15 13 1Q5 -3 2 -9Q-2 -2 -13 2':'M-14 -1Q-14 -18 0 -16Q15 -15 14 -1L6 -5L5 -2L-7 -6L-8 -2Z')+'" fill="'+hair+'"/>'+
+      (i%4===0?'<path d="M-15 -6Q-9 -25 9 -16L15 -10L21 -6Z" fill="#fffbdf"/>':'')+
+      '<g fill="#392b2a"><circle cx="-5" cy="3" r="1.4"/><circle cx="5" cy="3" r="1.4"/></g><path d="M-3 8Q0 11 3 8" stroke="#852f2b" stroke-linecap="round" stroke-width="1.6" fill="none"/>'+
+      (i%3===2?'<path d="M-10 2h8v5h-8zM-2 3h4M2 2h8v5H2z" fill="none" stroke="#30292c" stroke-width="1.4"/>':'')+'</g>'+
+      arm(lx,ly,el,ey,-1)+arm(rx,rY,er,ry,1)+'</g>';
+  }
   const order=[0,4,2,6,8,1,3,5,7];
-  order.forEach((i,k)=>{h+='<g class="t" style="animation-delay:'+(.05+k*.066).toFixed(2)+'s" clip-path="url(#hc'+i+')"><rect x="'+((i%3)*80)+'" y="'+(Math.floor(i/3)*80)+'" width="80" height="80" fill="url(#hg'+i+')"/><use href="#hh" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></g>'});
-  svg.innerHTML=h;
+  let h='<defs><clipPath id="clipPhoto"><rect width="79" height="79" rx="2"/></clipPath></defs><rect width="240" height="240" fill="#f2ece1"/>';
+  h+='<path d="'+contour+'" fill="none" stroke="#c85256" stroke-dasharray="2 3" stroke-width="2"/>';
+  order.forEach((i,k)=>{h+='<g transform="translate('+((i%3)*80)+' '+(Math.floor(i/3)*80)+')"><g class="t" style="animation-delay:'+(k*.21+.1)+'s">'+person(i)+'</g></g>'});
+  h+='<path class="traced" opacity=".9" pathLength="1" d="'+contour+'" fill="none" stroke="#fffbe2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>';
+  function replay(){
+    svg.innerHTML=h;
+    const stamp=$('heroStamp');stamp.style.animation="none";void stamp.offsetWidth;stamp.style.removeProperty("animation");
+  }
+  photo.onclick=replay;photo.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();replay()}};
+  replay();
   $('heroStamp').innerHTML='<svg viewBox="0 0 120 120"><defs><filter id="rfS"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><g filter="url(#rfS)" fill="none" stroke="#ff4f9a"><circle cx="60" cy="60" r="52" stroke-width="6"/><circle cx="60" cy="60" r="44" stroke-width="2"/></g><text x="60" y="71" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="32" fill="#ff4f9a" filter="url(#rfS)">完成</text></svg>';
 })();
 $('gal').innerHTML=PM_MARKS.map(m=>'<div title="'+m.label+'">'+pmMarkSVG(m,'#261f3d',7)+'</div>').join('');
@@ -812,7 +858,7 @@ $('sUse').onclick=async()=>{if(!SH.data)return;const b=$('sUse');b.disabled=true
 (function boot(){const r=(qp('r')||(location.hash||'').replace('#','')).trim().toUpperCase();
   if(!r&&showPrint())return;
   if(!sb){document.body.innerHTML='<div class="err-box">読みこみに失敗しました。再読みこみしてね</div>';return}
-  if(/^[0-9A-Z]{5}$/.test(r))enterRoom(r);else{home();setTimeout(()=>tutorial(SITE.tutorial),700)}})();
+  if(/^[0-9A-Z]{5}$/.test(r))enterRoom(r);else{home()}})();
 </script>
 </body>
 </html>
