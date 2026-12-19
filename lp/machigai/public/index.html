@@ -222,6 +222,12 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
  @keyframes meet{from{transform:translateY(0)}to{transform:translateY(calc((50% + 4px)*var(--side,1)))}}
 }
 
+
+.hero .flipHint{font-size:12px;color:#84513e;margin:14px 0 0;letter-spacing:.04em}
+.hero-art{cursor:pointer;touch-action:manipulation}
+.hero-art[aria-pressed=true]{border-color:#ffe7a3}
+.hero-art:focus-visible{outline:3px solid #b2432f}
+
 </style>
 </head>
 <body>
@@ -232,7 +238,7 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
   <div class="hero">
     <div class="logo"><svg viewBox="0 0 60 60"><circle cx="25" cy="25" r="17" fill="#fffaf0" stroke="#3b302c" stroke-width="4"/><path d="M37.5 37.5L52 52" stroke="#3b302c" stroke-width="7" stroke-linecap="round"/><path d="M17 27c2-6 7-9 13-8" stroke="#e0483c" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h1>まちがい工房</h1></div>
     <p>ちがいを仕込んで、友だちに出題しよう</p>
-    <div class="hero-art"><canvas id="heroCv" width="800" height="600"></canvas><span class="tag" id="heroTag">ここが、ちがう</span></div>
+    <div class="hero-art" role="button" tabindex="0" aria-label="もとの絵と見比べる" aria-pressed="false"><canvas id="heroCv" width="800" height="600"></canvas><span class="tag" id="heroTag">ここが、ちがう</span></div><p class="flipHint">絵をタップして、もとの絵と見比べよう</p>
   </div>
   <div id="vsBox"></div>
   <div class="menu">
@@ -996,13 +1002,48 @@ var heroRaf=0;
 function heroStart(){ var cv=$("heroCv"), x=cv.getContext("2d"), dn=JDAY(), si=dn%6, P=null; for(var k=0;k<6&&!P;k++){ var s=hash32(Date.now()%100000+k), base=genLayout(si,s), D=autoDiffs(base,si,3,0,s+1); if(D.length===3) P={si:si,seed:s,base:base,diffs:D}; }
   if(!P) return; var objs=applyAll(P.base,P.diffs,P.si), regs=P.diffs.map(function(d){ return diffRegion(P.base,d,P.si); }), t0=performance.now();
   var bg=mkC(800,600),ov=mkC(800,600); drawStory(bg.getContext("2d"),P.si,objs,800);
-  cancelAnimationFrame(heroRaf);
-  function fr(now){ heroRaf=0; if(CUR!=="home") return; var t=(now-t0)/1000, cyc=RM?3:t; x.drawImage(bg,0,0);
-    var marks=[]; regs.forEach(function(r,i){ var st=.8+i*1.3; if(RM||cyc>st) marks.push({r:r,t0:now-(RM?999:(cyc-st)*1000),kind:"found",num:i+1}); });
-    drawMarks(ov.getContext("2d"),800,marks,now); x.drawImage(ov,0,0);
-    $("heroTag").textContent=SC[P.si].n+"　ちがい "+marks.length+"/3";
-    if(!RM&&t<4) heroRaf=requestAnimationFrame(fr); }
-  heroRaf=requestAnimationFrame(fr); }
+  var original=mkC(800,600),art=cv.parentNode,plain=false,prev=0;
+  drawStory(original.getContext("2d"),P.si,P.base,800);
+  cancelAnimationFrame(heroRaf);art.setAttribute("aria-pressed","false");
+  // もとの絵と間違いのある絵を同じ位置で交互に確認できる。
+  function swap(){
+    plain=!plain;art.setAttribute("aria-pressed",String(plain));t0=performance.now();prev=0;
+    cancelAnimationFrame(heroRaf);fr(t0);
+  }
+  art.onclick=swap;
+  art.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();swap()}};
+  function fr(now){
+    heroRaf=0;if(CUR!=="home")return;
+    if(plain){x.drawImage(original,0,0);$("heroTag").textContent="もとの絵　タップで答えへ";return}
+    if(!RM)heroRaf=requestAnimationFrame(fr);
+    var box=cv.getBoundingClientRect();
+    if(!RM&&(box.bottom<0||box.top>innerHeight||now-prev<32))return;
+    prev=now;
+    var cyc=RM?5:((now-t0)/1000)%7.8,marks=[];
+    x.drawImage(bg,0,0);
+    regs.forEach(function(r,i){
+      var st=1.25+i*1.55;
+      if(RM||cyc>st)marks.push({r:r,t0:now-(RM?999:(cyc-st)*1000),kind:"found",num:i+1});
+    });
+    drawMarks(ov.getContext("2d"),800,marks,now);x.drawImage(ov,0,0);
+    var label=SC[P.si].n+"　ちがい "+marks.length+"/3";
+    if($("heroTag").textContent!==label)$("heroTag").textContent=label;
+    if(RM||cyc>4.6)return;
+    var u=clamp((cyc-.08)/1.55,0,2.9),ix=Math.floor(u),r=regs[ix],start=regs[ix-1],q=clamp((u-ix)*2.1,0,1);
+    q=q*q*(3-2*q);
+    var px=start?(start[0]+start[2])*.4:720,py=start?(start[1]+start[3])*.4:75;
+    var X=clamp(px+((r[0]+r[2])*.4-px)*q,60,733),Y=clamp(py+((r[1]+r[3])*.4-py)*q,64,533);
+    x.save();x.globalAlpha=clamp(Math.min(cyc*6,(4.6-cyc)*4),0,1);
+    x.save();x.beginPath();x.arc(X,Y,57,0,Math.PI*2);x.clip();
+    x.drawImage(bg,X-35,Y-35,70,70,X-58,Y-58,116,116);x.restore();
+    var sx=X>695?-1:1,sy=Y>500?-1:1;
+    x.lineCap="round";x.strokeStyle="#51332b";x.lineWidth=20;x.beginPath();x.moveTo(X+39*sx,Y+39*sy);x.lineTo(X+83*sx,Y+83*sy);x.stroke();
+    x.strokeStyle="#efb950";x.lineWidth=10;x.stroke();x.beginPath();x.arc(X,Y,57,0,Math.PI*2);x.strokeStyle="#51332b";x.lineWidth=12;x.stroke();
+    x.strokeStyle="#ffe39a";x.lineWidth=6;x.stroke();x.beginPath();x.arc(X,Y,45,3.5,4.4);x.strokeStyle="#fffef7d9";x.stroke();
+    x.restore();
+  }
+  heroRaf=requestAnimationFrame(fr);
+}
 
 /* ===== ホーム ===== */
 function renderHome(){
