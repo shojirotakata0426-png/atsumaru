@@ -363,6 +363,9 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 }
 
 </style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -769,7 +772,50 @@ if(!sb){document.body.innerHTML='<div class="err-box">読みこみに失敗し�
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
  const paper=document.querySelector('.hero .sheet');
+ if(!paper)return;
+ playArtwork(paper);
  paper.querySelectorAll('i.ok').forEach(m=>m.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M25 5C7 -1 -4 22 11 28C29 34 37 5 18 4Q10 4 6 11"/></svg>');
  paper.onclick=()=>{if(!quiet.matches)paper.getAnimations({subtree:true}).forEach(a=>{if(a.animationName!=='sheetIn')a.currentTime=210})};
  paper.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();paper.click()}};
