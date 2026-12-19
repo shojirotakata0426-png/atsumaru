@@ -164,6 +164,46 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hs-list{display:grid;gap:8px;margin-bottom:12px}.hs-list a{display:block;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.05);color:inherit;text-decoration:none;font-weight:700;font-size:14px}.hs-list span{display:block;font-size:11px;font-weight:500;opacity:.55}
 @keyframes hsf{from{opacity:0}}@keyframes hsu{from{transform:translateY(30px)}}
 @media (prefers-reduced-motion:reduce){.hs-ov,.hs-box{animation:none}}
+
+/* 水彩紙と絵の具 */
+:root{--bg:#fbf8f0;--sub:#575354}
+body,.chip:after,.cmp .two i{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.54 .62' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23p)' opacity='.17'/%3E%3C/svg%3E")
+}
+.blobs i:nth-child(n){opacity:.16;animation:none}
+.top-bar{letter-spacing:.12em;border-bottom:1px solid #332f2733;padding-bottom:11px}
+.palette{width:min(322px,89vw);height:auto;margin:16px auto 4px;animation:bloom .65s ease-out both}
+.palette canvas{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.palette b{background:none;box-shadow:none;line-height:1.6;font-size:16px;letter-spacing:.15em}
+#start,.btn-main{border-radius:9px;background:#153e46;box-shadow:0 4px 0 #0d2b32}
+#start{max-width:312px;margin-inline:auto}
+h1{font-size:clamp(31px,9vw,38px);letter-spacing:.11em;text-indent:.11em}
+#well{width:84px;height:84px;border-radius:50%;position:relative;margin:26px auto 12px;overflow:hidden;background:#fffefa;box-shadow:0 0 0 2px #fff,0 2px 0 4px #0002,0 5px 11px #0002,inset 0 4px 7px #4f3d2b22;isolation:isolate}
+#well:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 29% 18%,#fff9,transparent 22%),radial-gradient(circle at center,transparent 60%,#59422926 67%,#fff6 70%)}
+#well i{position:absolute;inset:8%;border-radius:39% 62% 48% 44%;mix-blend-mode:multiply;transform:rotate(var(--angle)) translateX(17%);opacity:.58;animation:swirl .54s ease-out both}
+#well i:nth-last-child(n+4){opacity:.19}
+#well:empty:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 36% 35%,var(--c1),transparent 37%),radial-gradient(circle at 65% 44%,var(--c2),transparent 38%),radial-gradient(circle at 48% 73%,var(--c3),transparent 35%)}
+@keyframes swirl{from{transform:rotate(-48deg) scale(.14);opacity:.88}}
+.qno{margin-top:9px}
+.opt{border-radius:6px}.opt.pick{box-shadow:inset 5px 0 var(--c1)}
+.drops i{animation-duration:.76s;animation-iteration-count:1;animation-fill-mode:both;border-radius:41% 53% 46% 58%}
+.drops i:nth-child(1){background:var(--c1)}.drops i:nth-child(2){background:var(--c2);animation-delay:-.07s}.drops i:nth-child(3){background:var(--c3);animation-delay:-.14s}
+.on .chip{opacity:1;transform:none;animation:bloom .68s ease-out both;transform-origin:42% 46%;overflow:hidden}
+@keyframes bloom{from{opacity:.15;transform:scale(.64)}}
+.chip:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.chip canvas{position:absolute;inset:0;width:100%;height:100%;animation:bloom .65s ease-out both}
+.chip>div,.chip .hex{position:relative;z-index:1;background:#11212bd6;color:#fff;padding:8px 12px;border-radius:5px}
+.chip .hex{position:absolute;opacity:1;padding:5px 10px}
+.chip.dark>div,.chip.dark .hex{background:#fffcf2e8;color:#222}
+.chip h2{font-size:clamp(22px,6.7vw,30px)}.chip small{font-size:13px}
+.swatch,.cmp{border-radius:6px;background:#fff;padding:9px;box-shadow:0 4px 6px #3025180c,0 10px 18px #30251810}
+.cmp{padding:18px;border:1px solid var(--line)}
+.cmp .two div{flex:1;min-width:0}
+.cmp .two i{width:100%;height:100px;border-radius:2px;box-shadow:inset 0 0 0 1px #0001}
+.cmp p{margin:12px 0 5px}.cmp small{display:block;margin:5px 0 12px;color:var(--sub)}
+.cmp .btn{font-size:14px}
+@media(prefers-reduced-motion:reduce){#well i,.on .chip,.chip canvas,.palette,.drops i{animation:none!important}.drops i:nth-child(2){transform:translateX(12px)}}
+
 </style>
 </head>
 <body>
@@ -172,7 +212,7 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 <section id="top" class="screen on">
   <div class="top-bar"><span>性格の色 診断</span><span>全100色</span></div>
-  <div class="palette" id="palette" aria-hidden="true"><b>あなたは<br>何色？</b></div>
+  <div class="palette" id="palette" aria-hidden="true"><canvas id="paletteInk" width="640" height="640"></canvas><b>あなたは<br>何色？</b></div>
   <h1>ココロノイロ</h1>
   <p class="lead">10の質問に答えると、<br>あなたの性格をあらわす色が見つかります。</p>
   <button class="btn btn-main" id="start">診断する</button>
@@ -181,6 +221,7 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 <section id="quiz" class="screen">
   <div class="prog" id="prog"></div>
+  <div id="well" aria-hidden="true"></div>
   <div id="qarea"></div>
 </section>
 
@@ -191,7 +232,7 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
 <section id="result" class="screen">
   <p class="rhead" id="rhead">あなたのココロノイロは</p>
   <div class="swatch">
-    <div class="chip" id="chip"><span class="dot"></span><span class="dot2"></span><span class="hex" id="rhex"></span>
+    <div class="chip" id="chip"><canvas id="pigment" aria-hidden="true" width="700" height="460"></canvas><span class="hex" id="rhex"></span>
       <div><small id="rsub"></small><h2 id="rname"></h2><p class="ren" id="ren"></p></div></div>
     <p class="origin" id="rorigin"></p>
     <div class="rbody">
@@ -207,6 +248,7 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
     </div>
   </div>
 
+  <div id="cmp"></div>
   <div class="share">
     <a class="sbtn x" id="sx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Xでシェア</a>
     <a class="sbtn line" id="sl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.1 2-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで送る</a>
@@ -220,7 +262,6 @@ footer nav a.go{background:var(--ink);color:#fff;border-color:var(--ink)}
     <button class="btn btn-main imgbtn" id="save">名前入りの画像を作る</button>
     <button class="btn btn-ghost imgbtn" id="hsb" type="button">これまでの結果</button>
   </div>
-  <div id="cmp"></div>
   <div class="amshare">
     <small>ATSUMARU</small>
     <h3>アツマルのみんなに見せる</h3>
@@ -403,29 +444,71 @@ function show(id){ var s=document.querySelectorAll(".screen"); for(var i=0;i<s.l
 function setBlobs(a,b,c){ var r=document.documentElement.style; r.setProperty("--c1",a); r.setProperty("--c2",b); r.setProperty("--c3",c); }
 function lum(hex){ var n=parseInt(hex.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255; }
 
-// top palette
+// 同じ色は、表示と保存で同じ輪郭になるように塗りを重ねる。
+function wash(ctx,cx,cy,radius,color,seed){
+  var state=seed+1;
+  function rnd(){state=Math.imul(state,1664525)+1013904223|0;return (state>>>0)/4294967296;}
+  ctx.save();ctx.translate(cx,cy);ctx.scale(radius,radius);
+  ctx.fillStyle=color;ctx.strokeStyle=color;
+  var wave=rnd()*6,phase=rnd()*6;
+  for(var k=0;k<13;k++){
+    ctx.globalAlpha=.1+rnd()*.1;
+    var size=1-k*.028,dx=rnd()*.22-.11,dy=rnd()*.22-.11;
+    ctx.beginPath();
+    for(var i=0;i<110;i++){
+      var a=i*Math.PI/55;
+      var r=size*(.98+Math.sin(a*4+wave)*.085+Math.cos(a*7+phase)*.042+rnd()*.095);
+      ctx.lineTo(dx+Math.cos(a)*r,dy+Math.sin(a)*r*.94);
+    }
+    ctx.closePath();ctx.fill();ctx.lineWidth=.014;ctx.stroke();
+  }
+  for(var j=0;j<25;j++){
+    var a=rnd()*Math.PI*2,d=.7+rnd()*.69;
+    ctx.globalAlpha=.2+rnd()*.5;
+    ctx.beginPath();ctx.arc(Math.cos(a)*d,Math.sin(a)*d,rnd()*.044,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
 (function(){
-  var p=$("palette"), h="";
-  ORDER.filter(function(k,i){return i%8===0}).forEach(function(k,i,A){ var a=i/A.length*Math.PI*2-Math.PI/2, x=Math.round(Math.cos(a)*94), y=Math.round(Math.sin(a)*94);
-    h+='<span style="background:'+C[k].h+';--x:'+x+'px;--y:'+y+'px;animation-delay:'+(0.1+i*0.05)+'s"></span>'; });
-  p.insertAdjacentHTML("afterbegin", h);
+  var c=$("paletteInk"),ctx=c.getContext("2d");
+  if(!ctx)return;
+  var colors=["#e36149","#fa9842","#f4c039","#9bba54","#48ad81","#209caa","#3373b6","#414584","#ae6381","#dd435a"];
+  ctx.globalCompositeOperation="multiply";
+  colors.forEach(function(color,i){
+    var a=i*Math.PI*2/colors.length-1.86;
+    wash(ctx,320+Math.cos(a)*196,320+Math.sin(a)*196,85,color,i*53+1);
+  });
 })();
+var pigment=["#ed735b","#ecaa42","#45aa9f","#3375a4","#ad668c"];
+function paintAnswer(i){
+  var well=$("well"),dot=document.createElement("i");
+  var color=pigment[(i+cur*3)%pigment.length];
+  dot.style.backgroundColor=color;
+  dot.style.setProperty("--angle",((cur*137)%360)+"deg");
+  well.appendChild(dot);
+  $("prog").children[cur].style.backgroundColor=color;
+}
 
 function renderQ(){
   var q=Q[cur], pg="";
   for (var i=0;i<Q.length;i++) pg+='<i class="'+(i<cur?"done":"")+'"></i>';
   $("prog").innerHTML=pg;
+  for(var t=0;t<cur;t++) $("prog").children[t].style.backgroundColor=pigment[(ans[t]+t*3)%pigment.length];
   var h='<p class="qno fade">Q'+(cur+1)+' / '+Q.length+'</p><p class="qtext fade">'+q.q+'</p><div class="opts">';
   q.o.forEach(function(o,i){ h+='<button class="opt" data-i="'+i+'" style="animation-delay:'+(0.06+i*0.06)+'s"><i></i>'+o[0]+'</button>'; });
   h+='</div>'+(cur>0?'<button class="back" id="prev">ひとつ前にもどる</button>':'');
   $("qarea").innerHTML=h;
   var bs=$("qarea").querySelectorAll(".opt"); for (var j=0;j<bs.length;j++) bs[j].addEventListener("click",pick);
-  if (cur>0) $("prev").addEventListener("click",function(){cur--;ans.pop();renderQ();});
+  if (cur>0) $("prev").addEventListener("click",function(){
+    if(busy)return;
+    cur--;ans.pop();$("well").lastElementChild.remove();renderQ();
+  });
   var k1=C[ORDER[(cur*37)%ORDER.length]].h, k2=C[ORDER[(cur*37+33)%ORDER.length]].h, k3=C[ORDER[(cur*37+66)%ORDER.length]].h; setBlobs(k1,k2,k3);
 }
 function pick(e){
   if (busy) return; busy=true;
   var b=e.currentTarget; b.classList.add("pick"); ans[cur]=+b.getAttribute("data-i");
+  paintAnswer(ans[cur]);
   setTimeout(function(){ busy=false; cur++; if (cur<Q.length) renderQ(); else finish(); }, reduce?60:240);
 }
 var LAST_TR=null;
@@ -446,14 +529,21 @@ function score(a){
   return best;
 }
 var NOISE = 600;
-function finish(){ var id=score(ans); show("mixing"); setTimeout(function(){ openResult(id,true); }, reduce?200:1400); }
-var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v&&C[v]?v:null})();
+function finish(){ var id=score(ans); show("mixing"); setTimeout(function(){ openResult(id,true); }, reduce?0:780); }
+var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v&&ORDER.indexOf(v)>=0?v:null})();
 function text(r,m){ return m ? "わたしのココロノイロは「"+r.n+"」でした。あなたは何色？くらべてみよう" : "性格を100色であらわす診断、やってみて！"; }
 function openResult(id,m){
   var r=C[id]; if(!r) return; rid=id; mine=m;
   if(m) hsAdd(r.n+"（"+r.s+"）", SITE+"?vs="+id);
   $("rhead").textContent = m ? "あなたのココロノイロは" : "ある人のココロノイロは";
-  var chip=$("chip"); chip.style.background="linear-gradient(135deg,"+r.h+","+r.g+")";
+  var chip=$("chip"); chip.style.background=r.g;
+  var ctx=$("pigment").getContext("2d");
+  if(ctx){
+    ctx.clearRect(0,0,700,460);
+    wash(ctx,176,146,277,r.h,48);
+    wash(ctx,448,320,349,r.h,21);
+    wash(ctx,685,46,178,r.g,145);
+  }
   chip.classList.toggle("dark", lum(r.h)>0.72);
   $("rhex").textContent=r.h; $("rsub").textContent=r.s; $("rname").textContent=r.n;
   $("rbody").textContent=r.b; $("rgood").textContent=r.good; $("rcare").textContent=r.care;
@@ -468,7 +558,11 @@ function openResult(id,m){
   $("amP").href=am; $("amF").href=am+"&to=friends"; $("amT").href=am.replace("https://atsumaru-7sn.pages.dev/?lpshare=1","https://tsunagaru-578.pages.dev/?share=1");
   var cm=$("cmp");
   if (m && VS){ var v=C[VS], pr=pairOf(id), msg = VS===id ? "おそろい！ふたりとも同じ色" : (pr===VS||pairOf(VS)===id) ? "補色どうし。おたがいを引き立てる、最高のペア" : (r.f.some(function(t){return v.f.indexOf(t)>=0}) ? "似ているところがあるふたり。話が合いそう" : "ちがう色のふたり。だからこそ、いいチームになれる");
-    cm.innerHTML='<div class="cmp"><h3>友だちとくらべると</h3><div class="two"><div><i style="background:'+r.h+'"></i>あなた<br>'+r.n+'</div><span class="x">×</span><div><i style="background:'+v.h+'"></i>友だち<br>'+v.n+'</div></div><p>'+msg+'</p></div>'; }
+    cm.innerHTML='<div class="cmp"><h3>友だちは何色？</h3><div class="two"><div><i></i>あなた<br>'+r.n+'</div><span class="x">×</span><div><i></i>友だち<br>'+v.n+'</div></div><p>'+msg+'</p><small>相性はお遊びです。</small><button class="btn btn-main" type="button" id="duet">ふたりの色を画像にする</button></div>';
+    var paint=cm.querySelectorAll("i");
+    paint[0].style.backgroundColor=r.h; paint[1].style.backgroundColor=v.h;
+    $("duet").onclick=function(){saveDuet(r,v,msg);};
+  }
   else cm.innerHTML="";
   var w=""; ORDER.forEach(function(k){ w+='<button data-k="'+k+'" class="'+(k===id?"me":"")+'" style="background:'+C[k].h+'" aria-label="'+C[k].n+'"></button>'; });
   $("wheel").innerHTML=w;
@@ -550,6 +644,34 @@ function drawCard(){
   x.fillStyle="#9a96a3"; x.textAlign="center"; x.font="700 24px "+F; x.fillText("#ココロノイロ　"+location.host, W/2, H-96);
   return cv;
 }
+// 名前や回答は入れず、ふたつの色と相性だけを一枚にする。
+function saveDuet(a,b,message){
+  var cv=document.createElement("canvas"); cv.width=1080; cv.height=1500;
+  var x=cv.getContext("2d"),F='"Zen Maru Gothic","Hiragino Sans",sans-serif';
+  x.fillStyle="#faf7ef";x.fillRect(0,0,1080,1500);
+  x.fillStyle="#232323";x.textAlign="center";x.font="900 68px "+F;x.fillText("友だちは何色？",540,185);
+  x.globalCompositeOperation="multiply";
+  wash(x,347,578,282,a.h,12);wash(x,737,578,282,b.h,14);
+  x.globalCompositeOperation="source-over";
+  [a,b].forEach(function(c,i){
+    var p=i?777:303;
+    x.fillStyle="#282726";x.font="900 44px "+F;x.fillText(c.n,p,960,428);
+    x.font="700 30px "+F;x.fillText(c.h,p,1015);
+  });
+  x.font="700 40px "+F;wrapText(x,message,872,65,540,1134,3);
+  x.font="700 30px "+F;x.fillText("ココロノイロ　／　相性はお遊びです",540,1382);
+  cv.toBlob(function(blob){
+    if(!blob){toast("画像を作れませんでした");return;}
+    var f=new File([blob],"kokoiro-pair.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:"友だちは何色？"}).catch(function(){});
+      return;
+    }
+    var link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=f.name;
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(function(){URL.revokeObjectURL(link.href);},60000);
+  },"image/png");
+}
 function saveImg(){
   var go=function(){ var cv=drawCard(); cv.toBlob(function(b){
     var f=new File([b],"kokoro-no-iro.png",{type:"image/png"});
@@ -558,7 +680,7 @@ function saveImg(){
   },"image/png"); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
 }
-function begin(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname)}catch(e){} show("quiz"); renderQ(); }
+function begin(){ $("well").textContent=""; ans=[]; cur=0; try{history.replaceState(null,"",location.pathname)}catch(e){} show("quiz"); renderQ(); }
 $("start").addEventListener("click",begin);
 $("hsb").addEventListener("click",hsOpen);(function(){var n=hsGet().length;if(n)$("hsb").textContent="これまでの結果（"+n+"）";})();
 $("save").addEventListener("click",saveImg);
@@ -570,7 +692,7 @@ $("wheel").addEventListener("click",function(e){ var b=e.target.closest("button"
 
 if (VS){ var st=$("start"); if(st) st.insertAdjacentHTML("beforebegin",'<div class="vsb">友だちのココロノイロは<br><b style="color:'+C[VS].h+'">●</b> '+C[VS].n+'。あなたは何色？</div>'); }
 var q=new URLSearchParams(location.search).get("c");
-if (q && C[q]) openResult(q,false);
+if (q && ORDER.indexOf(q)>=0) openResult(q,false);
 })();
 </script>
 </body>
