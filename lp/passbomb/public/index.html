@@ -672,8 +672,10 @@ function sparkGlow(x,p,r,t){ var rr=r*(0.16+0.03*Math.sin(t*5)+0.02*Math.sin(t*3
   var cv=$("heroCv"), x=cv.getContext("2d"), dpr=Math.min(2,window.devicePixelRatio||1), W=240, H=212, sp=new Sparks(), lt=0, t=0;
   cv.width=W*dpr; cv.height=H*dpr;
   function fr(now){
+    if(!visible||document.hidden||!$("top").classList.contains("on")){heroOn=false;return}
     var dt=Math.min(0.05,(now-(lt||now))/1000); lt=now; t+=dt;
     x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+    if(!RM&&t>=nextHop&&now-bounced>3100){bounced=now;nextHop=t+4.8;}
     var beat=RM?0:Math.sin(t*3.35),jump=RM?0:Math.max(0,1-(now-bounced)/680);
     var hop=Math.sin(jump*Math.PI),bob=-beat*4-23*hop;
     var turn=jump>0?Math.sin(jump*Math.PI*2)*.24:beat*.07;
@@ -691,13 +693,16 @@ function sparkGlow(x,p,r,t){ var rr=r*(0.16+0.03*Math.sin(t*5)+0.02*Math.sin(t*3
     x.restore();
     if(!RM && visible && $("top").classList.contains("on")) requestAnimationFrame(fr); else heroOn=false;
   }
-  var heroOn=false,bounced=-1000,nextSpark=0,visible=true;
-  cv.addEventListener("click",function(){if(!RM)bounced=performance.now();});
+  var heroOn=false,bounced=-5000,nextHop=.68,nextSpark=0,visible=true;
+  cv.addEventListener("click",function(){if(!RM){bounced=performance.now();nextHop=t+4.8;}});
   if(window.IntersectionObserver)new IntersectionObserver(function(entries){
     visible=entries[0].isIntersecting;
     if(visible && !heroOn && $("top").classList.contains("on")) window.__hero();
   }).observe(cv);
-  window.__hero=function(){ if(heroOn) return; heroOn=true; lt=0; t=0; nextSpark=0; sp.a=[]; requestAnimationFrame(fr); };
+  document.addEventListener("visibilitychange",function(){
+    if(visible&&!document.hidden&&$("top").classList.contains("on"))window.__hero();
+  });
+  window.__hero=function(){ if(heroOn) return; heroOn=true; lt=0; t=0; nextHop=.68; nextSpark=0; sp.a=[]; requestAnimationFrame(fr); };
 })();
 
 /* ===== 画面 ===== */
