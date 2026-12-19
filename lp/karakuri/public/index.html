@@ -840,23 +840,34 @@ function cardTitle(card){var o=card.m.length;return(card.f?card.f+"の":"")+"か
 
 /* ---- ホーム ---- */
 var DEMO=null, demoBeat=0, demoSeen=true;
+// 見本の再生は成功判定・履歴・音に触れず、触った位置から手動操作に切り替える。
 function windSample(){
-  clearTimeout(demoBeat);
-  if(!DEMO||DEMO.dead||RM||!demoSeen||document.hidden)return;
-  if(!DEMO.drag&&!DEMO.started){
-    var sun=DEMO.S[0],flower=DEMO.S[2];
-    if(!sun.done&&!sun.anim&&sun.t<.01){
-      sun.anim={key:"t",from:0,to:.21,p:0,d:.82,done:function(){
-        sun.anim={key:"t",from:sun.t,to:0,p:0,d:.95};
-      }};
-    }
-    if(!flower.done)flower.v+=.68;
-    DEMO.kick();
+  cancelAnimationFrame(demoBeat);
+  var d=DEMO,prev=-100;
+  function frame(now){
+    if(!d||d!==DEMO||d.dead||d.started||RM||!demoSeen||document.hidden)return;
+    demoBeat=requestAnimationFrame(frame);
+    if(now-prev<32)return;prev=now;
+    if(!d.cv.getClientRects().length)return;
+    var sec=((now-d.previewStart)/1000)%7.6;
+    function curve(t){t=clamp(t,0,1);return t*t*(3-2*t)}
+    var sun=d.S[0],lamb=d.S[1],flower=d.S[2],wheel=d.S[3];
+    sun.t=curve((sec-.28)/1.4)*(1-curve((sec-5.7)/1.1));
+    var t=Math.max(0,sec-1.93);
+    lamb.vis=t>0&&sec<5.84;
+    lamb.k=(1-Math.exp(-6*t)*Math.cos(10*t))*(1-curve((sec-5.25)/.59));
+    flower.a=.28*Math.sin(sec*3.3)*Math.sin(sec*Math.PI/7.6);
+    wheel.ang=TAU/3*(curve((sec-2.4)/.7)+curve((sec-3.48)/.7)+curve((sec-4.56)/.7));
+    d.linkLights=[];
+    if(sec>1.68&&sec<2)d.linkLights.push({from:[150,150],to:[150,322],start:now-(sec-1.68)*1000});
+    if(sec>2.16&&sec<2.48)d.linkLights.push({from:[150,322],to:[64,18],start:now-(sec-2.16)*1000});
+    d.draw();
   }
-  demoBeat=setTimeout(windSample,4500);
+  if(d&&!d.started)d.previewStart=performance.now();
+  demoBeat=requestAnimationFrame(frame);
 }
 if(window.IntersectionObserver)new IntersectionObserver(function(e){
-  demoSeen=e[0].isIntersecting;if(demoSeen)windSample()
+  demoSeen=e[0].isIntersecting;windSample()
 }).observe($("demoCv"));
 document.addEventListener("visibilitychange",windSample);
 $("demoCv").addEventListener("pointerdown",function(){if(DEMO)DEMO.started=true});
@@ -869,7 +880,7 @@ function goHome(){killBoard();history.replaceState(null,"",location.pathname);sh
     if(t==="found"&&i===0)$("pullHint").textContent="ひつじが飛び出すよ。右上の丸も回してみよう。";
     if(t==="all")$("pullHint").textContent="全部動いた！　もう一度さわってみよう。";
   });DEMO.resize();$("pullHint").textContent="太陽をつまんで、空へひっぱってみて。";
-  clearTimeout(demoBeat);demoBeat=setTimeout(windSample,360)}
+  windSample()}
 function renderVsBox(){var bx=$("vsBox");if(!VS){bx.hidden=true;return}var hero=document.querySelector("#s-home .hero");if(bx.previousElementSibling!==hero)hero.parentNode.insertBefore(bx,hero.nextSibling);var sc=scoreOf(VS);bx.hidden=false;
   bx.innerHTML='<b>'+(VS.f?esc(VS.f)+"さんから":"友だちから")+'<br>からくりカードが届いています</b><p>しかけは'+VS.m.length+'こ。友だちのからくり度は '+sc.pts+'。<br>ぜんぶ動かせる？ あなたのカードは何点？</p><button class="btn shu" id="vsOpen">カードを開ける</button>';
   $("vsOpen").addEventListener("click",function(){openPlay(VS,{fromVs:true})})}
