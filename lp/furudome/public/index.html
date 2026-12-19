@@ -701,7 +701,7 @@ function drawGlobe(x,g,cx,cy,Rp,ox,oy,sel){ var sc=g.sc;
 Globe.prototype.norm=function(e){ var r=this.cv.getBoundingClientRect(); return [(e.clientX-r.left-this.cx)/this.Rp-(RM?0:this.off[0]),(e.clientY-r.top-this.cy)/this.Rp-(RM?0:this.off[1])]; };
 Globe.prototype.hit=function(q){ var sc=this.sc, arr=sortedParts(sc).reverse(); for(var i=0;i<arr.length;i++){ var p=arr[i].p, pl=place(p), w=PARTS[p.id].w*pl.u, h=PARTS[p.id].h*pl.u; if(q[0]>pl.bx-w-.03&&q[0]<pl.bx+w+.03&&q[1]>pl.by-h-.03&&q[1]<pl.by+.04) return arr[i].i; } return -1; };
 Globe.prototype.bind=function(){ var self=this, cv=this.cv;
-  cv.addEventListener("pointerdown",function(e){ if(!self.sc) return; cv.setPointerCapture&&cv.setPointerCapture(e.pointerId); var q=self.norm(e);self.shine=q[0];self.litAt=self.t;
+  cv.addEventListener("pointerdown",function(e){ if(!self.sc) return; cv.setPointerCapture&&cv.setPointerCapture(e.pointerId); var q=self.norm(e);self.shine=q[0];self.litAt=self.t;if(self===heroG){self.previewRan=true;self.kick.length=0}
     if(self.o.edit){ var h=self.hit(q); if(h>=0){ self.sel=h; var p=self.sc.parts[h]; self.drag={mode:"part",dx:p.x-q[0],dy:place(p).by-q[1],moved:false}; self.o.onSel&&self.o.onSel(h); return; } }
     if(Math.hypot(q[0],q[1])>1.35) return;
     self.drag={mode:"shake",travel:0,sx:e.clientX,sy:e.clientY,o0:[self.off[0],self.off[1]]}; e.preventDefault(); });
@@ -724,10 +724,12 @@ function enableSensor(){ var go=function(){ if(sensorOn){ toast("スマホをふ
 var lastT=0;
 function frame(ts){ var dt=Math.min(.04,(ts-lastT)/1000||.016); lastT=ts;
   GL.forEach(function(g){ if(!g.sc) return; var r=g.cv.getBoundingClientRect(); g.visible=g.cv.offsetParent!==null&&r.bottom>0&&r.top<innerHeight; if(!g.visible) return;
-    if(!RM&&g===heroG&&!g.drag&&g.t-g.litAt>10){
-      g.lift(.22,1.2);g.om=.44;g.litAt=g.t;
+    if(!RM&&g===heroG&&!g.drag&&!g.kick.length&&
+       !document.hidden&&!document.activeElement.matches("input,textarea,select")&&
+       g.t-g.litAt>(g.previewRan?10:.65)){
+      g.previewRan=true;g.shake();
     }
-    g.step(dt); g.render(); });
+    if(!RM||g!==heroG||g.drag||g.kick.length||g.previewRan)g.step(dt); g.render(); });
   requestAnimationFrame(frame); }
 
 /* ===== 届きもの ===== */
@@ -898,7 +900,7 @@ var Q=new URLSearchParams(location.search), VS=decode(Q.get("vs")), KV=decode(Q.
 if(VS) VS.n=cleanName(Q.get("n")); if(KV) KV.n=cleanName(Q.get("n"));
 $("heroCv").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!heroG.kick.length)heroG.shake()}};
 heroG.setScene(DEMO); tickCd();
-if(KV&&!VS){ showView(KV); } else { renderHome(); show("s-home"); if(!RM) setTimeout(function(){ heroG.shake(); },700); }
+if(KV&&!VS){ showView(KV); } else { renderHome(); show("s-home"); }
 window.__fd={GL:GL,encode:encode,decode:decode,PARTS:PARTS,edG:edG,dnG:dnG,cur:function(){ return cur; },makeImage:function(n){ return makeImage(curDone,n); },openGift:openGift};
 requestAnimationFrame(frame);
 })();
