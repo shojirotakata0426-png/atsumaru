@@ -1002,12 +1002,12 @@ var heroRaf=0;
 function heroStart(){ var cv=$("heroCv"), x=cv.getContext("2d"), dn=JDAY(), si=dn%6, P=null; for(var k=0;k<6&&!P;k++){ var s=hash32(Date.now()%100000+k), base=genLayout(si,s), D=autoDiffs(base,si,3,0,s+1); if(D.length===3) P={si:si,seed:s,base:base,diffs:D}; }
   if(!P) return; var objs=applyAll(P.base,P.diffs,P.si), regs=P.diffs.map(function(d){ return diffRegion(P.base,d,P.si); }), t0=performance.now();
   var bg=mkC(800,600),ov=mkC(800,600); drawStory(bg.getContext("2d"),P.si,objs,800);
-  var original=mkC(800,600),art=cv.parentNode,plain=false,prev=0;
+  var original=mkC(800,600),art=cv.parentNode,plain=false,prev=0,manual=false;
   drawStory(original.getContext("2d"),P.si,P.base,800);
   cancelAnimationFrame(heroRaf);art.setAttribute("aria-pressed","false");
   // もとの絵と間違いのある絵を同じ位置で交互に確認できる。
   function swap(){
-    plain=!plain;art.setAttribute("aria-pressed",String(plain));t0=performance.now();prev=0;
+    manual=true;plain=!plain;art.setAttribute("aria-pressed",String(plain));t0=performance.now();prev=0;
     cancelAnimationFrame(heroRaf);fr(t0);
   }
   art.onclick=swap;
@@ -1020,6 +1020,11 @@ function heroStart(){ var cv=$("heroCv"), x=cv.getContext("2d"), dn=JDAY(), si=d
     if(!RM&&(box.bottom<0||box.top>innerHeight||now-prev<32))return;
     prev=now;
     var cyc=RM?5:((now-t0)/1000)%7.8,marks=[];
+    if(!manual&&!RM&&cyc>=5.9){
+      x.drawImage(original,0,0);
+      if($("heroTag").textContent!=="もとの絵")$("heroTag").textContent="もとの絵";
+      return;
+    }
     x.drawImage(bg,0,0);
     regs.forEach(function(r,i){
       var st=1.25+i*1.55;
