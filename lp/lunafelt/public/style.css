@@ -69,8 +69,8 @@ body:is([data-page=game],[data-page=guide]) .dock{background:#06070b}
  .cta .resume{min-height:40px}
 }
 body[data-page=game]:has(#table[data-opening]) .status>b {visibility:hidden}
-.motion-toggle{color:#fff3da;font-size:12px;display:inline-flex;align-items:center;gap:5px;min-height:44px;margin-left:auto;padding-inline:10px;text-shadow:0 1px 3px #000}
-.motion-toggle svg{width:17px;height:17px}
+
+
 .dock.shuffling{position:fixed}
 .shuffling>:not(.deal-info){visibility:hidden;pointer-events:none}
 .deal-info{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;color:#f6dbaf;font-size:14px;letter-spacing:.04em}
@@ -339,3 +339,18 @@ body[data-eyes] .cpu-speech{--source:var(--actor);bottom:74.6%;--wide:min(94cqw,
  body[data-eyes] .cpu-speech{bottom:81%}
 }
 #sheet .cast-zoom{float:right;position:relative;transform:translate(-6px,-49px);margin-bottom:-44px;min-height:44px;padding:0 12px;background:#151618e6;color:#f4d497;border:1px solid #987648;border-radius:5px;font-size:13px}
+
+body:not([data-page=home]) #previewBack{display:none!important}
+body[data-page=home] #previewBack{position:absolute!important;left:calc(max(12px,env(safe-area-inset-left)) + 47px)!important;top:calc((var(--head) + var(--top) - 34px) / 2)!important;bottom:auto!important;right:auto!important;border:1px solid #d3b47b75!important;border-radius:3px!important;color:#f6deb5!important;background:#0d1816cd!important;padding:9px!important}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.stillFelt) .hero .brand img{animation:markReveal 1.05s cubic-bezier(.18,.76,.29,1) both}
+ body:not(.stillFelt) .hero .brand h1{animation:feltGold 9s ease-in-out infinite;background-image:linear-gradient(115deg,#d6a75d,#fff6cf 22%,#d29a56 33%,#fff2cc 41%,#fffbea 44%,#cc9953 51%,#fff6d3 74%,#c58c42);background-size:245% 100%}
+ body:not(.stillFelt) .hero .brand small:before,body:not(.stillFelt) .hero .brand small:after{animation:feltLine .84s .28s ease-out both}
+ body:not(.stillFelt) .hero .cta p{animation:feltRise .63s .1s ease-out both}
+ body:not(.stillFelt) .hero .cta .main{animation:feltRise .63s .18s ease-out both}
+ body[data-page=modes] .panel{animation:feltRise .35s ease-out both}
+}
+@keyframes feltRise{from{translate:0 10px;opacity:.22}}
+@keyframes markReveal{from{transform:perspective(200px) rotateY(78deg) translateY(-5px);opacity:.18}to{transform:perspective(200px) rotateY(0deg)}}
+@keyframes feltLine{from{scale:.05 1}}
+@keyframes feltGold{0%,100%{background-position:0 50%}38%,59%{background-position:100% 50%}}

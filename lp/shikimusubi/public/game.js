@@ -66,10 +66,95 @@ for(let i=0;i<20;i++){
  e.style.cssText='left:'+Math.random()*100+'%;animation-delay:-'+Math.random()*19+'s;animation-duration:'+(11+Math.random()*10)+'s;opacity:'+(0.35+Math.random()*.5);
  $('drift').append(e);
 }
-let sky=-1;
+const quietLake=matchMedia('(prefers-reduced-motion: reduce)');
+for(let j=0;j<28;j++){
+ const chip=document.createElement('b');
+ chip.style.cssText='left:'+(4+(j*43)%88)+'%;top:'+(j*17%99)+'%;width:'+(2+(j%6))+'%;--lag:-'+(j*.77)+'s;--time:'+(1.55+(j%8)*.24)+'s';
+ $('water').append(chip);
+}
+function wakeAt(x,y){
+ if(quietLake.matches||$('home').hidden)return;
+ const el=document.createElement('i');
+ el.className='ripple';el.ariaHidden='true';
+ el.style.left=x+'%';el.style.top=y+'%';
+ $('home').append(el);setTimeout(()=>el.remove(),1150);
+}
+$('home').addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||e.target.closest('button,nav,#menu'))return;
+ const b=$('home').getBoundingClientRect();
+ const x=(e.clientX-b.left)*100/b.width,y=(e.clientY-b.top)*100/b.height;
+ if(y>=50&&y<=76){wakeAt(x,y);note(Math.round(x*.06));}
+ else if(y<50&&!quietLake.matches){
+  seasonalBloom(x,y);note(sky+2);
+ }
+});
+// Tap the night sky for a seasonal response. Never cover the puzzle.
+function seasonalBloom(x,y){
+ if(quietLake.matches||$('home').hidden||$('home').querySelectorAll('.seasonalBloom').length>=3)return;
+ const el=document.createElement('span');el.className='seasonalBloom';el.ariaHidden='true';
+ el.style.left=x+'%';el.style.top=y+'%';
+ const summer=sky===1;
+ for(let j=0;j<(summer?24:10);j++){
+  const part=document.createElement('span');
+  const a=Math.PI*2*j/(summer?24:10);
+  const radius=(j%2===0?52:38)*(summer?1.23:1);
+  part.style.cssText='--dx:'+Math.round(Math.cos(a)*radius)+'px;--dy:'+Math.round(Math.sin(a)*radius)+'px;--tilt:'+Math.round(a*180/Math.PI+90)+'deg;--delay:'+(j%3)*21+'ms';
+  if(summer)part.className='ember';
+  else part.innerHTML=icons[sky];
+  el.append(part);
+ }
+ $('home').append(el);setTimeout(()=>el.remove(),1400);
+}
+let sky=-1,seasonChosen=false;
+let visibleTitle=true,showcaseTimer,beat=0,pressedTitle=false;
+function canShowcase(){
+ return visibleTitle&&!document.hidden&&!quietLake.matches&&!$('home').hidden&&!$('panel').open&&!pressedTitle;
+}
+function cueTitle(wait=950){
+ clearTimeout(showcaseTimer);
+ if(!canShowcase())return;
+ showcaseTimer=setTimeout(()=>{
+  if(!canShowcase())return;
+  if(beat===0){
+   seasonalBloom([22,74,24,74][sky],[31,33,23,32][sky]);
+   wakeAt([32,58,43,64][sky],66);
+  }else if(beat===1){
+   wakeAt([74,29,67,33][sky],56);
+  }else if(!seasonChosen){
+   scene((sky+1)%4);
+  }else{
+   seasonalBloom(24,32);
+  }
+  beat=(beat+1)%3;
+  cueTitle([1720,2200,2100][beat]);
+ },wait);
+}
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+ visibleTitle=entries[0].intersectionRatio>=.35;cueTitle();
+},{threshold:[0,.35]}).observe($('home'));
+document.addEventListener('visibilitychange',()=>{pressedTitle=false;cueTitle()});
+quietLake.addEventListener?.('change',()=>cueTitle());
+document.addEventListener('pointerdown',()=>{pressedTitle=true;clearTimeout(showcaseTimer)},true);
+for(const event of ['pointerup','pointercancel','keydown'])document.addEventListener(event,()=>{
+ pressedTitle=false;cueTitle(4700);
+},true);
+$('panel').addEventListener('close',()=>cueTitle(2200));
 function scene(s){
  if(sky===s)return;
+ if(sky!==-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  wakeAt([33,54,70,41][s],63);
+  const spray=document.createElement('div');
+  spray.className='spray';spray.ariaHidden='true';
+  for(let i=0;i<8;i++){
+   const petal=document.createElement('i');
+   petal.style.cssText='left:'+(5+i*12)+'%;top:'+(9+(i*13)%23)+'%;animation-delay:'+i*16+'ms';
+   petal.innerHTML=icons[s];
+   spray.append(petal);
+  }
+  $('drift').append(spray);setTimeout(()=>spray.remove(),820);
+ }
  sky=s;$('app').dataset.sky=s;
+ if(s===1&&!$('home').hidden)seasonalBloom(78,29);
  [...$('views').children].forEach((el,i)=>el.classList.toggle('show',i===s));
  [...$('preview').children].forEach((el,i)=>{
   el.classList.toggle('active',i===s);el.setAttribute('aria-pressed',String(i===s));
@@ -78,15 +163,16 @@ function scene(s){
 }
 [...seasons].forEach((s,i)=>{
  const el=document.createElement('button');el.textContent=s;
- el.setAttribute('aria-label',s+'の景色');el.onclick=()=>{scene(i);note(i)};$('preview').append(el);
+ el.setAttribute('aria-label',s+'の景色');el.onclick=()=>{seasonChosen=true;scene(i);note(i)};$('preview').append(el);
 });
 let touchX;
 $('home').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
 $('home').addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-touchX;
- if(Math.abs(dx)>55)scene((sky+4-Math.sign(dx))%4);
+ if(Math.abs(dx)>55){seasonChosen=true;scene((sky+4-Math.sign(dx))%4)}
 },{passive:true});
 function screen(mode){
+ clearTimeout(showcaseTimer);
  $('app').dataset.mode=mode;
  $('app').classList.remove('day');
  if(window.scrollY>0)window.scrollTo(0,0);
@@ -109,6 +195,7 @@ function home(){
  resume=saves[stage];
  $('start').textContent=done.size===levels.length&&!resume?'もう一度遊ぶ':resume?.path?.length>1||stage||done.size?'続きから　'+(stage+1):'はじめる';
  scene(chapterOf(stage));
+ beat=0;seasonChosen=false;cueTitle();
 }
 $('back').onclick=()=>{if(!$('home').hidden)location.href=hub;else home()};
 $('start').onclick=()=>begin(done.size===levels.length&&!resume?0:stage);
@@ -268,7 +355,7 @@ function silk(){
   const line=$('channels').children[k];
   line.setAttribute('class',enabled?(i===tip?'open':'open reverse'):path.includes(i)||path.includes(j)?'closed':'');
  });
- $('thread').innerHTML=path.length===1?'':'<g class="aura" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#f49d4d" stroke-width="5"/><path d="'+d+'" stroke="#fff3b9" stroke-width="2.3"/></g>';
+ $('thread').innerHTML=path.length===1?'':'<g class="aura" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#f49d4d" stroke-width="5"/><path d="'+d+'" stroke="#ffe6a2" stroke-width="2.4"/><path class="silkLight" d="'+d+'" stroke="#fffef3" stroke-width="2" pathLength="100"/></g>';
  return available;
 }
 function draw(){
@@ -330,7 +417,7 @@ function step(j){
  if(won){
   done.add(stage);save();drag=null;
   [0,2,3,5,7].forEach((v,i)=>note(v,.18+i*.11));
-  finishTimer=setTimeout(result,950);
+  finishTimer=setTimeout(result,matchMedia('(prefers-reduced-motion: reduce)').matches?0:950);
   if(stage<standardCount){
    const slot=document.createElement('div');
    $('asobiResult').replaceChildren(slot);

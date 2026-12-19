@@ -167,10 +167,10 @@ a{color:inherit}
 .env.opening .seal{transform:scale(1.7) rotate(20deg);opacity:0}
 .env.opening .flap{transform:rotateX(180deg);z-index:1}
 .env.opening .letter{transform:translateY(-56%)}
-.env:not(.opening){animation:bob 2.4s ease-in-out infinite}
+#s-open .env:not(.opening){animation:bob 2.7s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1deg)}}
-.tap{text-align:center;font-family:var(--dot);font-size:15px;letter-spacing:.12em;margin-top:24px;animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
+.tap{text-align:center;font-family:var(--dot);font-size:15px;letter-spacing:.12em;margin-top:24px;}
+
 
 /* カード表示 */
 .cardbox{display:flex;justify-content:center;margin-top:16px}
@@ -224,6 +224,59 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+/* 年賀状の印刷机 */
+:root{--shu:#be3623;--paper:#f6ecd6;--mute:#685f56}
+body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparent 1.1px);background-size:140px 140px,14px 14px}
+.hero{padding-top:17px}
+.hero h1{font-weight:700;font-size:clamp(31px,10vw,43px);margin-top:11px}
+.hero h1 small{font-weight:500;font-size:14px}
+.hero .yr{box-shadow:inset 3px 0 var(--beni),inset -3px 0 var(--beni)}
+.stage{display:block;width:min(244px,66vw);margin:15px auto 0;border:1px solid #977951;box-shadow:0 2px #f0ddbd,0 4px #b69663,2px 9px 12px #40230636,2px 19px 34px #622c1421}
+.stage:active{transform:rotate(-1deg) translateY(2px)}
+#s-top .lead{margin:7px 0 13px;font-size:14px;line-height:1.7;text-wrap:balance}
+#s-top .next-sample{font-size:12px;color:var(--mute);text-align:center;margin:17px 0 0;font-weight:700}
+.stage .sprig{width:52px;position:absolute;pointer-events:none;left:-43px;bottom:7%;filter:drop-shadow(0 2px 0 #ffd991)}
+.stage:after,.btn.red,.panel{background-image:var(--stock,none)}
+.cardbox canvas,.pvwrap canvas{box-shadow:1px 2px #ecd6ae,1px 4px #917552,4px 10px 24px #63331333;border:1px solid #a27e52}
+#s-open .env,.env-preview .env{box-shadow:1px 2px #871728,3px 11px 18px #56290f36}
+.env{transition:transform .55s cubic-bezier(.35,.9,.35,1)}
+.env-front,.flap{background-image:var(--stock,none),linear-gradient(65deg,#78132e22,transparent 62%,#ffb8873b);background-size:140px 140px,cover}
+.env-front:before{content:"";position:absolute;inset:8px;border:1px solid #ffe4ac87}
+.env-front:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 38%,#7813254d 38.2%,#f3877a59 38.5%,transparent 38.7%),linear-gradient(-45deg,transparent 38%,#78132555 38.1%,#f3877a63 38.5%,transparent 38.7%)}
+.env .seal{background-color:#f1d286;background-image:var(--stock,none);outline:1px solid #bb9130;outline-offset:-10px}
+.env .letter{transition:transform .53s cubic-bezier(.25,.9,.34,1) .21s;background-image:var(--stock,none);box-shadow:0 2px 8px #45140654;overflow:hidden}
+.env .letter canvas{width:100%;height:100%;display:block}
+.env .flap{transition:transform .36s ease,z-index 0s .18s}
+.env-band{bottom:43px}
+.env.opening{transform:translateY(113px)}
+.env.opening .letter{transform:translateY(-75%)}
+.env.opening+.tap{opacity:0}
+.preview-link{display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;color:#971e2e;font-weight:700;margin:12px auto;min-height:44px;padding:0 12px;border:1px solid #ab5e48;background-color:#fff9ec}
+.preview-link:before{content:"";width:18px;height:13px;background:#b92432;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env-preview{position:fixed;inset:0;width:min(330px,94vw);max-height:92vh;overflow:auto;margin:auto;color:var(--sumi);border:2px solid var(--sumi);background-color:var(--paper2);background-image:var(--stock,none);text-align:center;padding:20px 8px;z-index:100}
+.env-preview::backdrop{background:#261d17a8}
+.env-preview .env{margin:16px auto 22px;cursor:default}
+.env-preview .btn{margin:auto;min-width:160px}
+.env-preview:not([open]){display:none}
+@media(max-width:355px){.stage .sprig{left:-32px;width:41px}}
+
+#s-open .tap{animation:invite 2.2s ease-in-out infinite}
+@keyframes invite{50%{opacity:.6}}
+#nextSample{padding:0;isolation:isolate}
+#nextSample::before{content:"";position:absolute;inset:1px;background:#f7ead2 var(--stock,none);border:1px solid #bc9c66;z-index:-1;transform:rotate(5deg);box-shadow:1px 5px 8px #43210e1c}
+#nextSample .sprig{animation:bloom 4s ease-in-out infinite;transform-origin:0 100%}
+@keyframes bloom{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-8deg)}78%{transform:rotate(3deg)}}
+@media(max-height:750px){#nextSample{width:min(58vw,28vh)}.hero{padding-top:9px}.lead{line-height:1.58}}
+@media(prefers-reduced-motion:reduce){#s-open .tap,#nextSample .sprig,#s-open .env:not(.opening){animation:none}}
+
+/* 見本だけの封筒。実際の手紙の開封状態は変えない。 */
+.samplePocket{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.samplePocket i{position:absolute;display:block;inset:0;transform:translateY(101%);background:#c8243b var(--stock,none);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%)}
+.samplePocket i:before{content:"";position:absolute;inset:9px;border:1px solid #ffdd98bb;background:linear-gradient(40deg,transparent 49.5%,#8d192f 50%,transparent 50.4%),linear-gradient(-40deg,transparent 49.5%,#97152b 50%,transparent 50.4%)}
+.samplePocket i:after{content:"";position:absolute;left:0;right:0;bottom:22%;height:11px;background:linear-gradient(#d7b359 0 22%,#ae293a 22% 40%,#ffeccc 40% 60%,#ae293a 60% 78%,#d7b359 78%)}
+.samplePocket.running i{animation:unwrapSample 1.12s cubic-bezier(.38,.03,.16,1) both}
+@keyframes unwrapSample{0%,12%{transform:translateY(0)}100%{transform:translateY(101%)}}
+@media(prefers-reduced-motion:reduce){.samplePocket{display:none}}
 </style>
 </head>
 <body>
@@ -241,8 +294,18 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
     <span class="yr">2027 ・ 未年</span>
     <h1>ドット年賀状<small>24×24のマスで描く、はがき一枚</small></h1>
   </div>
-  <div class="stage"><canvas id="hero" width="528" height="782"></canvas><b>未</b></div>
-  <p class="lead">指でドットを打って、<b>2027年の年賀状</b>を作ろう。<br>できたら<b>リンクで届けられます</b>。<br>受けとった人は封筒をひらいて、返事も書けます。</p>
+  <button type="button" class="stage" id="nextSample" aria-label="次の見本にかえる">
+    <canvas id="hero" width="528" height="782"></canvas><span class="samplePocket" id="samplePocket" aria-hidden="true"><i></i></span><b>未</b>
+    <svg class="sprig" viewBox="0 0 30 28" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#653626" d="M0 24h5v-3h4v-4h4v-4h4V9h3v4h-2v3h-3v3h5v2H11v3H7v3H0zM7 20v-8H5v-2h4v10z"/>
+      <path fill="#c8243b" d="M15 3h3V0h5v3h3v5h-3v3h-5V8h-3zM18 18h3v-3h4v3h3v4h-3v3h-4v-3h-3z"/>
+      <path fill="#f47976" d="M1 7h3V4h4v3h3v4H8v3H4v-3H1z"/>
+      <path fill="#fed984" d="M19 4h3v3h-3zM5 8h2v2H5zM22 19h2v2h-2z"/>
+      <path fill="#387254" d="M6 23h6v2H6zM4 21H1v-5h3zM13 11h-2V6h2z"/>
+    </svg>
+  </button>
+  <p class="next-sample">タップで次の見本へ</p>
+  <p class="lead">指で描いた年賀状を<b>リンクでお届け。</b><br>封筒をひらくと、返事も書けるよ。</p>
   <div id="gotSlot"></div>
   <div class="stack">
     <button class="btn red big" id="startNew">年賀状をつくる</button>
@@ -309,6 +372,7 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
 
   <div id="p-design" class="pane" hidden>
     <div class="pvwrap"><canvas id="pvD"></canvas></div>
+    <button class="preview-link" type="button" aria-haspopup="dialog">封筒の表だけを見る</button>
     <label class="fl">はがきのデザイン <small>8種</small></label>
     <div class="themes" id="themes"></div>
   </div>
@@ -324,7 +388,7 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
   <p class="openmsg" id="openMsg"></p>
   <button class="env" id="env" type="button" aria-label="封筒をひらく">
     <span class="env-back"></span>
-    <span class="letter">2027</span>
+    <span class="letter"><canvas id="peekCard" width="416" height="616"></canvas></span>
     <span class="env-front"></span>
     <span class="env-band"></span>
     <span class="env-to" id="envTo">あなたへ</span>
@@ -355,6 +419,7 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
   <h2 class="ttl">年賀状ができました<small id="sentSub">リンクを送ると、相手の画面で封筒がひらきます</small></h2>
   <div class="cardbox"><canvas id="sentCv"></canvas></div>
   <p class="meta" id="sentMeta"></p>
+  <button class="preview-link" type="button" aria-haspopup="dialog">封筒の表だけを見る</button>
   <div class="panel">
     <h3>友だちに届ける</h3>
     <p class="note">絵も文字も、このリンクの中にまるごと入っています（サーバーには保存しません）。<span id="urlLen"></span></p>
@@ -391,6 +456,11 @@ footer nav a.go{background:var(--kin2);color:var(--sumi);border-color:var(--kin2
 </section>
 
 </main>
+<dialog class="env-preview" id="envPreview" aria-labelledby="previewHeading">
+  <h3 id="previewHeading">相手に届く封筒</h3>
+  <div id="previewFace"></div>
+  <button class="btn dark" id="previewClose" type="button">もどる</button>
+</dialog>
 
 <footer>
   <nav>
@@ -539,6 +609,22 @@ function rng(seed){ var s=seed>>>0||1; return function(){ s=(Math.imul(s,1664525
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
 function tplPx(t){ var M={".":0,k:1,g:2,s:3,w:4,r:5,o:6,p:7,y:8,n:9,c:10,h:11,m:12,l:13,b:14,a:15,f:16}, px=new Uint8Array(GN); t.rows.forEach(function(r,y){ for(var x=0;x<GW;x++) px[y*GW+x]=M[r[x]]||0; }); return px; }
 var TPX=TPL.map(tplPx);
+// 繊維とインクの細かな抜け。はがきが動いても模様は固定する。
+var stock=document.createElement("canvas");
+(function(){
+  stock.width=stock.height=160;
+  var c=stock.getContext("2d"),r=rng(2027);
+  for(var i=0;i<4700;i++){
+    c.fillStyle=i%2?"#733c1613":"#fffbe729";
+    c.fillRect(r()*160,r()*160,.5+r(),.55+r());
+  }
+  for(i=0;i<300;i++){
+    var x=r()*160,y=r()*160;
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+2,y+1,x+r()*8,y+r()*4-2);
+    c.lineWidth=.5;c.strokeStyle=i%2?"#a761391b":"#fffde83b";c.stroke();
+  }
+  document.documentElement.style.setProperty("--stock","url("+stock.toDataURL()+")");
+})();
 
 /* ---------- はがきのデザイン ---------- */
 function pxMotif(x,u,rows,map,ox,oy,ps){ rows.forEach(function(r,j){ for(var i=0;i<r.length;i++){ var c=map[r[i]]; if(c){ x.fillStyle=c; x.fillRect(ox+i*ps*u,oy+j*ps*u,ps*u+.6,ps*u+.6); } } }); }
@@ -668,6 +754,11 @@ function drawCard(x,W,d,o){
   x.textAlign="right";
   if(d.to){ x.fillStyle=th.t; var tt=d.to+" さんへ", tsz=fitW(x,tt,44*u,function(s){return "700 "+s+"px "+M_F;},3.8*u); x.font="700 "+tsz+"px "+M_F; x.fillText(tt,92*u,118.5*u); }
   if(d.from){ x.fillStyle=th.t; var ft=d.from+" より", fsz=fitW(x,ft,46*u,function(s){return s+"px "+T_F;},5.8*u); x.font=fsz+"px "+T_F; x.fillText(ft,92*u,130.5*u); }
+  x.globalAlpha=1;
+  x.fillStyle=x.createPattern(stock,"repeat");x.fillRect(0,0,W,H);
+  var light=x.createLinearGradient(0,0,W,H);
+  light.addColorStop(0,"#fffde321");light.addColorStop(.52,"#ffefce00");light.addColorStop(1,"#984d0c12");
+  x.fillStyle=light;x.fillRect(0,0,W,H);
   x.restore();
 }
 function setupCv(cv,cssW){ var dpr=Math.min(3,window.devicePixelRatio||1), W=Math.round(cssW*dpr); cv.width=W; cv.height=Math.round(W*CH); cv.style.width=cssW+"px"; cv.style.height=Math.round(cssW*CH)+"px"; return W; }
@@ -743,7 +834,7 @@ function copy(text,msg){
 function fallback(text,ok){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
 
 /* ---------- トップのアニメ ---------- */
-var heroT=0, heroRaf=0, heroIdx=0, heroStartT=0;
+var heroRaf=0, heroIdx=0, heroStartT=0, heroTimer=0, heroInView=true;
 var HERO_SAMPLES=[{t:0,g:1,th:0,m:"今年もいっぱい遊ぼう"},{t:4,g:0,th:3,m:"",v:1},{t:9,g:3,th:6,m:"めえ"},{t:5,g:14,th:5,m:"",v:1},{t:2,g:16,th:7,m:"いい一年に！"},{t:7,g:10,th:2,m:"",v:1},{t:3,g:11,th:4,m:"福がきますように"}];
 function heroCard(k){ var h=HERO_SAMPLES[k%HERO_SAMPLES.length]; return {px:TPX[h.t],theme:h.th,greet:h.g,vert:h.v||0,from:"",to:"",msg:h.m,day:0}; }
 function revealOrder(px,seed){ var R=rng(seed), idx=[], key={}; for(var i=0;i<GN;i++) if(px[i]){ idx.push(i); var xx=i%GW-11.5, yy=Math.floor(i/GW)-11.5; key[i]=Math.sqrt(xx*xx+yy*yy)+R()*5; } idx.sort(function(a,b){ return key[a]-key[b]; }); var pos={}; idx.forEach(function(v,k){ pos[v]=k; }); return {n:idx.length,pos:pos}; }
@@ -751,15 +842,36 @@ function easeBack(t){ var c=1.9; t=t-1; return 1+(c+1)*t*t*t+c*t*t; }
 function heroFrame(){
   var cv=$("hero"), x=cv.getContext("2d"), d=heroCard(heroIdx), W=cv.width, now=performance.now(), el=now-heroStartT;
   needFonts(d);
-  if(RM){ drawCard(x,W,d); return; }
+  if(RM){ drawCard(x,W,d);heroRaf=0;return; }
   if(!heroFrame.ord||heroFrame.k!==heroIdx){ heroFrame.ord=revealOrder(d.px,heroIdx+3); heroFrame.k=heroIdx; }
-  var ord=heroFrame.ord, dur=1500;
-  drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/220; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/500))});
-  if(el>4600){ heroIdx++; heroStartT=now; }
+  var ord=heroFrame.ord, dur=1180;
+  drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/220; return t<=0?0:t>=1?1:easeBack(t); },ta:.4+.6*Math.max(0,Math.min(1,(el-450)/650))});
+  if(el>dur+240){
+    drawCard(x,W,d);heroRaf=0;
+    if(heroInView)heroTimer=setTimeout(function(){if(!document.hidden&&curScr==="s-top"&&heroInView){heroIdx++;heroStart()}},3800);
+    return;
+  }
   heroRaf=requestAnimationFrame(heroFrame);
 }
-function heroStart(){ heroStop(); heroStartT=performance.now(); heroRaf=requestAnimationFrame(heroFrame); }
-function heroStop(){ if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+$("nextSample").addEventListener("click",function(){ heroIdx++;heroStart(); });
+function heroStart(){
+  heroStop();heroStartT=performance.now()-140;
+  if(!RM&&heroInView&&!document.hidden){
+    var pocket=$("samplePocket");
+    pocket.classList.remove("running");void pocket.offsetWidth;pocket.classList.add("running");
+  }
+  if(!RM&&$("hero").animate)$("hero").animate([{transform:"translate(4%, -2%) rotate(2deg)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.12,.81,.24,1.1)"});
+  heroFrame();
+}
+function heroStop(){ $("samplePocket").classList.remove("running");clearTimeout(heroTimer); if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+function wakeCard(){
+  if(curScr!=="s-top"||!heroInView||document.hidden){heroStop();return}
+  if(!heroRaf)heroStart()
+}
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+  var v=entries[0].isIntersecting;if(heroInView===v)return;heroInView=v;wakeCard();
+}).observe($("hero"));
+document.addEventListener("visibilitychange",wakeCard);
 (function(){ var g=$("gal"); TPX.slice(0,14).forEach(function(px,k){ if(k>=14) return; var c=document.createElement("canvas"); drawPix(c,px,48); c.title=TPL[k].name; g.appendChild(c); }); })();
 
 /* ---------- キャンバス（ドット絵） ---------- */
@@ -982,26 +1094,54 @@ function renderCmp(a,b){
 /* ---------- 届いた年賀状 ---------- */
 var animRaf=0;
 function animateCard(cv,W,d,opt){
-  opt=opt||{}; if(animRaf) cancelAnimationFrame(animRaf);
+  opt=opt||{}; if(animRaf){ cancelAnimationFrame(animRaf);animRaf=0; }
   var x=cv.getContext("2d");
-  if(RM){ drawCard(x,W,d); return; }
-  var ord=revealOrder(d.px,hash(d.from+d.msg)), dur=opt.fast?700:Math.min(2400,600+ord.n*5), t0=performance.now(), lastN=-1;
+  if(RM){ drawCard(x,W,d);return; }
+  var ord=revealOrder(d.px,hash(d.from+d.msg)), dur=opt.fast?360:530, t0=performance.now(), lastN=-1;
   (function fr(){ var el=performance.now()-t0;
-    drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/200; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/500))});
+    drawCard(x,W,d,{ps:function(i){ var t=(el-ord.pos[i]/ord.n*dur)/200; return t<=0?0:t>=1?1:easeBack(t); },ta:Math.max(0,Math.min(1,(el-dur)/220))});
     if(!opt.fast){ var shown=Math.floor(Math.min(1,el/dur)*ord.n); if(shown>lastN+6){ lastN=shown; tone(PENTA[(shown/6|0)%8],.05,"square",.012); } }
-    if(el<dur+700) animRaf=requestAnimationFrame(fr); else { animRaf=0; drawCard(x,W,d); if(opt.done) opt.done(); } })();
+    if(el<dur+230) animRaf=requestAnimationFrame(fr); else { animRaf=0; drawCard(x,W,d); if(opt.done) opt.done(); } })();
 }
+// プレビューでは本文や絵を描かず、表示中のあて名だけを写す。
+function address(face,d){
+  var et=d.to?d.to+" さんへ":"あなたへ",to=face.querySelector(".env-to");
+  to.textContent=et;to.style.fontSize=Math.min(22,Math.floor(120/(chars(et).length*1.1)))+"px";
+  face.querySelector(".env-from").textContent=d.from?d.from+" より":"";
+}
+var preview=$("envPreview"),previewOpener;
+document.querySelectorAll(".preview-link").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    previewOpener=btn;
+    var face=document.createElement("div");face.className="env";
+    $("env").querySelectorAll("span:not(.letter)").forEach(function(span){
+      var node=span.cloneNode(true);node.removeAttribute("id");face.appendChild(node);
+    });
+    address(face,curScr==="s-sent"?CUR:cardData());
+    $("previewFace").textContent="";$("previewFace").appendChild(face);
+    if(preview.showModal)preview.showModal();else preview.setAttribute("open","");
+    $("previewClose").focus();
+  });
+});
+$("previewClose").addEventListener("click",function(){
+  if(preview.close)preview.close();else preview.removeAttribute("open");
+  if(previewOpener)previewOpener.focus();
+});
 function openEnvelope(){
   var d=GOT; show("s-open");
   $("openMsg").innerHTML=(d.from?"<b>"+esc(d.from)+"</b> さんから<br>":"")+"年賀状が届いています";
-  var et=d.to?d.to+" さんへ":"あなたへ"; $("envTo").textContent=et; $("envTo").style.fontSize=Math.min(22,Math.floor(128/(chars(et).length*1.08)))+"px"; $("envFrom").textContent=d.from?d.from+" より":"";
+  address($("env"),d);
   var env=$("env"); env.classList.remove("opening"); env.disabled=false;
+  var cv=$("peekCard");cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
   document.title=(d.from?d.from+"さんから":"")+"年賀状が届きました ｜ ドット年賀状";
 }
 $("env").addEventListener("click",function(){
-  var env=this; if(env.classList.contains("opening")) return; env.classList.add("opening"); ac();
+  var env=this; if(env.classList.contains("opening")) return; if(!RM){
+    var cv=$("peekCard");drawCard(cv.getContext("2d"),cv.width,GOT);
+  }
+  env.classList.add("opening"); ac();
   tone(330,.12,"triangle",.04); tone(494,.14,"triangle",.035,.12);
-  setTimeout(function(){ openView(GOT,GOTCODE,false); chime(); },RM?50:1250);
+  setTimeout(function(){ if(curScr==="s-open"){openView(GOT,GOTCODE,false);chime();} },RM?0:770);
 });
 function openView(d,code,mine){
   show("s-view"); MINEVIEW=!!mine;
@@ -1080,6 +1220,7 @@ $("hsSheet").addEventListener("click",function(e){ if(e.target===this) this.hidd
 
 /* ---------- 再描画 ---------- */
 function redrawAll(){
+  if(curScr==="s-top"&&!heroRaf) drawCard($("hero").getContext("2d"),$("hero").width,heroCard(heroIdx));
   if(curScr==="s-edit") renderPv();
   if(!animRaf){ if(curScr==="s-view"&&(MINEVIEW?CUR:GOT)){ var v=$("viewCv"); drawCard(v.getContext("2d"),v.width,MINEVIEW?CUR:GOT); }
     if(curScr==="s-sent"&&CUR){ var s=$("sentCv"); drawCard(s.getContext("2d"),s.width,CUR); if(CUR.reply&&GOT&&$("cmpA")) renderCmp(GOT,CUR); } }

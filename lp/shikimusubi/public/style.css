@@ -19,9 +19,9 @@ main:after{content:"";pointer-events:none;z-index:-3;background:linear-gradient(
 main[data-mode=postcard]:after{background:none}
 
 #drift{z-index:-2;pointer-events:none}
-#drift i{position:absolute;top:0;width:7px;height:12px;border-radius:90% 8% 90% 20%;background:var(--season);animation:fall 14s linear infinite}
-#drift i:nth-child(odd){width:3px;height:3px;background:#fff7b7;box-shadow:0 0 7px 2px #ffbc46b0;border-radius:50%;animation-name:rise}
-[data-sky="3"] #drift i{border-radius:50%;height:4px;width:4px}
+#drift>i{position:absolute;top:0;width:7px;height:12px;border-radius:90% 8% 90% 20%;background:var(--season);animation:fall 14s linear infinite}
+#drift>i:nth-child(odd){width:3px;height:3px;background:#fff7b7;box-shadow:0 0 7px 2px #ffbc46b0;border-radius:50%;animation-name:rise}
+[data-sky="3"] #drift>i{border-radius:50%;height:4px;width:4px}
 @keyframes fall{0%{transform:translate(-14px,-25px) rotate(0)}45%{transform:translate(42px,45vh) rotate(240deg) rotateY(55deg)}100%{transform:translate(-19px,113vh) rotate(490deg)}}
 @keyframes rise{0%{transform:translate(0,85vh);opacity:0}45%{opacity:.95}100%{transform:translate(25px,5vh);opacity:0}}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -266,4 +266,55 @@ main[data-mode=play]:after{background:linear-gradient(#040a2470,transparent 17%,
  dialog:has(.guide) h2{font-size:21px;margin:3px 0 6px}
  #go{margin:2px 0 0;min-height:45px}
  #channels path:not(.closed,.open,#trailing){stroke:#c6d9ffba;stroke-width:1.25}
+}
+
+.silkLight{stroke-dasharray:8 102;stroke-dashoffset:-100;animation:silkRun .56s ease-out}
+@keyframes silkRun{from{stroke-dashoffset:8}}
+.spray i{position:absolute;width:15px;height:15px;animation:scatter .66s ease-out both}
+@keyframes scatter{from{opacity:0;transform:translate(-12px,-8px) rotate(-46deg)}25%{opacity:.98}to{opacity:0;transform:translate(24px,54px) rotate(82deg)}}
+#cells .special:not(.used,.hinted) .object,.guide li svg{filter:drop-shadow(0 2px 1px #0a1029) drop-shadow(0 0 3px #ffda9566)}
+#cells .special:not(.used) .wake{border-color:#ffdc97;box-shadow:0 1px 4px #ffa96155}
+#result:before{content:"";position:absolute;top:47%;left:36%;width:28%;height:14%;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffecc5ab 4px 5px,transparent 6px 9px),radial-gradient(ellipse,#ffe9a778,transparent 70%);mask-image:radial-gradient(ellipse,black 10%,transparent 70%);animation:reflection .77s ease-out}
+@keyframes reflection{from{opacity:0;transform:scaleX(.3)}65%{transform:scaleX(1.25)}}
+@media(max-height:650px){#result:before{display:none}}
+
+/* The thread runs along the same curve as the vertical title. */
+#previewBack{display:none!important}
+#knot{position:absolute;inset:0;height:100%;pointer-events:none}
+#knot path{stroke-dasharray:0 110;filter:drop-shadow(0 0 3px #ffd05a)}
+#water{position:absolute;inset:51% 0 23%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(transparent,#000 12% 76%,transparent)}
+#water b{position:absolute;height:1.5px;transform-origin:50% 50%;background:linear-gradient(90deg,transparent,#fff5bb,transparent);opacity:0}
+.ripple{position:absolute;pointer-events:none;width:37%;aspect-ratio:5;border:1px solid #ffe1a6;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 4px #ffce6b77;animation:spread 1.12s ease-out both}
+.ripple:before,.ripple:after{content:"";position:absolute;inset:11%;border:1px solid #ffdc8db5;border-radius:50%}
+.ripple:after{inset:26%}
+.float .wake{pointer-events:none}
+.float.tip .wake{border-color:var(--light)}
+@media(prefers-reduced-motion:no-preference){
+ #knot path{animation:traceThread 4.8s ease-in-out infinite}
+ #water b{animation:glint var(--time) ease-in-out var(--lag) infinite}
+ #home h1 small{animation:sealIn .36s cubic-bezier(.21,.77,.32,1.35) .86s both}
+ #result #seal{animation:sealIn .46s cubic-bezier(.21,.77,.32,1.35) .24s both}
+ #preview .active:before{animation:selectSeason .6s ease-out}
+ .float.tip .wake{animation:touchLake .45s ease-out}
+}
+@keyframes touchLake{0%{scale:.28}56%{scale:1.36}}
+@keyframes selectSeason{from{opacity:.1;transform:rotate(-45deg) scale(.5)}}
+@keyframes traceThread{
+ 0%,10%{stroke-dasharray:0 110;stroke-dashoffset:0}
+ 25%{stroke-dasharray:10 110}
+ 63%,100%{stroke-dashoffset:-100;stroke-dasharray:0 110}
+}
+@keyframes sealIn{from{scale:1.7;opacity:0;rotate:-13deg}}
+@keyframes glint{0%,100%{transform:scaleX(.16) translateX(-20%);opacity:.02}50%{transform:scaleX(1.14) translateX(10%);opacity:.83}}
+@keyframes spread{from{opacity:.88;transform:translate(-50%,-50%) scale(.1)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@media(orientation:landscape) and (max-height:540px){#water{right:50%}}
+
+.seasonalBloom,.seasonalBloom span{position:absolute;pointer-events:none}
+.seasonalBloom span{width:14px;height:14px;top:-7px;left:-7px;animation:nightBloom 1.19s var(--delay) cubic-bezier(.12,.64,.27,1) both}
+.seasonalBloom span.ember{width:2px;height:13px;top:-6px;left:-1px;background:linear-gradient(#ffe598,transparent);border-radius:50%;filter:drop-shadow(0 0 2px #ff982d)}
+@keyframes nightBloom{
+ 0%{transform:rotate(var(--tilt)) scale(.25);opacity:0}
+ 14%{opacity:.96}
+ 61%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt)) scale(1);opacity:.92}
+ 100%{transform:translate(var(--dx),calc(var(--dy) + 22px)) rotate(var(--tilt)) scale(.42);opacity:0}
 }
