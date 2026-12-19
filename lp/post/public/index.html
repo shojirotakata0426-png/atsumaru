@@ -318,7 +318,7 @@ body{background:var(--bg)}
 .village{display:block;position:relative;width:calc(100% + 36px);height:calc(clamp(255px,69vw,330px) + env(safe-area-inset-top));margin:calc(-66px - env(safe-area-inset-top)) -18px 0;border:0;background:none;padding:0;touch-action:manipulation;overflow:hidden}
 .town{position:absolute;inset:0;width:100%;height:100%}
 .village .pbox{display:block;position:absolute;bottom:3.5%;height:67%;width:auto;aspect-ratio:150/190;left:50%;transform:translateX(-50%);margin:0}
-.mailbox .lt{transform-origin:75px 60px;animation:ltIn 3.15s infinite both}
+.mailbox .lt{transform-origin:75px 60px;animation:ltIn 3.15s -.49s infinite both}
 @keyframes ltIn{
   0%{transform:translate(-126px,-15px) rotate(-21deg) scale(.82);opacity:0}
   13%{opacity:1}
@@ -327,8 +327,8 @@ body{background:var(--bg)}
   55%{transform:translate(0,-4px) rotate(0)}
   66%{transform:translateY(6px) scale(.96)}
   79%,100%{transform:translateY(53px) scale(.9);opacity:1}}
-.mailbox .case{transform-origin:75px 180px;animation:clunk 3.15s infinite}
-.mailbox .rays{transform-origin:119px 54px;opacity:0;animation:ping 3.15s infinite}
+.mailbox .case{transform-origin:75px 180px;animation:clunk 3.15s -.49s infinite}
+.mailbox .rays{transform-origin:119px 54px;opacity:0;animation:ping 3.15s -.49s infinite}
 @keyframes clunk{0%,74%,97%,100%{transform:none}79%{transform:scale(1.045,.94)}86%{transform:scale(.98,1.03)}}
 @keyframes ping{0%,74%,100%{opacity:0;transform:scale(.4)}81%{opacity:1;transform:scale(1)}96%{opacity:0;transform:scale(1.32)}}
 .cloud{animation:breeze 17s ease-in-out infinite alternate}
@@ -734,7 +734,7 @@ async function home(){show('vHome');const v=$('vHome');v.innerHTML='<div class="
   v.querySelector('.village').onclick=()=>{
     if(quietUI()){toast('右下の再生ボタンで手紙が動くよ');return}
     hap(12);
-    v.querySelectorAll('.mailbox *').forEach(el=>el.getAnimations?.().forEach(a=>{a.currentTime=500;a.playbackRate=1.5;a.play()}));
+    v.querySelectorAll('.mailbox *').forEach(el=>el.getAnimations?.().forEach(a=>{a.currentTime=0;a.play()}));
   };
   if(tryPost)v.querySelector('.muted.center').textContent='本名や学校名、連絡先は書かないでね。';
   $('hOpen').onclick=async()=>{const n=$('hName').value.trim();if(!n){toast('名前を入れてね');return}if(!$('hAgree').checked){toast('利用規約への同意が必要です');return}const b=$('hOpen');b.disabled=true;try{await ensureAuth();const{data,error}=await sb.rpc('hp_open',{p_name:n,p_bio:$('hBio').value.trim()||'なんでも気軽に送ってね'});if(error)throw error;MYBOX=null;confetti(60);inbox(true)}catch(e){toast(friendlyErr(e));b.disabled=false}}}
