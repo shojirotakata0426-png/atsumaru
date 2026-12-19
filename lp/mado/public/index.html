@@ -248,10 +248,38 @@ body{background:var(--bg)}
 .feat>div+div{border-left:1px solid var(--line2)}
 
 </style>
+<style>
+.hd .hd-help{width:auto;padding:0 14px;font-size:13px;min-height:40px;border-radius:22px}
+
+.hero .portal{touch-action:manipulation;cursor:pointer}
+.portal.sunset .aurora{opacity:.7}
+.portal.sunset .moonGlow{transform:translate(-40px,33px)}
+.portal.sunset .constellation{opacity:.16}
+.portal.sunset .lake{stroke:#fff9e0;transform:translateX(-24px)}
+@media(prefers-reduced-motion:no-preference){
+ .moonGlow,.aurora,.constellation,.lake{transition:transform 1.15s,opacity 1.05s,stroke .85s}
+ .swallows{animation:across 9s linear infinite}
+ .lake{animation:reflected 2.2s ease-in-out infinite alternate}
+ .meteor{animation:meteor 6s 1s infinite backwards}
+ .moonGlow circle+circle{transform-box:fill-box;transform-origin:center;animation:moonbeam 3.7s infinite ease-out}
+ .mist{animation:mist 6s alternate ease-in-out infinite}
+ .shutter{animation-duration:1.13s}
+ .opening .shutter{animation-duration:.78s}
+ .scroll .emb{animation:fromTime .84s .12s cubic-bezier(.22,.72,.3,1.25) backwards}
+ .scroll h2,.scroll p{animation:dawn .53s .5s backwards}
+ @keyframes fromTime{from{opacity:0;transform:rotate(24deg) scale(.45)}}
+ @keyframes across{0%{transform:translate(-72px,0)}52%{transform:translate(18px,-19px)}100%{transform:translate(109px,-24px)}}
+ @keyframes reflected{from{opacity:.57;stroke-dasharray:21 3}to{opacity:1;stroke-dasharray:44 3}}
+ @keyframes meteor{0%{opacity:0;transform:translate(33px,-14px)}8%{opacity:1}25%,100%{opacity:0;transform:translate(-115px,54px)}}
+ @keyframes moonbeam{from{opacity:.7;transform:scale(.78)}to{opacity:0;transform:scale(1.48)}}
+ @keyframes mist{from{transform:translateX(19px)}to{transform:translateX(-18px)}}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="background:var(--gold);color:#1b1430"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4a8 8 0 0 1 0 16a4 4 0 0 1 0-8a4 4 0 0 0 0-8z" fill="currentColor"/></svg></i>ウマレカワリ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
+  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="background:var(--gold);color:#1b1430"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4a8 8 0 0 1 0 16a4 4 0 0 1 0-8a4 4 0 0 0 0-8z" fill="currentColor"/></svg></i>ウマレカワリ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
   <section class="view" id="vHome"></section>
   <section class="view" id="vRun"></section>
   <section class="view" id="vRes"></section>
@@ -608,17 +636,20 @@ function emblem(era){const sym={'平安時代':'月','戦国時代':'刀','江�
 /* ---- ホーム ---- */
 function home(){show('vHome');const fn=qp('f'),fs=+qp('s');let from=null;if(fn&&fs){from={n:fn.slice(0,12),s:fs,a:qp('a')||'cat',j:(qp('j')||'').slice(0,20)};ls.set('mado_from',from)}
   const me=ls.get('mado_me',{});const mo=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(me.m==i+1?' selected':'')+'>'+(i+1)+'月</option>').join('');const da=Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'"'+(me.d==i+1?' selected':'')+'>'+(i+1)+'日</option>').join('');
-  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="portal" viewBox="0 0 326 218" fill="none" aria-hidden="true"> <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#103656"/><stop offset=".5" stop-color="#41899b"/><stop offset=".8" stop-color="#f5c792"/><stop offset="1" stop-color="#ed9560"/></linearGradient><clipPath id="arches"><path d="M87 204V91a76 76 0 1 1 152 0v113Z"/></clipPath></defs> <g stroke="#cfad70" stroke-width="1"><path d="M27 205h272M61 212h204M77 204V91a86 86 0 0 1 172 0v113M82 204V91a81 81 0 0 1 162 0v113M73 95h13m154 0h13M73 101h13m154 0h13"/> <path d="M13 132h36V85H20m260-46h24v36h17M40 24v24h30" stroke-dasharray="1 4"/> <path fill="#ffe2a1" d="M49 70l2 13 9 2-9 2-2 13-2-13-9-2 9-2zM280 123l2 12 8 2-8 2-2 12-2-12-8-2 8-2z"/> <circle cx="42" cy="143" r="2"/><circle cx="300" cy="86" r="2"/><circle cx="282" cy="49" r="3"/></g> <g clip-path="url(#arches)"> <path d="M79 0h166v206H79z" fill="url(#dusk)"/> <g class="hills"><circle cx="185" cy="67" r="24" fill="#fff1ba"/><circle cx="185" cy="67" r="32" stroke="#fff1ba" opacity=".35"/> <path d="M87 119h33l10-4h21M177 105h37l10-4h23M120 68h27l5-3h9" stroke="#fff9db" stroke-opacity=".7"/> <path d="M85 144l32-27 22 13 47-41 56 53v30H85Z" fill="#548391"/><path d="M161 111l25-22 22 21-15-6-6 2-4-4z" fill="#fff2d8"/> <path d="M85 151l20-5 40-12 41 10 57-24v42H85Z" fill="#295365"/> <path d="M84 153h159v51H84z" fill="#255775"/><path d="M110 161h98m-77 5h39m9 0h12m-60 7h58m-23 6h53m-79 7h30m4 4h18" stroke="#e9c388" stroke-width="1.6"/> <path d="M78 128q51 17 68 48t103-7v41H78" fill="#0c2d39"/><path d="M78 200l43-15 30 10 33-3 68-8v26H78Z" fill="#081923"/> <g fill="#092735"><path d="M100 96l-11 38h5l-9 15h31l-11-15h5zM220 125l-9 28h4l-6 19h26l-8-19h3zM231 110l-9 28h5l-8 18h26l-8-18h3z"/></g> <path d="M144 100q5-1 8 3 3-6 8-5m-27-8q3-1 6 2 2-4 6-4" stroke="#163447" stroke-width="1.6"/></g> <path class="shutter l" d="M84 0h80v207H84Z" fill="#18313b" stroke="#efcc82"/> <path class="shutter r" d="M163 0h80v207h-80Z" fill="#18313b" stroke="#efcc82"/> </g><path d="M87 204V91a76 76 0 1 1 152 0v113Z" stroke="#ffe5b1" stroke-width="2"/></svg>'+
-    '<div class="en">UMAREKAWARI</div><h1>ウマレカワリ</h1><p>あなたの魂は、むかし何をしていた？<br>前世と、生まれ変わったらなる動物を診断します。</p></div>'+
+  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="portal" viewBox="0 0 326 218" fill="none" role="button" tabindex="0" aria-label="窓の景色を切り替える" aria-pressed="false"> <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#103656"/><stop offset=".5" stop-color="#41899b"/><stop offset=".8" stop-color="#f5c792"/><stop offset="1" stop-color="#ed9560"/></linearGradient><clipPath id="arches"><path d="M87 204V91a76 76 0 1 1 152 0v113Z"/></clipPath></defs> <g stroke="#cfad70" stroke-width="1"><path d="M27 205h272M61 212h204M77 204V91a86 86 0 0 1 172 0v113M82 204V91a81 81 0 0 1 162 0v113M73 95h13m154 0h13M73 101h13m154 0h13"/> <path d="M13 132h36V85H20m260-46h24v36h17M40 24v24h30" stroke-dasharray="1 4"/> <path fill="#ffe2a1" d="M49 70l2 13 9 2-9 2-2 13-2-13-9-2 9-2zM280 123l2 12 8 2-8 2-2 12-2-12-8-2 8-2z"/> <circle cx="42" cy="143" r="2"/><circle cx="300" cy="86" r="2"/><circle cx="282" cy="49" r="3"/></g> <g clip-path="url(#arches)"> <path d="M79 0h166v206H79z" fill="url(#dusk)"/> <path class="aurora" d="M80 0h168v153H80Z" fill="#e88966" opacity="0"/><g fill="#fff5bd" class="constellation"><circle cx="127" cy="56" r="1.4"/><circle cx="136" cy="41" r=".8"/><circle cx="110" cy="72" r=".8"/><circle cx="151" cy="31" r="1.25"/><circle cx="102" cy="97" r="1.5"/><circle cx="205" cy="42" r="1.5"/><path class="meteor" d="M195 27l-18 9 24-10Z"/></g><g class="hills"><g class="moonGlow"><circle cx="185" cy="67" r="24" fill="#fff1ba"/><circle cx="185" cy="67" r="32" stroke="#fff1ba" opacity=".35"/> </g><path class="mist" d="M87 119h33l10-4h21M177 105h37l10-4h23M120 68h27l5-3h9" stroke="#fff9db" stroke-opacity=".7"/> <path d="M85 144l32-27 22 13 47-41 56 53v30H85Z" fill="#548391"/><path d="M161 111l25-22 22 21-15-6-6 2-4-4z" fill="#fff2d8"/> <path d="M85 151l20-5 40-12 41 10 57-24v42H85Z" fill="#295365"/> <path d="M84 153h159v51H84z" fill="#255775"/><path class="lake" d="M110 161h98m-77 5h39m9 0h12m-60 7h58m-23 6h53m-79 7h30m4 4h18" stroke="#e9c388" stroke-width="1.6"/> <path d="M78 128q51 17 68 48t103-7v41H78" fill="#0c2d39"/><path d="M78 200l43-15 30 10 33-3 68-8v26H78Z" fill="#081923"/> <g fill="#092735"><path d="M100 96l-11 38h5l-9 15h31l-11-15h5zM220 125l-9 28h4l-6 19h26l-8-19h3zM231 110l-9 28h5l-8 18h26l-8-18h3z"/></g> <path class="swallows" d="M144 100q5-1 8 3 3-6 8-5m-27-8q3-1 6 2 2-4 6-4" stroke="#163447" stroke-width="1.6"/></g> <path class="shutter l" d="M84 0h80v207H84Z" fill="#18313b" stroke="#efcc82"/> <path class="shutter r" d="M163 0h80v207h-80Z" fill="#18313b" stroke="#efcc82"/> </g><path d="M87 204V91a76 76 0 1 1 152 0v113Z" stroke="#ffe5b1" stroke-width="2"/></svg>'+
+    '<div class="en">UMAREKAWARI</div><h1>ウマレカワリ</h1><p>あなたの魂は、むかし何をしていた？<br>前世の仕事と、来世の動物を診断します。</p></div>'+
     (from?'<div class="from"><div class="an">'+ani(from.a)+'</div><div><b>'+esc(from.n)+' さんの前世は「'+esc(from.j||'？')+'」</b><span>あなたも診断すると、ふたりの前世の関係がわかるよ</span></div></div>':'')+
     '<label class="lbl">あなたの名前（ニックネーム）</label><input class="inp" id="mN" maxlength="12" placeholder="例：ゆう" value="'+esc(me.n||'')+'">'+
     '<label class="lbl">誕生日</label><div class="bd"><select class="inp" id="mM">'+mo+'</select><select class="inp" id="mD">'+da+'</select></div>'+
     '<div style="margin-top:16px"><button class="btn" id="mGo">前世をのぞく</button></div>'+
     '<div class="feat"><div><b>30</b>種の前世</div><div><b>16</b>種の来世</div><div><b>16</b>の前世の関係</div></div>'+
     atsumaruCard('mado_home','前世の仲間と、今世で遊ぼう')+footer()+'</div>';
+  const portal=$('vHome').querySelector('.portal');
+  portal.onclick=()=>{portal.setAttribute('aria-pressed',portal.classList.toggle('sunset'));hap(8)};
+  portal.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();portal.click()}};
   $('mGo').onclick=()=>{const n=$('mN').value.trim();if(!n){toast('名前を入れてね');return}const m=+$('mM').value,d=+$('mD').value;ls.set('mado_me',{n,m,d});hap(15);run(n,m,d)}}
 /* ---- 儀式 ---- */
-function run(n,m,d){if(quietUI()){history.replaceState(null,'','./');result(n,m,d,true);return}show('vRun');$('vRun').innerHTML='<div class="ritual"><div class="opening">'+document.querySelector('.portal').outerHTML.replaceAll('dusk','duskRun').replaceAll('arches','archesRun')+'</div><p id="rTxt">魂の記録をさかのぼっています…</p></div>';const T=['魂の記録をさかのぼっています…','時代がみえてきました…','前世のあなたは…'];let i=0;const iv=setInterval(()=>{i++;if(i<T.length)$('rTxt').textContent=T[i];else{clearInterval(iv);history.replaceState(null,'','./');result(n,m,d,true)}},560)}
+function run(n,m,d){if(quietUI()){history.replaceState(null,'','./');result(n,m,d,true);return}show('vRun');$('vRun').innerHTML='<div class="ritual"><div class="opening">'+document.querySelector('.portal').outerHTML.replace('role="button"','aria-hidden="true"').replace('tabindex="0"','').replaceAll('dusk','duskRun').replaceAll('arches','archesRun')+'</div><p id="rTxt">魂の記録をさかのぼっています…</p></div>';const T=['魂の記録をさかのぼっています…','時代がみえてきました…','前世のあなたは…'];let i=0;const iv=setInterval(()=>{i++;if(i<T.length)$('rTxt').textContent=T[i];else{clearInterval(iv);history.replaceState(null,'','./');result(n,m,d,true)}},560)}
 /* ---- 結果 ---- */
 function result(n,m,d,fresh){show('vRes');const S=soul(n,m,d);const j=S.job;const from=ls.get('mado_from',null);let relH='';
   if(from&&from.s!==S.seed){const r=relation(S.seed,from.s,n,from.n);relH='<div class="sec">'+esc(from.n)+' さんとの前世の関係</div><div class="card sec2 rel"><div class="two"><div><div class="an">'+ani(S.ani[0])+'</div><b>'+esc(n)+'</b></div><span style="font-size:22px;color:var(--gold)">∞</span><div><div class="an">'+ani(from.a)+'</div><b>'+esc(from.n)+'</b></div></div><small style="font-size:11px;color:var(--sub);letter-spacing:.2em">縁の深さ</small><div class="pct">'+r.pct+'<span>%</span></div><h4>'+esc(r.R[0])+'</h4><p>'+esc(r.R[1])+'</p></div>'}
@@ -643,7 +674,7 @@ async function img(n,S){try{await document.fonts.load('800 40px "Shippori Mincho
   g.textAlign='center';g.fillStyle='#b7aecb';g.font='700 34px "Zen Kaku Gothic New",sans-serif';g.fillText('生まれ変わったら…',540,935);
   try{const im=await svgImg(ani(S.ani[0]));g.drawImage(im,410,960,260,260)}catch(e){}
   g.fillStyle='#e9c46a';g.font='800 64px "Shippori Mincho B1",serif';g.fillText(S.ani[1],540,1270);g.fillStyle='rgba(255,255,255,.7)';g.font='500 24px ui-monospace,monospace';g.textAlign='right';g.fillText(hostLabel(),1040,1325);g.textAlign='left';g.fillStyle='#e9c46a';g.font='800 30px "Shippori Mincho B1",serif';g.fillText('ウマレカワリ',40,1325);return toBlob(c)}
-function route(){home();if(!qp('f'))setTimeout(()=>tutorial(SITE.tutorial),600)}
+function route(){home();}
 route();
 </script>
 </body>
