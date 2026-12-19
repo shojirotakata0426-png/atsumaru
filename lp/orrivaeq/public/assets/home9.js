@@ -58,7 +58,14 @@
     const text=$('vehicle').textContent
     type.textContent=text.slice(text.indexOf('　')+1)
     car.classList.toggle('q47',text.startsWith('Q47'))
-    seq.textContent=$('seq').textContent
+    const next=$('seq').textContent
+    if(seq.textContent!==next&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(const label of [hero,insignia,type]){
+        label.getAnimations().forEach(a=>a.cancel())
+        label.animate([{opacity:.15,translate:'-12px 0'},{opacity:1,translate:'0 0'}],{duration:330,easing:'cubic-bezier(.19,.77,.31,1)'})
+      }
+    }
+    seq.textContent=next
   }
   ;['vehicle','seq','carTitle'].forEach(id=>watch($(id),updateVehicle))
   const race = node('section','race9',home)
@@ -127,6 +134,14 @@
     const name=track.textContent.replace(/^コース\s*/,'')
     const outline=selected.querySelector('svg').cloneNode(true)
     outline.setAttribute('aria-hidden','true')
+    const line=outline.querySelector('polyline')
+    if(line){
+      const trace=line.cloneNode(false)
+      trace.removeAttribute('id')
+      trace.setAttribute('pathLength','100')
+      trace.setAttribute('class','leadCar9')
+      line.parentElement.append(trace)
+    }
     const arrow=node('span')
     arrow.innerHTML=svg('next')
     const label=node('span')
