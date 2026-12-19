@@ -269,6 +269,14 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
 @media(max-height:750px){#nextSample{width:min(58vw,28vh)}.hero{padding-top:9px}.lead{line-height:1.58}}
 @media(prefers-reduced-motion:reduce){#s-open .tap,#nextSample .sprig,#s-open .env:not(.opening){animation:none}}
 
+/* 見本だけの封筒。実際の手紙の開封状態は変えない。 */
+.samplePocket{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.samplePocket i{position:absolute;display:block;inset:0;transform:translateY(101%);background:#c8243b var(--stock,none);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%)}
+.samplePocket i:before{content:"";position:absolute;inset:9px;border:1px solid #ffdd98bb;background:linear-gradient(40deg,transparent 49.5%,#8d192f 50%,transparent 50.4%),linear-gradient(-40deg,transparent 49.5%,#97152b 50%,transparent 50.4%)}
+.samplePocket i:after{content:"";position:absolute;left:0;right:0;bottom:22%;height:11px;background:linear-gradient(#d7b359 0 22%,#ae293a 22% 40%,#ffeccc 40% 60%,#ae293a 60% 78%,#d7b359 78%)}
+.samplePocket.running i{animation:unwrapSample 1.12s cubic-bezier(.38,.03,.16,1) both}
+@keyframes unwrapSample{0%,12%{transform:translateY(0)}100%{transform:translateY(101%)}}
+@media(prefers-reduced-motion:reduce){.samplePocket{display:none}}
 </style>
 </head>
 <body>
@@ -287,7 +295,7 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
     <h1>ドット年賀状<small>24×24のマスで描く、はがき一枚</small></h1>
   </div>
   <button type="button" class="stage" id="nextSample" aria-label="次の見本にかえる">
-    <canvas id="hero" width="528" height="782"></canvas><b>未</b>
+    <canvas id="hero" width="528" height="782"></canvas><span class="samplePocket" id="samplePocket" aria-hidden="true"><i></i></span><b>未</b>
     <svg class="sprig" viewBox="0 0 30 28" shape-rendering="crispEdges" aria-hidden="true">
       <path fill="#653626" d="M0 24h5v-3h4v-4h4v-4h4V9h3v4h-2v3h-3v3h5v2H11v3H7v3H0zM7 20v-8H5v-2h4v10z"/>
       <path fill="#c8243b" d="M15 3h3V0h5v3h3v5h-3v3h-5V8h-3zM18 18h3v-3h4v3h3v4h-3v3h-4v-3h-3z"/>
@@ -848,10 +856,14 @@ function heroFrame(){
 $("nextSample").addEventListener("click",function(){ heroIdx++;heroStart(); });
 function heroStart(){
   heroStop();heroStartT=performance.now()-140;
+  if(!RM&&heroInView&&!document.hidden){
+    var pocket=$("samplePocket");
+    pocket.classList.remove("running");void pocket.offsetWidth;pocket.classList.add("running");
+  }
   if(!RM&&$("hero").animate)$("hero").animate([{transform:"translate(4%, -2%) rotate(2deg)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.12,.81,.24,1.1)"});
   heroFrame();
 }
-function heroStop(){ clearTimeout(heroTimer); if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
+function heroStop(){ $("samplePocket").classList.remove("running");clearTimeout(heroTimer); if(heroRaf) cancelAnimationFrame(heroRaf); heroRaf=0; }
 function wakeCard(){
   if(curScr!=="s-top"||!heroInView||document.hidden){heroStop();return}
   if(!heroRaf)heroStart()
