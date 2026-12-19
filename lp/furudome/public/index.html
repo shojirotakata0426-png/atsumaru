@@ -63,7 +63,7 @@ h1{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:28px;line-heig
 .slot.lock{background:#e3dccf;color:#a89c88}
 .slot.lock .lk{font-size:10px;margin-top:10px}
 .slot.avail{background:#fff5e3;box-shadow:inset 0 0 0 2px var(--cu)}
-.slot.avail svg{width:62%;animation:bob .62s ease-out 1}
+.slot.avail svg{width:62%;animation:bob 2.8s ease-in-out infinite}.slot.avail:nth-child(3n) svg{animation-delay:-1.6s}.slot.avail:nth-child(3n+1) svg{animation-delay:-.8s}
 .slot.today .d{color:#c9783a}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
 .vsbox{background:linear-gradient(160deg,#28505c,#173640);border-radius:22px;padding:14px;margin:14px 0;border:1px solid var(--line)}
@@ -199,8 +199,8 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
     <div class="cv-wrap" style="width:72%"><canvas id="vsCv"></canvas></div>
     <button class="big-btn" id="vsGo" style="margin-top:10px">わたしのドームを作る</button>
   </div>
-  <div class="cv-wrap" id="heroWrap" style="width:94%"><canvas id="heroCv"></canvas></div>
-  <div class="hint" id="heroHint">ドラッグでふると、屋根に雪がつもるよ</div>
+  <div class="cv-wrap" id="heroWrap" style="width:94%"><canvas id="heroCv" tabindex="0" role="button" aria-label="雪の町をふる"></canvas></div>
+  <div class="hint" id="heroHint">タップやドラッグでふると、屋根に雪がつもるよ</div>
   <h1>ガラスの中に、<br>小さな雪の町をつくる。</h1>
   <p class="lead">家や木や動物をならべて、空と雪をえらぼう。できたドームはリンクにして、友だちの手のひらへ。</p>
   <button class="big-btn" id="newBtn">ドームをつくる</button>
@@ -642,12 +642,12 @@ function windowLight(x,g){
   var sc=g.sc;
   if(RM||!g.cv||!SKY[sc.sky].glow)return;
   var age=g.t-g.litAt;
-  if(age>.8)return;
+  if(age>.8&&g!==heroG)return;
   x.save();x.globalCompositeOperation="lighter";
   sc.parts.forEach(function(p,i){
     var a=PARTS[p.id].g;if(!a)return;
     var t=Math.min(1,Math.max(0,(age-(i%4)*.08)/.56)),pl=place(p);
-    x.globalAlpha=Math.sin(t*Math.PI)*SKY[sc.sky].glow*.29;
+    x.globalAlpha=SKY[sc.sky].glow*(.29*Math.sin(t*Math.PI)+(g===heroG ? .095+.07*Math.sin(g.t*2.2+i*1.7) : 0));
     a.forEach(function(k){
       var cx=pl.bx+(p.f?-k[0]:k[0])*pl.u,cy=pl.by+k[1]*pl.u,r=k[2]*pl.u;
       var light=x.createRadialGradient(cx,cy,0,cx,cy,r);light.addColorStop(0,"#ffe4ac");light.addColorStop(1,"#ffac4600");
@@ -660,6 +660,21 @@ function drawGlobe(x,g,cx,cy,Rp,ox,oy,sel){ var sc=g.sc;
   var sh=x.createRadialGradient(cx,cy+1.2*Rp,0,cx,cy+1.2*Rp,Rp*1.1); sh.addColorStop(0,"rgba(0,0,0,.35)"); sh.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle=sh; x.save(); x.translate(cx,cy+1.22*Rp); x.scale(1,.16); x.beginPath(); x.arc(0,0,Rp*1.1,0,7); x.fill(); x.restore();
   x.save(); x.translate(cx+ox,cy+oy); x.save(); x.beginPath(); x.arc(0,0,Rp,0,7); x.clip(); x.drawImage(g.back,-Rp,-Rp,2*Rp,2*Rp); x.drawImage(g.fg,-Rp,-Rp,2*Rp,2*Rp);
   x.scale(Rp,Rp);windowLight(x,g); var S=SNOW[sc.snow];
+  // ガラスの奥をすべる流れ星。見本だけの夜空で、実際の作品には書き込まない。
+  if(g===heroG&&!RM){
+    var phase=(g.t+6.9)%9.4;
+    if(phase<1.5){
+      x.save();x.lineCap="round";x.lineWidth=.009;
+      for(var j=0;j<18;j++){
+        var dt=phase-j*.023;if(dt<0)break;
+        var xx=.32-dt*.67,yy=-.84+dt*.38;
+        x.globalAlpha=(1-j/18)*Math.sin(Math.PI*phase/1.5);
+        x.strokeStyle="#fff1c8";x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+.016,yy-.009);x.stroke();
+        if(!j)Ci(x,"#fff5cc",xx,yy,.019)
+      }
+      x.restore();
+    }
+  }
   /* つもった雪 */
   var h=new Float32Array(NC), A=g.acc; for(var i=0;i<NC;i++){ h[i]=(A[Math.max(0,i-2)]+2*A[Math.max(0,i-1)]+3*A[i]+2*A[Math.min(NC-1,i+1)]+A[Math.min(NC-1,i+2)])/9; }
   x.fillStyle=S.acc; var run=false, st=0;
@@ -689,11 +704,11 @@ Globe.prototype.bind=function(){ var self=this, cv=this.cv;
   cv.addEventListener("pointerdown",function(e){ if(!self.sc) return; cv.setPointerCapture&&cv.setPointerCapture(e.pointerId); var q=self.norm(e);self.shine=q[0];self.litAt=self.t;
     if(self.o.edit){ var h=self.hit(q); if(h>=0){ self.sel=h; var p=self.sc.parts[h]; self.drag={mode:"part",dx:p.x-q[0],dy:place(p).by-q[1],moved:false}; self.o.onSel&&self.o.onSel(h); return; } }
     if(Math.hypot(q[0],q[1])>1.35) return;
-    self.drag={mode:"shake",sx:e.clientX,sy:e.clientY,o0:[self.off[0],self.off[1]]}; e.preventDefault(); });
+    self.drag={mode:"shake",travel:0,sx:e.clientX,sy:e.clientY,o0:[self.off[0],self.off[1]]}; e.preventDefault(); });
   cv.addEventListener("pointermove",function(e){ var d=self.drag; if(!d) return; e.preventDefault();self.shine=Math.max(-1,Math.min(1,self.norm(e)[0]));
     if(d.mode==="part"){ var q=self.norm(e), p=self.sc.parts[self.sel]; if(!p) return; p.x=q[0]+d.dx; var by=q[1]+d.dy; p.d=(by-.33)/.33; clampPart(p); d.moved=true; self.fg=buildFg(self.sc,self.Rp*self.dpr); return; }
-    var k=1/self.Rp, nx=d.o0[0]+(e.clientX-d.sx)*k*.35, ny=d.o0[1]+(e.clientY-d.sy)*k*.35; self.off[0]=Math.max(-.16,Math.min(.16,nx)); self.off[1]=Math.max(-.12,Math.min(.12,ny)); });
-  var up=function(){ var d=self.drag; if(!d) return; self.drag=null; if(d.mode==="part"){ if(d.moved){ self.setScene(self.sc,true); self.o.onChange&&self.o.onChange(); } } else { self.ov=[self.lastV[0]*.6,self.lastV[1]*.6]; } };
+    d.travel=Math.max(d.travel,Math.hypot(e.clientX-d.sx,e.clientY-d.sy));var k=1/self.Rp, nx=d.o0[0]+(e.clientX-d.sx)*k*.35, ny=d.o0[1]+(e.clientY-d.sy)*k*.35; self.off[0]=Math.max(-.16,Math.min(.16,nx)); self.off[1]=Math.max(-.12,Math.min(.12,ny)); });
+  var up=function(e){ var d=self.drag; if(!d) return; self.drag=null; if(d.mode==="part"){ if(d.moved){ self.setScene(self.sc,true); self.o.onChange&&self.o.onChange(); } } else { self.ov=[self.lastV[0]*.6,self.lastV[1]*.6];if(d.travel<6&&e.type==="pointerup"&&self===heroG&&!self.kick.length)self.shake(); } };
   cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up); };
 
 /* センサー */
@@ -708,7 +723,11 @@ function enableSensor(){ var go=function(){ if(sensorOn){ toast("スマホをふ
 /* ループ */
 var lastT=0;
 function frame(ts){ var dt=Math.min(.04,(ts-lastT)/1000||.016); lastT=ts;
-  GL.forEach(function(g){ if(!g.sc) return; var r=g.cv.getBoundingClientRect(); g.visible=g.cv.offsetParent!==null&&r.bottom>0&&r.top<innerHeight; if(!g.visible) return; g.step(dt); g.render(); });
+  GL.forEach(function(g){ if(!g.sc) return; var r=g.cv.getBoundingClientRect(); g.visible=g.cv.offsetParent!==null&&r.bottom>0&&r.top<innerHeight; if(!g.visible) return;
+    if(!RM&&g===heroG&&!g.drag&&g.t-g.litAt>10){
+      g.lift(.22,1.2);g.om=.44;g.litAt=g.t;
+    }
+    g.step(dt); g.render(); });
   requestAnimationFrame(frame); }
 
 /* ===== 届きもの ===== */
@@ -877,6 +896,7 @@ $("atm0").href=atsuUrl("home");
 /* ===== はじまり ===== */
 var Q=new URLSearchParams(location.search), VS=decode(Q.get("vs")), KV=decode(Q.get("k"));
 if(VS) VS.n=cleanName(Q.get("n")); if(KV) KV.n=cleanName(Q.get("n"));
+$("heroCv").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!heroG.kick.length)heroG.shake()}};
 heroG.setScene(DEMO); tickCd();
 if(KV&&!VS){ showView(KV); } else { renderHome(); show("s-home"); if(!RM) setTimeout(function(){ heroG.shake(); },700); }
 window.__fd={GL:GL,encode:encode,decode:decode,PARTS:PARTS,edG:edG,dnG:dnG,cur:function(){ return cur; },makeImage:function(n){ return makeImage(curDone,n); },openGift:openGift};
