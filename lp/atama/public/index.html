@@ -141,6 +141,35 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:none;line-hei
 .btn.hub-btn{background:linear-gradient(135deg,#ff8a4c,#ff4f8b);color:#fff;border:0}
 
 .atm-img{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;height:auto;aspect-ratio:1200/630;object-fit:cover}
+/* 操作と共有 */
+.hd .hd-help,.nudge .nudge-x{min-width:42px;min-height:42px}
+.btn,.mode,.am-links a,.hd-help{touch-action:manipulation}
+.btn::after,.atm em::after{display:none}
+.btn:not(.sub):not(.hub-btn):not(.pink){border-radius:var(--button-r,15px);background-image:none;box-shadow:inset 0 1px 0 #ffffff50,0 3px var(--acc-d),0 9px 16px -10px var(--acc-d);text-shadow:none}
+.btn:not(.sub):not(.hub-btn):active{transform:translateY(2px);box-shadow:0 1px var(--acc-d)}
+.btn.sub{border-radius:var(--button-r,15px)}
+.inp{border-radius:var(--button-r,15px)}
+.btn.hub-btn,.ft-plat,.sh-grid .hb i{background:#ad3b38}
+.ft-plat{box-shadow:none}
+.hb-warn{color:var(--ink)}
+.atm,.nudge{background:#152538}
+.atm .atm-img{color:transparent}
+.sh-box{position:relative;max-height:93vh;max-height:93dvh;overflow-y:auto;overscroll-behavior:contain}
+.sh-box:has(.am-links) .sh-t{padding-right:48px}
+.sh-close{position:absolute;top:7px;right:12px;width:42px;height:42px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:21px}
+.am-links{margin-top:18px;border-top:1px solid var(--line2);padding-top:14px;letter-spacing:normal}
+.am-links h3{font-size:14px;margin:0 0 10px;text-align:left;color:var(--ink)}
+.am-links>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.am-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;gap:6px;text-decoration:none;font-size:clamp(10px,2.9vw,12px);font-weight:700;line-height:1.5;border-radius:12px;color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+.am-links svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-links a:active{transform:translateY(2px)}
+.am-links p{font-size:12px;margin:9px 0 0;line-height:1.6;text-align:left;color:var(--sub)}
+.tut-ic svg.guide-symbol{width:78px;height:78px;padding:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:38%}
+.tut-box{max-height:93vh;max-height:93dvh;overflow:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cf,.fly,.snow,.scanline{display:none!important}
+}
 
 body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='.7' fill='%23e3dccd'/%3E%3C/svg%3E")}
 .hd .brand i{background:var(--ink)}
@@ -197,13 +226,44 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .lay{padding:4px 0}.lay>p{margin:10px 16px 4px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sub)}.lay2>p{color:#d6334a}
 .lay2 .leg-i .k{background:#d6334a;color:#fff}.leg-i .k.h{background:#e8437a!important;color:#fff;font-family:'Zen Maru Gothic'}
 .sec small{font-family:var(--font,sans-serif);font-weight:500;font-size:11px;color:var(--sub);margin-left:6px}
+
+:root{--sub:#615a4f;--button-r:5px;--rc:8px}
+.specimen{display:block;width:min(84vw,315px);margin:10px auto;filter:drop-shadow(2px 3px 0 #94683b22)}
+.hero h1{font-size:clamp(30px,10vw,46px);letter-spacing:.09em}
+.hero p{font-size:13px;max-width:none}
+.hero{padding-bottom:10px}
+#vMain:has(#out:not(:empty)) .specimen{display:none}
+.mode{gap:0;border:1px solid var(--ink);padding:0;border-radius:6px}
+.mode button{border-radius:4px;min-height:44px;height:auto;white-space:nowrap;padding:0 2px;font-size:clamp(11px,3.5vw,14px)}
+.mode button.on{background:var(--ink);color:#fff}
+.inbox .inp{min-width:0;font-size:16px;max-width:100%}
+.inbox .btn{padding-inline:14px;letter-spacing:0}
+.stage.scanning .scan{top:0;animation:scanDown .39s ease-out}
+@keyframes scanDown{from{transform:translateY(22px)}to{transform:translateY(min(65vw,290px))}}
+.leg-i .bar i{transform-origin:left;animation:measure .5s ease-out backwards}
+@keyframes measure{from{transform:scaleX(0)}}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.who b,.two b{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.stage.scanning .scan{display:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">頭</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
   <section class="view on" id="vMain">
-    <div class="hero stg"><h1>アタマ<span>ノ</span>ナカ</h1><p>名前を入れるだけ。あの人の頭の中、のぞいてみる？</p></div>
+    <div class="hero stg"><svg class="specimen" viewBox="0 0 324 184" aria-hidden="true">
+  <defs><path id="lobe" d="M95 89Q87 48 117 43Q121 21 146 29Q164 14 184 32Q206 28 210 49Q237 59 219 90Q210 103 198 97L189 112Q177 117 167 99L136 93Q121 102 114 90Q103 97 95 89Z"/></defs>
+  <g fill="none" stroke="#303333" stroke-width="2" stroke-linejoin="round">
+    <path d="M137 170v-22q-3-5-22-3-12 0-11-11v-12l-12-3q-4-2 5-12Q64 63 106 23C164-23 256 11 237 94q-3 19-26 36-7 7 0 40Z" fill="#ffe5bc"/>
+    <use href="#lobe" fill="#ec6043"/>
+    <path d="M143 32q-4 20 9 22t8 42M199 39q-20 12-17 31 1 12-2 27M102 65l18 5 10-12M189 68l25 9M122 69l-2 13" stroke="#ffdbaf" stroke-width="3"/>
+    <path d="M102 102l9-3m-4 28h11m84-17q17-10 20 2-1 10-13 11M83 171h152M22 57h42l41 18M194 44l42-18h66m-71 112h72" stroke-width="1.2"/>
+  </g><circle cx="110" cy="107" r="3"/><g font-family="serif" font-size="20" font-weight="bold" fill="#252022">
+    <text x="19" y="49">本音</text><text x="257" y="19">夢中</text><text x="259" y="130">秘密</text>
+  </g><g fill="#fff9d4" font-family="serif" font-weight="bold" font-size="24">
+    <text x="116" y="54">夢</text><text x="131" y="82">食</text><text x="155" y="51">眠</text><text x="189" y="68">恋</text>
+  </g></svg><h1>アタマ<span>ノ</span>ナカ</h1><p>名前を入れるだけ。あの人の頭の中、のぞいてみる？</p></div>
     <div class="mode" id="mode"><button data-m="one" class="on">ひとり</button><button data-m="two">くらべる</button><button data-m="day">今日のアタマ</button></div>
     <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="名前を入れてね" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
     <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="16" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="16" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
@@ -264,10 +324,10 @@ const base=()=>location.origin+location.pathname;
 function link(params){const u=new URLSearchParams(params||{}).toString();return base()+(u?'?'+u:'')}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let _tt;function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function hap(n){try{navigator.vibrate&&navigator.vibrate(n||10)}catch(e){}}
+function hap(n){if(quietUI()||navigator.userActivation?.hasBeenActive===false)return;try{navigator.vibrate&&navigator.vibrate(n||10)}catch(e){}}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'})}
 function atsumaruURL(src){const p=['from='+encodeURIComponent(src)];if(ATSUMARU_INV)p.push('inv='+encodeURIComponent(ATSUMARU_INV));return ATSUMARU_URL+(ATSUMARU_URL.includes('?')?'&':'?')+p.join('&')}
-function atsumaruCard(src,head,sub){return '<a class="atm" href="'+esc(atsumaruURL(src))+'" target="_blank" rel="noopener"><img class="atm-img" src="'+esc(ATSUMARU_URL.split('?')[0].replace(/\/?$/,'/'))+'atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" loading="lazy" width="1200" height="630"><small>ATSUMARU</small><b>'+esc(head||'友だちとリアルタイムで遊ぶなら')+'</b><span>'+esc(sub||'ワードウルフ・早押しクイズ・ポーカー・競馬・会社経営・バトル。友だちとすぐ遊べる無料のパーティーゲーム。登録10秒')+'</span><em>アツマルで遊ぶ（無料） →</em></a>'}
+function atsumaruCard(src,head,sub){return '<a class="atm" href="'+esc(atsumaruURL(src))+'" target="_blank" rel="noopener"><img class="atm-img" onerror="this.hidden=true;this.style.display=&quot;none&quot;" src="'+esc(ATSUMARU_URL.split('?')[0].replace(/\/?$/,'/'))+'atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" loading="lazy" width="1200" height="630"><small>ATSUMARU</small><b>'+esc(head||'友だちとリアルタイムで遊ぶなら')+'</b><span>'+esc(sub||'ワードウルフ・早押しクイズ・ポーカー・競馬・会社経営・バトル。友だちとすぐ遊べる無料のパーティーゲーム。登録10秒')+'</span><em>アツマルで遊ぶ（無料） →</em></a>'}
 function siteKey(){return (window.SITE&&SITE.key)||''}
 function siteName(){return (window.SITE&&SITE.name)||document.title}
 function footer(){const others=SITE_LIST.filter(x=>x[0]!==siteKey());
@@ -314,9 +374,28 @@ function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_
 addEventListener('offline',()=>toast('通信が切れています'));addEventListener('online',()=>toast('通信がもどりました'));
 const IC={line:'<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke-width="2.6"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',more:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'};
 /* シェアシート：text と url、画像を作る関数（任意） */
+/* シェア先を選ぶまでは、URLを外に送らない */
+const quietUI=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function friendsLinks(summary, url) {
+  const color=getComputedStyle(document.body).getPropertyValue('--acc').trim();
+  const query='&t='+encodeURIComponent(siteName().slice(0,24))+
+    '&r='+encodeURIComponent(summary.slice(0,90))+
+    '&u='+encodeURIComponent(url)+'&c='+encodeURIComponent(color);
+  const main='https://atsumaru-7sn.pages.dev/?lpshare=1'+query;
+  const actions=[
+    ['広場に投稿',main,'M3 10l16-6v16L3 14zM6 16l2 5h3l-1-5M22 9v6'],
+    ['フレンドに送る',main+'&to=friends','M3 10l18-7-7 18-3-8zM11 13L21 3'],
+    ['ツナガルに投稿','https://tsunagaru-578.pages.dev/?share=1'+query,'M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-6 5v-5H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M8 9h8M8 12h5']
+  ];
+  return '<section class="am-links"><h3>アツマルのみんなに見せる</h3><div>'+
+    actions.map(([title,href,d])=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+title+'</a>').join('')+
+    '</div><p>広場とツナガルの投稿はみんなに見えるよ。名前やリンクを確認してね。</p></section>';
+}
 function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,sub,text,url,image,hub}=o;const ov=document.createElement('div');ov.className='sh-ov';
   ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">'+esc(title||'シェアする')+'</p><p class="sh-s">'+esc(sub||'リンクを送ると、友だちもすぐ参加できるよ')+'</p><div class="sh-grid"><button class="ln" data-k="line"><i>'+IC.line+'</i>LINE</button><button class="xx" data-k="x"><i>'+IC.x+'</i>X</button>'+(image?'<button data-k="img"><i>'+IC.img+'</i>画像</button>':'')+(hub?'<button class="hb" data-k="hub"><i>'+IC.hub+'</i>ひろば</button>':'')+'<button data-k="more"><i>'+IC.more+'</i>そのほか</button></div><div class="sh-url"><span>'+esc(url.replace(/^https?:\/\//,''))+'</span><button data-k="copy">コピー</button></div></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
+  ov.querySelector('.sh-box').insertAdjacentHTML('beforeend',friendsLinks(svkClean(text),url)+'<button class="sh-close" type="button" aria-label="とじる">×</button>');
+  ov.querySelector('.sh-close').onclick=close;
   ov.onclick=e=>{if(e.target===ov)close()};const full=text+'\n'+url;
   ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;hap();
     if(k==='line')openURL('https://line.me/R/share?text='+encodeURIComponent(full));
@@ -346,9 +425,9 @@ function wrapText(g,t,x,y,max,lh,maxLines){const out=[];let line='';for(const ch
 const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 function hostLabel(){return (location.host||'')+location.pathname.replace(/index\.html$/,'')}
 /* 紙吹雪 */
-function confetti(n,cols){const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);cols=cols||['#ff5a5f','#ffcf5a','#4ecdc4','#7c6cff','#ff8fb5'];
-  const P=Array.from({length:n||80},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));let t=0;
-  (function f(){t++;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*2)),p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});if(t<160)requestAnimationFrame(f);else c.remove()})()}
+function confetti(n,cols){if(quietUI())return;const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);cols=cols||['#ff5a5f','#ffcf5a','#4ecdc4','#7c6cff','#ff8fb5'];
+  const P=Array.from({length:n||80},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));const start=performance.now();
+  (function f(){const t=(performance.now()-start)/800;g.globalAlpha=Math.min(1,Math.max(0,(1-t)*4));g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*2)),p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});if(t<1&&!quietUI())requestAnimationFrame(f);else c.remove()})()}
 function rel(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return 'いま';if(s<3600)return Math.floor(s/60)+'分前';if(s<86400)return Math.floor(s/3600)+'時間前';if(s<86400*30)return Math.floor(s/86400)+'日前';const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()}
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){let s=seed>>>0||1;return()=>{s=Math.imul(s^s>>>15,s|1);s^=s+Math.imul(s^s>>>7,s|61);return((s^s>>>14)>>>0)/4294967296}}
@@ -363,7 +442,7 @@ function svkAttach(id){const b=$(id);if(!b||!b.onclick||b.dataset.svk)return;b.d
   const H2=[{t:line,u:u,d:Date.now()}].concat(H.filter(x=>x.u!==u)).slice(0,30);ls.set(svkKey(),H2);
   let cnt=ls.get(svkKey()+'_n',0);if(isNew){cnt++;ls.set(svkKey()+'_n',cnt)}
   const box=document.createElement('div');box.className='svk';
-  box.innerHTML='<p class="svk-t">結果を保存する</p><label class="svk-l" for="svkN">名前を入れると、画像に入るよ（入れなくてもOK）</label><input class="inp svk-in" id="svkN" maxlength="10" autocomplete="off" placeholder="例：あだ名でもOK"><small class="svk-s">名前は画像に入るだけで、どこにも送信されません</small><button class="btn svk-go">'+IC.img+'名前入りの画像で保存</button><button class="btn sub svk-h">これまでの結果（'+H2.length+'）</button><a class="btn sub svk-tg" target="_blank" rel="noopener" href="https://tsunagaru-578.pages.dev/?share=1&t='+encodeURIComponent(siteName().slice(0,24))+'&r='+encodeURIComponent(line.slice(0,90))+'&u='+encodeURIComponent(u)+'">ツナガル（SNS）に投稿する</a>';
+  box.innerHTML='<p class="svk-t">結果を保存する</p><label class="svk-l" for="svkN">名前を入れると、画像に入るよ（入れなくてもOK）</label><input class="inp svk-in" id="svkN" maxlength="10" autocomplete="off" placeholder="例：あだ名でもOK"><small class="svk-s">名前は画像に入るだけで、どこにも送信されません</small><button class="btn svk-go">'+IC.img+'名前入りの画像で保存</button><button class="btn sub svk-h">これまでの結果（'+H2.length+'）</button>'+friendsLinks(line,u);
   try{box.querySelector('#svkN').value=localStorage.getItem('lp_nm')||''}catch(e){}
   const host=b.parentElement&&b.parentElement!==document.body?b.parentElement:b;host.insertAdjacentElement('afterend',box);
   box.querySelector('.svk-go').onclick=async()=>{hap();let nm=box.querySelector('#svkN').value.replace(/[\r\n]/g,'').trim().slice(0,10);try{localStorage.setItem('lp_nm',nm)}catch(e){}
@@ -395,11 +474,11 @@ function atsumaruNudge(src){const k='nudge_'+new Date().toISOString().slice(0,10
 /* ---- みんなのひろばに投稿 ---- */
 IC.hub='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.className='sh-ov';
-  ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">🌏 みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
+  ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
     '<label class="lbl">タイトル</label><input class="inp" id="hbT" maxlength="40" value="'+esc(h.title||'')+'">'+
     '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="16" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
     '<label class="lbl">ひとこと（なくてもOK）</label><input class="inp" id="hbM" maxlength="60" placeholder="例：全問正解できたらすごい！">'+
-    '<p class="hb-warn">⚠️ 本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
+    '<p class="hb-warn">本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
     '<button class="btn" id="hbGo">投稿する</button><button class="btn sub" id="hbX" style="margin-top:8px">やめる</button></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
   ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('#hbX').onclick=close;
@@ -407,15 +486,15 @@ function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.
     const b=ov.querySelector('#hbGo');b.disabled=true;b.textContent='投稿しています…';
     try{await ensureAuth();ls.set('hub_nick',n);const{data,error}=await sb.rpc('hub_post',{p_site:h.site||siteKey(),p_code:h.code,p_title:t,p_nick:n,p_note:m});if(error)throw error;
       if(!data||!data.ok){toast((data&&data.msg)||'投稿できませんでした');b.disabled=false;b.textContent='投稿する';return}
-      amTrack('hub_post');close();setTimeout(()=>{const d=document.createElement('div');d.className='sh-ov';d.innerHTML='<div class="sh-box center"><div class="sh-grip"></div><p class="sh-t">🎉 ひろばに投稿したよ！</p><p class="sh-s">いいねがつくと、上のほうに出やすくなるよ</p><a class="btn" href="'+esc(PLATFORM_URL)+'">ひろばを見に行く</a><button class="btn sub" style="margin-top:8px">とじる</button></div>';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const c2=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),350)};d.querySelector('button').onclick=c2;d.onclick=e=>{if(e.target===d)c2()}},380)}
+      amTrack('hub_post');close();setTimeout(()=>{const d=document.createElement('div');d.className='sh-ov';d.innerHTML='<div class="sh-box center"><div class="sh-grip"></div><p class="sh-t">ひろばに投稿したよ！</p><p class="sh-s">いいねがつくと、上のほうに出やすくなるよ</p><a class="btn" href="'+esc(PLATFORM_URL)+'">ひろばを見に行く</a><button class="btn sub" style="margin-top:8px">とじる</button></div>';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const c2=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),350)};d.querySelector('button').onclick=c2;d.onclick=e=>{if(e.target===d)c2()}},380)}
     catch(e){console.error(e);toast(friendlyErr(e));b.disabled=false;b.textContent='投稿する'}}}
-function hubBtn(h,label){return '<button class="btn hub-btn" data-hub=\''+esc(JSON.stringify(h))+'\'>🌏 '+(label||'みんなのひろばに投稿する')+'</button>'}
+function hubBtn(h,label){return '<button class="btn hub-btn" data-hub=\''+esc(JSON.stringify(h))+'\'>'+(label||'みんなのひろばに投稿する')+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');if(!b)return;try{hubPostSheet(JSON.parse(b.dataset.hub))}catch(err){}});
 
 window.SITE={key:'atama',name:'アタマノナカ',
   terms:['・結果は名前から決まる占い・遊びであり、本人の実際の考えや性格を表すものではありません。','・他人の名前で遊ぶときは、相手がいやな気持ちにならないよう配慮してください。'],
   privacy:['・入力した名前は、結果の計算と履歴表示のために、あなたの端末の中だけで使います（サーバーには送りません）'],
-  tutorial:[{ic:'🧠',t:'名前を入れるだけ',d:'あの人の名前を入れて「のぞく」を押すと、\n頭の中の地図ができるよ'},{ic:'🎯',t:'まんなかほど、心の奥',d:'外側は「みんなに見せてる顔」、\nまんなかに近いほど「本音」の気持ち'},{ic:'✨',t:'たまにレアな脳が出る',d:'ぜんぶ「遊」の脳、ピンク色の脳…\n30種類以上のレア脳があるよ'}]};
+  tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-3H4v-5H2l3-4A8 8 0 1 1 18 16v5M11 8a2 2 0 1 1 4 0c0 2-2 2-2 4m0 2v.3"/></svg>',t:'名前を入れるだけ',d:'あの人の名前を入れて「のぞく」を押すと、\n頭の中の地図ができるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>',t:'まんなかほど、心の奥',d:'外側は「みんなに見せてる顔」、\nまんなかに近いほど「本音」の気持ち'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>',t:'たまにレアな脳が出る',d:'ぜんぶ「遊」の脳、ピンク色の脳…\n30種類以上のレア脳があるよ'}]};
 /* [字, 名前, 説明, 層(0=表面 1=まんなか 2=いちばん奥)] */
 const KJ=[['食','食いしんぼう','つぎに何を食べるか考え中',0],['眠','ねむけ','いつでもどこでも眠れる',0],['遊','あそび心','楽しいことが大好き',0],['金','お金','あれもこれも欲しい',0],['笑','笑い','いつも何かがおもしろい',0],['家','おうち','家にいるのが一番',0],['休','休みたい','次の休みまであと何日',0],['旅','旅','どこか遠くへ行きたい',0],['歌','歌','いつも頭で音楽が流れてる',0],['猫','ねこ','頭の中にねこがいる',0],['推','推し','好きなものへの愛があふれる',0],['学','まなび','知りたいことがいっぱい',0],['運','運','なんだかツイてる',0],['怒','イライラ','ちょっとだけ怒ってる',0],['帰','帰りたい','もう帰って寝たい',0],['筋','筋トレ','きのうより強くなりたい',0],['酒','お酒','今夜はどこで飲もう',0],['ス','スマホ','気づけば画面を見てる',0],['甘','あまいもの','スイーツは別腹',0],['服','おしゃれ','次は何を着よう',0],
  ['友','友だち','仲間との時間が宝物',1],['恋','恋ごころ','ときめきとドキドキ',1],['夢','夢','でっかい未来を想像中',1],['欲','欲ばり','ぜんぶ手に入れたい',1],['悩','なやみ','ちょっと考えすぎかも',1],['照','てれ','ほめられると照れる',1],['謎','なぞ','本人にもわからない',1],['H','エッチ','頭の中がちょっとピンク',1],['嘘','ちいさな嘘','やさしい嘘もある',1],['好','好きな人','あの人のことばかり',1],['嫉','やきもち','じつは気にしてる',1],['焦','あせり','早くしなきゃ…',1],
@@ -496,13 +575,38 @@ function renderMap(canvas,name,day,px){const S=px||900;canvas.width=S;canvas.hei
   for(let y=0;y<R;y++){const Y=Math.floor(y*sc+sc/2);for(let x=0;x<R;x++){const X=Math.floor(x*sc+sc/2);if(!m[Y*1000+X])continue;let b=-1,bd=1e18;for(let i=0;i<seeds.length;i++){const s=seeds[i],d=(X-s.x)**2+(Y-s.y)**2-s.w;if(d<bd){bd=d;b=i}}id[y*R+x]=b;area[b]++}}
   const at=(X,Y)=>{const x=Math.floor(X/sc),y=Math.floor(Y/sc);if(x<0||y<0||x>=R||y>=R)return -1;return id[y*R+x]};
   // 字をびっしり並べる
+  // 実画面だけ区画ごとに文字を出す。保存用canvasは同じ座標に一度で描画する。
+  const reveal=canvas.isConnected&&!quietUI(),stamps=[];
   const fs=40,step=47,rr=rng(hash(name)+3);g.textAlign='center';g.textBaseline='middle';
   for(let row=0,Y=BC.y-BC.ry-10;Y<BC.y+BC.ry+20;Y+=step*.92,row++){for(let X=BC.x-BC.rx-20+(row%2?step/2:0);X<BC.x+BC.rx+20;X+=step){
     const jx=(rr()-.5)*10,jy=(rr()-.5)*8,x=X+jx,y=Y+jy;const c=at(x,y);if(c<0)continue;
     // 字が脳からはみ出さないように、まわりも確認
     if(at(x-fs*.42,y)<0||at(x+fs*.42,y)<0||at(x,y-fs*.42)<0||at(x,y+fs*.42)<0)continue;
     const ch=seeds[c].ch,col=kcol(ch);const f=(ch==='H'||/[A-Za-z？]/.test(ch))?'900 '+fs*1.05+'px "Zen Maru Gothic",sans-serif':'800 '+fs+'px "Shippori Mincho B1","Zen Maru Gothic",serif';
-    g.save();g.translate(x*k,y*k);g.rotate((rr()-.5)*.12);g.font=f.replace(/(\d+(\.\d+)?)px/,(a,n)=>(n*k*(0.9+rr()*.2)).toFixed(1)+'px');g.fillStyle='rgba(40,20,40,.35)';g.fillText(ch,1.5*k,2*k);g.fillStyle=col;g.fillText(ch,0,0);g.restore()}}
+    const angle=(rr()-.5)*.12,font=f.replace(/(\d+(\.\d+)?)px/,(a,n)=>(n*k*(0.9+rr()*.2)).toFixed(1)+'px');
+    const ink=(scale=1)=>{
+      g.save();g.translate(x*k,y*k);g.rotate(angle);g.scale(scale,scale);g.font=font;
+      g.fillStyle='rgba(40,20,40,.35)';g.fillText(ch,1.5*k,2*k);g.fillStyle=col;g.fillText(ch,0,0);g.restore()
+    };
+    if(reveal)stamps.push({ink,start:c*420/seeds.length});else ink()
+  }}
+  if(reveal){
+    const [paper,ctx]=cv(S,S);ctx.drawImage(canvas,0,0);
+    const start=performance.now();let last=-50;
+    function step(now){
+      if(!canvas.isConnected)return;
+      const elapsed=quietUI()?700:now-start;
+      if(elapsed-last>=32||elapsed>=700){
+        last=elapsed;g.clearRect(0,0,S,S);g.drawImage(paper,0,0);
+        for(const mark of stamps){
+          const p=Math.min(1,(elapsed-mark.start)/260);
+          if(p>0)mark.ink(1-(1-p)**3);
+        }
+      }
+      if(elapsed<700)requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step);
+  }
   const tot=area.reduce((a,b)=>a+b,0)||1;
   const agg={};seeds.forEach((s,i)=>{if(!area[i])return;if(!agg[s.ch])agg[s.ch]={ch:s.ch,p:0,L:s.L};agg[s.ch].p+=area[i]/tot;agg[s.ch].L=Math.max(agg[s.ch].L,s.L)});
   const list=Object.values(agg).sort((a,b)=>b.p-a.p);list.rare=dat.rare;return list}
@@ -517,21 +621,21 @@ async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れ�
   $('out').innerHTML='<div class="stage scanning" id="stg"><canvas id="cv"></canvas><div class="scan"></div></div><div class="who"><small>'+(day?'TODAY\'S ATAMA':'ATAMA NO NAKA')+'</small><b>'+esc(n)+(day?' の今日のアタマ':' のアタマノナカ')+'</b></div><div id="legBox"></div>';
   const c=$('cv');const st=$('stg');const ctx=c.getContext('2d');c.width=c.height=900;ctx.save();ctx.scale(.9,.9);ctx.fillStyle='#f8c99b';ctx.fill(HEAD);ctx.lineWidth=7;ctx.strokeStyle='#7d6a62';ctx.stroke(HEAD);ctx.restore();
   history.replaceState(null,'','?n='+encodeURIComponent(n)+(day?'&d=1':''));
-  setTimeout(()=>{const list=renderMap(c,n,day,900);st.classList.remove('scanning');hap([10,30,10]);const pc=pctRound(list);const R=list.rare;const deep=list.filter(x=>x.L===2).sort((a,b)=>b.p-a.p)[0];
+  setTimeout(()=>{if(!c.isConnected)return;const list=renderMap(c,n,day,900);st.classList.remove('scanning');hap([10,30,10]);const pc=pctRound(list);const R=list.rare;const deep=list.filter(x=>x.L===2).sort((a,b)=>b.p-a.p)[0];
     if(R){st.classList.add('rare');confetti(80,['#ffd34d','#ff7aa8','#9b7cff','#fff'])}
     $('legBox').innerHTML=(R?'<div class="rare-b"><small>RARE ・ レアな脳</small><b>'+esc(R[0])+'</b><p>'+esc(R[1])+'</p></div>':'')+
       (deep?'<div class="card deepc"><small>心のいちばん奥にあるのは…</small><div><span class="k" style="background:'+BRAINC+';color:'+kcol(deep.ch)+'">'+esc(deep.ch)+'</span><p><b>'+esc(kinfo(deep.ch)[1])+'</b>'+esc(kinfo(deep.ch)[2])+'</p></div></div>':'')+
       '<div style="margin-top:14px"><button class="btn" id="sh">シェアする</button></div><div class="sec">頭の中の内訳 <small>まんなかに近いほど本音</small></div><div class="card leg">'+legend(list,pc)+'</div>'+
       '<p class="note2">'+(day?'今日のアタマは毎日かわるよ。また明日のぞいてみてね':'同じ名前なら、いつでも同じ結果になるよ。たまにレアな脳が出ることも')+'</p>';
-    setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした🧠':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした🧠')+'\nあなたの頭の中ものぞいてみて👇',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},day?1400:1700)}
+    setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした')+'\nあなたの頭の中ものぞいてみて',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},quietUI()?0:390)}
 /* ---- ふたり ---- */
 async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりの名前を入れてね');return}hap(15);addHist(a);addHist(b);await fonts();
   $('out').innerHTML='<div class="two" style="margin-top:14px"><div class="card"><canvas id="cA"></canvas><b>'+esc(a)+'</b></div><div class="card"><canvas id="cB"></canvas><b>'+esc(b)+'</b></div></div><div id="cmpBox"><div class="spin"></div></div>';
-  setTimeout(()=>{const la=renderMap($('cA'),a,false,600),lb=renderMap($('cB'),b,false,600);const ma={},mb={};la.forEach(x=>ma[x.ch]=x.p);lb.forEach(x=>mb[x.ch]=x.p);
+  const left=$('cA');setTimeout(()=>{if(!left.isConnected)return;const la=renderMap($('cA'),a,false,600),lb=renderMap($('cB'),b,false,600);const ma={},mb={};la.forEach(x=>ma[x.ch]=x.p);lb.forEach(x=>mb[x.ch]=x.p);
     let ov=0;Object.keys(ma).forEach(k=>{if(mb[k])ov+=Math.min(ma[k],mb[k])});const shared=Object.keys(ma).filter(k=>mb[k]);
     const pct=Math.max(12,Math.min(99,Math.round(ov*100*1.6+20+(hash([a,b].sort().join('|'))%12))));const msg=pct>=80?['頭の中がそっくり','言わなくても通じ合える、まるで双子みたいなふたり']:pct>=60?['かなり気が合う','考えていることが重なる場面が多いふたり']:pct>=40?['いいバランス','ちがうところが、おたがいの刺激になるふたり']:['正反対で面白い','頭の中はまったくちがう。だからこそ、話すと発見がいっぱい'];
     $('cmpBox').innerHTML='<div class="card cmp" style="margin-top:12px"><small class="muted" style="font-size:11px;letter-spacing:.3em">SYNC RATE</small><div class="pct">'+pct+'<span>%</span></div><h3>'+msg[0]+'</h3><p>'+msg[1]+'</p>'+(shared.length?'<div class="share-k">'+shared.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div><p style="margin-top:8px;font-size:12px">ふたりとも頭の中にある漢字</p>':'<p style="margin-top:10px;font-size:12px">共通の漢字はありませんでした</p>')+'</div><div style="margin-top:14px"><button class="btn" id="sh2">シェアする</button></div>';
-    setTimeout(()=>svkAttach('sh2'),0);$('sh2').onclick=()=>shareSheet({title:'シェアする',text:a+' と '+b+' のアタマのシンクロ率は '+pct+'%でした🧠\nあなたもくらべてみて👇',url:link({a,b}),image:()=>shareImg2(a,b,pct,msg[0])});hap([10,30,10])},500)}
+    setTimeout(()=>svkAttach('sh2'),0);$('sh2').onclick=()=>shareSheet({title:'シェアする',text:a+' と '+b+' のアタマのシンクロ率は '+pct+'%でした\nあなたもくらべてみて',url:link({a,b}),image:()=>shareImg2(a,b,pct,msg[0])});hap([10,30,10])},quietUI()?0:260)}
 /* ---- 画像 ---- */
 async function shareImg(n,day,list,pc){await fonts();const[c,g]=cv(1080,1350);g.fillStyle='#f6f3ec';g.fillRect(0,0,1080,1350);g.fillStyle='#e3dccd';for(let y=0;y<1350;y+=18)for(let x=0;x<1080;x+=18){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
   const m=document.createElement('canvas');renderMap(m,n,day,860);g.drawImage(m,110,170);
