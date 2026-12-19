@@ -262,6 +262,14 @@ body.playing .app{display:none}
 .ticket svg{width:100%}.ticket b{font-size:21px;letter-spacing:.07em}.ticket span{display:block;font-size:13px;color:#fff}
 .ticket a{display:grid;place-items:center;grid-column:1/-1;min-height:44px;color:#432011;background:#ffcb76;font-weight:bold;border-radius:5px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.matchline{margin:0 12px;display:flex;align-items:center;justify-content:space-between;background:#1e1111;box-shadow:0 3px 9px #16070877;border-radius:0 0 12px 12px;color:#fef3d3;overflow:hidden;position:relative}
+.matchline b{font-size:11px;font-weight:600;letter-spacing:.04em}
+.matchline strong{font:900 18px/29px monospace;min-width:15%;background:#a03337}
+.matchline strong:last-child{background:#294670}
+.matchline span{margin-left:4px;font-variant-numeric:tabular-nums;color:#ffd07c}
+#top .lead{margin-top:9px;line-height:1.65}
+
 </style>
 </head>
 <body>
@@ -273,9 +281,10 @@ body.playing .app{display:none}
     <button class="snd" id="sndTop" aria-label="音のオン・オフ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="w" d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.8 3 2.8 8 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
   </header>
   <div class="hero">
-    <div class="demo"><canvas id="demo" aria-label="CPUどうしが打ち合うデモ"></canvas><span>CPUどうしのデモ</span></div>
+    <div class="demo"><canvas id="demo" aria-label="CPUどうしが打ち合うデモ"></canvas></div>
+    <div class="matchline"><strong id="dScoreA">0</strong><b>CPUどうしのデモ<span id="dRally"> サーブ</span></b><strong id="dScoreB">0</strong></div>
     <h1 class="ttl"><small>みかんと湯のみの、冬の机上ホッケー</small>こたつホッケ<i>ー</i></h1>
-    <p class="lead">こたつの天板がホッケー台。<br><b>みかん</b>を<b>湯のみ</b>で打ち合って、<br>先に<b>決めた点数</b>をとったほうの勝ち。</p>
+    <p class="lead"><b>湯のみ</b>で<b>みかん</b>を打ち返そう。<br>決めた点数に先に届けば勝ち！</p>
   </div>
   <div id="vsSlot"></div>
 
@@ -1015,7 +1024,7 @@ Renderer.prototype.resize=function(){
   this.w=b.width;this.h=b.height;this.dpr=dpr;
   this.cv.width=Math.round(b.width*dpr);this.cv.height=Math.round(b.height*dpr);
   var lw=TW+FRM*2,lh=TH+FRM*2;if(this.rot){var t=lw;lw=lh;lh=t;}
-  var pad=this.demo?13:10;
+  var pad=this.demo?6:10;
   this.s=Math.min((b.width-pad*2)/lw,(b.height-pad*2)/lh);
   this.spr={};this.buildBg();return true;
 };
@@ -1712,10 +1721,15 @@ function demoLoop(ts){
   if(document.hidden)return;
   var b=DR.cv.getBoundingClientRect();if(b.bottom<0||b.top>window.innerHeight)return;
   dacc+=dt;var n=0;while(dacc>=STEP&&n<12){CORE.update(DM,STEP);dacc-=STEP;n++;}if(n>=12)dacc=0;
-  for(var i=0;i<DM.ev.length;i++){var e=DM.ev[i];if(e.k==="hit")DR.rip[e.i]=0;else if(e.k==="goal"){DR.burst(TW/2,e.i===0?0:TH,14,"peel","#f39219",600);}}
+  for(var i=0;i<DM.ev.length;i++){var e=DM.ev[i];if(e.k==="hit"){
+    DR.rip[e.i]=0;
+    DR.burst(e.x,e.y,6,"peel","#fff2ad",360);
+    $("dRally").textContent=" ラリー "+DM.st.rally;
+  }else if(e.k==="go"||e.k==="serve")$("dRally").textContent=" サーブ";else if(e.k==="goal"){DR.burst(TW/2,e.i===0?0:TH,24,"peel","#f39219",630);
+    $("dRally").textContent=" ゴール！";$("dScoreA").textContent=DM.score[1];$("dScoreB").textContent=DM.score[0];}}
   DM.ev.length=0;
   DR.render(DM,dt,null);
-  if(DM.score[0]+DM.score[1]>=9)DM=newDemo();
+  if(DM.score[0]+DM.score[1]>=9&&DM.phase==="play"){DM=newDemo();$("dScoreA").textContent=$("dScoreB").textContent=0;$("dRally").textContent=" サーブ";}
 }
 
 /* ---------- はじめに ---------- */
