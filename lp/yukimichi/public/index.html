@@ -254,6 +254,11 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
 
+
+.helpRoute{display:block;text-align:center;font:600 13px/42px system-ui;min-height:44px;margin:0 auto;color:#dceaff;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.hero-tx h1{font-size:clamp(27px,8.4vw,36px)}
+.hero-tx p{font-size:clamp(11px,3.33vw,14px)}
+
 </style>
 </head>
 <body>
@@ -270,8 +275,9 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
     </div>
   </div>
   <div class="hero"><canvas id="heroCv"></canvas>
-    <div class="hero-tx"><h1>ゆきみち郵便</h1><p>雪の町の道を、ぜんぶ一度ずつ。<br>同じ道は二度と通れない、一筆書きの配達パズル。</p></div>
+    <div class="hero-tx"><h1>ゆきみち郵便</h1><p>雪の町の道を、ぜんぶ一度ずつ。<br>家から家へ、指でなぞって手紙を届けよう。</p></div>
   </div>
+  <button class="helpRoute" data-open="howto">道のなぞり方・町のしかけを見る</button>
   <div class="vsban" id="vsBan" hidden><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="22" rx="3" fill="#fff8e6"/><path d="M4 12l16 11 16-11" fill="none" stroke="#c4521a" stroke-width="2.2"/><circle cx="31" cy="27" r="6" fill="#e0503a"/><path d="M28.5 27l2 2 3.5-3.6" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div id="vsTx"></div></div>
   <div class="today">
     <div class="today-h"><b id="tdNo">No.1</b><span id="tdDate"></span></div>
@@ -801,14 +807,26 @@ function heroFrame(t){
     var sky=hero.sky.getContext("2d");sky.scale(d,d);bgTexture(sky,W,H,3);nightSky(sky,W,H)
   }
   x.drawImage(hero.sky,0,0,W,H);
-  var b=mapBox(m,W,H*.6,.45), u=b.u, oy=b.oy;
+  var b=mapBox(m,W,H*.56,.56), u=b.u, oy=b.oy+8;
   nodeTrees(x,u,m,b.ox,oy,TH[0]);
-  var per=420, tot=hero.path.length, el=RM?tot*per:(Math.max(0,t-hero.t0)%((tot+8)*per)), k=Math.min(tot,Math.floor(el/per)), pr=(el%per)/per;
+  var per=560, tot=hero.path.length, el=RM?tot*per:(Math.max(0,t-hero.t0)%((tot+8)*per)), k=Math.min(tot,Math.floor(el/per)), pr=(el%per)/per;
   var used=m.edges.map(function(){return false}), frm=m.edges.map(function(){return -1}); hero.path.forEach(function(s,i){ if(i<=k&&i<tot){ used[s.ei]=true; frm[s.ei]=s.from; } });
   var lit={}; m.nodes.forEach(function(nd,i){ if(m.adj[i].every(function(ei){ return used[ei]&&(k>=tot||ei!==hero.path[k].ei); })) lit[i]=0; });
   drawTown(x,m,u,b.ox,oy,{used:used,from:frm,anim:k<tot?{e:hero.path[k].ei,ap:pr}:null,lit:lit,hlE:-1,next:1,pul:.5,now:1e9,t:t});
   var pos; if(k<tot){ var s=hero.path[k], A=m.nodes[s.from], B=m.nodes[otherEnd(m.edges[s.ei],s.from)]; pos=[A.x+(B.x-A.x)*pr,A.y+(B.y-A.y)*pr]; } else { var L=hero.path[tot-1], E=m.nodes[otherEnd(m.edges[L.ei],L.from)]; pos=[E.x,E.y]; }
-  postman(x,b.ox+pos[0]*u,oy+pos[1]*u,u,t);
+  if(!RM){
+    x.save();
+    for(var j=Math.max(0,k-2);j<k;j++){
+      var leg=hero.path[j], dest=m.nodes[otherEnd(m.edges[leg.ei],leg.from)], travel=el/per-j-1;
+      if(travel>1.75)continue;
+      x.save();x.translate(b.ox+dest.x*u,oy+dest.y*u-u*(.18+.5*travel));
+      x.globalAlpha=Math.max(0,1-travel/1.75);x.rotate(Math.sin(3*travel)*.28);
+      x.fillStyle="#fffbe4";x.strokeStyle="#ba6737";x.lineWidth=1;x.fillRect(-8,-5,16,10);x.strokeRect(-8,-5,16,10);
+      x.beginPath();x.moveTo(-8,-5);x.lineTo(0,1);x.lineTo(8,-5);x.stroke();x.restore();
+    }
+    x.restore();
+  }
+  postman(x,b.ox+pos[0]*u,oy+pos[1]*u,u*1.23,t);
   if(!RM&&curScr==="s-top") hero.raf=requestAnimationFrame(heroFrame); else hero.raf=0;
 }
 function heroStart(){ if(!hero.m) heroInit(); if(!hero.raf){ hero.t0=performance.now(); heroFrame(hero.t0); } }
@@ -1180,7 +1198,7 @@ document.querySelectorAll(".ftbox").forEach(function(b){ b.innerHTML='<div class
 var Q=new URLSearchParams(location.search), qVs=Q.get("vs"), VS=parseId(qVs), KV=parseId(Q.get("k"));
 if(!VS) qVs=null;
 if(VS) ctxDay=Math.min(VS.day,TODAY);
-if(KV){ showView(KV); } else { show("s-top"); renderTop(); if(!lsGet("yukimichi_seen",false)){ lsSet("yukimichi_seen",true); setTimeout(function(){ $("howto").hidden=false; },600); } }
+if(KV){ showView(KV); } else { show("s-top"); renderTop(); }
 </script>
 </body>
 </html>
