@@ -132,7 +132,7 @@ footer nav a.go{background:var(--shu);border-color:var(--shu);color:#fff;font-we
 footer p{font-size:11.5px;line-height:1.7}
 
 @media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+  *,*:before,*:after{animation:none!important;transition:none!important}.opt{opacity:1}
   .enso path{stroke-dashoffset:0}
 }
 
@@ -171,6 +171,34 @@ footer p{font-size:11.5px;line-height:1.7}
 .hs-list{display:grid;gap:8px;margin-bottom:12px}.hs-list a{display:block;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.05);color:inherit;text-decoration:none;font-weight:700;font-size:14px}.hs-list span{display:block;font-size:11px;font-weight:500;opacity:.55}
 @keyframes hsf{from{opacity:0}}@keyframes hsu{from{transform:translateY(30px)}}
 @media (prefers-reduced-motion:reduce){.hs-ov,.hs-box{animation:none}}
+
+/* 生成りの和紙、縁の金箔、墨のかすれ */
+:root{--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+body,.sheet{
+  background-image:linear-gradient(102deg,#d6b38026,transparent 44%,#fff4 54%,transparent),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.21 .58' stitchTiles='stitch' numOctaves='4'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23p)' opacity='.21'/%3E%3Cpath fill='none' stroke='%23ba9766' stroke-width='.65' opacity='.29' d='M13 12l6 2-2 2m66 8l19-4m13 132l12 3M20 96q4-4 11-3m81-8l5-3 4 2M57 65l6 5m-41 82l9-5M131 29l-3 18M90 119l3 4'/%3E%3C/svg%3E");
+}
+.seal,.hanko{border-radius:10% 18% 14% 6%;outline:1px solid currentColor;outline-offset:2px}
+.brand{padding-bottom:12px;border-bottom:1px solid #9c784264}
+.hero{margin-top:14px;max-width:350px;margin-inline:auto}
+.enso{width:min(100%,320px);height:auto;overflow:visible}
+.enso path{animation-duration:.74s;animation-delay:0s;stroke-linecap:butt}
+.enso .bristle{stroke-width:.95;opacity:.47}
+.enso .splatter{fill:#24221e;animation:fade .4s .4s both}
+.hero-k{font-size:138px;animation-delay:.18s;animation-duration:.55s}
+.hero-k small{color:#814635;font-size:12px;text-indent:.4em}
+.btn-ink{border-radius:3px;box-shadow:inset 0 0 0 4px var(--sumi),inset 0 0 0 5px #b79a6e,0 3px 9px #623b1829}
+.opt,.opt b{border-radius:3px}.opt{border-width:1px;box-shadow:0 2px 3px #48301809}
+.opt b{color:var(--shu);border-color:#c49a78}
+.drop{animation:bleed .75s ease-out both;border-radius:51% 35% 58% 49%;box-shadow:0 0 5px var(--sumi),14px 5px 2px -10px #2a2421,-23px 23px 2px -21px #473e34,25px -18px 2px -22px #292421}
+@keyframes bleed{from{opacity:0;transform:scale(.08)}to{opacity:.95;transform:scale(1.08)}}
+.on .kanji{animation:none;opacity:1;transform:none;filter:none;position:relative;font-size:clamp(165px,51vw,210px);color:#221f1b;text-shadow:1px 0 2px #261f1844}
+.on .kanji.writing{color:transparent;text-shadow:none}
+.kanji canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px #30292166)}
+.on .hanko{animation-delay:.74s}
+.rtitle{font-size:clamp(19px,5.5vw,24px)}.rtitle:before,.rtitle:after{width:14px;margin:0 6px}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}.on .hanko{animation:none;opacity:.9;transform:rotate(-8deg)}}
+
 </style>
 </head>
 <body>
@@ -179,8 +207,28 @@ footer p{font-size:11.5px;line-height:1.7}
 <section id="top" class="screen on">
   <div class="brand"><span>年末のお遊び診断</span><span class="seal">字</span></div>
   <div class="hero">
-    <svg class="enso" viewBox="0 0 280 280" aria-hidden="true"><path d="M150 26c62 6 106 58 102 118-4 64-60 110-122 106C68 246 24 196 28 136 32 78 78 30 138 28" fill="none" stroke="#2b2724" stroke-width="9" stroke-linecap="round" opacity=".88"/></svg>
-    <div class="hero-k">年<small>ことしの一字</small></div>
+    <svg class="enso" viewBox="0 0 320 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="sumi" x2=".9" y2=".5"><stop stop-color="#181815"/><stop offset=".54" stop-color="#342f2b"/><stop offset="1" stop-color="#70665a"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#sumi)">
+        <path d="M235 57C159 4 21 56 36 173S192 325 260 239Q321 157 244 76" stroke-width="7"/>
+        <path d="M226 50C105-10 3 102 49 219" stroke-width="11"/>
+        <path d="M206 40Q140 13 80 61" stroke-width="14"/>
+        <path d="M60 239Q111 303 199 282" stroke-width="3"/>
+        <path class="bristle" d="M237 53C145-12 9 58 31 184S219 333 277 222"/>
+        <path class="bristle" d="M232 61C133 2 0 120 60 222Q98 292 182 277"/>
+        <path class="bristle" d="M213 37C139-4 12 60 25 156"/>
+        <path class="bristle" d="M47 212Q84 303 191 289T293 132"/>
+        <path class="bristle" d="M220 64Q284 104 274 181"/>
+      </g>
+      <g class="splatter">
+        <circle cx="33" cy="83" r="3.9"/><circle cx="23" cy="72" r="1.3"/><circle cx="74" cy="41" r="1.8"/>
+        <circle cx="268" cy="250" r="2.6"/><circle cx="266" cy="257" r="1.1"/><circle cx="250" cy="260" r="1.8"/>
+      </g>
+      <g fill="#b28b47" transform="rotate(22 155 155)"><rect x="203" y="14" width="8" height="6"/><rect x="214" y="21" width="4" height="4"/><rect x="91" y="274" width="6" height="9"/><rect x="84" y="285" width="5" height="3"/></g>
+    </svg>
+    <div class="hero-k">年<small>二〇二六</small></div>
   </div>
   <h1>ことしの一字</h1>
   <p class="lead">10の質問に答えるだけ。<br>あなたの一年を、漢字ひと文字に。</p>
@@ -409,14 +457,140 @@ function finish(){
   $("bar").style.transform = "scaleX(1)";
   var id = score(ans);
   show("loading");
-  setTimeout(function(){ openResult(id, true); }, reduce ? 200 : 1300);
+  setTimeout(function(){ openResult(id, true); }, reduce ? 0 : 740);
 }
 function shareText(r, mine){
   return mine ? "わたしの今年をあらわす一字は「"+r.k+"」（"+r.t+"）でした。あなたの一字は？くらべてみよう"
               : "今年をあらわす漢字一文字、診断してみない？";
 }
 function resultUrl(id){ return SITE + "?vs=" + id; }
-var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v&&K[v]?v:null})();
+var VS=(function(){var v=new URLSearchParams(location.search).get("vs");return v&&ORDER.indexOf(v)>=0?v:null})();
+// 文字ごとに手描きした筆の通り道。縦横とも0～9、数字2つで1点、空白で筆を離す。
+// 文字の形は端末のフォントのまま使い、線の近いところから順に墨をのせる。
+var hand="0232 101918 0433 ", thread="200221 31230233 2334 1419 0608 2537 ",
+    word="1021 0232 1333 1434 1619 163638 1838 ", road="0021 03232617 08175999",
+    fire="0306 3224 104508 2537 ", field="0005 003035 0232 0434 ",
+    tree="1595 4459 4508 4598", pair="4191 4393 5096 7396 4595 4797 4999",
+    market="4292 6064 5383 4546 459596 577508 77799998",
+    bird="5113 3239 6072 3292 6298 3494 3696 3898";
+var brushMap={
+ 挑:hand+"4163 6397 4466 6394 823899 82899798",
+ 楽:"5041 3134 316164 3262 3464 0122 0423 9272 7384 "+tree,
+ 縁:thread+"518173 5282 4494 6445 65867968 756648 756849 9586 7599",
+ 進:"6023 4247 7081 4292 7277 4393 4595 4797 "+road,
+ 耐:"0151 3023 0309 03535948 2329 3339 6292 808978 6476",
+ 笑:"2003 1141 2133 6053 6191 7283 8315 1696 445628 5598",
+ 変:"4051 0191 313314 616453 2204 7294 352604 35856519 3599",
+ 食:"4003 4093 4253 232938 237376 2474 2676 8796 4699",
+ 推:hand+bird,
+ 眠:field+"1535 1838 515938 519194 5494 74789899 5696",
+ 学:"1122 4052 8162 0304 039384 257546 465944 0797",
+ 旅:"1021 0343 1309 13343928 6052 5292 9445 555969 9676 6599",
+ 整:"0151 0203 025253 0353 2025 2305 2355 7062 6292 8265 6295 1696 4569 5797 2729 0999",
+ 燃:fire+"5043 51816246 5263 4354 6494 707545 7496 8091 3839 5859 6779 8799",
+ 芽:"0191 3032 6062 1393 2416 0696 707968 669309",
+ 友:"0292 30350309 2494772799 2499",
+ 夢:"0191 3032 6062 1314 138384 3334 6364 1484 0506 059586 4627 45764819 2748",
+ 創:"3003 3063 2242 13350608 135355 1454 1555 1719 175759 1959 7176 909988",
+ 遊:"4051 3262 434637 43555747 7062 7292 739384 848777 6595 "+road,
+ 光:"4044 1133 8263 0494 343609 64698998",
+ 翔:"0011 4021 0242 1444 0646 2229 51717968 5263 5665 81919988 8293 8594",
+ 絆:thread+"5264 9284 7079 4494 5797",
+ 和:"4101 0343 2029 2307 2346 5358 539398 5898",
+ 歩:"4043 4191 1213 0393 444637 2517 6596 765929",
+ 勝:"101709 11313928 1333 1535 4052 9172 4393 6596 609509 7496 56868978 666849",
+ 粘:"0022 4122 0343 2029 2308 2346 6065 6292 4549 459599 4999",
+ 癒:"4051 2191 212608 0113 0615 6324 6394 5575 3539 35555948 3656 3757 6567 858978 2839 48597988 5868 8799",
+ 家:"4051 0103 019283 1393 4315 44765948 544704 553719 8465 6599",
+ 走:"1191 4043 0494 4459 5696 262708 265999",
+ 音:"4051 0181 2133 7163 0494 2529 258589 2787 2989",
+ 読:word+market,
+ 探:hand+"4142 419192 6244 72749493 4595 7079 7549 7599",
+ 風:"111608 1181789996 7323 4448 2426 247476 2676 2877 6778",
+ 恵:"0191 2225 228285 2484 2585 4046 1709 26297988 4657 7799",
+ 福:"1021 033314 1419 1436 4191 5354 538384 5484 4649 469699 6669 4797 4999",
+ 跳:"0103 013133 0333 2327 0508 2535 0837 4263 6397 4466 6394 823899 82899798",
+ 磨:"4051 2191 212608 2353 4145 4325 4355 6393 7175 7365 7395 2696 4637 4749 478789 4989",
+ 守:"4051 0103 019183 0494 636958 2537",
+ 結:thread+"4292 6064 5494 4549 459599 4999",
+ 咲:"0107 013137 0737 4052 9082 4292 4595 646749 6599",
+ 静:"0141 1242 0343 1034 1519 15454938 1646 1747 7052 629372 55759598 4696 5797 737968",
+ 話:word+"9142 4494 6466 5659 569699 5999",
+ 考:"1151 3033 0393 805306 4585 4547888919",
+ 自:"4031 2129 218189 2383 2686 2989",
+ 想:"0242 2025 2205 2245 5155 519195 5292 5494 5595 1709 26297988 4657 7799",
+ 迷:"4152 9172 3393 6067 6337 6397 "+road,
+ 転:"0141 1215 124245 1343 1545 2029 0646 5191 5494 645887 7799",
+ 始:"202437 0303432709 0333 704388 8294 4549 459599 4999",
+ 続:thread+market,
+ 甘:"0393 2029 7079 2575 2878",
+ 祭:"2002 21412405 1222 0323 619172 5195 2474 1595 454938 2709 6799",
+ 星:"2124 218184 2282 2484 2517 2696 4549 1787 0999",
+ 海:"0011 0314 0916 5042 4292 534878 53838288 5364 6696 5667 3898",
+ 空:"4051 0103 019283 3215 62658483 1686 4648 0999",
+ 道:"4051 9172 3292 6253 4347 438387 4484 4686 4787 "+road,
+ 技:hand+"4292 6064 54947639 5499",
+ 優:"3004 2229 4191 6152 5254 528284 5383 5484 4546 459596 4657 565776 6676 8696 6748 57874839 6799",
+ 元:"1181 0494 343609 64698998",
+ 驚:"0050 1112 3132 2103 21515343 1213 123233 1333 7162 6292 8263 6293 2494 2226 2585 2585 4585 26279998 1809 3839 5869 7889",
+ 爆:fire+"5253 529293 5191 5393 4494 5556 7576 4696 5547 7597 4758 4958 666958 9788 7899",
+ 集:"4013 2225 5061 2292 5355 2393 2494 2595 0696 4549 4609 4699"
+};
+function writeInk(letter){
+  var host=$("rk");
+  if(reduce||!brushMap[letter])return;
+  var sheet=document.createElement("canvas"),size=320;
+  sheet.width=sheet.height=size;
+  var ctx=sheet.getContext("2d",{willReadFrequently:true});
+  if(!ctx)return;
+  ctx.font="800 310px "+getComputedStyle(host).fontFamily;
+  ctx.textBaseline="middle";ctx.textAlign="center";
+  var g=ctx.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,"#655949");g.addColorStop(.45,"#181714");g.addColorStop(.74,"#26211d");g.addColorStop(1,"#534e45");
+  ctx.fillStyle=g;ctx.fillText(letter,size/2,size/2);
+  var ink=ctx.getImageData(0,0,size,size), data=ink.data;
+  var lines=[],strokes=brushMap[letter].trim().split(/ +/);
+  strokes.forEach(function(s,n){
+    for(var j=2;j<s.length;j+=2){
+      var x=+s[j-2], y=+s[j-1], dx=s[j]-x,dy=s[j+1]-y;
+      if(dx||dy) lines.push({x:x,y:y,dx:dx,dy:dy,len:dx*dx+dy*dy,n:n,step:j/2-1,total:s.length/2-1});
+    }
+  });
+  // 字形からはみ出さないよう、墨のある画素だけを一度、近くの筆跡に割り当てる。
+  var times=Array.from({length:60},function(){return []});
+  for(var i=3;i<data.length;i+=4){
+    if(!data[i])continue;
+    var px=((i>>2)%size)*10/size-.5,py=((i>>2)/size|0)*10/size-.5;
+    var nearest=1e3,time=0;
+    for(var j=0;j<lines.length;j++){
+      var l=lines[j],x=px-l.x,y=py-l.y;
+      var u=Math.max(0,Math.min(1,(x*l.dx+y*l.dy)/l.len));
+      x-=u*l.dx;y-=u*l.dy;
+      var d=x*x+y*y;
+      if(d<nearest){nearest=d;time=l.n+(l.step+u)/l.total;}
+    }
+    times[Math.min(59,Math.floor(time/strokes.length*60))].push(i);
+  }
+  var original=new Uint8ClampedArray(data);
+  data.fill(0);ctx.clearRect(0,0,size,size);
+  sheet.setAttribute("aria-hidden","true");host.appendChild(sheet);
+  host.classList.add("writing");
+  var frame=0,start=performance.now();
+  function stroke(now){
+    if(!sheet.isConnected)return;
+    var end=Math.min(60,1+Math.floor((now-start)/12));
+    while(frame<end){
+      times[frame++].forEach(function(i){
+        data[i]=original[i]; data[i-1]=original[i-1]; data[i-2]=original[i-2]; data[i-3]=original[i-3];
+      });
+    }
+    ctx.putImageData(ink,0,0);
+    if(frame<60)requestAnimationFrame(stroke);
+    else {sheet.className="dry";}
+  }
+  requestAnimationFrame(stroke);
+}
+
 function openResult(id, mine){
   var r = K[id]; if (!r) return;
   resultId = id; mineNow = mine;
@@ -440,6 +614,7 @@ function openResult(id, mine){
   $("again").textContent = mine ? "もう一度診断する" : "自分もやってみる";
   var sec=$("result"); sec.classList.remove("on"); void sec.offsetWidth;
   show("result");
+  writeInk(r.k);
   try { history.replaceState(null, "", "?k="+id); } catch(e){}
   document.title = "「"+r.k+"」"+r.t+" ｜ ことしの一字";
 }
@@ -547,7 +722,7 @@ if (VS){ var st=$("start"); if(st) st.insertAdjacentHTML("beforebegin",'<div cla
 try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 $("hsb").addEventListener("click",hsOpen);(function(){var n=hsGet().length;if(n)$("hsb").textContent="これまでの結果（"+n+"）";})();
 var p = new URLSearchParams(location.search).get("k");
-if (p && K[p]) openResult(p, false);
+if (p && ORDER.indexOf(p)>=0) openResult(p, false);
 })();
 </script>
 </body>
