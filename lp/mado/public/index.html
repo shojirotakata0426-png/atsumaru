@@ -276,6 +276,9 @@ body{background:var(--bg)}
 }
 
 </style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -634,6 +637,47 @@ const ani=k=>'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+AN
 function emblem(era){const sym={'平安時代':'月','戦国時代':'刀','江戸時代':'灯','明治時代':'明','古代エジプト':'☥','中世ヨーロッパ':'城','古代ギリシャ':'神','大航海時代':'錨','1920年代のパリ':'巴','古代中国':'龍','縄文時代':'土','ずっと未来の火星':'星'}[era]||'魂';
   return '<svg viewBox="0 0 120 120"><defs><radialGradient id="eg" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#c9963a"/></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#eg)"/><circle cx="60" cy="60" r="46" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-dasharray="3 5"/><text x="60" y="76" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="46" fill="#5a3a1a">'+sym+'</text></svg>'}
 /* ---- ホーム ---- */
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
 function home(){show('vHome');const fn=qp('f'),fs=+qp('s');let from=null;if(fn&&fs){from={n:fn.slice(0,12),s:fs,a:qp('a')||'cat',j:(qp('j')||'').slice(0,20)};ls.set('mado_from',from)}
   const me=ls.get('mado_me',{});const mo=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(me.m==i+1?' selected':'')+'>'+(i+1)+'月</option>').join('');const da=Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'"'+(me.d==i+1?' selected':'')+'>'+(i+1)+'日</option>').join('');
   $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="portal" viewBox="0 0 326 218" fill="none" role="button" tabindex="0" aria-label="窓の景色を切り替える" aria-pressed="false"> <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#103656"/><stop offset=".5" stop-color="#41899b"/><stop offset=".8" stop-color="#f5c792"/><stop offset="1" stop-color="#ed9560"/></linearGradient><clipPath id="arches"><path d="M87 204V91a76 76 0 1 1 152 0v113Z"/></clipPath></defs> <g stroke="#cfad70" stroke-width="1"><path d="M27 205h272M61 212h204M77 204V91a86 86 0 0 1 172 0v113M82 204V91a81 81 0 0 1 162 0v113M73 95h13m154 0h13M73 101h13m154 0h13"/> <path d="M13 132h36V85H20m260-46h24v36h17M40 24v24h30" stroke-dasharray="1 4"/> <path fill="#ffe2a1" d="M49 70l2 13 9 2-9 2-2 13-2-13-9-2 9-2zM280 123l2 12 8 2-8 2-2 12-2-12-8-2 8-2z"/> <circle cx="42" cy="143" r="2"/><circle cx="300" cy="86" r="2"/><circle cx="282" cy="49" r="3"/></g> <g clip-path="url(#arches)"> <path d="M79 0h166v206H79z" fill="url(#dusk)"/> <path class="aurora" d="M80 0h168v153H80Z" fill="#e88966" opacity="0"/><g fill="#fff5bd" class="constellation"><circle cx="127" cy="56" r="1.4"/><circle cx="136" cy="41" r=".8"/><circle cx="110" cy="72" r=".8"/><circle cx="151" cy="31" r="1.25"/><circle cx="102" cy="97" r="1.5"/><circle cx="205" cy="42" r="1.5"/><path class="meteor" d="M195 27l-18 9 24-10Z"/></g><g class="hills"><g class="moonGlow"><circle cx="185" cy="67" r="24" fill="#fff1ba"/><circle cx="185" cy="67" r="32" stroke="#fff1ba" opacity=".35"/> </g><path class="mist" d="M87 119h33l10-4h21M177 105h37l10-4h23M120 68h27l5-3h9" stroke="#fff9db" stroke-opacity=".7"/> <path d="M85 144l32-27 22 13 47-41 56 53v30H85Z" fill="#548391"/><path d="M161 111l25-22 22 21-15-6-6 2-4-4z" fill="#fff2d8"/> <path d="M85 151l20-5 40-12 41 10 57-24v42H85Z" fill="#295365"/> <path d="M84 153h159v51H84z" fill="#255775"/><path class="lake" d="M110 161h98m-77 5h39m9 0h12m-60 7h58m-23 6h53m-79 7h30m4 4h18" stroke="#e9c388" stroke-width="1.6"/> <path d="M78 128q51 17 68 48t103-7v41H78" fill="#0c2d39"/><path d="M78 200l43-15 30 10 33-3 68-8v26H78Z" fill="#081923"/> <g fill="#092735"><path d="M100 96l-11 38h5l-9 15h31l-11-15h5zM220 125l-9 28h4l-6 19h26l-8-19h3zM231 110l-9 28h5l-8 18h26l-8-18h3z"/></g> <path class="swallows" d="M144 100q5-1 8 3 3-6 8-5m-27-8q3-1 6 2 2-4 6-4" stroke="#163447" stroke-width="1.6"/></g> <path class="shutter l" d="M84 0h80v207H84Z" fill="#18313b" stroke="#efcc82"/> <path class="shutter r" d="M163 0h80v207h-80Z" fill="#18313b" stroke="#efcc82"/> </g><path d="M87 204V91a76 76 0 1 1 152 0v113Z" stroke="#ffe5b1" stroke-width="2"/></svg>'+
@@ -645,11 +689,13 @@ function home(){show('vHome');const fn=qp('f'),fs=+qp('s');let from=null;if(fn&&
     '<div class="feat"><div><b>30</b>種の前世</div><div><b>16</b>種の来世</div><div><b>16</b>の前世の関係</div></div>'+
     atsumaruCard('mado_home','前世の仲間と、今世で遊ぼう')+footer()+'</div>';
   const portal=$('vHome').querySelector('.portal');
-  portal.onclick=()=>{portal.setAttribute('aria-pressed',portal.classList.toggle('sunset'));hap(8)};
+  function changeSky(){portal.setAttribute('aria-pressed',portal.classList.toggle('sunset'))}
+  const pinSky=playArtwork(portal,3200,changeSky);
+  portal.onclick=()=>{pinSky();changeSky();hap(8)};
   portal.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();portal.click()}};
   $('mGo').onclick=()=>{const n=$('mN').value.trim();if(!n){toast('名前を入れてね');return}const m=+$('mM').value,d=+$('mD').value;ls.set('mado_me',{n,m,d});hap(15);run(n,m,d)}}
 /* ---- 儀式 ---- */
-function run(n,m,d){if(quietUI()){history.replaceState(null,'','./');result(n,m,d,true);return}show('vRun');$('vRun').innerHTML='<div class="ritual"><div class="opening">'+document.querySelector('.portal').outerHTML.replace('role="button"','aria-hidden="true"').replace('tabindex="0"','').replaceAll('dusk','duskRun').replaceAll('arches','archesRun')+'</div><p id="rTxt">魂の記録をさかのぼっています…</p></div>';const T=['魂の記録をさかのぼっています…','時代がみえてきました…','前世のあなたは…'];let i=0;const iv=setInterval(()=>{i++;if(i<T.length)$('rTxt').textContent=T[i];else{clearInterval(iv);history.replaceState(null,'','./');result(n,m,d,true)}},560)}
+function run(n,m,d){if(quietUI()){history.replaceState(null,'','./');result(n,m,d,true);return}show('vRun');$('vRun').innerHTML='<div class="ritual"><div class="opening">'+document.querySelector('.portal').outerHTML.replace('data-still=""','').replace('aria-pressed="true"','').replace('aria-pressed="false"','').replace('role="button"','aria-hidden="true"').replace('tabindex="0"','').replaceAll('dusk','duskRun').replaceAll('arches','archesRun')+'</div><p id="rTxt">魂の記録をさかのぼっています…</p></div>';const T=['魂の記録をさかのぼっています…','時代がみえてきました…','前世のあなたは…'];let i=0;const iv=setInterval(()=>{i++;if(i<T.length)$('rTxt').textContent=T[i];else{clearInterval(iv);history.replaceState(null,'','./');result(n,m,d,true)}},560)}
 /* ---- 結果 ---- */
 function result(n,m,d,fresh){show('vRes');const S=soul(n,m,d);const j=S.job;const from=ls.get('mado_from',null);let relH='';
   if(from&&from.s!==S.seed){const r=relation(S.seed,from.s,n,from.n);relH='<div class="sec">'+esc(from.n)+' さんとの前世の関係</div><div class="card sec2 rel"><div class="two"><div><div class="an">'+ani(S.ani[0])+'</div><b>'+esc(n)+'</b></div><span style="font-size:22px;color:var(--gold)">∞</span><div><div class="an">'+ani(from.a)+'</div><b>'+esc(from.n)+'</b></div></div><small style="font-size:11px;color:var(--sub);letter-spacing:.2em">縁の深さ</small><div class="pct">'+r.pct+'<span>%</span></div><h4>'+esc(r.R[0])+'</h4><p>'+esc(r.R[1])+'</p></div>'}
