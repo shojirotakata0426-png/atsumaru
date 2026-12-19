@@ -311,12 +311,26 @@ body{background-color:#fff8e8;background-image:radial-gradient(#ce9b5328 .8px,tr
 .little span em{font-size:11px;font-style:normal}
 .inbox button.btn{border-radius:16px!important;box-shadow:0 4px #93341b!important}
 </style>
-</head>
+<style>
+.specimen img{height:auto;display:none}
+.specimen[data-kind="one"] #mugi,.specimen[data-kind="day"] #windowCat,.specimen[data-kind="two"] #pairCats{display:block}
+.specimen:is([data-kind="two"],[data-kind="day"]) img{width:74%;left:13%}
+.specimen[data-kind="two"] i:nth-of-type(1),.specimen[data-kind="day"] i:nth-of-type(1){left:0;top:5%}
+.specimen[data-kind="two"] i:nth-of-type(2),.specimen[data-kind="day"] i:nth-of-type(2){top:-3%;left:42%;width:14%;font-size:7cqw}
+.specimen[data-kind="two"] i:nth-of-type(3),.specimen[data-kind="day"] i:nth-of-type(3){right:0;top:8%}
+.specimen[data-kind="two"] i:nth-of-type(4),.specimen[data-kind="day"] i:nth-of-type(4){bottom:25%;left:1%}
+.specimen[data-kind="two"]:before{background:#ffe2d7}
+.specimen[data-kind="day"]:before{background:#c9ebdb}
+@media(prefers-reduced-motion:no-preference){
+ .specimen img{animation:changeScene .32s ease-out}
+ @keyframes changeScene{from{opacity:0;translate:0 6px}}
+}
+</style></head>
 <body>
 <div class="wrap">
   <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">夢</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
   <section class="view on" id="vMain">
-    <div class="hero stg"><button type="button" class="specimen" title="猫をタップすると考えごとが変わるよ" aria-label="猫をタップして考えごとを変える"><img id="mugi" width="888" height="592" style="height:auto" fetchpriority="high" src="./mugi.webp" alt="本の上で夢を見る猫"><i>眠</i><i>夢</i><i>恋</i><i>食</i></button><h1>アタマ<span>ノ</span>ナカ</h1><p>いま、何でいっぱい？　名前でのぞいてみよう。</p></div>
+    <div class="hero stg"><button type="button" class="specimen" title="猫をタップすると考えごとが変わるよ" aria-label="猫をタップして考えごとを変える"><img id="mugi" width="888" height="592" style="height:auto" fetchpriority="high" src="./mugi.webp" alt="本の上で夢を見る猫"><img id="pairCats" width="840" height="560" src="./pair.webp" alt="絵本を読む2匹の猫"><img id="windowCat" width="840" height="560" src="./day.webp" alt="朝の窓辺で小鳥と遊ぶ猫"><i>眠</i><i>夢</i><i>恋</i><i>食</i></button><h1>アタマ<span>ノ</span>ナカ</h1><p>いま、何でいっぱい？　名前でのぞいてみよう。</p></div>
     <div class="mode" id="mode"><button data-m="one" class="on">ひとり</button><button data-m="two">くらべる</button><button data-m="day">今日のアタマ</button></div>
     <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="ニックネーム" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
     <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="16" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="16" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
@@ -616,8 +630,17 @@ const KC={'H':'#ff3fd0','秘':'#ffd9ec','金':'#ffe34d','欲':'#9b8cff','嘘':'#
 const PALX=['#ffd166','#7ee8fa','#f4a3ff','#9effa8','#ffadad','#a0c4ff','#ffc6ff','#fdffb6','#caffbf','#ffd6a5'];
 const kcol=ch=>KC[ch]||PALX[hash(ch)%PALX.length];
 const BRAINC='#154f48';
-const mugi=document.getElementById('mugi')
-function dreams(canvas,list){
+const mugi=document.getElementById('mugi'),windowCat=document.getElementById('windowCat'),sora=new Image()
+sora.src='./sora.webp'
+function sceneFor(m){
+ const hero=document.querySelector('.specimen')
+ hero.dataset.kind=m
+ document.querySelector('.hero p').textContent=m==='two'?'ふたりの考えごと、どれだけ重なる？':m==='day'?'今日の気分は？　毎日、結果が変わるよ。':'いま、何でいっぱい？　名前でのぞいてみよう。'
+ const labels=m==='two'?'友楽笑遊':m==='day'?'朝幸空旅':'眠夢恋食'
+ hero.querySelectorAll('i').forEach((item,i)=>item.textContent=labels[i])
+}
+sceneFor('one')
+function dreams(canvas,list,art){
  const g=canvas.getContext('2d'),s=canvas.width/1000,pc=pctRound(list),mini=!!canvas.closest('.two')
  const center=list.find(x=>x.L===2)||list[0]
  const chosen=[center,...list.filter(x=>x!==center)].slice(0,3)
@@ -637,7 +660,7 @@ function dreams(canvas,list){
   for(const [x,y,r] of [[204,134,24],[786,144,27],[104,624,16],[881,682,19],[248,212,10],[862,233,8]]){
     g.save();g.translate(x,y);g.scale(r,r);g.fillStyle='#d88628';g.fill(new Path2D('M0 -1.35 Q.06 -.09 1 0Q.08 .08 0 1.35 Q-.08 .09 -1 0Q-.08 -.08 0 -1.35'));g.restore()
   }
-  if(mugi.naturalWidth)g.drawImage(mugi,110,490,738,492)
+  if(art.naturalWidth)g.drawImage(art,art===windowCat?131:art===sora?150:110,490,738,492)
   chosen.forEach((x,i)=>{
    const [cx,cy,R,color,ink,angle]=spots[i],p=Math.min(1,Math.max(0,(ms-i*130)/400))
    if(!p)return
@@ -657,16 +680,16 @@ function dreams(canvas,list){
  frame(start)
 }
 
-function renderMap(canvas,name,day,px){const S=px||900;canvas.width=S;canvas.height=S;const g=canvas.getContext('2d');const k=S/1000;const dat=brainData(name,day),seeds=dat.seeds;const m=brainMask();
+function renderMap(canvas,name,day,px,second=false){const S=px||900;canvas.width=S;canvas.height=S;const g=canvas.getContext('2d');const k=S/1000;const dat=brainData(name,day),seeds=dat.seeds;const m=brainMask();
   g.clearRect(0,0,S,S);
   // 領域わけ（低解像度で計算）
   const R=250,sc=1000/R,id=new Int8Array(R*R).fill(-1),area=new Array(seeds.length).fill(0);
   for(let y=0;y<R;y++){const Y=Math.floor(y*sc+sc/2);for(let x=0;x<R;x++){const X=Math.floor(x*sc+sc/2);if(!m[Y*1000+X])continue;let b=-1,bd=1e18;for(let i=0;i<seeds.length;i++){const s=seeds[i],d=(X-s.x)**2+(Y-s.y)**2-s.w;if(d<bd){bd=d;b=i}}id[y*R+x]=b;area[b]++}}
   const tot=area.reduce((a,b)=>a+b,0)||1;
   const agg={};seeds.forEach((s,i)=>{if(!area[i])return;if(!agg[s.ch])agg[s.ch]={ch:s.ch,p:0,L:s.L};agg[s.ch].p+=area[i]/tot;agg[s.ch].L=Math.max(agg[s.ch].L,s.L)});
-  const list=Object.values(agg).sort((a,b)=>b.p-a.p);list.rare=dat.rare;dreams(canvas,list);return list}
+  const list=Object.values(agg).sort((a,b)=>b.p-a.p);list.rare=dat.rare;dreams(canvas,list,day&&windowCat.naturalWidth?windowCat:second&&sora.naturalWidth?sora:mugi);return list}
 function pctRound(list){const raw=list.map(x=>x.p*100),fl=raw.map(Math.floor);let rem=100-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(rem>0){fl[i]++;rem--}});return fl}
-async function fonts(){try{await mugi.decode()}catch{}try{await Promise.all([document.fonts.load('800 80px "Shippori Mincho B1"','頭愛恋'),document.fonts.load('900 80px "Zen Maru Gothic"','H')])}catch(e){}}
+async function fonts(){try{await Promise.allSettled([mugi.decode(),sora.decode(),windowCat.decode()])}catch{}try{await Promise.all([document.fonts.load('800 80px "Shippori Mincho B1"','頭愛恋'),document.fonts.load('900 80px "Zen Maru Gothic"','H')])}catch(e){}}
 function addHist(n){let h=ls.get('atama_hist',[]);h=[n,...h.filter(x=>x!==n)].slice(0,8);ls.set('atama_hist',h);drawHist()}
 function drawHist(){const h=ls.get('atama_hist',[]);$('hist').innerHTML=h.map(n=>'<button>'+esc(n)+'</button>').join('');$('hist').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(MODE==='two'){if(!$('nmA').value)$('nmA').value=b.textContent;else $('nmB').value=b.textContent}else{$('nm').value=b.textContent;one()}})}
 const LAYN=['表面（みんなに見せてる顔）','まんなか（ふだんの気持ち）','いちばん奥（心の底の本音）'];
@@ -674,7 +697,7 @@ function legend(list,pc){const idx=list.map((x,i)=>i);return [2,1,0].map(L=>{con
 /* ---- ひとり ---- */
 async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れてね');$('nm').focus();return}const day=MODE==='day';hap(15);addHist(n);await fonts();
   $('out').innerHTML='<div class="stage scanning" id="stg"><canvas id="cv"></canvas><div class="scan"></div></div><div class="who"><small>'+(day?'TODAY\'S ATAMA':'ATAMA NO NAKA')+'</small><b>'+esc(n)+(day?' の今日のアタマ':' のアタマノナカ')+'</b></div><div id="legBox"></div>';
-  const c=$('cv');const st=$('stg');c.width=c.height=900;if(mugi.naturalWidth)c.getContext("2d").drawImage(mugi,99,441,664,443);
+  const c=$('cv');const st=$('stg');c.width=c.height=900;const startImage=day&&windowCat.naturalWidth?windowCat:mugi;if(startImage.naturalWidth)c.getContext("2d").drawImage(startImage,day?118:99,441,664,443);
   history.replaceState(null,'','?n='+encodeURIComponent(n)+(day?'&d=1':''));
   setTimeout(()=>{if(!c.isConnected)return;const list=renderMap(c,n,day,900);st.classList.remove('scanning');hap([10,30,10]);const pc=pctRound(list);const R=list.rare;const deep=list.filter(x=>x.L===2).sort((a,b)=>b.p-a.p)[0];
     if(R){st.classList.add('rare');confetti(80,['#ffd34d','#ff7aa8','#9b7cff','#fff'])}
@@ -686,7 +709,7 @@ async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れ�
 /* ---- ふたり ---- */
 async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりの名前を入れてね');return}hap(15);addHist(a);addHist(b);await fonts();
   $('out').innerHTML='<div class="two" style="margin-top:14px"><div class="card"><canvas id="cA"></canvas><b>'+esc(a)+'</b></div><div class="card"><canvas id="cB"></canvas><b>'+esc(b)+'</b></div></div><div id="cmpBox"><div class="spin"></div></div>';
-  const left=$('cA');setTimeout(()=>{if(!left.isConnected)return;const la=renderMap($('cA'),a,false,600),lb=renderMap($('cB'),b,false,600);const ma={},mb={};la.forEach(x=>ma[x.ch]=x.p);lb.forEach(x=>mb[x.ch]=x.p);
+  const left=$('cA');setTimeout(()=>{if(!left.isConnected)return;const la=renderMap($('cA'),a,false,600),lb=renderMap($('cB'),b,false,600,true);const ma={},mb={};la.forEach(x=>ma[x.ch]=x.p);lb.forEach(x=>mb[x.ch]=x.p);
     let ov=0;Object.keys(ma).forEach(k=>{if(mb[k])ov+=Math.min(ma[k],mb[k])});const shared=Object.keys(ma).filter(k=>mb[k]);
     const pct=Math.max(12,Math.min(99,Math.round(ov*100*1.6+20+(hash([a,b].sort().join('|'))%12))));const msg=pct>=80?['頭の中がそっくり','言わなくても通じ合える、まるで双子みたいなふたり']:pct>=60?['かなり気が合う','考えていることが重なる場面が多いふたり']:pct>=40?['いいバランス','ちがうところが、おたがいの刺激になるふたり']:['正反対で面白い','頭の中はまったくちがう。だからこそ、話すと発見がいっぱい'];
     $('cmpBox').innerHTML='<div class="card cmp" style="margin-top:12px"><small class="muted" style="font-size:11px;letter-spacing:.3em">SYNC RATE</small><div class="pct">'+pct+'<span>%</span></div><h3>'+msg[0]+'</h3><p>'+msg[1]+'</p>'+(shared.length?'<div class="share-k">'+shared.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div><p style="margin-top:8px;font-size:12px">ふたりとも頭の中にある漢字</p>':'<p style="margin-top:10px;font-size:12px">共通の漢字はありませんでした</p>')+'</div><div style="margin-top:14px"><button class="btn" id="sh2">シェアする</button></div>';
@@ -699,11 +722,11 @@ async function shareImg(n,day,list,pc){await fonts();const[c,g]=cv(1080,1500);g.
   const top=list.slice(0,4);top.forEach((x,i)=>{const X=540-top.length*100+20+i*200;g.fillStyle=['#a7e2d6','#ffdf97','#ffcdbf','#d5daf6'][i];rrect(g,X,1040,160,160,56);g.fill();g.fillStyle='#43291c';g.font='800 96px '+(/[A-Za-z？]/.test(x.ch)?'"Zen Maru Gothic"':'"Shippori Mincho B1",serif');g.textBaseline='middle';g.fillText(x.ch,X+80,1118);g.textBaseline='alphabetic';g.fillStyle='#161616';g.font='700 34px ui-monospace,monospace';g.fillText(pc[i]+'%',X+80,1250)});
   g.fillStyle='#77736a';g.font='800 34px "Shippori Mincho B1",serif';g.textAlign='left';g.fillText('アタマノナカ',60,1320);g.textAlign='right';g.font='500 24px ui-monospace,monospace';g.fillText(hostLabel(),1020,1320);return toBlob(c)}
 async function shareImg2(a,b,pct,msg){await fonts();const[c,g]=cv(1080,1500);g.fillStyle='#fff8e8';g.fillRect(0,0,1080,1500);g.translate(0,60);
-  const m1=document.createElement('canvas'),m2=document.createElement('canvas');renderMap(m1,a,false,500);renderMap(m2,b,false,500);g.drawImage(m1,30,180);g.drawImage(m2,550,180);
+  const m1=document.createElement('canvas'),m2=document.createElement('canvas');renderMap(m1,a,false,500);renderMap(m2,b,false,500,true);g.drawImage(m1,30,180);g.drawImage(m2,550,180);
   g.textAlign='center';g.fillStyle='#161616';g.font='800 50px "Shippori Mincho B1",serif';fitText(g,a,280,720,460);fitText(g,b,800,720,460);g.font='800 60px "Shippori Mincho B1",serif';g.fillText('シンクロ率',540,880);g.font='800 220px "Shippori Mincho B1",serif';g.fillStyle='#e8432f';g.fillText(pct+'%',540,1100);g.fillStyle='#161616';g.font='800 50px "Shippori Mincho B1",serif';g.fillText(msg,540,1190);
   g.fillStyle='#77736a';g.font='800 34px "Shippori Mincho B1",serif';g.textAlign='left';g.fillText('アタマノナカ',60,1320);g.textAlign='right';g.font='500 24px ui-monospace,monospace';g.fillText(hostLabel(),1020,1320);return toBlob(c)}
 /* ---- 初期化 ---- */
-function setMode(m){MODE=m;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('form1').hidden=m==='two';$('form2').hidden=m!=='two';$('go').textContent=m==='day'?'今日を見る':'のぞく';$('out').innerHTML=''}
+function setMode(m){MODE=m;sceneFor(m);document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('form1').hidden=m==='two';$('form2').hidden=m!=='two';$('go').textContent=m==='day'?'今日を見る':'のぞく';$('out').innerHTML=''}
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{hap();setMode(b.dataset.m)});
 $('go').onclick=one;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)one()});$('go2').onclick=two;
 $('atm').innerHTML=atsumaruCard('atama','頭の中をのぞいたら、つぎは遊ぼう');$('ft').innerHTML=footer();drawHist();
