@@ -211,7 +211,7 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
 .lead{margin-top:23px;font-size:clamp(13px,3.65vw,15px);text-wrap:balance}
 #start{border-radius:9px;box-shadow:inset 0 0 0 4px #b8322a,inset 0 0 0 5px #eab87f,0 4px 0 #781f1a}
 .cover.open{animation:unwrap .45s ease-in both}
-@keyframes unwrap{to{opacity:0;transform:perspective(900px) rotateY(-92deg)}}
+@keyframes unwrap{to{opacity:0;transform:perspective(1850px) rotateY(-92deg)}}
 .sheet,.card,.panel{border-radius:3px 9px 9px 3px}
 .sheet,.card{box-shadow:inset 4px 0 #ede4cb,inset 6px 0 #fffef4,1px 2px #e0d4b5,2px 4px #f8f0db,0 9px 15px #00150b55}
 .card{background-image:linear-gradient(103deg,#b9994c0c,#fff5,#b9994c0d),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.51 .21' stitchTiles='stitch' numOctaves='3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23p)' opacity='.13'/%3E%3C/svg%3E")}
@@ -242,7 +242,7 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
 .cover{cursor:pointer;transform-origin:left 50%;touch-action:manipulation}
 .cover .art use[href="#gift"]{transform-box:fill-box;transform-origin:center bottom}
 @media(prefers-reduced-motion:no-preference){
- .cover:not(.open){animation:bind .94s cubic-bezier(.15,.73,.3,1) backwards}
+ .cover:not(.open){animation:bind .94s cubic-bezier(.15,.73,.3,1) backwards,pagePeel 6.4s 1.4s ease-in-out infinite}
  .cover .art use[href="#gift"]{animation:toy 4s 1.15s ease-in-out infinite}
  .cover .art use[href="#gift"]:last-of-type{animation-delay:1.38s}
  .cover .art use[href="#twinkle"]{animation:glint 2.8s ease-in-out infinite}
@@ -254,12 +254,22 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
  .tbl .st svg{animation-delay:calc(var(--at, .22s) * 1.25)}
  .sheet .opt{animation:fade .35s backwards}
  .sheet .opt:nth-child(2){animation-delay:.045s}.sheet .opt:nth-child(3){animation-delay:.09s}.sheet .opt:nth-child(4){animation-delay:.135s}
- @keyframes bind{from{transform:perspective(920px) rotateY(-42deg);opacity:.2}}
+ @keyframes bind{from{transform:perspective(1850px) rotateY(-42deg);opacity:.2}}
  @keyframes toy{0%,26%,100%{transform:none}5%,21%{transform:scale(1.13,.83)}13%{transform:translateY(-11px) rotate(7deg)}}
  @keyframes glint{0%,100%{opacity:.32}42%{opacity:1}}
  @keyframes lightTree{to{fill:#ffe6a4}}
 }
 
+</style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+
+@keyframes pagePeel{
+ 0%,38%,100%{transform:perspective(1850px) rotateY(0)}
+ 18%{transform:perspective(1850px) rotateY(-23deg)}
+ 29%{transform:perspective(1850px) rotateY(-3deg)}
+ 33%{transform:perspective(1850px) rotateY(-5deg)}
+}
 </style>
 </head>
 <body>
@@ -806,7 +816,49 @@ if(Number.isInteger(pk)&&pk>=1 && pk<=N) openResult(pk,false);
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
  const book=document.querySelector('.cover');
+ playArtwork(book);
  book.onclick=()=>document.getElementById('start').click();
  book.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();book.click()}};
 
