@@ -81,6 +81,23 @@ footer a{color:#b3e4ff}
 @media(max-height:740px){
  body[data-state=end] .scores>div{padding:5px 1px}
 }
+
+.shareArt{margin:20px auto 10px;max-width:410px;text-align:center;font-size:14px}
+.shareArt small{display:block;font-size:12px;margin:4px 0 8px;letter-spacing:0}
+.shareArt div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.shareArt a{flex:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:12px;padding:6px;border-radius:12px;color:inherit;border:1px solid currentColor;touch-action:manipulation}
+.shareArt a:active{opacity:.7}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{background:radial-gradient(ellipse at 15% 29%,#19496a73,transparent 50%),#08142c}
+#sky{opacity:.94}
+.scores>div{border-top:3px solid var(--player);color:#daeaff;font-variant-numeric:tabular-nums}
+.scores .active{border-top-color:var(--player)}
+.scores strong{color:var(--player)}
+[data-state=end] .scores>div{animation:podium .42s ease-out both;animation-delay:var(--when)}
+@keyframes podium{from{opacity:0;transform:translateY(10px)}}
+[data-state=end] #field{width:min(38svh,100%)}
+.shareArt{margin-top:8px}.shareArt a{color:#b0faea;border-color:#377576;background:#0b283d}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
@@ -105,7 +122,7 @@ footer a{color:#b3e4ff}
 <button id="go"></button>
 <small id="foot"></small>
 </div></section>
-<div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
+<aside id="publicArt" class="shareArt" hidden><strong>アツマルのみんなに見せる</strong><div><a target="_blank" rel="noopener noreferrer">広場に投稿</a><a target="_blank" rel="noopener noreferrer">フレンドに送る</a><a target="_blank" rel="noopener noreferrer">ツナガルに投稿</a></div></aside><div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
 <script src="./asobi.js?v=play2" defer></script>
 <script>
 'use strict'
@@ -139,12 +156,29 @@ function chime(notes,len=.15){
 }
 $('sound').onclick=()=>{sound=!sound;put('sound',+sound);soundUI();chime([659,988])}
 soundUI()
+
+function publicLinks(title,result,url,color){
+ const args='&t='+encodeURIComponent(title)+'&r='+encodeURIComponent(result)+'&u='+encodeURIComponent(url)+'&c='+encodeURIComponent(color)
+ const main='https://atsumaru-7sn.pages.dev/?lpshare=1'+args
+ const box=$('publicArt'), links=box.querySelectorAll('a')
+ links[0].href=main
+ links[1].href=main+'&to=friends'
+ links[2].href='https://tsunagaru-578.pages.dev/?share=1'+args
+ box.hidden=false
+}
 function sky(){
  const el=$('sky'),a=el.getContext('2d'),w=innerWidth,h=innerHeight
  el.width=w;el.height=h
  let seed=72
  const rng=()=>((seed=seed*16807%2147483647)/2147483647)
- for(let i=0;i<Math.min(w*h/2350,750);i++){
+ // Paint the distant band once, away from the timing loop.
+ for(let i=0;i<240;i++){
+   const x=rng()*w,y=h*.4-(x-w*.5)*.53+(rng()-.5)*h*.35,sz=(rng()+.25)*w*.15
+   const dust=a.createRadialGradient(x,y,0,x,y,sz)
+   dust.addColorStop(0,i%4?'#3da6c617':'#ffc59216');dust.addColorStop(1,'#25629a00')
+   a.fillStyle=dust;a.fillRect(x-sz,y-sz,sz*2,sz*2)
+ }
+ for(let i=0;i<Math.min(w*h/1250,950);i++){
  let x=rng()*w,y=rng()*h,q=rng()*1.3+.22
  a.fillStyle=['#c8e8ff88','#c5c4ff66','#ffeec788'][i%3]
  a.beginPath();a.arc(x,y,q,0,tau);a.fill()
@@ -231,18 +265,19 @@ function mascot(t,hidden,win){
  spark(3,52,13,gold);spark(3,52,7,'#fff')
  c.restore()
 }
-function comet(angle,dir,t,still){
+function comet(angle,dir,t,still,fade=0){
  c.save();c.rotate(angle);c.scale(1,dir)
- if(!still) {
+ if(!still&&!reduce) {
  for(let j=45;j>0;j--){
   const a=-j*.024
-  c.globalAlpha=1-j/46
+  c.globalAlpha=(1-j/46)*(1-fade)
   arc(158,a,a+.028,j>20?'#f37587':'#ffb537',19-j*.39)
   arc(158,a,a+.028,'#fff7a6',7-j*.14)
   if(j%7===0)spark((158+(j%2?16:-16))*Math.cos(a),158*Math.sin(a),5+2*Math.sin(t*4+j),'#ffe698')
  }
  c.globalAlpha=1
  }
+ if(fade){c.restore();return}
  c.translate(158,0);c.scale(1,dir);c.rotate(-angle+.23*Math.sin(t*3))
  glow(0,0,50,'#ffb432b0')
  const star='M0 -24 L8 -9 L25 -6 L13 7 L15 23 L0 15 L-15 23 L-13 7 L-25 -6 L-8 -9Z'
@@ -268,7 +303,12 @@ function paintScene(now){
  arc(158,0,tau,'#5754bf',7);arc(158,0,tau,'#98aaff',2)
  for(let i=0;i<60;i++)arc(173,i*tau/60,i*tau/60+.003,i%5?'#abb8ecaa':'#ebe5ff',i%5?3:8)
  c.save();c.rotate(gate)
- if(result&&Math.abs(diff)<Math.PI)arc(158,Math.min(0,dir*diff),Math.max(0,dir*diff),win?mint:'#ffa77c',6)
+ if(result&&!expired&&Math.abs(diff)<Math.PI){
+  const a=dir*diff*(reduce?1:Math.min(1,(now-last)/260)),color=win?mint:'#ffae72'
+  arc(158,Math.min(0,a),Math.max(0,a),color,9)
+  arc(158,Math.min(0,a),Math.max(0,a),'#fff5da',2)
+  spark(158*Math.cos(a),158*Math.sin(a),11,color)
+ }
  glow(158,0,50,mint+'80')
  arc(158,-.15,.15,ink,24);arc(158,-.15,.15,mint,17);arc(158,-.15,.15,'#defff6',6)
  path('M138 -7 L147 0 L138 7Z',mint,ink,1)
@@ -286,9 +326,13 @@ function paintScene(now){
   c.font='bold 15px system-ui';c.fillText(first?'１周目':'２周目',0,-1)
   c.restore()
  }
+ if(hidden&&!reduce){
+  const age=(diff+rounds[r].hide)*rounds[r].period/tau
+  if(age<240)comet(gate-rounds[r].hide*dir,dir,t,false,Math.max(.001,age/240))
+ }
  if(!hidden)comet(gate+diff*dir,dir,t,result||end)
  if(win&&!reduce){
-  let q=(now-last)/1100
+  let q=(now-last)/760
   if(q<1){
    c.globalAlpha=1-q*q
    for(let i=0;i<48;i++){
@@ -305,13 +349,19 @@ function ui(title,msg,button,foot){
  $('title').textContent=title;$('msg').innerHTML=msg
  go.textContent=button;$('foot').textContent=foot
  let home=state==='home',end=state==='end'
+ $('publicArt').hidden=!end
  if(!end)$('asobiResult').replaceChildren()
  $('links').hidden=!home&&!end
  $('links').querySelector('a').href='https://atsumaru-7sn.pages.dev/?from=hoshidome_'+(home?'home':'result')
  $('options').hidden=!home;$('scores').hidden=home
  if(!home){
  const max=Math.max(...scores.map(total))
- $('scores').innerHTML=scores.map((s,i)=>'<div class="'+((end?total(s)===max:i===k)?'active':'')+'">P'+(i+1)+'<strong>'+total(s)+'</strong><span>'+[0,1,2].map(j=>s[j]??'–').join(' · ')+'</span></div>').join('')
+ const colors=[mint,'#ffbc8e','#a8caff']
+ $('scores').innerHTML=scores.map((s,i)=>{
+  const rank=1+scores.filter(v=>total(v)>total(s)).length
+  const label=(end&&n>1?rank+'位　':'')+'P'+(i+1)
+  return '<div style="order:'+(end?rank:0)+';--player:'+colors[i]+';--when:'+(rank-1)*90+'ms" class="'+((end?total(s)===max:i===k)?'active':'')+'">'+label+'<strong>'+total(s)+'</strong><span>'+[0,1,2].map(j=>s[j]??'–').join(' · ')+'</span></div>'
+ }).join('')
  }
  cancelAnimationFrame(frame)
  paintScene(performance.now())
@@ -379,6 +429,7 @@ function finish(){
  saved=put('best.'+mode,Math.max(m,old))
  chime([523,659,784,1047,784,1047],.32)
  ui(n===1?'あなたの記録':w.length>1?'引き分け！':w[0]+' 優勝！',(n===1?'':w.join('・')+'　')+'<strong>'+m+' / 300 点</strong><br>'+(saved?(fresh?'<b>端末ベスト更新！</b>':'端末ベスト　'+old+' 点'):'この端末では記録を保存できません'),'もう一度',modes[mode]+'　・　最終結果')
+ publicLinks('星止め',modes[mode]+'で'+(n===1?'':n+'人対戦、最高')+m+'点 / 300点！','https://hoshidome.pages.dev/','#195576')
  if(n===1){
   const slot=document.createElement('div')
   $('asobiResult').replaceChildren(slot)
