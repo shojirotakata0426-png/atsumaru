@@ -89,7 +89,7 @@ a{color:inherit}
 /* 採点中 */
 .grading{text-align:center;color:#f4ecd6;padding:60px 0}
 .grading .pen{width:120px;height:120px;margin:0 auto 18px;display:block}
-.grading .pen path.w{stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1.4s ease forwards}
+.grading .pen path.w{stroke-dasharray:160;stroke-dashoffset:160;animation:draw .74s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .grading p{font-family:var(--hand);font-size:20px}
 .grading small{display:block;color:#bcb293;margin-top:8px;font-size:13px}
@@ -97,7 +97,7 @@ a{color:inherit}
 /* 結果：通知表 */
 .rtop{text-align:center;color:#e9dfc4;font-size:14px;margin:4px 0 10px;letter-spacing:.08em}
 .card{background:var(--paper);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden;animation:openc .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
-@keyframes openc{from{opacity:0;transform:perspective(900px) rotateY(-28deg)}to{opacity:1;transform:none}}
+@keyframes openc{from{opacity:0;transform:perspective(900px) rotateY(28deg)}to{opacity:1;transform:none}}
 .card .hd{background:var(--pine);color:#f4ecd6;padding:12px 92px 12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.08em}
 .card .hd b{font-family:var(--hand);font-size:18px;letter-spacing:.14em;font-weight:600}
 .award{padding:22px 18px 14px;text-align:center;position:relative;border-bottom:1.5px dashed var(--rule)}
@@ -189,6 +189,52 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .snow{display:none}
 }
+
+.snow{width:100vw;max-width:100%;contain:strict}.snow i{max-width:100%}
+/* 布張りの表紙と箔押し。右端に重なった紙を見せる。 */
+:root{--hand:"Klee One","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+.cover{
+  border-radius:4px 10px 10px 4px;
+  background-image:linear-gradient(90deg,#0004,transparent 4%,#fff1 5%,#0003 6%,transparent 7%),
+    repeating-linear-gradient(89deg,#fff1 0 .45px,transparent .45px 3px),
+    repeating-linear-gradient(5deg,#ffffff08 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 60% 0%,#366451,#184332 67%,#112e26);
+  box-shadow:inset 0 1px 1px #e7f0c666,1px 1px #102c21,2px 2px #cebc95,3px 3px #ead8b0,4px 4px #cebc95,5px 5px #e8d6ad,6px 7px #18362a,5px 21px 25px -8px #00130ed9;
+  padding:24px 20px 22px 33px;margin-right:6px;transform-origin:left center;
+}
+.cover .frame{border-color:#dfbe77;box-shadow:inset 0 0 0 6px #15382732}
+.cover .frame:before{content:"";position:absolute;left:8px;top:8px;right:8px;bottom:8px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 10px,#dfbe77 10.5px 11.5px,transparent 12px) top left,radial-gradient(circle at 100% 0,transparent 10px,#dfbe77 10.5px 11.5px,transparent 12px) top right,radial-gradient(circle at 0 100%,transparent 10px,#dfbe77 10.5px 11.5px,transparent 12px) bottom left,radial-gradient(circle at 100% 100%,transparent 10px,#dfbe77 10.5px 11.5px,transparent 12px) bottom right;background-size:18px 18px;background-repeat:no-repeat}
+.cover .art{width:100%;height:137px;filter:drop-shadow(0 1px 1px #102d23)}
+.cover h1{font-size:clamp(34px,11vw,46px);text-shadow:0 2px #13251e;margin-top:8px}
+.cover .sch,.cover .namebox,.cover small{color:#e9d4a0}
+.cover .namebox{width:93%}
+.lead{margin-top:23px;font-size:clamp(13px,3.65vw,15px);text-wrap:balance}
+#start{border-radius:9px;box-shadow:inset 0 0 0 4px #b8322a,inset 0 0 0 5px #eab87f,0 4px 0 #781f1a}
+.cover.open{animation:unwrap .45s ease-in both}
+@keyframes unwrap{to{opacity:0;transform:perspective(900px) rotateY(-92deg)}}
+.sheet,.card,.panel{border-radius:3px 9px 9px 3px}
+.sheet,.card{box-shadow:inset 4px 0 #ede4cb,inset 6px 0 #fffef4,1px 2px #e0d4b5,2px 4px #f8f0db,0 9px 15px #00150b55}
+.card{background-image:linear-gradient(103deg,#b9994c0c,#fff5,#b9994c0d),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.51 .21' stitchTiles='stitch' numOctaves='3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23p)' opacity='.13'/%3E%3C/svg%3E")}
+.tbl td{white-space:normal;line-height:1.45}
+.tbl td,.tbl th{padding:9px 7px}.tbl th{padding-left:12px}
+.opt{background:#fffefaab;border-radius:3px}.opt .ck{color:#806540}
+.award h2{font-size:clamp(24px,7.5vw,31px);overflow-wrap:anywhere;animation:ribbon .45s .45s both}
+@keyframes ribbon{from{opacity:0;transform:translateY(-9px)}}
+.tbl .st svg,.seal,.mailmark svg{animation:stamped .26s cubic-bezier(.18,.89,.32,1.32) both}
+.seal{animation-delay:.71s}
+.tbl tr:nth-child(2){--at:.31s}.tbl tr:nth-child(3){--at:.39s}.tbl tr:nth-child(4){--at:.47s}
+.tbl tr:nth-child(5){--at:.55s}.tbl tr:nth-child(6){--at:.63s}.tbl tr:nth-child(7){--at:.71s}
+.tbl .st svg{animation-delay:var(--at)}
+@keyframes stamped{from{opacity:0;transform:scale(1.65) rotate(-22deg)}}
+#reply{margin-top:14px}#reply .buttons{display:flex;gap:7px;margin:12px auto 4px}
+#reply .buttons button{flex:1;font-size:13px;border:1px solid #bfa872;background:#fffdf6;border-radius:5px;padding:10px 2px}
+#reply .buttons button[aria-pressed=true]{background:#f7edce;outline:2px solid var(--red)}
+#reply svg,.mailmark svg{width:34px;height:34px;display:block;margin:0 auto 5px}
+.mailmark{display:flex;gap:10px;align-items:center;background:#fff7df;padding:10px 16px;color:#962921;font:700 16px var(--hand);margin-bottom:10px;border:3px double #c1904e}
+.mailmark svg{margin:0;flex-shrink:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.grading .pen path.w{stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -202,15 +248,25 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
       <small>REPORT CARD</small>
       <h1>通知表</h1>
       <p class="yr" id="yrLine">二〇二六年</p>
-      <svg class="art" viewBox="0 0 150 118" aria-hidden="true">
-        <g fill="none" stroke="#c9a24e" stroke-width="1.6" stroke-linecap="round">
-          <path d="M75 8v14M68 15h14M70 10l10 10M80 10l-10 10" />
-        </g>
-        <path d="M75 26 46 70h12L38 98h74L92 70h12z" fill="#2f6b52" stroke="#c9a24e" stroke-width="1.4" stroke-linejoin="round"/>
-        <rect x="68" y="98" width="14" height="12" fill="#7a5a3a"/>
-        <circle cx="64" cy="62" r="3.2" fill="#b8322a"/><circle cx="86" cy="80" r="3.2" fill="#c9a24e"/><circle cx="72" cy="88" r="3" fill="#f4ecd6"/><circle cx="82" cy="54" r="2.6" fill="#f4ecd6"/><circle cx="58" cy="90" r="2.6" fill="#b8322a"/>
-        <rect x="106" y="80" width="30" height="26" rx="2" fill="#b8322a"/><rect x="118" y="80" width="6" height="26" fill="#c9a24e"/><path d="M121 80c-8-10-14-4-8 0M121 80c8-10 14-4 8 0" fill="none" stroke="#c9a24e" stroke-width="2"/>
-        <rect x="14" y="88" width="24" height="18" rx="2" fill="#f4ecd6"/><rect x="24" y="88" width="4" height="18" fill="#b8322a"/>
+      <svg class="art" viewBox="0 0 240 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="foil" x2=".95" y2=".3"><stop stop-color="#c18b3e"/><stop offset=".35" stop-color="#f1ce7f"/><stop offset=".5" stop-color="#fff6c5"/><stop offset=".85" stop-color="#d3a856"/><stop offset="1" stop-color="#fde4a8"/></linearGradient>
+          <g id="evergreen" stroke="url(#foil)" fill="none" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M0 0L-17 29l8-3-19 28 12-3-21 26q37 13 74 0L16 51l12 3L9 26l8 3Z"/>
+            <path d="M-14 28Q1 37 15 29M-26 54Q0 71 27 54M0 82v10" />
+          </g>
+          <path id="twinkle" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z" fill="#ffe5aa"/>
+          <g id="gift"><rect y="1" width="26" height="20" fill="#9b3428" stroke="#e7bf78"/><path d="M0 6h26M13 0v21M13 1C3-14-6 0 13 1 24-14 32 0 13 1" fill="none" stroke="#fad289" stroke-width="2.4"/></g>
+        </defs>
+        <g stroke="url(#foil)" fill="none"><path d="M15 116C60 89 84 121 122 109S200 99 225 114M20 125Q172 141 220 122"/></g>
+        <use href="#evergreen" transform="translate(46 57) scale(.56)"/><use href="#evergreen" transform="translate(188 43) scale(.72)"/>
+        <path d="M120 2l3.1 7.5 8.9.6-6.9 5.6 2 8.1-7.1-4.2-7.2 4.2 2-8.1-6.7-5.6 8.8-.6Z" fill="url(#foil)"/>
+        <use href="#evergreen" transform="translate(120 26) scale(1.07)"/>
+        <g stroke="#f6da93" fill="#c0452e"><circle cx="114" cy="48" r="3.6"/><circle cx="128" cy="71" r="4"/><circle cx="96" cy="100" r="4"/><circle cx="133" cy="104" r="4"/></g>
+        <use href="#twinkle" x="71" y="34"/><use href="#twinkle" x="148" y="39"/><use href="#twinkle" x="193" y="13"/><use href="#twinkle" x="32" y="29"/><use href="#twinkle" x="219" y="67"/><use href="#twinkle" x="108" y="73"/><use href="#twinkle" x="137" y="88"/>
+        <path fill="#f4d695" d="M45 16a19 19 0 1 0 25 26 21 21 0 0 1-25-26"/>
+        <use href="#gift" x="64" y="96"/><use href="#gift" x="154" y="99"/>
+        <path stroke="#eccd86" stroke-linecap="round" stroke-width="2.8" d="M97 31h.1m-15 37h.1m114-34h.1m-33 23h.1M89 9h.1m25 87h.1m84-16h.1M28 63h.1m136-42h.1"/>
       </svg>
       <p class="sch">サンタクロースより</p>
       <div class="namebox"><span>なまえ</span><span>今年のあなたへ</span></div>
@@ -240,6 +296,7 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
 
 <section id="result" class="screen">
   <p class="rtop" id="rtop">サンタから、あなたへの通知表</p>
+  <div id="mail" class="mailmark" hidden></div>
   <div class="card" id="card">
     <div class="hd"><b id="rhd">通知表</b><span id="ryr">二〇二六年</span></div>
     <div class="award">
@@ -263,6 +320,12 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
   </div>
 
   <div id="cmp"></div>
+  <div class="panel" id="reply" hidden>
+    <h3>応援はんこを返そう</h3>
+    <p class="s" id="recipient"></p>
+    <div class="buttons" id="stamps"></div>
+    <button type="button" class="btn btn-red" id="returnLink">応援はんこのリンクをコピー</button>
+  </div>
 
   <div class="panel">
     <h3>通知表を見せ合おう</h3>
@@ -439,8 +502,8 @@ $("qarea").addEventListener("click",function(e){
   ans[cur]=+b.getAttribute("data-i"); b.classList.add("sel"); $("qarea").dataset.lock="1";
   setTimeout(function(){ delete $("qarea").dataset.lock; cur++;
     if(cur<Q.length) renderQ();
-    else { $("bar").style.width="100%"; show("grade"); var id=judge(ans); LAST=ans.slice(); setTimeout(function(){ openResult(id,true); }, reduce?200:1700); }
-  }, 220);
+    else { $("bar").style.width="100%"; show("grade"); var id=judge(ans); LAST=ans.slice(); setTimeout(function(){ openResult(id,true); }, reduce?0:800); }
+  }, reduce?0:200);
 });
 
 /* 結果 */
@@ -473,10 +536,35 @@ function pairOf(id){
   if(!best){ var cand=[]; for(var j=0;j<N;j++){ if(j!==id-1 && C[j][3]===c[4]) cand.push(j+1); } best=cand[hash("pr"+id)%cand.length]; }
   return best;
 }
-var VS=(function(){ var v=+new URLSearchParams(location.search).get("vs"); return v>=1&&v<=N ? v : 0; })();
+var VS=(function(){ var v=+new URLSearchParams(location.search).get("vs"); return Number.isInteger(v)&&v>=1&&v<=N ? v : 0; })();
+// 返事に含めるのは相手の賞番号と、選んだ定型はんこの番号だけ。
+var cheers=["","すてき！","応援してる","さすが！"];
+function showReply(id,received){
+  var panel=$("reply"),mail=$("mail");
+  panel.hidden=!id; mail.hidden=!received;
+  if(received) mail.innerHTML=STAMP[received]+"友だちからの応援「"+cheers[received]+"」";
+  if(!id)return;
+  $("recipient").textContent="「"+C[id-1][0]+"」の友だちに、ひとつ選んで送り返そう。";
+  var chosen=3;
+  $("stamps").textContent="";
+  [3,2,1].forEach(function(n){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=STAMP[n]+cheers[n];
+    b.setAttribute("aria-pressed",String(n===chosen));
+    b.onclick=function(){
+      chosen=n;
+      Array.from($("stamps").children).forEach(function(node){node.setAttribute("aria-pressed",String(node===b));});
+    };
+    $("stamps").appendChild(b);
+  });
+  $("returnLink").onclick=function(){copy("応援はんこが届いたよ！ "+viewUrl(id)+"&stamp="+chosen);};
+}
 function openResult(id, mine){
   var c=C[id-1]; if(!c) return;
   resultId=id; mineNow=mine;
+  var stamp=new URLSearchParams(location.search).get("stamp");
+  var received=!mine&&/^[123]$/.test(stamp)?+stamp:0;
+  showReply(mine?VS:(received?0:id),received);
   if(mine) hsAdd(c[0], resultUrl(id));
   var s=profile(id, mine?LAST:null), G=gradesOf(s);
   $("rtop").textContent = mine ? "サンタから、あなたへの通知表" : "サンタから、ある人への通知表";
@@ -500,7 +588,7 @@ function openResult(id, mine){
   $("again").textContent = mine ? "もう一度やる" : "自分もやってみる";
   var cd=$("card"); cd.style.animation="none"; void cd.offsetWidth; cd.style.animation="";
   show("result");
-  try{ history.replaceState(null,"","?k="+id); }catch(e){}
+  try{ history.replaceState(null,"","?k="+id+(received?"&stamp="+received:"")); }catch(e){}
   document.title = "「"+c[0]+"」 ｜ サンタの通知表";
 }
 var PAIRMSG = {
@@ -651,7 +739,11 @@ function drawImage(){
   return cv;
 }
 
-$("start").addEventListener("click",function(){ ans=[]; cur=0; show("quiz"); renderQ(); });
+$("start").addEventListener("click",function(){
+  this.disabled=true;
+  document.querySelector(".cover").classList.add("open");
+  setTimeout(function(){ ans=[]; cur=0; show("quiz"); renderQ(); },reduce?0:410);
+});
 $("again").addEventListener("click",function(){ ans=[]; cur=0; try{history.replaceState(null,"",location.pathname+(VS?"?vs="+VS:""))}catch(e){} show("quiz"); renderQ(); });
 $("copy").addEventListener("click",function(){ var c=C[resultId-1]; copy(mineNow ? shareText(c,true)+" "+resultUrl(resultId) : shareText(c,false)+" "+SITE); });
 $("viewOnly").addEventListener("click",function(){ copy(oneLine(C[resultId-1])+" "+viewUrl(resultId)); });
@@ -682,7 +774,7 @@ if(VS){ $("vsSlot").innerHTML='<div class="vsb">友だちはサンタから「<b
 try{ var _n=localStorage.getItem("lp_nm"); if(_n) $("nm").value=_n; }catch(e){}
 (function(){ var n=hsGet().length; if(n) $("hsb").textContent="これまでの結果（"+n+"）"; })();
 var pk=+new URLSearchParams(location.search).get("k");
-if(pk>=1 && pk<=N) openResult(pk,false);
+if(Number.isInteger(pk)&&pk>=1 && pk<=N) openResult(pk,false);
 })();
 </script>
 </body>
