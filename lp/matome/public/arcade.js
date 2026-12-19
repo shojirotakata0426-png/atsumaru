@@ -1,6 +1,31 @@
 (()=>{
 const posters=document.querySelector('.posters'), dots=[...document.querySelectorAll('.turn button')],reduce=matchMedia('(prefers-reduced-motion: reduce)')
-dots.forEach((b,i)=>b.onclick=()=>posters.scrollTo({left:i*posters.clientWidth,behavior:reduce.matches?'instant':'smooth'}))
+const feature=posters.closest('.feature')
+let advanceTimer,interacting=false,paused=false,seen=false
+const slide=i=>posters.scrollTo({left:i*posters.clientWidth,behavior:reduce.matches?'instant':'smooth'})
+function rotateAfter(delay=6000){
+ clearTimeout(advanceTimer)
+ if(!seen||document.hidden||reduce.matches||paused||interacting||feature.querySelector(':focus-visible'))return
+ advanceTimer=setTimeout(()=>{
+  const active=Math.round(posters.scrollLeft/posters.clientWidth)
+  slide((active+1)%dots.length)
+  rotateAfter()
+ },delay)
+}
+dots.forEach((b,i)=>b.onclick=()=>{slide(i);rotateAfter(10000)})
+const control=document.createElement('button')
+control.className='turnControl'
+const state=()=>{control.setAttribute('aria-label',paused?'おすすめの自動切替を再開':'おすすめの自動切替を止める');control.hidden=reduce.matches;control.textContent=paused?'▶':'Ⅱ'}
+control.onclick=()=>{paused=!paused;state();if(!paused)control.blur();rotateAfter()}
+feature.querySelector('.turn').append(control)
+state()
+feature.addEventListener('pointerdown',()=>{interacting=true;rotateAfter()})
+for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{if(interacting){interacting=false;rotateAfter(10000)}})
+feature.addEventListener('focusin',()=>rotateAfter())
+feature.addEventListener('focusout',()=>requestAnimationFrame(()=>rotateAfter()))
+new IntersectionObserver(([e])=>{seen=e.intersectionRatio>.45;rotateAfter()},{threshold:[0,.45,.5,1]}).observe(posters)
+document.addEventListener('visibilitychange',()=>rotateAfter())
+reduce.addEventListener('change',()=>{state();rotateAfter()})
 posters.onscroll=()=>dots.forEach((b,i)=>b.setAttribute('aria-pressed',Math.round(posters.scrollLeft/posters.clientWidth)===i))
 const canvas=document.querySelector('#snowfall'),c=canvas.getContext('2d')
 canvas.width=920;canvas.height=460
