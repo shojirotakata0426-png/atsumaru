@@ -98,6 +98,19 @@ body{background:radial-gradient(ellipse at 15% 29%,#19496a73,transparent 50%),#0
 @keyframes podium{from{opacity:0;transform:translateY(10px)}}
 [data-state=end] #field{width:min(38svh,100%)}
 .shareArt{margin-top:8px}.shareArt a{color:#b0faea;border-color:#377576;background:#0b283d}
+#previewBack{right:auto!important;left:4%!important;top:max(9px,env(safe-area-inset-top))!important;bottom:auto!important;position:absolute!important}
+body:has(#previewBack) header span {visibility:hidden}
+body:not([data-state=home],[data-state=end]) #previewBack{display:none!important}
+body[data-state=home] #field{cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ body[data-state=home] h1{animation:starlift .65s cubic-bezier(.18,.88,.3,1.3)}
+ body[data-state=result] h1,body[data-state=end] h1{animation:stamp .45s ease-out}
+ #go{overflow:hidden;position:relative}
+ body[data-state=home] #go:after{content:"";inset:0;position:absolute;pointer-events:none;background:linear-gradient(120deg,transparent 37%,#fff8 47%,transparent 57%);animation:sweep 5s ease-in-out infinite}
+}
+@keyframes sweep{0%,66%{transform:translateX(-100%)}92%,100%{transform:translateX(100%)}}
+@keyframes starlift{from{opacity:.1;transform:rotate(-12deg) scale(.72) translateY(14px)}}
+@keyframes stamp{0%{transform:scale(.75)}45%{transform:scale(1.14);color:var(--gold)}}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
@@ -217,9 +230,14 @@ function spark(x,y,size,color){
  c.save();c.translate(x,y);c.scale(size,size)
  path('M0 -1 Q.1 -.1 .8 0 Q.1 .1 0 1 Q-.1 .1 -.8 0 Q-.1 -.1 0 -1',color);c.restore()
 }
-function mascot(t,hidden,win){
+let peekAt=-10
+function mascot(t,hidden,win,look){
+ const pat=state==='home'&&!reduce?Math.max(0,1-(t-peekAt)/.74):0
+ const pop=Math.sin(Math.PI*pat)
+ if(pat)win=true
  c.save()
- c.translate(0,4*Math.sin(t*1.7))
+ c.translate(0,5*Math.sin(t*1.7)-pop*9)
+ c.rotate(pop*.19)
  c.rotate(-.18+.055*Math.sin(t*1.8))
  // Saturn's outer ring and the kitten's crescent tail
  oval(0,20,127,32,'#776efa',ink,5)
@@ -243,6 +261,7 @@ function mascot(t,hidden,win){
  if(hidden||t%4.3>4.14)path('M18 -15 Q26 -9 35 -15',null,ink,4)
  else if(win)path('M17 -11 Q25 -27 35 -11',null,ink,5)
  else{
+ if(state==='home'&&!reduce)c.translate(2.4*Math.cos(look)*side,2.7*Math.sin(look))
  oval(26,-15,7.6,10,ink)
  dot(24,-19,3,'white');dot(29,-11,1.5,'#aaaaff')
  }
@@ -258,6 +277,7 @@ function mascot(t,hidden,win){
  path('M-103 37 Q-73 52 -18 53',null,'white',3)
  for(const side of [-1,1]){
  c.save();c.scale(side,1)
+ if(side===1&&pat)c.translate(4*pop,-19*pop)
  oval(42,38,14,12,'#fff2bf',ink,3.5)
  path('M39 43 L39 48 M45 43 L45 48',null,'#e4a45a',2.5)
  c.restore()
@@ -290,8 +310,12 @@ function comet(angle,dir,t,still,fade=0){
 function paintScene(now){
  const t=reduce?0:now/1000,home=state==='home',run=state==='run',result=state==='result',end=state==='end'
  let gate=home?(mode===1?-tau/4:0):rounds[r].gate,dir=mode===1?-1:1
- let diff=run?position(now):result?delay:end?0:home?-1.12+.16*Math.sin(t*1.6):rounds[r].from
- const hidden=run&&diff>=-rounds[r].hide,win=end||(result&&Math.abs(diff)<=.15)
+ // A complete rehearsal of the timing. No gameplay clock is touched here.
+ const lap=3.1, laps=mode===2?2:1, phase=(t+lap*.47)%(lap*laps+.8)
+ const demonstration=home&&!reduce, arrival=phase>=lap*laps
+ let diff=run?position(now):result?delay:end?0:home?(reduce?-1.12:Math.min(0,phase/lap-laps)*tau):rounds[r].from
+ const inShadow=demonstration&&diff<0&&diff>-(mode===2?2.45:1.1)
+ const hidden=run&&diff>=-rounds[r].hide,win=end||(result&&Math.abs(diff)<=.15)||(demonstration&&arrival)
  if(run&&diff>=Math.PI){stop(Math.PI);return}
  c.clearRect(-210,-210,420,420)
  glow(0,0,202,hidden?'#813770bb':'#6157f5b0')
@@ -315,8 +339,15 @@ function paintScene(now){
  c.translate(3*Math.sin(t*4),0)
  path('M194 -11 L177 0 L194 11Z',mint,ink,3)
  c.restore()
- mascot(t,hidden,win)
- if(mode===2&&(run||state==='ready')){
+ mascot(t,hidden||inShadow,win,gate+diff*dir)
+ if(demonstration&&arrival){
+  c.save();c.rotate(gate);c.translate(158,0)
+  const u=(phase-lap*laps)/.8
+  c.globalAlpha=1-u
+  arc(22+u*32,0,tau,mint,3-u*2)
+  c.restore()
+ }
+ if(mode===2&&(run||state==='ready'||demonstration)){
   const first=diff < -tau
   c.save()
   c.translate(0,104)
@@ -330,9 +361,13 @@ function paintScene(now){
   const age=(diff+rounds[r].hide)*rounds[r].period/tau
   if(age<240)comet(gate-rounds[r].hide*dir,dir,t,false,Math.max(.001,age/240))
  }
- if(!hidden)comet(gate+diff*dir,dir,t,result||end)
+ if(inShadow) {
+  const age=(diff+(mode===2?2.45:1.1))*lap/tau
+  if(age<.22)comet(gate-(mode===2?2.45:1.1)*dir,dir,t,false,Math.max(.001,age/.22))
+ }
+ if(!hidden&&!inShadow)comet(gate+diff*dir,dir,t,result||end||demonstration&&arrival)
  if(win&&!reduce){
-  let q=(now-last)/760
+  let q=home?(phase-lap*laps)/.8:(now-last)/1100
   if(q<1){
    c.globalAlpha=1-q*q
    for(let i=0;i<48;i++){
@@ -376,7 +411,7 @@ function home(){
  let active=i===(id==='players'?n-1:mode)
  el.classList.toggle('on',active)
  el.setAttribute('aria-pressed',active)
- el.onclick=()=>{if(id==='players')n=i+1;else mode=i;chime([523+110*i]);home()}
+ el.onclick=()=>{if(id==='players')n=i+1;else mode=i;peekAt=performance.now()/1000;chime([523+110*i]);home()}
  })
  }
  $('best').textContent='端末ベスト　'+(get('best.'+mode)===null?'—':record()+' 点')
@@ -451,7 +486,11 @@ go.onpointerdown=e=>{
  if(pressed)stop(position(performance.now()))
 }
 go.onclick=e=>{if(!pressed||e.detail===0)advance();pressed=false}
-field.onpointerdown=e=>{if(e.isPrimary&&e.button===0&&state==='run')stop(position(performance.now()))}
+field.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ if(state==='run')stop(position(performance.now()))
+ else if(state==='home'){peekAt=performance.now()/1000;chime([784,1047],.18)}
+}
 document.addEventListener('keydown',e=>{
  if(e.repeat&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();return}
  if(e.code==='Space'&&!e.repeat&&(state==='run'||document.activeElement===document.body)){
