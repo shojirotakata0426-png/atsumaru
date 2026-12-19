@@ -105,7 +105,40 @@ function seasonalBloom(x,y){
  }
  $('home').append(el);setTimeout(()=>el.remove(),1400);
 }
-let sky=-1;
+let sky=-1,seasonChosen=false;
+let visibleTitle=true,showcaseTimer,beat=0,pressedTitle=false;
+function canShowcase(){
+ return visibleTitle&&!document.hidden&&!quietLake.matches&&!$('home').hidden&&!$('panel').open&&!pressedTitle;
+}
+function cueTitle(wait=950){
+ clearTimeout(showcaseTimer);
+ if(!canShowcase())return;
+ showcaseTimer=setTimeout(()=>{
+  if(!canShowcase())return;
+  if(beat===0){
+   seasonalBloom([22,74,24,74][sky],[31,33,23,32][sky]);
+   wakeAt([32,58,43,64][sky],66);
+  }else if(beat===1){
+   wakeAt([74,29,67,33][sky],56);
+  }else if(!seasonChosen){
+   scene((sky+1)%4);
+  }else{
+   seasonalBloom(24,32);
+  }
+  beat=(beat+1)%3;
+  cueTitle([1720,2200,2100][beat]);
+ },wait);
+}
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+ visibleTitle=entries[0].intersectionRatio>=.35;cueTitle();
+},{threshold:[0,.35]}).observe($('home'));
+document.addEventListener('visibilitychange',()=>{pressedTitle=false;cueTitle()});
+quietLake.addEventListener?.('change',()=>cueTitle());
+document.addEventListener('pointerdown',()=>{pressedTitle=true;clearTimeout(showcaseTimer)},true);
+for(const event of ['pointerup','pointercancel','keydown'])document.addEventListener(event,()=>{
+ pressedTitle=false;cueTitle(4700);
+},true);
+$('panel').addEventListener('close',()=>cueTitle(2200));
 function scene(s){
  if(sky===s)return;
  if(sky!==-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -130,15 +163,16 @@ function scene(s){
 }
 [...seasons].forEach((s,i)=>{
  const el=document.createElement('button');el.textContent=s;
- el.setAttribute('aria-label',s+'の景色');el.onclick=()=>{scene(i);note(i)};$('preview').append(el);
+ el.setAttribute('aria-label',s+'の景色');el.onclick=()=>{seasonChosen=true;scene(i);note(i)};$('preview').append(el);
 });
 let touchX;
 $('home').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
 $('home').addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-touchX;
- if(Math.abs(dx)>55)scene((sky+4-Math.sign(dx))%4);
+ if(Math.abs(dx)>55){seasonChosen=true;scene((sky+4-Math.sign(dx))%4)}
 },{passive:true});
 function screen(mode){
+ clearTimeout(showcaseTimer);
  $('app').dataset.mode=mode;
  $('app').classList.remove('day');
  if(window.scrollY>0)window.scrollTo(0,0);
@@ -161,6 +195,7 @@ function home(){
  resume=saves[stage];
  $('start').textContent=done.size===levels.length&&!resume?'もう一度遊ぶ':resume?.path?.length>1||stage||done.size?'続きから　'+(stage+1):'はじめる';
  scene(chapterOf(stage));
+ beat=0;seasonChosen=false;cueTitle();
 }
 $('back').onclick=()=>{if(!$('home').hidden)location.href=hub;else home()};
 $('start').onclick=()=>begin(done.size===levels.length&&!resume?0:stage);
