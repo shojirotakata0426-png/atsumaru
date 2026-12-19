@@ -232,6 +232,7 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
  @keyframes logoRoll{0%,68%,100%{transform:none}80%{transform:translateX(-14px) rotate(-48deg)}91%{transform:translateX(3px) rotate(10deg)}}
 }
 
+[data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -1133,6 +1134,15 @@ function illus(){ var cs=22;
 /* ホームのデモ（CPUどうしで自動） */
 var DB=new Board($("demoCv"),{max:340}), DS=new Scene(DB), demo=null, demoRaf=0;
 DS.ambient=true;
+var snowVisible=true;
+function animateSnow(){
+ if(snowVisible&&!document.hidden&&!$("s-home").hidden&&!demoRaf&&demo)demoRaf=requestAnimationFrame(demoLoop);
+}
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+ snowVisible=entries[entries.length-1].isIntersecting;
+ animateSnow();
+}).observe($("demoCv"));
+document.addEventListener("visibilitychange",animateSnow);
 DS.glowFor=function(){return demo&&!DS.anim&&!over(demo.st)?toMove(demo.st):-1};
 function showDemoScore(){
   $("sRed").textContent=DS.disp.s[0];$("sBlue").textContent=DS.disp.s[1];
@@ -1140,7 +1150,7 @@ function showDemoScore(){
 DS.onCell=showDemoScore;
 function startDemo(){ if(demoRaf) return; DB.layout(); newDemo(); demoRaf=requestAnimationFrame(demoLoop); }
 function newDemo(){ var b=genBoard(randSeed()); demo={st:newState(b),tr:new Array(N*N).fill(-1),next:performance.now()+900}; DS.set(demo.st,demo.tr); showDemoScore(); DS.parts=[]; DS.floats=[]; }
-function demoLoop(now){ demoRaf=0; if($("s-home").hidden) return; var D=demo;
+function demoLoop(now){ demoRaf=0; if($("s-home").hidden||!snowVisible||document.hidden) return; var D=demo;
   if(!RM&&!DS.anim&&now>D.next){ if(over(D.st)){ newDemo(); demo.next=now+1200; }
     else { var w=toMove(D.st), d=D.plan==null?cpuMove(D.st,1,Math.random):D.plan; D.plan=null; if(d<0){ apply(D.st,-1); D.next=now+500; }
       else { var p=path(D.st,w,d), from=D.st.p[w]; apply(D.st,d); D.next=Infinity; DS.roll(w,p,from,d,function(){ DS.sync(D.st); D.next=performance.now()+(RM?1600:650); }); } } }
@@ -1156,12 +1166,12 @@ function demoLoop(now){ demoRaf=0; if($("s-home").hidden) return; var D=demo;
       x.globalAlpha=Math.min(1,Math.max(0,f*dots.length-i))*.85;
       x.beginPath();x.arc(pos[0],pos[1],bd.cs*.084,0,Math.PI*2);x.fill();
     });x.restore();
-  }});demoRaf=requestAnimationFrame(demoLoop); }
+  }});if(!RM)demoRaf=requestAnimationFrame(demoLoop); }
 
 /* フッター */
 document.querySelectorAll(".ftbox").forEach(function(b){ b.innerHTML='<div class="ft"><div class="ft-links"><a href="'+atsuUrl("footer")+'">アツマルで遊ぶ<span>友だちとオンラインで遊べるミニゲーム集</span></a><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a></div><p>ゆきころ は アツマル の仲間のサイトです<br>無料・登録不要。勝負はリンクの中に入っていて、どこにも保存しません。</p></div>'; });
 
-window.addEventListener("resize",function(){ if(!$("s-game").hidden){ B.layout(); } if(!$("s-home").hidden){ DB.layout(); } if(!$("s-view").hidden){ VB.layout(); } });
+window.addEventListener("resize",function(){ if(!$("s-game").hidden){ B.layout(); } if(!$("s-home").hidden){ DB.layout(); animateSnow(); } if(!$("s-view").hidden){ VB.layout(); } });
 
 /* ===== はじまり ===== */
 illus();
@@ -1177,5 +1187,28 @@ else { renderHome(); show("s-home"); }
 window.__yk={G:function(){ return G; },doMove:doMove,decodeGame:decodeGame,encodeGame:encodeGame,makeImage:function(n){ return makeImage(RES,n); },RES:function(){ return RES; },startCpu:startCpu,genBoard:genBoard,legal:legal,cpuMove:cpuMove,anim:function(){ return SC.anim; }};
 })();
 </script>
-</body>
+<script>
+(function(){
+  var target=null, onscreen=true;
+  function refresh(){
+    if(!target)return;
+    var editing=document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]");
+    target.toggleAttribute("data-resting",document.hidden||!onscreen||editing);
+  }
+  var ob=window.IntersectionObserver&&new IntersectionObserver(function(ev){
+    onscreen=ev[ev.length-1].isIntersecting;refresh();
+  });
+  function attach(){
+    var found=document.querySelector(".hero .logo");
+    if(found===target)return;
+    if(ob)ob.disconnect();target=found;
+    if(ob&&target)ob.observe(target);refresh();
+  }
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("focusin",refresh);
+  document.addEventListener("focusout",function(){requestAnimationFrame(refresh)});
+  attach();
+  
+})();
+</script></body>
 </html>
