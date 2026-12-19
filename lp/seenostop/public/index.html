@@ -652,7 +652,7 @@ function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }c
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 var MYID=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
 var curScreen="top";
-function show(id){ ["top","lobby","game","final"].forEach(function(s){ $(s).classList.toggle("on",s===id); }); curScreen=id; document.querySelector("footer").hidden=(id==="game"); window.scrollTo(0,0); }
+function show(id){ ["top","lobby","game","final"].forEach(function(s){ $(s).classList.toggle("on",s===id); }); curScreen=id; if(id==="top")restartWatch(); document.querySelector("footer").hidden=(id==="game"); window.scrollTo(0,0); }
 function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove("show"); },2400); }
 function copy(text){
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast("コピーしました"); },function(){ fallback(text); });
@@ -779,25 +779,29 @@ if(VS){ $("vsSlot").innerHTML='<div class="vsb">友だちの平均誤差は <b>'
 
 /* 見本の時計 */
 var Demo={t0:0,T:3000,stop:0,hold:0,run:true};
-function demoNew(){ var R=Math.random; Demo.T=Math.round((2000+R()*3000)/10)*10; Demo.stopAt=Demo.T+1650; Demo.tapped=false; Demo.t0=performance.now()+700; Demo.hold=0; }
+function demoNew(){ var R=Math.random; Demo.T=Math.round((2000+R()*3000)/10)*10; Demo.stopAt=Demo.T+(Demo.manual?1650:Math.round((R()-.5)*200)); Demo.tapped=false; Demo.t0=performance.now()+700; Demo.hold=0; }
 function demoFrame(){
-  if(curScreen!=="top"){ Demo.manual=false; if(!reduce)requestAnimationFrame(demoFrame); return; }
-  var now=performance.now(), t=now-Demo.t0, V={top:"目標 "+segTime(Demo.T).trim(),label:"おためし"};
+  Demo.frame=0;
+  if(curScreen!=="top"||!watchVisible||document.hidden||watchEditing()){Demo.manual=false;return;}
+  var now=performance.now(), t=now-Demo.t0, V={top:"目標 "+segTime(Demo.T).trim(),label:Demo.tapped||Demo.manual?"おためし":"見本"};
   if(reduce&&!Demo.manual){ V.main=segTime(Demo.T); V.msg="タップで計測"; paintLCD($("demo"),V); return; }
   if($("demo").clientWidth>245)V.gauge=Math.max(0,Math.min(t,Demo.stopAt)/Demo.T);
   if(t<0) V.main=" 0.00";
   else if(t<Demo.stopAt) V.main=segTime(t);
   else { V.main=segTime(Demo.stopAt); var d=Demo.stopAt-Demo.T;
-    V.msg=!Demo.tapped?"もう一度！":(Math.abs(d)<10?"ぴったり！ ":d<0?"早い ":"遅い ")+sgn3(d)+"秒";
-    if(!Demo.hold) Demo.hold=now;
+    V.msg=!Demo.tapped&&Demo.manual?"もう一度！":(Math.abs(d)<10?"ぴったり！ ":d<0?"早い ":"遅い ")+sgn3(d)+"秒";
+    if(!Demo.hold){
+      Demo.hold=now;
+      if(!reduce){quickWatch.classList.add("push");setTimeout(function(){quickWatch.classList.remove("push")},220);}
+    }
     if(now-Demo.hold>1700){Demo.manual=false;demoNew();} }
-  paintLCD($("demo"),V); requestAnimationFrame(demoFrame);
+  paintLCD($("demo"),V); Demo.frame=requestAnimationFrame(demoFrame);
 }
 var quickWatch=document.querySelector(".dev.demo");
 function tryWatch(){
   if(curScreen!=="top")return;
-  if(reduce&&!Demo.manual){Demo.manual=true;demoNew();demoFrame();return}
-  if(Demo.hold){demoNew();return}
+  if(reduce&&!Demo.manual){Demo.manual=true;demoNew();if(!Demo.frame)demoFrame();return}
+  if(Demo.hold){Demo.manual=true;demoNew();return}
   var diff=performance.now()-Demo.t0;
   if(diff<0||Demo.tapped)return;
   Demo.stopAt=Math.floor(diff);Demo.tapped=true;
@@ -805,7 +809,19 @@ function tryWatch(){
 quickWatch.addEventListener("click",tryWatch);
 quickWatch.addEventListener("keydown",function(e){if(!e.repeat&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tryWatch();}});
 if(reduce)$("quickHelp").textContent="タップで開始・停止";
-demoNew(); requestAnimationFrame(demoFrame);
+var watchVisible=true;
+function watchEditing(){return document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]")}
+function restartWatch(){
+ if(!Demo.frame&&watchVisible&&!document.hidden&&curScreen==="top"&&!watchEditing()){
+    demoNew();Demo.frame=requestAnimationFrame(demoFrame);
+ }
+}
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+ watchVisible=entries[entries.length-1].isIntersecting;restartWatch()
+}).observe(quickWatch);
+document.addEventListener("visibilitychange",restartWatch);
+document.addEventListener("focusout",function(){requestAnimationFrame(restartWatch)});
+restartWatch();
 
 /* ---------- 通信（Net） ---------- */
 var Net={ad:null,
