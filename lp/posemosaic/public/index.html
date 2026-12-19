@@ -271,6 +271,35 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .s-prev img{flex:1;min-height:0;width:100%;object-fit:contain}
 .s-prev .pb{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .s-prev .pt{text-align:center;font-size:13px;font-weight:700;padding:14px 0 0;color:#e6e0f2}
+
+:root{--bg:#fbf7eb;--ink:#183b41;--sub:#516366;--acc:#ca364e;--acc-d:#8d2536;--line:#dfded3;--soft:#f6f1e6;--card:#fffefa;--ring:#cf38492b}
+body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(90deg,#2852550a 1px,transparent 1px),var(--bg);background-size:20px 20px;overflow-x:clip}
+#vHome{overflow-x:clip}.mz{border-radius:5px;box-shadow:0 1px 3px #5b341531,0 14px 22px -12px #63413266;max-width:82%;padding:12px 12px 20px}
+.mz:before,.mz:after{position:absolute;content:"";width:66px;height:18px;top:-3px;left:-15px;background:repeating-linear-gradient(45deg,#32978dba 0 4px,#68ad9fbd 4px 8px);transform:rotate(-27deg)}
+.mz:after{left:auto;right:-23px;top:6px;transform:rotate(43deg)}
+.mz .stamp{animation-delay:.68s;width:78px;height:78px;right:-15px;bottom:-16px}
+.mz .stamp g{stroke:#c1343d}.hero h1{font-size:clamp(29px,8vw,36px);line-height:1.35;letter-spacing:.04em}
+.how div{background:none;border:0;border-radius:0;padding:4px 0}.how div+div{border-left:1px dashed #adac98}
+.how b{background:#216b69}.how span{font-size:13px}
+.mk-b{border-radius:7px;box-shadow:0 3px 0 #dfdbca}.mk-b.on{background:#fff8e6}
+.mk-b:not(.on) svg g{stroke:#297674}
+.tcell.pop:before{content:"";position:absolute;inset:1px;border-radius:8px;box-shadow:inset 0 0 0 4px #ffe189;background:#fff7df;animation:arrive .38s ease-out both;animation-delay:inherit;pointer-events:none}
+.tcell.pop{animation:none}
+@keyframes arrive{from{opacity:.95}to{opacity:0}}
+.dn-img{position:relative;animation:print .55s ease-out;border-radius:7px}
+@keyframes print{from{opacity:.3;transform:translateY(10px) rotate(2deg)}}
+.dn-img svg{position:absolute;pointer-events:none;filter:drop-shadow(0 0 3px #cc5c07);animation:trace .78s ease-out both}
+@keyframes trace{0%,100%{opacity:0}40%{opacity:1}}
+.shareArt{border-block:1px dashed #bda98c;padding:16px 0}#publicArt a{background:#194f53;color:white;border-color:#194f53}
+#artPrint{max-width:100%;margin:auto;text-align:center}#artPrint svg{width:100%;display:block}
+@media(prefers-reduced-motion:reduce){.dn-img svg,.tcell.pop:before{display:none}}
+
+.shareArt{margin:20px auto 10px;max-width:410px;text-align:center;font-size:14px}
+.shareArt small{display:block;font-size:12px;margin:4px 0 8px;letter-spacing:0}
+.shareArt div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.shareArt a{flex:auto;min-height:44px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:12px;padding:6px;border-radius:12px;color:inherit;border:1px solid currentColor;touch-action:manipulation}
+.shareArt a:active{opacity:.7}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -335,8 +364,9 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
   <section class="view" id="vDone">
     <div class="dn-h"><small>COMPLETE</small><h2 id="dnTitle">完成！</h2></div>
     <div class="dn-img"><canvas id="dcv"></canvas></div>
-    <div class="btns"><button class="btn" id="dnSave"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>画像を保存・送る</button><button class="btn sub" id="dnShare">へやのリンクをシェア</button><button class="btn sub sm" id="dnBack">へやにもどる</button></div>
-    <div id="atmDone"></div>
+    <p class="note">写真やへやのリンクは、参加者だけに送ろう。</p>
+    <div class="btns"><button class="btn" id="dnSave"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>画像を保存・送る</button><button class="btn sub" id="dnShare">へやのリンクをシェア（写真あり）</button><button class="btn sub sm" id="dnBack">へやにもどる</button></div>
+    <aside id="publicArt" class="shareArt" hidden><strong>アツマルのみんなに見せる</strong><small>絵の形とマス数だけが届きます。<br>写真・名前・へやのリンクは送りません。</small><div><a target="_blank" rel="noopener noreferrer">広場に投稿</a><a target="_blank" rel="noopener noreferrer">フレンドに送る</a><a target="_blank" rel="noopener noreferrer">ツナガルに投稿</a></div></aside><div id="atmDone"></div>
   </section>
 </div>
 
@@ -595,7 +625,7 @@ function pmMarkCanvas(m,N,mode){const W=N*GPX;const c=document.createElement('ca
   for(let i=0;i<9;i++)h+='<rect x="'+((i%3)*80+3)+'" y="'+(Math.floor(i/3)*80+3)+'" width="74" height="74" rx="12" fill="#f3ecfb"/>';
   h+='<use href="#hh" fill="none" stroke="rgba(255,79,154,.5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
   const order=[0,4,2,6,8,1,3,5,7];
-  order.forEach((i,k)=>{h+='<g class="t" style="animation-delay:'+(1+k*.2).toFixed(2)+'s" clip-path="url(#hc'+i+')"><rect x="'+((i%3)*80)+'" y="'+(Math.floor(i/3)*80)+'" width="80" height="80" fill="url(#hg'+i+')"/><use href="#hh" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></g>'});
+  order.forEach((i,k)=>{h+='<g class="t" style="animation-delay:'+(.05+k*.066).toFixed(2)+'s" clip-path="url(#hc'+i+')"><rect x="'+((i%3)*80)+'" y="'+(Math.floor(i/3)*80)+'" width="80" height="80" fill="url(#hg'+i+')"/><use href="#hh" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></g>'});
   svg.innerHTML=h;
   $('heroStamp').innerHTML='<svg viewBox="0 0 120 120"><defs><filter id="rfS"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><g filter="url(#rfS)" fill="none" stroke="#ff4f9a"><circle cx="60" cy="60" r="52" stroke-width="6"/><circle cx="60" cy="60" r="44" stroke-width="2"/></g><text x="60" y="71" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="32" fill="#ff4f9a" filter="url(#rfS)">完成</text></svg>';
 })();
@@ -669,12 +699,12 @@ async function sync(st){const want=st.tiles||[];const newOnes=[];
     if(data&&data.ok){await new Promise(res=>{const im=new Image();im.onload=()=>{PICS[t.idx]={el:im,v:data.v,name:data.name};if(cur===undefined)newOnes.push(t.idx);res()};im.onerror=res;im.src=data.img})}}catch(e){}}}
   const have=new Set(want.map(t=>t.idx));Object.keys(PICS).forEach(k=>{if(!have.has(+k))delete PICS[k]});
   ROOM.filled=want.length;ROOM.total=st.total;ROOM.title=st.title;drawRoom();
-  newOnes.forEach(i=>{const d=$('tgrid').children[i];if(d){d.classList.add('pop');setTimeout(()=>d.classList.remove('pop'),600)}});
+  newOnes.forEach((i,order)=>{const d=$('tgrid').children[i];if(d){d.style.animationDelay=order*22+'ms';d.classList.add('pop');setTimeout(()=>d.classList.remove('pop'),760)}});
   $('pgNum').textContent=ROOM.filled+'/'+ROOM.total;$('pgBar').style.width=Math.round(ROOM.filled/ROOM.total*100)+'%';
   const done=ROOM.filled>=ROOM.total;
   $('rmNote').innerHTML=done?'全員そろった！みんなのポーズで絵ができたよ。':'＋のマスをタップして、うすい線にそってポーズ！<br>線は写真には写りません。のこり <b>'+(ROOM.total-ROOM.filled)+'</b> マス';
   $('doneCall').innerHTML=done?'<div class="done-call"><b>1まいの絵が完成！</b><p>画像にして、みんなに送ろう</p><button class="btn" id="goDone">完成した絵を見る</button></div>':'';
-  if(done){$('goDone').onclick=()=>{hap();openDone()};const k='pogo_cf_'+ROOM.code;if(!ls.get(k,0)){ls.set(k,1);confetti(110);setTimeout(openDone,900)}}}
+  if(done){$('goDone').onclick=()=>{hap();openDone()};const k='pogo_cf_'+ROOM.code;if(!ls.get(k,0)){ls.set(k,1);if(matchMedia('(prefers-reduced-motion:reduce)').matches)openDone();else{confetti(75);setTimeout(openDone,780)}}}}
 function startPoll(){stopPoll();POLL=setInterval(async()=>{if(!$('vRoom').classList.contains('on')||document.hidden||!$('shoot').hidden)return;
   try{const{data}=await sb.rpc('pogo_status',{p_code:ROOM.code});if(data&&data.ok)await sync(data)}catch(e){}},3500)}
 function stopPoll(){if(POLL){clearInterval(POLL);POLL=null}}
@@ -694,7 +724,40 @@ function askName(next){if(ls.get('pogo_name','')||sessionStorage.getItem('pogo_s
   ov.querySelector('[data-a="o"]').onclick=()=>{const v=ov.querySelector('#nmIn').value.trim();if(!v){toast('ニックネームを入れてね');return}ls.set('pogo_name',v);close();next()}}
 
 /* ---------- 完成 ---------- */
-function openDone(){stopPoll();show('vDone');$('dnTitle').textContent=(ROOM.title||'みんなのモザイク')+' 完成！';drawMosaic($('dcv'),true)}
+
+function publicLinks(title,result,url,color){
+ const args='&t='+encodeURIComponent(title)+'&r='+encodeURIComponent(result)+'&u='+encodeURIComponent(url)+'&c='+encodeURIComponent(color)
+ const main='https://atsumaru-7sn.pages.dev/?lpshare=1'+args
+ const box=$('publicArt'), links=box.querySelectorAll('a')
+ links[0].href=main
+ links[1].href=main+'&to=friends'
+ links[2].href='https://tsunagaru-578.pages.dev/?share=1'+args
+ box.hidden=false
+}
+
+// Public keepsakes use only the six built-in shapes and three grid sizes.
+function showPrint(){
+  const [id,n]=String(qp('art')||'').split('.');
+  const m=PM_MARKS.find(x=>x.id===id);
+  if(!m||!['2','3','4'].includes(n))return false;
+  const side=100/Number(n),paint=['#287877','#d65347','#eca043','#356789','#993750'];
+  const tiles=Array.from({length:n*n},(_,i)=>'<rect x="'+((i%n)*side+.45)+'" y="'+(Math.floor(i/n)*side+.45)+'" width="'+(side-.9)+'" height="'+(side-.9)+'" rx="2" fill="'+paint[i%5]+'"/>').join('');
+  const print=document.createElement('div');print.id='artPrint';print.className='hero';
+  print.innerHTML='<div class="mz"><div class="mz-h"><b>'+m.label+'</b><span>'+n*n+'マス 完成</span></div>'+pmMarkSVG(m,'#fffbdf',5).replace('<g ',tiles+'<g ')+'</div><h1>みんなでつないだ<br>'+m.label+'</h1><p>写真を使わない記念の絵です。</p><a class="btn" href="./" style="margin-top:20px">自分もつくる</a>';
+  $('vHome').before(print);return true
+}
+function openDone(){stopPoll();show('vDone');$('dnTitle').textContent=(ROOM.title||'みんなのモザイク')+' 完成！';drawMosaic($('dcv'),true);
+  const m=pmMark(ROOM.mark), n=ROOM.cols;
+  const frame=$('dcv').parentNode;
+  frame.querySelector('svg')?.remove();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    frame.insertAdjacentHTML('beforeend',pmMarkSVG(m,'#fffbe1',3));
+    const line=frame.querySelector('svg'),size=n*GPX;
+    line.style.cssText='left:'+(30+size*.08)/$('dcv').width*100+'%;top:'+(30+size*.08)/$('dcv').height*100+'%;width:'+size*.84/$('dcv').width*100+'%';
+    setTimeout(()=>line.remove(),800)
+  }
+  publicLinks('ポーズモザイク',n*n+'マスの「'+m.label+'」が完成！','https://posemosaic.pages.dev/?art='+m.id+'.'+n,'#287877')
+}
 $('dnSave').onclick=async()=>{hap();toast('画像をつくっています…');const b=await toBlob($('dcv'));imgSheet(b,'posemosaic-'+ROOM.code+'.png','みんなのポーズで1まいの絵ができた！ #ポーズモザイク\n'+link({r:ROOM.code}))};
 $('dnShare').onclick=()=>{hap();shareSheet({title:'シェアする',sub:'完成した絵を見てもらおう',text:'みんなのポーズで1まいの絵ができた！ #ポーズモザイク',url:link({r:ROOM.code}),image:()=>toBlob($('dcv'))})};
 $('dnBack').onclick=()=>{hap();show('vRoom');startPoll()};
@@ -747,6 +810,7 @@ $('sUse').onclick=async()=>{if(!SH.data)return;const b=$('sUse');b.disabled=true
 
 /* ---------- 起動 ---------- */
 (function boot(){const r=(qp('r')||(location.hash||'').replace('#','')).trim().toUpperCase();
+  if(!r&&showPrint())return;
   if(!sb){document.body.innerHTML='<div class="err-box">読みこみに失敗しました。再読みこみしてね</div>';return}
   if(/^[0-9A-Z]{5}$/.test(r))enterRoom(r);else{home();setTimeout(()=>tutorial(SITE.tutorial),700)}})();
 </script>
