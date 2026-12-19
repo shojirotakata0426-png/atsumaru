@@ -737,15 +737,35 @@ $('atm').innerHTML=atsumaruCard('atama','頭の中をのぞいたら、つぎは
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
- const art=document.querySelector('.specimen'),labels=art.querySelectorAll('i'),cat=art.querySelector('img')
- const words=['眠夢恋食','遊旅友音','本笑海猫','空好星休']
- let index=0
- art.onclick=()=>{
+ const art=document.querySelector('.specimen'),labels=art.querySelectorAll('i')
+ const dreams={
+    one:['眠夢恋食','遊旅友音','本笑海猫','空好星休'],
+    two:['友楽笑遊','旅好本海','夢猫恋友','幸遊休空'],
+    day:['朝幸空旅','笑学夢本','友遊猫眠','旅星音恋']
+ }
+ let index=0,timer,visible=false
+ function change(){
+   const words=dreams[art.dataset.kind]||dreams.one
    index=(index+1)%words.length
    labels.forEach((label,i)=>{
     label.textContent=words[index][i]
     if(!quiet.matches)label.animate([{opacity:.2,transform:'translateY(14px) scale(.5)'},{opacity:1,transform:'scale(1.09)',offset:.72},{transform:'scale(1)'}],{delay:i*65,duration:350,fill:'backwards'})
    })
  }
+ function plan(delay=3200){
+  clearTimeout(timer)
+  if(!visible||document.hidden||quiet.matches||document.activeElement?.matches('input,textarea'))return
+  timer=setTimeout(()=>{
+    if(!document.querySelector('.tut-ov,.sh-ov,.lg-ov')&&art.getClientRects().length)change()
+    plan()
+  },delay)
+ }
+ art.onclick=()=>{change();plan(4800)}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;plan(1850)},{threshold:.25}).observe(art)
+ new MutationObserver(()=>{index=0;plan(2300)}).observe(art,{attributes:true,attributeFilter:['data-kind']})
+ document.addEventListener('visibilitychange',()=>plan(1800))
+ quiet.addEventListener?.('change',()=>plan())
+ document.addEventListener('focusin',()=>plan())
+ document.addEventListener('focusout',()=>plan())
 })();
 </script></body></html>
