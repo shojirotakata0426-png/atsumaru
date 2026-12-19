@@ -213,6 +213,19 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
  .hero .lens{transform-origin:150px 58px;animation:inspect .65s ease-out}
  @keyframes inspect{from{transform:translate(-32px,8px) rotate(-16deg);opacity:.1}}
 }
+
+.hero .lg{touch-action:pan-y;cursor:ew-resize;overflow:visible}
+.lg .plank{transform-origin:150px 126px}
+.lg .fulcrum,.lg .plank,.hero .lg .lens{transition:transform .12s ease-out}
+.lg[data-even] .fulcrum{filter:drop-shadow(0 0 4px #f3cd6e)}
+@media(prefers-reduced-motion:no-preference){
+ .hero .lg:not(.held) .plank{animation:poise 5.4s infinite}
+ .hero .lg:not(.held) .fulcrum{animation:support 5.4s infinite}
+ .hero .lg:not(.held) .lens{animation:seek 5.4s infinite}
+ @keyframes poise{0%,78%,100%{transform:none;transform-origin:150px 126px}18%{transform:rotate(-6deg);transform-origin:176px 126px}45%{transform:rotate(6deg);transform-origin:124px 126px}64%{transform:rotate(-2deg);transform-origin:158px 126px}}
+ @keyframes support{0%,78%,100%{transform:none}18%{transform:translateX(26px)}45%{transform:translateX(-26px)}64%{transform:translateX(8px)}}
+ @keyframes seek{0%,80%,100%{transform:none}18%{transform:translate(21px,-10px) rotate(-11deg)}45%{transform:translate(-24px,-8px) rotate(9deg)}63%{transform:translateY(-4px)}}
+}
 </style>
 </head>
 <body>
@@ -221,25 +234,26 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
 <!-- ===== ホーム ===== -->
 <section id="s-home" class="scr">
   <div class="hero">
-    <svg class="lg" viewBox="0 0 300 150" aria-hidden="true">
+    <svg class="lg" viewBox="0 0 300 150" role="img" aria-label="指で支点を左右に動かせるつりあいの見本">
       <defs><linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffdb90"/><stop offset=".22" stop-color="#bf7a31"/><stop offset=".74" stop-color="#df9f56"/><stop offset="1" stop-color="#70441e"/></linearGradient>
       <linearGradient id="brass" x2="1" y2=".6"><stop stop-color="#976329"/><stop offset=".36" stop-color="#ffe499"/><stop offset=".57" stop-color="#be8236"/><stop offset=".95" stop-color="#ffe398"/></linearGradient>
       <linearGradient id="glass" x2=".5" y2="1"><stop stop-color="#e4fff7" stop-opacity=".7"/><stop offset=".45" stop-color="#79c3ca" stop-opacity=".22"/><stop offset=".48" stop-color="#306e72" stop-opacity=".25"/><stop offset="1" stop-color="#bce4e5" stop-opacity=".48"/></linearGradient>
       <pattern id="ticks" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v6M6 0v3" stroke="#6c4122" stroke-width=".9"/></pattern></defs>
       <g stroke="#e4c181" fill="none"><path d="M31 98A130 130 0 0 1 269 98" stroke-dasharray="1 5" opacity=".68"/><path d="M90 35h20m-10 -10v20M201 24v14m-7 -7h14" opacity=".67"/></g>
-      <path d="M150 126l-22 20h44z" fill="url(#brass)"/>
+      <g class="fulcrum"><path d="M150 126l-22 20h44z" fill="url(#brass)"/><path d="M143 142l7 -9 7 9z" fill="#694520" opacity=".62"/></g>
+      <g class="plank">
       <rect x="22" y="112" width="256" height="14" rx="4" fill="url(#gw)"/>
       <g fill="#f6eedd" stroke="#24303a" stroke-width="2"><rect x="44" y="94" width="40" height="17" rx="8.5" fill="#f4a9b8"/><rect x="44" y="77" width="40" height="17" rx="8.5"/><rect x="44" y="60" width="40" height="17" rx="8.5" fill="#9cc58f"/><rect x="196" y="94" width="40" height="17" rx="8.5" fill="#f4a9b8"/><rect x="236" y="94" width="40" height="17" rx="8.5"/><rect x="216" y="77" width="40" height="17" rx="8.5" fill="#9cc58f"/></g>
       <rect x="29" y="112" width="242" height="7" fill="url(#ticks)"/>
       <path d="M26 122q50 -5 85 0t90 -1t71 1" stroke="#804519" fill="none" opacity=".6"/>
       <path d="M50 66h13m-13 17h13m-13 17h13m141 0h11m27 0h11m-30 -17h11" stroke="#fff" opacity=".64" stroke-linecap="round" stroke-width="3"/>
-      <g class="lens"><path d="M171 79l22 22" stroke="#a07533" stroke-width="10" stroke-linecap="round"/><path d="M178 86l15 15" stroke="#e5b566" stroke-width="7" stroke-linecap="round"/>
+      </g><g class="lens"><path d="M171 79l22 22" stroke="#a07533" stroke-width="10" stroke-linecap="round"/><path d="M178 86l15 15" stroke="#e5b566" stroke-width="7" stroke-linecap="round"/>
       <circle cx="150" cy="58" r="30" fill="url(#glass)" stroke="url(#brass)" stroke-width="7"/><circle cx="150" cy="58" r="25" stroke="#112831" fill="none"/>
       <path d="M136 52a16 16 0 0 1 14-10" fill="none" stroke="#f6eedd" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
     </svg>
     <h1>つりあい探偵</h1>
     <div class="en">THE BALANCE DETECTIVE</div>
-    <p>重さがぴたりとつりあう、たった一点。<br>指いっぽんで支えられたら、事件解決。</p>
+    <p>上の板を指で左右になぞってみよう。<br>つりあう一点を見つけたら、事件解決。</p>
   </div>
   <div id="vsBox"></div>
   <div class="card daily" id="dailyCard"></div>
@@ -918,6 +932,34 @@ function saveClip(play,button){
 /* ---------- はじまり ---------- */
 renderHome();
 if(VIEW){openView(VIEW,false)}else if(VS||!openCase(new URLSearchParams(location.search).get("case")))show("home");
+</script>
+<script>
+(function(){
+
+const svg=document.querySelector('.hero .lg'), plank=svg.querySelector('.plank'), pivot=svg.querySelector('.fulcrum'), lens=svg.querySelector('.lens');
+let hold,release;
+function adjust(e){
+  if(e.pointerId!==hold)return;
+  const box=svg.getBoundingClientRect(), offset=Math.max(-88,Math.min(88,300*(e.clientX-box.x)/box.width-150)), dx=Math.abs(offset)<5?0:offset;
+  const angle=Math.max(-4.5,Math.min(4.5,-dx*.22));
+  svg.toggleAttribute("data-even",dx===0);
+  plank.style.transformOrigin=(150+dx)+'px 126px';
+  plank.style.transform='rotate('+angle+'deg)';
+  pivot.style.transform='translateX('+dx+'px)';
+  lens.style.transform='translate('+Math.round(dx*.32)+'px,-8px) rotate('+(-dx*.13)+'deg)';
+}
+svg.addEventListener('pointerdown',e=>{
+  clearTimeout(release);hold=e.pointerId;svg.setPointerCapture(hold);svg.classList.add('held');adjust(e)
+});
+svg.addEventListener('pointermove',adjust);
+svg.addEventListener('lostpointercapture',e=>{
+  if(e.pointerId!==hold)return;
+  hold=null;release=setTimeout(()=>{
+   [pivot,lens,plank].forEach(el=>el.removeAttribute('style'));
+   svg.removeAttribute('data-even');svg.classList.remove('held')
+  },1300)
+});
+})();
 </script>
 </body>
 </html>
