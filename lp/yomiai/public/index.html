@@ -258,6 +258,33 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
 .hc.sel{box-shadow:0 0 0 3px var(--me),0 14px 22px #050d10}
 @media(max-width:359px){.hc{height:79px}.hc .n{font-size:32px}.hc .c2{right:4px;bottom:4px}.hc .pips{gap:2px}.hc .pips i{width:3px;height:3px}}
 @media(prefers-reduced-motion:reduce){.field.reversal:before{display:none}}
+
+.logo .cards{perspective:680px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.logo .mini{transform-origin:center}
+.logo .mini:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 33%,#fff9 48%,transparent 60%);transform:translateX(-110%)}
+.trick{font-family:var(--serif);font-size:14px;letter-spacing:.14em;margin:13px 0 5px;color:#f6dab2}
+.trick b{font-size:17px;color:#ffbd87}
+.logo .vs{font-size:18px;padding:0}
+@media(prefers-reduced-motion:no-preference){
+ .logo .cards:not(.restart) .mini.l{animation:firstWins 5.2s infinite}
+ .logo .cards:not(.restart) .mini.l:after{animation:inkGleam 5.2s infinite}
+ .logo .cards:not(.restart) .mini.r{animation:lastFalls 5.2s infinite}
+ @keyframes firstWins{
+  0%,100%{transform:translate(-20px,12px) rotate(-17deg) rotateY(-72deg)}
+  11%,31%{transform:translate(0,3px) rotate(-8deg)}
+  41%{transform:translate(19px,-3px) rotate(4deg) scale(1.04)}
+  50%,77%{transform:translate(5px,-3px) rotate(-6deg) scale(1.05);box-shadow:0 0 0 2px #efc070,0 7px 0 #714d2f,0 10px 17px #030707dd}
+  94%{transform:translate(0,4px) rotate(-9deg)}
+ }
+ @keyframes inkGleam{0%,42%{transform:translateX(-110%)}58%,100%{transform:translateX(110%)}}
+ @keyframes lastFalls{
+  0%,100%{transform:translate(20px,12px) rotate(17deg) rotateY(72deg)}
+  13%,34%{transform:translateY(4px) rotate(9deg)}
+  41%{transform:translate(-12px,1px) rotate(-2deg)}
+  50%,77%{transform:translate(9px,8px) rotate(14deg) scale(.89);opacity:.67}
+  94%{transform:translateY(4px) rotate(9deg)}
+ }
+}
 </style>
 </head>
 <body>
@@ -265,19 +292,20 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
 
 <section id="top" class="screen on">
   <div class="logo">
-    <div class="cards"><div class="mini l"><small>1</small><b>1</b></div><span class="vs">vs</span><div class="mini r"><small>5</small><b>5</b></div></div>
+    <div class="cards"><div class="mini l"><small>1</small><b>1</b></div><span class="vs">対</span><div class="mini r"><small>5</small><b>5</b></div></div>
+    <div class="trick"><b>一</b>だけは、<b>五</b>に勝つ。</div>
     <h1>ヨミ<span>アイ</span></h1>
-    <p class="tag">同時に出す、5枚の読み合い</p>
+    <p class="tag">5枚をどう切る？　同時に出す読み合い</p>
   </div>
   <div id="vsSlot"></div>
   <div id="roomSlot"></div>
   <div class="rules">
-    <h2>ルール（30秒）</h2>
+    <h2>勝ち方</h2>
     <ol>
-      <li>ふたりとも <b>1〜5の札</b>を1枚ずつ持つ。5回勝負。</li>
+      <li><b>1〜5の札</b>を、それぞれ1回ずつ使う。</li>
       <li>同時に1枚出して、<b>大きいほうが勝ち</b>。ただし<span class="hl">1だけは5に勝つ</span>。</li>
-      <li>勝った人は、場に出た札の<b>数字の合計</b>をもらえる。あいこの札は場に残って、次に勝った人がまとめて取る。</li>
-      <li>相手の残りの札は見えている。最後に点が多いほうの勝ち。</li>
+      <li>勝つと場の札の<b>合計</b>が自分の点に。あいこなら次の勝者がまとめて取る。</li>
+      <li>相手の残り札を読んで、5回の合計点で勝負。</li>
     </ol>
   </div>
   <button class="btn b-me col" id="mOnline">友だちとオンライン対戦<small>部屋を作って、リンクを送るだけ</small></button>
@@ -863,6 +891,12 @@ var qs=new URLSearchParams(location.search), room=(qs.get("room")||"").toUpperCa
 var kk=decode(qs.get("k"));
 if(room.length===4){ $("roomSlot").innerHTML='<div class="vsb">部屋 <b>'+room+'</b> に招待されています。<button class="btn b-op" id="joinInv">部屋に入って対戦する</button></div>'; $("joinInv").onclick=function(){ connect(room,false); }; }
 else if(kk) showResult(kk.code,false);
+})();
+</script>
+<script>
+(function(){
+const hand=document.querySelector('.logo .cards');
+hand.addEventListener('click',()=>{hand.classList.add('restart');void hand.offsetHeight;hand.classList.remove('restart')});
 })();
 </script>
 </body>
