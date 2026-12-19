@@ -9,7 +9,7 @@
 <title>アタマノナカ — 名前でわかる、頭の中の地図</title>
 <meta name="description" content="名前を入れると、その人の頭の中をのぞける地図ができる。友だちとくらべたり、今日のアタマを見たりできる無料の診断。">
 <meta property="og:title" content="アタマノナカ">
-<meta property="og:description" content="名前を入れて、頭の中をのぞいてみよう。">
+<meta property="og:description" content="いま、何でいっぱい？　名前でのぞいてみよう。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://nonai.pages.dev/og.png"><meta property="og:url" content="https://nonai.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161616'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='900'%3E頭%3C/text%3E%3C/svg%3E">
@@ -250,45 +250,75 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 <style>
 .hd .hd-help{width:auto;padding:0 14px;font-size:13px;min-height:40px;border-radius:22px}
 
-.specimen{cursor:pointer;touch-action:manipulation}
-.specimen .beam{opacity:0}
-.specimen .pupil,.specimen .thoughts text{transform-box:fill-box;transform-origin:center}
+:root{--bg:#fff8e8;--card:#fffdf6;--ink:#482a22;--sub:#795949;--red:#b7351f;--acc:#12665b;--on-acc:#fff;--line:#e2cdb0;--soft:#f7ebd4;--min:"Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+body{background-color:#fff8e8;background-image:radial-gradient(#ce9b5328 .8px,transparent .95px);background-size:8px 8px}
+.hd .brand i{background:#17665d;color:#fff6db;border-radius:10px 10px 14px 14px}
+.hd .brand{font-size:17px}
+.hd .hd-help{color:#125850;background:#fffaf2;border:1px solid #d8c3a7}
+.hero{padding:0 0 7px}
+.hero h1{font-size:clamp(28px,8.5vw,38px);line-height:1.3;font-weight:1000;letter-spacing:.04em;color:#43291c}
+.hero h1 span{display:inline-block;transform:rotate(-11deg);color:#bd3e20}
+.hero p{margin:4px 0 0;font-weight:600}
+.specimen{position:relative;display:block;isolation:isolate;padding:0;border:0;touch-action:manipulation;background:none;cursor:pointer;width:min(100%,365px);aspect-ratio:1.52;margin:8px auto 6px;filter:none;container-type:inline-size}
+.specimen:before{content:'';position:absolute;inset:16% 16% 1%;background:#ffe9b4;border-radius:53% 47% 48% 52%;transform:rotate(-8deg);z-index:-1}
+.specimen img{width:76%;display:block;position:absolute;bottom:1%;left:10%;pointer-events:none}
+.specimen i{display:grid;place-items:center;position:absolute;width:18%;aspect-ratio:1.09;border-radius:50% 47% 49% 44%;font:900 8.6cqw var(--min);color:var(--pen);background:var(--paper);box-shadow:0 2px 0 #68371322;rotate:var(--tilt)}
+.specimen i:after{content:"";position:absolute;width:18%;aspect-ratio:1;bottom:-14%;left:58%;border-radius:50%;background:var(--paper);box-shadow:0 1px 0 #68371322}
+.specimen i:nth-of-type(1){top:18%;left:3%;--paper:#ffdc93;--pen:#90430f;--tilt:-14deg}
+.specimen i:nth-of-type(2){top:0;left:32%;--paper:#b1e8dc;--pen:#145f50;--tilt:6deg}
+.specimen i:nth-of-type(3){right:9%;top:6%;--paper:#ffcebf;--pen:#a12b1e;--tilt:12deg}
+.specimen i:nth-of-type(3):after{left:24%}
+.specimen i:nth-of-type(4){bottom:21%;left:4%;width:13%;--paper:#d9dcff;--pen:#454788;--tilt:-8deg;font-size:6.7cqw}
+.specimen i:nth-of-type(4):after{left:99%;bottom:40%}
 @media(prefers-reduced-motion:no-preference){
- .specimen .pupil{animation:eye 4.2s infinite}
- .specimen .beam{animation:probe 4.2s ease-in-out infinite}
- .specimen .thoughts text{animation:thought 4.2s .13s ease-out infinite}
- .specimen .thoughts text:nth-child(2){animation-delay:.38s}
- .specimen .thoughts text:nth-child(3){animation-delay:.2s}
- .specimen .thoughts text:nth-child(4){animation-delay:.31s}
- .mode button.on{animation:mode .25s ease-out}
- #out .deepc .k{animation:vin .4s .45s backwards}
- #out .who{animation:vin .45s .2s backwards}
- @keyframes mode{from{opacity:.55;transform:scale(.91)}}
- @keyframes thought{0%{opacity:0;transform:scale(.6)}6%{opacity:1;transform:scale(1.12)}13%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.82)}}
- @keyframes probe{0%{opacity:0;transform:translateY(-10px)}7%{opacity:.95}31%,100%{opacity:0;transform:translateY(108px)}}
- @keyframes eye{0%,58%,64%,100%{transform:scaleY(1)}61%{transform:scaleY(.08)}}
+ .specimen i{animation:floatUp 3.6s ease-in-out infinite}
+ .specimen i:nth-of-type(2){animation-delay:-1.2s}
+ .specimen i:nth-of-type(3){animation-delay:-.65s}
+ .specimen i:nth-of-type(4){animation-delay:-2.2s}
+ @keyframes floatUp{50%{translate:0 -6px;rotate:calc(var(--tilt) + 5deg)}}
+ .mode button.on{animation:appear .26s ease-out}
+ @keyframes appear{from{opacity:.55;transform:scale(.94)}}
+ #out .who,#out .deepc{animation:vin .36s .2s backwards}
 }
-
+.mode{border-radius:16px;padding:4px;border:1px solid #e8d6b8;background:#f8ebd4}
+.mode button{border-radius:12px;font-weight:800;letter-spacing:0;min-height:41px}
+.mode button.on{color:white;background:#12665b;box-shadow:0 2px 4px #672b131f}
+.inbox{gap:9px;margin-top:15px}
+.inbox .inp{font-size:16px;min-width:0;color:var(--ink);font-weight:600;border:1.5px solid #d9c7a7;background:#fffef9;border-radius:16px}
+.inbox .inp:focus{border-color:#16675c;box-shadow:0 0 0 3px #16675c20}
+.inbox .btn,#out .btn{background:#c54422;border-radius:16px;box-shadow:0 4px #8f2d18;color:white;border:none}
+.inbox .btn{font-size:16px;padding-inline:16px;height:54px}
+.inbox .btn:active,#out .btn:active{transform:translateY(3px);box-shadow:0 1px #8f2d18}
+#out:not(:empty){margin-top:12px;scroll-margin:10px}
+#vMain:has(#out:not(:empty)) .hero,#vMain:has(#out:empty) .ft-sites{display:none}
+#stg{margin:0 auto;max-width:345px;box-shadow:none;background:none;border-radius:25px}
+.stage .scan{display:none}
+.who small{display:none}
+.who b{font-size:20px}
+.deepc{color:#fff8dc;background:#10584f;border-radius:17px;text-align:left;padding:15px 18px}
+.deepc small,.deepc p{color:#fff3dc}
+.deepc .k,.leg-i .k,.share-k span{background:#ffdfa2!important;color:#59341b!important;border-radius:50%}
+.lay1 .leg-i .k{background:#bde7da!important;color:#154a43!important}
+.lay0 .leg-i .k{background:#fdd6cb!important;color:#8b341d!important}
+.leg,.cmp,.two .card{border-radius:17px;background:#fffdf6;border-color:#e8d6b8}
+.leg-i .bar i{background:#12665b}
+.rare-b{background:#ffecba;color:#58331e}
+#ft .ft-sites{margin-top:30px}
+.two .card .little{display:grid;gap:4px;font-size:14px;text-align:left;margin:8px 2px 2px}
+.little span{display:flex;gap:6px;align-items:center;padding:5px 8px;background:#f6edda;border-radius:9px}
+.little span:first-child{background:#c5eadd;color:#154d42}
+.little strong{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}
+.little span em{font-size:11px;font-style:normal}
+.inbox button.btn{border-radius:16px!important;box-shadow:0 4px #93341b!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">頭</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
+  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">夢</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
   <section class="view on" id="vMain">
-    <div class="hero stg"><svg class="specimen" viewBox="0 0 324 184" role="button" tabindex="0" aria-label="頭の中のサンプルを切り替える">
-  <defs><clipPath id="brainOutline"><use href="#lobe"/></clipPath><linearGradient id="brainLight" x2="0" y2="1"><stop stop-color="#ffda7e" stop-opacity="0"/><stop offset="1" stop-color="#ffdf99" stop-opacity=".8"/></linearGradient><path id="lobe" d="M95 89Q87 48 117 43Q121 21 146 29Q164 14 184 32Q206 28 210 49Q237 59 219 90Q210 103 198 97L189 112Q177 117 167 99L136 93Q121 102 114 90Q103 97 95 89Z"/></defs>
-  <g fill="none" stroke="#303333" stroke-width="2" stroke-linejoin="round">
-    <path d="M137 170v-22q-3-5-22-3-12 0-11-11v-12l-12-3q-4-2 5-12Q64 63 106 23C164-23 256 11 237 94q-3 19-26 36-7 7 0 40Z" fill="#ffe5bc"/>
-    <use href="#lobe" fill="#ec6043"/>
-    <path d="M143 32q-4 20 9 22t8 42M199 39q-20 12-17 31 1 12-2 27M102 65l18 5 10-12M189 68l25 9M122 69l-2 13" stroke="#ffdbaf" stroke-width="3"/>
-    <path d="M102 102l9-3m-4 28h11m84-17q17-10 20 2-1 10-13 11M83 171h152M22 57h42l41 18M194 44l42-18h66m-71 112h72" stroke-width="1.2"/>
-  </g><circle class="pupil" cx="110" cy="107" r="3"/><g font-family="serif" font-size="20" font-weight="bold" fill="#252022">
-    <text x="19" y="49">本音</text><text x="257" y="19">夢中</text><text x="259" y="130">秘密</text>
-  </g><g clip-path="url(#brainOutline)"><g class="beam"><rect x="87" y="0" width="148" height="26" fill="url(#brainLight)"/><path d="M87 26h148" stroke="#fffbe9" stroke-width="1.5"/></g></g><g class="thoughts" fill="#fff9d4" font-family="serif" font-weight="bold" font-size="24">
-    <text x="116" y="54">夢</text><text x="131" y="82">食</text><text x="155" y="51">眠</text><text x="189" y="68">恋</text>
-  </g></svg><h1>アタマ<span>ノ</span>ナカ</h1><p>名前を入れて、頭の中をのぞいてみよう。</p></div>
+    <div class="hero stg"><button type="button" class="specimen" title="猫をタップすると考えごとが変わるよ" aria-label="猫をタップして考えごとを変える"><img id="mugi" width="888" height="592" style="height:auto" fetchpriority="high" src="./mugi.webp" alt="本の上で夢を見る猫"><i>眠</i><i>夢</i><i>恋</i><i>食</i></button><h1>アタマ<span>ノ</span>ナカ</h1><p>いま、何でいっぱい？　名前でのぞいてみよう。</p></div>
     <div class="mode" id="mode"><button data-m="one" class="on">ひとり</button><button data-m="two">くらべる</button><button data-m="day">今日のアタマ</button></div>
-    <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="名前を入れてね" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
+    <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="ニックネーム" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
     <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="16" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="16" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
     <div class="hist" id="hist"></div>
     <div id="out"></div>
@@ -517,7 +547,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 window.SITE={key:'atama',name:'アタマノナカ',
   terms:['・結果は名前から決まる占い・遊びであり、本人の実際の考えや性格を表すものではありません。','・他人の名前で遊ぶときは、相手がいやな気持ちにならないよう配慮してください。'],
   privacy:['・入力した名前は、結果の計算と履歴表示のために、あなたの端末の中だけで使います（サーバーには送りません）'],
-  tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-3H4v-5H2l3-4A8 8 0 1 1 18 16v5M11 8a2 2 0 1 1 4 0c0 2-2 2-2 4m0 2v.3"/></svg>',t:'名前を入れるだけ',d:'あの人の名前を入れて「のぞく」を押すと、\n頭の中の地図ができるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>',t:'まんなかほど、心の奥',d:'外側は「みんなに見せてる顔」、\nまんなかに近いほど「本音」の気持ち'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>',t:'たまにレアな脳が出る',d:'ぜんぶ「遊」の脳、ピンク色の脳…\n30種類以上のレア脳があるよ'}]};
+  tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-3H4v-5H2l3-4A8 8 0 1 1 18 16v5M11 8a2 2 0 1 1 4 0c0 2-2 2-2 4m0 2v.3"/></svg>',t:'名前を入れるだけ',d:'あの人の名前を入れて「のぞく」を押すと、\n頭の中の地図ができるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>',t:'猫の夢をのぞく',d:'中央のふきだしが本音だよ。\n下の内訳で、ほかの気持ちも見てみてね'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>',t:'たまにレアな脳が出る',d:'ぜんぶ「遊」の脳、恋でいっぱいの脳…\n30種類以上のレア脳があるよ'}]};
 /* [字, 名前, 説明, 層(0=表面 1=まんなか 2=いちばん奥)] */
 const KJ=[['食','食いしんぼう','つぎに何を食べるか考え中',0],['眠','ねむけ','いつでもどこでも眠れる',0],['遊','あそび心','楽しいことが大好き',0],['金','お金','あれもこれも欲しい',0],['笑','笑い','いつも何かがおもしろい',0],['家','おうち','家にいるのが一番',0],['休','休みたい','次の休みまであと何日',0],['旅','旅','どこか遠くへ行きたい',0],['歌','歌','いつも頭で音楽が流れてる',0],['猫','ねこ','頭の中にねこがいる',0],['推','推し','好きなものへの愛があふれる',0],['学','まなび','知りたいことがいっぱい',0],['運','運','なんだかツイてる',0],['怒','イライラ','ちょっとだけ怒ってる',0],['帰','帰りたい','もう帰って寝たい',0],['筋','筋トレ','きのうより強くなりたい',0],['酒','お酒','今夜はどこで飲もう',0],['ス','スマホ','気づけば画面を見てる',0],['甘','あまいもの','スイーツは別腹',0],['服','おしゃれ','次は何を着よう',0],
  ['友','友だち','仲間との時間が宝物',1],['恋','恋ごころ','ときめきとドキドキ',1],['夢','夢','でっかい未来を想像中',1],['欲','欲ばり','ぜんぶ手に入れたい',1],['悩','なやみ','ちょっと考えすぎかも',1],['照','てれ','ほめられると照れる',1],['謎','なぞ','本人にもわからない',1],['H','エッチ','頭の中がちょっとピンク',1],['嘘','ちいさな嘘','やさしい嘘もある',1],['好','好きな人','あの人のことばかり',1],['嫉','やきもち','じつは気にしてる',1],['焦','あせり','早くしなきゃ…',1],
@@ -585,56 +615,58 @@ let MASK=null;function brainMask(){if(MASK)return MASK;const c=document.createEl
 const KC={'H':'#ff3fd0','秘':'#ffd9ec','金':'#ffe34d','欲':'#9b8cff','嘘':'#ff4646','悩':'#8fa6d6','恋':'#ff7eb3','愛':'#ff5a6e','好':'#ff9ac8','片':'#ffb3d9','遊':'#ffa53d','眠':'#9fdcff','食':'#ffb86b','酒':'#ffcf7a','夢':'#c9a8ff','寂':'#a9c7ff','涙':'#7fc8ff','不':'#b7b9d6','怒':'#ff6a3d','笑':'#fff07a','友':'#7fe6b0','推':'#ff8af0','尊':'#ffd1f5','筋':'#ff9f7a','肉':'#ff8c6b','ス':'#a8f0ff','ゲ':'#7dffb8','無':'#e8e2e6','帰':'#c7f0a6','働':'#b9c4d9','休':'#b6ffd8','学':'#9fe7ff','焦':'#ffb06b','嫉':'#c58cff','照':'#ffb3b3','優':'#c5f5c9','構':'#ffc9f0','認':'#ffe9a8','本':'#ffffff','謎':'#d9d0ff','？':'#e6e6ff'};
 const PALX=['#ffd166','#7ee8fa','#f4a3ff','#9effa8','#ffadad','#a0c4ff','#ffc6ff','#fdffb6','#caffbf','#ffd6a5'];
 const kcol=ch=>KC[ch]||PALX[hash(ch)%PALX.length];
-const BRAINC='#856a82';
+const BRAINC='#154f48';
+const mugi=document.getElementById('mugi')
+function dreams(canvas,list){
+ const g=canvas.getContext('2d'),s=canvas.width/1000,pc=pctRound(list),mini=!!canvas.closest('.two')
+ const center=list.find(x=>x.L===2)||list[0]
+ const chosen=[center,...list.filter(x=>x!==center)].slice(0,3)
+ if(mini){
+  const note=document.createElement("div")
+  note.className="little"
+  note.innerHTML=chosen.map((entry,i)=>'<span>'+esc(entry.ch)+(i?'':'<em>本音</em>')+'<strong>'+pc[list.indexOf(entry)]+'%</strong></span>').join('')
+  canvas.parentElement.append(note)
+ }
+ const spots=[[490,207,195,'#a7e2d6','#164d44',.045],[175,415,145,'#ffdf97','#793810',-.13],[812,414,144,'#ffcdbf','#8b271c',.12]]
+ const start=performance.now()
+ function frame(t){
+  const full=!canvas.isConnected||quietUI(),ms=full?1200:t-start
+  g.save();g.setTransform(s,0,0,s,0,0);g.clearRect(0,0,1000,1000)
+  function oval(x,y,w,h,fill){g.fillStyle=fill;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()}
+  oval(500,676,397,285,'#ffeaba')
+  for(const [x,y,r] of [[204,134,24],[786,144,27],[104,624,16],[881,682,19],[248,212,10],[862,233,8]]){
+    g.save();g.translate(x,y);g.scale(r,r);g.fillStyle='#d88628';g.fill(new Path2D('M0 -1.35 Q.06 -.09 1 0Q.08 .08 0 1.35 Q-.08 .09 -1 0Q-.08 -.08 0 -1.35'));g.restore()
+  }
+  if(mugi.naturalWidth)g.drawImage(mugi,110,490,738,492)
+  chosen.forEach((x,i)=>{
+   const [cx,cy,R,color,ink,angle]=spots[i],p=Math.min(1,Math.max(0,(ms-i*130)/400))
+   if(!p)return
+   const a=1-(1-p)**3+.08*Math.sin(p*Math.PI)
+   g.save();g.translate(cx,cy+45*(1-p));g.rotate(angle);g.scale(a,a)
+   oval(0,6,R,R*.89,'#885a2230');oval(0,0,R,R*.89,color)
+   const dx=[-.2,.65,-.65][i]
+   oval(R*dx,R*.95,R*.095,R*.095,color);oval(R*dx*1.25,R*1.16,R*.054,R*.054,color)
+   g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle'
+   g.font='900 '+Math.floor(R*.96)+'px system-ui,sans-serif';g.fillText(x.ch,0,mini?0:-R*.18)
+   g.font='bold '+Math.floor(R*.375)+'px system-ui,sans-serif';if(!mini)g.fillText(pc[list.indexOf(x)]+'%',0,R*.466)
+   g.restore()
+  })
+  g.restore()
+  if(ms<700)requestAnimationFrame(frame)
+ }
+ frame(start)
+}
+
 function renderMap(canvas,name,day,px){const S=px||900;canvas.width=S;canvas.height=S;const g=canvas.getContext('2d');const k=S/1000;const dat=brainData(name,day),seeds=dat.seeds;const m=brainMask();
   g.clearRect(0,0,S,S);
-  // 横顔（やわらかい影つき）
-  g.save();g.scale(k,k);g.shadowColor='rgba(60,40,30,.28)';g.shadowBlur=26;g.shadowOffsetX=10;g.shadowOffsetY=12;g.fillStyle='#f8c99b';g.fill(HEAD);g.restore();
-  g.save();g.scale(k,k);g.lineWidth=7;g.strokeStyle='#7d6a62';g.lineJoin='round';g.stroke(HEAD);g.restore();
-  // 脳の地色
-  g.save();g.scale(k,k);g.save();g.clip(HEAD);g.fillStyle=BRAINC;g.fill(BRAIN);g.lineWidth=7;g.strokeStyle='#5e4a5c';g.stroke(BRAIN);g.restore();g.restore();
   // 領域わけ（低解像度で計算）
   const R=250,sc=1000/R,id=new Int8Array(R*R).fill(-1),area=new Array(seeds.length).fill(0);
   for(let y=0;y<R;y++){const Y=Math.floor(y*sc+sc/2);for(let x=0;x<R;x++){const X=Math.floor(x*sc+sc/2);if(!m[Y*1000+X])continue;let b=-1,bd=1e18;for(let i=0;i<seeds.length;i++){const s=seeds[i],d=(X-s.x)**2+(Y-s.y)**2-s.w;if(d<bd){bd=d;b=i}}id[y*R+x]=b;area[b]++}}
-  const at=(X,Y)=>{const x=Math.floor(X/sc),y=Math.floor(Y/sc);if(x<0||y<0||x>=R||y>=R)return -1;return id[y*R+x]};
-  // 字をびっしり並べる
-  // 実画面だけ区画ごとに文字を出す。保存用canvasは同じ座標に一度で描画する。
-  const reveal=canvas.isConnected&&!quietUI(),stamps=[];
-  const fs=40,step=47,rr=rng(hash(name)+3);g.textAlign='center';g.textBaseline='middle';
-  for(let row=0,Y=BC.y-BC.ry-10;Y<BC.y+BC.ry+20;Y+=step*.92,row++){for(let X=BC.x-BC.rx-20+(row%2?step/2:0);X<BC.x+BC.rx+20;X+=step){
-    const jx=(rr()-.5)*10,jy=(rr()-.5)*8,x=X+jx,y=Y+jy;const c=at(x,y);if(c<0)continue;
-    // 字が脳からはみ出さないように、まわりも確認
-    if(at(x-fs*.42,y)<0||at(x+fs*.42,y)<0||at(x,y-fs*.42)<0||at(x,y+fs*.42)<0)continue;
-    const ch=seeds[c].ch,col=kcol(ch);const f=(ch==='H'||/[A-Za-z？]/.test(ch))?'900 '+fs*1.05+'px "Zen Maru Gothic",sans-serif':'800 '+fs+'px "Shippori Mincho B1","Zen Maru Gothic",serif';
-    const angle=(rr()-.5)*.12,font=f.replace(/(\d+(\.\d+)?)px/,(a,n)=>(n*k*(0.9+rr()*.2)).toFixed(1)+'px');
-    const ink=(scale=1)=>{
-      g.save();g.translate(x*k,y*k);g.rotate(angle);g.scale(scale,scale);g.font=font;
-      g.fillStyle='rgba(40,20,40,.35)';g.fillText(ch,1.5*k,2*k);g.fillStyle=col;g.fillText(ch,0,0);g.restore()
-    };
-    if(reveal)stamps.push({ink,start:c*420/seeds.length});else ink()
-  }}
-  if(reveal){
-    const [paper,ctx]=cv(S,S);ctx.drawImage(canvas,0,0);
-    const start=performance.now();let last=-50;
-    function step(now){
-      if(!canvas.isConnected)return;
-      const elapsed=quietUI()?700:now-start;
-      if(elapsed-last>=32||elapsed>=700){
-        last=elapsed;g.clearRect(0,0,S,S);g.drawImage(paper,0,0);
-        for(const mark of stamps){
-          const p=Math.min(1,(elapsed-mark.start)/260);
-          if(p>0)mark.ink(1-(1-p)**3);
-        }
-      }
-      if(elapsed<700)requestAnimationFrame(step)
-    }
-    requestAnimationFrame(step);
-  }
   const tot=area.reduce((a,b)=>a+b,0)||1;
   const agg={};seeds.forEach((s,i)=>{if(!area[i])return;if(!agg[s.ch])agg[s.ch]={ch:s.ch,p:0,L:s.L};agg[s.ch].p+=area[i]/tot;agg[s.ch].L=Math.max(agg[s.ch].L,s.L)});
-  const list=Object.values(agg).sort((a,b)=>b.p-a.p);list.rare=dat.rare;return list}
+  const list=Object.values(agg).sort((a,b)=>b.p-a.p);list.rare=dat.rare;dreams(canvas,list);return list}
 function pctRound(list){const raw=list.map(x=>x.p*100),fl=raw.map(Math.floor);let rem=100-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(rem>0){fl[i]++;rem--}});return fl}
-async function fonts(){try{await Promise.all([document.fonts.load('800 80px "Shippori Mincho B1"','頭愛恋'),document.fonts.load('900 80px "Zen Maru Gothic"','H')])}catch(e){}}
+async function fonts(){try{await mugi.decode()}catch{}try{await Promise.all([document.fonts.load('800 80px "Shippori Mincho B1"','頭愛恋'),document.fonts.load('900 80px "Zen Maru Gothic"','H')])}catch(e){}}
 function addHist(n){let h=ls.get('atama_hist',[]);h=[n,...h.filter(x=>x!==n)].slice(0,8);ls.set('atama_hist',h);drawHist()}
 function drawHist(){const h=ls.get('atama_hist',[]);$('hist').innerHTML=h.map(n=>'<button>'+esc(n)+'</button>').join('');$('hist').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(MODE==='two'){if(!$('nmA').value)$('nmA').value=b.textContent;else $('nmB').value=b.textContent}else{$('nm').value=b.textContent;one()}})}
 const LAYN=['表面（みんなに見せてる顔）','まんなか（ふだんの気持ち）','いちばん奥（心の底の本音）'];
@@ -642,15 +674,15 @@ function legend(list,pc){const idx=list.map((x,i)=>i);return [2,1,0].map(L=>{con
 /* ---- ひとり ---- */
 async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れてね');$('nm').focus();return}const day=MODE==='day';hap(15);addHist(n);await fonts();
   $('out').innerHTML='<div class="stage scanning" id="stg"><canvas id="cv"></canvas><div class="scan"></div></div><div class="who"><small>'+(day?'TODAY\'S ATAMA':'ATAMA NO NAKA')+'</small><b>'+esc(n)+(day?' の今日のアタマ':' のアタマノナカ')+'</b></div><div id="legBox"></div>';
-  const c=$('cv');const st=$('stg');const ctx=c.getContext('2d');c.width=c.height=900;ctx.save();ctx.scale(.9,.9);ctx.fillStyle='#f8c99b';ctx.fill(HEAD);ctx.lineWidth=7;ctx.strokeStyle='#7d6a62';ctx.stroke(HEAD);ctx.restore();
+  const c=$('cv');const st=$('stg');c.width=c.height=900;if(mugi.naturalWidth)c.getContext("2d").drawImage(mugi,99,441,664,443);
   history.replaceState(null,'','?n='+encodeURIComponent(n)+(day?'&d=1':''));
   setTimeout(()=>{if(!c.isConnected)return;const list=renderMap(c,n,day,900);st.classList.remove('scanning');hap([10,30,10]);const pc=pctRound(list);const R=list.rare;const deep=list.filter(x=>x.L===2).sort((a,b)=>b.p-a.p)[0];
     if(R){st.classList.add('rare');confetti(80,['#ffd34d','#ff7aa8','#9b7cff','#fff'])}
     $('legBox').innerHTML=(R?'<div class="rare-b"><small>RARE ・ レアな脳</small><b>'+esc(R[0])+'</b><p>'+esc(R[1])+'</p></div>':'')+
       (deep?'<div class="card deepc"><small>心のいちばん奥にあるのは…</small><div><span class="k" style="background:'+BRAINC+';color:'+kcol(deep.ch)+'">'+esc(deep.ch)+'</span><p><b>'+esc(kinfo(deep.ch)[1])+'</b>'+esc(kinfo(deep.ch)[2])+'</p></div></div>':'')+
-      '<div style="margin-top:14px"><button class="btn" id="sh">シェアする</button></div><div class="sec">頭の中の内訳 <small>まんなかに近いほど本音</small></div><div class="card leg">'+legend(list,pc)+'</div>'+
+      '<div style="margin-top:14px"><button class="btn" id="sh">シェアする</button></div><div class="sec">頭の中の内訳 <small>中央のふきだしが本音</small></div><div class="card leg">'+legend(list,pc)+'</div>'+
       '<p class="note2">'+(day?'今日のアタマは毎日かわるよ。また明日のぞいてみてね':'同じ名前なら、いつでも同じ結果になるよ。たまにレアな脳が出ることも')+'</p>';
-    setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした')+'\nあなたの頭の中ものぞいてみて',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},quietUI()?0:390)}
+    setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした')+'\nあなたの頭の中ものぞいてみて',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},quietUI()?0:135)}
 /* ---- ふたり ---- */
 async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりの名前を入れてね');return}hap(15);addHist(a);addHist(b);await fonts();
   $('out').innerHTML='<div class="two" style="margin-top:14px"><div class="card"><canvas id="cA"></canvas><b>'+esc(a)+'</b></div><div class="card"><canvas id="cB"></canvas><b>'+esc(b)+'</b></div></div><div id="cmpBox"><div class="spin"></div></div>';
@@ -660,13 +692,13 @@ async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a
     $('cmpBox').innerHTML='<div class="card cmp" style="margin-top:12px"><small class="muted" style="font-size:11px;letter-spacing:.3em">SYNC RATE</small><div class="pct">'+pct+'<span>%</span></div><h3>'+msg[0]+'</h3><p>'+msg[1]+'</p>'+(shared.length?'<div class="share-k">'+shared.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div><p style="margin-top:8px;font-size:12px">ふたりとも頭の中にある漢字</p>':'<p style="margin-top:10px;font-size:12px">共通の漢字はありませんでした</p>')+'</div><div style="margin-top:14px"><button class="btn" id="sh2">シェアする</button></div>';
     setTimeout(()=>svkAttach('sh2'),0);$('sh2').onclick=()=>shareSheet({title:'シェアする',text:a+' と '+b+' のアタマのシンクロ率は '+pct+'%でした\nあなたもくらべてみて',url:link({a,b}),image:()=>shareImg2(a,b,pct,msg[0])});hap([10,30,10])},quietUI()?0:260)}
 /* ---- 画像 ---- */
-async function shareImg(n,day,list,pc){await fonts();const[c,g]=cv(1080,1350);g.fillStyle='#f6f3ec';g.fillRect(0,0,1080,1350);g.fillStyle='#e3dccd';for(let y=0;y<1350;y+=18)for(let x=0;x<1080;x+=18){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
+async function shareImg(n,day,list,pc){await fonts();const[c,g]=cv(1080,1500);g.fillStyle='#fff8e8';g.fillRect(0,0,1080,1500);g.translate(0,60);g.fillStyle='#e3dccd';for(let y=0;y<1350;y+=18)for(let x=0;x<1080;x+=18){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
   const m=document.createElement('canvas');renderMap(m,n,day,860);g.drawImage(m,110,170);
   g.textAlign='center';g.fillStyle='#161616';g.font='800 64px "Shippori Mincho B1",serif';fitText(g,n+(day?' の今日のアタマ':' のアタマノナカ'),540,110,960);
   if(list.rare){g.fillStyle='#ffd34d';rrect(g,300,140,480,64,32);g.fill();g.fillStyle='#161616';g.font='900 34px "Zen Maru Gothic"';g.fillText('RARE ・ '+list.rare[0],540,184)}
-  const top=list.slice(0,4);top.forEach((x,i)=>{const X=150+i*200;g.fillStyle=BRAINC;rrect(g,X,1040,160,160,30);g.fill();g.fillStyle=kcol(x.ch);g.font='800 96px '+(/[A-Za-z？]/.test(x.ch)?'"Zen Maru Gothic"':'"Shippori Mincho B1",serif');g.textBaseline='middle';g.fillText(x.ch,X+80,1118);g.textBaseline='alphabetic';g.fillStyle='#161616';g.font='700 34px ui-monospace,monospace';g.fillText(pc[i]+'%',X+80,1250)});
+  const top=list.slice(0,4);top.forEach((x,i)=>{const X=540-top.length*100+20+i*200;g.fillStyle=['#a7e2d6','#ffdf97','#ffcdbf','#d5daf6'][i];rrect(g,X,1040,160,160,56);g.fill();g.fillStyle='#43291c';g.font='800 96px '+(/[A-Za-z？]/.test(x.ch)?'"Zen Maru Gothic"':'"Shippori Mincho B1",serif');g.textBaseline='middle';g.fillText(x.ch,X+80,1118);g.textBaseline='alphabetic';g.fillStyle='#161616';g.font='700 34px ui-monospace,monospace';g.fillText(pc[i]+'%',X+80,1250)});
   g.fillStyle='#77736a';g.font='800 34px "Shippori Mincho B1",serif';g.textAlign='left';g.fillText('アタマノナカ',60,1320);g.textAlign='right';g.font='500 24px ui-monospace,monospace';g.fillText(hostLabel(),1020,1320);return toBlob(c)}
-async function shareImg2(a,b,pct,msg){await fonts();const[c,g]=cv(1080,1350);g.fillStyle='#f6f3ec';g.fillRect(0,0,1080,1350);
+async function shareImg2(a,b,pct,msg){await fonts();const[c,g]=cv(1080,1500);g.fillStyle='#fff8e8';g.fillRect(0,0,1080,1500);g.translate(0,60);
   const m1=document.createElement('canvas'),m2=document.createElement('canvas');renderMap(m1,a,false,500);renderMap(m2,b,false,500);g.drawImage(m1,30,180);g.drawImage(m2,550,180);
   g.textAlign='center';g.fillStyle='#161616';g.font='800 50px "Shippori Mincho B1",serif';fitText(g,a,280,720,460);fitText(g,b,800,720,460);g.font='800 60px "Shippori Mincho B1",serif';g.fillText('シンクロ率',540,880);g.font='800 220px "Shippori Mincho B1",serif';g.fillStyle='#e8432f';g.fillText(pct+'%',540,1100);g.fillStyle='#161616';g.font='800 50px "Shippori Mincho B1",serif';g.fillText(msg,540,1190);
   g.fillStyle='#77736a';g.font='800 34px "Shippori Mincho B1",serif';g.textAlign='left';g.fillText('アタマノナカ',60,1320);g.textAlign='right';g.font='500 24px ui-monospace,monospace';g.fillText(hostLabel(),1020,1320);return toBlob(c)}
@@ -682,15 +714,15 @@ $('atm').innerHTML=atsumaruCard('atama','頭の中をのぞいたら、つぎは
 (()=>{
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  
- const art=document.querySelector('.specimen'), labels=art.querySelectorAll('.thoughts text');
- const alternates=['夢食眠恋','遊犬金旅','友楽飯音','空好猫海'];
- let index=0;
- function swap(){index=(index+1)%alternates.length;labels.forEach((el,i)=>el.textContent=alternates[index][i])}
- art.onclick=()=>{swap();if(!quiet.matches)art.getAnimations({subtree:true}).forEach(a=>a.currentTime=0)};
- art.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();art.click()}};
- document.querySelectorAll('.inbox input').forEach(input=>input.addEventListener('change',swap));
-
+ const art=document.querySelector('.specimen'),labels=art.querySelectorAll('i'),cat=art.querySelector('img')
+ const words=['眠夢恋食','遊旅友音','本笑海猫','空好星休']
+ let index=0
+ art.onclick=()=>{
+   index=(index+1)%words.length
+   labels.forEach((label,i)=>{
+    label.textContent=words[index][i]
+    if(!quiet.matches)label.animate([{opacity:.2,transform:'translateY(14px) scale(.5)'},{opacity:1,transform:'scale(1.09)',offset:.72},{transform:'scale(1)'}],{delay:i*65,duration:350,fill:'backwards'})
+   })
+ }
 })();
-</script>
-</body>
-</html>
+</script></body></html>
