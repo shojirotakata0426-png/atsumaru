@@ -229,13 +229,41 @@ h1{font-size:clamp(34px,11vw,44px);margin-top:4px;text-indent:.18em;text-shadow:
 [hidden]{display:none!important}
 
 </style>
+<style>
+
+
+.hero{cursor:pointer;touch-action:manipulation}
+.slip{overflow:hidden}
+.slip .lv{width:fit-content;margin-left:auto;margin-right:auto}
+#heroTube svg{position:relative}
+.slot{position:absolute;left:calc(50% - 6px);width:12px;height:50px;top:-16px;overflow:hidden;z-index:1}
+.peek{position:absolute;inset:100% 0 auto;height:51px;background:repeating-linear-gradient(#973321 0 2px,transparent 2px 6px) 50% 8px/6px 15px no-repeat,linear-gradient(90deg,#b07940,#fff1bf 39%,#edc17c);border-radius:2px}
+@media(prefers-reduced-motion:no-preference){
+ .hero .sun{animation:rise 2.4s .15s cubic-bezier(.2,.7,.2,1) both}
+ .hero .morningCloud{animation:slipCloud 8s ease-in-out infinite alternate}
+ .hero .water{animation:lake 3s infinite alternate ease-in-out}
+ .hero use[href="#star"]{animation:blinkStar 2.7s infinite alternate ease-in-out}
+ .hero use[href="#star"]:nth-of-type(2){animation-delay:-1.1s}
+ #heroTube{animation:invite 5.2s .35s cubic-bezier(.45,.05,.35,.99) infinite}
+ #heroTube .peek{animation:previewStick 5.2s .35s ease-in-out infinite}
+ .on .slip .lv{animation:printLuck .36s .53s cubic-bezier(.15,.8,.3,1.35) both}
+ .on .slip .twin,.on .slip .secs{animation:fade .38s .76s both}
+ @keyframes invite{0%,32%,100%{transform:rotate(-8deg)}6%{transform:translateY(-8px) rotate(5deg)}12%{transform:rotate(-13deg)}19%{transform:translateY(-3px) rotate(-1deg)}}
+ @keyframes previewStick{0%,10%,45%,100%{transform:none}19%{transform:translateY(-43px)}26%{transform:translateY(-29px)}32%{transform:translateY(-34px)}}
+ @keyframes printLuck{from{opacity:0;transform:scale(1.4) rotate(-6deg)}}
+ @keyframes slipCloud{from{transform:translateX(-14px)}to{transform:translateX(20px)}}
+ @keyframes lake{to{stroke-dasharray:30 3;opacity:.45;transform:translateX(-5px)}}
+ @keyframes blinkStar{from{opacity:.25}to{opacity:1}}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
 
 <section id="top" class="screen on">
   <div class="brand"><span>新年のお遊びおみくじ</span><b id="eto">未年</b></div>
-  <div class="hero" aria-hidden="true">
+  <div class="hero" role="button" tabindex="0" aria-label="おみくじ筒をふってみる">
     <svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="sky" x2="0" y2="1">
@@ -251,7 +279,7 @@ h1{font-size:clamp(34px,11vw,44px);margin-top:4px;text-indent:.18em;text-shadow:
       <use href="#star" x="73" y="86"/><use href="#star" x="225" y="37"/><use href="#star" x="342" y="68"/>
       <path d="M143 50h2m-49 90h2m184-68h2M56 106h2m247-60h2m-109 29h2m-65 38h2m193-12h2" stroke="#fff8d1" stroke-width="2"/>
       <g class="sun"><circle cx="291" cy="176" r="106" fill="url(#halo)"/><circle cx="291" cy="176" r="42" fill="#fff4c7"/></g>
-      <g fill="none" stroke="#ffdda6" stroke-linecap="round">
+      <g class="morningCloud" fill="none" stroke="#ffdda6" stroke-linecap="round">
        <path d="M0 107h51m-40 7h96m220 45h73m-100 7h75M90 108h30" opacity=".68" stroke-width="4"/>
        <path d="M32 123h110m119 49h102M310 114h82M90 160h42M354 151h40"/>
       </g>
@@ -260,14 +288,14 @@ h1{font-size:clamp(34px,11vw,44px);margin-top:4px;text-indent:.18em;text-shadow:
       <use href="#ridge" fill="#465470"/><use href="#ridge" transform="translate(400 21) scale(-1 1)" fill="#4b4b65"/>
       <path fill="#16354b" d="M0 196q96 17 123 42l128 4 78-22 71-33v144H0Z"/>
       <path fill="#608999" d="M42 231h327l31-10v106H0V220Z"/>
-      <path stroke="#ffd693" stroke-linecap="round" fill="none" d="M234 233h90m-50 4h33m-45 4h69m-89 6h70m-34 5h48m-55 6h23m-32 8h67m-76 8h62m-24 12h32"/>
+      <path class="water" stroke="#ffd693" stroke-linecap="round" fill="none" d="M234 233h90m-50 4h33m-45 4h69m-89 6h70m-34 5h48m-55 6h23m-32 8h67m-76 8h62m-24 12h32"/>
       <g fill="#102238">
         <path d="M0 240q71 18 124 55l162 2 114-55v88H0Z"/>
         <use href="#pine" x="26" y="200"/><use href="#pine" x="55" y="216"/><use href="#pine" x="86" y="223"/>
         <use href="#pine" x="393" y="193"/><use href="#pine" x="356" y="216"/><use href="#pine" x="333" y="230"/>
       </g>
     </svg>
-    <div class="tube-wrap" id="heroTube"></div>
+    <div class="tube-wrap" id="heroTube"><div class="slot"><div class="peek"></div></div></div>
   </div>
   <h1>おみくじ帖</h1>
   <p class="year" id="yearLine">二〇二七年の札</p>
@@ -518,7 +546,7 @@ function tubeSVG(u){
     </g>
   </svg>`;
 }
-$("heroTube").innerHTML = tubeSVG("a"); $("tube").innerHTML = tubeSVG("b");
+$("heroTube").insertAdjacentHTML("beforeend",tubeSVG("a")); $("tube").innerHTML = tubeSVG("b");
 
 function show(id){
   var s=document.querySelectorAll(".screen"); for(var i=0;i<s.length;i++) s[i].classList.remove("on");
@@ -818,6 +846,16 @@ var p=+new URLSearchParams(location.search).get("k");
 var guess=+new URLSearchParams(location.search).get("guess");
 if(Number.isInteger(p)&&p>=1 && p<=N) openResult(p,false);
 else if(!VS && Number.isInteger(guess) && guess>=1 && guess<=N) showGuess(guess);
+})();
+</script>
+<script>
+(()=>{
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ 
+ const scene=document.querySelector('#top .hero');
+ scene.onclick=()=>{if(!quiet.matches)scene.querySelector('#heroTube').getAnimations({subtree:true}).forEach(a=>{if(a.animationName!=='fade')a.currentTime=680})};
+ scene.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();scene.click()}};
+
 })();
 </script>
 </body>
