@@ -1707,6 +1707,11 @@ $("save").addEventListener("click",function(){
 /* ---------- トップのデモ（CPUどうし） ---------- */
 var DM=null,DR=null,draf=0,dlast=0,dacc=0;
 function newDemo(){return CORE.create({mode:"demo",pts:99,mochi:true,ai0:1,ai1:2,count:0.4});}
+var tableVisible=true;
+if(window.IntersectionObserver)new IntersectionObserver(function(entries){
+  tableVisible=entries[entries.length-1].isIntersecting;
+  if(tableVisible&&!RM&&!draf&&!running&&$("top").classList.contains("on"))demoStart();
+}).observe($("demo"));
 function demoStart(){
   if(!DR){DR=new Renderer($("demo"),true);}
   if(!DR.resize())return;
@@ -1715,7 +1720,7 @@ function demoStart(){
   if(!draf){dlast=performance.now();draf=requestAnimationFrame(demoLoop);}
 }
 function demoLoop(ts){
-  if(!$("top").classList.contains("on")||running){draf=0;return;}
+  if(!$("top").classList.contains("on")||running||!tableVisible){draf=0;return;}
   draf=requestAnimationFrame(demoLoop);
   var dt=Math.min(0.05,Math.max(0,(ts-dlast)/1000));dlast=ts;
   if(document.hidden)return;
