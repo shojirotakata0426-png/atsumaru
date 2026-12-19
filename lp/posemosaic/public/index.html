@@ -316,6 +316,7 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
     <input class="inp" id="mTitle" maxlength="30" placeholder="例：3年2組モザイク">
     <label class="lbl">あなたのニックネーム</label>
     <input class="inp" id="mName" maxlength="12" placeholder="マスに表示されます">
+    <p class="note">へやと写真に保存期限はありません。<br>リンクやコードは参加する人だけに教えてね。</p>
     <div class="sticky"><button class="btn" id="doMake">へやをつくる</button><button class="btn sub sm" id="mBack" style="margin-top:10px">もどる</button></div>
   </section>
 
@@ -347,7 +348,7 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
     <div class="s-top"><button class="s-x" id="sClose" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="s-tip" id="sTip">わくの中で、うすい線にそってポーズ！</div><div class="s-map"><canvas id="smap" width="120" height="120"></canvas></div></div>
     <div id="scount"></div>
     <div id="sflash"></div>
-    <div class="s-prev" id="sPrev"><p class="pt">このポーズでいい？</p><img id="sImg" alt=""><div class="pb"><button class="btn sub" id="sRe">とりなおす</button><button class="btn" id="sUse">これにする</button></div></div>
+    <div class="s-prev" id="sPrev"><p class="pt">このポーズでいい？</p><img id="sImg" alt="撮影した写真"><p class="pt" style="padding:6px 12px 0;font-size:12px;line-height:1.5">写真は自動で消えません。<br>へやのリンクやコードを知っている人が見られます。</p><div class="pb"><button class="btn sub" id="sRe">とりなおす</button><button class="btn" id="sUse">これにする</button></div></div>
   </div>
   <div class="s-dock">
     <button class="s-ic" id="sTimer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span class="tv">OFF</span></button>
@@ -436,7 +437,7 @@ const LG_PRIV=()=>{const n=siteName(),ex=(window.SITE&&SITE.privacy)||[];return 
  ['2. 使う目的','・本サービスを提供するため（結果の表示、ランキング、メッセージの受け渡しなど）\n・禁止事項への対応、いたずらの防止のため\n・お問い合わせに対応するため\n・本サービスの改善のため'],
  ['3. 第三者への提供','法令にもとづく場合などを除き、本人の同意なく第三者に個人情報を提供しません。'],
  ['4. 利用している外部サービス','・Supabase（データの保存と匿名ログイン）\n・Cloudflare Pages（サイトの配信）\n・Google Fonts、jsDelivr（文字とプログラムの読みこみ）\nLINEやXへのシェアは、利用者がボタンを押したときだけ、それぞれのサービスに移動します。'],
- ['5. 保存期間と削除','データは本サービスの提供に必要な期間保存します。自分の投稿は、画面の削除ボタンから消せます。消せないものや、自分の情報をまとめて削除したい場合は、お問い合わせからご連絡ください。'],
+ ['5. 保存期間と削除','へや、写真、ニックネームは期限を設けずに保存します。削除を希望する場合は「お問い合わせ」から、へやのリンクと削除したいマスの位置をお知らせください。'],
  ['6. 未成年の方','18歳未満の方は、保護者の同意を得てから利用してください。'],
  ['7. お問い合わせ','本ポリシーについてのお問い合わせは、ページ下の「お問い合わせ」からご連絡ください。'],
  ['8. 改定','本ポリシーは、必要に応じて改定します。改定後の内容は、本サービス上に表示した時点から効力を持ちます。']]};
@@ -558,8 +559,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 const PM_IC=(d)=>'<svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#ff4f9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 window.SITE={key:'posemosaic',name:'ポーズモザイク',
-  terms:['・へやの写真とニックネームは、へやのリンク（コード）を知っている人ならだれでも見られます。','・写る人の許可なく撮影・投稿しないでください。','・へやと写真は、作成から48時間で自動で消えます。'],
-  privacy:['・へやの設定（絵・マスの数・名前）と、各マスの写真・ニックネーム。作成から48時間で自動で削除します'],
+  terms:['・へやの写真とニックネームは、へやのリンク（コード）を知っている人ならだれでも見られます。','・写る人の許可なく撮影・投稿しないでください。','・へやと写真に保存期限はありません。削除したいときは「お問い合わせ」から依頼してください。'],
+  privacy:['・へやの設定（絵・マスの数・名前）と、各マスの写真・ニックネーム。保存期限はなく、自動では削除されません。'],
   tutorial:[
    {ic:PM_IC('<rect x="8" y="8" width="32" height="32" rx="6"/><path d="M24 8v32M8 24h32"/>'),t:'絵とマスの数をえらぶ',d:'ハートや星などの絵と、4・9・16マスから選んで、へやをつくるよ'},
    {ic:PM_IC('<path d="M20 28l8-8M17 24l-4 4a5 5 0 0 0 7 7l4-4M31 24l4-4a5 5 0 0 0-7-7l-4 4"/>'),t:'リンクをみんなに配る',d:'LINEなどでリンクを送ると、それぞれのスマホから参加できるよ'},
@@ -611,7 +612,7 @@ function remember(){const r=ls.get('pogo_recent',[]).filter(x=>x.c!==ROOM.code);
 
 /* ---------- ホーム ---------- */
 async function home(){show('vHome');stopPoll();renderRecent()}
-async function renderRecent(){const r=ls.get('pogo_recent',[]).filter(x=>Date.now()-x.at<48*3600e3);const box=$('recentBox');if(!r.length){box.innerHTML='';return}
+async function renderRecent(){const r=ls.get('pogo_recent',[]);const box=$('recentBox');if(!r.length){box.innerHTML='';return}
   box.innerHTML='<div class="sec">さいきんのへや</div><div class="card recent">'+r.map(x=>'<a href="?r='+esc(x.c)+'" data-c="'+esc(x.c)+'"><span class="ic">'+pmMarkSVG(pmMark(x.m),'#ff4f9a',8)+'</span><span class="tx"><b>'+esc(x.t||'へや '+x.c)+'</b><span>コード '+esc(x.c)+'・'+(x.n*x.n)+'マス</span></span><em data-p="'+esc(x.c)+'">…</em></a>').join('')+'</div>';
   box.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();hap();enterRoom(a.dataset.c)});
   for(const x of r){try{const{data}=await sb.rpc('pogo_status',{p_code:x.c});const em=box.querySelector('[data-p="'+x.c+'"]');if(!em)continue;
