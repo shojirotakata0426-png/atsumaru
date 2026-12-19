@@ -350,7 +350,7 @@ body{background:var(--bg)}
 .boxhead .ic svg{width:100%;height:100%;overflow:visible}
 .to{background:#fffdf8;overflow-wrap:anywhere}
 .to .pbox{width:112px;height:138px;margin:0 auto}
-.to.posting .lt,.to.posted .lt{display:none}
+.to:is(.posting,.posted) :is(.lt,.mail-trail,.mail-heart,.mail-shadow,.mail-flap){display:none}
 .to.posting .case,.to.posted .case,.to.posting .rays,.to.posted .rays{animation:none}
 .to.posted .case{animation:clunk 1.6s -1.15s both}
 .to.posted .rays{animation:ping 1.6s -1.15s both}
@@ -634,10 +634,14 @@ const mailEnvelope=`<rect x="1" y="2" width="68" height="43" rx="4" fill="#74402
 <path d="M3 39 32 16Q35 14 38 16L67 39" fill="#fffdf0" stroke="#e6c6a7"/>
 <path d="M2 5 31 27Q35 30 39 27L68 5V3Q67 0 65 0H5Q2 0 2 3" fill="#ead3b3"/>
 <path d="M2 3 31 24Q35 27 39 24L68 3Q67 0 65 0H5Q2 0 2 3" fill="#fffdf2"/>
-<circle cx="35" cy="23" r="7" fill="#b42e24"/><circle cx="35" cy="22" r="6" fill="#ed5943"/>
+<path d="M5 2h60M5 40h60" stroke="#d95947" stroke-width="2" stroke-dasharray="5 9"/>
+<path d="M12 2h53M12 40h53" stroke="#456185" stroke-width="2" stroke-dasharray="5 9"/>
+<circle cx="35" cy="23" r="8" fill="#a52a24"/><circle cx="35" cy="22" r="7.4" fill="#d84231"/>
+<circle cx="35" cy="22" r="5.8" fill="#ed5943" stroke="#ff9675" stroke-width=".8"/>
 <path d="M35 25q-6-5-2-5l2 1 2-1q4 0-2 5" fill="#ffedb7"/>`;
 const POSTSVG=`<svg viewBox="0 0 150 190" aria-hidden="true" class="mailbox">
 <ellipse cx="80" cy="184" rx="69" ry="6" fill="#18223f" opacity=".35"/>
+<polyline class="mail-trail" fill="none" stroke="#fff7da" stroke-linecap="round" stroke-width="2.4" stroke-dasharray="5 7" opacity="0"/>
 <g class="case">
 <rect x="34" y="43" width="82" height="136" rx="8" fill="url(#enamel)"/>
 <path d="M30 49C31 23 119 23 120 49V62H30Z" fill="url(#enamel)"/>
@@ -647,6 +651,8 @@ const POSTSVG=`<svg viewBox="0 0 150 190" aria-hidden="true" class="mailbox">
 <path d="M57 33Q63 31 65 31M45 37L49 35" stroke="#ffcb98" stroke-width="2" stroke-linecap="round"/>
 <rect x="35" y="64" width="80" height="17" rx="5" fill="#9d231c"/>
 <rect x="37" y="66" width="76" height="13" rx="4" class="mouth" fill="#311d2a"/>
+<g class="mail-flap"><rect x="38" y="66" width="74" height="10" rx="2" fill="#7b231c"/><path d="M40 68H110" stroke="#ee7960" stroke-width="1.6"/></g>
+<ellipse class="mail-shadow" cx="75" cy="64" rx="35" ry="7" fill="#4e1117" opacity="0"/>
 <g class="lt"><g transform="translate(40 29)">${mailEnvelope}</g></g>
 <path d="M34 76Q75 79 116 76V168H34Z" fill="url(#enamel)"/>
 <path d="M36 76Q75 79 114 76" fill="none" stroke="#ffb481" stroke-width="2"/>
@@ -661,53 +667,82 @@ const POSTSVG=`<svg viewBox="0 0 150 190" aria-hidden="true" class="mailbox">
 <path d="M28 177H121" stroke="#566977" stroke-width="2"/>
 <path d="M19 183Q26 173 34 175Q40 170 50 178Q58 177 62 184M99 183Q107 176 111 177Q121 169 131 183" fill="#fef5ef"/>
 </g>
-<g class="rays" fill="#fff4b7"><path d="M119 48l10-16 6 7ZM124 55l20-6-1 8ZM120 63l17 3-3 6Z"/></g>
+<g class="mail-heart" opacity="0">
+<path d="M0 12C-4 9-16 2-14-6Q-11-16 0-9Q10-17 14-7C17 0 7 8 0 12" fill="#ed4e40" stroke="#fff9e0" stroke-width="2.2"/>
+<path d="M-10-4q1-5 6-4" fill="none" stroke="#ffb69b" stroke-width="2.6" stroke-linecap="round"/>
+<path fill="#ffeab5" d="M-22-19q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7M17 3q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6"/>
+</g>
+<g class="rays" opacity="0" fill="#fff4b7"><path d="M119 48l10-16 6 7ZM124 55l20-6-1 8ZM120 63l17 3-3 6Z"/></g>
 </svg>`;
-// 投函の見本だけを動かす。端末でCSSの動きが停止しても手紙は届く。
+// CSSアニメを止めた端末でも、見本は投函口の奥まで自動で進む。
 const mailScene=(()=>{
-  let svg,paper,timer,start,visible=true,compact=false;
+  let svg,paper,trail,heart,flap,shadow,frameId,timer,start,visible=true,compact=false,publicBox=false;
   const observer=window.IntersectionObserver&&new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.target===svg&&visible!==entry.isIntersecting){
       visible=entry.isIntersecting;restart();
     }
   });
-  function stop(){clearTimeout(timer)}
-  const ease=t=>t*t*(3-2*t);
+  const ramp=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+  function ease(t,a,b){const u=ramp(t,a,b);return u*u*(3-2*u)}
+  const fmt=n=>n.toFixed(2);
+  function stop(){clearTimeout(timer);window.cancelAnimationFrame?.(frameId)}
   function frame(){
+    stop();
     if(!paper||document.hidden||!visible||!paper.isConnected||svg.closest('.posting,.posted'))return;
-    const quiet=quietUI(),now=performance.now();
-    const phase=((now-start)%3000)/3000;
-    let x=0,y=0,angle=0,alpha=1;
-    if(quiet){
-      // 揺れ・回転・点滅を使わず、投函口のすぐ上で静かに受け渡す。
-      const u=ease(Math.min(1,phase/.78));
-      y=5+19*u;
-      alpha=1-ease(Math.min(1,Math.max(0,(phase-.42)/.36)));
-      if(phase>.78){y=5;alpha=ease((phase-.78)/.22)}
-    }else if(phase<.54){
-      const t=phase/.54,u=1-(1-t)**2;
-      x=-(compact?47:108)*(1-u);
-      y=-9*(1-u)-(compact?13:33)*Math.sin(Math.PI*t);
-      angle=-15*(1-u)+13*Math.sin(2*Math.PI*t)*(1-t);
-      alpha=Math.min(1,phase/.08);
-    }else{
-      y=53*ease(Math.min(1,(phase-.54)/.24));
-      alpha=phase>.8?0:1;
+    const quiet=quietUI(),t=(performance.now()-start)%3400;
+    const reach=compact?45:publicBox?94:134;
+    const distance=quiet?Math.min(reach,80):reach;
+    const lift=quiet?18:compact?20:39;
+    const u=ramp(t,0,1680),s=1-(1-u)**1.42;
+    // 風にふわっと持ち上げられ、投函口の上で水平になる。
+    const travel=distance*(s-1);
+    const arc=Math.sin(Math.PI*u);
+    const settle=ease(t,1440,1830),enter=ease(t,1890,2530);
+    const x=travel+(quiet?0:5*Math.sin(2*Math.PI*u)*arc);
+    const y=-7*(1-u)-lift*arc+settle*2+enter*54;
+    const angle=quiet?0:(-20*(1-u)+23*Math.sin(2*Math.PI*u)*arc+13*arc);
+    const size=quiet?1:.87+.13*s+.105*arc;
+    const height=size*(quiet?1:1-.14*arc*arc-.11*enter);
+    const alpha=ease(t,0,240)*(1-ease(t,2470,2540));
+    paper.setAttribute('transform','translate('+fmt(75+x)+' '+fmt(51+y)+') rotate('+fmt(angle)+') scale('+fmt(size)+' '+fmt(height)+') translate(-75 -51)');
+    paper.setAttribute('opacity',fmt(alpha));
+    // 封筒に先回りしてふたが開き、手紙が通ったあとに閉じる。
+    const open=ease(t,1140,1720)-ease(t,2450,2720);
+    flap.setAttribute('transform','translate(0 66) scale(1 '+fmt(1-.95*open)+') translate(0 -66)');
+    shadow.setAttribute('opacity',fmt(.3*ease(t,810,1640)*(1-ease(t,1910,2430))));
+    const wind=compact||quiet?0:ease(t,70,430)*(1-ease(t,1000,1610));
+    trail.setAttribute('opacity',fmt(wind));
+    if(wind>0){
+      const points=[];
+      for(let index=0;index<15;index++){
+        const v=Math.max(-.24,u-.38+.37*index/14);
+        const wave=Math.sin(Math.PI*v);
+        points.push(fmt(75-distance*(1-v)**1.42+5*Math.sin(2*Math.PI*v)*wave)+' '+fmt(51-7*(1-v)-lift*wave));
+      }
+      trail.setAttribute('points',points.join(' '));
     }
-    paper.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+angle.toFixed(2)+' 75 52)');
-    paper.setAttribute('opacity',alpha.toFixed(3));
-    svg.classList.toggle('delivered',!quiet&&phase>=.75);
-    timer=setTimeout(frame,quiet?66:33);
+    const landed=ease(t,2420,2730),away=ease(t,3060,3390);
+    heart.setAttribute('opacity',fmt(landed*(1-away)));
+    const drift=quiet?0:ramp(t,2420,3390);
+    const zoom=quiet?1:.45+.55*landed+.12*Math.sin(landed*Math.PI);
+    heart.setAttribute('transform','translate('+fmt(quiet?130:120+18*drift)+' '+fmt((quiet?23:43)-44*drift)+') scale('+fmt(zoom)+')');
+    svg.classList.toggle('delivered',!quiet&&t>=2450);
+    // 通常は画面の描画と同期。描画コールバックが止まる環境のみタイマーで補う。
+    frameId=window.requestAnimationFrame?.(frame);
+    timer=setTimeout(frame,120);
   }
-  function restart(){
-    stop();start=performance.now()-(quietUI()?0:255);frame();
-  }
+  function restart(){stop();start=performance.now()-260;frame()}
   function sync(){
     const next=document.querySelector('.tut-ic .mailbox')||document.querySelector('.view.on .mailbox');
     if(next===svg)return;
     stop();observer?.disconnect();svg=next;paper=svg?.querySelector('.lt');
     if(!paper)return;
     compact=!!svg.closest('.boxhead,.tut-ic');
+    publicBox=!!svg.closest('.to');
+    trail=svg.querySelector('.mail-trail');
+    heart=svg.querySelector('.mail-heart');
+    flap=svg.querySelector('.mail-flap');
+    shadow=svg.querySelector('.mail-shadow');
     visible=true;observer?.observe(svg);restart();
   }
   new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
