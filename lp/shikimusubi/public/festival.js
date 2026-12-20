@@ -56,8 +56,25 @@ $('sound').onclick=()=>{
  if(mix)mix.gain.value=saved.sound ? .78 : 0;
  if(saved.sound)jingle(true);
 };
+// Enable the windsock independently of the system setting for ambient effects.
+const windOn=()=>!reduce||saved.koiWind===true;
+function windControls(){
+ const offer=reduce&&index===0;
+ $('description').hidden=offer;
+ for(const id of ['windMenu','wind']){
+  const button=$(id);
+  button.hidden=!offer||(id==='wind'?mode!=='ready':mode!=='menu');
+  if(button.hidden)continue;
+  button.setAttribute('aria-pressed',String(windOn()));
+  button.innerHTML='<svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 7h12a3 3 0 1 0-3-3M1 11h21a3 3 0 1 0-3-3M4 15h12a3 3 0 1 1-3 3"/></svg>'+(windOn()?'鯉の動き　オン':'鯉のぼりを動かす');
+ }
+}
+$('windMenu').onclick=$('wind').onclick=()=>{
+ if(index!==0||!reduce||!['menu','ready'].includes(mode))return;
+ saved.koiWind=!windOn();save();windControls();spawn(mode==='menu');
+};
 function setMode(to){
- mode=stage.dataset.mode=to;
+ mode=stage.dataset.mode=to;windControls();
  document.body.classList.toggle('playing',mode!=='menu');
  $('menu').hidden=mode!=='menu';
  $('flow').hidden=true;
@@ -82,7 +99,7 @@ function render(){
  game.draw(ctx);ctx.restore();
 }
 function live(){
- return !document.hidden&&(mode==='passage'||(mode==='result'&&route)||mode==='run'||!reduce&&(mode==='menu'||mode==='ready'));
+ return !document.hidden&&(mode==='passage'||(mode==='result'&&route)||mode==='run'||(!reduce||(index===0&&windOn()))&&(mode==='menu'||mode==='ready'));
 }
 function schedule(){
  if(live()&&!frame)frame=requestAnimationFrame(tick);
@@ -123,7 +140,7 @@ function size(newGame){
 function spawn(preview){
  size(true);
  scenery=reduce?null:window.Festival.scenery(index,logicalH);
- game=window.Festival[keys[index]]({w:390,h:logicalH,reduce,preview,
+ game=window.Festival[keys[index]]({w:390,h:logicalH,reduce,preview,koiWind:windOn(),
   tone,score:points,status:s=>$('status').textContent=s,end:finish,
   vibrate:ms=>{if(!reduce&&saved.sound&&navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(ms)}
  });
@@ -292,6 +309,9 @@ canvas.onpointerup=e=>{
  if(mode==='menu'&&touchStart){
   const [x,y]=position(e),dx=x-touchStart[0];
   if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(y-touchStart[1]))swipe(index-Math.sign(dx));
+  else if(index===0&&Math.hypot(dx,y-touchStart[1])<15&&Math.abs(y-logicalH*.425)<logicalH*.21){
+   if(windOn())game.gust?.();
+  }
   touchStart=null;
  }else if(mode==='run')game.up(...position(e));
 };
@@ -322,5 +342,10 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{if(mode==='run')pause();cancelInput();stop()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-soundLabel();select(index,false);
+soundLabel();
+if(new URLSearchParams(location.search).get('play')==='spring'){
+ select(0,false,true);
+ const here=new URL(location.href);here.searchParams.delete('play');
+ try{history.replaceState(history.state,'',here.href)}catch{}
+}else select(index,false);
 })();
