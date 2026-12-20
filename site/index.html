@@ -3427,7 +3427,7 @@ function bzClose(){$('bzModal').classList.remove('on')}
 async function bzTaxCheck(){try{const{data,error}=await sb.rpc('biz_tax_me');if(error||!data||!data.ok)return;if(data.tax>0||data.bi>0){const lines=[];if(data.tax>0)lines.push('1000万円をこえた分に 資産税 '+yen(data.tax)+' がかかりました');if(data.bi>0)lines.push('みんなの基金から '+yen(data.bi)+' もらいました！');lines.push('いまの基金：'+yen(data.pool||0));if(typeof marunSay==='function')marunSay(lines);else toast(lines.join('\n'),5000);if(data.tax||data.bi)bizLoad()}}catch(e){}}
 async function bizEnter(tab){bizUI();if(!tab&&!BZ._restored){BZ._restored=1;const lt=localStorage.getItem('biz_tab');if(lt&&BZ_TABS.some(x=>x[0]===lt))BZ.tab=lt}document.body.classList.add('in-biz');$('bizUI').classList.add('on');if(tab)BZ.tab=tab;await bizLoad();bizTab(BZ.tab);bzTaxCheck();clearInterval(BZ.timer);BZ.timer=setInterval(bizTick,1000);mis&&mis('biz');
   if(!localStorage.getItem('biz_help')){localStorage.setItem('biz_help','1');setTimeout(bizHelp,500)}}
-function bizExit(){if(PH.view==='play')phStop();document.body.classList.remove('in-biz');const u=$('bizUI');if(u)u.classList.remove('on');clearInterval(BZ.timer);cancelAnimationFrame(BZ.raf);bzClose()}
+function bizExit(){BZ.closeVenue?.(false);if(PH.view==='play')phStop();document.body.classList.remove('in-biz');const u=$('bizUI');if(u)u.classList.remove('on');clearInterval(BZ.timer);cancelAnimationFrame(BZ.raf);bzClose()}
 async function bizLoad(){const d=await bzRpc('biz_me');if(d){BZ.me=d;if(d.net)bump('bizNet',+d.net,'max');try{localStorage.setItem('biz_items',JSON.stringify(d.items||[]))}catch(e){}}bzCashShow()}
 function bzCashShow(){const c=$('bzCash');if(!c||!BZ.me)return;const to=+BZ.me.cash,from=BZ.shown==null?to:BZ.shown;BZ.shown=to;cancelAnimationFrame(BZ.cashRaf);if(from===to){c.innerHTML='🪙 '+yen(to);return}
   const d=to-from,t0=performance.now(),dur=Math.min(1200,400+Math.abs(d)/50);c.classList.remove('up','dn');void c.offsetWidth;c.classList.add(d>0?'up':'dn');
@@ -3435,9 +3435,9 @@ function bzCashShow(){const c=$('bzCash');if(!c||!BZ.me)return;const to=+BZ.me.c
   const st=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);c.firstChild&&c.firstChild.nodeType===3?c.firstChild.nodeValue='🪙 '+yen(from+d*e):c.insertBefore(document.createTextNode('🪙 '+yen(from+d*e)),c.firstChild);if(k<1)BZ.cashRaf=requestAnimationFrame(st)};c.innerHTML='';c.appendChild(document.createTextNode('🪙 '+yen(from)));c.appendChild(fl);BZ.cashRaf=requestAnimationFrame(st)}
 function bzRemember(t){const g=BZ_GRP.find(x=>x[3].includes(t));if(g){BZ.grpLast=BZ.grpLast||{};BZ.grpLast[g[0]]=t}}
 function bzGrpOf(t){return (BZ_GRP.find(g=>g[3].includes(t))||BZ_GRP[0])}
-function bizTab(t){BZ.tab=t;bzRemember(t);{const g=bzGrpOf(t);document.querySelectorAll('#bzGrp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g[0]));document.querySelectorAll('#bzTabs button').forEach(b=>{b.style.display=g[3].includes(b.dataset.t)?'':'none'});const bt=$('bzTabs');if(bt)bt.classList.toggle('hide',g[3].length<2)}try{localStorage.setItem('biz_tab',t)}catch(e){}amTrack('biz_'+t);cancelAnimationFrame(BZ.raf);document.querySelectorAll('#bzTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const tb=document.querySelector('#bzTabs button.on');if(tb)tb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+function bizTab(t){if(t!=='race')BZ.closeVenue?.(false);BZ.tab=t;bzRemember(t);{const g=bzGrpOf(t);document.querySelectorAll('#bzGrp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g[0]));document.querySelectorAll('#bzTabs button').forEach(b=>{b.style.display=g[3].includes(b.dataset.t)?'':'none'});const bt=$('bzTabs');if(bt)bt.classList.toggle('hide',g[3].length<2)}try{localStorage.setItem('biz_tab',t)}catch(e){}amTrack('biz_'+t);cancelAnimationFrame(BZ.raf);document.querySelectorAll('#bzTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const tb=document.querySelector('#bzTabs button.on');if(tb)tb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
   if(t!=='pachi'||PH.view==='play')phStop();const b=$('bzBody');const same=BZ._lt===t;BZ._lt=t;if(!same){scrollTop0(b);b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}({home:bzHome,stock:bzStock,prop:bzProp,fx:bzFxTab,race:bzRace,pachi:bzPachi,kuji:bzKuji,roul:bzRoul,hl:bzHL,work:bzWork,co:()=>bzCo(),friends:bzFriends,shop:bzShop,rank:bzRank,vs:bzVs}[t]||bzHome)()}
-function bizTick(){if(BZ.tab==='race'){bzRaceTick();if(Date.now()-(BZ.whoAt||0)>10000){BZ.whoAt=Date.now();bzRaceWho()}}bzLiveTick()}
+function bizTick(){if(BZ.closeVenue)return;if(BZ.tab==='race'){bzRaceTick();if(Date.now()-(BZ.whoAt||0)>10000){BZ.whoAt=Date.now();bzRaceWho()}}bzLiveTick()}
 /* いま遊んでいる人・賭けている人 */
 const BZ_LK={pachinko:['🎰','パチンコ'],scratch:['🎟️','スクラッチ'],roulette:['🎡','ルーレット'],hl:['🃏','ハイ＆ロー'],bet:['🏇','競馬'],race:['🏇','競馬'],fx:['💱','FX']};
 const BZ_LT={pachi:['pachinko'],kuji:['scratch'],roul:['roulette'],hl:['hl'],fx:['fx'],home:null};
@@ -3524,7 +3524,7 @@ let BZR={t:9,n:0};function bizStep(dt){/* ビジネスの星のうしろの宇�
 function bizHelp(){bzModal('<h4>ようこそ、ビジネスの星へ！</h4><p class="bz-p">はじめに <b>10万コイン</b> をプレゼント。ふやして、つかって、友だちと競争しよう。</p><p class="bz-note">ここのお金は <b>ゲームの中だけ</b> のもの。本物のお金にかえたり、本物のお金で買ったりはできません。</p><div class="bz-btns"><button class="cta" onclick="bzClose()">はじめる</button></div>')}
 
 /* ---------- ホーム ---------- */
-function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(bzBankLoad,0);setTimeout(()=>growMount('bz'),30);const m=BZ.me,b=$('bzBody');if(!m){b.innerHTML='<div class="bz-card"><p class="bz-p">読みこみ中…</p></div>';return}
+function bzHome(){Promise.resolve(rcLoadDay()).then(()=>{const n=$('hrHomeTimes');if(n&&rcNew())n.textContent='地方は2分おき、中央は毎時00分'});setTimeout(bzEvtLoad,0);setTimeout(bzBankLoad,0);setTimeout(()=>growMount('bz'),30);const m=BZ.me,b=$('bzBody');if(!m){b.innerHTML='<div class="bz-card"><p class="bz-p">読みこみ中…</p></div>';return}
   const stock=m.net-m.cash,of=BZ_OFFICE[m.office]||BZ_OFFICE[0],cr=m.credit;
   b.innerHTML='<div class="bz-card bz-hero"><small>総資産</small><div class="bz-big" id="bzNet" data-v="'+m.net+'">🪙 0</div><div class="bz-split"><span>現金 <b>'+yen(m.cash)+'</b></span><span>株 <b id="bzStk">'+yen(stock)+'</b></span></div>'+(m.title&&BZ_TITLES[m.title]?'<div class="bz-title">👑 '+BZ_TITLES[m.title][0]+'</div>':'')+'</div>'+
     '<div id="bzBank"></div>'+'<div id="bzEvt">'+(BZ.evtHTML||'')+'</div>'+'<div class="bz-grid2"><button class="bz-card bz-act'+(m.salary_ok?' hot':'')+'" id="bzSal"><i>💴</i><b>'+(m.salary_ok?'今日の日給をもらう':'日給はもらったよ')+'</b><span>'+yen(5000+m.office*3000+Math.max(0,cr-100)*50)+' / 日</span></button>'+
@@ -3532,7 +3532,7 @@ function bzHome(){setTimeout(bzEvtLoad,0);setTimeout(bzBankLoad,0);setTimeout(()
     '<button class="bz-card bz-act bz-wide" onclick="bizTab(\'rank\')"><i>🏆</i><b>ランキングを見る</b><span>みんなの総資産をくらべよう</span></button>'+
     '<div class="bz-card"><h5>オフィス</h5><div class="bz-office"><i>'+of[1]+'</i><div><b>Lv.'+m.office+' '+of[0]+'</b><span>大きくするほど日給アップ</span></div><button class="mini" onclick="bizTab(\'shop\')">大きくする</button></div></div>'+
     '<div class="bz-card"><h5>信用スコア <small>'+cr+' / 200</small></h5><div class="bz-bar"><i style="width:'+(cr/2)+'%"></i></div><p class="bz-note">借りたお金を期限までに返すと上がる、おくれると下がる。高いと日給にボーナス。</p></div>'+
-    '<div class="bz-card"><h5>お金の増やし方 5</h5><ol class="bz-list"><li>💴 <b>日給</b>：毎日もらえる（オフィスと信用で増える）</li><li>📈 <b>株</b>：本物の株価と連動。安く買って高く売る</li><li>🏇 <b>競馬</b>：地方・中央で1日20レース。当たると倍率ぶん</li><li>🎰 <b>パチンコ・くじ</b>：大当たりで最大100倍</li><li>💼 <b>バイト</b>：ミニゲームでかせぐ（1日5回）</li></ol><p class="bz-note">ボーナス：友だちに利子つきで貸すと、返すときに利子ぶん増えて戻ってくる</p></div>'+
+    '<div class="bz-card"><h5>お金の増やし方 5</h5><ol class="bz-list"><li>💴 <b>日給</b>：毎日もらえる（オフィスと信用で増える）</li><li>📈 <b>株</b>：本物の株価と連動。安く買って高く売る</li><li>🏇 <b>競馬</b>：<span id="hrHomeTimes">地方・中央で1日20レース</span>。当たると倍率ぶん</li><li>🎰 <b>パチンコ・くじ</b>：大当たりで最大100倍</li><li>💼 <b>バイト</b>：ミニゲームでかせぐ（1日5回）</li></ol><p class="bz-note">ボーナス：友だちに利子つきで貸すと、返すときに利子ぶん増えて戻ってくる</p></div>'+
     '<div class="bz-card"><h5>お金の使い方 10</h5><ol class="bz-list two"><li>株を買う</li><li>馬券を買う</li><li>パチンコをうつ</li><li>スクラッチくじ</li><li>友だちに貸す</li><li>友だちにプレゼント</li><li>オフィスを大きく</li><li>称号を買う</li><li>投資バトルの賭け金</li></ol></div>'+
     '<div class="bz-card"><h5>友だちとあそぶ 5</h5><ol class="bz-list"><li>🤝 <b>貸し借り</b>：利子・返済期限・信用スコアつき</li><li>🎁 <b>プレゼント</b>：コインを送れる（1日10万まで）</li><li>🏆 <b>フレンドランキング</b>：総資産で勝負</li><li>⚔️ <b>投資バトル</b>：1時間〜30日の好きな期間で、資産をより増やした方が賭け金をゲット</li><li>🏇 <b>いっしょに競馬</b>：同じレースの友だちの馬券が見える</li></ol></div>'+
     '<div class="bz-card"><h5>さいきんの動き</h5>'+((m.tx||[]).length?(m.tx||[]).map(x=>'<div class="bz-tx"><span>'+esc(x.memo||x.kind)+'</span><b class="'+(x.amount>=0?'up':'dn')+'">'+(x.amount>=0?'+':'')+yen(x.amount)+'</b></div>').join(''):'<p class="bz-note">まだ何もないよ。日給をもらってみよう！</p>')+'</div>'+
@@ -3600,15 +3600,116 @@ const TRK_HINT=['差し・追込が少し有利。道悪の得意・苦手は関
 const MUD_MK=['××','×','－','○','◎'];const MUD_TXT=['雨の日はとても苦手','雨の日は苦手','ふつう','雨の日が得意','雨の日がとても得意'];
 /* ---- 11/27〜 1日20レース（地方 6:30〜・中央 6:52〜 45分ごと・18Rが大レース）。それより前は12レース/75分 ---- */
 const RC_LG={local:{n:'地方',f:390,c:'#3ad07a'},central:{n:'中央',f:425,c:'#ffb020'}};
-function rcSch(dn){return dn>=20784?{local:390,central:412,st:45,n:20,big:18}:{local:390,central:425,st:75,n:12,big:11}}
-function rcInfo(r){const m=((r+540)%1440+1440)%1440,S=rcSch(Math.floor((r+540)/1440));let lg=null,no=0;for(const k in RC_LG){const f=S[k];if(m>=f&&(m-f)%S.st===0&&(m-f)/S.st<S.n){lg=k;no=(m-f)/S.st+1}}
-  const hm=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-  if(!lg)return{lg:null,no:0,big:false,name:'第'+(r%1000)+'R',short:'第'+(r%1000)+'R',time:''};
-  const nm=no===S.big?(lg==='central'?'銀河ダービー（G1）':'アツマル大賞典'):no===S.n?'最終レース':'';
-  return{lg,no,big:no===S.big,last:no===S.n,time:hm,short:RC_LG[lg].n+' '+no+'R',name:RC_LG[lg].n+' 第'+no+'R'+(nm?' '+nm:'')}}
-function rcDay(lg,ofs){const cur=Math.floor(bzSec()/60);const base=Math.floor((cur+540)/1440)*1440-540+(ofs||0)*1440;const S=rcSch(Math.floor((base+540)/1440));return Array.from({length:S.n},(_,i)=>base+S[lg]+S.st*i)}
-function rcNext(lg){const s=bzSec();const t=rcDay(lg).find(r=>r*60>s+30);return t||rcDay(lg,1)[0]}
-function rcWatch(lg){const s=bzSec();const L=rcDay(lg).filter(r=>r*60<=s);return L.length?L[L.length-1]:null}
+// Epoch minutes are UTC. The schedule switches at a server-selected JST midnight.
+let rcRideDay=20809,rcDayConfirmed=false,rcPending=null,rcRetry=0;
+function rcDn(r){return Math.floor((r+540)/1440)}
+function rcToday(){return rcDn(Math.floor(bzSec()/60))}
+function rcNew(r){return (r==null?rcToday():rcDn(r))>=rcRideDay}
+function rcLoadDay(){
+  if(rcDayConfirmed||Date.now()<rcRetry||typeof bzSoftRpc!=='function')return;
+  if(!rcPending)rcPending=(async()=>{
+    let timer;
+    try{
+      const reply=await Promise.race([bzSoftRpc('biz_ride_day'),new Promise(resolve=>timer=setTimeout(()=>resolve(null),3500))]);
+      const n=Number(reply?.dn??reply);
+      if(Number.isSafeInteger(n)&&n>20784&&n<100000){rcRideDay=n;rcDayConfirmed=true;if(reply?.now)bzSync(reply)}
+    }catch{}finally{clearTimeout(timer);rcRetry=Date.now()+30000}
+  })().finally(()=>{rcPending=null});
+  return rcPending;
+}
+function rcSch(dn,lg){
+  if(dn>=rcRideDay)return lg==='central'?{local:1,central:0,st:60,n:24,big:21}:{local:1,central:0,st:2,n:720,big:601};
+  return dn>=20784?{local:390,central:412,st:45,n:20,big:18}:{local:390,central:425,st:75,n:12,big:11};
+}
+function rcInfo(r){
+  const dn=rcDn(r),m=r+540-dn*1440;
+  for(const lg of Object.keys(RC_LG)){
+    const S=rcSch(dn,lg),no=(m-S[lg])/S.st+1;
+    if(!Number.isInteger(no)||no<1||no>S.n)continue;
+    const time=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    const big=no===S.big,last=no===S.n;
+    const title=big?(lg==='central'?'銀河ダービー（G1）':'アツマル大賞典'):last?'最終レース':'';
+    return{lg,no,big,last,time,short:RC_LG[lg].n+' '+no+'R',name:RC_LG[lg].n+' 第'+no+'R'+(title?' '+title:'')};
+  }
+  return {lg:null,no:0,big:false,name:'第'+(r%1000)+'R',short:'第'+(r%1000)+'R',time:''};
+}
+function rcWhen(r){
+  const diff=rcDn(r)-rcToday();
+  return (diff===1?'あした ':diff===-1?'きのう ':'')+rcInfo(r).time;
+}
+function rcSet(lg,dn){
+  const S=rcSch(dn,lg);
+  return {first:dn*1440-540+S[lg],n:S.n,step:S.st};
+}
+function rcDay(lg,ofs=0){
+  const {first,n,step}=rcSet(lg,rcToday()+ofs);
+  return Array.from({length:n},(_,i)=>first+i*step);
+}
+function rcNext(lg,cut=30){
+  const after=(bzSec()+cut)/60,dn=rcDn(after),{first,n,step}=rcSet(lg,dn);
+  const i=Math.max(0,Math.floor((after-first)/step)+1);
+  return i<n?first+i*step:rcSet(lg,dn+1).first;
+}
+function rcWatch(lg){
+  const now=bzSec()/60,dn=rcDn(now),{first,n,step}=rcSet(lg,dn);
+  if(now>=first)return first+Math.min(n-1,Math.floor((now-first)/step))*step;
+  if(dn<=rcRideDay)return null;
+  const prev=rcSet(lg,dn-1);return prev.first+(prev.n-1)*prev.step;
+}
+// Show a rolling strip, including tomorrow's first starts and yesterday's last.
+function rcStrip(lg){
+  if(!rcNew())return rcDay(lg);
+  const dn=rcToday(),rows=[],{first,n,step}=rcSet(lg,dn);
+  const i=Math.floor((bzSec()/60-first)/step);
+  for(let j=i-4;j<=i+10;j++)if(j>=0||dn>rcRideDay)rows.push(first+j*step);
+  return rows;
+}
+function rcSummary(){
+  return '<div class="hs-sch"><b>レースの時間割　日本時間</b><p>地方　毎時01・03・05分…59分（720戦）<br>中央　毎時00分（24戦）</p><small>賞金5倍の大レース<br>20:00 中央 第21R　銀河ダービー<br>20:01 地方 第601R　アツマル大賞典</small></div>';
+}
+function rcStatus(h){
+  const entry=(h.recent||[]).map(r=>!r.place&&Number(r.race)).filter(r=>r&&rcNew(r)&&r*60>=bzSec()).sort((a,b)=>a-b)[0];
+  return entry?'<span class="hs-st ok">出走決定　'+rcInfo(entry).short+' '+rcWhen(entry)+'</span>':
+    '<span class="hs-st ok">自動出走　約85分以上の間隔・1日6回まで</span>';
+}
+function rcTargets(h,done){
+  const lg=h.league||'local',now=bzSec(),days=[rcDay(lg),rcDay(lg,1)],groups=new Map();
+  // Capture only a day/hour selection. Never attach hundreds of race buttons.
+  for(const day of days)for(const r of day){
+    if(r*60<=now+80*60||r*60>now+30*3600)continue;
+    if(rcNew(r)&&(h.last_race&&r<h.last_race*1+85||h.race_n>=6&&rcDn(r)===rcToday()))continue;
+    const hour=Math.floor((r+540)%1440/60);
+    const key=(rcDn(r)===rcToday()?'今日 ':'あした ')+(lg==='central'?'中央':hour+'時台');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(r);
+  }
+  const entries=[...groups];
+  const selected=Math.max(0,entries.findIndex(([,rs])=>rs.includes(+h.target_race)));
+  bzModal('<h4>'+esc(h.name)+' の出走予約</h4><p class="bz-note">日本時間で選んでね。出馬表は発走80分前から順次確定します。自動出走は約85分以上の間隔で1日6回まで。</p>'+
+    '<select id="hrHours" class="bz-in" aria-label="出走の時間帯">'+entries.map(([label,rs],i)=>'<option style="color:#111" value="'+i+'">'+label+(rs.some(r=>rcInfo(r).big)?'　大レースあり':'')+'</option>').join('')+'</select>'+
+    '<div class="jk-list" id="hrChoices"></div><div class="bz-btns"><button class="ghost" id="hrDismiss">とじる</button></div>');
+  const hours=$('hrHours'),list=$('hrChoices');
+  let pending=false;
+  const draw=()=>{
+    const rows=entries[hours.selectedIndex]?.[1]||[];
+    list.innerHTML='<button data-tr="0" class="'+(!h.target_race?'on':'')+'"><b>おまかせ（自動）</b></button>'+
+      rows.map(r=>{const ri=rcInfo(r);return '<button data-tr="'+r+'" class="'+(+h.target_race===r?'on':'')+'"><b>'+esc(ri.name)+'</b><span class="jk-s">'+(ri.big?'賞金5倍':'')+'</span><em>'+rcWhen(r)+'</em></button>'}).join('');
+    list.querySelectorAll('[data-tr]').forEach(button=>button.onclick=async()=>{
+      if(pending)return;
+      const r=+button.dataset.tr;
+      if(r&&r*60<=bzSec()+80*60){toast('そのレースの予約は終了したよ');rcTargets(h,done);return}
+      pending=true;button.disabled=true;
+      try{
+        const x=await bzRpc('biz_horse_target',{p_id:h.id,p_race:r||null});
+        if(x?.ok){
+          if($('hrChoices')===list)bzClose();
+          toast(r?rcWhen(r)+' '+rcInfo(r).name+' に出走予定！':'おまかせにした');hap(8);done();
+        }else toast(x?.msg||'予約できませんでした');
+      }finally{pending=false;button.disabled=false}
+    });
+  };
+  hours.selectedIndex=selected;hours.onchange=draw;$('hrDismiss').onclick=()=>bzClose();draw();
+}
 function rcOpen(r){const s=bzSec();return r*60-s>30&&r*60-s<=80*60}
 function rcLeft(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h?h+'時間'+m+'分':m?m+'分'+String(x).padStart(2,'0')+'秒':x+'秒'}
 const JK_STAR=k=>'★'.repeat(k)+'<s>'+'★'.repeat(5-k)+'</s>';
@@ -3636,25 +3737,29 @@ function bzRaceStakes(tickets){
 }
 function bzTicket(t){const s=bzSec(),st=t.settled?(t.payout>0?'hit':'miss'):(t.race*60>s?'wait':'run');const lab={hit:'的中！ +'+bzRaceMoney(t.payout),miss:'はずれ',wait:'発走まち',run:'レース中'}[st];const ri=rcInfo(t.race);
   return '<div class="bz-tk '+st+'"><div class="tk-l"><small>'+esc(ri.short)+(ri.time?' '+ri.time:'')+'</small><b>'+(t.kind==='place'?'複勝':'単勝')+'</b></div><div class="tk-m"><i style="background:'+BZ_HC[t.horse-1]+'">'+t.horse+'</i><div><b>'+esc(t.name||'')+'</b><small>'+bzRaceMoney(t.amount)+' × '+(+t.odds).toFixed(1)+' ＝ '+bzRaceMoney(bzRacePay(t.amount,t.odds))+'</small></div></div><div class="tk-r">'+lab+'</div></div>'}
-async function bzRace(keep){const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg=BZ.lg||'local';const lg=BZ.lg;const next=rcNext(lg),watch=rcWatch(lg);BZ.rNext=next;BZ.rCur=watch;BZ.rWatch=watch;BZ.rPoll=0;
+async function bzRace(keep){
+  const hrSerial=BZ.hrSerial=(BZ.hrSerial||0)+1;
+  await rcLoadDay();
+  if(hrSerial!==BZ.hrSerial||BZ.tab!=='race'||$('hrRideFrame'))return;
+  BZ.rDayShown=rcToday();const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg=BZ.lg||'local';const lg=BZ.lg;const next=rcNext(lg),watch=rcWatch(lg);if(BZ.rNext&&BZ.rNext!==next){BZ.horse=0;BZ.amt=1000}BZ.rNext=next;BZ.rCur=watch;BZ.rWatch=watch;BZ.rPoll=0;
   const nul=Promise.resolve(null);
   const [info,cinfo,res,fr,frc,mb]=await Promise.all([bzRpc('biz_race_info',{p_race:next}),watch?bzRpc('biz_race_info',{p_race:watch}):nul,watch?bzRpc('biz_race_result',{p_race:watch}):nul,bzRpc('biz_race_friends',{p_race:next}),watch?bzRpc('biz_race_friends',{p_race:watch}):nul,bzRpc('biz_my_bets')]);
-  if(BZ.tab!=='race'||BZ.lg!==lg)return;bzSync(info);BZ.rInfo=info;BZ.rCinfo=cinfo;BZ.rRes=res&&!res.wait?res:null;BZ.myBets=Array.isArray(mb)?mb:((BZ.me||{}).bets||[]);
+  if(hrSerial!==BZ.hrSerial||BZ.tab!=='race'||BZ.lg!==lg||$('hrRideFrame'))return;bzSync(info);BZ.rInfo=info;BZ.rCinfo=cinfo;BZ.rRes=res&&!res.wait?res:null;BZ.myBets=Array.isArray(mb)?mb:((BZ.me||{}).bets||[]);
   BZ.rAnimStart=watch?watch*60:0;BZ.rFan=BZ.rFan||{};
   if(!info){b.innerHTML='<div class="bz-card"><p class="bz-p">レース情報を読みこめなかった</p></div>';return}
   BZ.rKind=BZ.rKind||'win';const tk=info.track||'良';const NI=rcInfo(next),WI=watch?rcInfo(watch):null,open=rcOpen(next);
   const nextB=BZ.myBets.filter(t=>t.race===next),curB=watch?BZ.myBets.filter(t=>t.race===watch):[],past=BZ.myBets.filter(t=>t.race!==next&&t.race!==watch).slice(0,10);
   BZ.rView=BZ.rView||'watch';
-  const lgTabs='<div class="rc-lg">'+Object.entries(RC_LG).map(([k,v])=>'<button data-lg="'+k+'" class="'+(lg===k?'on ':'')+k+'"><b>'+v.n+'</b><small>'+(k==='central'?'賞金1.5倍・強い馬':'馬主 500万から')+'</small></button>').join('')+'</div>';
-  const strip='<div class="rc-strip">'+rcDay(lg).map(r=>{const ri=rcInfo(r),s=bzSec(),st=r===watch&&s<r*60+40?'live':r*60<=s?'done':r===next?(open?'sale':'soon'):'';return '<span class="'+st+(ri.big?' big':'')+'"><b>'+ri.no+'R</b><small>'+ri.time+'</small>'+(ri.big?'<em>👑</em>':'')+'</span>'}).join('')+'</div>';
+  const lgTabs='<div class="rc-lg">'+Object.entries(RC_LG).map(([k,v])=>'<button data-lg="'+k+'" class="'+(lg===k?'on ':'')+k+'"><b>'+v.n+'</b><small>'+(rcNew()?(k==='central'?'毎時00分・1着1000万円':'2分おき・1着200万円'):(k==='central'?'賞金1.5倍・強い馬':'馬主 500万から'))+'</small></button>').join('')+'</div>';
+  const strip='<div class="rc-strip">'+rcStrip(lg).map(r=>{const ri=rcInfo(r),s=bzSec(),st=r===watch&&s<r*60+40?'live':r*60<=s?'done':r===next?(open?'sale':'soon'):'';return '<span class="'+st+(ri.big?' big':'')+'"><b>'+ri.no+'R</b><small>'+rcWhen(r)+'</small>'+(ri.big?'<em>👑</em>':'')+'</span>'}).join('')+'</div>';
   const tabs='<div class="bz-rv">'+[['watch','🏁 レース'],['bet','🎫 馬券'],['stable','🐴 馬主'],['hist','📜 履歴']].map(([k,l])=>'<button data-v="'+k+'" class="'+(BZ.rView===k?'on':'')+'">'+l+(k==='bet'&&nextB.length?' <i>'+nextB.length+'</i>':'')+'</button>').join('')+'</div>';
   const card=(inf,i)=>{const c=COND[inf.cond[i]+2],ow=(inf.own||[]).find(o=>o.slot===i+1),jk=(inf.jockey||[])[i],jsk=(inf.jskill||[])[i]||0;return '<button class="bz-er'+(BZ.horse===i+1?' on':'')+'" data-h="'+(i+1)+'"><i style="background:'+BZ_HC[i]+'">'+(i+1)+'</i><div class="er-n"><b>'+esc(inf.names[i])+'</b><small>'+(ow?'👤 '+esc((ow.look||{}).owner||'')+'の馬 ':'')+inf.style[i]+'・前走 '+inf.last[i]+'着'+(inf.mud?'・道悪'+MUD_MK[inf.mud[i]+2]:'')+'</small>'+(jk?'<small class="er-j">🏇 '+esc(jk)+' <span class="jk-s">'+JK_STAR(jsk)+'</span></small>':'')+'</div><div class="er-c" style="color:'+c[2]+'">'+c[0]+'<small>'+c[1]+'</small></div><div class="er-o"><b>'+(+inf.odds[i]).toFixed(1)+'</b><small>複 '+(+inf.podds[i]).toFixed(1)+'</small></div></button>'};
-  const watchCard=watch&&cinfo?'<div class="bz-rh"><b>🏇 '+esc(WI.name)+'</b><span class="bz-trk '+((cinfo.tlv||0)>=2?'hv':'')+'">'+(cinfo.track?'馬場 '+cinfo.track:'')+'</span><span id="bzRst"></span></div><p class="rc-sub">'+WI.time+' 発走'+(WI.big?' ・ 👑 賞金5倍の大レース':'')+'</p><canvas id="bzRace" width="480" height="360"></canvas><div class="bz-live" id="bzLive"></div><div id="bzRres"></div><button class="ghost rc-replay" id="bzReplay">▶ リプレイを見る</button>'+
+  const imminent=rcNext(lg,0);const watchCard=watch&&cinfo?'<div class="bz-rh"><b>🏇 '+esc(WI.name)+'</b><span class="bz-trk '+((cinfo.tlv||0)>=2?'hv':'')+'">'+(cinfo.track?'馬場 '+cinfo.track:'')+'</span><span id="bzRst"></span></div><p class="rc-sub">'+rcWhen(watch)+' 発走'+(WI.big?' ・ 👑 賞金5倍の大レース':'')+'</p><canvas id="bzRace" width="480" height="360"></canvas><div class="bz-live" id="bzLive"></div><div id="bzRres"></div><button class="ghost rc-replay" id="bzReplay">▶ リプレイを見る</button><button type="button" id="hrVenueReplay" class="ghost rc-replay" style="border-color:#d3b660;color:#ffdf8c" hidden>確定した着順を3Dで再現</button>'+
      (curB.length?'<div class="bz-tks">'+curB.map(bzTicket).join('')+'</div>':'')+((frc||[]).filter(f=>!f.me).length?'<div class="bz-frb">フレンドの馬券：'+(frc||[]).filter(f=>!f.me).map(f=>'<span>'+esc(f.name)+' → '+f.horse+'番</span>').join('')+'</div>':'')+'<div class="bz-who" id="bzWhoC"></div>'
-    :'<div class="rc-empty"><b>🌅 きょうの'+RC_LG[lg].n+'レースはまだ始まっていないよ</b><small>1Rは '+NI.time+' 発走</small></div>';
-  b.innerHTML=lgTabs+strip+tabs+
-   '<div class="bz-card bz-track" data-rv="watch"><div class="rc-next" id="rcNext"><span>つぎは <b>'+esc(NI.name)+'</b> '+NI.time+'</span><em id="rcNextCd">--</em></div>'+watchCard+'<button class="ghost bz-gobet" data-go="bet">'+esc(NI.short)+'（'+NI.time+'）の馬券を買う →</button></div>'+
-   '<div class="bz-card" data-rv="bet"><div class="bz-rh"><b>出馬表 '+esc(NI.name)+'</b><span class="bz-cd" id="bzCd">--</span></div><p class="rc-sub">'+NI.time+' 発走'+(NI.big?' ・ 👑 賞金5倍の大レース':'')+(lg==='central'?' ・ 中央（強い馬が集まる）':'')+'</p>'+
+    :'<div class="rc-empty"><b>🌅 きょうの'+RC_LG[lg].n+'レースはまだ始まっていないよ</b><small>1Rは '+rcWhen(imminent)+' 発走</small></div>';
+  b.innerHTML=hrVenueBanner()+(rcToday()+1===rcRideDay?'<p class="bz-note" style="margin:5px 0 10px">あした0時から地方は2分おき、中央は毎時00分。馬主の1着賞金は地方200万円・中央1,000万円になります。</p>':'')+lgTabs+strip+tabs+
+   '<div class="bz-card bz-track" data-rv="watch"><div class="rc-next" id="rcNext"><span>つぎは <b>'+esc(rcInfo(imminent).name)+'</b> '+rcWhen(imminent)+'</span><em id="rcNextCd">--</em></div>'+watchCard+'<button class="ghost bz-gobet" data-go="bet">'+esc(NI.short)+'（'+rcWhen(next)+'）の馬券を買う →</button></div>'+
+   '<div class="bz-card" data-rv="bet"><div class="bz-rh"><b>出馬表 '+esc(NI.name)+'</b><span class="bz-cd" id="bzCd">--</span></div><p class="rc-sub">'+rcWhen(next)+' 発走'+(NI.big?' ・ 👑 賞金5倍の大レース':'')+(lg==='central'?' ・ 中央（強い馬が集まる）':'')+'</p>'+
     (open?'<div class="rc-hint"><span class="bz-trk '+((info.tlv||0)>=2?'hv':'')+'" style="margin:0">馬場 '+tk+'</span> '+TRK_HINT[info.tlv||0]+'<br><small>🔥絶好調の馬と ★の多い騎手はオッズより強いことがある</small></div>'+
      '<div class="bz-ent">'+info.names.map((n,i)=>card(info,i)).join('')+'</div>'+
      '<div class="bz-kind"><button data-k="win" class="'+(BZ.rKind==='win'?'on':'')+'">単勝<small>1着を当てる</small></button><button data-k="place" class="'+(BZ.rKind==='place'?'on':'')+'">複勝<small>3着以内を当てる</small></button></div>'+
@@ -3663,16 +3768,18 @@ async function bzRace(keep){const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg
     (nextB.length?'<p class="bz-lbl">このレースの自分の馬券</p><div class="bz-tks">'+nextB.map(bzTicket).join('')+'</div>':'')+
     ((fr||[]).filter(f=>!f.me).length?'<div class="bz-frb">フレンドの馬券：'+(fr||[]).filter(f=>!f.me).map(f=>'<span>'+esc(f.name)+' → '+f.horse+'番 '+yen(f.amount)+'</span>').join('')+'</div>':'')+'</div>'+
    '<div class="bz-card" data-rv="bet"><div class="bz-who" id="bzWhoN"></div></div><div class="bz-card" data-rv="stable" id="bzStable"></div><div class="bz-card" data-rv="hist"><h5>これまでの馬券</h5>'+(past.length?'<div class="bz-tks">'+past.map(bzTicket).join('')+'</div>':'<p class="bz-note">まだ馬券はないよ</p>')+
-    '<p class="bz-note">レースは地方・中央それぞれ1日20レース（6:30〜21:00ごろ、45分ごと）。18Rは賞金5倍の大レース。馬券は発走80分前から30秒前まで。単勝・複勝を合わせて1レース5枚、合計1兆まで。払いもどしは結果が出て少ししてから自動で入るよ。</p></div>';
+    '<p class="bz-note">'+(rcNew()?'日本時間で地方は毎時01分から59分まで2分ごと、中央は毎時00分。地方の第601Rと中央の第21Rは賞金5倍の大レース。':'レースは地方・中央それぞれ1日20レース（6:30〜21:00ごろ、45分ごと）。18Rは賞金5倍の大レース。')+'馬券は発走80分前から30秒前まで。単勝・複勝を合わせて1レース5枚、合計1兆まで。払いもどしは結果が出て少ししてから自動で入るよ。</p></div>';
   {const sp=b.querySelector('.rc-strip'),cs=sp&&sp.querySelector('.live,.sale,.soon');if(cs)sp.scrollLeft=Math.max(0,cs.offsetLeft-sp.clientWidth/2+24)}bzRaceWho();bzSoftRpc('biz_horse_sweep');const showV=v=>{BZ.rView=v;if(v==='stable')bzStable();b.querySelectorAll('[data-rv]').forEach(c=>c.style.display=c.dataset.rv===v?'':'none');b.querySelectorAll('.bz-rv button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))};showV(BZ.rView);
   b.querySelectorAll('.bz-rv button,[data-go]').forEach(x=>x.onclick=()=>{hap(5);showV(x.dataset.v||x.dataset.go);scrollTop0(b)});
   b.querySelectorAll('.rc-lg button').forEach(x=>x.onclick=()=>{if(BZ.lg===x.dataset.lg)return;hap(6);sfx.tap();BZ.lg=x.dataset.lg;BZ.horse=0;cancelAnimationFrame(BZ.raf);BZ.raf=0;bzRace()});
   b.querySelectorAll('.bz-er').forEach(x=>x.onclick=()=>{hap(5);sfx.tap();BZ.horse=+x.dataset.h;b.querySelectorAll('.bz-er').forEach(y=>y.classList.toggle('on',y===x));bzBetLbl()});
   b.querySelectorAll('.bz-kind button').forEach(x=>x.onclick=()=>{hap(5);BZ.rKind=x.dataset.k;b.querySelectorAll('.bz-kind button').forEach(y=>y.classList.toggle('on',y===x));bzBetLbl()});
   b.querySelectorAll('.bz-chips button').forEach(x=>x.onclick=()=>{hap(5);BZ.amt=+x.dataset.a;b.querySelectorAll('.bz-chips button').forEach(y=>y.classList.toggle('on',y===x));bzBetLbl()});
+  $('hrVenue').onclick=()=>hrOpenVenue();
+  if($('hrVenueReplay'))$('hrVenueReplay').onclick=()=>hrOpenVenue(watch);
   const rp=$('bzReplay');if(rp)rp.onclick=()=>{if(!BZ.rRes){toast('結果が出てからリプレイできるよ');return}hap(6);BZ.rAnimStart=bzSec()+1.5;const rr=$('bzRres');if(rr){rr.innerHTML='';delete rr.dataset.done}BZ.rCheer=BZ.rRes.race;bzFanfare(WI&&WI.big);bzRaceAnim()};
-  const bt=$('bzBet');if(bt)bt.onclick=()=>{if(BZ.buyingRace||bt.disabled)return;if(!BZ.horse){toast('馬をえらんでね');return}const r0=BZ.rNext,h=BZ.horse,k=BZ.rKind,a=BZ.amt,i=BZ.rInfo,od=+(k==='place'?i.podds:i.odds)[h-1],ri=rcInfo(r0);
-    dialog('この馬券を買う？',ri.name+'（'+ri.time+'発走）\n'+(k==='place'?'複勝':'単勝')+' '+h+'番 '+i.names[h-1]+'\n'+bzRaceMoney(a)+(a>=1e4?'（'+yen(a)+'）':'')+'\n当たれば '+bzRaceMoney(bzRacePay(a,od)),[{label:bzRaceMoney(a)+' で買う',fn:async()=>{if(BZ.buyingRace)return;BZ.buyingRace=true;bzBetLbl();try{const r=await bzRpc('biz_bet',{p_race:r0,p_horse:h,p_amount:a,p_kind:k});if(!r)return;if(!r.ok){toast(r.msg);if(BZ.tab==='race')await bzRace(true);return}mis('race');toast('🎫 '+ri.short+' '+(k==='place'?'複勝 ':'単勝 ')+h+'番 '+bzRaceMoney(a)+' 買った！');hap(20);await bizLoad();if(BZ.tab==='race')await bzRace(true)}finally{BZ.buyingRace=false;bzBetLbl()}}}])};
+  const bt=$('bzBet');if(bt)bt.onclick=()=>{if(BZ.buyingRace||bt.disabled)return;if(!BZ.horse){toast('馬をえらんでね');return}if(BZ.rNext!==next||BZ.rInfo!==info||+info.race!==next||!rcOpen(next)){toast('開催が変わりました。出馬表を確認してください');return}const r0=next,h=BZ.horse,k=BZ.rKind,a=BZ.amt,i=info,od=+(k==='place'?i.podds:i.odds)[h-1],ri=rcInfo(r0);
+    dialog('この馬券を買う？',ri.name+'（'+ri.time+'発走）\n'+(k==='place'?'複勝':'単勝')+' '+h+'番 '+i.names[h-1]+'\n'+bzRaceMoney(a)+(a>=1e4?'（'+yen(a)+'）':'')+'\n当たれば '+bzRaceMoney(bzRacePay(a,od)),[{label:bzRaceMoney(a)+' で買う',fn:async()=>{if(BZ.buyingRace)return;if(BZ.tab!=='race'||BZ.rNext!==r0||+BZ.rInfo?.race!==r0||!rcOpen(r0)){toast('この馬券の受付は終了しました');return}BZ.buyingRace=true;bzBetLbl();try{const r=await bzRpc('biz_bet',{p_race:r0,p_horse:h,p_amount:a,p_kind:k});if(!r)return;if(!r.ok){toast(r.msg);if(BZ.tab==='race')await bzRace(true);return}mis('race');toast('🎫 '+ri.short+' '+(k==='place'?'複勝 ':'単勝 ')+h+'番 '+bzRaceMoney(a)+' 買った！');hap(20);await bizLoad();if(BZ.tab==='race')await bzRace(true)}finally{BZ.buyingRace=false;bzBetLbl()}}}])};
   bzBetLbl();bzRaceTick();if(watch&&cinfo)bzRaceAnim();if(keep)b.scrollTop=y}
 function bzBetLbl(){
   const e=$('bzBet'),i=BZ.rInfo,grid=document.querySelector('.bz-stakes'),w=$('bzWin');
@@ -3683,14 +3790,14 @@ function bzBetLbl(){
   const od=i&&BZ.horse?+(BZ.rKind==='place'&&i.podds?i.podds:i.odds)[BZ.horse-1]:0;
   w.textContent=stop?'':od?'当たれば '+bzRaceMoney(bzRacePay(BZ.amt,od))+'（×'+od.toFixed(1)+'）':'オッズが低いほど当たりやすい・高いほど大きい'
 }
-function bzRaceTick(){if(BZ.tab!=='race')return;const s=bzSec(),lg=BZ.lg||'local',next=BZ.rNext,watch=BZ.rWatch;
+function bzRaceTick(){if(BZ.tab!=='race'||$('hrRideFrame'))return;const s=bzSec(),lg=BZ.lg||'local',next=BZ.rNext,watch=BZ.rWatch;
   // つぎのレースが始まった → 画面を切りかえ
-  if(next&&s>=next*60&&rcWatch(lg)===next&&!BZ.rSwitching){BZ.rSwitching=true;bizLoad().then(()=>{BZ.rSwitching=false;if(BZ.tab==='race')bzRace(true)});return}
+  if(next&&!BZ.rSwitching&&(BZ.rDayShown!==rcToday()||rcWatch(lg)!==watch||s>=next*60||(rcNew()&&next!==rcNext(lg)))){BZ.rSwitching=true;bizLoad().then(()=>{BZ.rSwitching=false;if(BZ.tab==='race')bzRace(true)});return}
   const left=next*60-s;const cd=$('bzCd');if(cd){cd.textContent=left>30?'しめきりまで '+rcLeft(left-30):'しめきり';cd.classList.toggle('soon',left<=90)}
-  const nc=$('rcNextCd');if(nc){nc.textContent=left>0?'発走まで '+rcLeft(left):'まもなく';nc.classList.toggle('soon',left<=60)}
+  const nc=$('rcNextCd'),soon=rcNext(lg,0),toStart=soon*60-s;if(nc){nc.textContent=toStart>0?'発走まで '+rcLeft(toStart):'まもなく';nc.classList.toggle('soon',toStart<=60)}
   // ファンファーレ（発走12秒前・レースを見ているとき）
-  if(left<=12&&left>8&&BZ.rView==='watch'&&!BZ.rFan[next]){BZ.rFan[next]=1;bzFanfare(rcInfo(next).big||rcInfo(next).last);toast('🎺 '+rcInfo(next).name+' まもなく発走！')}
-  if(!watch)return;const el=s-watch*60;const st=$('bzRst');if(st)st.textContent=el<0?'':!BZ.rRes?'まもなく発走':el<22?'🔴 レース中':'結果';
+  if(toStart<=12&&toStart>8&&BZ.rView==='watch'&&!BZ.rFan[soon]){BZ.rFan[soon]=1;bzFanfare(rcInfo(soon).big||rcInfo(soon).last);toast('🎺 '+rcInfo(soon).name+' まもなく発走！')}
+  hrVenueToggle();if(!watch)return;const el=s-watch*60;const st=$('bzRst');if(st)st.textContent=el<0?'':!BZ.rRes?'まもなく発走':el<22?'🔴 レース中':'結果';
   if(!BZ.rRes&&el<60&&Date.now()-(BZ.rPoll||0)>1000){BZ.rPoll=Date.now();bzRpc('biz_race_result',{p_race:watch}).then(r=>{if(r&&!r.wait&&r.race===BZ.rWatch){BZ.rRes=r;bzSync(r);if(!BZ.raf)bzRaceAnim()}else bzSync(r)})}
   if(el>=16&&el<=27&&Date.now()-(BZ.rSetAt||0)>1500&&BZ.me){BZ.rSetAt=Date.now();const before=BZ.me.cash;bizLoad().then(()=>{const gain=BZ.me&&BZ.me.cash-before;if(gain>0){const ri=rcInfo(BZ.rWatch||0);toastAct('🏇 配当 +'+yen(gain)+' がとどいた！','シェア',()=>shareResult({kicker:'KEIBA WIN',title:ri.name||'アツマル競馬',big:'+'+yen(gain),sub:'競馬で的中！',av:me&&me.avatar},'アツマル競馬「'+(ri.name||'')+'」で的中！ +'+yen(gain)+' 🏇\n👇無料でいっしょに遊ぼう\n'+appLink()));sfx.win&&sfx.win();const k=$('bzCash');if(k){k.classList.remove('fx-up');void k.offsetWidth;k.classList.add('fx-up')}}})}
   if(el>26&&el<29&&!BZ.rSettled){BZ.rSettled=true;setTimeout(()=>bizLoad().then(()=>{BZ.rSettled=false;if(BZ.tab==='race')bzRace(true)}),3000)}}
@@ -3744,7 +3851,7 @@ function bzHorse(g,x,y,s,ph,col,num,run,look){look=look||hrNpcLook(num*3.7+1);co
    g.fillStyle='#ffd9bd';g.beginPath();g.arc(8,-11,2.7,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(7.6,-11.8,3.1,Math.PI*1.05,Math.PI*2.05);g.fill();g.fillRect(7,-12,5,1.2);g.restore()}
   g.restore()}
 
-function bzRaceAnim(){const cv=$('bzRace');if(!cv||!BZ.rCinfo)return;cancelAnimationFrame(BZ.raf);BZ.raf=0;const g=cv.getContext('2d'),W=cv.width,H=cv.height;const info=BZ.rCinfo,start=BZ.rAnimStart||BZ.rWatch*60,D=1600,PX=2.6;
+function bzRaceAnim(){if($('hrRideFrame'))return;const cv=$('bzRace');if(!cv||!BZ.rCinfo)return;cancelAnimationFrame(BZ.raf);BZ.raf=0;const g=cv.getContext('2d'),W=cv.width,H=cv.height;const info=BZ.rCinfo,start=BZ.rAnimStart||BZ.rWatch*60,D=1600,PX=2.6;
   const mine=new Set(BZ.myBets.filter(x=>x.race===BZ.rWatch).map(x=>x.horse));let lastCall='',camX=0,dust=[],flash=0,spurt=false,lastT=performance.now();
   const wob=Array.from({length:8},(_,i)=>{const h=Math.sin((BZ.rWatch%997)*12.9+i*78.2)*43758.5;return (h-Math.floor(h)-.5)*.16});
   const crowd=Array.from({length:160},(_,i)=>({x:i*13+Math.random()*8,c:['#ff6a6a','#6ab4ff','#ffe066','#fff','#9aff9a','#ff9ad8'][i%6],ph:Math.random()*6}));
@@ -5073,22 +5180,304 @@ async function coRelInfo(cid){const box=$('coiRel');if(!box)return;const r=await
 /* ===== 馬主 ===== */
 const HR_STY=['逃げ','先行','差し','追込'],HR_CLOTH=['#e23a4a','#2a6ad8','#2fa25a','#f0a020','#8a3ad8','#20a8b8','#e85aa0','#333'];
 let HRV={raf:0,form:null};
-function hrAnimAll(){cancelAnimationFrame(HRV.raf);const loop=t=>{const cs=document.querySelectorAll('canvas[data-hl]');if(!cs.length){HRV.raf=0;return}cs.forEach((cv,i)=>{const g=cv.getContext('2d');let L;try{L=JSON.parse(cv.dataset.hl)}catch(e){return}g.clearRect(0,0,cv.width,cv.height);const run=cv.dataset.run!=='0';g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cv.width/2,cv.height*.86,cv.width*.28,cv.height*.05,0,0,7);g.fill();bzHorse(g,cv.width/2,cv.height*.86-cv.height*.17,cv.height/62,t/(run?70:500)+i,'#fff',cv.dataset.n||'',run,L)});HRV.raf=requestAnimationFrame(loop)};HRV.raf=requestAnimationFrame(loop)}
-async function bzStable(keep){const el=$('bzStable');if(!el)return;const bb=$('bzBody'),sc=bb?bb.scrollTop:0;if(!keep||!el.children.length)el.innerHTML='<p class="bz-note">読みこみ中…</p>';else el.style.minHeight=el.offsetHeight+'px';const d=await bzRpc('biz_horse_me');if(!$('bzStable'))return;if(!d){el.innerHTML='<p class="bz-p">馬主は SQL 51 を実行すると使えるよ</p>';return}
+function hrAnimAll(){cancelAnimationFrame(HRV.raf);if($('hrRideFrame'))return;const loop=t=>{const cs=document.querySelectorAll('canvas[data-hl]');if(!cs.length){HRV.raf=0;return}cs.forEach((cv,i)=>{const g=cv.getContext('2d');let L;try{L=JSON.parse(cv.dataset.hl)}catch(e){return}g.clearRect(0,0,cv.width,cv.height);const run=cv.dataset.run!=='0';g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cv.width/2,cv.height*.86,cv.width*.28,cv.height*.05,0,0,7);g.fill();bzHorse(g,cv.width/2,cv.height*.86-cv.height*.17,cv.height/62,t/(run?70:500)+i,'#fff',cv.dataset.n||'',run,L)});HRV.raf=requestAnimationFrame(loop)};HRV.raf=requestAnimationFrame(loop)}
+// The iframe receives a projection of the chosen horse. Calls use the parent's
+// authenticated session and the horse ID captured here, never one in a message.
+function hrLook(o={}){
+  const clean={};
+  for(const k of ['coat','mane','cloth']){
+    const value=o?.[k];
+    if(typeof value!=='string')continue;
+    if(/^#[\da-f]{6}$/i.test(value))clean[k]=value;
+    else if(/^#[\da-f]{3}$/i.test(value))clean[k]='#'+[...value.slice(1)].map(v=>v+v).join('');
+  }
+  for(const k of ['blaze','sock'])if([0,1,2,3].includes(o?.[k]))clean[k]=o[k];
+  return clean;
+}
+function hrRideHorse(h,skill=3){
+  const horse={...hrLook(h),skill:Number(h.skill||skill)||3};
+  for(const k of ['name','league','style'])horse[k]=String(h[k]||'').slice(0,24);
+  for(const k of ['id','spd','sta','pow','fat','mud','shoe','train_n','trains','races','wins','earnings'])horse[k]=Number(h[k])||0;
+  horse.recent=(h.recent||[]).slice(0,8).map(r=>({race:+r.race,place:+r.place||null,prize:+r.prize||0})).filter(r=>Number.isSafeInteger(r.race)&&r.race>0);
+  return horse;
+}
+function hrRideInfo(raw,race){
+  if(+raw?.race!==race)return null;
+  const info={race,tlv:+raw.tlv||0};
+  if(typeof hrNpcLook==='function')info.looks=Array.from({length:8},(_,i)=>hrLook(hrNpcLook((race%9973)*8+i)));
+  for(const k of ['names','style','str','mud','cond','jskill']){
+    const a=raw[k];if(!Array.isArray(a)||a.length!==8)return null;
+    info[k]=['names','style'].includes(k)?a.map(v=>String(v).slice(0,24)):a.map(Number);
+    if(k!=='names'&&k!=='style'&&!info[k].every(Number.isFinite))return null;
+  }
+  info.own=(raw.own||[]).map(o=>({slot:+o.slot,look:hrLook(o.look)})).filter(o=>Number.isInteger(o.slot)&&o.slot>=1&&o.slot<=8);
+  return info;
+}
+function hrOwnerRide(h,skill){
+  if(!h||$('hrRideFrame'))return;
+  const horse=hrRideHorse(h,skill),id=horse.id,meets=[],past=[];
+  const parentState=typeof BZ!=='undefined'?BZ:null;
+  const account=typeof me==='undefined'?null:me?.id;
+  const host=$('bizUI'),wasInert=host?.inert;
+  if(host)host.inert=true;
+  if(parentState){parentState.closeVenue=close;cancelAnimationFrame(parentState.raf);parentState.raf=0}
+  function reindex(){
+  meets.length=past.length=0;
+  for(const r of horse.recent){
+    if(!rcNew(r.race))continue;
+    if(r.place)past.push(r.race);
+    else if(rcInfo(r.race).lg===horse.league)meets.push(r.race);
+  }
+  meets.sort((a,b)=>a-b);
+  }
+  reindex();
+  const current=()=>({horse,meets:meets.filter(n=>!begun.has(n)),past:[...new Set([...past,...begun])],nowMs:Math.round(bzSec()*1000),rideDay:Number.isFinite(rcRideDay)?rcRideDay:null});
+  const frame=document.createElement('iframe'),back=document.createElement('button'),focus=document.activeElement;
+  frame.title='オーナー騎乗';frame.id='hrRideFrame';
+  frame.style.cssText='display:block;position:fixed;inset:0;border:0;width:100vw;height:100%;max-width:100vw;z-index:2147483645;background:#08282a';
+  cancelAnimationFrame(HRV.raf);
+  frame.src='./TurfRide.html#stable';
+  back.textContent='厩舎に戻る';
+  back.style.cssText='position:fixed;z-index:2147483646;left:12px;top:max(12px,env(safe-area-inset-top));padding:12px;background:#092525;color:white;border:1px solid #74988a;border-radius:9px';
+  let closed=false,mounted=false;
+  const pending=new Set(),begun=new Set(),sent=new Set();
+  const fail=msg=>({ok:false,msg:String(msg||'通信できませんでした').slice(0,120)});
+  const post=data=>{if(!closed)frame.contentWindow?.postMessage({game:'atsumaru-owner',...data},location.protocol==='file:'?'*':location.origin)};
+  const request=async({op,race,look,log})=>{
+    if(!Number.isSafeInteger(id)||id<=0||location.protocol==='file:')return fail('オンラインで厩舎から開いてください');
+    if(op==='refresh'){
+      const stable=await bzRpc('biz_horse_me');
+      const next=stable?.horses?.find(a=>+a.id===id);
+      if(!next)return fail('厩舎から馬を選び直してください');
+      const skillNow=stable.jockeys?.find(j=>+j.id===+next.jockey)?.skill||horse.skill;
+      Object.assign(horse,hrRideHorse(next,skillNow));reindex();
+      return {ok:true,...current()};
+    }
+    if(op==='look'){
+      const x=hrLook(look);
+      if(Object.keys(x).length!==5)return fail('毛色や模様を選び直してください');
+      const res=await bzRpc('biz_horse_look',{p_id:id,p_coat:x.coat,p_mane:x.mane,p_cloth:x.cloth,p_blaze:x.blaze,p_sock:x.sock});
+      if(!res?.ok)return fail(res?.msg);
+      Object.assign(horse,x);return {ok:true};
+    }
+    if(!Number.isSafeInteger(race)||(!meets.includes(race)&&!past.includes(race)))return fail('この馬の出走記録がありません');
+    const args={p_id:id,p_race:race};
+    if(op==='result'){
+      if(bzSec()<race*60+25)return fail('着順と賞金の確定を待っています');
+      const res=await bzRpc('biz_race_result',{p_race:race});
+      if(!res||res.wait||+res.race!==race||!Array.isArray(res.order)||!Array.isArray(res.times))return fail('結果の確定を待っています');
+      const [raw,stable]=await Promise.all([bzRpc('biz_race_info',{p_race:race}),bzRpc('biz_horse_me')]);
+      const entry=stable?.horses?.find(a=>+a.id===id)?.recent?.find(a=>+a.race===race);
+      const slot=+(raw?.own||[]).find(o=>+o.hid===id)?.slot,info=hrRideInfo(raw,race);
+      const order=res.order.map(Number),times=res.times.map(Number);
+      if(!info||!entry?.place||order.length!==8||times.length!==8||!order.every(n=>Number.isInteger(n)&&n>=1&&n<=8)||new Set(order).size!==8||!times.every(n=>Number.isFinite(n)&&n>0)||order[entry.place-1]!==slot)return fail('着順と賞金の確定を待っています');
+      const next=stable.horses.find(a=>+a.id===id)
+      const skillNow=stable.jockeys?.find(j=>+j.id===+next.jockey)?.skill||horse.skill
+      Object.assign(horse,hrRideHorse(next,skillNow))
+      return {ok:true,slot,info,result:{order,times},prize:+entry.prize||0,horse,nowMs:Math.round(bzSec()*1000)};
+    }
+    if(!meets.includes(race))return fail('出走が決まったレースを選んでください');
+    if(op==='start'){
+      const res=await bzRpc('biz_ride_begin',args);
+      if(!res?.ok)return fail(res?.msg);
+      const info=hrRideInfo(res.info,race),slot=+res.slot;
+      if(!info||!Number.isInteger(slot)||slot<1||slot>8||!res.horse||+res.horse.id!==id)return fail('出走情報が一致しません');
+      begun.add(race);
+      return {ok:true,slot,now:String(res.now),horse:hrRideHorse({...horse,...res.horse},horse.skill),info};
+    }
+    if(op==='submit'){
+      if(!begun.has(race)||sent.has(race))return fail('騎乗記録を送れません');
+      if(!Array.isArray(log)||log.length!==45||![...log].every(x=>Number.isInteger(x)&&x>=0&&x<=7))return fail('操作記録を確認してください');
+      const res=await bzRpc('biz_ride_submit',{...args,p_log:log});
+      if(!res?.ok)return fail(res?.msg);
+      sent.add(race);return {ok:true,bonus:+res.bonus||0};
+    }
+    return fail('この操作は使えません');
+  };
+  const receive=async e=>{
+    if(closed||e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.game!=='atsumaru-owner')return;
+    if(account!==(typeof me==='undefined'?null:me?.id))return close(false);
+    const {type,seq,op}=e.data;
+    if(type==='close')return close();
+    if(type==='ready')return post({type:'mount',...current()});
+    if(type==='mounted'){mounted=true;back.remove();return}
+    if(!mounted||type!=='request'||!Number.isSafeInteger(seq))return;
+    if(pending.has(op))return post({type:'response',seq,data:fail('処理中です')});
+    pending.add(op);
+    try{post({type:'response',seq,data:await request(e.data)})}
+    catch{post({type:'response',seq,data:fail()})}
+    finally{pending.delete(op)}
+  };
+  function close(restore=true){
+    if(closed)return;closed=true;
+    window.removeEventListener('message',receive);
+    frame.remove();back.remove();
+    if(host)host.inert=wasInert;
+    if(parentState?.closeVenue===close)delete parentState.closeVenue;
+    if(!restore)return;
+    if(parentState?.tab==='race'&&parentState.rNext&&typeof bzRaceTick==='function'){
+      bzRaceTick()
+      if(parentState.rSwitching)return
+      if(parentState.rCinfo&&$('bzRace'))bzRaceAnim()
+    }
+    if($('bzStable'))bzStable(true).then(()=>{const btn=document.querySelector('[data-owner-ride="'+focus?.dataset?.ownerRide+'"]');btn?.focus({preventScroll:true})});
+  }
+  window.addEventListener('message',receive);back.onclick=close;
+  document.body.append(frame,back);
+}
+
+// The parent loads a read-only snapshot. The embedded practice screen has no RPC bridge.
+function hrVenueBanner(){
+  return '<button type="button" id="hrVenue" style="display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;text-align:left;padding:11px 12px;margin:0 0 10px;background:#0a3337;color:#f9f4e3;border:1px solid #477770;border-radius:12px;white-space:normal;line-height:1.42">'+
+    '<svg aria-hidden="true" viewBox="0 0 48 56" style="width:clamp(29px,9vw,42px);height:auto;flex:none" fill="none" stroke="#ffda86" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+
+    '<path d="M3 43Q5 18 26 10l1-7 6 6 6-3-2 9 7 18-4 5-7-3-5-7-3-1Q19 36 27 45M28 11Q13 20 12 41m16-14-7-4m15-6-6 8m2 9 9-6M6 48h27m-20 5h25"/><circle fill="#ffda86" cx="34" cy="19" r="1"/></svg>'+
+    '<span style="flex:1;min-width:0"><strong style="display:block;font-size:16px">3D競馬場</strong><small style="display:block;color:#cde5de;font-size:11px;font-weight:500;margin-top:2px">持ち馬や貸し馬で模擬戦。所持金・公式戦績には反映されません。</small></span>'+
+    '<b style="color:#ffdb80;font-size:13px;white-space:nowrap">遊ぶ　›</b></button>';
+}
+function hrVenueReplay(race){
+  const r=BZ.rRes,field=BZ.rCinfo;
+  if(!Number.isSafeInteger(race)||race<=0||BZ.rWatch!==race||+r?.race!==race||r.wait||+field?.race!==race)return null;
+  if(!Array.isArray(r.order)||r.order.length!==8||!Array.isArray(r.times)||r.times.length!==8)return null;
+  const times=r.times.map(Number),order=r.order.map(Number);
+  if(!times.every(t=>Number.isFinite(t)&&t>0)||new Set(order).size!==8||!order.every(n=>Number.isInteger(n)&&n>=1&&n<=8))return null;
+  if(order.some((n,i)=>i>0&&times[order[i-1]-1]>times[n-1]))return null;
+  // The parent receives the official order before the 2D finish animation ends.
+  const elapsed=bzSec()-race*60;
+  if(!Number.isFinite(elapsed)||elapsed<Math.max(25,1+.7*Math.max(...times)))return null;
+  if(field.own!=null&&(!Array.isArray(field.own)||field.own.some(o=>!o||!Number.isInteger(+o.slot)||+o.slot<1||+o.slot>8)))return null;
+  const info=hrRideInfo(field,race),meet=rcInfo(race);
+  if(!info||!meet.lg||meet.lg!==BZ.lg)return null;
+  // Use the same draw as bzRaceAnim, including the CPU horse in the spotlight.
+  info.looks=info.names.map((_,i)=>hrLook(hrNpcLook((race%9973)*8+i)));
+  return {race,slot:order[0],mine:false,meet:{...meet,race},info,result:{order,times}};
+}
+function hrVenueToggle(){
+  const replay=$('hrVenueReplay');
+  if(replay){
+    replay.hidden=!hrVenueReplay(BZ.rWatch);
+    replay.style.display=replay.hidden?'none':'';
+  }
+}
+function hrVenueHorses(stable){
+  if(!Array.isArray(stable?.horses))return null;
+  const ids=new Set(),out=[],jockeys=Array.isArray(stable.jockeys)?stable.jockeys:[];
+  for(const h of stable.horses){
+    if(h?.status!=='active'||!Number.isSafeInteger(+h.id)||+h.id<=0||ids.has(+h.id))continue;
+    if(h.owner!=null&&(typeof me==='undefined'||!me?.id||h.owner!==me.id))continue;
+    if(!['spd','sta','pow'].every(k=>Number.isFinite(+h[k])&&+h[k]>0))continue;
+    const horse=hrRideHorse({...h,recent:[]},jockeys.find(j=>j&&+j.id===+h.jockey)?.skill);
+    delete horse.earnings;delete horse.recent;
+    out.push(horse);ids.add(+h.id);
+  }
+  return out;
+}
+function hrOpenVenue(race=0){
+  if(BZ.tab!=='race'||$('hrRideFrame')||BZ.closeVenue)return;
+  if(!/^https?:$/.test(location.protocol))return toast('アツマルの競馬画面から開いてください');
+  const replay=race?hrVenueReplay(race):null;
+  if(race&&!replay)return toast('レースの結果が確定してから見られます');
+  const entries=(replay?BZ.rCinfo.own||[]:[]).map(o=>({id:+o.hid,slot:+o.slot}));
+  const frame=document.createElement('iframe'),back=document.createElement('button');
+  const modal=document.createElement('dialog'),status=document.createElement('div');
+  const source=$(race?'hrVenueReplay':'hrVenue'),host=$('bizUI'),wasInert=host?.inert;
+  const account=typeof me==='undefined'?null:me?.id;
+  let closed=false,ready=false,delivered=false,mounted=false,timer,watchdog;
+  frame.id='hrRideFrame';frame.title=replay?'確定レースの3D再現':'3D競馬場・模擬戦';
+  modal.setAttribute('aria-label',frame.title);
+  modal.style.cssText='position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;padding:0;background:#08282a;z-index:2147483645;overflow:hidden';
+  frame.style.cssText='display:block;position:absolute;inset:0;border:0;width:100%;height:100%;background:#08282a';
+  back.type='button';back.textContent='競馬に戻る';
+  back.style.cssText='position:absolute;z-index:2;left:14px;top:max(14px,env(safe-area-inset-top));min-height:44px;background:#08282a;color:white;border:1px solid #74988a;padding:12px;border-radius:12px';
+  status.setAttribute('role','status');status.textContent=frame.title+'を読み込んでいます…';
+  status.style.cssText='pointer-events:none;position:absolute;inset:0;display:grid;place-items:center;padding:24px;z-index:1;color:#fff4ce;background:#08282a;text-align:center;font-size:14px;line-height:1.7';
+  function escape(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}
+  }
+  function close(restore=true){
+    if(closed)return;
+    closed=true;
+    clearTimeout(timer);clearTimeout(watchdog);
+    window.removeEventListener('message',receive);
+    window.removeEventListener('keydown',escape,true);
+    if(modal.open&&typeof modal.close==='function')modal.close();
+    modal.remove();
+    if(host)host.inert=wasInert;
+    if(BZ.closeVenue===close)delete BZ.closeVenue;
+    if(!restore||BZ.tab!=='race')return;
+    source?.focus({preventScroll:true});
+    // The parent may have crossed a start while its animation and timer were paused.
+    if(BZ.rWatch!==rcWatch(BZ.lg)||BZ.rNext!==rcNext(BZ.lg)){
+      // Let the existing clock refresh the account and race together.
+      if(!BZ.rSwitching)bzRaceTick();
+      return;
+    }
+    if(BZ.rWatch&&+BZ.rCinfo?.race!==BZ.rWatch||+BZ.rInfo?.race!==BZ.rNext){
+      if(!BZ.rSwitching)bzRace(true);
+      return;
+    }
+    if(BZ.rView==='stable'&&$('bzStable'))hrAnimAll();
+    if(BZ.rCinfo&&$('bzRace'))bzRaceAnim();
+    bzRaceTick();
+  }
+  function deliver(horses){
+    if(closed||delivered||frame!==$('hrRideFrame'))return;
+    if(BZ.tab!=='race'||account!==(typeof me==='undefined'?null:me?.id))return close(false);
+    const data={game:'atsumaru-owner',type:'venue',horses:horses||[],nowMs:Math.round(bzSec()*1000)};
+    if(!horses)data.stableUnavailable=true;
+    if(replay){
+      const own=entries.find(v=>data.horses.some(h=>h.id===v.id));
+      data.replay=own?{...replay,slot:own.slot,mine:true}:replay;
+    }
+    delivered=true;
+    frame.contentWindow.postMessage(data,location.origin);
+  }
+  function receive(e){
+    if(closed||e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.game!=='atsumaru-owner')return;
+    if(e.data.type==='close')return close();
+    if(e.data.type==='mounted'&&delivered&&!mounted){
+      mounted=true;clearTimeout(watchdog);back.remove();status.remove();frame.focus({preventScroll:true});return;
+    }
+    if(e.data.type==='ready'&&!ready){ready=true;snapshot.then(deliver)}
+  }
+  const snapshot=(async()=>{
+    try{
+      const stable=await Promise.race([bzSoftRpc('biz_turf_stable'),new Promise(r=>timer=setTimeout(()=>r(null),5500))]);
+      return hrVenueHorses(stable);
+    }catch{return null}
+    finally{clearTimeout(timer)}
+  })();
+  BZ.closeVenue=close;
+  cancelAnimationFrame(BZ.raf);BZ.raf=0;
+  if(typeof HRV!=='undefined')cancelAnimationFrame(HRV.raf);
+  if(host)host.inert=true;
+  window.addEventListener('message',receive);
+  window.addEventListener('keydown',escape,true);
+  back.onclick=()=>close();
+  modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+  frame.src='./TurfRide.html#venue';
+  modal.append(frame,back,status);
+  document.body.append(modal);
+  try{modal.showModal()}catch{modal.setAttribute('open','');modal.style.display='block'}
+  watchdog=setTimeout(()=>{if(!closed&&!mounted)status.textContent='3D競馬場の読み込みに時間がかかっています。競馬に戻ってから、もう一度開けます。'},15000);
+}
+
+async function bzStable(keep){await rcLoadDay();const el=$('bzStable');if(!el)return;const bb=$('bzBody'),sc=bb?bb.scrollTop:0;if(!keep||!el.children.length)el.innerHTML='<p class="bz-note">読みこみ中…</p>';else el.style.minHeight=el.offsetHeight+'px';const d=await bzRpc('biz_horse_me');if(el!==$('bzStable')||$('hrRideFrame'))return;if(!d){el.innerHTML='<p class="bz-p">馬主情報を読み込めませんでした。もう一度開いてください。</p>';return}
   const H=d.horses||[],JK=d.jockeys||[];BZ.jockeys=JK;const jkOf=id=>JK.find(j=>j.id===id);const bar=(v,c)=>'<i class="hs-bar"><s style="width:'+Math.min(100,v)+'%;background:'+c+'"></s></i>';
-  const card=h=>{const deb=h.trains>=3,lg=h.league||'local',nx=rcNext(lg),nxi=rcInfo(nx),jk=jkOf(h.jockey),st=h.status==='hungry'?'<span class="hs-st bad">🍂 飼い葉代が未払い</span>':!deb?'<span class="hs-st">🐣 デビューまであとトレーニング '+(3-h.trains)+'回</span>':h.fat>=80?'<span class="hs-st warn">😮‍💨 疲れて休養中（1時間で10回復）</span>':h.race_n>=4?'<span class="hs-st">✅ きょうは4回走ったよ（あしたまた自動で出走）</span>':'<span class="hs-st ok">🏁 自動で出走（つぎの'+RC_LG[lg].n+'は '+nxi.no+'R '+nxi.time+'・2レースに1回まで）</span>';
+  const card=h=>{const deb=h.trains>=3,lg=h.league||'local',nx=rcNext(lg),nxi=rcInfo(nx),jk=jkOf(h.jockey),st=h.status==='hungry'?'<span class="hs-st bad">🍂 飼い葉代が未払い</span>':!deb?'<span class="hs-st">🐣 デビューまであとトレーニング '+(3-h.trains)+'回</span>':h.fat>=80?'<span class="hs-st warn">😮‍💨 疲れて休養中（1時間で10回復）</span>':h.race_n>=6?'<span class="hs-st">きょうは6回出走しました</span>':rcNew()?rcStatus(h):'<span class="hs-st ok">🏁 自動で出走（つぎの'+RC_LG[lg].n+'は '+nxi.no+'R '+nxi.time+'・2レースに1回まで）</span>';
     return '<div class="hs-card '+lg+'"><div class="hs-top"><canvas width="220" height="150" data-hl=\''+esc(JSON.stringify({coat:h.coat,mane:h.mane,blaze:h.blaze,sock:h.sock,cloth:h.cloth}))+'\' data-n=""></canvas><div class="hs-info"><b><em class="hs-lg '+lg+'">'+RC_LG[lg].n+'</em>'+esc(h.name)+(h.gen>1?'<em class="hs-gen">'+h.gen+'代目</em>':'')+'</b><small>'+(h.parent?'父母 '+esc(h.parent)+' ・ ':'')+esc(h.style)+' ・ '+h.races+'戦'+h.wins+'勝 ・ 賞金 '+coMan(h.earnings)+'</small>'+st+
      '<div class="hs-rec">'+(h.recent||[]).map(x=>'<i class="p'+(x.place||0)+'">'+(x.place?x.place:'…')+'</i>').join('')+'</div></div></div>'+
      '<div class="hs-stats"><div><span>スピード</span>'+bar(h.spd,'#ff6a4a')+'<b>'+h.spd+'</b></div><div><span>スタミナ</span>'+bar(h.sta,'#3a9cf0')+'<b>'+h.sta+'</b></div><div><span>パワー</span>'+bar(h.pow,'#f0b020')+'<b>'+h.pow+'</b></div><div><span>疲れ</span>'+bar(h.fat,h.fat>=80?'#ff4a4a':'#9aa')+'<b>'+h.fat+'</b></div></div>'+(h.mud!=null?'<p class="bz-note">道悪（雨の馬場）：<b>'+MUD_MK[h.mud+2]+'</b> '+MUD_TXT[h.mud+2]+'</p>':'')+
      '<p class="bz-note">きょう：トレーニング '+h.train_n+'/4 ・ レース '+h.race_n+'回</p>'+
+     '<button type="button" data-owner-ride="'+H.indexOf(h)+'" style="display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0;padding:12px 14px;background:#073637;color:white;border-radius:10px;border:1px solid #407a77;font-weight:800;font-size:14px">3D騎乗・馬装<span style="color:#ffda74;font-size:12px">'+((h.recent||[]).some(x=>!x.place&&rcNew(x.race)&&x.race*60>=bzSec()+90)?'騎乗受付中':'練習・外見変更')+'　›</span></button>'+
      '<div class="hs-btns"><button data-ht="spd" data-h="'+h.id+'">🏃 スピード<small>10万</small></button><button data-ht="sta" data-h="'+h.id+'">🫀 スタミナ<small>10万</small></button><button data-ht="pow" data-h="'+h.id+'">💪 パワー<small>10万</small></button><button data-ht="rest" data-h="'+h.id+'">💤 休ませる<small>無料</small></button></div>'+
-     '<div class="hs-btns sm">'+(h.status==='hungry'?'<button data-hf="'+h.id+'">🥕 飼い葉代をはらう</button>':'')+'<button data-htg="'+h.id+'">📅 出走：'+(h.target_race?esc(rcInfo(h.target_race).short+' '+rcInfo(h.target_race).time):'おまかせ')+'</button><button data-hi="shoe" data-h="'+h.id+'">🧲 勝負蹄鉄'+(h.shoe?'（あと'+h.shoe+'戦）':'')+'</button><button data-hi="carrot" data-h="'+h.id+'">🥕 回復ニンジン</button>'+'<button data-hj="'+h.id+'">🏇 騎手：'+(jk?esc(jk.name)+' '+'★'.repeat(jk.skill):'おまかせ')+'</button><button data-hs="'+h.id+'">🎯 作戦：'+esc(h.style)+'</button>'+(lg==='local'?'<button data-hm="'+h.id+'">⬆️ 中央へ移籍</button>':'<button data-hml="'+h.id+'">⬇️ 地方へ移籍</button>')+'<button data-hr="'+h.id+'">👋 引退</button></div></div>'};
-  const SCH='<div class="hs-sch"><b>🏇 レースの時間割（1日20レース）</b>'+Object.entries(RC_LG).map(([k,v])=>'<div class="rc-tt '+k+'"><em>'+v.n+'</em>'+rcDay(k).map(r=>{const ri=rcInfo(r);return '<span class="'+(r*60<=bzSec()?'done':'')+(ri.big?' big':'')+'">'+ri.time+'</span>'}).join('')+'</div>').join('')+'<small>👑 18Rは賞金5倍。中央は賞金1.5倍だけど相手も強い</small></div>';el.innerHTML='<div class="hs-head"><b>🐴 マイ厩舎</b><small>所持金 '+yen(d.cash||0)+'</small></div>'+SCH+(H.length?H.map(card).join(''):'<div class="hs-empty"><canvas width="300" height="170" data-hl=\''+esc(JSON.stringify(hrNpcLook(7)))+'\' data-n=""></canvas><h4>馬主になろう！</h4><p class="bz-p">地方は500万円・中央は2000万円で子馬を買って、名前と見た目を決めよう。トレーニングでデビューさせると、<b>自動でレースに出走</b>して、3着以内に入ると賞金がもらえる（アプリを閉じていてもOK）。</p></div>')+
+     '<div class="hs-btns sm">'+(h.status==='hungry'?'<button data-hf="'+h.id+'">🥕 飼い葉代をはらう</button>':'')+'<button data-htg="'+h.id+'">📅 出走：'+(h.target_race?esc(rcInfo(h.target_race).short+' '+rcWhen(h.target_race)):'おまかせ')+'</button><button data-hi="shoe" data-h="'+h.id+'">🧲 勝負蹄鉄'+(h.shoe?'（あと'+h.shoe+'戦）':'')+'</button><button data-hi="carrot" data-h="'+h.id+'">🥕 回復ニンジン</button>'+'<button data-hj="'+h.id+'">🏇 騎手：'+(jk?esc(jk.name)+' '+'★'.repeat(jk.skill):'おまかせ')+'</button><button data-hs="'+h.id+'">🎯 作戦：'+esc(h.style)+'</button>'+(lg==='local'?'<button data-hm="'+h.id+'">⬆️ 中央へ移籍</button>':'<button data-hml="'+h.id+'">⬇️ 地方へ移籍</button>')+'<button data-hr="'+h.id+'">👋 引退</button></div></div>'};
+  const SCH=rcNew()?rcSummary():'<div class="hs-sch"><b>🏇 レースの時間割（1日20レース）</b>'+Object.entries(RC_LG).map(([k,v])=>'<div class="rc-tt '+k+'"><em>'+v.n+'</em>'+rcDay(k).map(r=>{const ri=rcInfo(r);return '<span class="'+(r*60<=bzSec()?'done':'')+(ri.big?' big':'')+'">'+ri.time+'</span>'}).join('')+'</div>').join('')+'<small>👑 18Rは賞金5倍。中央は賞金1.5倍だけど相手も強い</small></div>';el.innerHTML='<div class="hs-head"><b>🐴 マイ厩舎</b><small>所持金 '+yen(d.cash||0)+'</small></div>'+SCH+(H.length?H.map(card).join(''):'<div class="hs-empty"><canvas width="300" height="170" data-hl=\''+esc(JSON.stringify(hrNpcLook(7)))+'\' data-n=""></canvas><h4>馬主になろう！</h4><p class="bz-p">地方は500万円・中央は2000万円で子馬を買って、名前と見た目を決めよう。トレーニングでデビューさせると、<b>自動でレースに出走</b>して、'+(rcNew()?'5着以内に入ると賞金がもらえる':'3着以内に入ると賞金がもらえる')+'（アプリを閉じていてもOK）。</p></div>')+
    (H.length<5?'<button class="cta" style="width:100%" id="hsBuy">🐴 馬を買う（地方500万円・中央2000万円）</button>':'')+
-   '<div class="hs-rule"><b>しくみ</b><ul><li>飼い葉代：1頭 <b>15万円/日</b>（毎日自動で引かれる。足りないとレースに出られない）</li><li>トレーニング：1回10万円・1日4回まで。3回でデビュー</li><li>レース：地方・中央それぞれ1日20レース（45分ごと）。自分の馬のリーグに自動で出走（2レースに1回・1日6回まで）</li><li>賞金（地方）：1着40万・2着17万・3着8万・4着4万・5着2万。<b>中央は1.5倍</b>、<b>18Rは5倍</b></li><li>騎手：★が多いほど馬が強くなる。契約金は1回だけ（★5は1000万）</li><li>疲れがたまると調子が下がる。休ませると回復（時間でも回復）</li><li>📅 出走レースを指名できる（18Rをねらおう）</li><li>🧲 勝負蹄鉄：3戦のあいだ力+5%（300万）・🥕 ニンジン：疲れ-40（50万）</li><li>🍼 3勝以上で引退した馬から子馬が作れる（1000万・力を受けつぐ）</li></ul></div>'+
+   '<div class="hs-rule"><b>しくみ</b><ul><li>飼い葉代：1頭 <b>15万円/日</b>（毎日自動で引かれる。足りないとレースに出られない）</li><li>トレーニング：1回10万円・1日4回まで。3回でデビュー</li><li>'+(rcNew()?'8頭立て。自動出走は約85分以上の間隔で1日6回まで。疲れが80以上なら休養':'レース：地方・中央それぞれ1日20レース（45分ごと）。自分の馬のリーグに自動で出走（2レースに1回・1日6回まで）')+'</li><li>'+(rcNew()?'地方の賞金は1着200万・2着85万・3着40万・4着20万・5着10万円。<b>中央はその5倍</b>。大レースはさらに5倍':'賞金（地方）：1着40万・2着17万・3着8万・4着4万・5着2万。<b>中央は1.5倍</b>、<b>18Rは5倍</b>')+'</li><li>騎手：★が多いほど馬が強くなる。契約金は1回だけ（★5は1000万）</li><li>疲れがたまると調子が下がる。休ませると回復（時間でも回復）</li><li>📅 出走レースを指名できる'+(rcNew()?'（時間帯を選んで予約）':'（18Rをねらおう）')+'</li><li>🧲 勝負蹄鉄：3戦のあいだ力+5%（300万）・🥕 ニンジン：疲れ-40（50万）</li><li>🍼 3勝以上で引退した馬から子馬が作れる（1000万・力を受けつぐ）</li></ul></div>'+
    ((d.retired||[]).length?'<div class="hs-top10"><b>🌾 引退した馬（牧場）</b>'+d.retired.map(p=>'<div class="hs-tr"><em>'+(p.gen>1?p.gen+'代':'🐴')+'</em><span>'+esc(p.name)+'</span><small>'+p.races+'戦'+p.wins+'勝</small>'+(p.wins>=3&&p.bred_n<3?'<button class="hs-brb" data-hbr="'+p.id+'">🍼 子ども '+p.bred_n+'/3</button>':'<b>'+coMan(p.earnings)+'</b>')+'</div>').join('')+'</div>':'')+
    ((d.top||[]).length?'<div class="hs-top10"><b>🏆 賞金ランキング</b>'+d.top.map((t,i)=>'<div class="hs-tr"><em>'+(i+1)+'</em><span>'+esc(t.name)+'</span><small>'+esc(t.owner)+'</small><b>'+coMan(t.earnings)+'</b></div>').join('')+'<button class="hs-more" id="hsRank">30位まで見る<i>›</i></button></div>':'');
   hrAnimAll();if(keep&&bb){bb.scrollTop=sc;requestAnimationFrame(()=>{bb.scrollTop=sc;el.style.minHeight=''})}const reload=()=>bzStable(true);
+  el.querySelectorAll('[data-owner-ride]').forEach(b=>b.onclick=()=>{const h=H[Number(b.dataset.ownerRide)];if(h)hrOwnerRide(h,jkOf(h.jockey)?.skill)});
   el.querySelectorAll('[data-ht]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await bzRpc('biz_horse_train',{p_id:+b.dataset.h,p_kind:b.dataset.ht});if(r&&r.ok){if(r.gain){toast((r.gain>=6?'✨ 大成功！ ':'')+({spd:'スピード',sta:'スタミナ',pow:'パワー'}[r.kind])+' +'+r.gain);blip(880,.1,.05,'triangle');hap(10)}else toast(r.msg||'休ませた')}else toast((r&&r.msg)||'できなかった');reload()});
   el.querySelectorAll('[data-hf]').forEach(b=>b.onclick=async()=>{const r=await bzRpc('biz_horse_feed',{p_id:+b.dataset.hf});toast(r&&r.ok?'🥕 はらった！':'お金がたりないよ');reload()});
   el.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hs);dialog('作戦をえらぶ','逃げ・先行は馬場が悪いほど強く、差し・追込は良馬場で強い',HR_STY.map(k=>({label:(h&&h.style===k?'✓ ':'')+k,fn:async()=>{await bzRpc('biz_horse_set',{p_id:h.id,p_style:k,p_cloth:h.cloth});reload()}})))});
@@ -5098,7 +5487,7 @@ async function bzStable(keep){const el=$('bzStable');if(!el)return;const bb=$('b
     dialog(T[0]+'をあげる？',h.name+'：'+T[1],[{label:'あげる',fn:async()=>{const r=await bzRpc('biz_horse_item',{p_id:h.id,p_item:it});if(r&&r.ok){toast(it==='shoe'?'🧲 蹄鉄をつけた！':'🥕 '+h.name+' が元気になった！');hap(10);await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
   el.querySelectorAll('[data-hbr]').forEach(b=>b.onclick=()=>hrBreed((d.retired||[]).find(x=>x.id===+b.dataset.hbr),reload));
   el.querySelectorAll('[data-hj]').forEach(b=>b.onclick=()=>hrJockey(H.find(x=>x.id===+b.dataset.hj),JK,reload));
-  el.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hm);dialog('中央へ移籍する？',h.name+' を中央に移籍させます（2000万円）。中央は賞金1.5倍だけど、相手の馬も強くなるよ。あとで地方へもどすこともできます（2000万円はもどりません）',[{label:'⬆️ 2000万円で移籍',fn:async()=>{const r=await bzRpc('biz_horse_move',{p_id:h.id});if(r&&r.ok){confetti&&confetti(60);toast('🎉 '+h.name+' が中央デビュー！');await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
+  el.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hm);dialog('中央へ移籍する？',h.name+' を中央に移籍させます（2000万円）。'+(rcNew()?'中央は地方の賞金の5倍で、相手の馬も強くなるよ':'中央は賞金1.5倍だけど、相手の馬も強くなるよ')+'。あとで地方へもどすこともできます（2000万円はもどりません）',[{label:'⬆️ 2000万円で移籍',fn:async()=>{const r=await bzRpc('biz_horse_move',{p_id:h.id});if(r&&r.ok){confetti&&confetti(60);toast('🎉 '+h.name+' が中央デビュー！');await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
   el.querySelectorAll('[data-hml]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hml);if(!h)return;dialog('地方へ移籍する？',h.name+' を地方にもどします（無料）。賞金は地方の額になり、相手の馬もゆるやかになります。決めていた出走レースは取り消されるので、もう一度えらんでね。中央へ行くには、また2000万円かかります',[{label:'⬇️ 地方へ移籍',fn:async()=>{const r=await bzRpc('biz_horse_move_local',{p_id:h.id});if(r&&r.ok){toast(h.name+' が地方にもどりました');hap(10);await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
   const by=$('hsBuy');if(by)by.onclick=hrBuyForm;const rkb=$('hsRank');if(rkb)rkb.onclick=()=>hrRank('')}
 /* v261：馬主の賞金ランキング（30位まで・地方/中央・自分の馬に印） */
@@ -5110,9 +5499,9 @@ async function hrRank(lg){bzModal('<h4>賞金ランキング</h4><div class="hrk
    (d.me?'<p class="hrk-me">あなたの馬のいちばん上：<b>'+d.me.rk+'位</b>（'+esc(d.me.name)+'・'+d.me.total+'頭中）</p>':'');hrAnimAll();
   const m=el.querySelector('.mine');if(m&&d.me&&d.me.rk>6)setTimeout(()=>m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),420)}
 
-function hrTarget(h,done){if(!h)return;const lg=h.league||'local',s=bzSec();const L=rcDay(lg).concat(rcDay(lg,1)).filter(r=>r*60>s+80*60+60).slice(0,10);
+function hrTarget(h,done){if(!h)return;if(rcNew()||rcToday()+1>=rcRideDay)return rcTargets(h,done);const lg=h.league||'local',s=bzSec();const L=rcDay(lg).concat(rcDay(lg,1)).filter(r=>r*60>s+80*60+60).slice(0,10);
   bzModal('<h4>📅 '+esc(h.name)+' の出走レース</h4><p class="bz-note">えらんだレースに優先して出走するよ（発走80分前に出馬表が決まる）。おまかせだと、2レースに1回くらい自動で出る。</p><div class="jk-list"><button data-tr="0" class="'+(!h.target_race?'on':'')+'"><b>おまかせ（自動）</b><span></span><em></em></button>'+
-    L.map(r=>{const ri=rcInfo(r);return '<button data-tr="'+r+'" class="'+(h.target_race===r?'on':'')+'"><b>'+esc(ri.name)+'</b><span class="jk-s">'+(ri.big?'👑 賞金5倍':'')+'</span><em>'+(new Date(r*60e3).getDate()!==new Date(s*1e3).getDate()?'あした ':'')+ri.time+'</em></button>'}).join('')+'</div><div class="bz-btns"><button class="ghost" onclick="bzClose()">とじる</button></div>');
+    L.map(r=>{const ri=rcInfo(r);return '<button data-tr="'+r+'" class="'+(h.target_race===r?'on':'')+'"><b>'+esc(ri.name)+'</b><span class="jk-s">'+(ri.big?'👑 賞金5倍':'')+'</span><em>'+(rcDn(r)!==rcToday()?'あした ':'')+ri.time+'</em></button>'}).join('')+'</div><div class="bz-btns"><button class="ghost" onclick="bzClose()">とじる</button></div>');
   document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=async()=>{const r=+b.dataset.tr;const x=await bzRpc('biz_horse_target',{p_id:h.id,p_race:r||null});if(x&&x.ok){bzClose();toast(r?'📅 '+rcInfo(r).name+' に出走予定！':'おまかせにした');hap(8);done()}else toast((x&&x.msg)||'できなかった')})}
 function hrBreed(p,done){if(!p)return;bzModal('<h4>🍼 '+esc(p.name)+' の子ども</h4><p class="bz-p">'+p.wins+'勝した '+esc(p.name)+' の力を少し受けついだ子馬が生まれるよ（1000万円・1頭の親から3頭まで）。</p><p class="bz-lbl">子馬の名前（2〜12文字）</p><input class="bz-in" id="brNm" maxlength="12" placeholder="例：'+esc(p.name.slice(0,4))+'ジュニア"><div class="bz-btns"><button class="cta" id="brGo">🍼 1000万円で生まれる</button><button class="ghost" onclick="bzClose()">やめる</button></div>');
   $('brGo').onclick=async()=>{const nm=$('brNm').value.trim();if(nm.length<2){toast('名前は2文字以上だよ');return}$('brGo').disabled=true;const r=await bzRpc('biz_horse_breed',{p_parent:p.id,p_name:nm});if(r&&r.ok){bzClose();confetti&&confetti(100);toast('🍼 '+nm+' が生まれた！');await bizLoad();done()}else{toast((r&&r.msg)||'できなかった');$('brGo').disabled=false}}}
@@ -5123,7 +5512,7 @@ function hrJockey(h,JK,done){if(!h)return;const cur=JK.find(j=>j.id===h.jockey);
     if(j&&j.fee)dialog(j.name+' と契約する？','契約金 '+yen(j.fee)+'（1回だけ）。'+(cur?'いまの騎手との契約は終わるよ':''),[{label:'🤝 契約する',fn:go}]);else go()})}
 function hrBuyForm(){const F=HRV.form={name:'',coat:0,blaze:1,sock:0,cloth:0,style:'先行',league:'local'};const look=()=>({coat:HR_COATS[F.coat][1],mane:HR_COATS[F.coat][2],blaze:F.blaze,sock:F.sock,cloth:HR_CLOTH[F.cloth]});
   const draw=()=>{bzModal('<h4>🐴 子馬をえらぶ</h4><canvas class="hb-pv" width="300" height="180" data-hl=\''+esc(JSON.stringify(look()))+'\' data-n=""></canvas>'+
-    '<p class="bz-lbl">どこで走らせる？</p><div class="hb-lg">'+[['local','地方','500万円','いまのレース。はじめての人に'],['central','中央','2000万円','賞金1.5倍・相手も強い。子馬も少し強い']].map(x=>'<button data-hlg="'+x[0]+'" class="'+x[0]+(F.league===x[0]?' on':'')+'"><b>'+x[1]+'</b><em>'+x[2]+'</em><small>'+x[3]+'</small></button>').join('')+'</div>'+
+    '<p class="bz-lbl">どこで走らせる？</p><div class="hb-lg">'+[['local','地方','500万円','いまのレース。はじめての人に'],['central','中央','2000万円',rcNew()?'1着1000万円・相手も強い':'賞金1.5倍・相手も強い。子馬も少し強い']].map(x=>'<button data-hlg="'+x[0]+'" class="'+x[0]+(F.league===x[0]?' on':'')+'"><b>'+x[1]+'</b><em>'+x[2]+'</em><small>'+x[3]+'</small></button>').join('')+'</div>'+
     '<p class="bz-lbl">名前（2〜12文字）</p><input class="bz-in" id="hbName" maxlength="12" placeholder="例：イッポノユメ" value="'+esc(F.name)+'">'+
     '<p class="bz-lbl">毛色</p><div class="hb-sw">'+HR_COATS.map((c,i)=>'<button data-hc="'+i+'" class="'+(F.coat===i?'on':'')+'"><i style="background:'+c[1]+';box-shadow:inset -6px -6px 0 '+c[2]+'"></i><small>'+c[0]+'</small></button>').join('')+'</div>'+
     '<p class="bz-lbl">顔の白いもよう</p><div class="hb-opt">'+['なし','星','流星','大流星'].map((t,i)=>'<button data-hbz="'+i+'" class="'+(F.blaze===i?'on':'')+'">'+t+'</button>').join('')+'</div>'+
@@ -5459,7 +5848,7 @@ let warpAt=0;function warpTo(dest,cb){if(view==='warp'&&Date.now()-warpAt<4500)r
 function enterView(v){view=v;try{warpTxtOff()}catch(e){}
   if(v==='system'){try{if(localStorage.getItem('inst_pending')==='1'){localStorage.removeItem('inst_pending');if(!instDismissed())setTimeout(()=>showInsCard(),2500)}}catch(e){}if(!$('stage').classList.contains('on'))focus='home';camT.set(0,0,0);ctl.r=18;ctl.tr=96;ctl.ph=1.3;ctl.tph=1.08}
   else if(v==='world'){worldEnter()}
-  else if(v==='biz'){bizEnter()}
+  else if(v==='biz'){const entering=!!BZ.hrArrival;BZ.hrArrival=false;if(entering)BZ.rView='watch';bizEnter(entering?'race':undefined)}
   else if(v==='earth'){if(window.earthEnter)earthEnter()}
   else{homeMk.getWorldPosition(camT);ctl.r=5;ctl.tr=95;ctl.ph=.9;ctl.tph=.95}
   const f=$('flashW');f.style.transition='none';f.style.opacity=.85;requestAnimationFrame(()=>{f.style.transition='opacity .9s';f.style.opacity=0});
@@ -5802,6 +6191,10 @@ function stackWarpLabel(text){
 }
 if(stackInvite(new URLSearchParams(location.search)))stackWarpLabel('ツミアゲ！へワープ');
 function afterArrive(){const q=new URLSearchParams(location.search);
+  if(q.get('keiba')==='1'&&!['bvs','asobi','es','room','dq','quiz','inv'].some(k=>q.has(k))){
+    const u=new URL(location.href);u.searchParams.delete('keiba');history.replaceState(history.state,'',u);
+    BZ.hrArrival=true;setTimeout(()=>{if(view==='system'&&me)goBiz();else BZ.hrArrival=false},450);return
+  }
   if(stackInvite(q)){
     stackWarpLabel('スライドしてワープ');
     const u=new URL(location.href);u.searchParams.delete('asobi');history.replaceState(history.state,'',u);
@@ -10410,6 +10803,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'3D競馬場がオープン',items:[['','ビジネスの星 → 競馬','3D競馬場で騎乗・観戦・練習ができます。確定したレースは3Dで再現。'],['','自分の馬を育てて乗ろう','馬主から毛色や勝負服を変更。12月22日から地方は2分おき、中央は毎時00分。出走が決まったら発走90秒前までに予行を始めると、走り方で公式戦の走力が最大8%上がります。']]},
  {date:'競馬の購入上限を変更',items:[['','ビジネスの星・競馬','単勝と複勝を合わせて1レース合計1兆まで。1枚で1兆も選べます。枚数はこれまでどおり最大5枚です。']]},
  {date:'四季のあそび「シキあつめ！」が登場',items:[
   ['','新しいゲーム「シキあつめ！」','「あそぶ」の「四季のあそび」から。春・夏・秋・冬で、集めるものもルールもちがう4つのゲームです。春は「春一番」で横に流され、夏はかみなりをよけ、秋は同じものを続けて取ると点が2倍・3倍、冬はかごが氷の上ですべります（要望箱の声から）'],
@@ -11067,7 +11461,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'278',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'279',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
