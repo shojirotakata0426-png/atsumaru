@@ -15,7 +15,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v276',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v277',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -1423,6 +1423,13 @@ body.w-surv #wFlyB{display:none}
 .er-c{flex:0 0 50px;text-align:center;font-size:18px;line-height:1.1}.er-o{flex:0 0 52px;text-align:right}.er-o b{font-size:17px;color:#ffe45a}
 .bz-kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px}.bz-kind button{border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;border-radius:12px;padding:8px;font-weight:800}.bz-kind button small{display:block;font-size:10.5px;font-weight:400;opacity:.7}.bz-kind button.on{border-color:#ffd23a;background:rgba(255,210,58,.14)}
 .bz-cd.soon{color:#ff8a8a;animation:pulse 1s infinite}
+.bz-chips.bz-stakes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bz-stakes button{min-width:0;padding:0;height:40px;font-variant-numeric:tabular-nums}
+.bz-stakes button:disabled,#bzBet:disabled{opacity:.45;box-shadow:none}
+.bz-stakes .bz-rest{grid-column:1/-1}
+#bzWin{font-size:13px;overflow-wrap:anywhere}
+#bzBet{min-width:0;font-size:15px;white-space:normal}
+.bz-tk .tk-m>div{min-width:0}.bz-tk small,.bz-tk .tk-r,.bz-whol span{overflow-wrap:anywhere}
 .bz-tks{display:flex;flex-direction:column;gap:10px;margin-top:12px}.bz-tk{display:flex;align-items:stretch;border-radius:12px;overflow:hidden;background:#f6f0e2;color:#2a2018;box-shadow:0 3px 10px rgba(0,0,0,.3)}.bz-tk .tk-l{flex:0 0 64px;white-space:nowrap;background:#2a5bd8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px dashed rgba(255,255,255,.5)}.bz-tk .tk-l small{font-size:10px;opacity:.85}.bz-tk .tk-l b{font-size:15px}
 .bz-tk .tk-m{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px}.bz-tk .tk-m i{flex:0 0 28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#111;border:1px solid rgba(0,0,0,.2)}.bz-tk .tk-m b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bz-tk .tk-m small{font-size:11px;opacity:.75}
 .bz-tk .tk-r{flex:0 0 76px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12px;padding:4px}.bz-tk.hit{background:#fff4c2}.bz-tk.hit .tk-r{color:#c47a00}.bz-tk.miss{opacity:.55}.bz-tk.miss .tk-r{color:#888}.bz-tk.run .tk-r{color:#d8283c}.bz-tk.wait .tk-r{color:#2a5bd8}
@@ -3611,8 +3618,24 @@ function bzFanfare(big){if(!settings.sound)return;try{AC=AC||new(window.AudioCon
   let t=t0;N.forEach(([f,d])=>{if(f){[1,2].forEach((mul,j)=>{const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=j?'square':'sawtooth';o.frequency.value=f*mul*(j?1:1.002);fl.type='lowpass';fl.frequency.value=2400;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*(j?.35:1),t+.02);g.gain.setValueAtTime(v*(j?.35:1)*.85,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d+.12);o.connect(fl).connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.15)})}t+=d});
   if(big){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);n.buffer=b;const g=AC.createGain();g.gain.value=v*.5;n.connect(g).connect(AC.destination);n.start(t)}}catch(e){}}
-function bzTicket(t){const s=bzSec(),st=t.settled?(t.payout>0?'hit':'miss'):(t.race*60>s?'wait':'run');const lab={hit:'的中！ +'+yen(t.payout),miss:'はずれ',wait:'発走まち',run:'レース中'}[st];const ri=rcInfo(t.race);
-  return '<div class="bz-tk '+st+'"><div class="tk-l"><small>'+esc(ri.short)+(ri.time?' '+ri.time:'')+'</small><b>'+(t.kind==='place'?'複勝':'単勝')+'</b></div><div class="tk-m"><i style="background:'+BZ_HC[t.horse-1]+'">'+t.horse+'</i><div><b>'+esc(t.name||'')+'</b><small>'+yen(t.amount)+' × '+(+t.odds).toFixed(1)+' ＝ '+yen(Math.floor(t.amount*t.odds))+'</small></div></div><div class="tk-r">'+lab+'</div></div>'}
+const BZ_RACE_CAP=1e12;
+function bzRaceMoney(v){return v>=1e12&&v%1e8===0?(v/1e12)+'兆':v>=1e8&&v%1e6===0?(v/1e8)+'億':v>=1e4&&v%1e4===0?(v/1e4)+'万':yen(v)}
+function bzRacePay(a,od){return Math.floor(a*Math.round(od*10)/10)}
+function bzRaceStakes(tickets){
+  const left=Math.max(0,BZ_RACE_CAP-tickets.reduce((s,t)=>s+Number(t.amount),0)),slots=Math.max(0,5-tickets.length);
+  const values=[100,1000,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,5e11,BZ_RACE_CAP];
+  const extra=slots>0&&left>=100&&!values.includes(left);
+  if(extra)values.push(left);
+  if(!values.includes(BZ.amt)||BZ.amt>left)BZ.amt=left>=1000?1000:100;
+  const status=!slots?'5枚購入済み':left<100?'上限に達しました':'あと'+slots+'枚・残り '+bzRaceMoney(left);
+  return '<p class="bz-note">単勝・複勝 合計で1レース5枚・1兆まで<br><b>'+status+'</b></p>'+
+    '<div class="bz-chips bz-stakes" data-left="'+left+'" data-slots="'+slots+'">'+values.map((v,i)=>{
+      const off=!slots||v>left;
+      return '<button data-a="'+v+'" class="'+(extra&&i===values.length-1?'bz-rest ':'')+(!off&&BZ.amt===v?'on':'')+'"'+(off?' disabled':'')+'>'+(extra&&i===values.length-1?'残り ':'')+bzRaceMoney(v)+'</button>'
+    }).join('')+'</div>'
+}
+function bzTicket(t){const s=bzSec(),st=t.settled?(t.payout>0?'hit':'miss'):(t.race*60>s?'wait':'run');const lab={hit:'的中！ +'+bzRaceMoney(t.payout),miss:'はずれ',wait:'発走まち',run:'レース中'}[st];const ri=rcInfo(t.race);
+  return '<div class="bz-tk '+st+'"><div class="tk-l"><small>'+esc(ri.short)+(ri.time?' '+ri.time:'')+'</small><b>'+(t.kind==='place'?'複勝':'単勝')+'</b></div><div class="tk-m"><i style="background:'+BZ_HC[t.horse-1]+'">'+t.horse+'</i><div><b>'+esc(t.name||'')+'</b><small>'+bzRaceMoney(t.amount)+' × '+(+t.odds).toFixed(1)+' ＝ '+bzRaceMoney(bzRacePay(t.amount,t.odds))+'</small></div></div><div class="tk-r">'+lab+'</div></div>'}
 async function bzRace(keep){const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg=BZ.lg||'local';const lg=BZ.lg;const next=rcNext(lg),watch=rcWatch(lg);BZ.rNext=next;BZ.rCur=watch;BZ.rWatch=watch;BZ.rPoll=0;
   const nul=Promise.resolve(null);
   const [info,cinfo,res,fr,frc,mb]=await Promise.all([bzRpc('biz_race_info',{p_race:next}),watch?bzRpc('biz_race_info',{p_race:watch}):nul,watch?bzRpc('biz_race_result',{p_race:watch}):nul,bzRpc('biz_race_friends',{p_race:next}),watch?bzRpc('biz_race_friends',{p_race:watch}):nul,bzRpc('biz_my_bets')]);
@@ -3635,12 +3658,12 @@ async function bzRace(keep){const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg
     (open?'<div class="rc-hint"><span class="bz-trk '+((info.tlv||0)>=2?'hv':'')+'" style="margin:0">馬場 '+tk+'</span> '+TRK_HINT[info.tlv||0]+'<br><small>🔥絶好調の馬と ★の多い騎手はオッズより強いことがある</small></div>'+
      '<div class="bz-ent">'+info.names.map((n,i)=>card(info,i)).join('')+'</div>'+
      '<div class="bz-kind"><button data-k="win" class="'+(BZ.rKind==='win'?'on':'')+'">単勝<small>1着を当てる</small></button><button data-k="place" class="'+(BZ.rKind==='place'?'on':'')+'">複勝<small>3着以内を当てる</small></button></div>'+
-     '<div class="bz-chips">'+[100,1000,10000,100000,1000000,10000000].map(v=>'<button data-a="'+v+'" class="'+(BZ.amt===v?'on':'')+'">'+chipY(v)+'</button>').join('')+'</div><p class="bz-note bz-win" id="bzWin"></p><div class="bz-btns"><button class="cta" id="bzBet">馬をえらんでね</button></div><p class="bz-note">買う前に確認が出るよ。しめきりは発走30秒前</p>'
+     bzRaceStakes(nextB)+'<p class="bz-note bz-win" id="bzWin" aria-live="polite"></p><div class="bz-btns"><button class="cta" id="bzBet">馬をえらんでね</button></div><p class="bz-note">買う前に確認が出るよ。しめきりは発走30秒前</p>'
     :'<div class="rc-empty"><b>🕐 この馬券はまだ売っていないよ</b><small>発売は発走80分前から（あと '+rcLeft(next*60-80*60-bzSec())+'）</small></div>')+
     (nextB.length?'<p class="bz-lbl">このレースの自分の馬券</p><div class="bz-tks">'+nextB.map(bzTicket).join('')+'</div>':'')+
     ((fr||[]).filter(f=>!f.me).length?'<div class="bz-frb">フレンドの馬券：'+(fr||[]).filter(f=>!f.me).map(f=>'<span>'+esc(f.name)+' → '+f.horse+'番 '+yen(f.amount)+'</span>').join('')+'</div>':'')+'</div>'+
    '<div class="bz-card" data-rv="bet"><div class="bz-who" id="bzWhoN"></div></div><div class="bz-card" data-rv="stable" id="bzStable"></div><div class="bz-card" data-rv="hist"><h5>これまでの馬券</h5>'+(past.length?'<div class="bz-tks">'+past.map(bzTicket).join('')+'</div>':'<p class="bz-note">まだ馬券はないよ</p>')+
-    '<p class="bz-note">レースは地方・中央それぞれ1日20レース（6:30〜21:00ごろ、45分ごと）。18Rは賞金5倍の大レース。馬券は発走80分前から30秒前まで、1レース5枚まで。払いもどしは結果が出て少ししてから自動で入るよ。</p></div>';
+    '<p class="bz-note">レースは地方・中央それぞれ1日20レース（6:30〜21:00ごろ、45分ごと）。18Rは賞金5倍の大レース。馬券は発走80分前から30秒前まで。単勝・複勝を合わせて1レース5枚、合計1兆まで。払いもどしは結果が出て少ししてから自動で入るよ。</p></div>';
   {const sp=b.querySelector('.rc-strip'),cs=sp&&sp.querySelector('.live,.sale,.soon');if(cs)sp.scrollLeft=Math.max(0,cs.offsetLeft-sp.clientWidth/2+24)}bzRaceWho();bzSoftRpc('biz_horse_sweep');const showV=v=>{BZ.rView=v;if(v==='stable')bzStable();b.querySelectorAll('[data-rv]').forEach(c=>c.style.display=c.dataset.rv===v?'':'none');b.querySelectorAll('.bz-rv button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))};showV(BZ.rView);
   b.querySelectorAll('.bz-rv button,[data-go]').forEach(x=>x.onclick=()=>{hap(5);showV(x.dataset.v||x.dataset.go);scrollTop0(b)});
   b.querySelectorAll('.rc-lg button').forEach(x=>x.onclick=()=>{if(BZ.lg===x.dataset.lg)return;hap(6);sfx.tap();BZ.lg=x.dataset.lg;BZ.horse=0;cancelAnimationFrame(BZ.raf);BZ.raf=0;bzRace()});
@@ -3648,10 +3671,18 @@ async function bzRace(keep){const b=$('bzBody');const y=keep?b.scrollTop:0;BZ.lg
   b.querySelectorAll('.bz-kind button').forEach(x=>x.onclick=()=>{hap(5);BZ.rKind=x.dataset.k;b.querySelectorAll('.bz-kind button').forEach(y=>y.classList.toggle('on',y===x));bzBetLbl()});
   b.querySelectorAll('.bz-chips button').forEach(x=>x.onclick=()=>{hap(5);BZ.amt=+x.dataset.a;b.querySelectorAll('.bz-chips button').forEach(y=>y.classList.toggle('on',y===x));bzBetLbl()});
   const rp=$('bzReplay');if(rp)rp.onclick=()=>{if(!BZ.rRes){toast('結果が出てからリプレイできるよ');return}hap(6);BZ.rAnimStart=bzSec()+1.5;const rr=$('bzRres');if(rr){rr.innerHTML='';delete rr.dataset.done}BZ.rCheer=BZ.rRes.race;bzFanfare(WI&&WI.big);bzRaceAnim()};
-  const bt=$('bzBet');if(bt)bt.onclick=()=>{if(!BZ.horse){toast('馬をえらんでね');return}const r0=BZ.rNext,h=BZ.horse,k=BZ.rKind,a=BZ.amt,i=BZ.rInfo,od=+(k==='place'?i.podds:i.odds)[h-1],ri=rcInfo(r0);
-    dialog('この馬券を買う？',ri.name+'（'+ri.time+'発走）\n'+(k==='place'?'複勝':'単勝')+' '+h+'番 '+i.names[h-1]+'\n'+yen(a)+' ・ 当たれば '+yen(Math.floor(a*od)),[{label:'🎫 '+yen(a)+' で買う',fn:async()=>{const r=await bzRpc('biz_bet',{p_race:r0,p_horse:h,p_amount:a,p_kind:k});if(!r)return;if(!r.ok){toast(r.msg);return}mis('race');toast('🎫 '+ri.short+' '+(k==='place'?'複勝 ':'単勝 ')+h+'番 '+yen(a)+' 買った！');hap(20);await bizLoad();bzRace(true)}}])};
+  const bt=$('bzBet');if(bt)bt.onclick=()=>{if(BZ.buyingRace||bt.disabled)return;if(!BZ.horse){toast('馬をえらんでね');return}const r0=BZ.rNext,h=BZ.horse,k=BZ.rKind,a=BZ.amt,i=BZ.rInfo,od=+(k==='place'?i.podds:i.odds)[h-1],ri=rcInfo(r0);
+    dialog('この馬券を買う？',ri.name+'（'+ri.time+'発走）\n'+(k==='place'?'複勝':'単勝')+' '+h+'番 '+i.names[h-1]+'\n'+bzRaceMoney(a)+(a>=1e4?'（'+yen(a)+'）':'')+'\n当たれば '+bzRaceMoney(bzRacePay(a,od)),[{label:bzRaceMoney(a)+' で買う',fn:async()=>{if(BZ.buyingRace)return;BZ.buyingRace=true;bzBetLbl();try{const r=await bzRpc('biz_bet',{p_race:r0,p_horse:h,p_amount:a,p_kind:k});if(!r)return;if(!r.ok){toast(r.msg);if(BZ.tab==='race')await bzRace(true);return}mis('race');toast('🎫 '+ri.short+' '+(k==='place'?'複勝 ':'単勝 ')+h+'番 '+bzRaceMoney(a)+' 買った！');hap(20);await bizLoad();if(BZ.tab==='race')await bzRace(true)}finally{BZ.buyingRace=false;bzBetLbl()}}}])};
   bzBetLbl();bzRaceTick();if(watch&&cinfo)bzRaceAnim();if(keep)b.scrollTop=y}
-function bzBetLbl(){const e=$('bzBet'),i=BZ.rInfo;if(e)e.textContent=BZ.horse?(BZ.rKind==='place'?'複勝 ':'単勝 ')+BZ.horse+'番に '+yen(BZ.amt)+' 賭ける':'馬をえらんでね';const w=$('bzWin');if(w){const od=i&&BZ.horse?+(BZ.rKind==='place'&&i.podds?i.podds:i.odds)[BZ.horse-1]:0;w.textContent=od?'当たれば '+yen(Math.floor(BZ.amt*od))+' もどってくる（×'+od.toFixed(1)+'）':'オッズが低いほど当たりやすい・高いほど大きい'}}
+function bzBetLbl(){
+  const e=$('bzBet'),i=BZ.rInfo,grid=document.querySelector('.bz-stakes'),w=$('bzWin');
+  if(!e||!grid||!w)return;
+  const stop=BZ.buyingRace?'購入中…':!+grid.dataset.slots?'5枚購入済み':+grid.dataset.left<100?'合計1兆まで購入済み':BZ.amt>+grid.dataset.left?'残り金額を超えています':'';
+  e.disabled=!!stop;
+  e.textContent=stop||(BZ.horse?(BZ.rKind==='place'?'複勝 ':'単勝 ')+BZ.horse+'番に '+bzRaceMoney(BZ.amt)+' 賭ける':'馬をえらんでね');
+  const od=i&&BZ.horse?+(BZ.rKind==='place'&&i.podds?i.podds:i.odds)[BZ.horse-1]:0;
+  w.textContent=stop?'':od?'当たれば '+bzRaceMoney(bzRacePay(BZ.amt,od))+'（×'+od.toFixed(1)+'）':'オッズが低いほど当たりやすい・高いほど大きい'
+}
 function bzRaceTick(){if(BZ.tab!=='race')return;const s=bzSec(),lg=BZ.lg||'local',next=BZ.rNext,watch=BZ.rWatch;
   // つぎのレースが始まった → 画面を切りかえ
   if(next&&s>=next*60&&rcWatch(lg)===next&&!BZ.rSwitching){BZ.rSwitching=true;bizLoad().then(()=>{BZ.rSwitching=false;if(BZ.tab==='race')bzRace(true)});return}
@@ -10379,6 +10410,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'競馬の購入上限を変更',items:[['','ビジネスの星・競馬','単勝と複勝を合わせて1レース合計1兆まで。1枚で1兆も選べます。枚数はこれまでどおり最大5枚です。']]},
  {date:'四季のあそび「シキあつめ！」が登場',items:[
   ['','新しいゲーム「シキあつめ！」','「あそぶ」の「四季のあそび」から。春・夏・秋・冬で、集めるものもルールもちがう4つのゲームです。春は「春一番」で横に流され、夏はかみなりをよけ、秋は同じものを続けて取ると点が2倍・3倍、冬はかごが氷の上ですべります（要望箱の声から）'],
   ['','「きょうのこと」が押す前に変わらないように','ホームの上の札に指をのせているあいだは、次の札に切りかわらないようにしました'],
@@ -11035,7 +11067,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'276',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'277',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
