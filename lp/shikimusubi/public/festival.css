@@ -15,30 +15,25 @@ main{--safe:max(10px,env(safe-area-inset-top));--bottom:max(5px,env(safe-area-in
 #scene div:nth-child(n+3){background-image:url(frost.webp)}
 #scene div:nth-child(even){background-position:99.8% 50%}
 #scene div.active{opacity:1}
-#scene:after{content:'';background:linear-gradient(#03122bc7 0%,#06173345 12%,transparent 24% 82%,#04112926)}
-[data-mode=menu] #scene:after{background:linear-gradient(#03132bc2,#05143169 16%,transparent 30% 48%,#07173362 59%,#061429c9 70%,#051129e8 93%,#040f26fc)}
 #menu,#play{pointer-events:none}
 #menu button,#menu a,#pause{pointer-events:auto}
 canvas{touch-action:none;display:block}
-header,#hud{position:absolute;top:var(--safe);left:4%;width:92%;display:flex;align-items:center;justify-content:space-between}
+header,#hud{position:absolute;top:max(21px,var(--safe));left:6%;width:88%;display:flex;align-items:center;justify-content:space-between}
 h1,h2,.eyebrow,#seasons,#best,.mainButton,#gesture{font-family:var(--serif);font-weight:700}
 h1,h2,#menu p,#seasons button,#record,#hud,#guide{text-shadow:0 2px 4px #030c21a8,0 1px 14px #0c163490}
 h1{font-size:clamp(21px,6.3cqw,34px);letter-spacing:.14em}
 h1 small{font-size:.55em;display:inline-block;vertical-align:middle;padding:0 .12em;border:1px solid #ffcfac;background:#b33729;color:#fff4dc;letter-spacing:0;rotate:6deg;border-radius:3px;text-shadow:none}
 .round{height:44px;width:44px;display:grid;place-content:center;border:1px solid #fff4c563;border-radius:100%;background:#08152b65;color:#fff9e9}
 svg{display:block}
-.round svg,.turn svg,.puzzle svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-#seasons{position:absolute;top:max(calc(var(--safe) + 52px),10.4cqh);left:9%;width:82%;display:flex;justify-content:space-between;align-items:center}
+.round svg,.puzzle svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#seasons{position:absolute;top:max(calc(var(--safe) + 48px),9.4cqh,66px);left:9%;width:82%;display:flex;justify-content:space-between;align-items:center}
 #seasons button{position:relative;width:23%;display:flex;justify-content:center;align-items:center;gap:5%;font-size:clamp(17px,5.15cqw,25px);color:#fffcf3;text-shadow:0 1px 4px #041127,0 0 12px #041127}
 #seasons button svg{width:40%;max-width:36px;filter:drop-shadow(0 2px 4px #061c42a6)}
 #seasons button:not([aria-pressed=true]){opacity:.85}
 #seasons button[aria-pressed=true]{color:var(--gold)}
 #seasons button[aria-pressed=true]:before{position:absolute;content:'';width:100%;bottom:-3px;height:1.5px;background:linear-gradient(to right,transparent,#ffe29e,transparent)}
 #seasons button[aria-pressed=true]:after{position:absolute;content:'';bottom:-5px;left:48%;rotate:45deg;width:6px;height:6px;background:var(--gold);box-shadow:0 0 10px #ffbc79}
-.turn{position:absolute;top:37%;height:12%;width:13%;display:grid;place-content:center;color:#fffae5}
-.turn svg{width:clamp(16px,5.6cqw,28px);filter:drop-shadow(0 1px 2px #031132) drop-shadow(0 0 8px #111d42)}
-#prev{left:0}#next{right:0}
-#invitation{position:absolute;inset:auto 0 var(--bottom);height:39%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+#invitation{position:absolute;inset:auto 0 max(16px,var(--bottom));height:34%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
 .eyebrow{display:flex;gap:14px;align-items:center;justify-content:center;color:var(--gold);font-size:clamp(12px,3.5cqw,17px);letter-spacing:.14em}
 .eyebrow:before,.eyebrow:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#f9db9f)}
 .eyebrow:after{rotate:180deg}
@@ -55,11 +50,11 @@ svg{display:block}
 #hud strong{font-size:clamp(24px,7.4cqw,36px)}
 #hud small{font-size:11px;letter-spacing:.24em;color:var(--gold)}
 #status{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-#guide{position:absolute;top:9.7%;width:100%;padding:3cqh 1.5% 4cqh;background:linear-gradient(transparent,#071335b8 30% 65%,transparent);color:white}
+#guide{position:absolute;top:9.7%;width:100%;padding:3cqh 1.5% 4cqh;background:linear-gradient(transparent,#071335db 22% 73%,transparent);color:white}
 #task{font-size:clamp(18px,5.1cqw,26px);letter-spacing:.035em}
 #hint{font-size:clamp(12px,3.38cqw,17px);line-height:1.72;margin:6px 0 10px;white-space:pre-line}
 #gesture{font-size:clamp(13px,3.8cqw,18px);color:var(--gold);letter-spacing:.075em}
-#overlay{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#07192c66,#040e2bd9 28% 70%,#09162ce0);backdrop-filter:blur(5px);animation:show .32s ease-out}
+#overlay{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#07192c66,#040e2bd9 28% 70%,#09162ce0);backdrop-filter:blur(6px) saturate(.75);animation:show .32s ease-out}
 #badge{width:clamp(52px,11cqh,99px);margin-bottom:2cqh;filter:drop-shadow(0 3px 10px #040c23a8)}
 #heading{font-size:clamp(27px,8.9cqw,45px);letter-spacing:.07em;margin:1cqh 0}
 #heading em{font:600 clamp(46px,8cqh,90px) Georgia,serif;letter-spacing:0}
@@ -75,7 +70,7 @@ body.playing footer{display:none}
 @keyframes show{from{opacity:0;transform:translateY(5px)}}
 @media (max-height:485px){main{min-height:320px;width:min(100vw,72dvh)}#seasons{top:14%}#invitation{height:43%}#name{font-size:21px}#description{font-size:11px}#menu .mainButton,.puzzle{min-height:34px;height:36px}.round{width:35px;height:35px;min-height:35px}#guide{top:13%}#badge{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
-main[data-mode=menu],main[data-mode=menu] canvas{touch-action:pan-y}
+main[data-mode=menu],main[data-mode=menu] #action{touch-action:pan-y}
 #seasons button.earned svg{filter:drop-shadow(0 0 4px #ffcd6699) drop-shadow(0 1px 5px #a35512)}
 #seasons button.earned{opacity:1;color:var(--gold)}
 #seals{display:flex;justify-content:center;gap:12px;margin:2.6cqh 0 1cqh}
@@ -85,10 +80,87 @@ main[data-mode=menu],main[data-mode=menu] canvas{touch-action:pan-y}
 #earned{font:600 clamp(13px,3.5cqw,18px) var(--serif);color:#ffedbd;letter-spacing:.07em}
 @keyframes ink{from{scale:1.6;opacity:0;rotate:-15deg}to{scale:1;opacity:1;rotate:0deg}}
 #play:before{content:"";position:absolute;inset:0 0 auto;height:calc(78px + var(--safe));background:linear-gradient(#06142670,transparent)}
-#hud{top:max(14px,var(--safe))}
+#hud{top:max(18px,var(--safe))}
 #status{font-weight:750}
 @media (max-height:485px){#seals,#detail{display:none}#overlay{padding:6px}#heading{margin:0}#continue{margin-top:1.5cqh}#best{margin-bottom:2cqh}#gesture{font-size:12px}}
 #pause{background:#07152ec9;box-shadow:0 1px 4px #0211294d}
 #record{font-size:clamp(12px,3.35cqw,16px);letter-spacing:.075em}
 #record:before,#record:after{width:8cqw}
 @media(max-aspect-ratio: 13/20){body:before{display:none}}
+
+/* 裂地の丸窓と、細い金の見切り */
+main{--diam:min(83cqw,39cqh);--axis:41cqh;--shade:#4c2848;--veil:#13244048;--rim:8px;background:radial-gradient(ellipse at 50% 40%,var(--shade),#102039 53%,#061329 87%);transition:background-color .4s}
+main[data-season=summer]{--shade:#06525b;--veil:#07152d24}
+main[data-season=autumn]{--shade:#6e302b;--veil:#21182f47}
+main[data-season=winter]{--shade:#284e7a;--veil:#10244550}
+main:before{content:"";position:absolute;inset:0;background:url(brocade.svg);opacity:.103;mask-image:linear-gradient(110deg,#000,#0005 45%,#000)}
+#scene{isolation:isolate;background:#07152d}
+#scene:after{content:"";background:linear-gradient(#040f27df,#05193940 16%,#11284905 40%,#06153215 74%,#0612287a),radial-gradient(ellipse at 50% 45%,transparent 32%,#03112b6b),var(--veil)}
+[data-mode=menu] #scene{clip-path:circle(calc(var(--diam)*.5) at 50% var(--axis))}
+[data-mode=menu] #scene:after{background:radial-gradient(circle calc(var(--diam)*.5) at 50% var(--axis),#03142700 42%,#06132d3b 80%,#07102291),var(--veil)}
+#ring{display:none;position:absolute;width:var(--diam);height:var(--diam);top:var(--axis);left:50%;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;box-shadow:0 12px 42px #0209129e,inset 0 0 16px #020d26}
+[data-mode=menu] #ring{display:block}
+.sunrim{width:100%;height:100%;overflow:visible}
+.cloud{position:absolute;width:min(34cqw,15cqh);filter:drop-shadow(0 2px 3px #040c209c)}
+.near{bottom:8%;left:calc(50% - 50cqw)}
+.far{top:9%;right:calc(50% - 50cqw);transform:scale(-1,-1)}
+#mount{position:absolute;inset:var(--rim);pointer-events:none;z-index:6}
+.angle{position:absolute;width:min(11.5cqw,5cqh);overflow:visible}
+.nw,.ne{top:0}.sw,.se{bottom:0}.ne,.se{right:0}.nw,.sw{left:0}
+.ne{transform:scaleX(-1)}.sw{transform:scaleY(-1)}.se{transform:scale(-1,-1)}
+.rim{position:absolute;inset:1.5px;border:1px solid #d5ae6e96}
+.rim:before{content:"";position:absolute;inset:3px;border:1px solid #a98d5b54}
+:is([data-mode=run],[data-mode=ready]){--rim:3px}
+:is([data-mode=run],[data-mode=ready]) #mount{opacity:.83}
+:is([data-mode=run],[data-mode=ready]) .angle{width:6.5cqw}
+:is([data-mode=run],[data-mode=ready]) .rim{box-shadow:0 0 0 6px #07142bdd}
+:is([data-mode=run],[data-mode=ready]) .rim:before{display:none}
+#play:before{background:linear-gradient(#061328ed 20%,#061328b8 58%,transparent)}
+#guide:after{content:"";display:block;margin:1.5cqh auto 0;width:46%;height:1px;background:linear-gradient(90deg,transparent,#fad78a,transparent)}
+header{padding:0 2%}
+.round{border-color:#e8c78991;background:#07142bd6;box-shadow:inset 0 0 0 3px #0c1e34,inset 0 0 0 4px #d2b3752b}
+#seasons{left:10%;width:80%}
+#seasons button:not([aria-pressed=true]):not(.earned){opacity:.68}
+#seasons button svg{width:34%}
+#seasons button[aria-pressed=true]:after{box-shadow:0 0 7px #ffbc7999}
+.mainButton{border-radius:6px 22px;background:linear-gradient(125deg,#d8a354,#ffe6af 27%,#fff1cc 52%,#efc880 92%,#d5a157);border-color:#feebbd;box-shadow:0 4px 14px #02091b8a,inset 0 0 0 3px #ffe6af,inset 0 0 0 4px #83502493}
+.mainButton:before{background:repeating-radial-gradient(circle at 10% 100%,transparent 0 4px,#a859244f 4px 5px)}
+#continue{margin:3cqh 0 .6cqh}
+#flow{font:600 clamp(13px,3.65cqw,18px) var(--serif);color:#ffebbe;margin-top:2.8cqh;letter-spacing:.06em}
+#flow i{display:block;position:relative;width:58cqw;height:2px;margin:1.2cqh auto 0;background:#eed39836}
+#flow i:after{content:'';display:block;position:absolute;inset:0;background:linear-gradient(90deg,#967147,#ffe0a5);transform-origin:left;transform:scaleX(var(--progress,0))}
+#journey{z-index:4;background:#08172c;touch-action:none}
+#skip{position:absolute;bottom:max(calc(var(--bottom) + 9px),3%);left:50%;transform:translateX(-50%);width:42%;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff4d8;font-size:14px;text-shadow:0 1px 4px #000;letter-spacing:.08em}
+.reader{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@container (max-height:700px){
+ header{top:max(12px,var(--safe))}
+ #menu .round{transform:scale(.86)}
+ #seasons{top:max(53px,calc(var(--safe) + 41px))}
+ #invitation{height:35%}
+ #invitation .puzzle{height:36px}
+ #guide{top:11%;padding:2cqh 0}
+ #hint{line-height:1.5;margin:4px}
+ #flow{margin-top:1.6cqh}
+ #badge{width:8cqh;margin-bottom:1cqh}
+ #heading{margin:0}
+ #seals{margin:1.5cqh 0 1cqh}
+ #continue{margin-top:2cqh}
+}
+@container (max-height:530px){
+ #menu .round{transform:scale(.75)}
+ #seasons{top:43px}
+ #seasons button{min-height:36px}
+ #description{display:none}
+ #invitation{height:34%;bottom:11px}
+ #record{font-size:11px}
+ #name{font-size:19px}
+ #invitation .mainButton,#continue{height:33px;min-height:33px;font-size:16px}
+ #invitation .puzzle{height:30px;font-size:11px}
+ #hud{top:8px}
+ #guide{top:15%}
+ #hint{font-size:11px}
+}
+#journey.leaving{pointer-events:auto}
+#journey.leaving #skip{display:none}
+[data-mode=passage] #action{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#flow i{display:none}}

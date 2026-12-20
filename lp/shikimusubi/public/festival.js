@@ -60,6 +60,9 @@ function setMode(to){
  mode=stage.dataset.mode=to;
  document.body.classList.toggle('playing',mode!=='menu');
  $('menu').hidden=mode!=='menu';
+ $('flow').hidden=true;
+ $('other').hidden=mode!=='pause';
+ $('journey').hidden=mode!=='passage';
  $('play').hidden=!['ready','run'].includes(to);
  $('guide').hidden=to!=='ready';
  $('seals').hidden=$('earned').hidden=to!=='result';
@@ -71,10 +74,15 @@ let scenery;
 function render(){
  ctx.clearRect(0,0,390,logicalH);
  scenery?.draw(ctx,mode==='menu');
- ctx.save();game.draw(ctx);ctx.restore();
+ ctx.save();
+ if(mode==='menu'&&index===0){
+  const cy=logicalH*.425;
+  ctx.translate(195,cy);ctx.scale(.94,.94);ctx.translate(-195,-cy);
+ }
+ game.draw(ctx);ctx.restore();
 }
 function live(){
- return !document.hidden&&(mode==='run'||!reduce&&(mode==='menu'||mode==='ready'));
+ return !document.hidden&&(mode==='passage'||(mode==='result'&&route)||mode==='run'||!reduce&&(mode==='menu'||mode==='ready'));
 }
 function schedule(){
  if(live()&&!frame)frame=requestAnimationFrame(tick);
@@ -87,8 +95,11 @@ function tick(now){
  if(!live())return;
  let dt=previous?Math.min(.099,Math.max(0,(now-previous)/1000)):0;
  previous=now;
+ if(mode==='passage'||mode==='result'){
+  travel(dt);schedule();return;
+ }
  // A separate pose clock keeps the ready screen alive without starting the game.
- while(dt>0&&live()){
+ while(dt>0&&mode!=='result'&&live()){
   const step=Math.min(.033,dt);
   scenery?.advance(step);
   if(mode==='ready')game.idle?.(step);else game.update(step);
@@ -97,7 +108,7 @@ function tick(now){
  render();schedule();
 }
 function refresh(){
- stop();render();schedule();
+ stop();if(mode==='passage')paintTime();else render();schedule();
 }
 function launch(){
  setMode('run');previous=performance.now();schedule();
@@ -118,7 +129,8 @@ function spawn(preview){
  });
  refresh();
 }
-function select(n,announce=true){
+function select(n,announce=true,enter=false){
+ route=null;
  const direction=Math.sign(n-index);
  cancelInput();index=(n+4)%4;setMode('menu');
  const key=keys[index];stage.dataset.season=key;
@@ -140,15 +152,16 @@ function select(n,announce=true){
    $('name').animate([{opacity:0},{opacity:1}],{duration:410});
   }
  }
- spawn(true);
+ if(enter)ready();else spawn(true);
 }
 [...jp].forEach((s,i)=>{
  const button=document.createElement('button');
  button.innerHTML=icons[i]+s;button.setAttribute('aria-label',s+'　'+entries[i][0]);
  button.onclick=()=>select(i);$('seasons').append(button);
 });
-$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+
 function ready(){
+ route=null;
  unlock();cancelInput();canvas.getAnimations?.().forEach(a=>a.cancel());setMode('ready');points(0);
  const [,desc,task,hint,gesture]=entries[index];
  $('task').textContent=task;$('hint').textContent=hint;$('gesture').textContent=gesture;
@@ -168,26 +181,101 @@ function resume(){
  unlock();setMode(pausedFrom);refresh();
 }
 $('pause').onclick=pause;
+// Advance on visible frames only. No timers survive a replay, a menu exit or a page hide.
+let route=null;
+const passage=$('passage'),film=passage.getContext('2d',{alpha:false});
+function paintTime(){
+ const dpr=Math.min(window.devicePixelRatio||1,2,550/rect.width);
+ const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
+ if(passage.width!==w||passage.height!==h){passage.width=w;passage.height=h}
+ const p=reduce?1:Math.min(1,route.elapsed/3.5);
+ film.setTransform(w/390,0,0,h/logicalH,0,0);
+ film.save();route.draw(film,390,logicalH,p);film.restore();
+}
+function arrive(){
+ if(mode!=='passage')return;
+ const {to,manual,draw:routeArt}=route;
+ if(!manual)saved.tour=(saved.tour||0)|(1<<index);
+ const layer=$('journey');
+ layer.getAnimations().forEach(a=>a.cancel());
+ select(to,false,!manual);save();
+ if(manual)jingle();
+ if(!reduce&&routeArt){
+  // Dissolve the last frame over the new scene without forwarding the skip tap.
+  layer.hidden=false;layer.classList.add('leaving');
+  const fade=layer.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});
+  fade.onfinish=()=>{if(mode!=='passage'){layer.hidden=true;layer.classList.remove('leaving')}fade.cancel()};
+ }
+}
+function enterPassage(){
+ stop();cancelInput();
+ route.elapsed=0;route.note=0;
+ const layer=$('journey');
+ layer.getAnimations().forEach(a=>a.cancel());
+ layer.classList.remove('leaving');
+ setMode('passage');
+ $('arrival').textContent=jp[route.to]+'　'+entries[route.to][0];
+ if(!window.Festival.almanac){arrive();return}
+ route.draw=window.Festival.almanac(index,route.to);
+ if(!reduce)layer.animate([{opacity:0},{opacity:1}],{duration:300});
+ paintTime();schedule();
+}
+function swipe(n){
+ if(reduce){select(n);return}
+ route={to:(n+4)%4,manual:true};
+ enterPassage();
+}
+function travel(dt){
+ if(!route)return;
+ route.elapsed+=dt;
+ if(mode==='result'){
+  const q=Math.min(1,route.elapsed/3.6);
+  if(!reduce)$('flow').style.setProperty('--progress',q);
+  if(q<1)return;
+  enterPassage();return;
+ }
+ const p=route.elapsed/(reduce?1.3:3.5);
+ if(p>=1){arrive();return}
+ const bells=[0,.21,.42,.54,.72];
+ if(p>=bells[route.note]){
+  const i=route.note++;
+  const note=i===0?entries[index][5][0]-12:entries[route.to][5][i-1];
+  tone(note,1.08,.042);tone(note+12,.36,.01);
+ }
+ if(!reduce)paintTime();
+}
+$('skip').onclick=arrive;
 function finish(n,summary){
  if(mode!=='run')return;
  cancelInput();points(n);setMode('result');
  const key=keys[index],newBest=n>(saved[key]||0);
  const firstStamp=!hasSeal(index)&&n>=goals[index];
- saved[key]=Math.max(n,saved[key]||0);save();stampSummary();
+ saved[key]=Math.max(n,saved[key]||0);stampSummary();
  $('badge').innerHTML=icons[index];$('outcome').textContent=firstStamp?jp[index]+'の印を獲得！':newBest?'新記録':entries[index][0];
  $('heading').innerHTML='<em>'+fmt(n)+'</em> 点';
  $('detail').textContent=summary;
  $('best').textContent='自己ベスト　'+fmt(saved[key])+' 点';
  $('continue').textContent='もう一度';
- $('other').textContent='次は'+jp[(index+1)%4]+'「'+entries[(index+1)%4][0]+'」へ';
+ const next=(index+1)%4;
+ const visited=(saved.tour||0)&15;
+
+ // A replay keeps the first tour active until the player actually arrives.
+ if(!(visited&(1<<index))&&!(visited&(1<<next))){
+  route={to:next,elapsed:0};
+  $('flow').hidden=false;
+  $('destination').textContent='まもなく'+jp[next]+'の遊びへ';
+  $('flow').style.setProperty('--progress',0);
+  schedule();
+ }else saved.tour=visited|(1<<index);
+ save();
  if(newBest)jingle(true);else tone(64,.52);
 }
 $('continue').onclick=()=>mode==='pause'?resume():ready();
-$('other').onclick=()=>mode==='pause'?ready():select(index+1);
+$('other').onclick=()=>{if(mode==='pause')ready()};
 $('return').onclick=()=>select(index);
 const position=e=>[(e.clientX-rect.left)*390/rect.width,(e.clientY-rect.top)*logicalH/rect.height];
 canvas.onpointerdown=e=>{
- if(pointer!==null||e.button!==0)return;
+ if(pointer!==null||e.button!==0||!$('journey').hidden)return;
  if(mode!=='menu'&&mode!=='ready'&&mode!=='run')return;
  rect=canvas.getBoundingClientRect();pointer=e.pointerId;
  canvas.setPointerCapture(pointer);unlock();
@@ -203,13 +291,15 @@ canvas.onpointerup=e=>{
  pointer=null;
  if(mode==='menu'&&touchStart){
   const [x,y]=position(e),dx=x-touchStart[0];
-  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(y-touchStart[1]))select(index-Math.sign(dx));
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(y-touchStart[1]))swipe(index-Math.sign(dx));
   touchStart=null;
  }else if(mode==='run')game.up(...position(e));
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(pointer===e.pointerId)cancelInput()};
 canvas.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('keydown',e=>{
+ if(mode!=='passage'&&!$('journey').hidden)return;
+ if(e.key==='Escape'&&mode==='passage'){arrive();return}
  if(e.key==='Escape'){mode==='pause'?resume():mode==='result'?select(index):pause();return}
  if(mode==='menu'&&['ArrowLeft','ArrowRight'].includes(e.key))select(index+(e.key==='ArrowLeft'?-1:1));
  if(index===0&&(mode==='ready'||mode==='run')&&e.code==='Space'&&!e.repeat){
@@ -230,7 +320,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(mode==='run')pause();cancelInput();stop()}
  else refresh();
 });
-window.addEventListener('pagehide',()=>{if(mode==='run')pause();cancelInput()});
+window.addEventListener('pagehide',()=>{if(mode==='run')pause();cancelInput();stop()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
 soundLabel();select(index,false);
 })();
