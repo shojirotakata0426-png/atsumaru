@@ -56,8 +56,8 @@ $('sound').onclick=()=>{
  if(mix)mix.gain.value=saved.sound ? .78 : 0;
  if(saved.sound)jingle(true);
 };
-// Enable the windsock independently of the system setting for ambient effects.
-const windOn=()=>!reduce||saved.koiWind===true;
+// 鯉は初期状態で動かす。旧版のオン設定とは別に、明示的な停止だけを記録する。
+const windOn=()=>!reduce||saved.stillKoi!==true;
 function windControls(){
  const offer=reduce&&index===0;
  $('description').hidden=offer;
@@ -66,12 +66,12 @@ function windControls(){
   button.hidden=!offer||(id==='wind'?mode!=='ready':mode!=='menu');
   if(button.hidden)continue;
   button.setAttribute('aria-pressed',String(windOn()));
-  button.innerHTML='<svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 7h12a3 3 0 1 0-3-3M1 11h21a3 3 0 1 0-3-3M4 15h12a3 3 0 1 1-3 3"/></svg>'+(windOn()?'鯉の動き　オン':'鯉のぼりを動かす');
+  button.innerHTML='<svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2 7h12a3 3 0 1 0-3-3M1 11h21a3 3 0 1 0-3-3M4 15h12a3 3 0 1 1-3 3"/></svg>'+(windOn()?'鯉の動きを抑える':'鯉のぼりを動かす');
  }
 }
 $('windMenu').onclick=$('wind').onclick=()=>{
  if(index!==0||!reduce||!['menu','ready'].includes(mode))return;
- saved.koiWind=!windOn();save();windControls();spawn(mode==='menu');
+ saved.stillKoi=windOn();save();windControls();spawn(mode==='menu');
 };
 function setMode(to){
  mode=stage.dataset.mode=to;windControls();
