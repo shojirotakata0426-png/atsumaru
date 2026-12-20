@@ -15,7 +15,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v278',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v279',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2347,6 +2347,12 @@ body.lowfx .wn-art,body.lowfx .sf-jar,body.lowfx .wn-tt span{animation:none}
 .hs-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:9px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font-weight:800;font-size:12.5px}.hs-more i{font-style:normal;opacity:.6;transition:transform .2s}.hs-more:active{transform:scale(.97)}.hs-more:active i{transform:translateX(3px)}
 .hrk-tabs{display:flex;gap:6px;margin:4px 0 10px}.hrk-tabs button{flex:1;padding:8px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:inherit;font-weight:800;font-size:12.5px;transition:background .2s,color .2s}.hrk-tabs button.on{background:#ffd34d;color:#2a1d00;border-color:#ffd34d}
 .hrk-list{max-height:58vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.hr-ttl{display:inline-block;position:relative;overflow:hidden;font-style:normal;font-size:10.5px;font-weight:900;padding:1px 7px;margin-left:5px;border-radius:6px;vertical-align:1px;letter-spacing:.04em;line-height:1.5}
+.hr-ttl.g1{color:#3a2600;background:linear-gradient(135deg,#ffe08a,#e8b33c)}.hr-ttl.g2{color:#22263a;background:linear-gradient(135deg,#eef1f8,#b9c1d4)}.hr-ttl.g3{color:#ffdca0;background:rgba(232,179,60,.16);box-shadow:inset 0 0 0 1px rgba(232,179,60,.45)}
+.hr-ttl.hr-new{animation:hrTtlIn .5s cubic-bezier(.2,1.2,.4,1) both}.hr-ttl.hr-new::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:hrSheen .9s .45s ease-out both}
+@keyframes hrTtlIn{from{opacity:0;transform:translateY(5px) scale(.9)}to{opacity:1;transform:none}}@keyframes hrSheen{to{transform:translateX(120%)}}
+.hr-rk{display:block;font-size:11px;font-weight:700;color:#e8c56a;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.hr-ttl.hr-new,.hr-ttl.hr-new::after{animation:none}.hr-ttl.hr-new::after{display:none}}
 .hrk-r{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.06);animation:hrkIn .42s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d)}
 .hrk-r em{font-style:normal;width:24px;text-align:center;font-weight:900;font-size:14px;opacity:.75}
 .hrk-r.t1 em{color:#ffd34d;opacity:1;font-size:17px}.hrk-r.t2 em{color:#d6dde8;opacity:1;font-size:16px}.hrk-r.t3 em{color:#e0a070;opacity:1;font-size:15px}
@@ -3399,7 +3405,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=278-atlas';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}const sc=document.createElement('script');sc.src='earth.js?v=279-atlas';sc.onload=()=>warpTo('earth');sc.onerror=()=>toast('読みこめなかった。電波のいいところでもう一度');document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -5464,7 +5470,7 @@ function hrOpenVenue(race=0){
 async function bzStable(keep){await rcLoadDay();const el=$('bzStable');if(!el)return;const bb=$('bzBody'),sc=bb?bb.scrollTop:0;if(!keep||!el.children.length)el.innerHTML='<p class="bz-note">読みこみ中…</p>';else el.style.minHeight=el.offsetHeight+'px';const d=await bzRpc('biz_horse_me');if(el!==$('bzStable')||$('hrRideFrame'))return;if(!d){el.innerHTML='<p class="bz-p">馬主情報を読み込めませんでした。もう一度開いてください。</p>';return}
   const H=d.horses||[],JK=d.jockeys||[];BZ.jockeys=JK;const jkOf=id=>JK.find(j=>j.id===id);const bar=(v,c)=>'<i class="hs-bar"><s style="width:'+Math.min(100,v)+'%;background:'+c+'"></s></i>';
   const card=h=>{const deb=h.trains>=3,lg=h.league||'local',nx=rcNext(lg),nxi=rcInfo(nx),jk=jkOf(h.jockey),st=h.status==='hungry'?'<span class="hs-st bad">🍂 飼い葉代が未払い</span>':!deb?'<span class="hs-st">🐣 デビューまであとトレーニング '+(3-h.trains)+'回</span>':h.fat>=80?'<span class="hs-st warn">😮‍💨 疲れて休養中（1時間で10回復）</span>':h.race_n>=6?'<span class="hs-st">きょうは6回出走しました</span>':rcNew()?rcStatus(h):'<span class="hs-st ok">🏁 自動で出走（つぎの'+RC_LG[lg].n+'は '+nxi.no+'R '+nxi.time+'・2レースに1回まで）</span>';
-    return '<div class="hs-card '+lg+'"><div class="hs-top"><canvas width="220" height="150" data-hl=\''+esc(JSON.stringify({coat:h.coat,mane:h.mane,blaze:h.blaze,sock:h.sock,cloth:h.cloth}))+'\' data-n=""></canvas><div class="hs-info"><b><em class="hs-lg '+lg+'">'+RC_LG[lg].n+'</em>'+esc(h.name)+(h.gen>1?'<em class="hs-gen">'+h.gen+'代目</em>':'')+'</b><small>'+(h.parent?'父母 '+esc(h.parent)+' ・ ':'')+esc(h.style)+' ・ '+h.races+'戦'+h.wins+'勝 ・ 賞金 '+coMan(h.earnings)+'</small>'+st+
+    return '<div class="hs-card '+lg+'" data-hn="'+esc(h.name)+'"><div class="hs-top"><canvas width="220" height="150" data-hl=\''+esc(JSON.stringify({coat:h.coat,mane:h.mane,blaze:h.blaze,sock:h.sock,cloth:h.cloth}))+'\' data-n=""></canvas><div class="hs-info"><b><em class="hs-lg '+lg+'">'+RC_LG[lg].n+'</em>'+esc(h.name)+(h.gen>1?'<em class="hs-gen">'+h.gen+'代目</em>':'')+'</b><small>'+(h.parent?'父母 '+esc(h.parent)+' ・ ':'')+esc(h.style)+' ・ '+h.races+'戦'+h.wins+'勝 ・ 賞金 '+coMan(h.earnings)+'</small>'+st+
      '<div class="hs-rec">'+(h.recent||[]).map(x=>'<i class="p'+(x.place||0)+'">'+(x.place?x.place:'…')+'</i>').join('')+'</div></div></div>'+
      '<div class="hs-stats"><div><span>スピード</span>'+bar(h.spd,'#ff6a4a')+'<b>'+h.spd+'</b></div><div><span>スタミナ</span>'+bar(h.sta,'#3a9cf0')+'<b>'+h.sta+'</b></div><div><span>パワー</span>'+bar(h.pow,'#f0b020')+'<b>'+h.pow+'</b></div><div><span>疲れ</span>'+bar(h.fat,h.fat>=80?'#ff4a4a':'#9aa')+'<b>'+h.fat+'</b></div></div>'+(h.mud!=null?'<p class="bz-note">道悪（雨の馬場）：<b>'+MUD_MK[h.mud+2]+'</b> '+MUD_TXT[h.mud+2]+'</p>':'')+
      '<p class="bz-note">きょう：トレーニング '+h.train_n+'/4 ・ レース '+h.race_n+'回</p>'+
@@ -5475,7 +5481,7 @@ async function bzStable(keep){await rcLoadDay();const el=$('bzStable');if(!el)re
    (H.length<5?'<button class="cta" style="width:100%" id="hsBuy">🐴 馬を買う（地方500万円・中央2000万円）</button>':'')+
    '<div class="hs-rule"><b>しくみ</b><ul><li>飼い葉代：1頭 <b>15万円/日</b>（毎日自動で引かれる。足りないとレースに出られない）</li><li>トレーニング：1回10万円・1日4回まで。3回でデビュー</li><li>'+(rcNew()?'8頭立て。自動出走は約85分以上の間隔で1日6回まで。疲れが80以上なら休養':'レース：地方・中央それぞれ1日20レース（45分ごと）。自分の馬のリーグに自動で出走（2レースに1回・1日6回まで）')+'</li><li>'+(rcNew()?'地方の賞金は1着200万・2着85万・3着40万・4着20万・5着10万円。<b>中央はその5倍</b>。大レースはさらに5倍':'賞金（地方）：1着40万・2着17万・3着8万・4着4万・5着2万。<b>中央は1.5倍</b>、<b>18Rは5倍</b>')+'</li><li>騎手：★が多いほど馬が強くなる。契約金は1回だけ（★5は1000万）</li><li>疲れがたまると調子が下がる。休ませると回復（時間でも回復）</li><li>📅 出走レースを指名できる'+(rcNew()?'（時間帯を選んで予約）':'（18Rをねらおう）')+'</li><li>🧲 勝負蹄鉄：3戦のあいだ力+5%（300万）・🥕 ニンジン：疲れ-40（50万）</li><li>🍼 3勝以上で引退した馬から子馬が作れる（1000万・力を受けつぐ）</li></ul></div>'+
    ((d.retired||[]).length?'<div class="hs-top10"><b>🌾 引退した馬（牧場）</b>'+d.retired.map(p=>'<div class="hs-tr"><em>'+(p.gen>1?p.gen+'代':'🐴')+'</em><span>'+esc(p.name)+'</span><small>'+p.races+'戦'+p.wins+'勝</small>'+(p.wins>=3&&p.bred_n<3?'<button class="hs-brb" data-hbr="'+p.id+'">🍼 子ども '+p.bred_n+'/3</button>':'<b>'+coMan(p.earnings)+'</b>')+'</div>').join('')+'</div>':'')+
-   ((d.top||[]).length?'<div class="hs-top10"><b>🏆 賞金ランキング</b>'+d.top.map((t,i)=>'<div class="hs-tr"><em>'+(i+1)+'</em><span>'+esc(t.name)+'</span><small>'+esc(t.owner)+'</small><b>'+coMan(t.earnings)+'</b></div>').join('')+'<button class="hs-more" id="hsRank">30位まで見る<i>›</i></button></div>':'');
+   ((d.top||[]).length?'<div class="hs-top10"><b>🏆 賞金ランキング</b>'+d.top.map((t,i)=>'<div class="hs-tr"><em>'+(i+1)+'</em><span>'+esc(t.name)+hrTtl(i+1)+'</span><small>'+esc(t.owner)+'</small><b>'+coMan(t.earnings)+'</b></div>').join('')+'<button class="hs-more" id="hsRank">30位まで見る<i>›</i></button></div>':'');
   hrAnimAll();if(keep&&bb){bb.scrollTop=sc;requestAnimationFrame(()=>{bb.scrollTop=sc;el.style.minHeight=''})}const reload=()=>bzStable(true);
   el.querySelectorAll('[data-owner-ride]').forEach(b=>b.onclick=()=>{const h=H[Number(b.dataset.ownerRide)];if(h)hrOwnerRide(h,jkOf(h.jockey)?.skill)});
   el.querySelectorAll('[data-ht]').forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await bzRpc('biz_horse_train',{p_id:+b.dataset.h,p_kind:b.dataset.ht});if(r&&r.ok){if(r.gain){toast((r.gain>=6?'✨ 大成功！ ':'')+({spd:'スピード',sta:'スタミナ',pow:'パワー'}[r.kind])+' +'+r.gain);blip(880,.1,.05,'triangle');hap(10)}else toast(r.msg||'休ませた')}else toast((r&&r.msg)||'できなかった');reload()});
@@ -5489,13 +5495,19 @@ async function bzStable(keep){await rcLoadDay();const el=$('bzStable');if(!el)re
   el.querySelectorAll('[data-hj]').forEach(b=>b.onclick=()=>hrJockey(H.find(x=>x.id===+b.dataset.hj),JK,reload));
   el.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hm);dialog('中央へ移籍する？',h.name+' を中央に移籍させます（2000万円）。'+(rcNew()?'中央は地方の賞金の5倍で、相手の馬も強くなるよ':'中央は賞金1.5倍だけど、相手の馬も強くなるよ')+'。あとで地方へもどすこともできます（2000万円はもどりません）',[{label:'⬆️ 2000万円で移籍',fn:async()=>{const r=await bzRpc('biz_horse_move',{p_id:h.id});if(r&&r.ok){confetti&&confetti(60);toast('🎉 '+h.name+' が中央デビュー！');await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
   el.querySelectorAll('[data-hml]').forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===+b.dataset.hml);if(!h)return;dialog('地方へ移籍する？',h.name+' を地方にもどします（無料）。賞金は地方の額になり、相手の馬もゆるやかになります。決めていた出走レースは取り消されるので、もう一度えらんでね。中央へ行くには、また2000万円かかります',[{label:'⬇️ 地方へ移籍',fn:async()=>{const r=await bzRpc('biz_horse_move_local',{p_id:h.id});if(r&&r.ok){toast(h.name+' が地方にもどりました');hap(10);await bizLoad()}else toast((r&&r.msg)||'できなかった');reload()}}])});
-  const by=$('hsBuy');if(by)by.onclick=hrBuyForm;const rkb=$('hsRank');if(rkb)rkb.onclick=()=>hrRank('')}
+  const by=$('hsBuy');if(by)by.onclick=hrBuyForm;const rkb=$('hsRank');if(rkb)rkb.onclick=()=>hrRank('');if(H.length)hrTtlMine(el)}
+/* v279（要望箱）：賞金ランキング10位までの馬に称号（いまの順位で変わる・お金はなし） */
+function hrTtlOf(rk){return rk===1?['賞金王','g1']:rk<=3?['名馬','g2']:rk<=10?['ベスト10','g3']:null}
+function hrTtl(rk){const t=hrTtlOf(rk);return t?'<i class="hr-ttl '+t[1]+'">'+t[0]+'</i>':''}
+let HR_TTL_AT=0,HR_TTL_D=null;
+async function hrTtlMine(el){try{if(!HR_TTL_D||Date.now()-HR_TTL_AT>60000){const d=await bzRpc('biz_horse_rank',{p_league:null});if(!d||!d.list)return;HR_TTL_D=d;HR_TTL_AT=Date.now()}
+  HR_TTL_D.list.filter(t=>t.mine&&t.rk<=10).forEach(t=>{el.querySelectorAll('.hs-card').forEach(c=>{if(c.dataset.hn!==t.name||c.querySelector('.hr-ttl'))return;const b=c.querySelector('.hs-info>b');if(b)b.insertAdjacentHTML('beforeend',hrTtl(t.rk).replace('hr-ttl','hr-ttl hr-new')+'<span class="hr-rk">賞金ランキング '+t.rk+'位</span>')})})}catch(e){}}
 /* v261：馬主の賞金ランキング（30位まで・地方/中央・自分の馬に印） */
 async function hrRank(lg){bzModal('<h4>賞金ランキング</h4><div class="hrk-tabs">'+[['','すべて'],['local','地方'],['central','中央']].map(([k,n])=>'<button data-hrl="'+k+'" class="'+(k===lg?'on':'')+'">'+n+'</button>').join('')+'</div><div class="hrk-list" id="hrkL"><p class="bz-note">読みこみ中…</p></div><div class="bz-btns"><button class="ghost" onclick="bzClose()">とじる</button></div>');
   document.querySelectorAll('[data-hrl]').forEach(b=>b.onclick=()=>{if(b.dataset.hrl!==lg)hrRank(b.dataset.hrl)});
   const d=await bzRpc('biz_horse_rank',{p_league:lg||null});const el=$('hrkL');if(!el)return;if(!d||!d.list){el.innerHTML='<p class="bz-note">読みこめませんでした</p>';return}
   const L=d.list;if(!L.length){el.innerHTML='<p class="bz-note">まだ走っている馬がいません</p>';return}
-  el.innerHTML=L.map((t,i)=>'<div class="hrk-r'+(t.rk<=3?' t'+t.rk:'')+(t.mine?' mine':'')+'" style="--d:'+Math.min(i*.035,.7).toFixed(3)+'s"><em>'+t.rk+'</em><canvas width="84" height="58" data-hl=\''+esc(JSON.stringify(t.look||{}))+'\' data-n="" data-run="0"></canvas><div><b>'+esc(t.name)+(t.gen>1?'<i class="hs-gen">'+t.gen+'代目</i>':'')+'</b><small><i class="hs-lg '+(t.league||'local')+'">'+((RC_LG[t.league]||RC_LG.local).n)+'</i>'+esc(t.owner)+(t.mine?'（あなた）':'')+' ・ '+t.races+'戦'+t.wins+'勝</small></div><strong>'+coMan(t.earnings)+'</strong></div>').join('')+
+  el.innerHTML=L.map((t,i)=>'<div class="hrk-r'+(t.rk<=3?' t'+t.rk:'')+(t.mine?' mine':'')+'" style="--d:'+Math.min(i*.035,.7).toFixed(3)+'s"><em>'+t.rk+'</em><canvas width="84" height="58" data-hl=\''+esc(JSON.stringify(t.look||{}))+'\' data-n="" data-run="0"></canvas><div><b>'+esc(t.name)+(t.gen>1?'<i class="hs-gen">'+t.gen+'代目</i>':'')+hrTtl(t.rk)+'</b><small><i class="hs-lg '+(t.league||'local')+'">'+((RC_LG[t.league]||RC_LG.local).n)+'</i>'+esc(t.owner)+(t.mine?'（あなた）':'')+' ・ '+t.races+'戦'+t.wins+'勝</small></div><strong>'+coMan(t.earnings)+'</strong></div>').join('')+
    (d.me?'<p class="hrk-me">あなたの馬のいちばん上：<b>'+d.me.rk+'位</b>（'+esc(d.me.name)+'・'+d.me.total+'頭中）</p>':'');hrAnimAll();
   const m=el.querySelector('.mine');if(m&&d.me&&d.me.rk>6)setTimeout(()=>m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),420)}
 
@@ -8610,7 +8622,7 @@ async function openProfile(uid){hap();const ov=document.createElement('div');ov.
 
 /* ================= お知らせ ================= */
 function openNotifs(){hap();openSheet('notif',{icon:'bell',title:'お知らせ',sub:'フレンド申請・招待など',color:'rgba(255,207,90,.15)'});const b=$('shBody');
-  const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a><button class="upd-btn req-row" onclick="window.amBug&&amBug()">🛠 バグ・こまったことの相談</button>';
+  const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a><a class="upd-btn req-row" href="request.html#qa">しくみQ&amp;A：よくある質問をさがす</a><button class="upd-btn req-row" onclick="window.amBug&&amBug()">🛠 バグ・こまったことの相談</button>';
   if(!NT.length){b.innerHTML=updBtn+'<div class="empty big"><div class="em-bell">'+ICON.bell+'</div><b>お知らせはまだありません</b><span>フレンド申請や部屋への招待が、ここにリアルタイムで届きます</span></div>';return}
   const meta={invite_joined:['heart','#ff8fb5','招待で参加'],invite_chain:['star','#9bd0ff','芋づるボーナス'],friend_request:['users','#ff7a45','フレンド申請'],friend_accepted:['heart','#6fe0a8','フレンド成立'],invite:['door','#ffcf5a','招待'],biz_gift:['heart','#ffd23a','プレゼント'],biz_cheer:['heart','#ff8fb5','応援'],biz_loan:['info','#ffd23a','借金の申しこみ'],biz_loan_ok:['heart','#6fe0a8','お金を借りた'],biz_loan_no:['info','#aaa','申しこみ'],biz_repaid:['star','#6fe0a8','返済'],biz_duel:['star','#ff7a45','投資バトル'],biz_duel_ok:['star','#ff7a45','投資バトル'],meet:['star','#8cc8ff','待ち合わせ'],meet_join:['users','#8cc8ff','待ち合わせ']};
   const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='tg'){const p=n.payload||{};return '<a class="nt nt-ops'+(n.read?'':' new')+'" href="'+esc(/^https:\/\/tsunagaru-578\.pages\.dev\//.test(p.url||'')?p.url:'https://tsunagaru-578.pages.dev/')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="nt-tile"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#e0664f" stroke-width="3.6"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#7fa7d8" stroke-width="3.6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#e0664f" stroke-width="3.6"/></svg></span><div class="nt-t"><small class="nt-cat c-ops">ツナガル</small><div class="nt-h">'+esc(p.title||'')+'</div>'+(p.body?'<div class="nt-b">'+esc(p.body)+'</div>':'')+'<time>'+ago(n.created_at)+'</time></div></a>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">運営</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b">'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
@@ -10804,6 +10816,11 @@ setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toIS
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
  {date:'3D競馬場がオープン',items:[['','ビジネスの星 → 競馬','3D競馬場で騎乗・観戦・練習ができます。確定したレースは3Dで再現。'],['','自分の馬を育てて乗ろう','馬主から毛色や勝負服を変更。12月22日から地方は2分おき、中央は毎時00分。出走が決まったら発走90秒前までに予行を始めると、走り方で公式戦の走力が最大8%上がります。']]},
+ {date:'しくみQ&A・競馬の称号・新聞のサギを軽く',items:[
+  ['','しくみQ&A','要望箱の上に「しくみQ&A」ができました。貯金・資産税・競馬・地球戦争・アカウントなど、よくある質問を、ことばでさがせます。要望を書いている途中にも「もしかして、これで分かるかも」と出ます。答えが見つからない質問は、そのまま送れます（要望箱から）'],
+  ['','競馬の賞金ランキングに称号','賞金ランキングで1位の馬は「賞金王」、2〜3位は「名馬」、4〜10位は「ベスト10」。マイ厩舎の馬とランキングに出ます。いまの順位で変わります（要望箱から）'],
+  ['','新聞の「サギ」を軽く','現金の25% → 10%（3000万円まで）にしました。貯金箱のお金は、これまでどおりへりません（要望箱から）'],
+  ['','ツナガル','自分のプロフィールに「いいね」タブ（あなただけに見えます）。設定に「ミュートする言葉」：入れた言葉をふくむ投稿は、たたんで表示します']]},
  {date:'競馬の購入上限を変更',items:[['','ビジネスの星・競馬','単勝と複勝を合わせて1レース合計1兆まで。1枚で1兆も選べます。枚数はこれまでどおり最大5枚です。']]},
  {date:'四季のあそび「シキあつめ！」が登場',items:[
   ['','新しいゲーム「シキあつめ！」','「あそぶ」の「四季のあそび」から。春・夏・秋・冬で、集めるものもルールもちがう4つのゲームです。春は「春一番」で横に流され、夏はかみなりをよけ、秋は同じものを続けて取ると点が2倍・3倍、冬はかごが氷の上ですべります（要望箱の声から）'],
@@ -11461,7 +11478,7 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'279',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'280',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
@@ -12077,7 +12094,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=276" defer></script>
+<script src="v140.js?v=279" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
