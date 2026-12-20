@@ -27,27 +27,81 @@ function flower(c,x,y,r,f,edge='#fff2c0',angle=0){
  }
  fill(c,f,edge,.85);oval(c,0,0,2.25,2.25,'#ffcf52',edge,.55);c.restore();
 }
-function streamer(c,x,y,scale,angle,p,t){
+// Head, eight cloth joints and a spring at the fin root. World angles
+// follow the previous joint with drag, while air moves from mouth to tail.
+// The body is drawn in cloth coordinates mapped onto those articulated ribs.
+class CarpRig {
+ constructor(p,head){
+  this.phase=[0,3,1][p];this.alpha=head;
+  this.fin=0;this.fvel=0;this.puff=0;this.flex=0;
+  this.joints=Array.from({length:9},()=>({a:head,v:0}));
+  this.advance(0,head,0,0);
+ }
+ pull(force){
+  this.fvel-=15*force;this.puff=1;this.flex=force;
+  for(let i=2;i<7;i++)this.joints[i].v+=force*(i-1)*.52;
+ }
+ advance(dt,head,wind,tilt){
+  const J=this.joints;
+  this.phase+=wind*dt;this.alpha=head;
+  this.puff*=Math.exp(-7*dt);this.flex*=Math.exp(-9*dt);
+  const t=this.phase;
+  J[0].a=head;
+  for(let i=1;i<=8;i++){
+   const j=J[i],lag=J[i-1].a;
+   const curl=(.05+.052*i)*sin(t-i*.89)+.042*sin(t*1.78-i*1.2);
+   const target=.67*lag+.33*(head+curl-tilt*.09);
+   const f=36-i*2;
+   j.v+=((target-j.a)*f*f-1.47*f*j.v)*dt;
+   j.a=clamp(j.a+j.v*dt,lag-.29,lag+.29);
+  }
+  this.fvel+=((.32*sin(t+.8)-tilt*.28-this.fin)*360-this.fvel*24)*dt;
+  this.fin=clamp(this.fin+this.fvel*dt,-.54,.52);
+  let x=-40,y=0;
+  for(let i=0;i<=8;i++){
+   const j=J[i],a=j.a-head;
+   if(i){x-=30*cos(a);y-=30*sin(a)}
+   j.x=x;j.y=y;
+   // Smoothed normals keep the stitched edges seamless at the hinges.
+   const roll=.46*a;
+   const depth=1+.046*sin(t-.88*i)+this.puff*.08*Math.max(0,1-i*.26);
+   j.nx=-sin(roll)*depth;j.ny=cos(roll)*depth;
+  }
+ }
+ skin(u,v){
+  if(u>-40)return [u,v];
+  u=Math.max(u,-280);
+  const q=(-40-u)/30,i=Math.min(7,q|0),f=q-i,j=this.joints[i],k=this.joints[i+1];
+  if(u< -208){
+   const tip=(-208-u)/63;
+   v+=tip*tip*(8*sin(this.phase*1.48+(v<0?2:0))+this.flex*10);
+  }
+  return [j.x+(k.x-j.x)*f+v*(j.nx+(k.nx-j.nx)*f),j.y+(k.y-j.y)*f+v*(j.ny+(k.ny-j.ny)*f)];
+ }
+}
+function streamer(c,x,y,scale,angle,p,rig){
+ const t=rig.phase;
  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';
  const [ink,main,high,deep,dark,pearl]=inks[p],gold='#ffda7a';
- const wave=u=>Math.max(0,-u-22)*.124*sin((u+24)*.031+t);
- const M=(u,v)=>c.moveTo(u,v+wave(u)),L=(u,v)=>c.lineTo(u,v+wave(u));
- const C=(a,b,d,e,u,v)=>c.bezierCurveTo(a,b+wave(a),d,e+wave(d),u,v+wave(u));
+ const M=(u,v)=>c.moveTo(...rig.skin(u,v)),L=(u,v)=>c.lineTo(...rig.skin(u,v));
+ const C=(a,b,d,e,u,v)=>c.bezierCurveTo(...rig.skin(a,b),...rig.skin(d,e),...rig.skin(u,v));
  const stroke=(f,s,w)=>{c.closePath();fill(c,f,s,w)};
  // Dorsal edge and fluttering fin.
- c.beginPath();M(-53,-34);C(-78,-57,-104,-56,-138,-55);C(-126,-48,-143,-45,-153,-42);
+ c.beginPath();M(-53,-34);
+ const fan=6*sin(t+.5)-8*rig.flex;
+ C(-78,-57+fan*.5,-104,-56+fan,-138,-55+fan);C(-126,-48+fan,-143,-45+fan,-153,-42+fan);
  C(-143,-39,-162,-35,-169,-30);L(-68,-22);
  stroke(grad(c,0,-56,0,-23,pearl,high,deep),ink,2);
  for(let i=0;i<5;i++){
-  c.beginPath();M(-91-i*14,-49+i*3);L(-76-i*13,-29+i);
+  c.beginPath();M(-91-i*14,-49+i*3+fan);L(-76-i*13,-29+i);
   fill(c,null,'#fff6bbaa',1.7);
  }
  // Silhouette with a forked, ribbon-like end.
  c.beginPath();M(36,-40);
- C(-43,-52,-117,-36,-177,-27);C(-211,-24,-230,-32,-271,-48);
+ C(-3,-45,-27,-45,-58,-44);C(-92,-42,-117,-37,-135,-33);C(-149,-30,-165,-28,-177,-27);C(-211,-24,-230,-32,-271,-48);
  C(-260,-30,-234,-4,-213,0);
  C(-230,6,-257,27,-271,48);C(-224,34,-209,24,-177,27);
- C(-117,36,-43,52,36,40);c.closePath();
+ C(-165,28,-149,30,-135,33);C(-117,37,-92,42,-58,44);C(-27,45,-3,45,36,40);c.closePath();
  fill(c,null,'#fff9eeec',scale<.3?12:6);
  fill(c,grad(c,0,-45,0,46,dark,main,high,main,deep,dark),ink,3.5);
  c.save();c.clip();
@@ -62,13 +116,19 @@ function streamer(c,x,y,scale,angle,p,t){
  // Scallops are attached to the moving cloth. Folds shift down the body.
  for(let k=0;k<5;k++){
   const xx=-168+k*25,sz=.77+k*.068;
-  c.save();c.translate(xx,wave(xx));c.rotate(-.085*sin(t+xx*.032));c.scale(sz,sz);
+  c.save();const [sx,sy]=rig.skin(xx,0),[rx,ry]=rig.skin(xx+5,0),[ux,uy]=rig.skin(xx,1);
+  c.transform((rx-sx)*sz/5,(ry-sy)*sz/5,(ux-sx)*sz,(uy-sy)*sz,sx,sy);
   for(let i=-2;i<=2;i++){
    let j=(i+(k%2)*.5)*29;
    c.beginPath();c.moveTo(26,j-15);c.bezierCurveTo(-19,j-16,-19,j+16,26,j+15);
    fill(c,(k+i)%2===0?main:deep,pearl,3.4);
    c.beginPath();c.moveTo(13,j-8);c.bezierCurveTo(-1,j-6,-1,j+6,13,j+8);
    fill(c,null,gold,2.8);
+   if(scale>.36){
+    const shine=.45+.4*sin(t+xx*.038+i*.45);
+    c.beginPath();c.moveTo(3,j-11);c.quadraticCurveTo(-7,j-5,-4,j+1);
+    fill(c,null,'rgba(255,251,220,'+shine+')',1.7);
+   }
   }
   c.restore();
  }
@@ -83,14 +143,32 @@ function streamer(c,x,y,scale,angle,p,t){
  for(let i=0;i<3;i++){
   const u=-247+i*87+10*sin(t+i*2);
   c.beginPath();M(u,-55);C(u+22,-24,u+7,17,u+4,57);L(u+35,55);C(u+29,14,u+47,-20,u+10,-55);
-  stroke(grad(c,u,0,u+36,0,'#2b042624','#ffeeac33','#fffcee00'));
+  stroke(grad(c,u,0,u+36,0,'#28032300','#1806314f','#fff3b442','#fffcee00'));
  }
  c.beginPath();M(-194,-23);C(-103,-31,-61,-39,30,-31);
  L(30,-21);C(-65,-27,-108,-26,-194,-20);stroke('#fffce340');
  c.beginPath();M(-218,16);C(-139,22,-54,39,35,29);L(36,45);L(-218,45);stroke('#51072838');
- c.restore();
+ // Specular streak travelling down the foil as it turns into the sun.
+ if(scale>.33){
+  const phase=(t*.048+.28)%1;
+  const u=47-330*phase;
+  c.beginPath();M(u,-62);L(u+50,-62);L(u+22,58);L(u-28,58);
+  stroke(grad(c,u-8,-4,u+35,7,'#fff7c700','#fffde655','#fff5ab00'));
+ }
+ // Gold thread along the hems and mouth seam.
+ c.setLineDash([3.2,3.8]);
+ for(const s of [-1,1]){
+  c.beginPath();M(-208,s*23);C(-151,s*18,-101,s*37,-54,s*40);C(-27,s*41,4,s*41,23,s*36);
+  fill(c,null,'#ffe4accf',1.55);
+ }
+ c.beginPath();M(27,-41);C(21,-14,21,15,27,41);fill(c,null,'#a44c37',1.4);
+ c.setLineDash([]);
+ // Swinging fin shadow.
+ c.save();c.translate(...rig.skin(-58,16));c.rotate(rig.fin);
+ oval(c,-33,19,34,11,'#470e394d',null,1,-.25);
+ c.restore();c.restore();
  // Front fin fans out from behind the eye.
- c.save();c.translate(-56,15);c.rotate(.074*sin(t+1));
+ c.save();c.translate(...rig.skin(-56,15));c.rotate(rig.fin);c.scale(1,1+.115*cos(t)+rig.flex*.12);
  c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-18,-13,-57,4,-74,20);
  c.bezierCurveTo(-51,15,-48,33,-37,28);c.bezierCurveTo(-20,33,-5,19,0,0);
  stroke(grad(c,0,0,-31,24,high,deep,main),pearl,2.7);
@@ -104,10 +182,11 @@ function streamer(c,x,y,scale,angle,p,t){
  oval(c,-15,-6,23,23,'#162542',pearl,2.4);
  oval(c,-15,-6,17,17,'#ffe796');
  oval(c,-12,-6,13,13,'#121531');
- oval(c,-7,-12,5.8,5.8,'#fff');oval(c,-18,-1,2.4,2.4,'#bcecff');
+ oval(c,-7+sin(t)*1.1,-12+rig.fin*3,5.8,5.8,'#fff');oval(c,-18,-1,2.4,2.4,'#bcecff');
  oval(c,-10,29,11,3.1,'#ffecd3b0');
- oval(c,36,0,9.5,40.8,grad(c,27,0,46,0,'#5b122f',ink,main),gold,3.2);
- oval(c,37,1,5.6,32,'#271532bb','#fffbdc88',1.1);
+ const rim=1+.12*sin(t*.62)+rig.puff*.23;
+ oval(c,36,0,9.5*rim,40.8,grad(c,27,0,46,0,'#5b122f',ink,main),gold,3.2);
+ oval(c,37,1,5.6*rim,32,'#271532bb','#fffbdc88',1.1);
  c.restore();
 }
 // Long objects are composed once; a moving gate reuses two compact textures.
@@ -191,7 +270,10 @@ function drift(c,w,h,t,count){
   c.bezierCurveTo(5,-2,3,4,0,6);fill(c,i%2?'#ffdae2ee':'#ff9cafe0','#fff9f2a0',.7);c.restore();
  }
 }
-function hero(c,w,h,t){
+function heroAngle(p,t){
+ return [-.23+.075*sin(t*1.55),-.18+.075*cos(t*1.21),-.29+.069*sin(t*1.63)][p];
+}
+function hero(c,w,h,t,rigs){
  const mid=h*.425,k=Math.min(1,h/770);
  for(let i=0;i<9;i++){
   const x=(418-((t*64+i*83)%466)),y=mid+(i-4)*25*k+sin(t+i)*8;
@@ -200,9 +282,9 @@ function hero(c,w,h,t){
   fill(c,null,grad(c,-42,0,82,0,'#ffffff00','#ffffffb0','#ffffff00'),1.5+i%3);
   c.restore();
  }
- streamer(c,252+8*sin(t*.86),mid-76*k+5*cos(t*1.7),.55*k,-.19+.055*cos(t*1.2),1,3.7*t+3);
- streamer(c,287+6*sin(t*1.2),mid+74*k+5*sin(t*1.48),.46*k,-.32+.05*sin(t*1.6),2,4.25*t+1);
- streamer(c,293+5*sin(t),mid-6*k+6*sin(t*1.6),.845*k,-.245+.036*sin(t*1.45),0,3.78*t);
+ streamer(c,249+18*sin(t*.92),mid-79*k+9*cos(t*1.7),.55*k,rigs[1].alpha,1,rigs[1]);
+ streamer(c,284+19*sin(t*1.26),mid+77*k+8*sin(t*1.48),.46*k,rigs[2].alpha,2,rigs[2]);
+ streamer(c,294+9*sin(t),mid-6*k+9*sin(t*1.6),.845*k,rigs[0].alpha,0,rigs[0]);
  for(let i=0;i<9;i++){
   const x=w*.5+cos(i*2.16)*135*k,y=mid+sin(i*2.16)*95*k;
   glitter(c,x,y,2+Math.max(0,cos(t*3+i*4.2))*6,'#fffcde');
@@ -212,7 +294,25 @@ function hero(c,w,h,t){
 window.Festival.spring=function(api){
  const {w,h,reduce,preview}=api;
  let t=0;
- if(preview)return {draw(c){hero(c,w,h,t)},update(dt){if(!reduce)t+=dt}};
+ if(preview){
+  const rigs=[0,1,2].map(i=>new CarpRig(i,heroAngle(i,0)));
+  return {draw(c){hero(c,w,h,t,rigs)},update(dt){
+   if(reduce)return;
+   while(dt>0){
+    const d=Math.min(.01,dt);t+=d;dt-=d;
+    rigs.forEach((rig,i)=>rig.advance(d,heroAngle(i,t),[5.3,5.97,6.52][i]+.8*cos(t*2+i),.22*sin(t*1.3+i)));
+   }
+  }};
+ }
+ const rig=new CarpRig(0,0);
+ let idleTime=0;
+ function idle(dt){
+  if(reduce)return;
+  while(dt>0){
+   const d=Math.min(.01,dt);idleTime+=d;dt-=d;
+   rig.advance(d,.085*sin(idleTime*2),5.4,0);
+  }
+ }
  const ceiling=92, floor=h-22, top=post(true,h),bottom=post(false,h),cx=111;
  const gates=[],fx=[],ribbons=[];
  let y=h*.51,v=0,angle=0,score=0,number=0,passed=0,petals=0,invul=0,dying=0,ended=false,last=-1;
@@ -243,6 +343,7 @@ window.Festival.spring=function(api){
  }
  function down(){
   if(dying||ended||t-last<.068)return;
+  if(!reduce)rig.pull(clamp((v+390)/460,.45,1.45));
   last=t;v=-305;
   api.tone(74,.095,.029);api.tone(81,.085,.012,'sine',.04);
   burst(cx-48,y+8,'#fff9eb',5);
@@ -269,6 +370,7 @@ window.Festival.spring=function(api){
    if(f.time>(f.text ? .82 : .58))fx.splice(i,1);
   }
   if(dying){
+   if(!reduce)rig.advance(dt,angle,4,0);
    dying-=dt;
    if(dying<=0){ended=true;api.end(score,passed+'門を突破　桜 '+(score-passed*10)/5+'個')}
    return;
@@ -280,9 +382,11 @@ window.Festival.spring=function(api){
   if(y<ceiling){v=Math.max(0,v);y=ceiling}
   if(y>=floor-10){y=floor-10;hit();if(dying)return}
   if(!reduce){
+   rig.advance(dt,angle,speed*.054+Math.abs(v)*.009,clamp(v/360,-1,1));
    ribbons.forEach(r=>r.x-=speed*1.9*dt);
    if(!ribbons.length||ribbons[0].x<cx-49){
-    ribbons.unshift({x:cx-47,y:y-44*sin(angle)});
+    const [u,b]=rig.skin(-185,0);
+    ribbons.unshift({x:cx-47,y:y+.255*(u*sin(angle)+b*cos(angle))});
    }
    if(ribbons.at(-1).x< -6)ribbons.pop();
   }
@@ -313,17 +417,40 @@ window.Festival.spring=function(api){
   if(gates.at(-1).x<w+60-221)add(gates.at(-1).x+221);
  }
  function draw(c){
-  drift(c,w,h,reduce?0:t,reduce?5:16);
+  const clock=reduce?0:idleTime+t;
+  drift(c,w,h,clock,reduce?5:16);
   const haze=grad(c,0,floor-34,0,h,'#ffffff00','#ffe7ef94','#ffd2ddee');
   c.fillStyle=haze;c.fillRect(0,floor-34,w,56);
   c.beginPath();c.moveTo(0,floor);c.lineTo(w,floor);fill(c,null,'#fffef3bc',1.6);
   for(const g of gates){
-   c.drawImage(top,g.x-50,g.center-g.gap/2-h,100,h);
+   const end=g.center-g.gap/2;
+   const phase=clock*3.1+g.n*1.94;
+   if(reduce)c.drawImage(top,g.x-50,end-h,100,h);
+   else{
+    // Cloth follows a traveling breeze. The heavier paper lamp swings
+    // underneath its crossbar with a lag. Its center moves at most 3 px.
+    const dx=u=>3.1*sin(phase+u*.034);
+    c.save();c.translate(g.x,end);
+    for(let y=58;y<end;y+=29){
+     const n=Math.min(29,h-y),d=dx(y);
+     c.save();c.globalAlpha=clamp((end-y-n*.5-46)/48,.12,1);
+     c.transform(1,0,(d-dx(y+n))/n,1,d,-y);
+     c.drawImage(top,0,2*(h-y-n),200,2*n,-50,-n,100,n+.65);
+     c.restore();
+    }
+    c.translate(dx(58),-58);c.rotate(.068*sin(phase+.48));
+    c.drawImage(top,0,2*(h-58),200,116,-50,0,100,58);
+    const glow=c.createRadialGradient(0,30,2,0,30,30);
+    glow.addColorStop(0,'#fff3ad66');glow.addColorStop(1,'#fff4ca00');
+    c.globalAlpha=.68+.3*cos(phase*1.7);
+    c.fillStyle=glow;c.fillRect(-30,0,60,60);
+    c.restore();
+   }
    c.drawImage(bottom,g.x-50,g.center+g.gap/2,100,h);
    if(!g.got){
     oval(c,g.x,g.center,15,15,'#ffefb7','#b77528',1.45);
-    flower(c,g.x,g.center,12.4,'#ed4768','#ffb158',reduce?0:t*.65);
-    glitter(c,g.x+10,g.center-10,reduce?4:5+3*cos(t*5),'#fffde6');
+    flower(c,g.x,g.center,12.4,'#ed4768','#ffb158',clock*.65);
+    glitter(c,g.x+10,g.center-10,reduce?4:5+3*cos(clock*5),'#fffde6');
    }
   }
   for(let j=-1;j<=1&&ribbons.length>1;j++){
@@ -338,7 +465,7 @@ window.Festival.spring=function(api){
    for(let i=0;i<3;i++){const a=i*tau/3+(reduce?0:t*1.8);flower(c,x+cos(a)*43,b+sin(a)*43,5.4,'#ff98b3')}
   }
   c.save();if(dying)c.globalAlpha=.72;
-  streamer(c,cx,y,.255,angle,0,reduce?0:t*10);c.restore();
+  streamer(c,cx,y,.255,reduce?angle:rig.alpha,0,rig);c.restore();
   for(const f of fx){
    c.save();c.globalAlpha=1-(f.time/(f.text ? .82 : .58))**2;
    if(f.text){
@@ -348,6 +475,6 @@ window.Festival.spring=function(api){
    c.restore();
   }
  }
- return {draw,down,update(dt){while(dt>0&&!ended){const s=Math.min(dt,1/100);tick(s);dt-=s}},move(){},up(){},cancel(){}};
+ return {draw,down,idle,update(dt){while(dt>0&&!ended){const s=Math.min(dt,1/100);tick(s);dt-=s}},move(){},up(){},cancel(){}};
 };
 })();

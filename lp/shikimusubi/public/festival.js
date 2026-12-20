@@ -67,23 +67,40 @@ function setMode(to){
 }
 function points(n){score=n;$('score').textContent=fmt(n)}
 function cancelInput(){game?.cancel?.();pointer=null;touchStart=null}
+let scenery;
 function render(){
- ctx.clearRect(0,0,390,logicalH);ctx.save();game.draw(ctx);ctx.restore();
+ ctx.clearRect(0,0,390,logicalH);
+ scenery?.draw(ctx,mode==='menu');
+ ctx.save();game.draw(ctx);ctx.restore();
+}
+function live(){
+ return !document.hidden&&(mode==='run'||!reduce&&(mode==='menu'||mode==='ready'));
+}
+function schedule(){
+ if(live()&&!frame)frame=requestAnimationFrame(tick);
+}
+function stop(){
+ cancelAnimationFrame(frame);frame=0;previous=0;
 }
 function tick(now){
- if(document.hidden||mode!=='menu'&&mode!=='run')return;
- if(mode==='menu'&&now-previous<31){frame=requestAnimationFrame(tick);return}
- let dt=previous?Math.min(.099,(now-previous)/1000):0;
+ frame=0;
+ if(!live())return;
+ let dt=previous?Math.min(.099,Math.max(0,(now-previous)/1000)):0;
  previous=now;
- while(dt>0&&(mode==='menu'||mode==='run')){
-  const step=Math.min(.033,dt);game.update(step);dt-=step;
+ // A separate pose clock keeps the ready screen alive without starting the game.
+ while(dt>0&&live()){
+  const step=Math.min(.033,dt);
+  scenery?.advance(step);
+  if(mode==='ready')game.idle?.(step);else game.update(step);
+  dt-=step;
  }
- render();
- if(mode==='run'||mode==='menu'&&!reduce)frame=requestAnimationFrame(tick);
+ render();schedule();
 }
 function refresh(){
- cancelAnimationFrame(frame);previous=0;render();
- if(!document.hidden&&(mode==='run'||mode==='menu'&&!reduce))frame=requestAnimationFrame(tick);
+ stop();render();schedule();
+}
+function launch(){
+ setMode('run');previous=performance.now();schedule();
 }
 function size(newGame){
  rect=canvas.getBoundingClientRect();
@@ -94,6 +111,7 @@ function size(newGame){
 }
 function spawn(preview){
  size(true);
+ scenery=reduce?null:window.Festival.scenery(index,logicalH);
  game=window.Festival[keys[index]]({w:390,h:logicalH,reduce,preview,
   tone,score:points,status:s=>$('status').textContent=s,end:finish,
   vibrate:ms=>{if(!reduce&&saved.sound&&navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(ms)}
@@ -101,6 +119,7 @@ function spawn(preview){
  refresh();
 }
 function select(n,announce=true){
+ const direction=Math.sign(n-index);
  cancelInput();index=(n+4)%4;setMode('menu');
  const key=keys[index];stage.dataset.season=key;
  saved.season=key;if(announce)save();
@@ -116,7 +135,8 @@ function select(n,announce=true){
  if(announce){
   unlock();jingle();
   if(!reduce){
-   canvas.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'});
+   canvas.getAnimations?.().forEach(a=>a.cancel());
+   canvas.animate([{opacity:0,transform:'translate('+direction*28+'px, 6px)'},{opacity:1,transform:'none'}],{duration:390,easing:'cubic-bezier(.15,.64,.24,1)'});
    $('name').animate([{opacity:0},{opacity:1}],{duration:410});
   }
  }
@@ -129,7 +149,7 @@ function select(n,announce=true){
 });
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
 function ready(){
- unlock();cancelInput();setMode('ready');points(0);
+ unlock();cancelInput();canvas.getAnimations?.().forEach(a=>a.cancel());setMode('ready');points(0);
  const [,desc,task,hint,gesture]=entries[index];
  $('task').textContent=task;$('hint').textContent=hint;$('gesture').textContent=gesture;
  canvas.setAttribute('aria-label',desc);window.scrollTo(0,0);
@@ -138,7 +158,7 @@ function ready(){
 $('start').onclick=ready;
 function pause(){
  if(mode!=='run'&&mode!=='ready')return;
- cancelAnimationFrame(frame);pausedFrom=mode;cancelInput();setMode('pause');
+ stop();pausedFrom=mode;cancelInput();setMode('pause');
  $('badge').innerHTML=icons[index];$('outcome').textContent='一時停止';
  $('heading').textContent=entries[index][0];
  $('detail').textContent=entries[index][3];$('best').textContent=fmt(score)+' 点';stampSummary();
@@ -172,7 +192,7 @@ canvas.onpointerdown=e=>{
  rect=canvas.getBoundingClientRect();pointer=e.pointerId;
  canvas.setPointerCapture(pointer);unlock();
  if(mode==='menu'){touchStart=position(e);return}
- if(mode==='ready'){setMode('run');previous=performance.now();frame=requestAnimationFrame(tick)}
+ if(mode==='ready')launch();
  game.down(...position(e));
 };
 canvas.onpointermove=e=>{
@@ -194,7 +214,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='menu'&&['ArrowLeft','ArrowRight'].includes(e.key))select(index+(e.key==='ArrowLeft'?-1:1));
  if(index===0&&(mode==='ready'||mode==='run')&&e.code==='Space'&&!e.repeat){
   e.preventDefault();unlock();
-  if(mode==='ready'){setMode('run');refresh()}
+  if(mode==='ready')launch();
   game.down(195,logicalH/2);
  }
 });
@@ -207,7 +227,7 @@ window.addEventListener('resize',()=>{
  },80);
 });
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(mode==='run')pause();cancelInput();cancelAnimationFrame(frame)}
+ if(document.hidden){if(mode==='run')pause();cancelInput();stop()}
  else refresh();
 });
 window.addEventListener('pagehide',()=>{if(mode==='run')pause();cancelInput()});
