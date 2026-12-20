@@ -36,9 +36,32 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 .vote i{font-style:normal;font-size:18px}.vote.on{border-color:var(--y);background:rgba(255,211,77,.16);color:var(--y)}
 .empty{text-align:center;color:#9aa0d0;padding:20px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:rgba(20,20,40,.95);border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* v279：しくみQ&A */
+.qa{margin-top:16px;background:linear-gradient(180deg,rgba(130,150,255,.08),rgba(255,255,255,.03));border:1px solid rgba(160,175,255,.22);border-radius:20px;padding:16px}
+.qa h2{font-size:16px;margin:0 0 4px}.qa .sub{font-size:12.5px;color:#b9bdf0;margin:0 0 10px;line-height:1.6}
+.qa-in{position:relative}.qa-in input{margin:0;padding-left:38px}.qa-in svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7}
+.qa-tp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.qa-tp button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d5d8ff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;transition:transform .15s,background .2s}.qa-tp button:active{transform:scale(.95)}.qa-tp button.on{background:rgba(160,175,255,.22);border-color:rgba(160,175,255,.6);color:#fff}
+.qa-l{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.qa-i{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);overflow:hidden;animation:qaUp .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes qaUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qa-q{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;color:#fff;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.5;font-family:inherit}
+.qa-q b{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(160,175,255,.25);color:#cfd6ff;font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+.qa-q span{flex:1}.qa-q i{flex:none;width:9px;height:9px;border-right:2px solid #9aa0d0;border-bottom:2px solid #9aa0d0;transform:rotate(45deg);margin:5px 4px 0;transition:transform .25s}
+.qa-i.open .qa-q i{transform:rotate(225deg);margin-top:9px}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.qa-i.open .qa-a{grid-template-rows:1fr}
+.qa-a>div{overflow:hidden}.qa-a p{margin:0;padding:0 12px 12px 41px;font-size:13.5px;line-height:1.75;color:#dfe2ff;opacity:0;transform:translateY(-4px);transition:opacity .25s .05s,transform .25s .05s}
+.qa-i.open .qa-a p{opacity:1;transform:none}.qa-a small{display:block;margin-top:6px;color:#9aa0d0;font-size:11.5px}
+.qa-none{font-size:13px;color:#c3c7ee;text-align:center;padding:12px 6px;line-height:1.7}.qa-none a{color:var(--y);font-weight:800}
+.qa-hit{margin-top:10px;border:1px dashed rgba(160,175,255,.35);border-radius:14px;padding:9px 11px;font-size:12.5px;color:#cfd3ff;animation:qaUp .3s both}.qa-hit b{display:block;margin-bottom:4px;color:#fff}.qa-hit button{display:block;width:100%;text-align:left;border:0;background:none;color:#ffe6a6;font-size:13px;font-weight:700;padding:5px 0;font-family:inherit}
+@media (prefers-reduced-motion:reduce){.qa-i,.qa-hit{animation:none}.qa-a,.qa-a p,.qa-q i{transition:none}.hero .bulb{animation:none}}
 </style></head><body><main>
 <div class="top"><img src="icon-192.png" alt="アツマル" width="34" height="34"><b>アツマル</b><a href="./">アツマルを開く</a></div>
 <div class="hero"><span class="bulb">💡</span><h1>アツマルへのリクエスト</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
+
+<section class="qa" id="qa"><h2>しくみQ&amp;A</h2><p class="sub">送る前に、ここで答えがすぐ見つかるかも。見つからない質問は、下から送ってね（運営が12時間ごとに読んで、答えます）。</p>
+<div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" type="search" maxlength="40" placeholder="知りたいこと（例：貯金、馬、核、引き継ぎ）" enterkeyhint="search"></div>
+<div class="qa-tp" id="qaT"></div><div class="qa-l" id="qaL"></div></section>
 
 <div class="card" id="form">
   <div style="margin-bottom:16px;font-size:13px;line-height:1.6">ここに送った内容はみんなに公開されます。本名や連絡先は書かないでね。<a href="./?bug=1" style="display:block;padding:12px 0;color:inherit;font-weight:bold;text-decoration:underline">運営にだけ相談する（別の画面で入力）</a></div>
@@ -46,6 +69,7 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
   <div class="cats" id="cats"></div>
   <textarea id="body" maxlength="600" placeholder=""></textarea>
   <div class="ideas" id="ideas"></div>
+  <div id="qaHit"></div>
   <input id="name" maxlength="20" placeholder="なまえ（なくてもOK）" style="display:none">
   <div class="row"><span id="hint">みんなに公開されるよ</span><span><b id="n">0</b>/600</span></div>
   <button class="send" id="send">公開して送る</button>
@@ -71,7 +95,7 @@ function drawCats(){$('cats').innerHTML=CATS.map(([k,n])=>'<button data-c="'+k+'
   $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawCats()});$('body').placeholder=PH[cat];
   $('ideas').innerHTML=IDEAS[cat].map(t=>'<button>'+esc(t)+'</button>').join('');$('ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ta=$('body');ta.value=b.textContent;ta.focus();const i=ta.value.indexOf('〇〇');if(i>=0)ta.setSelectionRange(i,i+2);upd()})}
 function upd(){$('n').textContent=$('body').value.length}
-$('body').oninput=upd;
+$('body').oninput=()=>{upd();qaHint()};
 $('send').onclick=async()=>{const b=$('body').value.trim();if(b.length<2){toast('ひとことでいいので書いてね');$('body').focus();return}
   const btn=$('send');btn.disabled=true;btn.textContent='送ってます…';
   const{data,error}=await sb.rpc('req_submit',{p_cat:cat,p_body:b,p_name:$('name').value.trim()||null});
@@ -86,7 +110,61 @@ async function load(){const{data,error}=await sb.rpc('req_list',{p_sort:sort});c
   if(!L.length){$('list').innerHTML='<div class="empty">まだリクエストはないよ。一番乗りしよう！</div>';return}
   $('list').innerHTML=L.map(r=>{const c=CATS.find(x=>x[0]===r.cat),st=STN[r.status]||STN.new;return '<div class="it"><div class="b"><div class="t">'+esc(r.body)+'</div><div class="m"><span class="st '+st[1]+'">'+st[0]+'</span>'+(c?'<span class="tag">'+c[1]+'</span>':'')+'<span>'+ago(r.created_at)+'</span>'+(r.mine?'<span>・あなた</span>':'')+'</div>'+(r.reply?'<div class="rep">💬 '+esc(r.reply)+'</div>':'')+'</div><button class="vote'+(r.voted?' on':'')+'" data-v="'+r.id+'"><i>🙌</i>それな！<span>'+r.votes+'</span></button></div>'}).join('');
   $('list').querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const{data:r}=await sb.rpc('req_vote',{p_id:+b.dataset.v});if(!r||!r.ok){toast((r&&r.msg)||'できなかった');return}b.classList.toggle('on',r.on);b.querySelector('span').textContent=r.votes;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}})}
-(async()=>{drawCats();try{const{data}=await sb.auth.getSession();user=data&&data.session&&data.session.user}catch(e){}
+/* v279：しくみQ&A（要望箱の「すぐ答えてくれるチャットがほしい」から。AIではなく、運営が書いた答えをさがすしくみ） */
+const QA=[
+ ['biz','貯金箱には、いくらまで入れられる？','ビジネスの星のホームにある貯金箱には、1000万円まで入れられます。1日0.2%の利子がつき、開いていない日の分もまとめて最大7日分入ります。いつでも出せて、総資産にもふくまれます。','貯金 ちょきん 利子 上限 1000万 銀行'],
+ ['biz','貯金箱のお金には、資産税がかかる？','かかりません。資産税は「現金」にだけかかります。新聞のできごと（サギ・税務調査・銀河銀行の破綻）でへるのも現金だけなので、とっておきたいお金は貯金箱へ。','貯金 資産税 税金 サギ 税務調査 守る'],
+ ['biz','資産税ってなに？','現金が1000万円をこえた分に、毎日少しだけかかります（1億円までの分は1日1%、1億〜100億円の分は3%、100億円をこえた分は5%）。集まったお金は「みんなの基金」になり、現金が5000万円より少ない人に毎日配られます（1日30万円まで。はじめて7日以内の人は100万円まで）。','資産税 税金 基金 配当 へった 減った'],
+ ['biz','新聞の「サギ」ってなに？ さけられる？','新聞のできごとのひとつで、総資産の上位10人から1人がえらばれ、現金の10%（3000万円まで）がへります。貯金箱のお金は無事です。前は25%でしたが、要望箱の声から軽くしました。','サギ 詐欺 新聞 へった 減った 25% 事件'],
+ ['biz','新聞には、どんなできごとがある？','会社のスキャンダル（株価が下がる）・大ヒット（株価と売上が上がる）・業界のブームや不況・上位3人への税務調査（現金の15%）・サギ・宝くじ（上位10人以外で最近遊んだ人に500万円）・銀河銀行の破綻（1億円をこえた現金の5%）・競馬の賞金王のケガ、などがあります。','新聞 できごと ニュース 税務調査 宝くじ スキャンダル ブーム'],
+ ['biz','月の終わりの「シーズン締め」でどうなる？','毎月はじめに、前の月のシーズンが終わります。総資産の上位10人に限定の称号とG（1位100G・2位60G・3位40G・4〜10位20G）。持っている株とFXは現金にかえられて、お金が100分の1になります。称号・会社・馬・不動産はそのまま残ります。','シーズン 締め 月末 リセット 100分の1 1/100 銀河王 ランキング'],
+ ['horse','馬は何頭まで持てる？ 名前は？','5頭まで持てます。名前は12文字までです。地方は500万円、中央は2000万円で子馬を買えます。','馬 競馬 頭数 名前 文字数 買う'],
+ ['horse','競馬の賞金と、レースのしくみは？','地方・中央それぞれ1日20レース（45分ごと）。デビューした馬は、2レースに1回くらい（1日6回まで）自動で出走します。賞金は地方で1着40万・2着17万・3着8万・4着4万・5着2万。中央は1.5倍、18Rは5倍です。','競馬 賞金 レース 出走 18R 中央 地方'],
+ ['horse','トレーニングと飼い葉代は？','トレーニングは1回10万円・1日4回まで、3回でデビューします。飼い葉代は1頭15万円/日で、毎日自動で引かれます。足りないとレースに出られません。','トレーニング 飼い葉 えさ デビュー 疲れ'],
+ ['horse','賞金ランキングの上位に入ると、何かある？','いまの賞金ランキングで1位の馬には「賞金王」、2〜3位には「名馬」、4〜10位には「ベスト10」の称号が、マイ厩舎の馬とランキングに出ます。順位が変わると称号も変わります（お金はもらえません）。','競馬 ランキング 称号 賞金王 名馬 報酬 1位'],
+ ['horse','中央と地方は行き来できる？','地方から中央へは2000万円で移籍できます。中央から地方へは無料でもどせます（決めていた出走レースは取り消し）。','移籍 中央 地方 もどす'],
+ ['horse','子馬は作れる？','3勝以上して引退した馬から、子馬を作れます（1000万円・1頭から3頭まで）。親の力を受けつぎます。','子馬 引退 牧場 血統 受けつぐ'],
+ ['earth','核を撃たれないようにするには？','「国の設定」の核兵器のところで、迎撃ミサイルを作れます（お金1500・金属5、3発まで）。自分の州やまきこまれる州に核が来ると1発使って撃ち落とし、撃った国の核も1発へります。できたばかりの国（保護期間中）をまきこむ場所には、核は落とせません。','核 迎撃 ミサイル 守る 地球戦争 保護'],
+ ['earth','人的資源をすぐ増やしたい','「国」の概要にある +50・+100・+300千人のボタンで、お金で補充できます（1千人あたり30・上限まで・1日300千人まで）。','人的資源 人 兵 補充 地球戦争'],
+ ['earth','たくさんの軍をまとめて動かしたい','「軍」の一覧の「範囲をなぞってえらぶ」で、地図を指で四角になぞると、中にいる待機中の自分の軍をまとめてえらべます。そのまま行き先の州をタップすると、送る画面が開きます。','軍 まとめて 範囲 なぞる 選ぶ 地球戦争'],
+ ['earth','自動の軍団は何をしてくれる？','軍団ごとに動き方をえらべます。たとえば「バラバラに取り返す」は、軍が1つずつ別々に、自分の州に入った敵 → うばわれた州（30日以内）→ 近くのボスへ向かいます。自動は、軍団の設定でいつでも止められます。','自動 軍団 取り返す 止める 地球戦争'],
+ ['earth','要塞はどれくらい強い？','要塞は1レベルごとに守りが +40% になります。','要塞 守り 防御 地球戦争'],
+ ['earth','領土スキンで強くなる？','強さは変わりません。見た目だけです。アツマルの🪙で買えて、「国の設定」→「領土スキン」から、いつでも付けかえられます。','スキン 領土 模様 見た目'],
+ ['game','ハメロ！のヒントはどう使う？','ふつうのモードで、盤面の上の「ヒント」を押すと、いま置くといい場所がうすく光ります（1回のゲームで3回まで）。ヒントを使った回はランキングに入らず、「ヒントありの記録」として別に残ります。きょうのチャレンジでは使えません。','ハメロ ヒント パズル ランキング'],
+ ['game','ハメロ！の「きょうのチャレンジ」とは？','1日1つ、全員が同じ順番のブロックで60秒勝負します。何回でも挑戦できて、きょうの順位も見られます。前の日の1位の人は「きのうのチャンピオン」として出ます（同点は全員）。','ハメロ チャレンジ 60秒 チャンピオン'],
+ ['game','シキあつめ！でお金はもらえる？','もらえません。記録とランキングだけです。春・夏・秋・冬で、集めるものもルールもちがいます。','シキあつめ 四季 お金 ランキング'],
+ ['game','冬休みイベントはいつまで？','12月20日から1月7日までです。1日1回、ボーナスを受け取れます。','冬休み イベント ボーナス いつまで'],
+ ['acct','スマホを変えるときは？','「せってい」の「データ引き継ぎ」で引き継ぎコードを出して、新しいスマホで入力します。コードは50分有効で、切れてもすぐ出し直せます。引き継ぐと、もとのブラウザはログアウトされます。','引き継ぎ 機種変更 スマホ 変える コード'],
+ ['acct','ログインが切れて、もとのアカウントにもどれない','合言葉を決めていた人は「IDと合言葉でもどる」から。決めていなかった人は「運営に復旧をたのむ」から送ってね。運営が確認して、もどれるようにします。合言葉は、いまのうちに決めておくのがおすすめです。','ログイン もどれない 合言葉 復旧 アカウント 消えた'],
+ ['acct','人に見られたくない相談はどこから？','この画面の上の「運営にだけ相談する」から送れます。ここ（要望箱）に送ったものは、みんなに公開されます。','相談 ひみつ 非公開 運営'],
+ ['tg','ツナガルってなに？','アツマルのアカウントで使えるSNSです。写真やひとことを投稿して、いいね・コメント・フォロー・メッセージができます。ツナガルを開いて「アツマルでログイン」を押すと使えます。','ツナガル SNS ログイン'],
+ ['tg','ツナガルで知らない人からメッセージが来たら？','フォローしていない人からのメッセージは「リクエスト」に入ります。返事をするまでは3通までで、写真は届きません。いやな相手はブロックすると、おたがいに見えなくなります。こまったときは「…」から通報してね。','ツナガル メッセージ DM ブロック 通報 知らない人'],
+ ['tg','ツナガルの投稿はあとで直せる？','投稿してから30分のあいだ、5回まで直せます。直した投稿には「編集済み」と出ます。','ツナガル 編集 直す 投稿'],
+ ['tg','ツナガルの「ひとこま」とは？','24時間でみんなから見えなくなる、ひとことや写真1枚の投稿です（1日10件まで）。消えるものでも、ルールはふつうの投稿と同じです。','ツナガル ひとこま 24時間 消える'],
+ ['other','要望を送ると、どうなる？','運営が12時間ごとに読んで、できるものは入れて「やった！」に、むずかしいものは理由を書いて「見送り」にします。入れたときは、送った人にお知らせが届きます。同じ気持ちの要望には「それな！」を押してね。','要望 リクエスト 返事 いつ それな'],
+ ['other','テーマカラーは買う前に試せる？','Gショップのテーマカラーは「ためす」で4秒だけ見られます。','テーマ 色 Gショップ ためす'],
+];
+const QAT=[['all','よくある質問'],['biz','ビジネスの星'],['horse','競馬'],['earth','地球戦争'],['game','ゲーム'],['acct','アカウント'],['tg','ツナガル'],['other','その他']];
+let qaTab='all';
+const qaN=s=>String(s||'').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s　、。？！?!「」・（）()]/g,'');
+const QAY={'貯金':'ちょきん','資産税':'しさんぜい','税金':'ぜいきん','新聞':'しんぶん','競馬':'けいば','馬':'うま','賞金':'しょうきん','称号':'しょうごう','核':'かく','迎撃':'げいげき','軍':'ぐん','要塞':'ようさい','人的資源':'じんてきしげん','引き継ぎ':'ひきつぎ','合言葉':'あいことば','機種変更':'きしゅへんこう','相談':'そうだん','要望':'ようぼう','地球戦争':'ちきゅうせんそう','冬休み':'ふゆやすみ','四季':'しき','上限':'じょうげん','利子':'りし','子馬':'こうま','移籍':'いせき','自動':'じどう','編集':'へんしゅう','通報':'つうほう','ブロック':'ぶろっく','詐欺':'さぎ','宝くじ':'たからくじ','株':'かぶ'};
+function qaK(e){if(!e._k){let t=e[3]+' '+e[1];for(const w in QAY)if(t.includes(w))t+=' '+QAY[w];e._k=qaN(t);e._t=[...new Set((e[3]+' '+Object.keys(QAY).filter(w=>(e[3]+e[1]).includes(w)).map(w=>QAY[w]).join(' ')).split(/\s+/).map(qaN).filter(x=>x.length>=2||/\p{Script=Han}/u.test(x)))]}return e._k}
+function qaScore(q,e){if(!q)return 0;const k=qaK(e),a=qaN(e[2]);let sc=0;const words=String(q).split(/[\s　、,]+/).map(qaN).filter(Boolean);
+  for(const w of words){if(k.includes(w))sc+=3+w.length;else if(a.includes(w))sc+=1+w.length*.5;else if(e._t.some(t=>w.includes(t))){e._t.forEach(t=>{if(w.includes(t))sc+=2+t.length*.6})}else{for(let i=0;i+1<w.length;i++){const bi=w.slice(i,i+2);if(k.includes(bi))sc+=.8}}}return sc}
+function qaRender(){const q=$('qaQ').value.trim(),L=$('qaL');let rs;
+  if(q){rs=QA.map(e=>[qaScore(q,e),e]).filter(x=>x[0]>=2.2).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])}else rs=QA.filter(e=>qaTab==='all'?[0,3,9,22,29].includes(QA.indexOf(e)):e[0]===qaTab);
+  if(!rs.length){L.innerHTML='<div class="qa-none">まだ答えが見つかりませんでした。<br><a href="#form" id="qaAsk">この質問を送る</a></div>';const a=$('qaAsk');if(a)a.onclick=ev=>{ev.preventDefault();cat='other';drawCats();$('body').value=q+'について教えてください';upd();$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('body').focus(),350)};return}
+  L.innerHTML=rs.map((e,i)=>'<div class="qa-i'+(q&&i===0?' open':'')+'" style="--d:'+(i*.04).toFixed(2)+'s"><button class="qa-q" aria-expanded="'+(q&&i===0)+'"><b>Q</b><span>'+esc(e[1])+'</span><i></i></button><div class="qa-a"><div><p>'+esc(e[2])+'<small>'+esc((QAT.find(t=>t[0]===e[0])||['',''])[1])+'</small></p></div></div></div>').join('');
+  L.querySelectorAll('.qa-q').forEach(b=>b.onclick=()=>{const it=b.parentNode,on=!it.classList.contains('open');it.classList.toggle('open',on);b.setAttribute('aria-expanded',on);try{on&&navigator.vibrate&&navigator.vibrate(8)}catch(e){}})}
+function qaInit(){$('qaT').innerHTML=QAT.map(([k,n])=>'<button data-t="'+k+'" class="'+(k===qaTab?'on':'')+'">'+n+'</button>').join('');
+  $('qaT').querySelectorAll('button').forEach(b=>b.onclick=()=>{qaTab=b.dataset.t;$('qaQ').value='';$('qaT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));qaRender()});
+  let t;$('qaQ').oninput=()=>{clearTimeout(t);t=setTimeout(qaRender,160)};qaRender()}
+let qaHT;function qaHint(){clearTimeout(qaHT);qaHT=setTimeout(()=>{const v=$('body').value.trim(),el=$('qaHit');if(!el)return;if(v.length<3){el.innerHTML='';return}
+  const rs=QA.map(e=>[qaScore(v,e),e]).filter(x=>x[0]>=3.2).sort((a,b)=>b[0]-a[0]).slice(0,2);if(!rs.length){el.innerHTML='';return}
+  el.innerHTML='<div class="qa-hit"><b>もしかして、これで分かるかも</b>'+rs.map(x=>'<button data-q="'+QA.indexOf(x[1])+'">Q. '+esc(x[1][1])+'</button>').join('')+'</div>';
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=QA[+b.dataset.q];$('qaQ').value=e[1];qaRender();$('qa').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})})},400)}
+
+(async()=>{drawCats();qaInit();try{const{data}=await sb.auth.getSession();user=data&&data.session&&data.session.user}catch(e){}
   if(user){const{data:p}=await sb.from('profiles').select('name').eq('id',user.id).maybeSingle();$('who').textContent=(p&&p.name?p.name+' として':'アツマルのアカウントで')+'送るよ'}
   else{$('name').style.display='';$('who').innerHTML='アツマルを開いたことがあるスマホなら、自動で名前がつくよ'}
   load()})();
