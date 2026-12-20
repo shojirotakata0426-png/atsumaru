@@ -60,12 +60,13 @@ class CarpRig {
    if(i){
     const prev=J[i-1];
     j.heading+=follow*(prev.heading-j.heading);
-    const flutter=(.125+.68*q-.22*q**6)*sin(phase)+.063*q*sin(1.87*t-7.2*q);
+    const flutter=(.145+.73*q-.23*q**6)*sin(phase)+.095*q*sin(1.87*t-7.2*q);
     const guide=.86*j.heading+.14*head-tilt*.085*q;
     const a=guide-this.alpha+flutter-.31*gust*q;
     j.a=clamp(a,prev.a-.22,prev.a+.22);
     const tangent=(j.a+prev.a)*.5;
-    x-=15*cos(tangent);y-=15*sin(tangent);
+    const length=15*(1-.07*sin(phase+.9)*q+.065*gust);
+    x-=length*cos(tangent);y-=length*sin(tangent);
    }
    j.x=x;j.y=y;
    const turn=(.59-.27*q*q*q*q)*j.a;
@@ -284,41 +285,52 @@ function drift(c,w,h,t,count){
 function heroAngle(p,t){
  return [-.23+.075*sin(t*1.55),-.18+.075*cos(t*1.21),-.29+.069*sin(t*1.63)][p];
 }
-function hero(c,w,h,t,rigs){
+function hero(c,w,h,t,rigs,still){
  const mid=h*.425,k=Math.min(1,h/770);
- for(let i=0;i<9;i++){
+ for(let i=0;!still&&i<9;i++){
   const x=(418-((t*64+i*83)%466)),y=mid+(i-4)*25*k+sin(t+i)*8;
   c.save();c.translate(x,y);c.rotate(-.22);
   c.beginPath();c.moveTo(-42,0);c.bezierCurveTo(28,3,68,-2,82,-4);
   fill(c,null,grad(c,-42,0,82,0,'#ffffff00','#ffffffb0','#ffffff00'),1.5+i%3);
   c.restore();
  }
- streamer(c,249+18*sin(t*.92),mid-90*k+6*cos(t*1.7),.55*k,rigs[1].alpha,1,rigs[1]);
- streamer(c,284+19*sin(t*1.26),mid+87*k+6*sin(t*1.48),.46*k,rigs[2].alpha,2,rigs[2]);
- streamer(c,294+9*sin(t),mid-6*k+7*sin(t*1.6),.845*k,rigs[0].alpha,0,rigs[0]);
+ // Wind sweeps the three carp in succession. A touch on the round window
+ // sends a stronger lift through the same joints used during flight.
+ const lift=i=>rigs[i].lift||0;
+ streamer(c,249+18*sin(t*.92)+13*lift(1),mid-90*k+6*cos(t*1.7)-16*lift(1),.55*k,rigs[1].alpha,1,rigs[1]);
+ streamer(c,284+19*sin(t*1.26)+13*lift(2),mid+87*k+6*sin(t*1.48)-18*lift(2),.46*k,rigs[2].alpha,2,rigs[2]);
+ streamer(c,294+12*sin(t)+18*lift(0),mid-6*k+10*sin(t*1.6)-23*lift(0),.845*k,rigs[0].alpha,0,rigs[0]);
  for(let i=0;i<9;i++){
   const x=w*.5+cos(i*2.16)*135*k,y=mid+sin(i*2.16)*95*k;
-  glitter(c,x,y,2+Math.max(0,cos(t*3+i*4.2))*6,'#fffcde');
+  glitter(c,x,y,still?3:2+Math.max(0,cos(t*3+i*4.2))*6,'#fffcde');
  }
- drift(c,w,h,t,26);
+ drift(c,w,h,still?0:t,still?5:26);
 }
 window.Festival.spring=function(api){
- const {w,h,reduce,preview}=api;
+ const {w,h,reduce,preview,koiWind=!reduce}=api;
  let t=0;
  if(preview){
   const rigs=[0,1,2].map(i=>new CarpRig(i,heroAngle(i,0)));
-  return {draw(c){hero(c,w,h,t,rigs)},update(dt){
-   if(reduce)return;
+  let breeze=-10;
+  return {gust(){breeze=t},draw(c){hero(c,w,h,t,rigs,reduce)},update(dt){
+   if(!koiWind)return;
    while(dt>0){
     const d=Math.min(.01,dt);t+=d;dt-=d;
-    rigs.forEach((rig,i)=>rig.advance(d,heroAngle(i,t),[5.3,5.97,6.52][i]+.8*cos(t*2+i),.22*sin(t*1.3+i)));
+    if(t-breeze>4.8)breeze=t;
+    rigs.forEach((rig,i)=>{
+     const age=t-breeze-i*.095;
+     if(age>=0&&rig.lastGust!==breeze){rig.lastGust=breeze;rig.pull(1.05)}
+     const u=clamp(age/.92,0,1);
+     rig.lift=sin(Math.PI*u)**2;
+     rig.advance(d,heroAngle(i,t)-.17*sin(tau*u),[5.3,5.97,6.52][i]+.8*cos(t*2+i)+2.4*rig.lift,.22*sin(t*1.3+i));
+    });
    }
   }};
  }
- const rig=new CarpRig(0,0),scale=.285;
+ const rig=new CarpRig(0,0),scale=.316;
  let idleTime=0,angleIdle=0;
  function idle(dt){
-  if(reduce)return;
+  if(!koiWind)return;
   while(dt>0){
    const d=Math.min(.01,dt);idleTime+=d;dt-=d;
    rig.advance(d,.116*sin(idleTime*2.5),6.3+.85*cos(idleTime*2),0);
@@ -352,17 +364,28 @@ window.Festival.spring=function(api){
  function toast(x,b,text){
   fx.push({x,y:b,vx:12,vy:-46,time:0,text});
  }
+ // A single transform ties the visible cloth, the wake and the tap sparks
+ // together as the close-up settles into the playfield before gate one.
+ function anchor(){
+  const launch=koiWind?1-clamp(t/.56,0,1):0;
+  const settle=launch*launch*(3-2*launch);
+  return {x:cx+(61+6*cos(idleTime*2))*settle,y:y+(10*sin(idleTime*2.5)-5)*settle,scale:scale+.18*settle};
+ }
+ function tail(){
+  const [u,b]=rig.skin(-211,0),a=rig.alpha,p=anchor();
+  return {time:t,x:p.x+p.scale*(u*cos(a)-b*sin(a)),y:p.y+p.scale*(u*sin(a)+b*cos(a))};
+ }
  function down(){
   if(dying||ended||t-last<.068)return;
-  if(!reduce){
+  if(koiWind){
    if(t===0)angleIdle=rig.alpha;
    rig.pull(clamp((v+390)/460,.45,1.45));
   }
   last=t;v=-305;
   api.tone(74,.095,.029);api.tone(81,.085,.012,'sine',.04);
   if(!reduce){
-   const [u,b]=rig.skin(-211,0);
-   burst(cx+scale*(u*cos(rig.alpha)-b*sin(rig.alpha)),y+scale*(u*sin(rig.alpha)+b*cos(rig.alpha)),'#fff9eb',5);
+   const end=tail();
+   burst(end.x,end.y,'#fff9eb',5);
   }
  }
  function hit(g){
@@ -387,7 +410,7 @@ window.Festival.spring=function(api){
    if(f.time>(f.text ? .82 : .58))fx.splice(i,1);
   }
   if(dying){
-   if(!reduce){
+   if(koiWind){
     const impact=1-dying/.52;
     rig.advance(dt,angle+.78*impact-.24*sin(impact*Math.PI),5,0);
    }
@@ -401,12 +424,12 @@ window.Festival.spring=function(api){
   angle+=(clamp(v/620,-.4,.56)-angle)*(1-Math.exp(-13*dt));
   if(y<ceiling){v=Math.max(0,v);y=ceiling}
   if(y>=floor-10){y=floor-10;hit();if(dying)return}
+  if(koiWind)rig.advance(dt,angle+angleIdle*Math.exp(-24*t),speed*.048+Math.abs(v)*.007,clamp(v/360,-1,1));
+  else rig.advance(dt,angle,0,0); // No looping wave, but the cloth follows the player's turn.
   if(!reduce){
-   rig.advance(dt,angle+angleIdle*Math.exp(-24*t),speed*.048+Math.abs(v)*.007,clamp(v/360,-1,1));
    ribbons.forEach(r=>r.x-=speed*1.9*dt);
    if(!ribbons.length||ribbons[0].time<t-.012){
-    const [u,b]=rig.skin(-211,0),a=rig.alpha;
-    ribbons.unshift({time:t,x:cx+scale*(u*cos(a)-b*sin(a)),y:y+scale*(u*sin(a)+b*cos(a))});
+    ribbons.unshift(tail());
    }
    while(ribbons.length&&ribbons.at(-1).x< -6)ribbons.pop();
   }
@@ -491,8 +514,9 @@ window.Festival.spring=function(api){
    for(let i=0;i<3;i++){const a=i*tau/3+(reduce?0:t*1.8);flower(c,x+cos(a)*43,b+sin(a)*43,5.4,'#ff98b3')}
   }
   c.save();if(dying)c.globalAlpha=.72;
-  const recoil=dying&&!reduce?1-dying/.52:0;
-  streamer(c,cx-14*recoil,y+30*recoil*recoil-9*sin(recoil*Math.PI),scale,reduce?angle:rig.alpha,0,rig);c.restore();
+  const recoil=dying&&koiWind?1-dying/.52:0;
+  const pose=anchor();
+  streamer(c,pose.x-14*recoil,pose.y+30*recoil*recoil-9*sin(recoil*Math.PI),pose.scale,rig.alpha,0,rig);c.restore();
   for(const f of fx){
    c.save();c.globalAlpha=1-(f.time/(f.text ? .82 : .58))**2;
    if(f.text){
