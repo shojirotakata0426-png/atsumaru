@@ -27,56 +27,66 @@ function flower(c,x,y,r,f,edge='#fff2c0',angle=0){
  }
  fill(c,f,edge,.85);oval(c,0,0,2.25,2.25,'#ffcf52',edge,.55);c.restore();
 }
-// Head, eight cloth joints and a spring at the fin root. World angles
-// follow the previous joint with drag, while air moves from mouth to tail.
-// The body is drawn in cloth coordinates mapped onto those articulated ribs.
+// The hoop steers first. Each rib inherits the previous rib's heading,
+// while the travelling silk wave is applied after drag, so it stays visible.
 class CarpRig {
  constructor(p,head){
-  this.phase=[0,3,1][p];this.alpha=head;
+  this.phase=[0,2.15,4.35][p];this.alpha=head;
   this.fin=0;this.fvel=0;this.puff=0;this.flex=0;
-  this.joints=Array.from({length:9},()=>({a:head,v:0}));
+  this.wave=0;this.pressure=0;
+  this.joints=Array.from({length:17},()=>({heading:head,a:0}));
   this.advance(0,head,0,0);
  }
  pull(force){
-  this.fvel-=15*force;this.puff=1;this.flex=force;
-  for(let i=2;i<7;i++)this.joints[i].v+=force*(i-1)*.52;
+  this.fvel=Math.max(-17,this.fvel-13*force);this.pressure=Math.min(1.4,force);
+  this.wave=0;
  }
  advance(dt,head,wind,tilt){
   const J=this.joints;
-  this.phase+=wind*dt;this.alpha=head;
-  this.puff*=Math.exp(-7*dt);this.flex*=Math.exp(-9*dt);
-  const t=this.phase;
-  J[0].a=head;
-  for(let i=1;i<=8;i++){
-   const j=J[i],lag=J[i-1].a;
-   const curl=(.05+.052*i)*sin(t-i*.89)+.042*sin(t*1.78-i*1.2);
-   const target=.67*lag+.33*(head+curl-tilt*.09);
-   const f=36-i*2;
-   j.v+=((target-j.a)*f*f-1.47*f*j.v)*dt;
-   j.a=clamp(j.a+j.v*dt,lag-.29,lag+.29);
-  }
-  this.fvel+=((.32*sin(t+.8)-tilt*.28-this.fin)*360-this.fvel*24)*dt;
-  this.fin=clamp(this.fin+this.fvel*dt,-.54,.52);
+  this.phase+=wind*dt;
+  this.wave+=dt;
+  const t=this.phase,u=this.wave,force=this.pressure;
+  const pulse=q=>q<=0?0:q>=1?0:sin(q*Math.PI)**2;
+  this.puff=force*pulse(u/.23);
+  this.flex=force*(pulse(u/.19)-.48*pulse((u-.13)/.23));
+  this.alpha=head-.105*this.flex+.035*sin(t+.6);
+  J[0].heading=this.alpha;
+  J[0].a=0;
+  const follow=1-Math.exp(-44*dt);
   let x=-40,y=0;
-  for(let i=0;i<=8;i++){
-   const j=J[i],a=j.a-head;
-   if(i){x-=30*cos(a);y-=30*sin(a)}
+  for(let i=0;i<=16;i++){
+   const j=J[i],q=i/16,phase=t-4.65*q;
+   const gust=force*pulse((u-.29*q)/.225);
+   if(i){
+    const prev=J[i-1];
+    j.heading+=follow*(prev.heading-j.heading);
+    const flutter=(.125+.68*q-.22*q**6)*sin(phase)+.063*q*sin(1.87*t-7.2*q);
+    const guide=.86*j.heading+.14*head-tilt*.085*q;
+    const a=guide-this.alpha+flutter-.31*gust*q;
+    j.a=clamp(a,prev.a-.22,prev.a+.22);
+    const tangent=(j.a+prev.a)*.5;
+    x-=15*cos(tangent);y-=15*sin(tangent);
+   }
    j.x=x;j.y=y;
-   // Smoothed normals keep the stitched edges seamless at the hinges.
-   const roll=.46*a;
-   const depth=1+.046*sin(t-.88*i)+this.puff*.08*Math.max(0,1-i*.26);
-   j.nx=-sin(roll)*depth;j.ny=cos(roll)*depth;
+   const turn=(.59-.27*q*q*q*q)*j.a;
+   const depth=1+Math.min(1,q*6)*(.09*cos(phase)+.12*gust-.11*q*sin(phase)**2);
+   j.nx=-sin(turn)*depth;j.ny=cos(turn)*depth;
   }
+  this.fvel+=((.49*sin(t+.8)-tilt*.26+.34*this.flex-this.fin)*360-this.fvel*24)*dt;
+  this.fin=clamp(this.fin+this.fvel*dt,-.72,.76);
  }
  skin(u,v){
-  if(u>-40)return [u,v];
-  u=Math.max(u,-280);
-  const q=(-40-u)/30,i=Math.min(7,q|0),f=q-i,j=this.joints[i],k=this.joints[i+1];
+  if(u>=-40)return [u,v];
+  const q=Math.min(16,(-40-u)/15),i=Math.min(15,q|0),f=q-i,j=this.joints[i],k=this.joints[i+1];
+  let x=j.x+(k.x-j.x)*f,y=j.y+(k.y-j.y)*f;
   if(u< -208){
-   const tip=(-208-u)/63;
-   v+=tip*tip*(8*sin(this.phase*1.48+(v<0?2:0))+this.flex*10);
+   // The two flying points unfurl and twist at slightly different times.
+   const tip=((-208-u)/63)**2,side=clamp(v/30,-1,1),beat=this.phase-4.65;
+   x+=tip*(2+4*sin(beat*2+side*.7)+3*side*cos(beat));
+   y+=tip*(8*sin(beat-1.15)+5*sin(this.phase*1.82-1.1*side));
+   v*=1+tip*.14*sin(beat*2-.5);
   }
-  return [j.x+(k.x-j.x)*f+v*(j.nx+(k.nx-j.nx)*f),j.y+(k.y-j.y)*f+v*(j.ny+(k.ny-j.ny)*f)];
+  return [x+v*(j.nx+(k.nx-j.nx)*f),y+v*(j.ny+(k.ny-j.ny)*f)];
  }
 }
 function streamer(c,x,y,scale,angle,p,rig){
@@ -88,7 +98,7 @@ function streamer(c,x,y,scale,angle,p,rig){
  const stroke=(f,s,w)=>{c.closePath();fill(c,f,s,w)};
  // Dorsal edge and fluttering fin.
  c.beginPath();M(-53,-34);
- const fan=6*sin(t+.5)-8*rig.flex;
+ const fan=10*sin(t+.5)-11*rig.flex;
  C(-78,-57+fan*.5,-104,-56+fan,-138,-55+fan);C(-126,-48+fan,-143,-45+fan,-153,-42+fan);
  C(-143,-39,-162,-35,-169,-30);L(-68,-22);
  stroke(grad(c,0,-56,0,-23,pearl,high,deep),ink,2);
@@ -141,9 +151,10 @@ function streamer(c,x,y,scale,angle,p,rig){
  c.beginPath();M(22,-46);C(15,-12,17,12,23,46);fill(c,null,main,3);
  // Translucent pleats moving in the wind.
  for(let i=0;i<3;i++){
-  const u=-247+i*87+10*sin(t+i*2);
+  const u=-8-260*((t/tau*.31+i/3)%1);
+  c.save();c.globalAlpha*=clamp(Math.min(-8-u,u+268)/35,0,1);
   c.beginPath();M(u,-55);C(u+22,-24,u+7,17,u+4,57);L(u+35,55);C(u+29,14,u+47,-20,u+10,-55);
-  stroke(grad(c,u,0,u+36,0,'#28032300','#1806314f','#fff3b442','#fffcee00'));
+  stroke(grad(c,u,0,u+38,0,'#28032300','#1806314f','#fff3b44c','#fffcee00'));c.restore();
  }
  c.beginPath();M(-194,-23);C(-103,-31,-61,-39,30,-31);
  L(30,-21);C(-65,-27,-108,-26,-194,-20);stroke('#fffce340');
@@ -184,7 +195,7 @@ function streamer(c,x,y,scale,angle,p,rig){
  oval(c,-12,-6,13,13,'#121531');
  oval(c,-7+sin(t)*1.1,-12+rig.fin*3,5.8,5.8,'#fff');oval(c,-18,-1,2.4,2.4,'#bcecff');
  oval(c,-10,29,11,3.1,'#ffecd3b0');
- const rim=1+.12*sin(t*.62)+rig.puff*.23;
+ const rim=1+.2*sin(t*.75)+rig.puff*.56;
  oval(c,36,0,9.5*rim,40.8,grad(c,27,0,46,0,'#5b122f',ink,main),gold,3.2);
  oval(c,37,1,5.6*rim,32,'#271532bb','#fffbdc88',1.1);
  c.restore();
@@ -282,9 +293,9 @@ function hero(c,w,h,t,rigs){
   fill(c,null,grad(c,-42,0,82,0,'#ffffff00','#ffffffb0','#ffffff00'),1.5+i%3);
   c.restore();
  }
- streamer(c,249+18*sin(t*.92),mid-79*k+9*cos(t*1.7),.55*k,rigs[1].alpha,1,rigs[1]);
- streamer(c,284+19*sin(t*1.26),mid+77*k+8*sin(t*1.48),.46*k,rigs[2].alpha,2,rigs[2]);
- streamer(c,294+9*sin(t),mid-6*k+9*sin(t*1.6),.845*k,rigs[0].alpha,0,rigs[0]);
+ streamer(c,249+18*sin(t*.92),mid-90*k+6*cos(t*1.7),.55*k,rigs[1].alpha,1,rigs[1]);
+ streamer(c,284+19*sin(t*1.26),mid+87*k+6*sin(t*1.48),.46*k,rigs[2].alpha,2,rigs[2]);
+ streamer(c,294+9*sin(t),mid-6*k+7*sin(t*1.6),.845*k,rigs[0].alpha,0,rigs[0]);
  for(let i=0;i<9;i++){
   const x=w*.5+cos(i*2.16)*135*k,y=mid+sin(i*2.16)*95*k;
   glitter(c,x,y,2+Math.max(0,cos(t*3+i*4.2))*6,'#fffcde');
@@ -304,13 +315,13 @@ window.Festival.spring=function(api){
    }
   }};
  }
- const rig=new CarpRig(0,0);
- let idleTime=0;
+ const rig=new CarpRig(0,0),scale=.285;
+ let idleTime=0,angleIdle=0;
  function idle(dt){
   if(reduce)return;
   while(dt>0){
    const d=Math.min(.01,dt);idleTime+=d;dt-=d;
-   rig.advance(d,.085*sin(idleTime*2),5.4,0);
+   rig.advance(d,.116*sin(idleTime*2.5),6.3+.85*cos(idleTime*2),0);
   }
  }
  const ceiling=92, floor=h-22, top=post(true,h),bottom=post(false,h),cx=111;
@@ -343,10 +354,16 @@ window.Festival.spring=function(api){
  }
  function down(){
   if(dying||ended||t-last<.068)return;
-  if(!reduce)rig.pull(clamp((v+390)/460,.45,1.45));
+  if(!reduce){
+   if(t===0)angleIdle=rig.alpha;
+   rig.pull(clamp((v+390)/460,.45,1.45));
+  }
   last=t;v=-305;
   api.tone(74,.095,.029);api.tone(81,.085,.012,'sine',.04);
-  burst(cx-48,y+8,'#fff9eb',5);
+  if(!reduce){
+   const [u,b]=rig.skin(-211,0);
+   burst(cx+scale*(u*cos(rig.alpha)-b*sin(rig.alpha)),y+scale*(u*sin(rig.alpha)+b*cos(rig.alpha)),'#fff9eb',5);
+  }
  }
  function hit(g){
   if(invul>0)return;
@@ -370,7 +387,10 @@ window.Festival.spring=function(api){
    if(f.time>(f.text ? .82 : .58))fx.splice(i,1);
   }
   if(dying){
-   if(!reduce)rig.advance(dt,angle,4,0);
+   if(!reduce){
+    const impact=1-dying/.52;
+    rig.advance(dt,angle+.78*impact-.24*sin(impact*Math.PI),5,0);
+   }
    dying-=dt;
    if(dying<=0){ended=true;api.end(score,passed+'門を突破　桜 '+(score-passed*10)/5+'個')}
    return;
@@ -382,13 +402,13 @@ window.Festival.spring=function(api){
   if(y<ceiling){v=Math.max(0,v);y=ceiling}
   if(y>=floor-10){y=floor-10;hit();if(dying)return}
   if(!reduce){
-   rig.advance(dt,angle,speed*.054+Math.abs(v)*.009,clamp(v/360,-1,1));
+   rig.advance(dt,angle+angleIdle*Math.exp(-24*t),speed*.048+Math.abs(v)*.007,clamp(v/360,-1,1));
    ribbons.forEach(r=>r.x-=speed*1.9*dt);
-   if(!ribbons.length||ribbons[0].x<cx-49){
-    const [u,b]=rig.skin(-185,0);
-    ribbons.unshift({x:cx-47,y:y+.255*(u*sin(angle)+b*cos(angle))});
+   if(!ribbons.length||ribbons[0].time<t-.012){
+    const [u,b]=rig.skin(-211,0),a=rig.alpha;
+    ribbons.unshift({time:t,x:cx+scale*(u*cos(a)-b*sin(a)),y:y+scale*(u*sin(a)+b*cos(a))});
    }
-   if(ribbons.at(-1).x< -6)ribbons.pop();
+   while(ribbons.length&&ribbons.at(-1).x< -6)ribbons.pop();
   }
   for(const g of gates){
    g.x-=speed*dt;g.center=g.base+g.a*sin(t*1.72+g.n*6.77);
@@ -455,8 +475,14 @@ window.Festival.spring=function(api){
   }
   for(let j=-1;j<=1&&ribbons.length>1;j++){
    c.beginPath();
-   ribbons.forEach(({x,y},i)=>c.lineTo(x,y+j*(3+i*.23)+sin(t*9-i*.45)*i*.21));
-   fill(c,null,grad(c,0,0,cx-40,0,'#ffffff00',petals===3?'#ffe999':j===0?'#ffcc9d':'#fffffff5'),j===0?3:1.8);
+   let prev;
+   ribbons.forEach(({x,y},i)=>{
+    const b=y+j*(3+i*.23)+sin(t*9-i*.45)*i*.21;
+    if(!i)c.moveTo(x,b);
+    else c.quadraticCurveTo(prev.x,prev.b,(prev.x+x)*.5,(prev.b+b)*.5);
+    prev={x,b};
+   });
+   fill(c,null,grad(c,0,0,cx-54,0,'#ffffff00',petals===3?'#ffe999':j===0?'#ffd6a0b0':'#ffffffe3'),j===0?2.6:1.6);
   }
   if(petals===3||invul>0){
    const x=cx-20*cos(angle),b=y-20*sin(angle);
@@ -465,7 +491,8 @@ window.Festival.spring=function(api){
    for(let i=0;i<3;i++){const a=i*tau/3+(reduce?0:t*1.8);flower(c,x+cos(a)*43,b+sin(a)*43,5.4,'#ff98b3')}
   }
   c.save();if(dying)c.globalAlpha=.72;
-  streamer(c,cx,y,.255,reduce?angle:rig.alpha,0,rig);c.restore();
+  const recoil=dying&&!reduce?1-dying/.52:0;
+  streamer(c,cx-14*recoil,y+30*recoil*recoil-9*sin(recoil*Math.PI),scale,reduce?angle:rig.alpha,0,rig);c.restore();
   for(const f of fx){
    c.save();c.globalAlpha=1-(f.time/(f.text ? .82 : .58))**2;
    if(f.text){
