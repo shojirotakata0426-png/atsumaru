@@ -467,6 +467,12 @@ a{color:inherit}
 @keyframes pqIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.welcome .mark circle,.welcome .mark path{stroke-dashoffset:0}}
 
+/* v276：ふりかえりの期間と、投稿にのせるものをえらぶ */
+.rv-per{font-size:12px;opacity:.7;margin-top:6px;letter-spacing:.04em}
+.rv-opt{display:flex;flex-direction:column;gap:2px;margin:4px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;text-align:left}
+.rv-opt small{font-size:11.5px;opacity:.7;margin-bottom:4px}.rv-opt label{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14px;cursor:pointer}
+.rv-opt input{width:20px;height:20px;accent-color:var(--accent,#d9573b);flex:none}
+.rv-opt label span{transition:opacity .2s}.rv-opt input:not(:checked)+span{opacity:.55;text-decoration:line-through;text-decoration-thickness:1px}
 /* ことしのツナガル（2026ふりかえり） */
 .rvb{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;position:relative;overflow:hidden;animation:up .45s ease both}
 .rvb .rvb-y{font-family:var(--min);font-size:22px;line-height:1;color:var(--shu);letter-spacing:.02em;border-right:1px solid var(--line);padding-right:12px}
@@ -708,7 +714,7 @@ async function vReview(){setNav("");if(!ME){needLogin();return vHome()}
   var r=null;try{r=await rpc("tg_review")}catch(e){}if(CUR!=="review")return;var w=$("rvw");
   if(!r||!r.ok){w.innerHTML='<p class="rv-note" style="text-align:center;padding:30px 0">読みこめませんでした。時間をおいて、もう一度ひらいてください。</p>';return}
   var nm=(r.user&&r.user.name)||"あなた",f=r.first?new Date(r.first):null;
-  var h='<section class="rv-c rv-cover"><div class="y">'+"2026".split("").map(function(c,i){return '<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>'}).join("")+'</div><div class="t">'+esc(nm)+'さんの ことしのツナガル</div>'+
+  var h='<section class="rv-c rv-cover"><div class="y">'+"2026".split("").map(function(c,i){return '<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>'}).join("")+'</div><div class="t">'+esc(nm)+'さんの ことしのツナガル</div><div class="rv-per">ツナガルが始まった 12月5日 から きょうまで</div>'+
     '<div class="n">'+(f?"はじめての投稿："+(f.getMonth()+1)+"月"+f.getDate()+"日":"まだ投稿はありません")+'</div><i class="ln"></i></section>';
   h+='<section class="rv-c"><h3><i>壱</i>書いたもの</h3><div class="rv-g"><div class="wide"><b data-cu="'+(r.posts|0)+'">'+(r.posts|0)+'</b><small>件の投稿</small></div>'+
     '<div><b data-cu="'+(r.photos|0)+'">'+(r.photos|0)+'</b><small>写真つきの投稿</small></div><div><b data-cu="'+(r.moments|0)+'">'+(r.moments|0)+'</b><small>ひとこま</small></div>'+
@@ -719,10 +725,10 @@ async function vReview(){setNav("");if(!ME){needLogin();return vHome()}
     ((r.followers|0)+(r.following|0)?'':'<p class="rv-note">「さがす」から、好きなことが同じ人を見つけてみよう。</p>')+'</section>';
   var tg=r.tags||[];if(tg.length)h+='<section class="rv-c"><h3><i>四</i>よく使ったタグ</h3><div class="rv-tags">'+tg.map(function(t,i){return '<a href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(120+i*80)+'ms">#'+esc(t)+'</a>'}).join("")+'</div></section>';
   if(r.top&&r.top.id)h+='<section class="rv-c"><h3><i>'+(tg.length?"五":"四")+'</i>いちばん反応があった投稿</h3><div id="rvTop"></div></section>';
-  h+='<section class="rv-c rv-end"><p>来年も、好きなことでつながろう。</p><button class="btn" id="rvPost">ふりかえりを投稿する</button><p class="rv-note">数字は2026年の分です（非表示になったものはふくみません）。フォロワーは今の人数です。</p></section>';
+  h+='<section class="rv-c rv-end"><p>来年も、好きなことでつながろう。</p><div class="rv-opt"><small>投稿にのせるもの（投稿の数はいつものります）</small><label><input type="checkbox" id="rvoL" checked><span>受け取ったいいね</span></label><label><input type="checkbox" id="rvoD" checked><span>書きこんだ日</span></label>'+(tg.length?'<label><input type="checkbox" id="rvoT"><span>よく使ったタグ</span></label>':'')+'</div><button class="btn" id="rvPost">ふりかえりを投稿する</button><p class="rv-note">投稿する前に、文を確かめたり書きかえたりできます。</p><p class="rv-note">数字は2026年の分です（非表示になったものはふくみません）。フォロワーは今の人数です。</p></section>';
   w.innerHTML=h;
   if(r.top&&r.top.id){var tb=$("rvTop");if(tb){var el=postEl(r.top);el.style.margin="0";tb.appendChild(el)}}
-  $("rvPost").onclick=function(){compose(null,"ことしのツナガル\n投稿 "+(r.posts|0)+"件 ・ 受け取ったいいね "+(r.likes|0)+" ・ 書きこんだ日 "+(r.days|0)+"日\n来年もよろしくね\n\n#ことしのツナガル")};
+  $("rvPost").onclick=function(){var ck=function(id){var e=$(id);return !!(e&&e.checked)};var ln=["投稿 "+(r.posts|0)+"件"];if(ck("rvoL"))ln.push("受け取ったいいね "+(r.likes|0));if(ck("rvoD"))ln.push("書きこんだ日 "+(r.days|0)+"日");var tx="ことしのツナガル\n"+ln.join(" ・ ")+"\n";if(ck("rvoT")&&tg.length)tx+="よく使ったタグ："+tg.slice(0,3).map(function(t){return "#"+t}).join(" ")+"\n";compose(null,tx+"来年もよろしくね\n\n#ことしのツナガル")};
   var cs=w.querySelectorAll(".rv-c");var show=function(c){if(c.classList.contains("in"))return;c.classList.add("in");rvCount(c)};
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.18});cs.forEach(function(c,i){if(i<2)setTimeout(function(){show(c)},i*120);else io.observe(c)})}else cs.forEach(show)}
 async function vSaved(){setNav("");if(!ME){needLogin();return vHome()}APP.innerHTML=topbar("しおり",1)+'<p class="svd-note">しおりは、この端末にだけ保存されます。ほかの人には見えません。</p><div id="svd">'+skel(3)+'</div>';
