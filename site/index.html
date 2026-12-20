@@ -1643,6 +1643,12 @@ body.no-motion .leaf,body.no-motion .logo::after,body.no-motion #todayCard::befo
 .ph-sign{position:relative;text-align:center;padding:14px 10px;border-radius:16px;margin-bottom:10px;background:linear-gradient(180deg,#2a0a2a,#120618);border:2px solid #ff3bd0;box-shadow:0 0 18px rgba(255,60,210,.45),inset 0 0 18px rgba(255,60,210,.3);overflow:hidden}
 .ph-sign b{display:block;font:900 20px/1 sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 0 8px #ff3bd0,0 0 16px #ff3bd0;animation:phneon 2.4s infinite}.ph-sign span{font-size:11px;color:#ffb8f0;letter-spacing:.2em}@keyframes phneon{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.6}}
 .ph-sign i{position:absolute;top:6px;width:6px;height:6px;border-radius:50%;background:#ffd34d;box-shadow:0 0 8px #ffd34d;animation:fxp 1s infinite}.ph-sign i:nth-of-type(1){left:10px}.ph-sign i:nth-of-type(2){right:10px;animation-delay:.3s}.ph-sign i:nth-of-type(3){left:50%;top:auto;bottom:4px;animation-delay:.6s}
+.ph-rate.ph-grid,.bz-chips.ph-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bz-chips.ph-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.ph-rate.ph-grid button,.bz-chips.ph-grid button{min-width:0;height:38px;padding:0 1px;white-space:nowrap;font-size:clamp(11px,3.2vw,13px);font-variant-numeric:tabular-nums}
+.ph-grid+.bz-btns .cta{padding-inline:2px;white-space:nowrap;font-size:clamp(12px,3.4vw,15px)}
+.ph-price{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 6px;font-size:12px;color:var(--sub)}
+.ph-price b{color:var(--ink);font-size:14px}
 .ph-rate,.ph-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;align-items:center;scrollbar-width:none}.ph-rate span{font-size:11px;color:var(--sub);flex:0 0 auto}.ph-rate button,.ph-tabs button{flex:0 0 auto;height:30px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:12px;font-weight:700}.ph-rate button.on,.ph-tabs button.on{background:var(--acc);color:#1a0d06;border-color:var(--acc)}
 .ph-cmpbar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:rgba(80,160,255,.15);margin-bottom:8px;font-size:12px}.ph-cmpbar span{flex:1}.ph-cmpbar button{border:0;border-radius:8px;padding:5px 10px;font-weight:800;background:#4ab0ff;color:#fff}.ph-cmpbar button+button{background:rgba(255,255,255,.15)}
 .ph-island{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:16px;background:repeating-linear-gradient(90deg,#3a1a10 0 2px,#4a2414 2px 14px);margin-bottom:10px;box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
@@ -3380,7 +3386,7 @@ function bzClose(){$('bzModal').classList.remove('on')}
 async function bzTaxCheck(){try{const{data,error}=await sb.rpc('biz_tax_me');if(error||!data||!data.ok)return;if(data.tax>0||data.bi>0){const lines=[];if(data.tax>0)lines.push('1000万円をこえた分に 資産税 '+yen(data.tax)+' がかかりました');if(data.bi>0)lines.push('みんなの基金から '+yen(data.bi)+' もらいました！');lines.push('いまの基金：'+yen(data.pool||0));if(typeof marunSay==='function')marunSay(lines);else toast(lines.join('\n'),5000);if(data.tax||data.bi)bizLoad()}}catch(e){}}
 async function bizEnter(tab){bizUI();if(!tab&&!BZ._restored){BZ._restored=1;const lt=localStorage.getItem('biz_tab');if(lt&&BZ_TABS.some(x=>x[0]===lt))BZ.tab=lt}document.body.classList.add('in-biz');$('bizUI').classList.add('on');if(tab)BZ.tab=tab;await bizLoad();bizTab(BZ.tab);bzTaxCheck();clearInterval(BZ.timer);BZ.timer=setInterval(bizTick,1000);mis&&mis('biz');
   if(!localStorage.getItem('biz_help')){localStorage.setItem('biz_help','1');setTimeout(bizHelp,500)}}
-function bizExit(){document.body.classList.remove('in-biz');const u=$('bizUI');if(u)u.classList.remove('on');clearInterval(BZ.timer);cancelAnimationFrame(BZ.raf);bzClose()}
+function bizExit(){if(PH.view==='play')phStop();document.body.classList.remove('in-biz');const u=$('bizUI');if(u)u.classList.remove('on');clearInterval(BZ.timer);cancelAnimationFrame(BZ.raf);bzClose()}
 async function bizLoad(){const d=await bzRpc('biz_me');if(d){BZ.me=d;if(d.net)bump('bizNet',+d.net,'max');try{localStorage.setItem('biz_items',JSON.stringify(d.items||[]))}catch(e){}}bzCashShow()}
 function bzCashShow(){const c=$('bzCash');if(!c||!BZ.me)return;const to=+BZ.me.cash,from=BZ.shown==null?to:BZ.shown;BZ.shown=to;cancelAnimationFrame(BZ.cashRaf);if(from===to){c.innerHTML='🪙 '+yen(to);return}
   const d=to-from,t0=performance.now(),dur=Math.min(1200,400+Math.abs(d)/50);c.classList.remove('up','dn');void c.offsetWidth;c.classList.add(d>0?'up':'dn');
@@ -3389,7 +3395,7 @@ function bzCashShow(){const c=$('bzCash');if(!c||!BZ.me)return;const to=+BZ.me.c
 function bzRemember(t){const g=BZ_GRP.find(x=>x[3].includes(t));if(g){BZ.grpLast=BZ.grpLast||{};BZ.grpLast[g[0]]=t}}
 function bzGrpOf(t){return (BZ_GRP.find(g=>g[3].includes(t))||BZ_GRP[0])}
 function bizTab(t){BZ.tab=t;bzRemember(t);{const g=bzGrpOf(t);document.querySelectorAll('#bzGrp button').forEach(b=>b.classList.toggle('on',b.dataset.g===g[0]));document.querySelectorAll('#bzTabs button').forEach(b=>{b.style.display=g[3].includes(b.dataset.t)?'':'none'});const bt=$('bzTabs');if(bt)bt.classList.toggle('hide',g[3].length<2)}try{localStorage.setItem('biz_tab',t)}catch(e){}amTrack('biz_'+t);cancelAnimationFrame(BZ.raf);document.querySelectorAll('#bzTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const tb=document.querySelector('#bzTabs button.on');if(tb)tb.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-  if(t!=='pachi')phStop();const b=$('bzBody');const same=BZ._lt===t;BZ._lt=t;if(!same){scrollTop0(b);b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}({home:bzHome,stock:bzStock,prop:bzProp,fx:bzFxTab,race:bzRace,pachi:bzPachi,kuji:bzKuji,roul:bzRoul,hl:bzHL,work:bzWork,co:()=>bzCo(),friends:bzFriends,shop:bzShop,rank:bzRank,vs:bzVs}[t]||bzHome)()}
+  if(t!=='pachi'||PH.view==='play')phStop();const b=$('bzBody');const same=BZ._lt===t;BZ._lt=t;if(!same){scrollTop0(b);b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}({home:bzHome,stock:bzStock,prop:bzProp,fx:bzFxTab,race:bzRace,pachi:bzPachi,kuji:bzKuji,roul:bzRoul,hl:bzHL,work:bzWork,co:()=>bzCo(),friends:bzFriends,shop:bzShop,rank:bzRank,vs:bzVs}[t]||bzHome)()}
 function bizTick(){if(BZ.tab==='race'){bzRaceTick();if(Date.now()-(BZ.whoAt||0)>10000){BZ.whoAt=Date.now();bzRaceWho()}}bzLiveTick()}
 /* いま遊んでいる人・賭けている人 */
 const BZ_LK={pachinko:['🎰','パチンコ'],scratch:['🎟️','スクラッチ'],roulette:['🎡','ルーレット'],hl:['🃏','ハイ＆ロー'],bet:['🏇','競馬'],race:['🏇','競馬'],fx:['💱','FX']};
@@ -3897,13 +3903,18 @@ async function bzProp(){const b=$('bzBody');b.innerHTML='<div class="bz-card"><p
 /* ---------- パチンコ ---------- */
 const PC={R:10,dx:28,dy:27,y0:150,W:360,H:500,pk:[50,8,3,2,0,0,0,2,3,8,50],col:['#ff3b5c','#ff7ab0','#ff9d3d','#ffd23a','#2d2748','#2d2748','#2d2748','#ffd23a','#ff9d3d','#ff7ab0','#ff3b5c']};
 function bzPachiEasy(){PH.no='easy';PH.view='easy';const b=$('bzBody');b.innerHTML='<div class="ph-top" id="phTop"></div><div class="bz-card bz-pachi"><div class="ph-easyh">🎯 簡単台 ・ 1玉ずつ、落ちた穴で払い戻しが決まる</div><canvas id="bzPc" width="360" height="500"></canvas><div class="bz-reel" id="bzReel"><span>7</span><span>7</span><span>7</span></div></div>'+
-  '<div class="bz-card"><div class="bz-chips">'+[100,1000,10000,100000,1000000,10000000].map(v=>'<button data-a="'+v+'" class="'+(BZ.pBet===v?'on':'')+'">'+chipY(v)+'</button>').join('')+'</div><div class="bz-btns"><button class="cta" id="bzShoot">1玉（'+yen(BZ.pBet)+'）</button><button class="cta" id="bzShoot10">10玉（'+yen(BZ.pBet*10)+'）</button></div>'+
+  '<div class="bz-card"><div class="ph-price"><b>1玉の金額</b></div><div class="bz-chips ph-grid">'+PH_RATES.slice(1).map(v=>'<button data-a="'+v+'" class="'+(BZ.pBet===v?'on':'')+'">'+phAmount(v)+'</button>').join('')+'</div><div class="bz-btns"><button class="cta" id="bzShoot">1玉（'+phAmount(BZ.pBet)+'）</button><button class="cta" id="bzShoot10">10玉（'+phAmount(BZ.pBet*10)+'）</button></div>'+
   '<p class="bz-note">ボタンは連打OK！ 玉は10段のクギを転がって、<b>落ちた穴</b>で払い戻しが決まります。外側ほど高配当（×50・×8・×3・×2）、まん中の3つはハズレ。当たりは約34%、平均では賭け金の約98%が戻ります。</p><div id="bzPlog"></div></div>';
-  b.querySelectorAll('.bz-chips button').forEach(x=>x.onclick=()=>{hap(5);BZ.pBet=+x.dataset.a;b.querySelectorAll('.bz-chips button').forEach(y=>y.classList.toggle('on',y===x));$('bzShoot').textContent='1玉（'+yen(BZ.pBet)+'）';$('bzShoot10').textContent='10玉（'+yen(BZ.pBet*10)+'）'});
+  b.querySelectorAll('.bz-chips button').forEach(x=>x.onclick=()=>{hap(5);BZ.pBet=+x.dataset.a;b.querySelectorAll('.bz-chips button').forEach(y=>y.classList.toggle('on',y===x));$('bzShoot').textContent='1玉（'+phAmount(BZ.pBet)+'）';$('bzShoot10').textContent='10玉（'+phAmount(BZ.pBet*10)+'）'});
   $('bzShoot').onclick=()=>bzShoot(1);$('bzShoot10').onclick=()=>bzShoot(10);bzPcInit();phTopBar();if(!PH.hall)phLoadHall().then(phTopBar)}
 /* ===================== パチンコホール ===================== */
 const PH={hall:null,no:null,rate:100,view:'',st:null,favLocal:[]};
-const PH_RATES=[[10,'1玉10'],[100,'1玉100'],[1000,'1玉1000'],[10000,'1玉1万']];
+const PH_RATES=[10,100,1000,1e4,1e5,1e6,1e7,1e8,1e9,1e10];
+function phAmount(v){return v>=1e8&&v%1e8===0?v/1e8+'億':v>=1e4&&v%1e4===0?v/1e4+'万':yen(v)}
+function phRateFor(no){return phModelOf(no)==='piero'?Math.min(PH.rate,10000):PH.rate}
+function phRateText(no){return phModelOf(no)==='piero'?'1枚 '+phAmount(phRateFor(no)*5):'1玉 '+phAmount(PH.rate)}
+let phPending=Promise.resolve();
+function phOrder(fn){const next=phPending.then(fn);phPending=next.catch(()=>{});return next}
 const PH_SPEC_LOCAL={mid:{name:'ギャラクシー大冒険',maker:'アツマル電機',type:'ミドル',p:319.7,rush_in:.5,jt:100,st:158,pr:99.4,heso_r:3,rush_r:[[10,.6],[3,.4]],lt:0},
  light:{name:'さくら夢物語',maker:'ハナミ工業',type:'ライトミドル',p:199.8,rush_in:.6,jt:50,st:145,pr:77,heso_r:4,rush_r:[[10,.5],[4,.5]],lt:0},
  ama:{name:'ぷちネコ甘デジ',maker:'ニャンコ技研',type:'甘デジ',p:99.9,rush_in:.5,jt:30,st:55,pr:39.9,heso_r:5,rush_r:[[10,.3],[5,.7]],lt:0},
@@ -3918,7 +3929,7 @@ function phData(u,y){const r=y?u.yday:u.today,s=y?u.simy:u.sim,m=u.model;if(m===
 async function phLoadHall(){try{const{data}=await sb.rpc('ph_hall');if(data&&data.units){PH.hall=data;if(data.me&&!PH.no){PH.st=data.me}return data}}catch(e){}return null}
 function bzPachi(){const last=(()=>{try{return JSON.parse(localStorage.getItem('ph_last')||'null')}catch(e){return null}})();
   if(last&&last.no==='easy'){bzPachiEasy();return}
-  if(last&&last.no){PH.rate=last.rate||100;phOpen(last.no,true);phLoadHall().then(()=>{if(PH.view==='play')phTopBar()});return}
+  if(last&&last.no){PH.rate=PH_RATES.includes(last.rate)?last.rate:100;phOpen(last.no,true);phLoadHall().then(()=>{if(PH.view==='play')phTopBar()});return}
   phHallView()}
 function phSaveLast(no){try{localStorage.setItem('ph_last',JSON.stringify({no,rate:PH.rate}))}catch(e){}}
 function phTopBar(){const t=$('phTop');if(!t)return;const favs=PH.hall?PH.hall.units.filter(u=>u.myfav):[];
@@ -4020,7 +4031,9 @@ function phHallDraw(){const H=document.querySelector('.ph-hall');if(!H||!PH.hall
   const all=PH.hall.units;let rows;
   if(f==='fav')rows=[['fav','★ お気に入り',all.filter(u=>u.myfav)]];else rows=G.filter(g=>f==='all'||f===g[0]).map(g=>[g[0],g[1],all.filter(u=>u.model===g[0])]);
   H.innerHTML='<div class="ph-sign sm"><b>GALAXY HALL</b><span>パチンコ ＆ スロット</span><i></i><i></i><i></i></div>'+(phBoom()?'<div class="ph-boom on">🔥 今日は爆発デー！ <b>出玉そのまま大放出</b><small>2日に1回の大チャンス</small></div>':'<div class="ph-boom">😌 今日はふつうの日 <b>明日は🔥爆発デー</b><small>ふつうの日はひかえめ（それでもちょい勝ち設計）</small></div>')+
-   '<div class="ph-rate"><span>レート</span>'+PH_RATES.map(([v,l])=>'<button data-rate="'+v+'" class="'+(PH.rate===v?'on':'')+'">'+l+'</button>').join('')+'</div>'+
+   '<div class="ph-price"><b>1玉の金額</b><span>スロットは1枚 '+phAmount(Math.min(PH.rate,10000)*5)+'</span></div>'+
+   '<div class="ph-rate ph-grid">'+PH_RATES.map(v=>'<button data-rate="'+v+'" aria-pressed="'+(PH.rate===v)+'" class="'+(PH.rate===v?'on':'')+'">'+phAmount(v)+'</button>').join('')+'</div>'+
+   (PH.rate>10000||PH.st?.rate>10000?'<p class="bz-note">10万以上のレートへの変更・解除で、天井と連チャンはリセットされます。</p>':'')+
    '<div class="ph-tabs">'+tabs.map(([k,l])=>'<button data-f="'+k+'" class="'+(f===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+
    (PH.cmp&&PH.cmp.length?'<div class="ph-cmpbar"><span>比較：'+PH.cmp.map(n=>n+'番').join('・')+'</span><button id="phCmpGo">くらべる</button><button id="phCmpX">×</button></div>':'')+
    rows.map(([k,name,U])=>{const sp=k==='fav'?null:phSpec(k);return '<div class="pc-isl"><div class="pc-ih"><b>'+name+'</b>'+(sp?'<span>'+PH_THEME[k][2]+' '+esc(sp.name)+(k==='piero'?' ・ 設定1〜6':' ・ 1/'+Math.round(sp.p))+'</span>':'')+'</div>'+
@@ -4053,18 +4066,33 @@ function phDetail(no){const u=PH.hall.units.find(x=>x.no===no),sp=phSpec(u.model
    (!slot&&d.hist.length?'<p class="bz-lbl">本日の大当り履歴</p><div class="ph-hist">'+d.hist.slice(0,10).map(h=>'<span class="'+h.k+'">'+h.at+' '+(h.k==='lt'?'LT':h.k==='rush'?'RUSH':'通常')+' '+h.r+'R</span>').join('')+'</div>':'')+
    (slot?'<p class="bz-note">スロットは毎日、台ごとに設定（1〜6）が変わります。合算が軽い台は高設定かも？</p>':'')+
    (u.favs&&u.favs.length?'<p class="bz-lbl">この台がお気に入りの人</p><div class="ph-favs">'+u.favs.map(f=>'<span>'+avH(f.avatar)+esc(f.name)+'</span>').join('')+'</div>':'')+
-   '<div class="bz-btns col"><button class="cta" id="phSit">この台で打つ（'+PH_RATES.find(r=>r[0]===PH.rate)[1]+'）</button><button class="ghost" id="phFavB">'+(u.myfav?'★ お気に入り解除':'☆ お気に入り')+'</button><button class="ghost" id="phCmpB">'+((PH.cmp||[]).includes(no)?'比較から外す':'⚖️ 比較に追加')+'</button></div></div>');
+   '<div class="bz-btns col"><button class="cta" id="phSit">この台で打つ（'+phRateText(no)+'）</button><button class="ghost" id="phFavB">'+(u.myfav?'★ お気に入り解除':'☆ お気に入り')+'</button><button class="ghost" id="phCmpB">'+((PH.cmp||[]).includes(no)?'比較から外す':'⚖️ 比較に追加')+'</button></div></div>');
   $('phSit').onclick=()=>{$('bzModal').classList.remove('on');phOpen(no)};$('phFavB').onclick=()=>{phFav(no);$('bzModal').classList.remove('on')};$('phCmpB').onclick=()=>{PH.cmp=PH.cmp||[];PH.cmp=PH.cmp.includes(no)?PH.cmp.filter(y=>y!==no):PH.cmp.concat(no).slice(-3);$('bzModal').classList.remove('on');if(PH.view==='hall')phHallDraw();toast(PH.cmp.length>=2?'「くらべる」で比較できるよ':'もう1台えらぶと比較できるよ')}}
 function phCompare(){const U=PH.cmp.map(n=>PH.hall.units.find(x=>x.no===n)).filter(Boolean);if(U.length<2){toast('2台以上えらんでね');return}
   const R=[['機種',u=>esc(phSpec(u.model).name)],['タイプ',u=>esc(phSpec(u.model).type)],['確率',u=>u.model==='piero'?'設定次第':'1/'+phSpec(u.model).p],['本日',u=>{const d=phData(u);return u.model==='piero'?'B'+d.big+' R'+d.reg:d.hits+'回'}],['現在',u=>phData(u).cur+(u.model==='piero'?'G':'回転')],['昨日',u=>{const d=phData(u,true);return u.model==='piero'?'B'+d.big+' R'+d.reg:d.hits+'回'}],['最大連',u=>u.model==='piero'?'–':phData(u).chain+'連'],['お気に入り',u=>'★'+(u.fav||0)]];
   bzModal('<h4>台をくらべる</h4><table class="ph-tb cmp"><tr><th></th>'+U.map(u=>'<th>'+u.no+'番</th>').join('')+'</tr>'+R.map(r=>'<tr><th>'+r[0]+'</th>'+U.map(u=>'<td>'+r[1](u)+'</td>').join('')+'</tr>').join('')+'</table><div class="bz-btns">'+U.map(u=>'<button class="ghost" data-sitc="'+u.no+'">'+u.no+'番で打つ</button>').join('')+'</div>');
   document.querySelectorAll('[data-sitc]').forEach(x=>x.onclick=()=>{$('bzModal').classList.remove('on');phOpen(+x.dataset.sitc)})}
 /* ---------- 台を開く ---------- */
-async function phOpen(no,quick){document.body.classList.add('ph-playing');const bb=$('bzBody');if(bb)scrollTop0(bb);PH.no=no;PH.model=phModelOf(no);PH.view='play';phSaveLast(no);const b=$('bzBody');
-  b.innerHTML='<div class="ph-top" id="phTop"></div><div id="phPlay"></div>';phTopBar();
-  if(PH.model==='piero')slotInit();else pkInit();
-  try{const{data}=await sb.rpc('ph_sit',{p_no:no,p_rate:PH.rate});if(data&&data.ok){PH.st=data.state;if(PH.model==='piero')slotState();else pkState()}else if(data&&data.msg)toast(data.msg)}catch(e){}}
-function phStop(){{const m=$('marunBox');if(m)m.remove()}{const f=$('pkFS');if(f)f.className=''}document.body.classList.remove('ph-playing');if(window.PK){if(PK.onRs)removeEventListener('resize',PK.onRs);PK.on=false;cancelAnimationFrame(PK.raf);clearInterval(PK.flushT);if(PK.fired>0)pkFlush()}if(window.SL){SL.auto=false;clearTimeout(SL.t)}PH.view=''}
+async function phOpen(no,quick){
+  if(PH.view==='play')phStop();
+  const token=PH.openId=(PH.openId||0)+1,rate=phRateFor(no);
+  PH.rate=rate;
+  document.body.classList.add('ph-playing');const bb=$('bzBody');if(bb)scrollTop0(bb);PH.no=no;PH.model=phModelOf(no);PH.view='play';const b=$('bzBody');
+  b.innerHTML='<div class="ph-top" id="phTop"></div><div id="phPlay"><p class="bz-note">台を準備中…</p></div>';phTopBar();
+  const active=()=>PH.openId===token&&PH.view==='play'&&$('phPlay');
+  const data=await phOrder(()=>active()?bzRpc('ph_sit_rate',{p_no:no,p_rate:rate}):null);
+  if(!active())return;
+  if(!data?.ok||data.state?.rate!==rate||data.state?.no!==no){
+    toast(data?.msg||'台を開けなかったよ。もう一度選んでね');phStop();phHallView();return}
+  PH.st=data.state;phSaveLast(no);
+  if(BZ.me&&data.cash!=null){BZ.me.cash=data.cash;bzCashShow()}
+  if(PH.model==='piero'){slotInit();slotState()}else{pkInit();pkState()}}
+function phStop(){{const m=$('marunBox');if(m)m.remove()}{const f=$('pkFS');if(f)f.className=''}document.body.classList.remove('ph-playing');if(PK&&!PK.closed){
+    const p=PK;p.closed=true;p.on=false;if(p.onRs)removeEventListener('resize',p.onRs);
+    cancelAnimationFrame(p.raf);clearInterval(p.flushT);clearTimeout(p.sendT);PKSND.bgmStop();
+    if(p.fired||p.sendN)phSpinRpc(Math.min(8,p.sendN),p.fired,p);
+    if(p.busy||p.fired||p.sendN||p.pendPay)phOrder(()=>PH.view!=='play'?bizLoad():null);
+  }if(SL){SL.auto=false;clearTimeout(SL.t)}PH.view=''}
 function phCash(){return (typeof BZ!=='undefined'&&BZ.me)?BZ.me.cash:0}
 /* ---------- パチンコ台（物理演算の盤面＋液晶演出） ---------- */
 let PK=null;
@@ -4140,10 +4168,10 @@ function pkInit(){const sp=phSpec(PH.model),th=PH_THEME[PH.model];
   const fav=PH.hall&&(PH.hall.units.find(u=>u.no===PH.no)||{}).myfav;
   $('phPlay').innerHTML='<div class="pk-wrap"><div class="pk-cab" id="pkCab" style="--c1:'+th[0]+';--c2:'+th[1]+'"><div class="pk-top"><span class="pk-no">'+PH.no+'</span><span class="pk-lamp"></span><b>'+th[2]+' '+esc(sp.name)+'</b><span class="pk-lamp"></span><button class="pk-ic" id="pkPause" title="一時停止">⏸</button><button class="pk-ic" id="pkData">📊</button><button class="pk-ic" id="pkFav">'+(fav?'★':'☆')+'</button><button class="pk-ic" id="pkSnd">'+(settings.sound?'🔊':'🔇')+'</button></div>'+
    '<div class="pk-scr"><canvas id="pkCv" width="720" height="980"></canvas><div class="pk-ov" id="pkOv"></div><div class="pk-pz" id="pkPz"><b>⏸ 一時停止中</b><small>玉・保留・抽選・演出・大当たり<br>ぜんぶ止まっています（玉はへりません）</small><button id="pkResume">▶ 再開する</button></div><div class="pk-modeb" id="pkModeB"></div></div>'+
-   '<div class="pk-dc"><div><small>回転</small><b id="pkSpin">0</b></div><div><small>モード</small><b id="pkMode">通常</b></div><div><small>持ち玉</small><b id="pkBalls">–</b></div><div><small>収支（玉）</small><b id="pkBal">0</b></div></div></div>'+
+   '<div class="pk-dc"><div><small>回転</small><b id="pkSpin">0</b></div><div><small>モード</small><b id="pkMode">通常</b></div><div><small>持ち玉 ・ '+phRateText(PH.no)+'</small><b id="pkBalls">–</b></div><div><small>収支（玉）</small><b id="pkBal">0</b></div></div></div>'+
    '<div class="pk-ctl" id="pkCtl"><button class="pk-fire" id="pkFire">▶ 打つ</button><button class="pk-spd" id="pkSpd"></button><div class="pk-handle"><span>弱</span><input type="range" id="pkPow" min="0" max="100" value="'+(+(localStorage.getItem('pk_pow')||76)===66?76:(localStorage.getItem('pk_pow')||76))+'"><span>強</span></div><button class="pk-r" id="pkRight">右打ち<small>➡</small></button></div></div>';
   const cv=$('pkCv'),L=pkLayout();
-  PK={cv,g:cv.getContext('2d'),L,balls:[],on:false,fireT:0,fired:0,sendN:0,busy:false,queue:[],cur:null,big:null,mode:'normal',st:0,chain:0,spins:0,bal:0,pow:+$('pkPow').value/100,right:false,wm:0,gate:0,last:performance.now(),denchu:0,attack:false,fx:[],pins:[],banner:null,t:0,hit:0,sndT:0};
+  PK={no:PH.no,rate:PH.rate,cv,g:cv.getContext('2d'),L,balls:[],on:false,fireT:0,fired:0,sendN:0,busy:false,queue:[],cur:null,big:null,mode:'normal',st:0,chain:0,spins:0,bal:0,pow:+$('pkPow').value/100,right:false,wm:0,gate:0,last:performance.now(),denchu:0,attack:false,fx:[],pins:[],banner:null,t:0,hit:0,sndT:0};
   $('pkFire').onclick=()=>{PK.on=!PK.on;$('pkFire').classList.toggle('on',PK.on);$('pkFire').textContent=PK.on?'■ 止める':'▶ 打つ';hap(10)};
   const SPD=[[.6,'標準','1秒に約2発'],[.2,'速い','1秒に5発'],[.1,'爆速','1秒に10発']];PK.spd=+(localStorage.getItem('pk_spd')||1);const spdShow=()=>{const b=$('pkSpd');b.innerHTML='<b>'+SPD[PK.spd][1]+'</b><small>'+['▸','▸▸','▸▸▸'][PK.spd]+'</small>';b.className='pk-spd s'+PK.spd};spdShow();
   $('pkSpd').onclick=()=>{PK.spd=(PK.spd+1)%3;localStorage.setItem('pk_spd',PK.spd);spdShow();toast('🎯 '+SPD[PK.spd][1]+'（'+SPD[PK.spd][2]+'）');hap(8)};PK.SPD=SPD;
@@ -4247,10 +4275,10 @@ function pkSpawn(){const p=PK.pow;let a,sp;
   const r=a*Math.PI/180,b={x:180+166*Math.cos(r),y:300+166*Math.sin(r),vx:-Math.sin(r)*sp,vy:Math.cos(r)*sp};b.r=4.4;if(pkFree()){b.free=1;PK.balls.push(b)}else{PK.balls.push(b);PK.fired++;PK.bal--;pkSpend()}PKSND.launch()}
 function pkHolds(){return PK.queue.length+PK.sendN}
 function pkFree(){return !PK.big&&(PK.mode==='normal')&&pkHolds()>=4}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.PK&&PK.pz&&$('pkCv')&&!PK.pause)PK.pz(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&PK&&PK.pz&&$('pkCv')&&!PK.pause)PK.pz(true)});
 function pkSpend(){if(typeof BZ!=='undefined'&&BZ.me){BZ.me.cash-=PH.rate;const n=performance.now();if(n-(PK.cashT||0)>120){PK.cashT=n;BZ.shown=BZ.me.cash;const c=$('bzCash');if(c)c.innerHTML='🪙 '+yen(BZ.me.cash);const pb=$('pkBalls');if(pb)pb.textContent=Math.floor(BZ.me.cash/PH.rate).toLocaleString();const bl=$('pkBal');if(bl){bl.textContent=(PK.bal>=0?'+':'')+PK.bal.toLocaleString();bl.className=PK.bal>=0?'up':'dn'}}}}
-function pkLoop(t){if(!PK||!$('pkCv')){PKSND.bgmStop();return}if(PK.pause){PKSND.bgmStop();PK.last=t;PK.raf=requestAnimationFrame(pkLoop);return}const dt=Math.min(.033,(t-PK.last)/1000);PK.last=t;PK.t+=dt;
-  if(PK.on){PK.fireT+=dt;const iv=PK.SPD?PK.SPD[PK.spd][0]:.6;while(PK.fireT>=iv){PK.fireT-=iv;if(phCash()<PH.rate*2){PK.on=false;$('pkFire').classList.remove('on');$('pkFire').textContent='▶ 打つ';toast('持ち玉がなくなった（お金がたりない）');break}if(PK.balls.length<70)pkSpawn();else if(!pkFree()){PK.fired++;PK.bal--;pkSpend()}}}
+function pkLoop(t){if(!PK||PK.closed||!$('pkCv')){PKSND.bgmStop();return}if(PK.pause){PKSND.bgmStop();PK.last=t;PK.raf=requestAnimationFrame(pkLoop);return}const dt=Math.min(.033,(t-PK.last)/1000);PK.last=t;PK.t+=dt;
+  if(PK.on){PK.fireT+=dt;const iv=PK.SPD?PK.SPD[PK.spd][0]:.6;while(PK.fireT>=iv){PK.fireT-=iv;if(phCash()<PK.rate){PK.on=false;$('pkFire').classList.remove('on');$('pkFire').textContent='▶ 打つ';toast('持ち玉がなくなった（お金がたりない）');break}if(PK.balls.length<70)pkSpawn();else if(!pkFree()){PK.fired++;PK.bal--;pkSpend()}}}
   PK.wm+=dt*3.2;PK.gate=Math.sin(PK.t*1.6);if(PK.big&&PK.big.ph==='round'&&Math.random()<.5)PKSND.pay();if(PK.cur&&PK.cur.t<PK.cur.dur*.3)PKSND.tick();{const bk=PK.big?'lt':(PK.mode==='lt'?'lt':PK.mode==='rush'?'rush':null);if(bk)PKSND.bgm(bk);else PKSND.bgmStop()}
   // 電チュー：RUSH・時短中によく開く
   const sup=PK.mode!=='normal'&&!PK.big;PK.denchu=sup?((PK.t%2.2)<1.3?1:0):((PK.t%9)<.25?1:0);PK.attack=!!(PK.big&&PK.big.ph==='round');
@@ -4266,25 +4294,47 @@ function pkPhys(h){const L=PK.L,G=520;const wmP=[];const wx=58,wy=222;for(let i=
     if(!b.wp&&b.x<101&&b.x>90&&b.y>140&&b.y<176&&Math.random()<.1){b.wp=1;b.x=104;b.y=206;b.vx=40+Math.random()*30;b.vy=0}
     if(b.y>224&&b.y<236&&Math.abs(b.x-180)<7&&b.vy>0&&!b.sh){b.sh=1;if(Math.random()<.2){b.x=180+(Math.random()-.5)*26;b.y=372;b.vx=(Math.random()-.5)*30;b.vy=40}}
     // 入賞判定
-    if(b.vy>0&&b.y>401&&b.y<414&&Math.abs(b.x-180)<5.6){PK.balls.splice(i,1);pkEntry('heso');continue}
-    if(PK.denchu&&b.vy>0&&b.y>430&&b.y<442&&Math.abs(b.x-240)<9){PK.balls.splice(i,1);pkEntry('denchu');continue}
+    if(b.vy>0&&b.y>401&&b.y<414&&Math.abs(b.x-180)<5.6){PK.balls.splice(i,1);if(!b.free||PK.rate<=10000)pkEntry('heso');continue}
+    if(PK.denchu&&b.vy>0&&b.y>430&&b.y<442&&Math.abs(b.x-240)<9){PK.balls.splice(i,1);if(!b.free||PK.rate<=10000)pkEntry('denchu');continue}
     if(b.vy>0){let hitP=null;for(const q of PH_POCK)if(Math.abs(b.x-q[0])<2.6&&b.y>q[1]-5&&b.y<q[1]+4){hitP=q;break}if(hitP){PK.balls.splice(i,1);pkPocket(hitP,b.free);continue}}
     if(PK.attack&&b.vy>0&&b.y>476&&b.y<488&&Math.abs(b.x-180)<30){PK.balls.splice(i,1);if(PK.big)PK.big.inn++;PK.fx.push({x:b.x,y:470,t:0,txt:'+14'});blip(1500,.03,.03,'triangle');continue}
     b.st=(b.st||0)+h;if(b.st>.35){if(b.ox!=null&&Math.abs(b.x-b.ox)+Math.abs(b.y-b.oy)<4){b.vx=(Math.random()<.5?-1:1)*(50+Math.random()*50);b.vy=-30;b.y-=2}b.ox=b.x;b.oy=b.y;b.st=0}
     if(b.y>548||b.x<-20||b.x>380){PK.balls.splice(i,1)}}}
 const PH_POCK=[[60,470],[300,470],[120,505],[240,505]];
-function pkPocket(q,free){if(free){PK.fx.push({x:q[0],y:q[1]-12,t:0,txt:'金の玉は0玉'});return}if(!PK.noPk){PK.pkN=(PK.pkN||0)+1;PK.bal+=5;if(typeof BZ!=='undefined'&&BZ.me){BZ.me.cash+=5*PH.rate;bzCashShow&&bzCashShow()}}PK.fx.push({x:q[0],y:q[1]-4,t:0,ring:1});PK.fx.push({x:q[0],y:q[1]-12,t:0,txt:'+5玉'});blip(1180,.05,.04,'triangle');pkHud()}
+function pkPocket(q,free){if(free){PK.fx.push({x:q[0],y:q[1]-12,t:0,txt:'金の玉は0玉'});return}PK.pkN=(PK.pkN||0)+1;PK.fx.push({x:q[0],y:q[1]-4,t:0,ring:1});PK.fx.push({x:q[0],y:q[1]-12,t:0,txt:'入賞'});blip(1180,.05,.04,'triangle');pkHud()}
 function pkEntry(k){if(k==='heso'&&PK.mode==='normal'&&pkHolds()>=4){PK.fx.push({x:180,y:396,t:0,txt:'保留MAX'});return}(k==='heso'?PKSND.heso():PKSND.denchu());const X=k==='heso'?180:240,Y=k==='heso'?404:430;PK.fx.push({x:X,y:Y,t:0,ring:1});
   const pend=PK.queue.length+(PK.cur?1:0)+PK.sendN;let ok=false,txt;
   if(PK.big)txt='大当り中';else if(pend>=5)txt='保留いっぱい';else if(k==='heso'&&PK.mode!=='normal'&&PK.mode!=='jitan'&&Math.random()<.5)txt='右打ちしてね';else{ok=true;txt='抽選 +1'}
   PK.fx.push({x:X,y:Y-8,t:0,txt});if(!ok)return;
   PK.sendN++;if(!PK.sendT||PK.sendN>=8){clearTimeout(PK.sendT);PK.sendT=setTimeout(()=>{PK.sendT=null;pkSend()},PK.sendN>=8?60:700)}}
-async function phSpinRpc(n,f){const pk=Math.min(PK.pkN||0,Math.floor(f*.3)+2);const args=PK.noPk?{p_n:n,p_fired:f}:{p_n:n,p_fired:f,p_pk:pk};let res=await sb.rpc('ph_spin',args);if(res.error&&!PK.noPk&&/function|argument/i.test(res.error.message||'')){PK.noPk=true;res=await phSpinRpc(n,f)}else if(!PK.noPk)PK.pkN=Math.max(0,(PK.pkN||0)-pk);return res}
-async function pkSend(){PK.sendT=null;if(PK.busy){PK.sendT=setTimeout(pkSend,200);return}const n=Math.min(8,PK.sendN),f=PK.fired;PK.sendN-=n;PK.fired=0;PK.busy=true;
-  try{const{data}=await sb.rpc('ph_spin',{p_n:n,p_fired:f});if(data&&data.ok){if(data.since!=null)PK.since=data.since;if(data.ceil!=null)PK.ceil=data.ceil;(data.res||[]).forEach(r=>{PK.queue.push(pkPlan(r));if(r.hit)PK.pendPay=(PK.pendPay||0)+(r.b||0)*PH.rate});if(typeof BZ!=='undefined'&&BZ.me)BZ.me.cash=data.cash-PK.fired*PH.rate-(PK.pendPay||0)+(PK.noPk?0:(PK.pkN||0)*5*PH.rate);bzCashShow&&bzCashShow();
-      PK.srvMode=data.mode;PK.sendErr=0}else if(data){if(data.nocash){toast(data.msg||'お金がたりないよ');PK.on=false;$('pkFire')&&($('pkFire').textContent='▶ 打つ')}else if((PK.sendErr=(PK.sendErr||0)+1)<=3){PK.sendN+=n;PK.fired+=f;PK.sendT=setTimeout(pkSend,900)}else{PK.sendErr=0;toast(data.msg||'うまくいかなかった')}}else if((PK.sendErr=(PK.sendErr||0)+1)<=3){PK.sendN+=n;PK.sendT=setTimeout(pkSend,1500)}}catch(e){if((PK.sendErr=(PK.sendErr||0)+1)<=3){PK.sendN+=n;PK.sendT=setTimeout(pkSend,1500)}}
-  PK.busy=false;pkHud()}
-async function pkFlush(){const f=PK.fired;if(!f)return;PK.fired=0;PK.busy=true;try{const{data}=await phSpinRpc(0,f);if(data&&data.ok&&BZ.me){BZ.me.cash=data.cash-PK.fired*PH.rate-(PK.pendPay||0)+(PK.noPk?0:(PK.pkN||0)*5*PH.rate);bzCashShow&&bzCashShow()}else if(data&&data.nocash){PK.on=false}}catch(e){}PK.busy=false;if(PK.sendN>0&&!PK.sendT)PK.sendT=setTimeout(pkSend,700);pkHud()}
+function phSpinRpc(n,f,p){
+  const pk=Math.min(p.pkN||0,Math.floor(f*.15));
+  p.pkN=0;
+  return phOrder(()=>bzRpc('ph_spin_at',{p_no:p.no,p_rate:p.rate,p_n:n,p_fired:f,p_pk:pk}))
+}
+function pkSend(){PK.sendT=null;if(PK.busy){PK.sendT=setTimeout(pkSend,200);return}return pkSettle(Math.min(8,PK.sendN))}
+function pkFlush(){if(PK.fired&&!PK.busy)return pkSettle(0)}
+async function pkSettle(n){
+  const p=PK,f=p.fired;if(p.closed||(!n&&!f))return;
+  p.sendN-=n;p.fired=0;p.busy=true;
+  const data=await phSpinRpc(n,f,p);
+  if(p.closed||p!==PK)return;
+  p.busy=false;
+  if(!data?.ok){
+    if(data&&!data.changed&&!data.nocash&&(p.retries||0)<3){
+      p.retries=(p.retries||0)+1;p.sendN+=n;p.fired+=f;clearTimeout(p.sendT);p.sendT=setTimeout(pkSend,900);return
+    }
+    p.on=false;clearTimeout(p.sendT);p.sendT=null;
+    toast(data?.msg||'通信を確認して台を開き直してね');
+    phStop();phHallView();bizLoad();return
+  }
+  p.retries=0;if(data.since!=null)p.since=data.since;if(data.ceil!=null)p.ceil=data.ceil;
+  (data.res||[]).forEach(r=>{p.queue.push(pkPlan(r));if(r.hit)p.pendPay=(p.pendPay||0)+(r.b||0)*p.rate});
+  p.bal+=(data.pockets||0)*5;p.srvMode=data.mode;
+  if(BZ.me){BZ.me.cash=data.cash-p.fired*p.rate-(p.pendPay||0);bzCashShow()}
+  if(p.sendN>0&&!p.sendT)p.sendT=setTimeout(pkSend,700);
+  pkHud()
+}
 // 演出プラン：結果（当たり/ハズレ）を先に知っていて、それに合う演出を選ぶ。演出で確率は変わらない
 function pkPlan(r){const w=(arr)=>{let s=arr.reduce((a,b)=>a+b[1],0)*Math.random();for(const a of arr){s-=a[1];if(s<=0)return a[0]}return arr[0][0]};const hit=r.hit,rush=PK.mode!=='normal'&&PK.mode!=='jitan';
   const hold=hit?w([['w',30],['b',20],['g',15],['r',20],['o',10],['n',5]]):w([['w',86],['b',10],['g',3.4],['r',.6]]);
@@ -4311,7 +4361,7 @@ function pkBigStep(dt){const B=PK.big;B.t+=dt;
   if(B.ph==='round'){const got=Math.floor(B.b*Math.min(1,(B.i-1+B.t/2.6)/B.r));const o=$('pkOv');if(o){o.className='pk-ov on round';o.innerHTML='<small>ROUND</small><b>'+Math.min(B.i,B.r)+' / '+B.r+'</b><span>+'+got.toLocaleString()+' 玉</span>'+(PK.right||PK.pow>.82?'':'<i>右打ちしてね ➡</i>')}}
   if(B.ph==='intro'&&B.t>2.6){B.ph='round';B.t=0;B.i=1;PK.banner={t:0,txt:'右打ち ➡',col:'#ffd34d'}}
   else if(B.ph==='round'&&B.t>(PK.right||PK.pow>.82?2.2:3.2)){B.t=0;B.i++;PKSND.round();{const part=B.i>B.r?B.b-(B.paid||0):Math.floor(B.b/B.r);B.paid=(B.paid||0)+part;if(BZ.me){BZ.me.cash+=part*PH.rate;PK.pendPay=Math.max(0,(PK.pendPay||0)-part*PH.rate);bzCashShow&&bzCashShow()}}if(B.i>B.r){B.ph='end';B.t=0;PK.bal+=B.b;PK.rushGain=(PK.rushGain||0)+B.b;pkHud();
-      pkOv('<small>獲得</small><b>+'+B.b.toLocaleString()+' 玉</b><span class="'+B.kind+'">'+(B.kind==='lt'?'🐉 LT突入！':B.kind==='rush'?(PK.chain>1?'🔥 '+PK.chain+'連チャン！':'🔥 RUSH突入！'):'⏱ 時短 '+B.st+'回')+'</span><small>（'+yen(B.b*PH.rate)+'）</small>','end '+B.kind,3000);toast('🎉 大当り +'+B.b.toLocaleString()+'玉');if(B.kind!=='normal'){PKSND.rush(B.kind==='lt')}if(B.kind!=='normal')pkFS('rush',{t:B.kind==='lt'?'LT突入!!':PK.chain>1?PK.chain+'連チャン!!':'RUSH突入!'});PK.banner={t:0,txt:B.kind==='lt'?'🐉 LT突入！ 上位RUSH':B.kind==='rush'?(PK.chain>1?PK.chain+'連チャン！ RUSH継続':'RUSH突入！'):'時短 '+B.st+'回',col:B.kind==='lt'?'rainbow':B.kind==='rush'?'#ff3b4a':'#4ab0ff',big:1};if(B.kind!=='normal'){confetti(60);sfx.win&&sfx.win()}}}
+      pkOv('<small>獲得</small><b>+'+B.b.toLocaleString()+' 玉</b><span class="'+B.kind+'">'+(B.kind==='lt'?'🐉 LT突入！':B.kind==='rush'?(PK.chain>1?'🔥 '+PK.chain+'連チャン！':'🔥 RUSH突入！'):'⏱ 時短 '+B.st+'回')+'</span><small>（'+phAmount(B.b*PH.rate)+'）</small>','end '+B.kind,3000);toast('🎉 大当り +'+B.b.toLocaleString()+'玉');if(B.kind!=='normal'){PKSND.rush(B.kind==='lt')}if(B.kind!=='normal')pkFS('rush',{t:B.kind==='lt'?'LT突入!!':PK.chain>1?PK.chain+'連チャン!!':'RUSH突入!'});PK.banner={t:0,txt:B.kind==='lt'?'🐉 LT突入！ 上位RUSH':B.kind==='rush'?(PK.chain>1?PK.chain+'連チャン！ RUSH継続':'RUSH突入！'):'時短 '+B.st+'回',col:B.kind==='lt'?'rainbow':B.kind==='rush'?'#ff3b4a':'#4ab0ff',big:1};if(B.kind!=='normal'){confetti(60);sfx.win&&sfx.win()}}}
   else if(B.ph==='end'&&B.t>2.4){PK.big=null;pkHud();if((PK.chain||1)>=3&&PK.shCh!==PK.chain){PK.shCh=PK.chain;const ch=PK.chain;setTimeout(()=>toastAct('🎰 '+ch+'連チャン！','シェア',()=>shareResult({kicker:'PACHINKO',title:'アツマル パチンコ',big:ch+'連チャン',sub:B.kind==='lt'?'LT突入！':'RUSH継続中！',av:me&&me.avatar},'アツマルのパチンコで '+ch+'連チャン！🎰\n👇無料でいっしょに遊ぼう\n'+appLink())),900)}setTimeout(()=>{if(PK&&$('pkCv'))marunRush(B.kind,PK.chain||1)},300)}}
 function pkDraw(){const g=PK.g,S=2;g.setTransform(1,0,0,1,0,0);g.drawImage(PK.stc,0,-140);g.setTransform(S,0,0,S,0,-140);const th=PH_THEME[PH.model];
   // 液晶フレーム（センター役物）
@@ -4484,8 +4534,8 @@ function pcPos(b,now){const t=now-b.t0;if(t<0)return null;
 let pcTickAt=0;
 function pcLand(b){b.done=true;const k=b.k,pay=b.pay,bet=b.bet,x=pcX(PC.R,k);PC.lit[k]=performance.now()+900;
   BZ.pN++;BZ.pNet+=pay-bet;if(BZ.me){BZ.me.cash+=pay;bzCashShow()}
-  const big=pay>=bet*8,hit=pay>bet;if(pay){const nn=PC.pops.filter(p=>p.k===k&&performance.now()-p.t<600).length;PC.pops.push({x,y:PC.H-118-nn*17,k,t:performance.now(),txt:'+'+yen(pay),c:big?'#ffe45a':hit?'#8dffb5':'#c9c3e6',big})}
-  PC.led={t:pay?('×'+(pay/bet)+'  +'+yen(pay-bet)):'ハズレ',u:performance.now()+1500,c:big?'#ffe45a':hit?'#8dffb5':'#9a93b8'};
+  const big=pay>=bet*8,hit=pay>bet;if(pay){const nn=PC.pops.filter(p=>p.k===k&&performance.now()-p.t<600).length;PC.pops.push({x,y:PC.H-118-nn*17,k,t:performance.now(),txt:'+'+phAmount(pay),c:big?'#ffe45a':hit?'#8dffb5':'#c9c3e6',big})}
+  PC.led={t:pay?('×'+(pay/bet)+'  +'+phAmount(pay-bet)):'ハズレ',u:performance.now()+1500,c:big?'#ffe45a':hit?'#8dffb5':'#9a93b8'};
   if(pay>bet){sfx.win&&(big?sfx.win():blip(1100,.12,.05,'triangle'));hap(big?40:15)}else blip(pay?700:190,.07,.04,pay?'triangle':'square');
   const lg=$('bzPlog');if(lg){const d=document.createElement('div');d.className='bz-tx';d.innerHTML='<span>'+(pay?(k===0||k===10?'🎉 確変 ×50':'×'+(pay/bet)+' 当たり'):'ハズレ')+'</span><b class="'+(pay-bet>0?'up':'dn')+'">'+(pay-bet>0?'+':'')+yen(pay-bet)+'</b>';lg.prepend(d);while(lg.children.length>8)lg.lastChild.remove()}
   if(big){const r=$('bzReel');if((k===0||k===10)&&r&&!r.classList.contains('on'))bzReel('kakuhen');bzCoinBurst($('bzPc'),Math.min(16,6+(pay/bet|0)/3))}}
@@ -4501,7 +4551,7 @@ function pcDraw(){const cv=$('bzPc');if(!cv||!PC.bg)return;const g=cv.getContext
   // 表示パネル
   const px=58,py=30,pw=W-130,ph=78,flash=PC.led.u>now;g.fillStyle=flash?'rgba(255,230,120,'+(.1+.1*Math.sin(now/70))+')':'rgba(0,0,0,0)';g.fillRect(px+3,py+3,pw-6,ph-6);
   g.textAlign='center';g.fillStyle='#7a7aa0';g.font='bold 10px sans-serif';g.fillText('今回の収支',px+pw/2,py+20);
-  g.font='bold 24px sans-serif';g.fillStyle=BZ.pNet>0?'#8dffb5':BZ.pNet<0?'#ff8aa0':'#cfd6ff';g.fillText((BZ.pNet>0?'+':'')+yen(BZ.pNet||0),px+pw/2,py+46);
+  g.font='bold 24px sans-serif';g.fillStyle=BZ.pNet>0?'#8dffb5':BZ.pNet<0?'#ff8aa0':'#cfd6ff';g.fillText((BZ.pNet>0?'+':'')+yen(BZ.pNet||0),px+pw/2,py+46,pw-14);
   g.font='bold 12px sans-serif';g.fillStyle=flash?PC.led.c:'#6c7ac0';g.fillText(flash?PC.led.t:(PC.balls.length?'玉が '+PC.balls.length+' 個、転がっています…':BZ.pN+'玉 うった'),px+pw/2,py+66);
   // 穴の光
   for(const i in PC.lit){const l=PC.lit[i]-now;if(l<=0){delete PC.lit[i];continue}const x=pcX(PC.R,+i)-dx/2,a=Math.min(1,l/500)*(.45+.35*Math.sin(now/45));g.fillStyle='rgba(255,240,150,'+a+')';g.fillRect(x+1,yP,dx-2,46);const rg=g.createRadialGradient(x+dx/2,yP+10,2,x+dx/2,yP+10,48);rg.addColorStop(0,'rgba(255,230,140,'+a*.8+')');rg.addColorStop(1,'rgba(255,230,140,0)');g.fillStyle=rg;g.fillRect(x-30,yP-40,dx+60,90)}
@@ -4511,7 +4561,7 @@ function pcDraw(){const cv=$('bzPc');if(!cv||!PC.bg)return;const g=cv.getContext
   // 浮かぶ文字
   PC.pops=PC.pops.filter(p=>now-p.t<1100);PC.pops.forEach(p=>{const u=(now-p.t)/1100;g.globalAlpha=1-u*u;g.fillStyle=p.c;g.font='bold '+(p.big?20:14)+'px sans-serif';g.textAlign='center';g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=3;g.strokeText(p.txt,Math.max(44,Math.min(W-60,p.x)),p.y-u*46);g.fillText(p.txt,Math.max(44,Math.min(W-60,p.x)),p.y-u*46);g.globalAlpha=1})}
 async function bzShoot(n){if(BZ.pCalls>=4){hap(5);return}const bet=BZ.pBet,cost=bet*n;
-  if(!BZ.me||BZ.me.cash<cost){toast('お金がたりないよ（'+yen(cost)+' 必要）');return}
+  if(!BZ.me||BZ.me.cash<cost){toast('お金がたりないよ（'+phAmount(cost)+' 必要）');return}
   if(!$('bzPc'))return;BZ.me.cash-=cost;bzCashShow();BZ.pCalls++;hap(8);blip(660+n*10,.05,.04,'triangle');
   const r=await bzRpc('biz_pachi',{p_bet:bet,p_n:n});BZ.pCalls--;
   if(!r||!r.ok){if(BZ.me)BZ.me.cash+=cost;if(r)toast(r.msg);bizLoad();return}
