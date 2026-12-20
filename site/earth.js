@@ -551,7 +551,7 @@ function build(){if($('eaUI'))return;css();
  layer.onclick=()=>{
    H(6);EA.hideArmies=!EA.hideArmies;layer.setAttribute('aria-pressed',String(!EA.hideArmies));
    try{localStorage.setItem('ea_hide_armies',EA.hideArmies?'1':'0')}catch(_){}
-   ARMS=[];EA.dirty=EA.baseDirty=true;
+   ARMS=[];EA.dirty=true;
    toast(EA.hideArmies?'軍のマークを隠しました。選択中の軍は残ります。':'軍のマークを表示します');
  };
  if(window.ResizeObserver){
@@ -697,7 +697,7 @@ function flagDraw(g,f,w,h){f=f||{};const c=f.c||['#e63946','#ffffff','#1d3557'];
   g.restore()}
 function flagURL(f,w,h){const k=JSON.stringify(f||{})+w+'x'+h;if(FLAGC[k])return FLAGC[k];const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const g=cv.getContext('2d');g.scale(2,2);flagDraw(g,f,w,h);return FLAGC[k]=cv.toDataURL()}
 const flagImg=(f,w,h)=>'<img class="ea-flag" src="'+flagURL(f,w,h)+'" width="'+w+'" height="'+h+'" alt="">';
-const FLAGIMG={};function flagBitmap(f){const k=JSON.stringify(f||{});if(FLAGIMG[k])return FLAGIMG[k];const im=new Image();im.onload=()=>{EA.baseDirty=true;EA.dirty=true};im.src=flagURL(f,30,20);FLAGIMG[k]=im;return im}
+const FLAGIMG={};function flagBitmap(f){const k=JSON.stringify(f||{});if(FLAGIMG[k])return FLAGIMG[k];const im=new Image();im.onload=()=>{EA.dirty=true};im.src=flagURL(f,30,20);FLAGIMG[k]=im;return im}
 const keyBadge=(k,w,h)=>{w=w||22;h=h||15;if(k.startsWith('u:')){const n=(EA.nat||{})[k];return n?flagImg(n.flag,w,h):''}return '<span class="ea-dot" style="background:'+keyColor(k)+';width:'+(h)+'px;height:'+(h)+'px"></span>'};
 
 /* ---------- 2D 地図 ---------- */
@@ -713,12 +713,14 @@ function reserveMapUI(){
    blocks.push([r.left-3,id==='eaRes'?0:r.top-3,r.right+3,r.bottom+3])
  }
  if(mapObstacles.length===blocks.length&&blocks.every((b,i)=>b.every((v,j)=>mapObstacles[i][j]===v)))return;
- mapObstacles=blocks;EA.dirty=EA.baseDirty=true;
+ mapObstacles=blocks;EA.dirty=true;
 }
 function mapResize(){
   const c=$('eaMap');if(!c)return;
   V.w=innerWidth;V.h=innerHeight;clampV();
-  V.dpr=Math.min(2,window.devicePixelRatio||1,Math.max(1,Math.sqrt(1250000/Math.max(1,V.w*V.h))));
+  // スマホの実画素を活かし、大画面・低メモリ端末では総画素数で制限する。
+  const pixels=navigator.deviceMemory&&navigator.deviceMemory<=4?1850000:2800000;
+  V.dpr=Math.min(3,window.devicePixelRatio||1,Math.max(1,Math.sqrt(pixels/Math.max(1,V.w*V.h))));
   const w=Math.round(V.w*V.dpr),h=Math.round(V.h*V.dpr);
   if(c.width!==w||c.height!==h){c.width=w;c.height=h}
   mctx=c.getContext('2d',{alpha:false});ARMS=[];BOSSES=[];EA.dirty=true
@@ -741,17 +743,18 @@ let viewBB=[0,0,0,0];
 const systemMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 const atlasMotion={get matches(){return systemMotion.matches||document.body.classList.contains('no-motion')}};
 const atlasBorders=[],atlasCache=new Map();
-function atlasPaths(wide=false){
+function atlasPaths(){
   // ページの粗い区画ごとに最大3件。日付変更線をまたぐ場合でも左右の描画を再利用できる。
   const cell=V.s>=1?64:192;
   const [x0,y0,x1,y1]=viewBB.map((v,i)=>(i<2?Math.floor((v-4/V.s)/cell):Math.ceil((v+4/V.s)/cell))*cell);
-  const key=[x0,y0,x1,y1,EA.pol,wide].join(',');
+  const key=[x0,y0,x1,y1,EA.pol].join(',');
   if(atlasCache.has(key))return atlasCache.get(key);
-  const a={coast:new Path2D(),borderC:new Path2D(),borderP:new Path2D(),land:new Path2D(),terr:{}};
+  // 大きすぎる複合パスの塗りつぶしを避け、州ごとに分ける。
+  const a={coast:new Path2D(),borderC:new Path2D(),borderP:new Path2D(),land:[],terr:{}};
   if(!EA.pol)for(const t of TER)a.terr[t]=new Path2D();
   for(const p of P){
     const b=p.bb;if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)continue;
-    if(!wide)a.land.addPath(p.path);
+    a.land.push(p);
     if(!EA.pol)a.terr[p.terr].addPath(p.path);
     const e=atlasBorders[p.id];if(e)for(const k in e)a[k].addPath(e[k])
   }
@@ -763,41 +766,49 @@ function atlasSea(g,pad){
   sea.addColorStop(0,'#154359');sea.addColorStop(.54,'#0b2b42');sea.addColorStop(1,'#071727');
   g.fillStyle=sea;g.fillRect(-pad,-pad,V.w+2*pad,V.h+2*pad);
 }
-// ズームに合わせて緯経線を間引く。海岸から離れるほど浅瀬の色を薄く。
+// 5度ごとの同じ緯線・経線を全倍率で使う。日付変更線は西側の一回だけ。
+const atlasMeridians=Array.from({length:72},(_,i)=>i*S/72);
+const atlasParallels=Array.from({length:33},(_,i)=>merc(0,80-i*5)[1]);
 function atlasGrid(g,s,paths){
-  const step=[.25,.5,1,2,5,10,15,30,45,90].find(v=>v*s*S/360>=76)||90;
-  const west=Math.max(-180,viewBB[0]/S*360-180),east=Math.min(180,viewBB[2]/S*360-180);
-  const north=Math.min(84,unmerc(0,viewBB[1])[1]),south=Math.max(-84,unmerc(0,viewBB[3])[1]);
-  const xs=[],ys=[];
+  const [left,top,right,bottom]=viewBB;
+  const xs=atlasMeridians.filter(x=>x>=left-1/s&&x<=right+1/s);
+  const ys=atlasParallels.filter(y=>y>=top-1/s&&y<=bottom+1/s);
   g.beginPath();
-  for(let lon=Math.ceil(west/step)*step;lon<=east;lon+=step){
-    const x=(lon+180)/360*S;xs.push(x);g.moveTo(x,viewBB[1]);g.lineTo(x,viewBB[3])}
-  for(let lat=Math.ceil(south/step)*step;lat<=north;lat+=step){
-    const y=merc(0,lat)[1];ys.push(y);g.moveTo(0,y);g.lineTo(S,y)}
-  g.lineWidth=.75/s;g.strokeStyle='rgba(164,217,226,.105)';g.stroke();
-  g.beginPath();const r=2.8/s;
-  for(const x of xs)for(const y of ys){g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r)}
-  g.lineWidth=.85/s;g.strokeStyle='rgba(177,225,226,.29)';g.stroke();
-  if(paths){g.lineJoin='round';g.lineWidth=6/s;g.strokeStyle='rgba(80,182,185,.27)';g.stroke(paths.coast)}
+  for(const x of xs){g.moveTo(x,top);g.lineTo(x,bottom)}
+  for(const y of ys){g.moveTo(0,y);g.lineTo(S,y)}
+  g.lineWidth=.8/s;g.strokeStyle='rgba(162,211,224,.092)';g.stroke();
+  if(paths)atlasCoast(g,s,paths);
 }
-// 一度だけ昼の画像を正距円筒図からメルカトル図へ変換しておく。
-let reliefMap=null;
+function atlasCoast(g,s,paths){
+  // 大陸棚と海岸を二段の線で描き、海と州の境をはっきりさせる。
+  g.lineJoin='round';
+  if(s>=1){g.lineWidth=12/s;g.strokeStyle='rgba(61,162,181,.12)';g.stroke(paths.coast)}
+  g.lineWidth=5/s;g.strokeStyle='rgba(92,189,193,.27)';g.stroke(paths.coast);
+}
+// 地球儀の昼画像を縮小せず、緯度補正を一度だけ行う。陸地の塗りとして再利用する。
+let reliefPattern=null;
 function atlasRelief(g,paths){
-  const d=GL.mat&&GL.mat.uniforms.uDay.value.image;
-  if(!d||!d.naturalWidth||!d.complete||V.s>19||V.s<.8)return;
-  if(!reliefMap){
-    const c=document.createElement('canvas'),n=1024;
-    c.width=c.height=n;
-    const t=c.getContext('2d');
+  if(!reliefPattern){
+    const img=GL.mat?.uniforms.uDay.value.image;
+    if(!img?.complete||!img.naturalWidth||!window.CanvasPattern?.prototype.setTransform||!window.DOMMatrix)return;
+    const cv=document.createElement('canvas'),n=Math.min(2048,img.naturalWidth);
+    cv.width=cv.height=n;
+    const t=cv.getContext('2d'),row=y=>(90-unmerc(0,S*y/n)[1])*img.naturalHeight/180;
+    let prev=row(0);
     for(let y=0;y<n;y+=8){
-      const top=unmerc(0,S*y/n)[1],bottom=unmerc(0,S*(y+8)/n)[1];
-      t.drawImage(d,0,(90-top)*d.height/180,d.width,(top-bottom)*d.height/180,0,y,n,8);
+      const end=Math.min(n,y+8),next=row(end);
+      t.drawImage(img,0,prev,img.naturalWidth,next-prev,0,y,n,end-y);
+      prev=next;
     }
-    reliefMap=c;
+    const pattern=g.createPattern(cv,'no-repeat');
+    if(!pattern?.setTransform)return;
+    pattern.setTransform(new DOMMatrix().scale(S/n));reliefPattern=pattern;
   }
-  g.save();g.clip(paths.land);
-  g.globalAlpha=(EA.pol?.17:.28)*Math.min(1,(19-V.s)/9);
-  g.drawImage(reliefMap,0,0,S,S);g.restore();
+  g.fillStyle=reliefPattern;g.globalAlpha=(EA.pol?.23:.39)*Math.min(1,6/V.s);
+  if(paths.overview){
+    g.globalCompositeOperation='source-atop';g.fillRect(0,0,S,S);g.globalCompositeOperation='source-over';
+  }else for(const p of paths.land)g.fill(p.path);
+  g.globalAlpha=1;
 }
 function atlasResources(g,s,vis){
   const k=EA.resHL,ri=RES.indexOf(k),col=RESC[k];if(ri<0)return;
@@ -824,30 +835,39 @@ function atlasPlacement(c,view,w,h){
 function atlasBackdrop(g,mk){
   const stamp=performance.now(),w=mctx.canvas.width,h=mctx.canvas.height;
   if(!w||!h)return;
-  const padPx=Math.round(52*V.dpr),key=[V.w,V.h,V.dpr,EA.pol,EA.resHL,mk,EA.home,EA.wid].join('|');
+  const padPx=Math.round(54*V.dpr),key=[V.w,V.h,V.dpr,EA.pol,EA.resHL,mk,EA.home,EA.wid].join('|');
+  if(EA.baseDirty){
+    EA.baseDirty=false;EA.baseView=null;
+    if(atlasTravel)atlasTravel.key=null;
+  }
   const b=EA.baseView,prev=EA.viewAt;
+  // 軍の移動だけで地形を作り直さない。塗り分けが変わった場合だけキャッシュを更新。
+  if(b&&b.key===key&&EA.baseW!==EA.world&&b.land===atlasStamp()){
+    EA.baseW=EA.world;
+    if(atlasTravel?.land===b.land)atlasTravel.world=EA.world;
+  }
   const moved=prev&&(prev.cx!==V.cx||prev.cy!==V.cy||prev.s!==V.s);
-  if(moved)EA.mapFinish=stamp+96;
+  if(moved)EA.mapFinish=stamp+72;
   EA.viewAt={cx:V.cx,cy:V.cy,s:V.s};
   const busy=b&&b.key===key&&stamp<EA.mapFinish;
   let place;
-  if(b&&b.key===key&&EA.baseW===EA.world&&!EA.baseDirty){
+  if(b&&b.key===key&&EA.baseW===EA.world){
     if(b.cx===V.cx&&b.cy===V.cy&&b.s===V.s){
       place={c:EA.baseC,dx:-padPx,dy:-padPx,scale:1};
-    }else if(busy)place=atlasPlacement(EA.baseC,b,w,h);
+    }else if(busy||b.s===V.s)place=atlasPlacement(EA.baseC,b,w,h);
   }
   if(!place&&busy){
     if(atlasTravel?.key===key&&atlasTravel.world===EA.world){
       place=atlasPlacement(atlasTravel.c,atlasTravel,w,h);
     }
     if(!place){
-      const margin=Math.min(340,Math.max(170,Math.round(Math.max(V.w,V.h)*.36)));
-      const ratio=Math.min(V.dpr,1.25,Math.sqrt(1160000/((V.w+margin*2)*(V.h+margin*2))));
+      const margin=Math.min(184,Math.max(102,Math.round(Math.max(V.w,V.h)*.17)));
+      const ratio=Math.min(V.dpr,1.7,Math.sqrt(1720000/((V.w+margin*2)*(V.h+margin*2))));
       const pad=Math.ceil(margin*ratio),c=atlasTravel?.c||document.createElement('canvas');
       const tw=Math.ceil(V.w*ratio)+pad*2,th=Math.ceil(V.h*ratio)+pad*2;
       if(c.width!==tw||c.height!==th){c.width=tw;c.height=th}
-      atlasTravel={c,...EA.viewAt,pixelScale:V.s*ratio,maxScale:1.65*V.dpr/ratio,key,world:EA.world};
-      paintAtlas(c,ratio,pad,true,mk);
+      atlasTravel={c,...EA.viewAt,pixelScale:V.s*ratio,maxScale:1.32*V.dpr/ratio,land:EA.baseW===EA.world?b.land:atlasStamp(),key,world:EA.world};
+      paintAtlas(c,ratio,pad,mk,true);
       place=atlasPlacement(c,atlasTravel,w,h);
     }
   }
@@ -855,9 +875,9 @@ function atlasBackdrop(g,mk){
     if(!EA.baseC)EA.baseC=document.createElement('canvas');
     const c=EA.baseC;
     if(c.width!==w+2*padPx||c.height!==h+2*padPx){c.width=w+2*padPx;c.height=h+2*padPx}
-    EA.baseView={...EA.viewAt,pixelScale:V.s*V.dpr,maxScale:1.24,key};
-    EA.baseW=EA.world;EA.baseDirty=false;
-    paintAtlas(c,V.dpr,padPx,false,mk);
+    EA.baseView={...EA.viewAt,pixelScale:V.s*V.dpr,maxScale:Math.min(1.55,Math.max(1.28,V.dpr/1.7)),land:atlasStamp(),key};
+    EA.baseW=EA.world;
+    paintAtlas(c,V.dpr,padPx,mk);
     place={c,dx:-padPx,dy:-padPx,scale:1};
   }
   if(!busy)EA.mapFinish=0;
@@ -869,59 +889,58 @@ function atlasStamp(){
   return JSON.stringify([EA.wid,myKey(),[...(EA.cpuCap||[])],[...(EA.mil||[])],[...(EA.ownMap||[])],
     Object.keys(EA.nat||{}).map(k=>[k,keyColor(k),skinOf(k),EA.nat[k].capital])]);
 }
-// 縮小表示では州の数千個のパスを何度も塗り直さず、世界一周分を一枚に焼いて使う。
+// 広域を動かす間は全周の描画を再利用する。止まったら画面の解像度で地形を描く。
 function atlasOverview(mk){
-  const style=[P.length,EA.pol,EA.resHL,EA.wid,mk].join('|');
-  if(atlasWide&&atlasWide.style===style&&atlasWide.world===EA.world)return atlasWide.c;
+  const style=[EA.pol,EA.resHL,EA.wid,mk,!!GL.mat?.uniforms.uDay.value.image?.complete].join('|');
+  if(atlasWide?.style===style&&atlasWide.world===EA.world)return atlasWide.c;
   const stamp=atlasStamp();
-  if(atlasWide&&atlasWide.style===style&&atlasWide.stamp===stamp){
-    atlasWide.world=EA.world;return atlasWide.c;
+  if(atlasWide?.style===style&&atlasWide.stamp===stamp){
+    atlasWide.world=EA.world;return atlasWide.c
   }
-  const size=1792,c=atlasWide?.c||document.createElement('canvas');
+  const size=navigator.deviceMemory<=4?2048:2560,ratio=size/S;
+  const c=atlasWide?.c||document.createElement('canvas');
   if(c.width!==size)c.width=c.height=size;
   const g=c.getContext('2d');
-  g.setTransform(size/S,0,0,size/S,0,0);g.clearRect(0,0,S,S);
+  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,S,S);
   viewBB=[0,0,S,S];
-  const paths=atlasPaths(true),s=.425;
-  g.lineJoin='round';g.lineWidth=6/s;g.strokeStyle='rgba(80,182,185,.27)';g.stroke(paths.coast);
-  atlasLand(g,s,paths,()=>true,true,mk);
-  atlasWide={c,style,world:EA.world,stamp};
-  return c;
+  const paths={...atlasPaths(),overview:true};
+  atlasCoast(g,.53,paths);
+  atlasLand(g,.53,paths,()=>true,mk);
+  atlasWide={style,world:EA.world,stamp,c};
+  return c
 }
-function paintAtlas(canvas,ratio,padPx,preview,mk){
+function paintAtlas(canvas,ratio,padPx,mk,moving=false){
   const g=canvas.getContext('2d',{alpha:false}),s=V.s,pad=padPx/ratio;
   g.setTransform(ratio,0,0,ratio,padPx,padPx);
   atlasSea(g,pad);
-  const wide=s<.8?atlasOverview(mk):null;
+  // 大きく引くまでは表示範囲だけを描き、操作の途中で全世界を生成する負担を抑える。
+  const wide=s<.82&&(s*ratio<=.5||moving&&(s<.38||atlasWide))?atlasOverview(mk):null;
   for(const sh of [0,-S,S]){const x0=(sh-V.cx)*s+V.w/2,x1=(sh+S-V.cx)*s+V.w/2;if(x1<-pad||x0>V.w+pad)continue;
     g.setTransform(ratio*s,0,0,ratio*s,ratio*x0+padPx,ratio*(-V.cy*s+V.h/2)+padPx);
     const a=s2w(-pad,-pad),b=s2w(V.w+pad,V.h+pad);viewBB=[a[0]-sh,a[1],b[0]-sh,b[1]];
     const vis=p=>!(p.bb[2]<viewBB[0]||p.bb[0]>viewBB[2]||p.bb[3]<viewBB[1]||p.bb[1]>viewBB[3]);
-    if(wide){
-      atlasGrid(g,s,null);
-      g.drawImage(wide,0,0,S,S);
-    }else{
-      const paths=atlasPaths();atlasGrid(g,s,paths);
-      atlasLand(g,s,paths,vis,preview,mk);
-    }
+    if(wide){atlasGrid(g,s,null);g.drawImage(wide,0,0,S,S);continue}
+    const paths=atlasPaths();
+    atlasGrid(g,s,paths);
+    atlasLand(g,s,paths,vis,mk);
   }
 }
-function atlasLand(g,s,paths,vis,preview,mk){
+function atlasLand(g,s,paths,vis,mk){
     if(EA.pol){
-      g.fillStyle=XCOL;if(s<.8){for(const p of P)g.fill(p.path)}else g.fill(paths.land);
+      g.fillStyle=XCOL;for(const p of paths.land)g.fill(p.path);
       EA.cpuCap.forEach((code,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle=keyColor('c:'+code);g.fill(p.path)});
       EA.mil.forEach((lv,id)=>{const p=P[id];if(!vis(p)||EA.ownMap.has(id))return;g.fillStyle='rgba(225,80,64,'+(0.18+lv*0.05)+')';g.fill(p.path)});
       EA.ownMap.forEach((k,id)=>{const p=P[id];if(!vis(p))return;g.fillStyle=keyColor(k);g.globalAlpha=k.startsWith('u:')?.92:1;g.fill(p.path);g.globalAlpha=1;if(k.startsWith('u:'))skinFill(g,k,p.path,s)})}
     else{TER.forEach(t=>{g.fillStyle=TERC[t];g.fill(paths.terr[t])});
       DECO.d.forEach(d=>{if(!vis(d))return;g.fillStyle=d.k==='m'?'rgba(80,66,52,.45)':d.k==='d'?'rgba(230,200,140,.4)':'rgba(150,140,110,.3)';g.fill(d.path)});
       EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')&&vis(P[id])){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path);g.globalAlpha=.6;skinFill(g,k,P[id].path,s);g.globalAlpha=1}})}
-    if(!preview)atlasRelief(g,paths);
+    atlasRelief(g,paths);
     g.fillStyle='#17536a';DECO.l.forEach(d=>{if(vis(d))g.fill(d.path)});
     if(s>.9){g.strokeStyle='rgba(24,95,119,.76)';g.lineWidth=.95/s;DECO.r.forEach(d=>{if(vis(d))g.stroke(d.path)})}
     g.lineJoin='round';
-    g.strokeStyle='rgba(21,37,45,'+Math.min(.54,.24+s*.06)+')';g.lineWidth=.78/s;g.stroke(paths.borderP);
-    g.strokeStyle='rgba(9,28,40,.8)';g.lineWidth=1.35/s;g.stroke(paths.borderC);
-    g.strokeStyle='rgba(207,247,232,.65)';g.lineWidth=.9/s;g.stroke(paths.coast);
+    g.strokeStyle='rgba(28,44,48,'+Math.min(.59,.24+s*.072)+')';g.lineWidth=.84/s;g.stroke(paths.borderP);
+    g.strokeStyle='rgba(9,28,40,.84)';g.lineWidth=1.42/s;g.stroke(paths.borderC);
+    g.strokeStyle='rgba(209,245,234,.86)';g.lineWidth=1.02/s;g.stroke(paths.coast);
     EA.ownMap.forEach((k,id)=>{
       if(!k.startsWith('u:'))return;const p=P[id];if(!vis(p))return;
       const mine=k===mk,sk=skinOf(k);g.strokeStyle=sk==='gold'?'#ffd078':sk==='neon'?'#50fff8':mine?'#f4fff4':'rgba(242,245,237,.79)';
@@ -3691,7 +3710,7 @@ window.earthEnter=async function(){build();EA.on=true;$('eaUI').classList.add('o
   else if(me){setTimeout(()=>{if(!EA.on||alive())return;explain()},600)}
   lastPoll=lastMe=Date.now();clearInterval(pollT);pollT=setInterval(()=>{if(!EA.on||document.hidden||$('eaUI').inert)return;const now=Date.now();if(now-lastPoll<5000&&now-lastMe<12000)return;const fast=busyWorld()||soonTimer();if(now-lastPoll>(fast?5000:15000)){lastPoll=now;refreshWorld()}if(now-lastMe>(fast?12000:30000)){lastMe=now;refreshMe()}},1000);
   clearInterval(uiT);uiT=setInterval(()=>{if(EA.on&&!document.hidden&&!$('eaUI').inert)tickUI()},500)};
-window.earthExit=function(){stopMapMotion();stopGlobeMotion();atlasWide=atlasTravel=null;EA.on=false;cancelAnimationFrame(moneyAnim);frontier?.reset();if(EA.panelKey?.startsWith('ax-')||EA.panelKey?.startsWith('siege:')||EA.panelKey==='army:branches')closePanel();clearInterval(pollT);clearInterval(uiT);const u=$('eaUI');if(u)u.classList.remove('on');document.body.classList.remove('in-earth');cancelMove();closeModal()};
+window.earthExit=function(){stopMapMotion();stopGlobeMotion();atlasTravel=atlasWide=null;EA.on=false;cancelAnimationFrame(moneyAnim);frontier?.reset();if(EA.panelKey?.startsWith('ax-')||EA.panelKey?.startsWith('siege:')||EA.panelKey==='army:branches')closePanel();clearInterval(pollT);clearInterval(uiT);const u=$('eaUI');if(u)u.classList.remove('on');document.body.classList.remove('in-earth');cancelMove();closeModal()};
 window.earthStep=function(dt){if(!GL.scene||document.hidden||EA.panelKey==='ax-orbit')return;
   // スマホでマップ全体がパネルの下に隠れている間、同じ地球儀を描画し続けない。
   if((EA.panelKey?.startsWith('ax-')||EA.panelKey==='summit'||EA.panelKey?.startsWith('chat:'))&&innerWidth<=640&&
