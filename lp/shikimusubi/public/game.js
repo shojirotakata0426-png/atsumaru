@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const seasons='春夏秋冬', labels=['桜','若葉','紅葉','雪'],hub='https://matome-2f7.pages.dev/';
+const seasons='春夏秋冬', labels=['桜','若葉','紅葉','雪'],hub='./';
 const titles='花の便り 初桜 春風 花いかだ 霞の道 花吹雪 青葉 水の音 梅雨晴れ 蝉しぐれ 夕立 星涼し 秋風 月あかり 赤とんぼ 錦の山 落ち葉 霜の朝 初雪 雪あかり 冬の星 白銀 風花 春を待つ'.split(' ');
 const verses=[
  '風がほどいた、桜のつぼみ。','一輪だけ、空に先がけて。','花びらが、橋を追い越す。','水の上にも、桜の小道。','かすむ山まで、桃色の朝。','春の最後の、ひとひらを追う。',
@@ -177,7 +177,7 @@ function screen(mode){
  $('app').classList.remove('day');
  if(window.scrollY>0)window.scrollTo(0,0);
  for(const id of ['home','play','result','postcard'])$(id).hidden=id!==mode;
- $('back').setAttribute('aria-label',mode==='home'?'遊び場へ':'タイトルへ');
+ $('back').setAttribute('aria-label',mode==='home'?'季節選びへ':'タイトルへ');
 }
 function unfinished(i){
  const start=i>=standardCount?standardCount:0;

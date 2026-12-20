@@ -1,0 +1,216 @@
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),canvas=$('action'),ctx=canvas.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const keys=['spring','summer','autumn','winter'], jp='春夏秋冬';
+const entries=[
+ ['こいのぼり飛行','タップで上昇、風に乗って門をくぐろう','提灯と竹の間を飛ぼう','門をくぐると10点、桜は5点。\n桜を3つ集めると、一度だけ守ってくれる。','タップで飛び立つ',[72,76,79,81]],
+ ['宵の金魚すくい','金魚を輪に入れて、指を離そう','指を動かして、離してすくう','40秒、ポイは3枚。空振りと長押しに注意。\n金の魚は50点。まとめてすくうと得点倍増！','最初の金魚をタップしよう',[69,74,76,83]],
+ ['もみじ一閃','舞い上がる紅葉を、ひと筆で斬ろう','指で紅葉を斬ろう','30秒、ひと筆で斬るほど高得点。\n金の葉は30点。×のイガ栗は20点減点。','画面をなぞってはじめる',[64,67,71,74]],
+ ['雪玉まとあて','雪玉を引いて、動く雪だるまを狙おう','雪玉を下へ引き、離して投げる','40秒、引いた逆に飛ぶよ。強く引くと遠くへ。\n連続命中で加点。金うさぎは得点3倍！','狙う場所をタップしてもOK',[74,78,81,88]]
+];
+const goals=[50,240,300,300];
+function hasSeal(i){return (saved[keys[i]]||0)>=goals[i]}
+function stampSummary(){
+ const total=keys.filter((k,i)=>hasSeal(i)).length;
+ $('seals').innerHTML=icons.map((art,i)=>'<span class="'+(hasSeal(i)?'earned':'waiting')+'" aria-label="'+jp[i]+(hasSeal(i)?'の印を獲得':'の印は未獲得')+'">'+art+'</span>').join('');
+ $('earned').textContent=total===4?'四季の印、すべてそろいました！':hasSeal(index)?'四季の印　'+total+' / 4':goals[index]+'点で'+jp[index]+'の印を獲得';
+}
+const storeKey='shiki-festival-1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(saved))}catch{}}
+let index=Math.max(0,keys.indexOf(saved.season)),game,mode='menu',pointer=null,touchStart,
+    audio,mix,frame,previous=0,logicalH,rect,score=0,pausedFrom,resizeTimer;
+const fmt=n=>n.toLocaleString('ja-JP');
+function unlock(){
+ if(!saved.sound)return;
+ try{
+  if(!audio){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   audio=new AC();mix=audio.createGain();mix.gain.value=.78;mix.connect(audio.destination);
+  }
+  if(audio.state==='suspended')audio.resume().catch(()=>{});
+ }catch{}
+}
+function tone(midi,duration=.12,vol=.05,wave='sine',delay=0){
+ if(!audio||!mix||!saved.sound||document.hidden)return;
+ const start=audio.currentTime+delay,osc=audio.createOscillator(),g=audio.createGain();
+ osc.type=wave;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
+ g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.008);
+ g.gain.exponentialRampToValueAtTime(.0001,start+duration+.02);
+ osc.connect(g).connect(mix);osc.start(start);osc.stop(start+duration+.04);
+}
+function jingle(full=false){
+ entries[index][5].slice(0,full?4:2).forEach((note,i)=>{
+  tone(note,.61,.055,'sine',i*.1);tone(note-12,.23,.02,'triangle',i*.1);
+ });
+}
+function soundLabel(){
+ $('sound').setAttribute('aria-label',saved.sound?'音をオフ':'音をオン');
+ $('sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z '+(saved.sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6')+'"/></svg>';
+}
+$('sound').onclick=()=>{
+ saved.sound=!saved.sound;save();soundLabel();unlock();
+ if(mix)mix.gain.value=saved.sound ? .78 : 0;
+ if(saved.sound)jingle(true);
+};
+function setMode(to){
+ mode=stage.dataset.mode=to;
+ document.body.classList.toggle('playing',mode!=='menu');
+ $('menu').hidden=mode!=='menu';
+ $('play').hidden=!['ready','run'].includes(to);
+ $('guide').hidden=to!=='ready';
+ $('seals').hidden=$('earned').hidden=to!=='result';
+ $('overlay').hidden=to!=='pause'&&to!=='result';
+}
+function points(n){score=n;$('score').textContent=fmt(n)}
+function cancelInput(){game?.cancel?.();pointer=null;touchStart=null}
+function render(){
+ ctx.clearRect(0,0,390,logicalH);ctx.save();game.draw(ctx);ctx.restore();
+}
+function tick(now){
+ if(document.hidden||mode!=='menu'&&mode!=='run')return;
+ if(mode==='menu'&&now-previous<31){frame=requestAnimationFrame(tick);return}
+ let dt=previous?Math.min(.099,(now-previous)/1000):0;
+ previous=now;
+ while(dt>0&&(mode==='menu'||mode==='run')){
+  const step=Math.min(.033,dt);game.update(step);dt-=step;
+ }
+ render();
+ if(mode==='run'||mode==='menu'&&!reduce)frame=requestAnimationFrame(tick);
+}
+function refresh(){
+ cancelAnimationFrame(frame);previous=0;render();
+ if(!document.hidden&&(mode==='run'||mode==='menu'&&!reduce))frame=requestAnimationFrame(tick);
+}
+function size(newGame){
+ rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(devicePixelRatio||1,2.25);
+ if(newGame)logicalH=Math.min(890,Math.max(600,Math.round(rect.height/rect.width*390)));
+ canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+ ctx.setTransform(canvas.width/390,0,0,canvas.height/logicalH,0,0);
+}
+function spawn(preview){
+ size(true);
+ game=window.Festival[keys[index]]({w:390,h:logicalH,reduce,preview,
+  tone,score:points,status:s=>$('status').textContent=s,end:finish,
+  vibrate:ms=>{if(!reduce&&saved.sound&&navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(ms)}
+ });
+ refresh();
+}
+function select(n,announce=true){
+ cancelInput();index=(n+4)%4;setMode('menu');
+ const key=keys[index];stage.dataset.season=key;
+ saved.season=key;if(announce)save();
+ document.body.style.setProperty('--wide','url('+(index<2?'winds':'frost')+'.webp)');
+ document.body.style.setProperty('--side',index%2?'right':'left');
+ [...$('scene').children].forEach((el,i)=>el.classList.toggle('active',index===i));
+ [...$('seasons').children].forEach((el,i)=>{el.setAttribute('aria-pressed',i===index);el.classList.toggle('earned',hasSeal(i))});
+ $('name').textContent=entries[index][0];
+ const record=saved[key]!=null?'最高 '+fmt(saved[key])+'点':'';
+ $('record').textContent=record+(record?'　':'')+(hasSeal(index)?jp[index]+'の印 獲得済み':goals[index]+'点で'+jp[index]+'の印');
+ $('description').textContent=entries[index][1];
+ canvas.setAttribute('aria-label',entries[index][0]+'　左右にスワイプで季節を選択');
+ if(announce){
+  unlock();jingle();
+  if(!reduce){
+   canvas.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'});
+   $('name').animate([{opacity:0},{opacity:1}],{duration:410});
+  }
+ }
+ spawn(true);
+}
+[...jp].forEach((s,i)=>{
+ const button=document.createElement('button');
+ button.innerHTML=icons[i]+s;button.setAttribute('aria-label',s+'　'+entries[i][0]);
+ button.onclick=()=>select(i);$('seasons').append(button);
+});
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+function ready(){
+ unlock();cancelInput();setMode('ready');points(0);
+ const [,desc,task,hint,gesture]=entries[index];
+ $('task').textContent=task;$('hint').textContent=hint;$('gesture').textContent=gesture;
+ canvas.setAttribute('aria-label',desc);window.scrollTo(0,0);
+ spawn(false);jingle(true);
+}
+$('start').onclick=ready;
+function pause(){
+ if(mode!=='run'&&mode!=='ready')return;
+ cancelAnimationFrame(frame);pausedFrom=mode;cancelInput();setMode('pause');
+ $('badge').innerHTML=icons[index];$('outcome').textContent='一時停止';
+ $('heading').textContent=entries[index][0];
+ $('detail').textContent=entries[index][3];$('best').textContent=fmt(score)+' 点';stampSummary();
+ $('continue').textContent='つづける';$('other').textContent='最初から';
+}
+function resume(){
+ unlock();setMode(pausedFrom);refresh();
+}
+$('pause').onclick=pause;
+function finish(n,summary){
+ if(mode!=='run')return;
+ cancelInput();points(n);setMode('result');
+ const key=keys[index],newBest=n>(saved[key]||0);
+ const firstStamp=!hasSeal(index)&&n>=goals[index];
+ saved[key]=Math.max(n,saved[key]||0);save();stampSummary();
+ $('badge').innerHTML=icons[index];$('outcome').textContent=firstStamp?jp[index]+'の印を獲得！':newBest?'新記録':entries[index][0];
+ $('heading').innerHTML='<em>'+fmt(n)+'</em> 点';
+ $('detail').textContent=summary;
+ $('best').textContent='自己ベスト　'+fmt(saved[key])+' 点';
+ $('continue').textContent='もう一度';
+ $('other').textContent='次は'+jp[(index+1)%4]+'「'+entries[(index+1)%4][0]+'」へ';
+ if(newBest)jingle(true);else tone(64,.52);
+}
+$('continue').onclick=()=>mode==='pause'?resume():ready();
+$('other').onclick=()=>mode==='pause'?ready():select(index+1);
+$('return').onclick=()=>select(index);
+const position=e=>[(e.clientX-rect.left)*390/rect.width,(e.clientY-rect.top)*logicalH/rect.height];
+canvas.onpointerdown=e=>{
+ if(pointer!==null||e.button!==0)return;
+ if(mode!=='menu'&&mode!=='ready'&&mode!=='run')return;
+ rect=canvas.getBoundingClientRect();pointer=e.pointerId;
+ canvas.setPointerCapture(pointer);unlock();
+ if(mode==='menu'){touchStart=position(e);return}
+ if(mode==='ready'){setMode('run');previous=performance.now();frame=requestAnimationFrame(tick)}
+ game.down(...position(e));
+};
+canvas.onpointermove=e=>{
+ if(pointer===e.pointerId&&mode==='run')game.move(...position(e));
+};
+canvas.onpointerup=e=>{
+ if(pointer!==e.pointerId)return;
+ pointer=null;
+ if(mode==='menu'&&touchStart){
+  const [x,y]=position(e),dx=x-touchStart[0];
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(y-touchStart[1]))select(index-Math.sign(dx));
+  touchStart=null;
+ }else if(mode==='run')game.up(...position(e));
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(pointer===e.pointerId)cancelInput()};
+canvas.oncontextmenu=e=>e.preventDefault();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){mode==='pause'?resume():mode==='result'?select(index):pause();return}
+ if(mode==='menu'&&['ArrowLeft','ArrowRight'].includes(e.key))select(index+(e.key==='ArrowLeft'?-1:1));
+ if(index===0&&(mode==='ready'||mode==='run')&&e.code==='Space'&&!e.repeat){
+  e.preventDefault();unlock();
+  if(mode==='ready'){setMode('run');refresh()}
+  game.down(195,logicalH/2);
+ }
+});
+window.addEventListener('resize',()=>{
+ clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
+  const now=canvas.getBoundingClientRect();
+  if(Math.abs(now.width-rect.width)<1&&Math.abs(now.height-rect.height)<1)return;
+  if(mode==='menu')spawn(true);
+  else{if(mode==='run'&&Math.abs(now.width-rect.width)>20)pause();size(false);refresh()}
+ },80);
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(mode==='run')pause();cancelInput();cancelAnimationFrame(frame)}
+ else refresh();
+});
+window.addEventListener('pagehide',()=>{if(mode==='run')pause();cancelInput()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+soundLabel();select(index,false);
+})();
