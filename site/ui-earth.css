@@ -1,0 +1,246 @@
+/* 地球戦争。地図上に確保済みの高さを変えず、種類と増減をそろえる。 */
+#eaUI #eaRes .ea-rc:not([data-rk=items]) {
+  display:grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 16px 14px;
+  gap:0 6px;
+  align-content:center;
+  justify-items:end;
+  line-height:1;
+  padding-inline:10px;
+  white-space:nowrap;
+  scroll-snap-align:start;
+}
+#eaUI #eaRes .ea-rc:not([data-rk=items]) > span:first-child {
+  grid-row:1 / 3;
+  display:flex; align-items:center; gap:3px;
+  font-size:11px;min-width:calc(17px + 2em);
+}
+/* 名称が付く前にも幅を確保し、資源量の更新時に横スクロールが戻るのを防ぐ。 */
+#eaUI #eaRes .ea-rc[data-rk=metal] > span:first-child {min-width:calc(17px + 4em)}
+#eaUI #eaRes .ea-rc:is([data-rk=energy],[data-rk=rare]) > span:first-child {min-width:calc(17px + 5em)}
+@media(max-width:359px) {
+  #eaUI #eaRes .ea-rc:not([data-rk=items]) {padding-inline:5px;column-gap:4px}
+}
+#eaUI #eaRes .ea-rc em {font-size:11px; font-weight:550}
+#eaUI #eaRes .ea-rc.low em {color:#ffb4a8}
+#eaUI #eaRes {scroll-snap-type:x proximity;scroll-padding-inline:8px}
+#eaUI #eaBack {width:44px;min-height:44px}
+#eaUI #eaSide button.ea-b {width:44px}
+#eaUI #eaSide .ea-b:not(.ea-busy)::after {font-size:11px;font-weight:650}
+@media(min-height:551px) {
+  #eaUI.map #eaSide button#eaView:not(.ea-busy)::after {content:'地球儀'}
+  #eaUI #eaSide #eaHelp::after {content:'説明'}
+  #eaUI #eaSide button:is(#eaHelp,#eaMore) {min-height:44px}
+}
+@media(min-height:551px) and (max-height:735px) {
+  #eaUI #eaSide:has(#eaMore[aria-expanded=true]) {display:grid;grid-template-columns:repeat(2,44px)}
+  #eaUI #eaSide button.ea-b {min-height:44px}
+  #eaUI #eaSide #eaMkt {border:0}
+}
+#eaUI #eaNav button.on {background:#123438;color:#a2f7e2;box-shadow:inset 0 3px var(--ea-mint)}
+
+/* 見出しの写真を端まで広げ、写真から文字を分離。短い画面では本文を優先。 */
+#eaUI #eaPanel[data-screen] > .ea-ph:first-child {
+  gap:9px; margin-bottom:10px;
+}
+#eaUI #eaPanel[data-screen] > .ea-ph:first-child [data-x] {
+  min-width:44px; min-height:44px;
+}
+#eaUI #eaPanel[data-screen]:has(> .ea-ph + .ea-tabs)::before {display:none}
+#eaUI #eaPanel[data-screen] > .ea-ph:first-child:has(+ .ea-tabs) {
+  margin-top:-6px;
+  min-height:clamp(64px,9vh,86px);
+  padding-block:9px;
+  margin-bottom:0;
+}
+#eaUI #eaPanel[data-screen] > .ea-ph:first-child:has(+ .ea-tabs)::before {
+  background:linear-gradient(90deg,#0a1926 16%,#0a1926de 45%,#0716242e 92%),
+    linear-gradient(0deg,#071725a8,transparent 67%),var(--scene) right 47%/85% auto no-repeat;
+}
+#eaUI #eaPanel[data-screen] > .ea-ph:first-child h3 small {
+  color:#e2eff2; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere;
+}
+#eaUI #eaPanel > .ea-ph + .ea-tabs {
+  margin:0 calc(0px - var(--ea-pad)) 12px;
+  padding-inline:4px;
+  gap:0;
+  background:#102432;
+}
+#eaUI #eaPanel .ea-tabs button {font-size:12px;gap:3px;padding:6px 2px}
+#eaUI #eaPanel .ea-tabs button.on {
+  background:#163942;color:#9cf7e4;box-shadow:inset 0 -3px var(--ea-mint);
+  border-radius:0;
+}
+#eaUI #eaPanel .ea-short-name {display:none}
+@media(max-width:399px) {
+  #eaUI #eaPanel .ea-short-name {display:inline}
+  #eaUI #eaPanel .ea-long-name {display:none}
+}
+@media(min-height:551px) {
+  #eaUI #eaPanel > .ea-ph:has(+ .ea-tabs) {position:relative}
+  #eaUI #eaPanel > .ea-ph + .ea-tabs {
+    position:sticky;top:-6px;z-index:3;box-shadow:0 4px 8px #020c1630;
+  }
+}
+#eaUI #eaPanel:is([data-screen^="land:"],[data-screen^="army:"],[data-screen^="world:"],[data-screen=dip]) > p {
+  font-size:13px!important; color:#c9dbe0; opacity:1!important; line-height:1.65;
+}
+#eaUI #eaPanel .ea-sec small,
+#eaUI #eaPanel :is(.ea-grid,.ea-hm-top,.ea-fch,.ea-capg-h) small,
+#eaUI #eaPanel :is(.ea-capg p,.hq-r small,.mpb-note) {
+  opacity:1; font-size:12px; color:#c0d4da;
+}
+#eaUI #eaPanel :is(.ea-fcb,.mk-bt,.ea-li) .ea-b {min-height:44px}
+#eaUI #eaPanel button.ea-chip {min-height:42px}
+#eaUI #eaPanel .ea-sugg button[data-sg] {min-height:44px!important}
+#eaUI #eaPanel .ea-chips button.ea-chip {min-width:42px}
+#eaUI #eaPanel .ea-sel button {
+  display:flex; flex-direction:column; align-items:stretch;
+}
+#eaUI #eaPanel .ea-sel button.on b::after {
+  content:'✓'; color:var(--ea-mint); float:right;
+}
+#eaUI #eaPanel .ea-sel button:last-child:nth-child(odd) {grid-column:1 / -1}
+#eaUI #eaPanel input[type=range] {height:42px}
+#eaUI #eaPanel .hq-r {grid-template-columns:34px minmax(0,1fr) 42px 57px;gap:6px}
+#eaUI #eaPanel .hq-mix {gap:1px}
+#eaUI #eaPanel .hq-sw::before {content:'';position:absolute;inset:-7px 0}
+#eaUI #eaPanel #eaAuto summary {min-height:44px;line-height:1.65;padding-block:11px}
+#eaUI #eaPanel .ea-li:has([data-rs]) .t small {text-wrap:pretty}
+#eaUI #eaPanel .ea-li .t b {white-space:normal;overflow-wrap:anywhere}
+#eaUI #eaPanel .ea-li:has([data-ans]) {
+  display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
+}
+#eaUI #eaPanel .ea-li:has([data-ans]) .t {grid-column:2 / -1}
+#eaUI #eaPanel [data-ans]:first-of-type {grid-column:1 / 3}
+#eaUI #eaPanel .ea-fch {align-items:center}
+#eaUI #eaPanel .ea-fcb .ea-b {font-size:13px;line-height:1.4}
+#eaUI #eaPanel .mk-bt {gap:6px}
+#eaUI #eaPanel .mk-bt [data-tr] {font-size:12.5px}
+#eaUI #eaPanel .mk-bt [data-tr]:nth-child(3) {margin-left:2px}
+#eaUI #eaPanel .mk-row .t b span {font-variant-numeric:tabular-nums}
+#eaUI #eaPanel .ea-skc small {opacity:1;font-size:12px}
+#eaUI #eaPanel .ea-skc.on {border-color:var(--ea-gold)}
+#eaUI #eaPanel .ea-skc:not(.on) small {color:var(--ea-sub)}
+#eaUI #eaPanel .ea-sw button {width:40px;height:40px}
+#eaUI #eaPanel[data-screen="found"] .ea-row:has(#eaDoFound) {
+  position:sticky;bottom:-16px;z-index:2;
+  background:var(--ea-deep);padding-block:8px;
+  border-top:1px solid var(--ea-line);margin-bottom:-16px;
+}
+#eaUI #eaPanel[data-screen="found"] {scroll-padding-bottom:78px}
+#eaUI #eaPanel[data-screen="found"]:focus-within .ea-row:has(#eaDoFound) {position:static}
+
+/* 予測の対象期間を表でも強調。州の検索条件は選択中と分かる線を付ける。 */
+#eaUI #eaPanel .ea-br-term button {min-height:44px}
+#eaUI #eaPanel .ea-br-term [aria-pressed=true] {box-shadow:inset 0 -2px var(--ea-mint)}
+#eaUI #eaPanel .ea-br-stocks > * {grid-template-columns:1.22fr .88fr 1fr 1fr;min-height:44px}
+#eaUI #eaPanel .ea-br-stocks > div {min-height:32px;font-size:12px}
+#eaUI #eaPanel .ea-br-stocks > * > :last-child {
+  color:var(--ea-mint);background:#113039;align-self:stretch;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:5px;
+}
+#eaUI #eaPanel .ea-br-stocks > button > .loss {color:#ffcf9f;background:#482819}
+#eaUI #eaPanel :is(.ea-area-count,#eaArmyCount,#eaListNone) {font-size:13px;line-height:1.6}
+#eaUI #eaPanel #eaArmyFilter {min-width:144px}
+#eaUI #eaPanel :is(#eaMulti,#eaBoxSel) {min-height:44px}
+@media(max-width:359px) {
+  #eaUI #eaPanel #eaArmySearch {padding-inline:8px}
+  #eaUI #eaPanel #eaArmySearch::placeholder {font-size:13px}
+}
+#eaUI #eaPanel #eaResults > button[data-location] > span {min-width:0}
+#eaUI #eaPanel #eaResults > button[data-location] > svg {flex:none}
+#eaUI #eaPanel #eaPlace:focus,
+#eaUI #eaPanel #eaArmySearch:focus,
+#eaUI #eaPanel #eaListFind:focus {outline:2px solid var(--ea-mint);outline-offset:1px}
+#eaUI #eaModal .ea-ev-b:has(.ea-resdot) > .ea-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+}
+#eaUI #eaModal .ea-ev-b:has(.ea-resdot) > .ea-grid > div {padding:9px 4px;text-align:center}
+#eaUI #eaModal .ea-ev-b:has(.ea-resdot) > .ea-grid small {font-size:12px;opacity:1;color:#c0d4da}
+#eaUI #eaModal .ea-ev-b:has(.ea-resdot) > .ea-row:last-child {
+  position:sticky;bottom:-16px;background:var(--ea-deep);padding:8px 0 16px;
+  border-top:1px solid var(--ea-line);margin-bottom:-16px;
+}
+#eaUI #eaModal .ea-ev-b:has(.ea-resdot) .ea-b {min-height:44px}
+@media(max-width:359px) {
+  #eaUI #eaPanel .ea-li:has([data-rs])>.ea-ui {display:none}
+  #eaUI #eaPanel .ea-grid.g3 > div {padding-inline:5px}
+}
+
+/* 世界メニューは常設リンクを一列にまとめて、選択中の内容を先に見せる。 */
+#eaUI #eaPanel .ax-links {gap:5px;margin:0 0 13px}
+#eaUI #eaPanel .ax-links #eaFeedback {
+  flex:1;min-width:0;min-height:44px;gap:3px;
+  padding:8px 2px;font-size:13px;color:#c6d9e4;background:transparent;border-color:#395260;
+}
+#eaUI #eaPanel .ea-guide {grid-template-columns:1fr;gap:7px}
+#eaUI #eaPanel .ea-gc {
+  display:grid;grid-template-columns:23px 1fr 12px;gap:4px 11px;align-items:center;
+  padding:12px 13px;background:none;border:0;border-bottom:1px solid var(--ea-line);border-radius:0;
+}
+#eaUI #eaPanel .ea-gc svg {grid-area:1 / 1;margin:0}
+#eaUI #eaPanel .ea-gc b {grid-area:1 / 2;font-size:15px;margin:0}
+#eaUI #eaPanel .ea-gc small {grid-area:2 / 2 / 3 / 4;font-size:13px;line-height:1.6}
+#eaUI #eaPanel .ea-gc::after {
+  content:'';grid-area:1 / 3;width:7px;height:7px;
+  border:solid var(--ea-mint);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);
+}
+#eaUI #eaPanel .ea-gc:active {background:#102938}
+#eaUI #eaPanel .ea-news[data-np] {min-height:46px}
+#eaUI #eaPanel #axList .ax-choice:disabled em {font-size:12px;color:#cad6dc}
+#eaUI #eaPanel #axList .ax-choice small {font-size:12px}
+#eaUI #eaPanel #axList .ax-choice b {overflow-wrap:anywhere}
+#eaUI #eaPanel .ax-wrap .ax-switch button {min-height:42px}
+#eaUI #eaPanel .ax-wrap .ax-header button {width:42px;height:42px}
+#eaUI #eaPanel .ax-wrap .ax-header {margin-inline:0}
+#eaUI #eaPanel .ax-wrap .ax-rail li:not(.past):not([aria-current]) small {color:#bfd1db}
+#eaUI #eaPanel .ax-wrap .ax-hero h3 {overflow-wrap:anywhere}
+#eaUI #eaPanel .g7 #g7Nav button {min-height:44px}
+#eaUI #eaPanel .g7 #g7Warn {line-height:1.65; font-size:14px; text-wrap:pretty}
+#eaUI #eaPanel .g7 #g7Again,
+#eaUI #obRoot .ob-b[data-ob=retry] {
+  background:var(--ea-mint); color:var(--ea-deep); min-height:48px;
+}
+#eaUI #eaComms .ec-from:not(.ea-b) {min-height:42px}
+#eaUI #eaComms .ec-head button:not(.ea-b) {height:44px;width:44px}
+#eaUI #eaComms .ec-toggle {min-height:42px}
+#eaUI #eaComms .ec-toggle input {width:20px;height:20px;accent-color:var(--ea-mint)}
+#eaUI #eaComms .ec-note small {font-size:12px}
+
+/* スカウトの回数と消費数を同じ列にそろえる。 */
+#eaUI #eaPanel .ea-row:has([data-scn]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#eaUI #eaPanel .ea-b[data-scn] {
+  gap:4px;min-height:44px;padding:6px 2px;white-space:nowrap;font-size:12.5px;
+}
+#eaUI #eaPanel .ea-b[data-cpull] {padding-inline:6px;min-height:46px;font-size:14px}
+#eaUI #eaPanel .ea-b[data-br] {min-height:42px}
+#eaUI #eaPanel :is(.ea-stp, .ea-stepper) button {min-width:40px;min-height:42px}
+#eaUI #eaPanel .ea-org .ea-stp {gap:4px}
+@media(max-width:390px){
+  #eaUI #eaPanel .ea-li.ea-org {display:grid; grid-template-columns:auto minmax(0,1fr)}
+  #eaUI #eaPanel .ea-org .ea-stp {
+    grid-column:1 / -1; display:grid; grid-template-columns:1fr 1.4fr 1fr 1.2fr; gap:6px;
+  }
+  #eaUI #eaPanel .ea-stp .ea-b {width:auto;padding:0 5px}
+}
+@media(max-width:365px) {
+  #eaUI #eaPanel .ea-b[data-scn] .ea-i {width:15px}
+  #eaUI #eaPanel .ea-b[data-cpull] {font-size:13px}
+  #eaUI #eaPanel .ax-links :is(.ax-button,#eaFeedback) {font-size:12px}
+  #eaUI #eaPanel .ax-links :is(.ax-button,#eaFeedback) svg {display:none}
+}
+#eaUI #fgRoot .fg-tabs button {height:42px;transform:skew(-6deg)}
+#eaUI #fgRoot :is(.fg-link,.fg-line button,.fg-sign,.fg-coat) {min-height:40px}
+#eaUI #fgRoot .fg-stat {
+  grid-template-columns:50px 42px minmax(0,1fr) 30px 42px 42px;
+  min-height:46px;
+}
+#eaUI #fgRoot .fg-step {height:44px}
+#eaUI #fgRoot .fg-step:before {inset:2px}
+#eaUI #fgRoot .fg-step:active:before {background:#76e6da30;border-color:var(--mint)}
+#eaUI #obRoot .ob-b:disabled {opacity:.75}
+@media(prefers-reduced-motion:reduce) {
+  #eaUI #eaPanel :is(.ea-b,.ea-chip,.ea-gc,.ea-skc,.ea-wc,.hq-sw i) {transition:none;animation:none}
+}

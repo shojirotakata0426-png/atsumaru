@@ -15,7 +15,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v285',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v286',environment:location.hostname.indexOf('pages.dev')>=0||location.hostname.indexOf('.')>0?'production':'dev',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','lib-retry','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  beforeSend:function(e){try{if(e.user){delete e.user.email;delete e.user.ip_address}if(e.request&&e.request.url)e.request.url=e.request.url.split('#')[0].split('?')[0]}catch(x){}return e}});
  try{Sentry.setTag('area',document.body&&document.body.classList.contains('earth')?'earth':'app')}catch(x){}};</script>
@@ -2722,8 +2722,8 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-big .en{font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.26em;font-weight:700;opacity:.8}
 .pn-big b{font-family:'Dela Gothic One','Zen Maru Gothic',sans-serif;font-weight:400;font-size:23px;margin-top:3px}
 .pn-big .d{font-size:12.5px;font-weight:700;color:#e9ecff;margin-top:4px;line-height:1.5}
-.pn-big.bt{background:radial-gradient(circle at 70% 30%,#ff9a5a 0%,#c23a2a 40%,#2a0a10 85%)}
-.pn-big.bt img{object-fit:contain;width:70%;height:78%;left:auto;right:-6%;top:4%}
+.pn-big.pn-battle{background:radial-gradient(circle at 70% 30%,#ff9a5a 0%,#c23a2a 40%,#2a0a10 85%)}
+.pn-big.pn-battle img{object-fit:contain;width:70%;height:78%;left:auto;right:-6%;top:4%}
 .pn-live{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:6px}
 .pn-live i{width:6px;height:6px;border-radius:50%;background:#3ee08f}
 .pn-list{display:grid;gap:10px}
@@ -2819,6 +2819,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 </style>
 <link rel="stylesheet" href="orbit.css?v=2">
 <link rel="stylesheet" href="planets.css?v=285">
+<link rel="stylesheet" href="ui-core.css?v=286">
 <style>
 body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-height:92dvh}
 #sheet[data-k=feedback] #fbBody{font-size:16px}
@@ -2897,7 +2898,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
   <div id="top">
     <div class="logo"><img class="logo-ic" src="icon-192.png" alt=""><span class="logo-t">アツマル<small>ATSUMARU SYSTEM</small></span></div>
     <div class="grow"></div>
-    <div class="pill glass" id="onlinePill"><span class="dot"></span><span id="onlineN">0</span><span class="onl-u">人</span></div>
+    <button type="button" class="pill glass" id="onlinePill" aria-label="オンラインの人を見る"><span class="dot"></span><span id="onlineN">0</span><span class="onl-u">人</span></button>
     <a class="icb glass req-b" id="reqBtn" href="request.html" aria-label="リクエスト箱"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg><small>要望</small></a>
     <button class="icb glass" id="bellBtn" aria-label="お知らせ"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="bellBadge">0</i></button>
     <button class="icb glass" id="galBtn" aria-label="銀河へ"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.6"/></svg></button>
@@ -2906,7 +2907,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
   <div id="hint">惑星をタップしてあそぶ</div><div id="gDock"></div>
   <div id="warpDock">
     <div class="wd-meta"><span class="wd-k">NEXT STOP</span><b>アツマル星系</b><span class="wd-s"><i></i><em id="wdOn">0</em>人がオンライン<span class="wd-sep"></span><span id="wdPop">37億km先</span></span></div>
-    <div class="wd-track" id="galBack" role="button" aria-label="スライドしてワープ"><i class="wd-fill" id="wdFill"></i><span class="wd-lbl">スライドしてワープ</span><b class="wd-chev"><i></i><i></i><i></i></b><span class="wd-knob" id="wdKnob"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6"/></svg></span></div>
+    <div class="wd-track" id="galBack" role="button" tabindex="0" aria-label="タップでワープ"><i class="wd-fill" id="wdFill"></i><span class="wd-lbl">タップでワープ</span><b class="wd-chev"><i></i><i></i><i></i></b><span class="wd-knob" id="wdKnob"><svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6"/></svg></span></div>
     <div class="wd-alts"><button class="wd-alt" id="wdWorld" hidden><i class="wd-im" data-ic="battle"></i><b>バトル</b> ›</button><button class="wd-alt biz" id="wdBiz" hidden><i class="wd-im" data-ic="biz"></i><b>ビジネス</b> ›</button><button class="wd-alt hub" id="wdHub" hidden><i></i><b>あそびば</b> ›</button><button class="wd-alt earth" id="wdEarth" hidden><i></i><b>地球</b> ›</button></div>
   </div>
   <button id="todayCard" class="glass"></button>
@@ -2915,9 +2916,9 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 <section class="page" data-tab="play"><div class="pg-head"><h1>あそぶ</h1><p id="playSub"></p></div><div id="playList"></div></section>
 <section class="page" data-tab="friends"><div class="pg-head"><h1>なかま</h1><p>フレンドと話したり、部屋に招待したり</p></div><div id="frBody"></div></section>
 <section class="page" data-tab="me"><div class="pg-head"><h1>マイページ</h1></div><div id="meBody"></div></section>
-<nav id="tabbar" class="glass hide"><button data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><ellipse cx="12" cy="12" rx="11.6" ry="3.6" transform="rotate(-32 12 12)"/></svg><span>ホーム</span></button><button data-tab="play" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8c3 0 4.2 2.4 5 6l1 5c.7 3.9-2.4 4.8-4.4 2.6L15 16H9l-2.6 2.6C4.4 20.8 1.3 20 2 16l1-5c.8-3.6 2-6 5-6Z M6 10.5h4m-2-2v4M16 7.5l.85 2.15L19 10.5l-2.15.85L16 13.5l-.85-2.15L13 10.5l2.15-.85Z"/></svg><span>あそぶ</span></button><button data-tab="plaza" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11c0 4.7-4 8-9 8a11 11 0 0 1-3.4-.5L3 21l1.3-5.7A7.8 7.8 0 0 1 3 11c0-4.5 4-8 9-8s9 3.5 9 8Z M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>広場</span><i class="badge" id="chatBadge">0</i></button><button data-tab="friends" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-7.5 14-7.5 14 0M16 4.5a4 4 0 0 1 0 7.2M18 15c2.5.6 4 2.3 4 5"/></svg><span>なかま</span><i class="badge" id="frBadge">0</i></button><button data-tab="me" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.5" r="3.3"/><path d="M5.8 19c1-5.5 11.4-5.5 12.4 0"/></svg><span>マイページ</span></button></nav>
+<nav id="tabbar" aria-label="メインメニュー" class="glass hide"><button data-tab="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><ellipse cx="12" cy="12" rx="11.6" ry="3.6" transform="rotate(-32 12 12)"/></svg><span>ホーム</span></button><button data-tab="play" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8c3 0 4.2 2.4 5 6l1 5c.7 3.9-2.4 4.8-4.4 2.6L15 16H9l-2.6 2.6C4.4 20.8 1.3 20 2 16l1-5c.8-3.6 2-6 5-6Z M6 10.5h4m-2-2v4M16 7.5l.85 2.15L19 10.5l-2.15.85L16 13.5l-.85-2.15L13 10.5l2.15-.85Z"/></svg><span>あそぶ</span></button><button data-tab="plaza" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11c0 4.7-4 8-9 8a11 11 0 0 1-3.4-.5L3 21l1.3-5.7A7.8 7.8 0 0 1 3 11c0-4.5 4-8 9-8s9 3.5 9 8Z M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>広場</span><i class="badge" id="chatBadge">0</i></button><button data-tab="friends" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-7.5 14-7.5 14 0M16 4.5a4 4 0 0 1 0 7.2M18 15c2.5.6 4 2.3 4 5"/></svg><span>なかま</span><i class="badge" id="frBadge">0</i></button><button data-tab="me" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.5" r="3.3"/><path d="M5.8 19c1-5.5 11.4-5.5 12.4 0"/></svg><span>マイページ</span></button></nav>
 <div id="splash"><div class="sp-orbit"><i></i></div><div class="sp-logo">アツマル</div><div class="sp-sub">みんなが集まる星系</div></div>
-<div id="sheet" class="glass">
+<div id="sheet" class="glass" role="dialog" aria-labelledby="shT" aria-describedby="shS">
   <div class="sh-grip"></div>
   <div class="sh-head">
     <div class="sh-ic" id="shIc"></div>
@@ -2961,7 +2962,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
       <section class="ob-pane" data-s="1">
         <h2>なまえとIDを決めよう</h2><p>IDは、友だちがきみをさがすときに使うよ</p>
         <div class="field">なまえ</div>
-        <div class="ob-in"><input id="onbName" maxlength="12" placeholder="12文字まで" autocomplete="nickname"><em id="nmCnt">0/12</em></div>
+        <div class="ob-in"><input id="onbName" maxlength="10" placeholder="10文字まで" autocomplete="nickname"><em id="nmCnt">0/10</em></div>
         <div class="field">ID<em>フレンド追加に使うよ</em></div>
         <div class="hdl" id="hdlBox"><span>@</span><input id="onbHandle" maxlength="15" placeholder="hoshi_77" autocapitalize="none" autocomplete="off" spellcheck="false"><button type="button" id="hdlAuto">おまかせ</button><i id="hdlSt"></i></div>
         <div class="hdl-note" id="hdlNote">半角英数字と _ で3〜15文字</div>
@@ -2978,8 +2979,8 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 
 <div id="stage"><div class="st-head"><button id="stX" aria-label="もどる">←</button><b id="stT"></b><span id="stS"></span><span class="onl-b st"><i></i><em data-onl>0</em>人</span></div><div id="stBody"></div></div>
 <div id="preW"></div><div id="flashW" style="position:fixed;inset:0;background:#dfe9ff;opacity:0;pointer-events:none;z-index:9;transition:opacity .9s"></div>
-<div id="dlg"><div class="box glass"><h4 id="dlgT"></h4><p id="dlgP"></p><div id="dlgOpts"></div><button class="opt" id="dlgCancel">やめる</button></div></div>
-<div id="toast" class="glass"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><div class="box glass"><h4 id="dlgT"></h4><p id="dlgP"></p><div id="dlgOpts"></div><button class="opt" id="dlgCancel">やめる</button></div></div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
 <div id="fatal"></div>
 
 <script>/* v216：バグ相談のためにエラーを覚えておく（最新8件・端末の中だけ） */
@@ -7619,7 +7620,13 @@ function warpSound(){if(!settings.sound)return;try{AC=AC||new(window.AudioContex
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.022*V,t+.5);g.gain.linearRampToValueAtTime(.018*V,t+1.4);g.gain.exponentialRampToValueAtTime(.0001,t+1.95);f.connect(g).connect(AC.destination);
   [880,1320,1760].forEach((fr,i)=>{const q=AC.createOscillator(),qg=AC.createGain(),st=t+1.72+i*.05;q.type='sine';q.frequency.value=fr;qg.gain.setValueAtTime(.0001,st);qg.gain.exponentialRampToValueAtTime(.03*V/(i+1),st+.02);qg.gain.exponentialRampToValueAtTime(.0001,st+.9);q.connect(qg).connect(AC.destination);q.start(st);q.stop(st+1)})}catch(e){}}
 let navT=0;function navGuard(){return Date.now()-navT<800}
-let warpAt=0;function warpTo(dest,cb){if(view==='warp'&&Date.now()-warpAt<4500)return;navT=Date.now();amTrack('warp_'+dest);{const d=$('dlg');if(d)d.classList.remove('on')}document.querySelectorAll('.img-ov'+(dest!=='world'?',#wModal':'')).forEach(e=>e.remove());if(view==='world')worldExit();if(view==='biz')bizExit();if(view==='earth'&&window.earthExit)earthExit();warpDest=dest;warpCb=cb||null;warpK=(view==='galaxy'&&preS>.4)?.18:0;preT=0;preS=0;preHum(false);camera.fov=50;camera.updateProjectionMatrix();$('preW').style.opacity=0;$('bg').style.transform='';view='warp';try{warpTint(dest)}catch(e){}warpSound();const myWarp=++warpId;warpAt=Date.now();setTimeout(()=>{if(view==='warp'&&warpId===myWarp){try{enterView(warpDest)}catch(e){console.error(e);view=warpDest;try{updateChrome()}catch(_){}}}},2600);
+let warpAt=0;function warpTo(dest,cb){if(view==='warp'&&Date.now()-warpAt<4500)return;navT=Date.now();amTrack('warp_'+dest);{const d=$('dlg');if(d)d.classList.remove('on')}document.querySelectorAll('.img-ov'+(dest!=='world'?',#wModal':'')).forEach(e=>e.remove());if(view==='world')worldExit();if(view==='biz')bizExit();if(view==='earth'&&window.earthExit)earthExit();warpDest=dest;warpCb=cb||null;warpK=(view==='galaxy'&&preS>.4)?.18:0;preT=0;preS=0;preHum(false);camera.fov=50;camera.updateProjectionMatrix();$('preW').style.opacity=0;$('bg').style.transform='';view='warp';
+  if(settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(sheet.classList.contains('on'))closeSheet(true);
+    if(WB.g)WB.g.visible=false;
+    enterView(dest);return
+  }
+  try{warpTint(dest)}catch(e){}warpSound();const myWarp=++warpId;warpAt=Date.now();setTimeout(()=>{if(view==='warp'&&warpId===myWarp){try{enterView(warpDest)}catch(e){console.error(e);view=warpDest;try{updateChrome()}catch(_){}}}},2600);
   if(sheet.classList.contains('on'))closeSheet(true);updateChrome()}
 function enterView(v){view=v;try{warpTxtOff()}catch(e){}
   if(v==='system'){try{if(localStorage.getItem('inst_pending')==='1'){localStorage.removeItem('inst_pending');if(!instDismissed())setTimeout(()=>showInsCard(),2500)}}catch(e){}if(!$('stage').classList.contains('on'))focus='home';camT.set(0,0,0);ctl.r=18;ctl.tr=96;ctl.ph=1.3;ctl.tph=1.08}
@@ -7627,7 +7634,7 @@ function enterView(v){view=v;try{warpTxtOff()}catch(e){}
   else if(v==='biz'){const entering=!!BZ.hrArrival;BZ.hrArrival=false;if(entering)BZ.rView=BZ.openStable?'stable':'watch';bizEnter(entering?'race':undefined)}
   else if(v==='earth'){if(window.earthEnter)earthEnter()}
   else{homeMk.getWorldPosition(camT);ctl.r=5;ctl.tr=95;ctl.ph=.9;ctl.tph=.95}
-  const f=$('flashW');f.style.transition='none';f.style.opacity=.85;requestAnimationFrame(()=>{f.style.transition='opacity .9s';f.style.opacity=0});
+  const f=$('flashW');f.style.transition='none';f.style.opacity=settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.85;requestAnimationFrame(()=>{f.style.transition='opacity .9s';f.style.opacity=0});
   updateChrome();track();const cb=warpCb;warpCb=null;cb&&cb()}
 /* この端末のお気に入り。ゲームの開始処理は通常の入口と共通 */
 const orbitArt={sync:0,quiz:1,mystery:2,chain:3,draw:4,merge:5,dodge:6,rogue:7,hr:8,jump:9,stack:10,ippo:11,fit:12};
@@ -7696,9 +7703,9 @@ function orbitToggle(b){
 // 人数の更新ではカードを作り直さず、フォーカスとスクロール位置を保つ
 function orbitCounts(){
   const list=$('playList');
+  if(PLAYV!=='games')return;
   if(!$('orbitShelf'))return renderPlay();
-  const n=+($('onlineN').textContent||0);
-  $('playSub').textContent=(n>1?n+'人オンライン　':'')+'☆でホームの先頭に追加';
+  $('playSub').textContent='☆ でホームに追加';
   list.querySelectorAll('.pn-big,.pn-g').forEach(b=>{
     const count=lastCounts[b.dataset.g]||0,big=b.classList.contains('pn-big');
     let el=b.querySelector(big?'.pn-live':'.tg .on');
@@ -7715,6 +7722,10 @@ function orbitCounts(){
 
 function updateChrome(){const sys=view==='system',sheetOn=sheet.classList.contains('on');document.body.classList.toggle('inbiz',view==='biz');if(view!=='biz'&&PEEK){PEEK=null;document.body.classList.remove('peek');const pb=document.getElementById('peekBar');if(pb)pb.classList.remove('on')}
   $('hint').textContent=view==='galaxy'?'ドラッグで銀河を見わたせる':'惑星をタップしてあそぶ';$('hint').style.opacity=(sys&&!sheetOn&&tab==='home')?1:0;{const gd=$('gDock');if(gd){if(!gd.dataset.b){gd.dataset.b=1;orbitDock()}gd.classList.toggle('on',sys&&!sheetOn&&tab==='home')}}$('warpDock').classList.toggle('on',view==='galaxy'&&!!me);document.body.classList.toggle('gal-first',view==='galaxy'&&!arrived);$('galBtn').classList.toggle('on',view==='galaxy');
+  $('galBtn').setAttribute('aria-label',view==='galaxy'?'ホームへワープ':'銀河へ');
+  $('galBack').tabIndex=view==='galaxy'&&me?0:-1;
+  document.body.classList.toggle('am-panel',sheetOn);
+  document.body.dataset.sky=view;
   $('tabbar').classList.toggle('hide',view==='warp'||view==='world'||view==='biz'||!me||(view==='galaxy'&&!arrived));$('todayCard').classList.toggle('show',sys&&!sheetOn&&tab==='home'&&!!me);
   document.querySelectorAll('#tabbar button').forEach(b=>{const active=b.dataset.tab===(sheetKind==='plaza'?'plaza':tab);b.classList.toggle('on',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',(p.dataset.tab===tab&&view==='system')||(PEEK&&p.dataset.tab===PEEK)));document.body.classList.toggle('tab-other',tab!=='home'&&view==='system');document.body.classList.toggle('wn-home',(sys||view==='galaxy')&&!sheetOn&&tab==='home');
@@ -7758,8 +7769,13 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 
 function focusGroup(){if(focus==='plaza')return sunG;const p=planetById[focus];return p?p.group:null}
 function place(el,v,yOff){tmpV2.copy(v).project(camera);if(tmpV2.z>1||Math.abs(tmpV2.x)>1.15||Math.abs(tmpV2.y)>1.15){el.style.opacity=0;el.style.pointerEvents='none';return false}
-  const sy=(-tmpV2.y*.5+.5)*innerHeight+(yOff||0),sx=(tmpV2.x*.5+.5)*innerWidth;const under=sy<70+(window.__safeT||0);el.style.opacity=under?0:1;el.style.pointerEvents=under?'none':'';el.style.transform=`translate(${sx}px,${sy}px) translate(-50%,0)`;el._sx=sx;el._sy=sy;el._z=tmpV2.z;return !under}
-function declutter(list){const kept=[];list.filter(e=>e&&e.style.opacity!=='0').sort((a,b)=>a._z-b._z).forEach(e=>{const rc=()=>{const w=e.offsetWidth,h=e.offsetHeight;return [e._sx-w/2-3,e._sy-2,e._sx+w/2+3,e._sy+h+2]};const hit=r=>kept.some(k=>r[0]<k[2]&&r[2]>k[0]&&r[1]<k[3]&&r[3]>k[1]);e.classList.remove('lb-min');let r=rc();if(hit(r)){e.classList.add('lb-min');r=rc();if(hit(r)){e.style.opacity=0;e.style.pointerEvents='none';return}}kept.push(r)})}
+  const sy=(-tmpV2.y*.5+.5)*innerHeight+(yOff||0),sx=(tmpV2.x*.5+.5)*innerWidth;const topLimit=window.__safeT||0;
+  const under=sy<(view==='system'&&tab==='home'&&!document.body.classList.contains('am-panel')?142:66)+topLimit
+    ||sy>innerHeight-(view==='galaxy'?(arrived?396:326):212)-(window.__safeB||0)
+    ||sx<0||sx>innerWidth;el.style.opacity=under?0:1;el.style.pointerEvents=under?'none':'';const half=el._orbitHalf||(el._orbitHalf=Math.ceil(el.offsetWidth/2)+5);
+  const x=Math.min(innerWidth-half,Math.max(half,sx));
+  el.style.transform=`translate(${x}px,${sy}px) translate(-50%,0)`;el._sx=x;el._sy=sy;el._z=tmpV2.z;return !under}
+function declutter(list){const kept=[];list.filter(e=>e&&e.style.opacity!=='0').sort((a,b)=>a._z-b._z).forEach(e=>{const rc=()=>{const w=e.offsetWidth,h=e.offsetHeight;return [e._sx-w/2-3,e._sy-2,e._sx+w/2+3,e._sy+h+2]};const hit=r=>kept.some(k=>r[0]<k[2]&&r[2]>k[0]&&r[1]<k[3]&&r[3]>k[1]);e.classList.remove('lb-min');let r=rc();if(hit(r)){if(!e.classList.contains('has-ic')){e.style.opacity=0;e.style.pointerEvents='none';return}e.classList.add('lb-min');r=rc();if(hit(r)){e.style.opacity=0;e.style.pointerEvents='none';return}}kept.push(r)})}
 
 const clock=new THREE.Clock();
 function loop(){requestAnimationFrame(loop);const rdt=clock.getDelta(),dt=Math.min(rdt,.05);now+=dt;perfTick(rdt);
@@ -7767,6 +7783,8 @@ function loop(){requestAnimationFrame(loop);const rdt=clock.getDelta(),dt=Math.m
   if(view==='biz'){bizStep(dt);return}
   if(view==='earth'){if(window.earthStep)earthStep(dt);return}
   if(view==='warp'){warpStep(dt);return}
+  // 一覧は不透明。開いている間は星系の描画とラベルの計算を休む。
+  if(view==='system'&&tab!=='home'&&document.querySelector('.page.on'))return;
   const k=1-Math.exp(-dt*2.2);
   {if($('hrUI'))return;const st=$('stage');if(st&&st.classList.contains('on')&&!st.classList.contains('hide'))return} /* ゲーム画面がかぶさっている間は、うしろの宇宙を描かない（軽くなる） */
   if(view==='galaxy'){galStars.material.uniforms.uT.value=now;G.rotation.y-=dt*.012;homeRing.scale.setScalar(1+.25*Math.sin(now*3));
@@ -7777,7 +7795,7 @@ function loop(){requestAnimationFrame(loop);const rdt=clock.getDelta(),dt=Math.m
     {const ho=me&&hubOpen();worldMk.visible=bizMk.visible=!!ho;worldMk.rotation.y+=dt*.6;if(ho){worldMk.getWorldPosition(tmpV);place(worldLabel,tmpV,26);bizMk.rotation.y+=dt*.25;bizMk.userData.coin.rotation.z+=dt*3;bizMk.getWorldPosition(tmpV);place(bizLabel,tmpV,26)}else{worldLabel.style.opacity=0;bizLabel.style.opacity=0}}
     {const ho=me&&hubOpen();hubMk.visible=!!ho;if(ho){hubMk.getWorldPosition(tmpV);place(hubLabel,tmpV,24)}else hubLabel.style.opacity=0}
     {earthMk.userData.body.rotation.y+=dt*.15;earthMk.userData.cloud.rotation.y+=dt*.164;earthMk.userData.moon.rotation.y+=dt*.4;earthMk.getWorldPosition(tmpV);place(earthLabel,tmpV,28)}
-    galDecor(dt);renderer.render(gal,camera);preWarpRender(dt);return}
+    declutter([galLabel,worldLabel,bizLabel,hubLabel,earthLabel]);galDecor(dt);renderer.render(gal,camera);preWarpRender(dt);return}
   stars.material.uniforms.uT.value=now;dustFar.material.uniforms.uT.value=now;dustNear.material.uniforms.uT.value=now;dustNear.rotation.y+=dt*.01;stepShoots(dt);
   sunCore.rotation.y+=dt*.1;sunHalo.material.opacity=.6+.12*Math.sin(now*1.3);
   PLANETS.forEach(p=>{p.ang+=dt*p.speed;p.group.position.set(Math.cos(p.ang)*p.orbit,Math.sin(p.ang*1.3)*.6,Math.sin(p.ang)*p.orbit);p.mesh.rotation.y+=dt*.25;if(p.orbs)themeOrbit(p.orbs,performance.now()/1000)});
@@ -7914,10 +7932,12 @@ var arrived=false;function goHomeWarp(){hap(15);warpTo('system',()=>{try{localSt
   const reset=()=>{tr.classList.add('snap');set(0);preT=0;preHum(false);setTimeout(()=>tr.classList.remove('snap'),420)};
   const go=()=>{busy=true;preT=1;preHum(false);tr.classList.add('done');hap(30);blip(660,.12,.05,'triangle');setTimeout(()=>blip(990,.18,.05,'triangle'),90);
     setTimeout(()=>{goHomeWarp();setTimeout(()=>{busy=false;tr.classList.remove('done');set(0);tr.style.setProperty('--k',0)},1200)},280)};
-  const auto=()=>{if(busy)return;busy=true;const t0=performance.now(),D=900;(function st(){const k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(mx()*e);const step=Math.floor(e*6);if(step!==tick){tick=step;hap(5);blip(320+step*80,.035,.02,'triangle')}if(k<1)requestAnimationFrame(st);else go()})()};
+  const auto=()=>{if(busy)return;busy=true;const t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches||settings.motion===false?1:470;(function st(){const k=Math.min(1,(performance.now()-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(mx()*e);const step=Math.floor(e*6);if(step!==tick){tick=step;hap(5);blip(320+step*80,.035,.02,'triangle')}if(k<1)requestAnimationFrame(st);else go()})()};
   tr.addEventListener('pointerdown',e=>{if(busy)return;drag={x0:e.clientX,mv:false};try{tr.setPointerCapture(e.pointerId)}catch(_){}tr.classList.add('hold')});
   tr.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x0;if(Math.abs(dx)>6)drag.mv=true;if(!drag.mv)return;const x=Math.max(0,Math.min(mx(),dx));set(x);const step=Math.floor(x/mx()*6);if(step!==tick){tick=step;hap(5);blip(320+step*80,.035,.02,'triangle')}});
   const up=e=>{if(!drag)return;tr.classList.remove('hold');const dx=e.clientX-drag.x0,mv=drag.mv;drag=null;if(!mv){auto();return}if(dx>=mx()*.8){set(mx());go()}else{tick=0;reset()}};
+  tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)auto()}});
+  tr.addEventListener('click',e=>{if(!e.detail&&!e.pointerType&&!busy&&view==='galaxy')auto()});
   tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',()=>{if(drag){drag=null;tr.classList.remove('hold');reset()}})})();
 
 /* ================= 認証・プロフィール ================= */
@@ -7940,14 +7960,15 @@ const OB_CHIPS=['はじめまして！','気軽に話しかけてね','ゲーム
 function ppMrz(){const n=($('onbName').value||'').trim(),h=($('onbHandle').value||'').toUpperCase();const t=('P<ATSUMARU<<'+(h||'XXXX')+'<<'+[...n].map(c=>/[A-Za-z0-9]/.test(c)?c.toUpperCase():'<').join('')).padEnd(44,'<').slice(0,44);return t}
 function ppSync(){const n=$('onbName').value.trim(),h=$('onbHandle').value.trim(),bio=$('onbBio').value.trim();
   const a=$('ppName'),b=$('ppId'),c=$('ppBio');a.textContent=n||'きみの名前';a.classList.toggle('ph',!n);b.textContent='@'+(h||'your_id');b.classList.toggle('ph',!h);c.textContent=bio||'—';c.classList.toggle('ph',!bio);
-  $('ppMrz').textContent=ppMrz();if($('onbErr').textContent&&!$('onbGo').disabled)$('onbErr').textContent='';$('nmCnt').textContent=[...n].length+'/12';$('bioCnt').textContent=[...bio].length+'/60'}
+  $('ppMrz').textContent=ppMrz();if($('onbErr').textContent&&!$('onbGo').disabled)$('onbErr').textContent='';$('nmCnt').textContent=[...n].length+'/'+$('onbName').maxLength;$('bioCnt').textContent=[...bio].length+'/60'}
 function obGo(st,instant){const prev=obStep;obStep=Math.max(0,Math.min(2,st));const dir=obStep>=prev?1:-1;
   document.querySelectorAll('.ob-pane').forEach(p=>{const k=+p.dataset.s;p.classList.toggle('on',k===obStep);p.style.setProperty('--dir',k<obStep?-1:1)});
   document.querySelectorAll('#obSteps button').forEach(b=>{const k=+b.dataset.s;b.classList.toggle('on',k===obStep);b.classList.toggle('done',k<obStep)});
   $('obBack').classList.toggle('show',obStep>0&&!editMode);$('onbGoT').textContent=editMode?'保存する':obStep<2?'つぎへ':'パスポートを発行する';$('onbGo').classList.toggle('fin',editMode||obStep===2);$('onbErr').textContent='';
   $('pp').classList.toggle('flip',obStep===1);$('onbLead').style.display=(obStep===0||editMode==='id')?'':'none';if(!instant){sfx.tap();$('obScroll').scrollTo({top:0,behavior:'smooth'})}
   if(obStep===1&&!instant&&!$('onbName').value)setTimeout(()=>{try{$('onbName').focus({preventScroll:true})}catch(e){}},350)}
-function showOnb(edit){editMode=!!edit;$('onbErr').textContent='';pendingPhoto=null;pendingURL=null;$('photoLbl').textContent='写真をアイコンにする';if(me){$('onbName').value=me.name;$('onbBio').value=me.bio||'';selEmoji=me.avatar;$('onbHandle').value=me.handle||''}hdlCheck();
+function showOnb(edit){editMode=!!edit;
+  const nameBox=$('onbName');nameBox.maxLength=Math.max(10,me?.name?.length||0);nameBox.placeholder=nameBox.maxLength+'文字まで';$('onbErr').textContent='';pendingPhoto=null;pendingURL=null;$('photoLbl').textContent='写真をアイコンにする';if(me){$('onbName').value=me.name;$('onbBio').value=me.bio||'';selEmoji=me.avatar;$('onbHandle').value=me.handle||''}hdlCheck();
   $('onbLead').innerHTML=edit==='id'?'<b>新しく「ID」を決められるようになったよ！</b>フレンドはこのIDでさがせます。':edit?'':'ようこそ、アツマル星系へ。3つ決めたら、きみだけのパスポートができるよ。';
   $('onb').classList.toggle('edit',editMode);$('onb').classList.remove('out');$('pp').classList.remove('issued');$('pp').querySelectorAll('.hk-press,.pp-stamp').forEach(x=>x.remove());
   $('ppNo').textContent='No.'+String(me&&me.created_at?new Date(me.created_at).getTime()%1000000:Math.floor(Math.random()*1e6)).padStart(6,'0');
@@ -8041,11 +8062,11 @@ function afterArrive(){const q=new URLSearchParams(location.search);
   }
   if(q.get('keiba')==='1'&&!['bvs','asobi','es','room','dq','quiz','inv'].some(k=>q.has(k))){
     const u=new URL(location.href);u.searchParams.delete('keiba');u.searchParams.delete('stable');history.replaceState(history.state,'',u);
-    stackWarpLabel('スライドしてワープ');
+    stackWarpLabel('タップでワープ');
     BZ.hrArrival=true;BZ.openStable=q.get('stable')==='1';setTimeout(()=>{if(view==='system'&&me)goBiz();else BZ.hrArrival=false},450);return
   }
   if(stackInvite(q)){
-    stackWarpLabel('スライドしてワープ');
+    stackWarpLabel('タップでワープ');
     const u=new URL(location.href);u.searchParams.delete('asobi');history.replaceState(history.state,'',u);
     focusOn('stack');return
   }
@@ -8195,6 +8216,9 @@ function setTab(t){hap();sfx.tap();
     const page=document.querySelector('.page.on[data-tab="'+t+'"]');
     if(page&&page.scrollTop>0){scrollTop0(page);return}
   }
+  if(view==='galaxy'&&t!=='home'){
+    warpTo('system',()=>setTab(t));return
+  }
   if(t==='plaza'){if(view!=='system'){warpTo('system',()=>focusOn('plaza'));return}tab='home';updateChrome();focusOn('plaza');return}
   if(sheet.classList.contains('on'))closeSheet();
   if(t==='home'&&view==='galaxy'){goHomeWarp()}
@@ -8203,54 +8227,126 @@ document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.da
 function openGame(id){if(id==='world'){tab='home';goWorld();return}tab='home';updateChrome();if(view!=='system')warpTo('system',()=>focusOn(id));else focusOn(id)}
 function planetArt(p){setTimeout(miniLoop,30);return '<div class="pa pa-w" style="box-shadow:0 0 30px '+p.glow.replace('.9','.3')+'"><canvas class="pa3d" data-pid="'+p.id+'" width="160" height="160"></canvas>'+(IC[p.id]?icI(p.id,'pa-ic'):'')+'</div>'}
 let PLAYV='games';
-function playSeg(){return '<div class="pv-seg"><button data-pv="games" class="'+(PLAYV==='games'?'on':'')+'">ゲーム</button><button data-pv="live" class="'+(PLAYV==='live'?'on':'')+'">みんなの様子</button></div>'}
-function playSegBind(){document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{hap(5);if(PLAYV===b.dataset.pv)return;PLAYV=b.dataset.pv;scrollTop0($('playList').closest('.page'));renderPlay()})}
+function playSeg(){
+  const choices=[['games','ゲーム'],['today','今日'],['live','みんな']];
+  return '<div class="pv-seg" role="group" aria-label="あそぶのメニュー">'+choices.map(([key,label])=>
+    '<button data-pv="'+key+'" aria-pressed="'+(key===PLAYV)+'" class="'+(key===PLAYV?'on':'')+(key==='today'&&misReady()?' ready':'')+'">'+label+'</button>'
+  ).join('')+'</div>';
+}
+function playSegBind(){
+  $('playList').querySelectorAll('.pv-seg [data-pv]').forEach(b=>b.onclick=e=>{
+    hap(5);if(PLAYV===b.dataset.pv)return;
+    PLAYV=b.dataset.pv;scrollTop0($('playList').closest('.page'));renderPlay();
+    if(e.detail===0)$('playList').querySelector('.pv-seg .on').focus({preventScroll:true})
+  })
+}
+function playTools(){
+  return '<div class="game-finder"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="gameQuery" placeholder="ゲーム名・ジャンルで探す" aria-label="ゲーム名・ジャンルで探す" autocomplete="off" enterkeyhint="search"></label>'+
+    '<div class="game-types" role="group" aria-label="遊ぶ人数"><button data-group="all" aria-pressed="true">すべて</button><button data-group="solo" aria-pressed="false">ひとりで</button><button data-group="party" aria-pressed="false">友だちと</button></div></div>'+
+    '<div id="gameHits" role="status"></div><button id="gameReset" hidden>絞り込みを解除</button>'
+}
+function bindGameFilter(){
+  const root=$('playList'),input=$('gameQuery'),feedback=$('gameHits'),reset=$('gameReset');
+  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節'};
+  const groups={party:['earth','biz','world','quiz','chain','mystery','draw'],solo:['earth','biz','world','quiz','draw','ippo','hr','stack','fit','merge','dodge','rogue','jump','sync','shiki']};
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[!！・\s]/g,'');
+  const cards=Array.from(root.querySelectorAll('.orbit-wide,.orbit-tile,.sk-row'),el=>{
+    const id=el.querySelector('[data-g]')?.dataset.g||'shiki';
+    return {el,id,text:norm([id,el.textContent,planetById[id]?.sub,extra[id]].join(' '))}
+  });
+  const chips=root.querySelectorAll('[data-group]');
+  let group='all';
+  function filter(){
+    const words=input.value.trim().split(/\s+/).map(norm).filter(Boolean),active=group!=='all'||words.length>0;
+    let n=0;
+    for(const c of cards){
+      c.el.hidden=!(group==='all'||groups[group].includes(c.id))||!words.every(w=>c.text.includes(w));
+      if(!c.el.hidden)n++
+    }
+    for(const b of chips)b.setAttribute('aria-pressed',String(group===b.dataset.group));
+    for(const section of root.querySelectorAll('.pn-rail,.pn-list')){
+      const visible=section.querySelectorAll(':scope > :not([hidden])').length;
+      section.hidden=!visible;section.classList.toggle('single',visible===1);
+      section.previousElementSibling.hidden=section.hidden||active
+    }
+    root.classList.toggle('filtered',active);
+    feedback.textContent=!active?'':n?n+'件のゲーム':'ゲームが見つかりません。別のことばで探してみてね。';
+    reset.hidden=!!n;
+  }
+  input.oninput=filter;
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)input.blur()};
+  for(const b of chips)b.onclick=()=>{group=b.dataset.group;filter()};
+  reset.onclick=()=>{input.value='';group='all';filter();input.focus()};
+}
 /* v259（要望箱）：みんなの様子。人数が変わるたびに全体を作り直さず、人数のところだけ書きかえる */
-const LV_NAMES={plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！',hr:'カットバセ！'};
+const LV_NAMES={earth:'地球戦争',plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！',hr:'カットバセ！'};
 function lvName(k){return LV_NAMES[k]||(typeof planetById!=='undefined'&&planetById[k]&&planetById[k].name)||'そのほかの画面'}
 function lvCountsHtml(){const n=+($('onlineN').textContent||0);const cs=Object.entries(lastCounts||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);const sum=cs.reduce((t,x)=>t+x[1],0);if(n>sum&&sum>0)cs.push(['_other',n-sum]);const mx=Math.max(1,...cs.map(x=>x[1]));
-  return cs.length?cs.map(([k,v])=>'<button class="lv-g" data-lg="'+k+'"><span>'+esc(k==='_other'?'ほかの画面・移動中':lvName(k))+'</span><u><i style="--w:'+(v/mx).toFixed(3)+'"></i></u><b>'+v+'人</b></button>').join(''):(n>1?'<div class="pub-empty">'+n+'人がアツマルにいるよ<br><small>どの画面にいるかは、少しあとで出てきます</small></div>':'<div class="pub-empty">いまはだれも遊んでいないみたい<br><small>部屋をつくって、みんなを待とう</small></div>')}
+  return cs.length?cs.map(([k,v])=>'<button class="lv-g" data-lg="'+esc(k)+'"'+(k==='plaza'||orbitGames.has(k)?'':' disabled')+'><span>'+esc(k==='_other'?'ほかの画面・移動中':lvName(k))+'</span><u><i style="--w:'+(v/mx).toFixed(3)+'"></i></u><b>'+v+'人</b></button>').join(''):(n>1?'<div class="pub-empty">'+n+'人がアツマルにいるよ<br><small>どの画面にいるかは、少しあとで出てきます</small></div>':'<div class="pub-empty">いまはだれも遊んでいないみたい<br><small>部屋をつくって、みんなを待とう</small></div>')}
 function liveSoft(){const c=$('lvCnt'),o=$('lvOnN');if(!c||!o){renderLive();return}const n=+($('onlineN').textContent||0);if(o.textContent!==String(n)){o.textContent=n;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
   const h=lvCountsHtml();if(c.dataset.h===h)return;const old={};c.querySelectorAll('[data-lg] i').forEach(i=>{old[i.closest('[data-lg]').dataset.lg]=i.style.getPropertyValue('--w')});c.dataset.h=h;c.innerHTML=h;
   c.querySelectorAll('[data-lg] i').forEach(i=>{const k=i.closest('[data-lg]').dataset.lg,to=i.style.getPropertyValue('--w');if(old[k]!=null){i.style.setProperty('--w',old[k]);i.classList.add('nof');requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.setProperty('--w',to)}))}});lvBind()}
-function lvBind(){document.querySelectorAll('#lvCnt [data-lg]').forEach(b=>b.onclick=()=>{const k=b.dataset.lg;if(typeof planetById!=='undefined'&&planetById[k])openGame(k)})}
+function lvBind(){document.querySelectorAll('#lvCnt [data-lg]').forEach(b=>b.onclick=()=>{const k=b.dataset.lg;if(k==='plaza')setTab('plaza');else if(orbitGames.has(k))orbitStart(k);else b.disabled=true})}
 let LV_GIFT=null;
-function renderLive(){pubInit();const n=+($('onlineN').textContent||0);
-  const rooms=PUBS.filter(r=>r.phase==='lobby'&&r.n<r.max).sort((a,b)=>b.n-a.n||a.t-b.t);
+function refreshLiveRooms(){
+  const host=$('liveRooms');
+  if(!host||tab!=='play'||PLAYV!=='live')return;
+  const rooms=PUBS.filter(r=>Object.prototype.hasOwnProperty.call(PUB,r.g)&&r.phase==='lobby'&&r.n<r.max&&r.uid!==me?.id).sort((a,b)=>b.n-a.n||a.t-b.t);
+  const html=rooms.length?rooms.map(r=>'<button class="pub-r" data-rg="'+esc(r.g)+'" data-c="'+esc(r.code)+'"><span class="a">'+avH(r.avatar,'',r.uid)+'</span><span class="t"><b>'+esc(PUB[r.g].name)+' ・ '+esc(r.name)+' の部屋</b><small><i></i>'+esc(r.n)+' / '+esc(r.max)+'人 ・ 待っています</small></span><em>入る</em></button>').join(''):'<div class="pub-empty">いま開いている部屋はありません</div>';
+  if(host._display===html)return;
+  $('liveRoomCount').textContent=rooms.length;host._display=html;host.innerHTML=html;
+  host.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{hap(10);sfx.open();const g=b.dataset.rg;if(g==='quiz'||g==='mystery')focusOn(g);setTimeout(()=>PUB[g].join(b.dataset.c),200)});
+}
+function renderLive(){$('playSub').textContent='いま遊べる部屋を探そう';pubInit();const n=+($('onlineN').textContent||0);
   $('playList').className=$('playList').childElementCount?'stg ran':'stg';$('playList').innerHTML=playSeg()+'<div class="lv-on"><i></i><b id="lvOnN">'+n+'</b>人がオンライン</div>'+
    '<div class="sec-t">いまいる場所</div><div class="card lv-c" id="lvCnt">'+lvCountsHtml()+'</div>'+
-   '<div class="sec-t">いま開いている部屋 <em class="pill-n">'+rooms.length+'</em></div><div class="card lv-c">'+(rooms.length?rooms.map(r=>'<button class="pub-r" data-rg="'+r.g+'" data-c="'+esc(r.code)+'"><span class="a">'+avH(r.avatar,'',r.uid)+'</span><span class="t"><b>'+esc(PUB[r.g]?PUB[r.g].name:r.g)+' ・ '+esc(r.name)+' の部屋</b><small><i></i>'+r.n+' / '+r.max+'人 ・ 待っています</small></span><em>入る</em></button>').join(''):'<div class="pub-empty">いま開いている部屋はありません</div>')+
+   '<div class="sec-t">いま開いている部屋 <em class="pill-n" id="liveRoomCount"></em></div><div class="card lv-c"><div id="liveRooms"></div><div class="lv-create">部屋をつくる</div>'+
    '<div class="lv-new">'+Object.entries(PUB).map(([g,p])=>'<button data-ng="'+g+'">＋ '+p.name+'</button>').join('')+'</div></div>'+
    '<div class="sec-t">最近の抽選会</div><div class="card lv-c" id="lvGift"><div class="pub-empty">よみこみ中…</div></div>'+
    ((MEETS||[]).length?'<div class="sec-t">待ち合わせ</div><div class="card lv-c">'+MEETS.slice(0,5).map(m=>'<div class="lv-m"><span>'+(PG[m.game]?PG[m.game].ic+' '+PG[m.game].name:'')+'<small>'+new Date(m.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+(m.note?' ・ '+esc(m.note):'')+'</small></span></div>').join('')+'</div>':'');
   playSegBind();
-  document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{hap(10);sfx.open();const g=b.dataset.rg;if(g==='quiz'||g==='mystery')focusOn(g==='quiz'?'quiz':'mystery');setTimeout(()=>PUB[g].join(b.dataset.c),200)});
+  const invite=document.createElement('button');
+  invite.className='daily-news';invite.textContent='友だちを招待する　›';invite.onclick=openInvitePromo;
+  $('playList').append(invite);
+  refreshLiveRooms();
   document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=()=>pubCreate(b.dataset.ng));
   {const c=$('lvCnt');if(c)c.dataset.h=c.innerHTML;lvBind()}
   (async()=>{let r=null;if(LV_GIFT&&Date.now()-LV_GIFT.t<60000)r=LV_GIFT.r;else{try{r=(await sb.rpc('am_gift_recent')).data;LV_GIFT={t:Date.now(),r}}catch(e){}}const el=$('lvGift');if(!el)return;el.innerHTML=r&&r.length?r.map(g=>'<button class="pub-r" data-gw="'+g.id+'"><span class="a" style="font-size:22px;display:flex;align-items:center;justify-content:center">🏆</span><span class="t"><b>'+esc(g.title)+'</b><small>🥇 '+esc(g.first||'—')+' ・ '+new Date(g.created_at).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+'</small></span><em>結果</em></button>').join(''):'<div class="pub-empty">まだ抽選会はありません</div>';el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>gfWinners(+b.dataset.gw))})();
 }
-function renderPlay(){if(PLAYV==='live')return renderLive();const n=+($('onlineN').textContent||0);const C=lastCounts||{};
+function renderDaily(){
+  $('playSub').textContent='お題・ミッション・イベント';
+  const CH='<svg class="pn-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  const list=$('playList');list.className='pn daily';
+  list.innerHTML=playSeg()+'<div class="orbit-day"><button class="pn-today" data-g="sync"><img src="lp/k0.webp" alt=""><span class="lb">TODAY</span><h2>今日のアワセロ！</h2><p>'+esc(syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう')+'</p><span class="ans">'+(syncDone?'結果を見る':'答える')+'<u>'+CH+'</u></span></button>'+orbitStar('sync')+'</div>'+
+    sfCard()+wnRow()+skRow()+misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
+    '<button class="daily-news" data-poll>アンケート<span>›</span></button>'+
+    '<button class="daily-news" id="readNews">アップデートのお知らせ<span>›</span></button>';
+  $('readNews').onclick=openUpdates;
+  list.querySelector('[data-g]').onclick=()=>orbitStart('sync');
+  list.querySelector('[data-pin]').onclick=e=>orbitToggle(e.currentTarget);
+  playSegBind();bindMis();growMount('play');
+}
+function renderPlay(){if(PLAYV==='live')return renderLive();if(PLAYV==='today')return renderDaily();const C=lastCounts||{};
   const K=orbitArt;
   const CH='<svg class="pn-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   const live=c=>c?'<span class="pn-live">● '+c+'人</span>':'';
   const big=(g,img,en,name,desc,sh,cls)=>'<div class="orbit-wide"><button class="pn-big'+(cls||'')+'" data-g="'+g+'" style="--sh:'+sh+'"><img src="'+img+'" alt="" loading="lazy">'+live(C[g])+'<span class="en">'+en+'</span><b>'+name+'</b><span class="d">'+desc+'</span></button>'+orbitStar(g)+'</div>';
   $('playList').className='pn'+(window._pnAnim&&!document.body.classList.contains('no-motion')?' pn-in':'');window._pnAnim=0;
   $('playList').innerHTML=playSeg()+
-    '<div id="orbitShelf" aria-label="お気に入り" role="group" hidden></div><div class="orbit-day"><button class="pn-today" data-g="sync"><img src="lp/k0.webp" alt=""><span class="lb">TODAY</span><h2>今日のアワセロ！</h2><p>'+esc(syncInfo?syncInfo.prompt:'毎日1問、みんなと答えを合わせよう')+'</p><span class="ans">'+(syncDone?'結果を見る':'答える')+'<u>'+CH+'</u></span></button>'+orbitStar('sync')+'</div>'+
-    sfCard()+wnRow()+skRow()+misCard()+'<div id="growPlay" class="gw-wrap"></div>'+
-    '<div class="pn-st"><b>みんなで戦う・稼ぐ</b><small>ONLINE</small></div><div class="pn-rail">'+
-      big('earth','lp/earth.webp','EARTH WAR','地球戦争','本物の地図で国を建て、軍を動かし、同盟を組む','#0b1036')+
-      big('biz','lp/biz.webp','BUSINESS','ビジネスの星','会社経営に株、競馬。資産で1位をめざせ','#1c1006')+
-      big('world','img/br_tank.webp','BATTLE','バトル星','10人・20人のバトロワ。足りない人数はCPUが参戦','#2a0a10',' bt')+
+    '<div id="orbitShelf" aria-label="お気に入り" role="group" hidden></div>'+playTools()+
+    '<div class="pn-st"><b>みんなの星</b><small>ONLINE</small></div><div class="pn-rail">'+
+      big('earth','lp/earth.webp','EARTH WAR','地球戦争','建国・同盟・戦略','#0b1036')+
+      big('biz','lp/biz.webp','BUSINESS','ビジネスの星','会社経営・株・競馬','#1c1006')+
+      big('world','img/br_tank.webp','BATTLE','バトル星','10人・20人対戦／CPUあり','#2a0a10',' pn-battle')+
     '</div>'+
-    '<div class="pn-st"><b>ゲーム</b><small>GAMES</small></div><div class="pn-list">'+
-    PLANETS.filter(p=>p.id!=='sync').map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
+    '<div class="pn-st"><b>ミニゲーム</b><small>GAMES</small></div><div class="pn-list">'+
+    PLANETS.map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
       return '<div class="orbit-tile"><button class="pn-g" data-g="'+p.id+'" style="--planet:'+p.c1+';--rim:'+p.c2+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span></button>'+orbitStar(p.id)+'</div>'}).join('')+'</div>'+
-    '<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru-578.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
-  $('playSub').textContent=(n>1?n+'人オンライン　':'')+'☆でホームの先頭に追加';
+    skRow()+'<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru-578.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
+  $('playSub').textContent='☆ でホームに追加';
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>orbitStart(b.dataset.g));
   document.querySelectorAll('#playList [data-pin]').forEach(b=>b.onclick=()=>orbitToggle(b));
-  orbitShelf();playSegBind();bindMis();growMount('play')}
+  orbitShelf();playSegBind();bindGameFilter()}
 var TDC={items:[],i:0,t:0};
 function renderToday(){
   const question=document.querySelector('#playList .pn-today p');
@@ -10062,7 +10158,7 @@ function rwOpen(){rwPre();rwLoad();stageOpen('ナガアタマ遠征隊','',()=>{
   const game=RWG;
   // オフライン報酬
   const off=Math.min(8*3600,(Date.now()-(RW.t||Date.now()))/1000);if(off>60){const g=rwQInc()*off*.5;RW.gold+=g;if(g>0)setTimeout(()=>RWG===game&&dialog('おかえり、隊長！','留守のあいだの拠点収入\n+'+rwFmt(g)+' ゴールド'),400)}
-  rwSpawnParty();rwPanel();rwHud();rwSkillBar();rwQBadge();RWG.raf=requestAnimationFrame(rwLoop);if(!RW.tut2){RW.tut2=1;rwSave();setTimeout(()=>RWG===game&&marunSay([{t:'きみは王冠をかぶった<b>隊長</b>。最初の目標は10km！ 倒れると帰還だよ'},{t:'下のカードをタップすると<b>兵糧🍙</b>を使って兵士が出撃！ 兵糧は時間でたまって、敵をたおすとふえるよ'},{t:'<b>▶前進・■待機・◀後退</b>で指揮しよう。あぶなくなったら後退すると、隊長が回復できる！',f:'wink'}]),600)}}
+  rwSpawnParty();rwPanel();rwHud();rwSkillBar();rwQBadge();RWG.raf=requestAnimationFrame(rwLoop);if(!RW.tut2){RW.tut2=1;rwSave();setTimeout(()=>{if(RWG!==game)return;marunSay([{t:'きみは王冠をかぶった<b>隊長</b>。最初の目標は10km！ 倒れると帰還だよ'},{t:'下のカードをタップすると<b>兵糧🍙</b>を使って兵士が出撃！ 兵糧は時間でたまって、敵をたおすとふえるよ'},{t:'<b>▶前進・■待機・◀後退</b>で指揮しよう。あぶなくなったら後退すると、隊長が回復できる！',f:'wink'}]);game.guide=$('marunBox')},600)}}
 function rwQBadge(){
   const n=rwQReady(),b=document.querySelector('[data-rt="m"]');
   if(b&&b.dataset.ready!==String(n)){
@@ -10070,7 +10166,7 @@ function rwQBadge(){
   }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&RWG)rwSave()});
-function rwStop(){if(!RWG)return;cancelAnimationFrame(RWG.raf);rwSave();rwSubmit();RWG=null}
+function rwStop(){if(!RWG)return;RWG.guide?.remove();cancelAnimationFrame(RWG.raf);rwSave();rwSubmit();RWG=null}
 /* ===== 遠征隊 v2：隊長の指揮＋兵糧で出撃（ログウィズ風） ===== */
 const RW_COST=[0,2,3,4,5,7,9];
 const rwArmyMax=()=>8+rwRel('army');
@@ -11449,7 +11545,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
       '<div class="row"><span class="ri">'+ICON.vib+'振動</span><button class="sw'+(settings.vib?' on':'')+'" id="swVib"><i></i></button></div>'+
       '<div class="row"><span class="ri">'+ICON.bolt+'演出（紙ふぶき・アニメ）<small class="rs">オフにすると動きがへって軽くなる</small></span><button class="sw'+(settings.motion!==false?' on':'')+'" id="swMotion"><i></i></button></div>'+
       '<div class="row"><span class="ri">'+ICON.users+'パーティーのおさそいを表示<small class="rs">だれかが「みんなをさそう」をしたとき</small></span><button class="sw'+(settings.invite!==false?' on':'')+'" id="swInvite"><i></i></button></div>'+
-      '<div class="row"><span class="ri">'+ICON.mail+'ゲーム中のチャットボタン<small class="rs">ゲーム中に右下の💬を出す</small></span><button class="sw'+(settings.qchat!==false?' on':'')+'" id="swQchat"><i></i></button></div>'+
+      '<div class="row"><span class="ri">'+ICON.mail+'ゲーム中のチャットボタン<small class="rs">ゲーム中も広場を開ける</small></span><button class="sw'+(settings.qchat!==false?' on':'')+'" id="swQchat"><i></i></button></div>'+
       '<div class="row"><span class="ri">🔊 効果音の大きさ</span><input type="range" id="rgVol" min="0" max="100" value="'+Math.round((settings.vol==null?1:settings.vol)*100)+'" style="width:120px"></div>'+
       '<div class="row"><span class="ri">'+ICON.info+'広場チャットの未読バッジ</span><button class="sw'+(settings.chatBadge!==false?' on':'')+'" id="swChatBadge"><i></i></button></div>'+
       '<button class="row" id="rowGfx"><span class="ri">'+ICON.bolt+'画質</span><em id="gfxV">'+({auto:'自動',high:'きれい',low:'かるい'}[PERF.mode]||'自動')+' ›</em></button>'+
@@ -11975,7 +12071,7 @@ function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank"
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
 let ACN={coins:0,stamps:[],skins:[],loaded:false};
 async function acLoad(){if(!me||!sb)return;try{const{data}=await sb.rpc('ac_me');if(data){ACN={...ACN,...data,loaded:true};acChip()}}catch(e){}}
-function acChip(){let c=$('acChip');const bell=$('bellBtn');if(!c&&bell){c=document.createElement('button');c.id='acChip';c.className='ac-chip';c.onclick=()=>{if(navGuard()||view==='warp')return;hap(5);acShop()};bell.parentNode.insertBefore(c,bell)}if(c){const to=ACN.coins||0,pb=c.querySelector('b'),from=pb?+(pb.textContent.replace(/\D/g,''))||0:null;c.innerHTML='<i class="ac-ic"></i><b>'+to+'</b>';if(from!=null&&to>from&&window.moCount){c._cu=1;c.classList.remove('gain');void c.offsetWidth;c.classList.add('gain');moCount(c.querySelector('b'),from,to,{done:()=>{c._cu=0}})}}const g=$('bzG');if(g)g.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>'}
+function acChip(){let c=$('acChip');const bell=$('bellBtn');if(!c&&bell){c=document.createElement('button');c.id='acChip';c.className='ac-chip';c.onclick=()=>{if(navGuard()||view==='warp')return;hap(5);acShop()};bell.parentNode.insertBefore(c,bell)}if(c){const to=ACN.coins||0,pb=c.querySelector('b'),from=pb?+(pb.textContent.replace(/\D/g,''))||0:null;c.setAttribute('aria-label',to+'G、ショップを開く');c.innerHTML='<i class="ac-ic"></i><b>'+to+'</b>';if(from!=null&&to>from&&window.moCount){c._cu=1;c.classList.remove('gain');void c.offsetWidth;c.classList.add('gain');moCount(c.querySelector('b'),from,to,{done:()=>{c._cu=0}})}}const g=$('bzG');if(g)g.innerHTML='<i class="ac-ic"></i><b>'+(ACN.coins||0)+'</b>'}
 async function acClaim(kind,ref){if(!me)return;if(kind==='win')bump('wins');try{const{data}=await sb.rpc('ac_claim',{p_kind:kind,p_ref:ref||null});if(data&&data.ok){ACN.coins=data.coins;acChip();bump('gTotal',data.amount);toast('🟡 G（ゴールド） +'+data.amount+'（'+({login:'ログインボーナス',mission:'ミッションコンプリート',mission1:'ミッション',win:'勝利',ach:'実績',invite:'招待',invited:'招待ボーナス',title:'新しい称号'}[kind]||'')+'）',3200)}}catch(e){}}
 const AC_THEMES=[['th_night','ミッドナイト',12,'#7f8cff'],['th_sakura','さくら',12,'#ff8fb8'],['th_mint','ミント',12,'#3fd6a8'],['th_gold','ゴールド',20,'#ffc23a'],['th_ocean','オーシャン',12,'#3ab8ff'],['th_ruby','ルビー',15,'#ff3b5a'],['th_lavender','ラベンダー',12,'#b48aff'],['th_sunset','サンセット',15,'#ff8a3a'],['th_lime','ライム',12,'#a8e83a'],['th_rainbow','レインボー',30,'linear-gradient(90deg,#ff5a5a,#ffd34d,#3ad07a,#3ab8ff,#b48aff)']];
 function acTheme(){return localStorage.getItem('ac_theme')||''}
@@ -12364,14 +12460,14 @@ function misLoad(){let m=null;try{m=JSON.parse(localStorage.getItem('atsumaru_mi
     const pick=['games'];const sp=pool.find(id=>MIS_STAR.includes(id));if(sp)pick.push(sp);for(const id of pool){if(pick.length>=4)break;if(!pick.includes(id)&&!(id==='games3'&&pick.includes('games')))pick.push(id)}m={day,ids:pick,c:{},got:[],bonus:false}}return m}
 function misSave(m){try{localStorage.setItem('atsumaru_mis',JSON.stringify(m))}catch(e){}}
 function mis(k){if(!me)return;const m=misLoad();const keys=k==='games'?['games','games3']:[k];let ch=false;keys.forEach(x=>{if(m.ids.includes(x)){m.c[x]=(m.c[x]||0)+1;ch=true}});if(!ch)return;misSave(m);
-  m.ids.forEach(id=>{const p=MIS_POOL.find(x=>x[0]===id);if(keys.includes(id)&&(m.c[id]||0)===p[2])setTimeout(()=>toastAct('ミッション達成：'+p[1],'受け取る',()=>{setTab('play')}),300)});misBadge()}
-function misReady(m){m=m||misLoad();return m.ids.filter(id=>{const p=MIS_POOL.find(x=>x[0]===id);return (m.c[id]||0)>=p[2]&&!m.got.includes(id)}).length+(m.got.length===3&&!m.bonus?1:0)}
-function misBadge(){const t=document.querySelector('#tabbar [data-tab="play"]');if(!t)return;let d=t.querySelector('.mis-dot');if(!d){d=document.createElement('i');d.className='mis-dot';t.appendChild(d)}d.classList.toggle('on',misReady()>0)}
+  m.ids.forEach(id=>{const p=MIS_POOL.find(x=>x[0]===id);if(keys.includes(id)&&(m.c[id]||0)===p[2])setTimeout(()=>toastAct('ミッション達成：'+p[1],'受け取る',()=>{PLAYV='today';scrollTop0($('playList').closest('.page'));setTab('play')}),300)});misBadge()}
+function misReady(m){m=m||misLoad();return m.ids.filter(id=>{const p=MIS_POOL.find(x=>x[0]===id);return (m.c[id]||0)>=p[2]&&!m.got.includes(id)}).length+(m.got.length>=3&&!m.bonus?1:0)}
+function misBadge(){const t=document.querySelector('#tabbar [data-tab="play"]');if(!t)return;let d=t.querySelector('.mis-dot');if(!d){d=document.createElement('i');d.className='mis-dot';t.appendChild(d)}d.classList.toggle('on',misReady()>0);$('playList').querySelector('[data-pv=today]')?.classList.toggle('ready',misReady()>0)}
 function misCard(){const m=misLoad();const done=m.got.length;
-  return '<div class="mis-card" id="misCard"><div class="mis-h"><div><small class="mono">DAILY MISSION</small><b>今日のミッション</b></div><div class="mis-ring" style="--p:'+(done/3)+'"><span>'+done+'<i>/3</i></span></div></div>'+
+  return '<div class="mis-card" id="misCard"><div class="mis-h"><div><small class="mono">DAILY MISSION</small><b>今日のミッション</b></div><div class="mis-ring" style="--p:'+(done/m.ids.length)+'"><span>'+done+'<i>/'+m.ids.length+'</i></span></div></div>'+
     m.ids.map(id=>{const p=MIS_POOL.find(x=>x[0]===id),n=Math.min(p[2],m.c[id]||0),ok=n>=p[2],got=m.got.includes(id);
       return '<div class="mis-row'+(got?' got':ok?' ok':'')+'"><i class="mis-ic">'+(got?ICON.check:ICON[p[3]])+'</i><div class="mis-t"><b>'+esc(p[1])+'</b><div class="mis-bar"><i style="width:'+(n/p[2]*100)+'%"></i></div></div>'+(got?'<em class="mis-done">受取ずみ</em>':ok?'<button class="mini ok" data-mis="'+id+'">受け取る</button>':'<em>'+n+'/'+p[2]+'</em>')+'</div>'}).join('')+
-    '<div class="mis-bonus'+(m.bonus?' got':done===3?' ok':'')+'"><span class="gf-tix sm gold"><span>GOLD</span><b>1G</b><i></i></span><span>ミッション1つで1G。<b>ぜんぶ達成でさらに+3G</b>（称号もあるよ）</span>'+(done===3&&!m.bonus?'<button class="mini ok" data-mis="bonus">受け取る</button>':'')+'</div></div>'}
+    '<div class="mis-bonus'+(m.bonus?' got':done>=3?' ok':'')+'"><span class="gf-tix sm gold"><span>GOLD</span><b>1G</b><i></i></span><span>ミッション1つで1G。<b>3つ受け取るとさらに+3G</b>（称号もあるよ）</span>'+(done>=3&&!m.bonus?'<button class="mini ok" data-mis="bonus">受け取る</button>':'')+'</div></div>'}
 function bindMis(){document.querySelectorAll('[data-mis]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=misLoad(),id=b.dataset.mis;if(id==='bonus'){if(m.bonus||m.got.length<3)return;m.bonus=true;misSave(m);try{window.moCoinFly&&moCoinFly(b,'+3G')}catch(_){}bump('misAll');acClaim('mission');giftDialog({title:'ミッション コンプリート！',sub:'明日も新しいミッションが届くよ',n:3})}
   else{if(m.got.includes(id))return;m.got.push(id);misSave(m);try{window.moCoinFly&&moCoinFly(b,'+1G')}catch(_){}acClaim('mission1');sfx.win();hap(20);const r=b.closest('.mis-row');r&&r.classList.add('pop');0}
   setTimeout(()=>{const c=$('misCard');if(c){c.outerHTML=misCard();bindMis()}misBadge()},350)})}
@@ -12465,7 +12561,7 @@ function perfEarth(dt){if(PERF_E.done||PERF.mode!=='auto'||document.hidden||view
   if(!window.EA||!EA.loaded||dt>.5){PERF_E.n=0;PERF_E.t=0;return}PERF_E.w+=dt;if(PERF_E.w<3)return;PERF_E.n++;PERF_E.t+=dt;if(PERF_E.t<6)return;const fps=PERF_E.n/PERF_E.t;PERF_E.done=true;
   if(fps<30){applyGfx(true);PERF.done=true;try{localStorage.setItem('atsumaru_gfx_auto','low')}catch(e){}toast('地球戦争が重そうだったので、画質を「かるい」にしました（設定の「画質」で戻せます）')}}
 function perfTick(dt){try{perfEarth(dt)}catch(e){}if(!PERF||PERF.done||PERF.mode!=='auto'||document.hidden)return;if(view==='warp')return;PERF.n++;PERF.t+=dt;if(PERF.t<4)return;const fps=PERF.n/PERF.t;PERF.done=true;
-  if(fps<38){applyGfx(true);try{localStorage.setItem('atsumaru_gfx_auto','low')}catch(e){}toast('なめらかに動くように、画質を自動で調整しました')}}
+  if(fps<38){applyGfx(true);try{localStorage.setItem('atsumaru_gfx_auto','low')}catch(e){}toast('画質を自動調整しました')}}
 (function(){let a='';try{a=localStorage.getItem('atsumaru_gfx_auto')}catch(e){}if(PERF.mode==='low'||(PERF.mode==='auto'&&a==='low')){applyGfx(true);PERF.done=true}})();
 
 boot();
@@ -13987,7 +14083,7 @@ $('wdWorld').onclick=e=>{e.stopPropagation();goWorld()};$('wdBiz').onclick=e=>{e
 var PUB={quiz:{name:'ハヤオセ！',max:4,obj:()=>QR?{code:QR.code,members:qrMembers(),phase:'lobby'}:null,join:c=>qrJoin(c)},mystery:{name:'ミヤブレ！',max:8,obj:()=>M,join:c=>mysJoin(c)},chain:{name:'ツナゲ！',max:8,obj:()=>E,join:c=>esJoin(c)},draw:{name:'アテロ！',max:8,obj:()=>D,join:c=>dqJoin(c)}};
 var PUBCH=null,PUBS=[],myPub=null,pubReady=false,pubLast='';
 function pubInit(){if(PUBCH||!me||!sb)return;try{PUBCH=sb.channel('rooms:public',{config:{presence:{key:me.id}}});
-  PUBCH.on('presence',{event:'sync'},()=>{const st=PUBCH.presenceState();PUBS=[];Object.keys(st).forEach(k=>(st[k]||[]).forEach(x=>{if(x&&x.code&&x.g)PUBS.push(Object.assign({uid:k},x))}));pubRender()})
+  PUBCH.on('presence',{event:'sync'},()=>{const st=PUBCH.presenceState();PUBS=[];Object.keys(st).forEach(k=>(st[k]||[]).forEach(x=>{if(x&&x.code&&x.g)PUBS.push(Object.assign({uid:k},x))}));pubRender();refreshLiveRooms()})
     .subscribe(x=>{if(x==='SUBSCRIBED'){pubReady=true;pubTrack()}})}catch(e){console.warn(e)}}
 function pubTrack(){if(!PUBCH||!pubReady)return;let o=null;if(myPub){o=PUB[myPub.g].obj();if(!o||o.code!==myPub.code)myPub=null}
   const pay=myPub?{g:myPub.g,code:myPub.code,name:me.name,avatar:me.avatar,n:Math.max(1,(o.members||[]).length),max:PUB[myPub.g].max,phase:o.phase||'lobby',t:myPub.t}:null;const key=JSON.stringify(pay);if(key===pubLast)return;pubLast=key;
@@ -14055,6 +14151,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'あそぶ・なかま・ゲーム画面',items:[['','遊びたいゲームを検索','あそぶでゲーム名やジャンルを入力して探せます。今日のお題とミッションは「今日」、開いている部屋は「みんな」へ。'],['','スマホで使いやすく','ボタンの間隔や文字の大きさを調整しました。更新内容はベルからいつでも読めます。']]},
  {date:'アツマル星系の13ゲームを更新',items:[
   ['','友だちと遊ぶとき','自由参加とあいことばを切り替えられるよ。ツナゲ！は1台を回す遊び方、アテロ！とハヤオセ！には練習を追加。'],
   ['','ひとりでも遊びやすく','ハメロ！はタップでも置けて、ガッタイ！は矢印でも動かせるよ。カットバセ！では短い打撃練習ができるよ。'],
@@ -14727,13 +14824,13 @@ const UPD_REL=[
  ['🏢','ビジネスの星は前のタブから','最後に開いていたタブ（パチンコ・競馬など）から始まる'],
  ['📡','オフラインのお知らせ','通信が切れたとき、もどったときに表示'],
  ['📱','バトル中は画面が消えない','対戦中はスリープしないように。ダブルタップでの拡大も防止']]}];
-const UPD={v:'285',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'286',date:UPD_REL[0].date,items:UPD_REL[0].items};
 (function(){let busy=false;async function chk(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||+j.v<=+UPD.v)return;let k='';try{k=sessionStorage.getItem('am_rl')||''}catch(e){}if(k===String(j.v))return;try{sessionStorage.setItem('am_rl',String(j.v))}catch(e){}
   try{if(window.caches){for(const n of await caches.keys()){const c=await caches.open(n);for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&(u.pathname==='/'||/\.html$/.test(u.pathname)))await c.delete(q)}}}}catch(e){}
   try{await fetch('./',{cache:'reload'})}catch(e){}try{const g=await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}location.reload()}catch(e){}finally{busy=false}}
   setTimeout(chk,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
-function openUpdates(){hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
+function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
   const it=(x,i)=>'<div class="upd-i" style="animation-delay:'+(Math.min(i,8)*.05)+'s"><i>'+x[0]+'</i><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>';
   const cur=UPD_REL[0],past=UPD_REL.slice(1);
   $('shBody').innerHTML='<div class="upd-h"><span>NEW</span><b>'+esc(cur.date)+'のアップデート</b><small>'+cur.items.length+'件</small></div><div class="upd">'+cur.items.map(it).join('')+'</div>'+
@@ -14749,21 +14846,18 @@ function pollDraw(){const b=$('shBody');if(!b)return;const p=POLL;if(!p){b.inner
     '<div class="pl-o">'+p.options.map((o,i)=>{const c=showRes?p.counts[i]:0,pc=tot?Math.round(c/tot*100):0;return '<button class="pl-b'+(p.mine===i?' on':'')+'" data-pv="'+i+'"'+(p.open?'':' disabled')+'>'+(showRes?'<i style="width:'+pc+'%"></i>':'')+'<span>'+esc(o)+'</span>'+(showRes?'<b>'+pc+'%</b>':'')+'</button>'}).join('')+'</div>'+
     '<p class="pl-f">'+(p.mine!=null?'投票しました。'+(p.open?'終わるまでは選びなおせます。':''):p.open?'1人1票。タップで投票します。':'')+' '+(showRes?tot+'票 ・ ':'')+lt+'</p>';
   b.querySelectorAll('[data-pv]').forEach(x=>x.onclick=async()=>{hap(10);x.disabled=true;try{const{data}=await sb.rpc('am_poll_vote',{p_id:p.id,p_choice:+x.dataset.pv});if(data&&data.ok===false){toast(data.msg||'投票できませんでした');x.disabled=false;return}}catch(e){toast('通信エラー。もう一度ためしてね');x.disabled=false;return}
-    await pollLoad();pollDraw();toast('投票しました')})}
-async function pollOpen(){hap();openSheet('poll',{icon:'star',title:'アンケート',sub:'みんなの意見で決めます',color:'rgba(120,180,255,.15)'});$('shBody').innerHTML='<p class="muted" style="text-align:center;padding:30px 0">読みこみ中…</p>';await pollLoad();pollDraw()}
+    await pollLoad();if(sheet.dataset.k==="poll"&&sheet.classList.contains("on"))pollDraw();toast('投票しました')})}
+async function pollOpen(){hap();openSheet('poll',{icon:'star',title:'アンケート',sub:'みんなの意見で決めます',color:'rgba(120,180,255,.15)'});$('shBody').innerHTML='<p class="muted" style="text-align:center;padding:30px 0">読みこみ中…</p>';await pollLoad();if(sheet.dataset.k==="poll"&&sheet.classList.contains("on"))pollDraw()}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-poll]')){e.stopPropagation();pollOpen()}},true);
-async function pollMaybe(){if(!me)return;if(!updSeen()){setTimeout(pollMaybe,8000);return}const p=await pollLoad();if(!p||!p.open||p.mine!=null)return;
+async function pollMaybe(){if(!me)return;if(!updSeen()||tab!=='home'||view!=='system')return;const p=await pollLoad();if(!p||!p.open||p.mine!=null)return;
   const k='am_poll_'+p.id;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}if(document.querySelector('#sheet.on')||document.body.classList.contains('staging')||document.body.classList.contains('bw-on')){try{localStorage.removeItem(k)}catch(e){}setTimeout(pollMaybe,15000);return}pollOpen()}
 setTimeout(pollMaybe,9000);
-function maybeUpdates(){if(updSeen()||!me)return;let st='';try{st=localStorage.getItem('atsumaru_tour')}catch(e){}if(st==='todo')return;
-  if(document.body.classList.contains('staging')||(sheet&&sheet.classList.contains('on'))||view!=='galaxy'&&view!=='system')return;openUpdates()}
-setTimeout(function chk(){if(!updSeen()){maybeUpdates();if(!updSeen())setTimeout(chk,4000)}},6000);
-/* 友だち招待のおすすめ（1回だけ表示） */
-const INVP='am_invp1';function invpSeen(){try{return localStorage.getItem(INVP)==='1'}catch(e){return true}}
-function openInvitePromo(){try{localStorage.setItem(INVP,'1')}catch(e){}hap();openSheet('invp',{icon:'heart',title:'友だちを招待しよう',sub:'いっしょに遊ぶともっと楽しい',color:'rgba(255,122,69,.15)'});
+// お知らせ本文はベルから開く。起動後に遊んでいる画面を覆わない。
+$('bellBtn').classList.toggle('fresh',!updSeen());
+/* 友だち招待のおすすめは「みんな」から表示 */
+function openInvitePromo(){hap();openSheet('invp',{icon:'heart',title:'友だちを招待しよう',sub:'いっしょに遊ぶともっと楽しい',color:'rgba(255,122,69,.15)'});
   $('shBody').innerHTML='<div class="invp"><div class="invp-hero">🤝</div><p><b>アツマルは友だちと遊ぶほど楽しくなるよ！</b></p><ul><li>🌍 アツマル・アースで<b>連合軍</b>を組んで、いっしょに攻めこもう</li><li>⚔️ 対戦・協力ゲームも友だちとならもっと盛り上がる</li><li>💰 招待した友だちが3日あそぶと<b>300万円</b>、友だちにも<b>100万円</b></li><li>👑 招待した人数で「招待王」ランキングにのれる</li></ul><button class="cta" id="invpGo">招待リンクをおくる</button><button class="ghost" id="invpNo" style="margin-top:8px;width:100%">あとで</button></div>';
   $('invpGo').onclick=()=>{openInvite()};$('invpNo').onclick=()=>{closeSheet()}}
-setTimeout(function chkI(){if(invpSeen())return;if(me&&updSeen()&&!(sheet&&sheet.classList.contains('on'))&&(view==='galaxy'||view==='system')&&!document.body.classList.contains('staging')){openInvitePromo();return}setTimeout(chkI,5000)},12000);
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go="invite"]');if(g){e.stopPropagation();openInvite()}},true);
 
 /* ===== ディテールパック（v25） ===== */
@@ -14791,7 +14885,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
   // 13. パソコン：Escでシート・ダイアログをとじる
   addEventListener('keydown',e=>{if(e.key!=='Escape')return;const dl=$('dlg');if(dl&&dl.classList.contains('on')){$('dlgCancel')&&$('dlgCancel').click();return}if($('gstPop')){$('gstPop').remove();return}if(typeof sheet!=='undefined'&&sheet.classList.contains('on')&&typeof closeSheet==='function')closeSheet()});
   // 14. 11月：ホームにときどき紅葉がまう
-  const leaf=()=>{if(noM()||document.hidden||typeof view==='undefined'||!(view==='system'||view==='galaxy')||document.querySelector('.sheet.on,#sheet.on,.gc-ov,.bt-ov'))return;const m=new Date().getMonth();const L=m===10||m===9?['🍁','🍂']:m===11||m<2?['❄️']:m<5?['🌸']:[];if(!L.length)return;
+  const leaf=()=>{if(tab!=='home'||noM()||document.hidden||typeof view==='undefined'||!(view==='system'||view==='galaxy')||document.querySelector('.sheet.on,#sheet.on,.gc-ov,.bt-ov'))return;const m=new Date().getMonth();const L=m===10||m===9?['🍁','🍂']:m===11||m<2?['❄️']:m<5?['🌸']:[];if(!L.length)return;
     const d=document.createElement('i');d.className='leaf';d.textContent=L[Math.floor(Math.random()*L.length)];d.style.left=(Math.random()*90+5)+'%';d.style.setProperty('--sw',(Math.random()*120-60)+'px');d.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),12500)};setInterval(leaf,4200);
   // 15. 新しいチャットはふわっと出る（qc・ゲーム内チャット）
   const fadeNew=box=>{if(!box||box._fn)return;box._fn=1;new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){n.classList.add('msg-in')}}))).observe(box,{childList:true})};
@@ -15082,7 +15176,7 @@ body.no-motion .sf-shoot{display:none}
   window.onlRailHTML=function(){try{const L=list(),others=L.filter(o=>!o.me);const n=Math.max(+(($('onlineN')||{}).textContent)||0,L.length);
     return '<div class="onl-rail"><div class="onl-h"><b><i class="onl-dot"></i>いまオンライン <em>'+n+'人</em></b><button class="onl-all" data-onlall>みんなを見る ›</button></div>'+
       (others.length?'<div class="onl-sc">'+others.slice(0,16).map(o=>'<button class="onl-it'+(o.fr?' fr':'')+'" data-uid="'+esc(o.id)+'"><i class="onl-av">'+avH(o.avatar,'l')+'</i><span>'+esc(o.name)+'</span>'+(o.fr?'<small>フレンド</small>':'')+'</button>').join('')+'</div>'
-        :'<div class="onl-none">いまはあなただけがオンラインです。友だちをさそってみよう</div>')+'</div>'}catch(e){return ''}};
+        :'<div class="onl-none">表示できるメンバーがいません。友だちをさそってみよう</div>')+'</div>'}catch(e){return ''}};
   // 「いまオンライン」のシート
   function row(o){const pl=o.planet?PN[o.planet]||'':'';return '<button class="onl-row"'+(o.me?'':' data-uid="'+esc(o.id)+'"')+'><i class="onl-av">'+avH(o.avatar,'l')+'</i><div class="onl-t"><b>'+esc(o.name)+(typeof ttlB==='function'?ttlB(o.id):'')+'</b><span>'+(pl?'いる場所：'+esc(pl):'アツマルをあそんでいます')+'</span></div>'+(o.me?'<em class="onl-tag me">あなた</em>':o.fr?'<em class="onl-tag">フレンド</em>':'')+'</button>'}
   let lastN=0;
@@ -15105,7 +15199,7 @@ body.no-motion .sf-shoot{display:none}
   document.addEventListener('click',e=>{const t=e.target.closest('#onlinePill,#onlMini,[data-onlall]');if(!t)return;e.preventDefault();openOnline()});
   // ヘッダーがせまいときは、はみ出さない範囲でオンライン人数を出す
   let fq=0;function fit(){fq=0;const top=$('top'),p=$('onlinePill');if(!top||!p)return;p.classList.remove('fit-hide');const hide=top.scrollWidth>top.clientWidth+1;p.classList.toggle('fit-hide',hide);top.classList.toggle('onl-fold',hide);
-    let mi=$('onlMini');const lg=top.querySelector('.logo');if(!mi&&lg){mi=document.createElement('i');mi.id='onlMini';mi.setAttribute('role','button');mi.setAttribute('aria-label','いまオンラインの人');lg.appendChild(mi)}if(mi){const v=(($('onlineN')||{}).textContent)||'0';if(mi.textContent!==v)mi.textContent=v}}
+    let mi=$('onlMini');const lg=top.querySelector('.logo');if(!mi&&lg){mi=document.createElement('button');mi.id='onlMini';mi.type='button';mi.setAttribute('aria-label','いまオンラインの人');lg.appendChild(mi)}if(mi){const v=(($('onlineN')||{}).textContent)||'0';if(mi.textContent!==v){mi.textContent=v;mi.setAttribute('aria-label','オンライン '+v+'人を見る')}}}
   const fitQ=()=>{if(!fq)fq=requestAnimationFrame(fit)};
   addEventListener('resize',fitQ);
   // なかまタブを開いたとき、オンラインの人が右から順番に入ってくる
@@ -15345,6 +15439,15 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 })();
 </script>
 <script src="v140.js?v=285" defer></script>
+<link rel="stylesheet" href="ui-account.css?v=286">
+<script src="ui-account.js?v=286" defer></script>
+<link rel="stylesheet" href="ui-community.css?v=286">
+<script src="ui-community.js?v=286" defer></script>
+<link rel="stylesheet" href="ui-games.css?v=286">
+<script src="ui-games.js?v=286" defer></script>
+<link rel="stylesheet" href="ui-biz.css?v=286">
+<link rel="stylesheet" href="ui-earth.css?v=286">
+<script src="ui-earth.js?v=286" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
