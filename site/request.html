@@ -59,7 +59,7 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 <div class="top"><img src="icon-192.png" alt="アツマル" width="34" height="34"><b>アツマル</b><a href="./">アツマルを開く</a></div>
 <div class="hero"><span class="bulb">💡</span><h1>アツマルへのリクエスト</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
 
-<section class="qa" id="qa"><h2>しくみQ&amp;A</h2><p class="sub">送る前に、ここで答えがすぐ見つかるかも。見つからない質問は、下から送ってね（運営が12時間ごとに読んで、答えます）。</p>
+<section class="qa" id="qa"><h2>しくみQ&amp;A</h2><p class="sub">送る前に、ここで答えがすぐ見つかるかも。見つからない質問は、下から送ってね（運営が12時間ごとに読んで、答えます）。答えは、アップデートのたびに見直しています。</p>
 <div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" type="search" maxlength="40" placeholder="知りたいこと（例：貯金、馬、核、引き継ぎ）" enterkeyhint="search"></div>
 <div class="qa-tp" id="qaT"></div><div class="qa-l" id="qaL"></div></section>
 
@@ -119,7 +119,7 @@ const QA=[
  ['biz','新聞には、どんなできごとがある？','会社のスキャンダル（株価が下がる）・大ヒット（株価と売上が上がる）・業界のブームや不況・上位3人への税務調査（現金の15%）・サギ・宝くじ（上位10人以外で最近遊んだ人に500万円）・銀河銀行の破綻（1億円をこえた現金の5%）・競馬の賞金王のケガ、などがあります。','新聞 できごと ニュース 税務調査 宝くじ スキャンダル ブーム'],
  ['biz','月の終わりの「シーズン締め」でどうなる？','毎月はじめに、前の月のシーズンが終わります。総資産の上位10人に限定の称号とG（1位100G・2位60G・3位40G・4〜10位20G）。持っている株とFXは現金にかえられて、お金が100分の1になります。称号・会社・馬・不動産はそのまま残ります。','シーズン 締め 月末 リセット 100分の1 1/100 銀河王 ランキング'],
  ['horse','馬は何頭まで持てる？ 名前は？','5頭まで持てます。名前は12文字までです。地方は500万円、中央は2000万円で子馬を買えます。','馬 競馬 頭数 名前 文字数 買う'],
- ['horse','競馬の賞金と、レースのしくみは？','地方・中央それぞれ1日20レース（45分ごと）。デビューした馬は、2レースに1回くらい（1日6回まで）自動で出走します。賞金は地方で1着40万・2着17万・3着8万・4着4万・5着2万。中央は1.5倍、18Rは5倍です。','競馬 賞金 レース 出走 18R 中央 地方'],
+ ['horse','競馬の賞金と、レースのしくみは？','12月22日から、地方は2分おき（1日720レース）、中央は毎時00分（1日24レース）に開かれます。デビューした馬は、前のレースから85分以上あけて、1日6回まで自動で出走します。賞金は1着200万・2着85万・3着40万・4着20万・5着10万円で、中央は5倍です。出走が決まったら、発走90秒前までに3Dの予行を始めると、走り方で公式戦の走力が最大8%上がります（12月21日までは、地方・中央とも1日20レース・45分ごとでした）。','競馬 賞金 レース 出走 中央 地方 2分 毎時 予行 3D 騎乗',1],
  ['horse','トレーニングと飼い葉代は？','トレーニングは1回10万円・1日4回まで、3回でデビューします。飼い葉代は1頭15万円/日で、毎日自動で引かれます。足りないとレースに出られません。','トレーニング 飼い葉 えさ デビュー 疲れ'],
  ['horse','賞金ランキングの上位に入ると、何かある？','いまの賞金ランキングで1位の馬には「賞金王」、2〜3位には「名馬」、4〜10位には「ベスト10」の称号が、マイ厩舎の馬とランキングに出ます。順位が変わると称号も変わります（お金はもらえません）。','競馬 ランキング 称号 賞金王 名馬 報酬 1位'],
  ['horse','中央と地方は行き来できる？','地方から中央へは2000万円で移籍できます。中央から地方へは無料でもどせます（決めていた出走レースは取り消し）。','移籍 中央 地方 もどす'],
@@ -154,7 +154,7 @@ function qaScore(q,e){if(!q)return 0;const k=qaK(e),a=qaN(e[2]);let sc=0;const w
 function qaRender(){const q=$('qaQ').value.trim(),L=$('qaL');let rs;
   if(q){rs=QA.map(e=>[qaScore(q,e),e]).filter(x=>x[0]>=2.2).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])}else rs=QA.filter(e=>qaTab==='all'?[0,3,9,22,29].includes(QA.indexOf(e)):e[0]===qaTab);
   if(!rs.length){L.innerHTML='<div class="qa-none">まだ答えが見つかりませんでした。<br><a href="#form" id="qaAsk">この質問を送る</a></div>';const a=$('qaAsk');if(a)a.onclick=ev=>{ev.preventDefault();cat='other';drawCats();$('body').value=q+'について教えてください';upd();$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('body').focus(),350)};return}
-  L.innerHTML=rs.map((e,i)=>'<div class="qa-i'+(q&&i===0?' open':'')+'" style="--d:'+(i*.04).toFixed(2)+'s"><button class="qa-q" aria-expanded="'+(q&&i===0)+'"><b>Q</b><span>'+esc(e[1])+'</span><i></i></button><div class="qa-a"><div><p>'+esc(e[2])+'<small>'+esc((QAT.find(t=>t[0]===e[0])||['',''])[1])+'</small></p></div></div></div>').join('');
+  L.innerHTML=rs.map((e,i)=>'<div class="qa-i'+(q&&i===0?' open':'')+'" style="--d:'+(i*.04).toFixed(2)+'s"><button class="qa-q" aria-expanded="'+(q&&i===0)+'"><b>Q</b><span>'+esc(e[1])+'</span><i></i></button><div class="qa-a"><div><p>'+esc(e[2])+'<small>'+esc((QAT.find(t=>t[0]===e[0])||['',''])[1])+'　・　'+(e[4]?'v281（12/21）で見直し':'v279（12/21）で確認')+'</small></p></div></div></div>').join('');
   L.querySelectorAll('.qa-q').forEach(b=>b.onclick=()=>{const it=b.parentNode,on=!it.classList.contains('open');it.classList.toggle('open',on);b.setAttribute('aria-expanded',on);try{on&&navigator.vibrate&&navigator.vibrate(8)}catch(e){}})}
 function qaInit(){$('qaT').innerHTML=QAT.map(([k,n])=>'<button data-t="'+k+'" class="'+(k===qaTab?'on':'')+'">'+n+'</button>').join('');
   $('qaT').querySelectorAll('button').forEach(b=>b.onclick=()=>{qaTab=b.dataset.t;$('qaQ').value='';$('qaT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));qaRender()});

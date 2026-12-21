@@ -64,6 +64,11 @@ a{color:inherit}
 /* v279：ミュート・いいねタブ */
 .post.muted>*:not(.mute-cv){visibility:hidden}.post.muted{max-height:84px;overflow:hidden}
 .mute-cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:20px;background:repeating-linear-gradient(135deg,var(--card) 0 10px,var(--soft) 10px 11px);color:var(--sub);font:inherit;font-size:13px;font-weight:700;transition:opacity .24s}
+.tgf-h{margin:4px 14px 8px;padding:10px 12px;border:1px solid var(--line,rgba(0,0,0,.08));border-radius:16px;background:var(--card)}.tgf-h small{display:block;font-size:11px;color:var(--ai);font-weight:700;margin-bottom:6px}.tgf-h div{display:flex;flex-wrap:wrap;gap:6px}.tgf-h a,.ptags a.fw{animation:tgfIn .32s cubic-bezier(.2,.8,.3,1) both}.tgf-h a{font-size:13px;font-weight:700;color:var(--ai);text-decoration:none;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ai) 10%,transparent)}.ptags a.fw{border-color:var(--ai)!important;color:var(--ai)}
+@keyframes tgfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.taghd-b{display:flex;gap:8px;justify-content:center}.taghd-b .btn{white-space:nowrap;padding-left:14px;padding-right:14px}.taghd-b .tgfw{flex:none}.tgfw.on{border-color:var(--ai);color:var(--ai)}.tgfw.pop{animation:tgfPop .36s cubic-bezier(.3,1.5,.5,1)}@keyframes tgfPop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.nmu{color:var(--sub,#8a8a8a);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.tgf-h a,.ptags a.fw,.tgfw.pop{animation:none}}
 .mute-cv small{font-size:11px;font-weight:600;color:var(--ai)}.post.unmute .mute-cv{opacity:0}
 .mu-l{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;min-height:24px}
 .mu-w{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:700;animation:up .28s ease both;transition:opacity .2s,transform .2s}
@@ -600,11 +605,12 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button></div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
-  if(HMODE==="follow"&&!ME)HMODE="new";
+  if(HMODE==="follow"&&!ME)HMODE="new";if(HMODE==="tags"&&!(ME&&tagList().length))HMODE="new";
+  document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE)});
   loadFeed($("feed"),{mode:HMODE});
   POLL=setInterval(newCheck,30000);
   loadMoments();
@@ -619,7 +625,19 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
   }catch(e){}
 }
 function welcome(){return '<div class="welcome"><div class="hero"><img src="img/hero.webp" alt=""></div><h2>ツナガル</h2><p class="tl">好きなことで、つながる場所。</p><div class="feat"><div><b>投稿</b>写真4枚まで。診断の結果も</div><div><b>きょうのお題</b>毎日ひとつ、みんなで答える</div><div><b>いいね・スタンプ</b>むすびの8種類のスタンプで気持ちを伝える</div><div><b>メッセージ</b>1対1で、ゆっくり話せる</div></div><button class="btn acc" onclick="login()">アツマルのアカウントではじめる</button><p class="note">アツマルと同じアカウントです。<a href="#/rules">ルール</a>を守って使ってね。</p></div>'}
+/* v281：タグをフォロー（このスマホに保存。ホームの「タグ」で、フォローしたタグの投稿だけをまとめて見る） */
+function tagKey(){return "tg_tags_"+(ME&&ME.id||"")}
+function tagList(){try{var a=JSON.parse(localStorage.getItem(tagKey())||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x}).slice(0,10):[]}catch(e){return[]}}
+function tagSave(a){try{localStorage.setItem(tagKey(),JSON.stringify(a.slice(0,10)))}catch(e){}}
+function tagHas(t){return tagList().indexOf(t)>=0}
+function tagToggle(t){var L=tagList(),i=L.indexOf(t);if(i>=0)L.splice(i,1);else{if(L.length>=10){toast("フォローできるタグは10こまでです");return null}L.unshift(t)}tagSave(L);return i<0}
+async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h"><small>フォロー中のタグ</small><div>'+L.map(function(t,i){return '<a href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+'</a>'}).join("")+'</div></div><div id="tgfl">'+skel(2)+'</div>';
+  var R=await Promise.all(L.map(function(t){return rpc("tg_search",{p_q:t}).then(function(r){var re=new RegExp("(^|\\s)#"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=\\s|$|#)");return (r.posts||[]).filter(function(p){return re.test(String(p.body||""))})}).catch(function(){return[]})}));
+  var seen={},all=[];R.forEach(function(a){a.forEach(function(p){if(!seen[p.id]){seen[p.id]=1;all.push(p)}})});all.sort(function(a,b){return b.id-a.id});
+  var fl=$("tgfl");if(!fl)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
+  all.slice(0,40).forEach(function(p){fl.appendChild(postEl(p))})}
 async function loadFeed(box,o,append){
+  if(o.mode==="tags"){try{await loadTagFeed(box)}catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>'}return}
   try{var list=await rpc("tg_feed",{p_mode:o.mode,p_user:o.user||null,p_before:o.before||null,p_lim:20});
     if(!append)box.innerHTML="";var mb=box.querySelector(".more");if(mb)mb.remove();
     if(!list.length&&!append){box.innerHTML=emptyFeed(o.mode);return}
@@ -639,7 +657,7 @@ async function loadFeed(box,o,append){
     var fd=$("feed"),t=Date.now();Promise.resolve(fd?loadFeed(fd,{mode:HMODE}):0).then(function(){try{loadMoments()}catch(_){}var pl=document.querySelector(".newpill");if(pl)pl.remove();
       setTimeout(function(){busy=false;hide()},Math.max(0,450-(Date.now()-t)))},function(){busy=false;hide()})},{passive:true})})();
 /* 新しい投稿のお知らせ（ホーム・30秒ごと） */
-async function newCheck(){if(document.hidden||CUR!=="home"||HMODE==="hot")return;var fd=$("feed");if(!fd)return;var top=fd.querySelector(".post[data-id]");var tid=top?+top.dataset.id:0;
+async function newCheck(){if(document.hidden||CUR!=="home"||HMODE==="hot"||HMODE==="tags")return;var fd=$("feed");if(!fd)return;var top=fd.querySelector(".post[data-id]");var tid=top?+top.dataset.id:0;
   try{var l=await rpc("tg_feed",{p_mode:HMODE,p_user:null,p_before:null,p_lim:20});var n=l.filter(function(p){return p.id>tid&&!(p.mine)}).length;if(!n||CUR!=="home")return;
     var pl=document.querySelector(".newpill");if(!pl){pl=document.createElement("button");pl.className="newpill";document.body.appendChild(pl);pl.onclick=function(){pl.classList.add("out");setTimeout(function(){pl.remove()},250);hap();scrollTo({top:0,behavior:"smooth"});if(HMODE==="hot"){HMODE="new";localStorage.setItem("tg_hm2","new");vHome()}else loadFeed($("feed"),{mode:HMODE})}}
     pl.textContent="新しい投稿 "+(n>=20?"20+":n)+"件"}catch(e){}}
@@ -1013,10 +1031,11 @@ function settings(){sheet('<h3>設定</h3><div class="menu"><button onclick="loc
 /* ---------- さがす ---------- */
 async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
   var inp=$("sQ"),t;var run=async function(){var v=inp.value.trim().replace(/^[#@]/,"");try{var r=await rpc("tg_search",{p_q:v});var box=$("sr");box.innerHTML="";
-      if(!v){box.innerHTML='<div id="sTags"></div><div class="sec">最近よく投稿している人</div>'+(r.users.length?r.users.map(userRow).join(""):'<div class="empty" style="padding:24px">まだいません</div>')+'<div class="sec">みんなの投稿</div><div id="sf"></div>';loadFeed($("sf"),{mode:"new"});popTags();return}
+      if(!v){var FT=ME?tagList():[];box.innerHTML=(FT.length?'<div class="sec">フォロー中のタグ</div><div class="ptags">'+FT.map(function(t,i){return '<a class="fw" href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+'</a>'}).join("")+'</div>':'')+'<div id="sTags"></div><div class="sec">最近よく投稿している人</div>'+(r.users.length?r.users.map(userRow).join(""):'<div class="empty" style="padding:24px">まだいません</div>')+'<div class="sec">みんなの投稿</div><div id="sf"></div>';loadFeed($("sf"),{mode:"new"});popTags();return}
       var isTag=/^#/.test(inp.value.trim())&&!/\s/.test(v);
-      box.innerHTML=(isTag?'<div class="taghd"><small>タグ</small><b>#'+esc(v)+'</b><p>'+(r.posts.length?(r.posts.length>=20?"20件以上":r.posts.length+"件")+'の投稿があります':'まだこのタグの投稿はありません。いちばん乗りしてみよう')+'</p><button class="btn" id="tgW">このタグで投稿する</button></div>':'')+(r.users.length&&!isTag?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
+      box.innerHTML=(isTag?'<div class="taghd"><small>タグ</small><b>#'+esc(v)+'</b><p>'+(r.posts.length?(r.posts.length>=20?"20件以上":r.posts.length+"件")+'の投稿があります':'まだこのタグの投稿はありません。いちばん乗りしてみよう')+'</p><div class="taghd-b"><button class="btn" id="tgW">このタグで投稿する</button>'+(ME?'<button class="btn sub tgfw'+(tagHas(v)?' on':'')+'" id="tgF">'+(tagHas(v)?'フォロー中':'フォローする')+'</button>':'')+'</div></div>':'')+(r.users.length&&!isTag?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
       var tw=$("tgW");if(tw)tw.onclick=function(){if(needLogin())return;compose(null,"#"+v+"\n\n")};
+      var tf=$("tgF");if(tf)tf.onclick=function(){var on=tagToggle(v);if(on===null)return;hap(on?10:6);tf.classList.toggle("on",on);tf.classList.remove("pop");void tf.offsetWidth;tf.classList.add("pop");tf.textContent=on?"フォロー中":"フォローする";toast(on?"#"+v+" をフォローしました。ホームの「タグ」で見られます":"フォローをやめました")};
       if(!r.posts.length)sp.innerHTML='<div class="empty" style="padding:24px">見つかりませんでした</div>';else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}catch(e){err(e)}};
   inp.oninput=function(){clearTimeout(t);t=setTimeout(run,350)};run()}
 /* よく使われているタグ（最近の投稿から数える） */
@@ -1027,7 +1046,7 @@ async function popTags(){try{var L=await rpc("tg_feed",{p_mode:"new",p_user:null
 async function vNotifs(){setNav("notifs");if(!ME){vHome();return}APP.innerHTML=topbar()+'<div class="sec">通知</div><div id="nl"><div class="spin"></div></div>';
   try{var l=await rpc("tg_notifs_get");$("bN").hidden=true;var T={like:"があなたの投稿にいいねしました",react:"があなたの投稿にスタンプを送りました",comment:"がコメントしました",reply:"があなたのコメントに返信しました",follow:"があなたをフォローしました",join:"がツナガルに来ました。あいさつしに行こう",meet:"が集合をかけました",meet_join:"があなたの集合に参加します",meet_soon:"の集合まで、あと10分です",meet_now:"の集合の時間です！",mention:"があなたを呼んでいます"};
     var GK="";var grp=function(t){var d=new Date(t),n0=new Date(),td=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()).getTime(),x=d.getTime();return x>=td?"きょう":x>=td-864e5?"きのう":x>=td-6*864e5?"この1週間":"それより前"};var NI=0;
-    $("nl").innerHTML=l.length?l.map(function(n){var g=grp(n.at),hd=g!==GK?'<div class="ngrp">'+g+'</div>':"";GK=g;NI++;var href=(n.kind==="follow"||n.kind==="join")?"#/u/"+n.actor.id:"#/p/"+n.post_id;return hd+'<a class="row'+(n.read?"":" unread")+'" href="'+href+'" style="text-decoration:none;animation-delay:'+Math.min(NI*.035,.42).toFixed(3)+'s">'+avatar(n.actor,44)+'<span class="tx" style="white-space:normal"><span style="font-size:14px"><b style="display:inline">'+esc(n.actor.name)+'</b>さん'+esc(T[n.kind]||"")+(n.body?"：「"+esc(n.body)+"」":"")+'</span><small>'+ago(n.at)+'</small></span>'+(n.thumb?'<span class="th" style="background-image:url(\''+esc(pub(n.thumb))+'\')"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">まだ通知はありません。<br>投稿したり、お題に答えたりしてみよう</div>'}catch(e){err(e)}}
+    $("nl").innerHTML=l.length?l.map(function(n){var g=grp(n.at),hd=g!==GK?'<div class="ngrp">'+g+'</div>':"";GK=g;NI++;var href=(n.kind==="follow"||n.kind==="join")?"#/u/"+n.actor.id:"#/p/"+n.post_id;return hd+'<a class="row'+(n.read?"":" unread")+'" href="'+href+'" style="text-decoration:none;animation-delay:'+Math.min(NI*.035,.42).toFixed(3)+'s">'+avatar(n.actor,44)+'<span class="tx" style="white-space:normal"><span style="font-size:14px"><b style="display:inline">'+esc(n.actor.name)+'</b>さん'+esc(T[n.kind]||"")+(n.body?(muteHit({body:n.body})?'<span class="nmu">（ミュートした言葉をふくむため、かくしています）</span>':"：「"+esc(n.body)+"」"):"")+'</span><small>'+ago(n.at)+'</small></span>'+(n.thumb&&!(n.body&&muteHit({body:n.body}))?'<span class="th" style="background-image:url(\''+esc(pub(n.thumb))+'\')"></span>':'')+'</a>'}).join(""):'<div class="empty"><img class="eimg" src="img/empty2.webp" alt="">まだ通知はありません。<br>投稿したり、お題に答えたりしてみよう</div>'}catch(e){err(e)}}
 /* ---------- メッセージ ---------- */
 var DMTAB="main";
 async function vDms(){setNav("dm");if(!ME){vHome();return}APP.innerHTML=topbar()+'<div class="tabs" id="dtabs"><button data-t="main">メッセージ</button><button data-t="req">リクエスト</button></div><div id="dl"><div class="spin"></div></div>';
