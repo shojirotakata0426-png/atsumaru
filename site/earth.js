@@ -227,7 +227,14 @@ async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if
   }
   try{if(warPrev&&warPrev.length)warWinCheck(warPrev,old)}catch(e){}
   EA.dirty=true;ovDirty=true;hud();try{alertCheck()}catch(e){}try{bossWatch()}catch(e){}}
-async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;EA.me=m;if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('ea-has-report',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
+async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;if(EA.panelKey==='forge')closePanel();return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;
+  if(before?.n?.uid&&before.n.uid===m.n?.uid&&before.n.founded===m.n.founded&&(before.n.tech?._forge?.rev||0)>(m.n.tech?._forge?.rev||0))return;
+  EA.me=m;
+  if(EA.panelKey==='forge'){
+    if(!alive()||before?.n?.uid!==m.n.uid||before?.n?.founded!==m.n.founded)closePanel();
+    else $('fgRoot')?.onNationUpdate?.();
+  }
+  if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('ea-has-report',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
 async function refreshAll(){await Promise.all([refreshWorld(),refreshMe()])}
 const myKey=()=>me?'u:'+me.id:'';
 const alive=()=>!!(EA.me&&EA.me.n&&EA.me.n.alive);
@@ -535,7 +542,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 
 /* ---------- 画面の骨組み ---------- */
 function build(){if($('eaUI'))return;css();
- for(const file of ['earth-atlas','earth-frontier','earth-summit','earth-comms','earth-polish','earth-orbit','earth-siege','earth-branches']){
+ for(const file of ['earth-atlas','earth-frontier','earth-summit','earth-comms','earth-polish','earth-orbit','earth-siege','earth-branches','earth-forge']){
     const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-atlas'||file==='earth-polish'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
@@ -1852,7 +1859,68 @@ const stLabel=a=>a.status==='move'&&!a.leg_at?'移動中':a.status==='rally'?(a.
 
 /* ---------- 強さの目安 ---------- */
 const UST={inf:[2,3,4],art:[4,1.5,3.5],arm:[6,4,6],air:[7,2,15],nav:[5,6,7]};
-function armyAtk(a,terr){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
+/* 兵器工房。現在の国に配備した兵器だけを、軍の表示と行軍予想に反映。 */
+const fittedWeapon=k=>{
+  const st=EA.me?.n?.tech?._forge,id=st?.active?.[k];
+  return id?st.designs.find(x=>x.id===id&&x.k===k):null;
+};
+function weaponFactor(k,i,terr,coast){
+  const d=fittedWeapon(k);if(!d)return 1;
+  const hit=d.c===0?['plain','desert','grass'].includes(terr):d.c===1?['mount','high','tundra','ice'].includes(terr):d.c===2?['forest','jungle','wet'].includes(terr):coast;
+  return 1+(d.stats[i]+(hit?d.boost[i]:0))/100;
+}
+function weaponPaint(d){
+  if(!d.paint)return 'none';
+  if(d.paint===5)return 'grayscale(1) contrast(1.08)';
+  const src=[24,210,170][d.h],target=[0,352,211,156,276][d.paint];
+  return 'hue-rotate('+(target-src)+'deg) saturate(1.6)';
+}
+const weaponSrc=d=>'geo/forge/'+d.k+d.h+'.webp';
+const weaponImg=(d,cls)=>'<img class="'+cls+'" src="'+weaponSrc(d)+'" alt="" style="filter:'+weaponPaint(d)+'">';
+function weaponValue(k,i){return +((UST[k][i]*weaponFactor(k,i)).toFixed(2))}
+function weaponRow(k,mine){
+  const d=mine&&fittedWeapon(k);
+  return (d?weaponImg(d,'ea-uim'):unitIcon(k))+'<div class="t"><b>'+UNITF[k]+(d?' ・ '+esc2(d.name):'')+'</b><small>攻'+(d?weaponValue(k,0):UST[k][0])+'・守'+(d?weaponValue(k,1):UST[k][1])+(d?'・速'+weaponValue(k,2):'')+'</small></div>';
+}
+const weaponSprites=new Map();
+function weaponSprite(k){
+  const d=fittedWeapon(k);if(!d)return null;
+  const key=k+d.h+':'+d.paint;
+  if(weaponSprites.has(key))return weaponSprites.get(key);
+  weaponSprites.set(key,null);
+  const im=new Image();
+  im.onload=()=>{
+    const canvas=document.createElement('canvas'),g=canvas.getContext('2d');
+    canvas.width=96;canvas.height=Math.max(1,Math.round(96*im.naturalHeight/im.naturalWidth));
+    g.filter=weaponPaint(d);g.drawImage(im,0,0,canvas.width,canvas.height);
+    weaponSprites.set(key,canvas);EA.dirty=true;
+  };
+  im.onerror=()=>weaponSprites.delete(key);im.src=weaponSrc(d);return null;
+}
+function forgeEntry(){
+  const d=fittedWeapon('arm')||fittedWeapon('air')||fittedWeapon('nav');
+  return '<button id="fgEntry" type="button"><span><b>兵器工房</b><small>'+(d?'配備中　'+esc2(d.name):'パーツを組んで専用機を作る')+'</small></span>'+weaponImg(d||{k:'arm',h:0},'')+ico('back',18)+'</button>';
+}
+async function visitForge(tab){
+  const s=generation,was=EA.panelKey;
+  try{
+    const {openForge}=await import('./earth-forge.js?v=1');
+    if(s!==generation||was!==EA.panelKey||!EA.on||!alive())return;
+    openForge({EA,$,esc:esc2,panel,back:()=>openArmy(tab),refreshMe,hud,sb,H,SFX,paint:weaponPaint});
+  }catch(e){console.warn('兵器工房',e);toast('工房を開けませんでした。通信を確認してね')}
+}
+function weaponForecast(a,p){
+  if(!EA.me?.n?.tech?._forge||a.k!==myKey())return '';
+  const bonuses=[];
+  for(const k of ['arm','air','nav']){
+    if(!a.units[k]||k==='nav'&&!p.coast)continue;
+    const d=fittedWeapon(k);
+    if(d&&d.boost[0]&&weaponFactor(k,0,p.terr,p.coast)>weaponFactor(k,0))
+      bonuses.push('<span class="ea-chip good">'+esc2(d.name)+' 発動 ・ 火力 +'+d.boost[0]+'%</span>');
+  }
+  return bonuses.join('');
+}
+function armyAtk(a,terr,coast){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;if(k==='air'&&terr==='jungle')m=.8;if(k==='nav'&&coast===false)m=0;if(a.k===myKey())m*=weaponFactor(k,0,terr,coast);s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
 const TM={mount:1.6,jungle:1.4,wet:1.3,high:1.25,forest:1.25,tundra:1.15,ice:1.3};
 function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);if(pi.gar==null)return null;return pi.gar*2*(1+.4*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
 function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return oddsChip0(r,att,def)+'<small class="ea-odn" style="display:inline-block;font-size:10px;opacity:.6;margin-left:4px" title="体力・守りの施設・地形・援軍で結果は変わります">攻撃力だけの目安</small>'}
@@ -1946,8 +2014,8 @@ function trainDlg(id,u){const U=(EA.me.units||[]).find(x=>x.k===u);if(!U)return;
   const capM=Math.floor(N.money/(U.cost*gm)),capP=Math.floor(N.mp/U.mp);let capR=99;for(const r in U.res)capR=Math.min(capR,Math.floor(((N.res||{})[r]||0)/U.res[r]));
   let n=Math.max(1,Math.min(vmax,capM,capP,capR,5));
   const draw=()=>{const secs=Math.max(5,Math.round(U.train*n*(1-.07*(flv-1))));const res=Object.keys(U.res).map(r=>RESN[r]+' '+(U.res[r]*n)).join('・');const capA=Math.max(0,Math.min(capM,capP,capR)),lack=[];if(capM<n)lack.push('お金');if(capP<n)lack.push('人的資源');if(capR<n)lack.push('資源');
-    panel('mk:'+id+':'+u,'<div class="ea-ph">'+unitIcon(u,22)+'<h3>'+UNITF[u]+'をつくる<small>'+esc2(P[id].name)+' の'+FACN[UFAC[u]]+' Lv'+flv+'（1回に'+vmax+'まで）</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-      '<div class="ea-grid g3"><div><small>攻撃</small><b>'+U.atk+'</b></div><div><small>防御</small><b>'+U.def+'</b></div><div><small>速さ</small><b>'+U.spd+'</b></div></div>'+
+    panel('mk:'+id+':'+u,'<div class="ea-ph">'+(fittedWeapon(u)?weaponImg(fittedWeapon(u),'ea-uim'):unitIcon(u,22))+'<h3>'+UNITF[u]+'をつくる<small>'+(fittedWeapon(u)?esc2(fittedWeapon(u).name)+' 配備中 ・ ':'')+esc2(P[id].name)+' の'+FACN[UFAC[u]]+' Lv'+flv+'（1回に'+vmax+'まで）</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
+      '<div class="ea-grid g3"><div><small>攻撃</small><b>'+(fittedWeapon(u)?weaponValue(u,0):U.atk)+'</b></div><div><small>防御</small><b>'+(fittedWeapon(u)?weaponValue(u,1):U.def)+'</b></div><div><small>速さ</small><b>'+(fittedWeapon(u)?weaponValue(u,2):U.spd)+'</b></div></div>'+
       '<div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0"><div class="ea-stepper"><button id="eaM">−</button><b id="eaN">'+n+'</b><button id="eaP">＋</button></div><button class="ea-b" id="eaMax">最大</button></div>'+
       '<div class="ea-grid"><div><small>費用</small><b>'+fm(U.cost*n*gm)+'</b></div><div><small>時間</small><b>'+ftime(secs)+'</b></div><div><small>人的資源</small><b>'+U.mp*n+'千人 <span style="opacity:.6;font-size:11px">（いま'+Math.floor(N.mp)+'）</span></b></div><div><small>資源</small><b style="font-size:12px">'+(res||'なし')+'</b></div></div>'+
       (lack.length?'<p style="font-size:12px;color:#ffb3a8;margin:4px 0 0;line-height:1.6">'+ico('lock',13)+' '+lack.join('・')+'が足りません'+(capA>0?'（いまは最大'+capA+'まで）':'（いまはつくれません）')+'</p>':'')+'<div class="ea-row"><button class="ea-b '+(lack.length?'':'pri shine ')+'big" id="eaGo"'+(lack.length?' disabled':'')+'>'+ico('camp')+n+'つくる</button></div><p style="font-size:11px;opacity:.65;margin:0">できた部隊はこの州の軍に加わります。人的資源は時間で回復します。</p>');
@@ -1963,7 +2031,7 @@ function arStill(id){const p=$('eaPanel');return !!(p&&p.classList.contains('on'
 function selectArmy(id,quiet){const a=(EA.world.armies||[]).find(x=>x.id===id);if(!a)return;EA.army=id;EA.sel=a.prov;EA.dirty=true;if(!quiet)H(6);const mine=a.k===myKey();
   const others=(EA.world.armies||[]).filter(x=>x.k===a.k&&x.prov===a.prov&&x.id!==a.id&&x.status==='idle');const cm=mine?((EA.me.cmdrs||[]).find(c=>c.army===a.id)):null;const cd=cm&&EA.me.cdefs?EA.me.cdefs[cm.k]:null;
   let h='<div class="ea-ph">'+keyBadge(a.k,28,19)+'<h3>'+esc2(a.name||'軍')+'<small>'+esc2(keyName(a.k))+' ・ '+esc2(P[a.prov].name)+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    '<div class="ea-list">'+Object.keys(UNIT).filter(k=>a.units[k]).map(k=>'<div class="ea-li">'+unitIcon(k)+'<div class="t"><b>'+UNITF[k]+'</b><small>攻'+UST[k][0]+'・守'+UST[k][1]+'</small></div><b style="font-size:18px">'+a.units[k]+'</b></div>').join('')+'</div>'+
+    '<div class="ea-list">'+Object.keys(UNIT).filter(k=>a.units[k]).map(k=>'<div class="ea-li">'+weaponRow(k,mine)+'<b style="font-size:18px">'+a.units[k]+'</b></div>').join('')+'</div>'+
     '<div class="ea-grid"><div><small>状態</small><b style="font-size:12.5px">'+stLabel(a)+'</b></div><div><small>体力</small><b>'+Math.round(a.hp*100)+'%</b><div class="ea-bar'+(a.hp<.4?' red':'')+'" style="margin-top:4px"><u style="width:'+a.hp*100+'%"></u></div></div></div>'+(mine&&a.status==='move'?armyEtaH(a):'')+(mine&&a.hp<.995?'<div class="ea-note" style="font-size:11.5px;opacity:.8;margin:6px 2px 0">'+(a.status==='idle'?healEtaH(a):'🩹 自分か同盟国の土地で待機すると回復します')+'</div>'+(a.status==='idle'?'<button class="ea-b" id="eaHeal" style="width:100%;margin-top:8px">🩹 すぐ全回復する（'+fm(healCost(a))+'）</button>':''):'');
   if(mine){h+='<p class="ea-note">'+(a.status==='train'?'訓練完了後に周囲を確認できます':a.units.air>0?'航空偵察中 ・ 2州先まで確認できます':'周辺警戒中 ・ 隣の州まで確認できます。航空団を加えると2州先まで偵察できます。')+'</p><div class="ea-sec">'+ico('star',14)+'指揮官</div>'+(cm?'<button class="ea-li" id="eaCm"><span style="width:40px;height:52px;border-radius:9px;overflow:hidden;flex:none;display:block">'+cmdrImg(cm.k)+'</span><div class="t"><b>'+esc2(cd.n)+' Lv'+cm.lv+'</b><small>'+esc2(cd.s)+'</small></div>'+ico('up',16)+'</button>':'<button class="ea-li" id="eaCm"><span class="ea-ui">'+ico('plus')+'</span><div class="t"><b>指揮官を任命する</b><small>軍が特別につよくなります</small></div></button>');h+=captSlotsH(a);
     if(a.status==='idle'||a.status==='move')h+='<div class="ea-row"><button class="ea-b pri big shine" id="eaMv">'+ico('send')+'行き先をえらぶ</button></div>';
@@ -2234,7 +2302,7 @@ function rallyBind(A,pn){
 function rallyPick(A,rid){const ry=(A.rallies||[]).find(x=>x.id===rid);if(!ry)return;const mk=myKey();
   const L=(EA.world.armies||[]).filter(a=>a.k===mk&&a.status==='idle').map(a=>{FP_FORCE=ry.prov;let r=null;try{r=findPath(a,ry.prov)}catch(e){}FP_FORCE=null;return {a,r}}).filter(x=>x.r);
   const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4>参加する軍をえらぶ</h4><p style="font-size:12px">目標：'+esc2((P[ry.prov]||{}).name||'')+'。出発の時間になると、全員が同時に着くように自動で出発します。</p><div class="ea-list" style="max-height:48vh;overflow:auto">'+
-    (L.length?L.map(({a,r})=>'<button class="ea-li" data-rpa="'+a.id+'">'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name)+'</b><small>'+unitStr(a.units)+' ・ 攻撃力'+armyAtk(a,(P[ry.prov]||{}).terr).toFixed(1)+' ・ 約'+ftime(r.sec)+'</small></div></button>').join(''):'<p style="font-size:12.5px;opacity:.85">送れる軍がありません（とまっている軍で、道がつながっている必要があります）</p>')+
+    (L.length?L.map(({a,r})=>'<button class="ea-li" data-rpa="'+a.id+'">'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name)+'</b><small>'+unitStr(a.units)+' ・ 攻撃力'+armyAtk(a,P[ry.prov]?.terr,P[ry.prov]?.coast).toFixed(1)+' ・ 約'+ftime(r.sec)+'</small></div></button>').join(''):'<p style="font-size:12.5px;opacity:.85">送れる軍がありません（とまっている軍で、道がつながっている必要があります）</p>')+
     '</div><div class="ea-row"><button class="ea-b big" id="eaNo">とじる</button></div></div></div>';m.classList.add('on');$('eaNo').onclick=closeModal;
   m.querySelectorAll('[data-rpa]').forEach(b=>b.onclick=async()=>{const x=L.find(z=>z.a.id===+b.dataset.rpa);b.disabled=true;const r=await rpc('geo_rally_join',{p_rally:rid,p_army:x.a.id,p_path:x.r.path,p_secs:Math.round(x.r.sec)});closeModal();if(r&&r.ok){SFX('open');advSay(x.a.name+'が招集に参加しました。出発の時間まで待機します');await refreshAll();openAlli('home')}})}
 async function rallyStart(prov){const A=await alliLoad();if(!A||A.none){advSay('連合軍に入ると招集できます');return}
@@ -2368,7 +2436,7 @@ function bplanTimer(m){clearTimeout(EA.bpT);if(!m||!(m.bplan||[]).length)return;
   if(free&&Date.now()-(EA.bpLast||0)<45000)return;const wait=free?1500:ds.length?Math.max(800,Math.min(...ds)-now+900):0;if(!wait)return;EA.bpT=setTimeout(async()=>{EA.bpLast=Date.now();const r=await rpc('geo_bplan_kick',{},true);if(r&&r.ok)refreshMe()},Math.min(wait,10*60e3))}
 function drawArmyToken(g,o){
   const {x,y,main,n,col,mine,sel,train,inB,hp,ck,na,more,cpu}=o;
-  const im=V.s>=2.5?uImg(main):null;
+  const im=V.s>=2.5?((mine&&weaponSprite(main))||uImg(main)):null;
   g.save();g.translate(Math.round(x*V.dpr)/V.dpr,Math.round(y*V.dpr)/V.dpr);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
   // 所属色は縁、数字は濃紺の地。白や黄色の国でも兵数が読める。
   const plate=(x0,y0,w,h,r,c,edge,lw=1)=>{
@@ -2380,7 +2448,7 @@ function drawArmyToken(g,o){
     for(const a of [-1,1])for(const b of [-1,1]){
       g.beginPath();g.moveTo(a*12,b*19-1);g.lineTo(a*20,b*19-1);g.lineTo(a*20,b*11-1);g.stroke()}}
   if(im){
-    const w=Math.min(31,22*im.naturalWidth/im.naturalHeight),h=w*im.naturalHeight/im.naturalWidth;
+    const aspect=(im.naturalWidth||im.width)/(im.naturalHeight||im.height),w=Math.min(31,22*aspect),h=w/aspect;
     g.globalAlpha=train?.51:1;g.drawImage(im,-w/2,-h/2-2,w,h);g.globalAlpha=1
   }else{
     g.font='900 14px sans-serif';g.fillStyle=train?'#9eb7c3':'#fbe4b8';g.fillText(UL[main]||'軍',0,-1.5)
@@ -2402,7 +2470,7 @@ function healCost(a){let v=0;for(const k in (a.units||{})){const U=((EA.me&&EA.m
 function cancelMove(){EA.moveMode=false;EA.plan=null;hint(null);EA.dirty=true}
 function legKm(a,b){const A=P[a],B=P[b];const x=Math.sin((B.lat-A.lat)*D2R/2)**2+Math.cos(A.lat*D2R)*Math.cos(B.lat*D2R)*Math.sin((B.lon-A.lon)*D2R/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const TF={mount:1.6,jungle:1.5,wet:1.4,tundra:1.3,ice:2,forest:1.2,desert:1.2,high:1.2};
-function legSec(units,a,b){const sea=!P[a].nb.includes(b);let spd=99,land=0;for(const k in units){if(!units[k])continue;if(k!=='air')land++;spd=Math.min(spd,UST[k][2])}if(spd===99)spd=4;if(sea&&land)spd=units.nav?7:5;let f=1;if(!sea&&land){f=P[b].terr==='mount'&&units.arm?2.2:(TF[P[b].terr]||1)}f*=1-.05*(((EA.me&&EA.me.n&&EA.me.n.tech)||{}).infra|0);const kb=ownerOf(b);if(land&&kb.startsWith('c:')&&!isWar(myKey(),kb))f*=1.3;return Math.max(8,(10+legKm(a,b)/spd*2.2)*f)}
+function legSec(units,a,b){const sea=!P[a].nb.includes(b);let spd=99,land=0;for(const k in units){if(!units[k])continue;if(k!=='air')land++;spd=Math.min(spd,UST[k][2]*weaponFactor(k,2,P[b].terr,P[b].coast))}if(spd===99)spd=4;if(sea&&land)spd=units.nav?7*weaponFactor('nav',2,P[b].terr,P[b].coast):5;let f=1;if(!sea&&land){f=P[b].terr==='mount'&&units.arm?2.2:(TF[P[b].terr]||1)}f*=1-.05*(((EA.me&&EA.me.n&&EA.me.n.tech)||{}).infra|0);const kb=ownerOf(b);if(land&&kb.startsWith('c:')&&!isWar(myKey(),kb))f*=1.3;return Math.max(8,(10+legKm(a,b)/spd*2.2)*f)}
 function claimEst(id){const mk=myKey();let src=null,km=1e9;EA.ownMap.forEach((k,pid)=>{if(k!==mk)return;const d=legKm(pid,id);if(d<km||(d===km&&pid<src)){km=d;src=pid}});if(src==null)return{src:null,km:0,tr:0,secs:0};const p=P[id];const f=(TF[p.terr]||1)*(1-.05*(((EA.me&&EA.me.n&&EA.me.n.tech)||{}).infra|0));const tr=Math.min(540,(6+km/6*2.2)*f);return{src,km,tr,secs:Math.round(tr+6+Math.min(30,p.pop/1e6*1.5))}}
 /* 部隊の編成：その州にいる自分の軍を全部ならべて、自由に分ける・移す・まとめる・集める */
 function orgArmy(id){const a=(EA.world.armies||[]).find(x=>x.id===id);if(!a)return;EA.org={prov:a.prov,src:id,sel:{},to:'new'};drawOrg()}
@@ -2462,7 +2530,7 @@ async function planMove(dest){const a=(EA.world.armies||[]).find(x=>x.id===EA.ar
   EA.plan={from:a.prov,path:r.path,sec:r.sec,dest};EA.target=dest;EA.dirty=true;const ml=EA.mil.get(dest);const atk=ml||isWar(mk,k);
   if(!PI[dest]||Date.now()-PI[dest].at>8000)await fetchPI(dest);const de=atk?defEst(dest,PI[dest]):null;
   panel('plan','<div class="ea-ph"><span class="ea-ui" style="color:#ffd23f">'+ico('send')+'</span><h3>'+esc2(a.name)+' → '+esc2(P[dest].name)+'<small>'+r.path.length+'州 ・ 到着まで約'+ftime(r.sec)+etaClock(r.sec)+(atk?' ・ 到着したら戦闘':'')+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    (atk?'<div class="ea-grid"><div><small>こちらの攻撃力</small><b>'+armyAtk(a,P[dest].terr).toFixed(1)+'</b></div><div><small>相手の守り</small><b>'+(de!=null?de.toFixed(1):'？')+'</b></div></div><div class="ea-chips">'+oddsChip(armyAtk(a,P[dest].terr),de)+'<span class="ea-chip">地形：'+TERN[P[dest].terr]+'</span></div>':'')+
+    (atk?'<div class="ea-grid"><div><small>こちらの攻撃力</small><b>'+armyAtk(a,P[dest].terr,P[dest].coast).toFixed(1)+'</b></div><div><small>相手の守り</small><b>'+(de!=null?de.toFixed(1):'？')+'</b></div></div><div class="ea-chips">'+oddsChip(armyAtk(a,P[dest].terr,P[dest].coast),de)+'<span class="ea-chip">地形：'+TERN[P[dest].terr]+'</span>'+weaponForecast(a,P[dest])+'</div>':'')+
     '<div class="ea-row"><button class="ea-b '+(atk?'warn':'pri')+' big shine" id="eaGoMv">'+ico(atk?'sword':'send')+(atk?'攻撃開始！':'ここへ進む')+'</button><button class="ea-b big" id="eaReMv">えらび直す</button></div>');
   $('eaGoMv').onclick=function(){if(this.disabled)return;this.disabled=true;const bt=this;doMove(a.id,r.path,atk).finally(()=>{try{bt.disabled=false}catch(e){}})};$('eaReMv').onclick=()=>{EA.plan=null;EA.target=null;closePanel();EA.moveMode=true;EA.army=a.id;hint('行き先の州をタップ')}}
 function etaClock(sec){try{const d=new Date(Date.now()+sec*1000),n=new Date(),hm=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');const dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return '（'+(dd===0?'':dd===1?'明日 ':dd===2?'あさって ':(d.getMonth()+1)+'/'+d.getDate()+' ')+hm+'ごろ）'}catch(e){return ''}}
@@ -2472,11 +2540,11 @@ function sendArmyList(dest,pre){const mk=myKey();const L=(EA.world.armies||[]).f
   if(!PI[dest]||(!pre&&Date.now()-PI[dest].at>8000))fetchPI(dest);const de=PI[dest]?defEst(dest,PI[dest]):null;const atk=EA.mil.get(dest)||isWar(mk,ownerOf(dest))||!!bossAt(dest);
   const rows=L.map(a=>({a,r:findPath(a,dest)})).filter(x=>x.r).sort((x,y)=>x.r.sec-y.r.sec);const sel=new Set((pre||[]).filter(id=>rows.some(x=>x.a.id===id)));if(rows.length===1)sel.add(rows[0].a.id);
   panel('send:'+dest,'<div class="ea-ph"><span class="ea-ui" style="color:#ff7a6a">'+ico('target')+'</span><h3>'+esc2(P[dest].name)+'へ軍を送る<small>'+(atk?'相手の守り '+(de!=null?de.toFixed(1):'…')+' ・ ':'集合場所 ・ ')+'地形 '+TERN[P[dest].terr]+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
-    (rows.length?(pre&&pre.length>sel.size?'<p class="ea-drop">なぞってえらんだ'+pre.length+'軍のうち、'+(pre.length-sel.size)+'軍は外しました（動きはじめた・この州へ行けない など）</p>':'')+'<p style="font-size:11.5px;opacity:.75;margin:0 0 6px">送る軍にチェックを入れてください（いくつでも）。</p><div class="ea-list">'+rows.map(({a,r})=>{const at=armyAtk(a,P[dest].terr);return '<label class="ea-li bk"><input type="checkbox" data-sa="'+a.id+'" '+(sel.has(a.id)?'checked':'')+'>'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name)+(a.ck?' ★':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ 攻撃力'+at.toFixed(1)+' ・ 約'+ftime(r.sec)+'</small></div>'+(atk?oddsChip(at,de):'')+'</label>'}).join('')+'</div>'+
+    (rows.length?(pre&&pre.length>sel.size?'<p class="ea-drop">なぞってえらんだ'+pre.length+'軍のうち、'+(pre.length-sel.size)+'軍は外しました（動きはじめた・この州へ行けない など）</p>':'')+'<p style="font-size:11.5px;opacity:.75;margin:0 0 6px">送る軍にチェックを入れてください（いくつでも）。</p><div class="ea-list">'+rows.map(({a,r})=>{const at=armyAtk(a,P[dest].terr,P[dest].coast);return '<label class="ea-li bk"><input type="checkbox" data-sa="'+a.id+'" '+(sel.has(a.id)?'checked':'')+'>'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name)+(a.ck?' ★':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ 攻撃力'+at.toFixed(1)+' ・ 約'+ftime(r.sec)+'</small></div>'+(atk?oddsChip(at,de):'')+'</label>'}).join('')+'</div>'+
       '<div class="ea-sendbar"><p id="eaSendSum"></p><div class="ea-row"><button class="ea-b pri big" id="eaSendSel">えらんだ軍を送る</button><button class="ea-b big" id="eaSendAll">全部（'+rows.length+'軍）</button></div></div>'
       :'<p style="font-size:12.5px;opacity:.85;line-height:1.7">送れる軍がありません。'+(L.length?'武装勢力の州や、ほかのプレイヤーの国を通らないと行けないようです。':'まず施設で部隊をつくりましょう。')+'</p>')+
     '<p style="font-size:11px;opacity:.65;margin:8px 0 0">攻撃力が相手の守りより高いほど、早く勝てて被害も少なくなります。2軍以上で攻めるときは、近い軍が出発を待って全軍が同時に到着し、まとめて一緒に戦います。</p>');
-  const pn=$('eaPanel');const sum=()=>{const ids=[...pn.querySelectorAll('[data-sa]')].filter(b=>b.checked).map(b=>+b.dataset.sa);let at=0,mx=0;ids.forEach(id=>{const x=rows.find(z=>z.a.id===id);at+=armyAtk(x.a,P[dest].terr);mx=Math.max(mx,x.r.sec)});const s=$('eaSendSum');if(s)s.innerHTML=ids.length?ids.length+'軍 ・ 合計の攻撃力 <b>'+at.toFixed(1)+'</b>'+(atk&&de!=null?'（相手の守り '+de.toFixed(1)+'） '+oddsChip(at,de):'')+(atk&&ids.length>1?' ・ 全軍そろって約'+ftime(mx)+'後に攻撃':' ・ 最後の軍は約'+ftime(mx)):'軍をえらんでください';const b=$('eaSendSel');if(b){b.disabled=!ids.length;b.textContent=ids.length?ids.length+'軍を送る':'えらんだ軍を送る'}return ids};
+  const pn=$('eaPanel');const sum=()=>{const ids=[...pn.querySelectorAll('[data-sa]')].filter(b=>b.checked).map(b=>+b.dataset.sa);let at=0,mx=0;ids.forEach(id=>{const x=rows.find(z=>z.a.id===id);at+=armyAtk(x.a,P[dest].terr,P[dest].coast);mx=Math.max(mx,x.r.sec)});const s=$('eaSendSum');if(s)s.innerHTML=ids.length?ids.length+'軍 ・ 合計の攻撃力 <b>'+at.toFixed(1)+'</b>'+(atk&&de!=null?'（相手の守り '+de.toFixed(1)+'） '+oddsChip(at,de):'')+(atk&&ids.length>1?' ・ 全軍そろって約'+ftime(mx)+'後に攻撃':' ・ 最後の軍は約'+ftime(mx)):'軍をえらんでください';const b=$('eaSendSel');if(b){b.disabled=!ids.length;b.textContent=ids.length?ids.length+'軍を送る':'えらんだ軍を送る'}return ids};
   pn.querySelectorAll('[data-sa]').forEach(b=>b.onchange=sum);sum();
   const s1=$('eaSendSel');if(s1)s1.onclick=()=>{const ids=sum();if(ids.length){s1.disabled=true;sendMany(dest,ids,rows)}};
   const s2=$('eaSendAll');if(s2)s2.onclick=()=>{s2.disabled=true;sendMany(dest,rows.map(x=>x.a.id),rows)}}
@@ -2647,9 +2715,9 @@ function itemsH(){const it=(EA.me.n.items)||{};return '<div class="ea-sec">'+ico
 
 /* ---------- 軍事 ---------- */
 async function openArmy(tab,quiet){if(!alive())return startFound();if(!EA.world||!EA.me)return;tab=tab||EA.armyTab||'list';EA.armyTab=tab;navOn('army');const m=EA.me;const mk=myKey();
-  let h='<div class="ea-ph"><span class="ea-ui" style="color:#ff8a6a">'+ico('sword')+'</span><h3>軍事<small>攻撃力の合計 '+((EA.world.armies||[]).filter(a=>a.k===mk).reduce((s,a)=>s+armyAtk(a,'plain'),0)).toFixed(1)+' ・ 人的資源 '+Math.floor(m.n.mp)+'千人</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+tabsH(tab,[['list','軍','sword'],['mv','行軍中'+((EA.world.armies||[]).some(a=>a.k===mk&&(a.status==='move'||a.status==='rally'))?' '+(EA.world.armies||[]).filter(a=>a.k===mk&&(a.status==='move'||a.status==='rally')).length:''),'send'],['make','生産','camp'],['cmdr','指揮官','star'],['capt','隊長','people'],['rep','レポート','book']]);
-  if(tab==='list'||tab==='make')h+=EA.branches?.entry(tab)||'';
-  if(tab==='list'||tab==='mv'){const MV=a=>a.status==='move'||a.status==='rally';const L=(EA.world.armies||[]).filter(a=>a.k===mk&&(tab==='mv'?MV(a):!MV(a)));if(tab==='mv')h+='<p style="font-size:11.5px;opacity:.75;margin:0 0 8px">いま行軍中の軍です。ほかの州へ出撃させる候補には出てきません。タップすると行き先を変えられます（今の移動はそのまま続きます）。</p>';if(tab==='list'&&L.some(a=>a.status==='idle'&&(typeof a.hp==='number'?a.hp:1)<.5))h+='<p style="font-size:11.5px;color:#ffb3a8;margin:0 0 8px">🩹 体力が50%未満の軍があります。自分の土地で待機させると回復します（訓練所・要塞がある土地なら速く回復）。</p>';if(tab==='list'&&L.filter(a=>a.status==='idle').length>1)h+='<div class="ea-row" style="margin-bottom:8px"><button class="ea-b pri" id="eaMulti">軍をまとめて動かす</button><button class="ea-b" id="eaBoxSel">範囲をなぞってえらぶ</button></div>';h+=L.length?'<div class="ea-list">'+L.map(a=>'<button class="ea-li" data-ar="'+a.id+'"><span class="ea-ui" style="color:'+(a.status==='battle'?'#ff7a6a':a.status==='move'?'#ffd23f':'#9fd0ff')+'">'+ico(a.status==='battle'?'sword':a.status==='move'?'send':'pin')+'</span><div class="t"><b>'+esc2(a.name)+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ '+stLabel(a)+(tab==='mv'&&a.path&&a.path.length&&P[a.path[a.path.length-1]]?' ・ 行き先 '+esc2(P[a.path[a.path.length-1]].name)+((r=>r!=null?' ・ 到着まで約'+ftime(r):'')(armyRemSec(a))):'')+'<br>攻撃力 '+armyAtk(a,'plain').toFixed(1)+' ・ <span style="color:'+((typeof a.hp==='number'?a.hp:1)<.5?'#ff7a6a':(typeof a.hp==='number'?a.hp:1)<.9?'#ffd23f':'#7ee0a0')+'">体力 '+Math.round((typeof a.hp==='number'?a.hp:1)*100)+'%</span></small></div>'+ico('up',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85">'+(tab==='mv'?'行軍中の軍はありません。':'待機中の軍がありません。行軍中の軍は「行軍中」タブにあります。「生産」から部隊もつくれます。')+'</p>'}
+  let h='<div class="ea-ph"><span class="ea-ui" style="color:#ff8a6a">'+ico('sword')+'</span><h3>軍事<small>攻撃力の合計 '+((EA.world.armies||[]).filter(a=>a.k===mk).reduce((s,a)=>s+armyAtk(a,''),0)).toFixed(1)+' ・ 人的資源 '+Math.floor(m.n.mp)+'千人</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+tabsH(tab,[['list','軍','sword'],['mv','行軍中'+((EA.world.armies||[]).some(a=>a.k===mk&&(a.status==='move'||a.status==='rally'))?' '+(EA.world.armies||[]).filter(a=>a.k===mk&&(a.status==='move'||a.status==='rally')).length:''),'send'],['make','生産','camp'],['cmdr','指揮官','star'],['capt','隊長','people'],['rep','レポート','book']]);
+  if(tab==='list'||tab==='make')h+=forgeEntry()+(EA.branches?.entry(tab)||'');
+  if(tab==='list'||tab==='mv'){const MV=a=>a.status==='move'||a.status==='rally';const L=(EA.world.armies||[]).filter(a=>a.k===mk&&(tab==='mv'?MV(a):!MV(a)));if(tab==='mv')h+='<p style="font-size:11.5px;opacity:.75;margin:0 0 8px">いま行軍中の軍です。ほかの州へ出撃させる候補には出てきません。タップすると行き先を変えられます（今の移動はそのまま続きます）。</p>';if(tab==='list'&&L.some(a=>a.status==='idle'&&(typeof a.hp==='number'?a.hp:1)<.5))h+='<p style="font-size:11.5px;color:#ffb3a8;margin:0 0 8px">🩹 体力が50%未満の軍があります。自分の土地で待機させると回復します（訓練所・要塞がある土地なら速く回復）。</p>';if(tab==='list'&&L.filter(a=>a.status==='idle').length>1)h+='<div class="ea-row" style="margin-bottom:8px"><button class="ea-b pri" id="eaMulti">軍をまとめて動かす</button><button class="ea-b" id="eaBoxSel">範囲をなぞってえらぶ</button></div>';h+=L.length?'<div class="ea-list">'+L.map(a=>'<button class="ea-li" data-ar="'+a.id+'"><span class="ea-ui" style="color:'+(a.status==='battle'?'#ff7a6a':a.status==='move'?'#ffd23f':'#9fd0ff')+'">'+ico(a.status==='battle'?'sword':a.status==='move'?'send':'pin')+'</span><div class="t"><b>'+esc2(a.name)+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+esc2(P[a.prov].name)+' ・ '+unitStr(a.units)+' ・ '+stLabel(a)+(tab==='mv'&&a.path&&a.path.length&&P[a.path[a.path.length-1]]?' ・ 行き先 '+esc2(P[a.path[a.path.length-1]].name)+((r=>r!=null?' ・ 到着まで約'+ftime(r):'')(armyRemSec(a))):'')+'<br>攻撃力 '+armyAtk(a,'').toFixed(1)+' ・ <span style="color:'+((typeof a.hp==='number'?a.hp:1)<.5?'#ff7a6a':(typeof a.hp==='number'?a.hp:1)<.9?'#ffd23f':'#7ee0a0')+'">体力 '+Math.round((typeof a.hp==='number'?a.hp:1)*100)+'%</span></small></div>'+ico('up',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85">'+(tab==='mv'?'行軍中の軍はありません。':'待機中の軍がありません。行軍中の軍は「行軍中」タブにあります。「生産」から部隊もつくれます。')+'</p>'}
   else if(tab==='make'){const L=[];myLands().forEach(l=>Object.keys(UFAC).forEach(u=>{if(((l.b||{})[UFAC[u]]|0)>0)L.push([l.id,u])}));const tq=m.tq||[];
     h+=(tq.length?'<div class="ea-sec">'+ico('clock',14)+'生産中</div><div class="ea-list">'+tq.map(q=>'<div class="ea-li">'+unitIcon(q.unit)+'<div class="t"><b>'+UNITF[q.unit]+' ×'+q.n+'</b><small>'+esc2(P[q.prov].name)+' ・ のこり <span data-cd="'+q.done+'">…</span></small></div></div>').join('')+'</div>':'')+
       '<div class="ea-sec">'+ico('camp',14)+'生産できる施設</div>'+(L.length?'<div class="ea-list">'+L.map(([id,u])=>'<button class="ea-li" data-mku="'+id+'|'+u+'">'+unitIcon(u)+'<div class="t"><b>'+UNITF[u]+'</b><small>'+esc2(P[id].name)+'の'+FACN[UFAC[u]]+' Lv'+facLv(id,UFAC[u])+(tq.some(q=>q.prov===id&&q.unit===u)?' ・ 生産中':'')+'</small></div>'+ico('plus',16)+'</button>').join('')+'</div>':'<p style="font-size:12.5px;opacity:.85;line-height:1.7">部隊をつくる施設がありません。首都をタップして「施設」から陸軍訓練所を建てよう。</p><div class="ea-row"><button class="ea-b pri" id="eaGoCamp">陸軍訓練所を建てに行く</button></div>')}
@@ -2661,7 +2729,7 @@ async function openArmy(tab,quiet){if(!alive())return startFound();if(!EA.world|
       '<p style="font-size:10.5px;opacity:.6;margin:4px 2px 0">スカウト券 '+(it.scout|0)+'枚 ・ 勲章 '+(m.n.medals|0)+'個 ・ 10回はSR以上1人・100回はSSR以上1人かならず出ます</p>'+
       '<p style="font-size:11px;opacity:.7;margin:0 0 8px">出る確率：<b style="color:'+RARC.UR+'">UR 1.5%</b>・SSR 6%・SR 25%・R 37.5%・N 30%。同じ指揮官が出ると★が増えて強くなります。勲章はミッション・デイリー・戦いでもらえます。</p><div class="ea-sec">'+ico('star',14)+'指揮官図鑑 '+C.length+' / '+(D.length-1)+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">'+
       D.map((x,k)=>k).filter(k=>k>0&&D[k]).sort((a,b)=>(RARO[D[a].r]-RARO[D[b].r])||a-b).map(k=>{const c=C.find(x=>x.k===k);const d=D[k]||{};return '<button class="ea-cc r-'+d.r+(c?'':' none')+'" '+(c?'data-cm="'+c.id+'"':'')+' style="border-color:'+(c?RARC[d.r]:'rgba(255,255,255,.1)')+'">'+cmdrImg(k)+'<span class="rr" style="color:'+RARC[d.r]+'">'+d.r+'</span>'+(c?'<span class="st">'+'★'.repeat(c.stars||0)+'</span>':'')+'<span class="nm">'+(c?esc2(d.n)+'<br>Lv'+c.lv:'？？？')+'</span></button>'}).join('')+'</div>'}
-  panel('army:'+tab,h,true);EA.branches?.bind();bindTabs(t=>openArmy(t));const pn=$('eaPanel');{const mb=$('eaMulti');if(mb)mb.onclick=()=>{H(6);multiPickStart()}}{const bs=$('eaBoxSel');if(bs)bs.onclick=()=>{H(6);boxSelStart()}}
+  panel('army:'+tab,h,true);const entry=$('fgEntry');if(entry)entry.onclick=()=>visitForge(tab);EA.branches?.bind();bindTabs(t=>openArmy(t));const pn=$('eaPanel');{const mb=$('eaMulti');if(mb)mb.onclick=()=>{H(6);multiPickStart()}}{const bs=$('eaBoxSel');if(bs)bs.onclick=()=>{H(6);boxSelStart()}}
   pn.querySelectorAll('[data-cpull]').forEach(b=>b.onclick=()=>captPull(+b.dataset.cpull));pn.querySelectorAll('[data-capk]').forEach(b=>b.onclick=()=>capDetail(+b.dataset.capk));pn.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>repOpen(+b.dataset.rep));
   pn.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const a=(EA.world.armies||[]).find(x=>x.id===+b.dataset.ar);const p=P[a.prov];setMode('map');flyTo(p.lon,p.lat,Math.max(V.s,2.6));selectArmy(a.id)});
   pn.querySelectorAll('[data-mku]').forEach(b=>b.onclick=()=>{const [id,u]=b.dataset.mku.split('|');trainDlg(+id,u)});
@@ -2845,7 +2913,7 @@ const FACW=[['政府庁舎','gov'],['庁舎','gov'],['訓練所','camp'],['兵�
 const RESW=[['食料','food'],['エネルギー','energy'],['石油','energy'],['鉄','iron'],['非鉄','metal'],['金属','metal'],['レア','rare']];
 const TECHW=[['経済','econ'],['陸軍','army'],['海空','navy'],['インフラ','infra'],['兵站','logi'],['行政','admin']];
 const num=t=>{const m=t.match(/(\d+(?:\.\d+)?)\s*(兆|億|百万|万)?/);if(!m)return null;let v=+m[1];const u=m[2];return {v,u}};
-function bestArmyFor(dest){const mk=myKey();const L=(EA.world.armies||[]).filter(a=>a.k===mk&&a.status==='idle');let best=null;L.forEach(a=>{const r=findPath(a,dest);if(!r)return;const sc=armyAtk(a,P[dest].terr)/(1+r.sec/120);if(!best||sc>best.sc)best={a,r,sc}});return best}
+function bestArmyFor(dest){const mk=myKey();const L=(EA.world.armies||[]).filter(a=>a.k===mk&&a.status==='idle');let best=null;L.forEach(a=>{const r=findPath(a,dest);if(!r)return;const sc=armyAtk(a,P[dest].terr,P[dest].coast)/(1+r.sec/120);if(!best||sc>best.sc)best={a,r,sc}});return best}
 async function runRule(t){t=t.trim();if(!t)return;const say=s=>{EA.cmdLog.push({a:s});drawCmd()};
   if(!alive()){say('まずは建国しましょう。地図でベージュの土地をタップしてください');return}
   const N=EA.me.n,st=EA.me.st||{};const nm=findNamed(t);
