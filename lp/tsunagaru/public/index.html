@@ -369,6 +369,7 @@ a{color:inherit}
 .chips button.on{background:#f8e6de;border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
 .chips.tm button{font-size:13px}
 /* 新しい投稿のお知らせ・固定投稿・下書き */
+.seenln{display:flex;align-items:center;gap:10px;margin:6px 4px 14px;color:var(--shu);font:700 12px var(--got);letter-spacing:.06em;animation:seenIn .5s cubic-bezier(.2,.8,.3,1) both}.seenln:before,.seenln:after{content:"";flex:1;height:1px;background:currentColor;opacity:.45;transform-origin:center;animation:seenLn .7s .12s cubic-bezier(.2,.8,.3,1) both}.seenln span{white-space:nowrap}.seenln small{order:3;white-space:nowrap;color:var(--sub);font-weight:600;font-size:11px}.seenln:after{order:2}@keyframes seenIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@keyframes seenLn{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.seenln,.seenln:before,.seenln:after{animation:none}}
 .newpill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;transform:translateX(-50%);border:0;border-radius:999px;padding:9px 18px;background:var(--ai);color:#fff;font:700 13.5px var(--got);letter-spacing:.04em;box-shadow:0 10px 24px -10px rgba(20,30,50,.55);animation:npIn .42s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer}
 .newpill::before{content:"";display:inline-block;width:7px;height:7px;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateY(1px) rotate(45deg);margin-right:8px}
 .newpill.out{animation:npOut .25s ease-in both}
@@ -636,12 +637,22 @@ async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h
   var seen={},all=[];R.forEach(function(a){a.forEach(function(p){if(!seen[p.id]){seen[p.id]=1;all.push(p)}})});all.sort(function(a,b){return b.id-a.id});
   var fl=$("tgfl");if(!fl)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
   all.slice(0,40).forEach(function(p){fl.appendChild(postEl(p))})}
+/* 「ここまで読んだ」の区切り：前に開いたときのいちばん上の投稿に札を出す（v289） */
+function seenKey(m){return "tg_seen_"+m+"_"+(ME&&ME.id||"")}
+function seenMark(box,m,list){var k=seenKey(m),last=0;try{last=+localStorage.getItem(k)||0}catch(e){}
+  var top=0;list.forEach(function(p){if(!p.mine&&p.id>top)top=p.id});
+  if(last){var i=-1;for(var j=0;j<list.length;j++){if(list[j].id<=last){i=j;break}}
+    var newer=list.slice(0,i<0?list.length:i).filter(function(p){return !p.mine}).length;
+    if(i>0&&newer>0){var els=box.querySelectorAll(".post[data-id]"),at=els[i];
+      if(at){var d=document.createElement("div");d.className="seenln";d.innerHTML='<span>ここから下は、前に見た投稿</span><small>新しく '+newer+' 件</small>';at.parentNode.insertBefore(d,at)}}}
+  if(top>last){try{localStorage.setItem(k,String(top))}catch(e){}}}
 async function loadFeed(box,o,append){
   if(o.mode==="tags"){try{await loadTagFeed(box)}catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>'}return}
   try{var list=await rpc("tg_feed",{p_mode:o.mode,p_user:o.user||null,p_before:o.before||null,p_lim:20});
     if(!append)box.innerHTML="";var mb=box.querySelector(".more");if(mb)mb.remove();
     if(!list.length&&!append){box.innerHTML=emptyFeed(o.mode);return}
     list.forEach(function(p){box.appendChild(postEl(p))});
+    if(!append&&!o.user&&(o.mode==="new"||o.mode==="follow"))seenMark(box,o.mode,list);
     if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
   }catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>';err(e)}}
 /* ホームを下へ引っぱって新しくする：2つの点が糸でつながると読みこみ（v259） */
