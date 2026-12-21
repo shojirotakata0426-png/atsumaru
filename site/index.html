@@ -2665,6 +2665,13 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .nt-banner .nt-bn-k{font-size:10px;font-weight:900;letter-spacing:.25em;color:#2a1004;background:var(--grad-acc);padding:2px 8px;border-radius:6px}
 .nt-banner b{font-size:18px;font-weight:900;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.6)}.nt-banner small{font-size:11.5px;opacity:.85}
 .nt-banner em{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;opacity:.8}
+.nt-stack{margin:0 0 12px}
+.nt-stack>summary{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:-5px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px;font-weight:700;color:var(--sub);list-style:none}
+.nt-stack>summary::-webkit-details-marker{display:none}
+.nt-stack>summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.nt-stack[open]>summary:after{transform:rotate(225deg)}
+.nt-stack[open]>summary{margin-bottom:8px;color:#ffcf5a}
+.nt-stack[open] .nt-more,.nt-stack:not([open]) .nt-less{display:none}
 .nt-tabs{display:flex;gap:6px;padding:4px;margin-bottom:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .nt-tabs button{flex:1;position:relative;padding:9px 0;border:0;border-radius:12px;background:none;color:var(--sub);font-size:12.5px;font-weight:800;transition:background .2s,color .2s}
 .nt-tabs button.on{background:linear-gradient(180deg,rgba(255,207,90,.22),rgba(255,140,70,.12));color:#fff3d6;box-shadow:inset 0 0 0 1px rgba(255,207,90,.35)}
@@ -8486,7 +8493,15 @@ function partyAllShow(p){if(settings.invite===false)return;if(!p||!p.code||paSee
 
 const gameName=g=>({wolf:'ミヤブレ！',chain:'ツナゲ！',draw:'アテロ！',quiz:'ハヤオセ！',bvs:'ビジネスの星の対戦'}[g]||'ゲーム');
 async function hydrateActors(list){const ids=[...new Set(list.map(n=>n.actor).filter(id=>id&&!actors[id]))];if(!ids.length)return;const{data}=await sb.from('profiles').select('id,name,avatar').in('id',ids);(data||[]).forEach(p=>actors[p.id]=p)}
-async function loadNotifs(){try{const{data,error}=await sb.from('notifications').select('*').eq('user_id',me.id).order('created_at',{ascending:false}).limit(40);if(error)return;NT=Array.isArray(data)?data:[];NT.forEach(n=>{RT.ntSeen.add(n.id);if(!RT.ntAt||n.created_at>RT.ntAt)RT.ntAt=n.created_at});if(!RT.ntAt)RT.ntAt=new Date(Date.now()-60e3).toISOString();NT.filter(n=>n.kind==='am_big'&&!n.read).slice(0,1).forEach(bigShow);NT=NT.filter(n=>n.kind!=='am_big');await hydrateActors(NT);updateBell()}catch(e){}}
+async function loadNotifs(){try{const{data,error}=await sb.from('notifications').select('*').eq('user_id',me.id).order('created_at',{ascending:false}).limit(40);if(error)return;const recent=Array.isArray(data)?data:[];
+  // 定期配信や戦況で直近40件が埋まっていても、招待や申請を残す
+  if(recent.length===40&&recent.some(ntSeries)){
+    const {data:direct}=await sb.from('notifications').select('*').eq('user_id',me.id).not('kind','in','(am_news,am_big)').order('created_at',{ascending:false}).limit(20);
+    const seen=new Set(recent.map(n=>n.id));
+    for(const n of direct||[])if(!seen.has(n.id))recent.push(n);
+    recent.sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+  }
+  NT=recent;NT.forEach(n=>{RT.ntSeen.add(n.id);if(!RT.ntAt||n.created_at>RT.ntAt)RT.ntAt=n.created_at});if(!RT.ntAt)RT.ntAt=new Date(Date.now()-60e3).toISOString();NT.filter(n=>n.kind==='am_big'&&!n.read).slice(0,1).forEach(bigShow);NT=NT.filter(n=>n.kind!=='am_big');await hydrateActors(NT);updateBell()}catch(e){}}
 /* 運営から1人に送る、画面いっぱいのメッセージ（1回だけ表示） */
 function bigLocal(t){if(document.querySelector('.bigmsg'))return;const d=document.createElement('div');d.className='bigmsg';d.innerHTML='<b>'+esc(t)+'</b><small>運営より</small><button>とじる</button>';document.body.appendChild(d);
   try{hap([60,40,60]);blip(140,.35,.09,'sawtooth')}catch(e){}const btn=d.querySelector('button');setTimeout(()=>btn.classList.add('on'),1500);btn.onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)}}
@@ -8500,7 +8515,18 @@ function bigShow(n){const k='am_big_'+n.id;try{if(localStorage.getItem(k))return
   const d=document.createElement('div');d.className='bigmsg';d.innerHTML='<b>'+esc(t)+'</b><small>運営より</small><button>とじる</button>';document.body.appendChild(d);
   try{hap([60,40,60]);blip(140,.35,.09,'sawtooth')}catch(e){}
   const btn=d.querySelector('button');setTimeout(()=>btn.classList.add('on'),1500);btn.onclick=()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)}}
-function updateBell(){const n=NT.filter(x=>!x.read).length;const b=$('bellBadge');if(b){b.textContent=n>9?'9+':n;b.style.display=n?'flex':'none'}$('bellBtn').classList.toggle('ring',n>0)}
+function ntSeries(n){
+  const p=n.payload||{};
+  if(n.kind!=='am_news'||p.poll||p.go)return '';
+  const t=String(p.title||'').trim();
+  if(/お詫び|おわび|不具合|メンテ|アップデート|重要/.test(t))return '';
+  if(/^(?:📰\s*)?(?:朝刊|夕刊)が届いた/.test(t))return '朝刊・夕刊';
+  if(/^🏇|\d+着[！!]$/.test(t))return '競馬';
+  if(/が攻撃されている！|を占領した！|を占領！|に占領された$|を奪われた$|は保護中$|を防衛|残りHP \d+/.test(t))return '地球戦争';
+  return '';
+}
+function ntUnread(list){return new Set(list.filter(n=>!n.read).map(n=>ntSeries(n)||n)).size}
+function updateBell(){const n=ntUnread(NT);const b=$('bellBadge');if(b){b.textContent=n>9?'9+':n;b.style.display=n?'flex':'none'}$('bellBtn').classList.toggle('ring',n>0)}
 function joinInvite(p){if(!p)return;if(p.game==='bvs'){vsJoinInvite(+p.code);return}tab='home';updateChrome();const go=()=>{if(p.game==='wolf'){focusOn('mystery');setTimeout(()=>mysJoin(p.code),300)}else if(p.game==='chain'){focusOn('chain');setTimeout(()=>esJoin(p.code),300)}else if(p.game==='draw'){focusOn('draw');setTimeout(()=>dqJoin(p.code),300)}else if(p.game==='quiz'){focusOn('quiz');setTimeout(()=>qrJoin(p.code),300)}};view==='system'?go():warpTo('system',go)}
 function ago(ts){const s=(Date.now()-new Date(ts))/1000;return s<60?'たった今':s<3600?Math.floor(s/60)+'分前':s<86400?Math.floor(s/3600)+'時間前':Math.floor(s/86400)+'日前'}
 /* ================= ご意見箱 ================= */
@@ -8622,20 +8648,41 @@ async function openProfile(uid){hap();const ov=document.createElement('div');ov.
   const pcR=$('pcRep');if(pcR)pcR.onclick=async()=>{await sb.from('reports').insert({target_user:uid,reason:'profile'});toast('通報しました。ありがとう');close()}}
 
 /* ================= お知らせ ================= */
-function openNotifs(){hap();openSheet('notif',{icon:'bell',title:'お知らせ',sub:'フレンド申請・招待など',color:'rgba(255,207,90,.15)'});const b=$('shBody');
+function openNotifs(F='all'){hap();openSheet('notif',{icon:'bell',title:'お知らせ',sub:'フレンド申請・招待など',color:'rgba(255,207,90,.15)'});const b=$('shBody');
   const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a><a class="upd-btn req-row" href="request.html#qa">しくみQ&amp;A：よくある質問をさがす</a><button class="upd-btn req-row" onclick="window.amBug&&amBug()">🛠 バグ・こまったことの相談</button>';
   if(!NT.length){b.innerHTML=updBtn+'<div class="empty big"><div class="em-bell">'+ICON.bell+'</div><b>お知らせはまだありません</b><span>フレンド申請や部屋への招待が、ここにリアルタイムで届きます</span></div>';return}
   const meta={invite_joined:['heart','#ff8fb5','招待で参加'],invite_chain:['star','#9bd0ff','芋づるボーナス'],friend_request:['users','#ff7a45','フレンド申請'],friend_accepted:['heart','#6fe0a8','フレンド成立'],invite:['door','#ffcf5a','招待'],biz_gift:['heart','#ffd23a','プレゼント'],biz_cheer:['heart','#ff8fb5','応援'],biz_loan:['info','#ffd23a','借金の申しこみ'],biz_loan_ok:['heart','#6fe0a8','お金を借りた'],biz_loan_no:['info','#aaa','申しこみ'],biz_repaid:['star','#6fe0a8','返済'],biz_duel:['star','#ff7a45','投資バトル'],biz_duel_ok:['star','#ff7a45','投資バトル'],meet:['star','#8cc8ff','待ち合わせ'],meet_join:['users','#8cc8ff','待ち合わせ']};
-  const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='tg'){const p=n.payload||{};return '<a class="nt nt-ops'+(n.read?'':' new')+'" href="'+esc(/^https:\/\/tsunagaru-578\.pages\.dev\//.test(p.url||'')?p.url:'https://tsunagaru-578.pages.dev/')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="nt-tile"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#e0664f" stroke-width="3.6"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#7fa7d8" stroke-width="3.6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#e0664f" stroke-width="3.6"/></svg></span><div class="nt-t"><small class="nt-cat c-ops">ツナガル</small><div class="nt-h">'+esc(p.title||'')+'</div>'+(p.body?'<div class="nt-b">'+esc(p.body)+'</div>':'')+'<time>'+ago(n.created_at)+'</time></div></a>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">運営</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b">'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
+  const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='tg'){const p=n.payload||{};return '<a class="nt nt-ops'+(n.read?'':' new')+'" href="'+esc(/^https:\/\/tsunagaru-578\.pages\.dev\//.test(p.url||'')?p.url:'https://tsunagaru-578.pages.dev/')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="nt-tile"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#e0664f" stroke-width="3.6"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#7fa7d8" stroke-width="3.6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#e0664f" stroke-width="3.6"/></svg></span><div class="nt-t"><small class="nt-cat c-ops">ツナガル</small><div class="nt-h">'+esc(p.title||'')+'</div>'+(p.body?'<div class="nt-b">'+esc(p.body)+'</div>':'')+'<time>'+ago(n.created_at)+'</time></div></a>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">'+(ntSeries(n)||'運営')+'</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b">'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
     return '<div class="nt'+(n.read?'':' new')+'"'+(n.kind==='brawl_invite'&&n.payload?' data-bwj="'+esc(n.payload.code||'')+'" style="cursor:pointer"':'')+'><span class="nt-av">'+avH(a.avatar,'l',n.actor)+'<i style="background:'+m[1]+'">'+ICON[m[0]]+'</i></span><div class="nt-t"><small class="nt-cat" style="color:'+m[1]+';border-color:'+m[1]+'55;background:'+m[1]+'1a">'+m[2]+'</small><div><b>'+esc(a.name)+'</b> さん'+txt+'</div><time>'+ago(n.created_at)+(n.kind==='invite'?' · 部屋 '+esc(n.payload.code):'')+'</time></div>'+(n.kind==='invite'?'<button class="mini ok" data-join="'+n.id+'">参加</button>':n.kind==='friend_request'?'<button class="mini ok" data-see="'+n.actor+'">見る</button>':n.kind.indexOf('meet')===0?'<button class="mini ok" data-meets="1">見る</button>':'')+'</div>'};
-  const cat=n=>/^am_/.test(n.kind)?'ops':/^biz_/.test(n.kind)?'biz':'fr';const F=window.NTF||'all';const L=NT.filter(n=>F==='all'||cat(n)===F);
+  const cat=n=>['競馬','朝刊・夕刊'].includes(ntSeries(n))?'biz':/^am_/.test(n.kind)?'ops':/^biz_/.test(n.kind)?'biz':'fr';const L=NT.filter(n=>F==='all'||cat(n)===F);
   const dk=t=>{const d=new Date(t),n0=new Date();const a0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()).getTime(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();return x>=a0?'今日':x>=a0-864e5?'昨日':(d.getMonth()+1)+'月'+d.getDate()+'日'};
-  const cnt=k=>NT.filter(n=>!n.read&&(k==='all'||cat(n)===k)).length;
+  const cnt=k=>ntUnread(NT.filter(n=>k==='all'||cat(n)===k));
   const tabs='<div class="nt-tabs">'+[['all','すべて'],['ops','運営'],['fr','フレンド'],['biz','ビジネス']].map(([k,l])=>'<button data-ntf="'+k+'" class="'+(F===k?'on':'')+'">'+l+(cnt(k)?'<i>'+cnt(k)+'</i>':'')+'</button>').join('')+'</div>';
   const banner='<button class="nt-banner" onclick="openUpdates()"><span class="nt-bn-k">UPDATE</span><b>アップデートのお知らせ</b><small>'+UPD.date+' ・ 新機能をチェック</small><em>›</em></button>';
-  let grp='',body='';L.forEach(n=>{const g=dk(n.created_at);if(g!==grp){grp=g;body+='<div class="nt-day">'+g+'</div>'}const go=ntDest(n);body+=row(n).replace(/^<div class="nt/,'<div data-nt="'+n.id+'"'+(go?' data-ntgo="1"':'')+' class="nt')});
+  const groups=new Map();
+  for(const n of L){
+    const key=ntSeries(n)||n;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(n);
+  }
+  const card=n=>{const go=ntDest(n);return row(n).replace(/^<div class="nt/,'<div data-nt="'+n.id+'"'+(go?' data-ntgo="1"':'')+' class="nt')};
+  let grp='',body='';
+  for(const [key,list] of groups){
+    const [latest,...older]=list,g=dk(latest.created_at);
+    if(g!==grp){grp=g;body+='<div class="nt-day">'+g+'</div>'}
+    body+=card(latest);
+    if(!older.length)continue;
+    body+='<details class="nt-stack"><summary><span class="nt-more">'+key+'の過去分を見る（'+older.length+'件）</span><span class="nt-less">'+key+'を閉じる</span></summary>';
+    let day=g;
+    for(const n of older){
+      const d=dk(n.created_at);
+      if(d!==day){day=d;body+='<div class="nt-day">'+d+'</div>'}
+      body+=card(n);
+    }
+    body+='</details>';
+  }
   b.innerHTML=banner+tabs+'<div class="stg">'+(body||'<div class="empty"><b>このカテゴリのお知らせはありません</b></div>')+'</div>';
-  b.querySelectorAll('[data-ntf]').forEach(x=>x.onclick=()=>{window.NTF=x.dataset.ntf;hap(5);openNotifs()});
+  b.querySelectorAll('[data-ntf]').forEach(x=>x.onclick=()=>{hap(5);openNotifs(x.dataset.ntf)});
   b.querySelectorAll('[data-join]').forEach(x=>x.onclick=()=>{const n=NT.find(y=>String(y.id)===x.dataset.join);closeSheet();joinInvite(n&&n.payload)});
   b.querySelectorAll('[data-see]').forEach(x=>x.onclick=()=>openProfile(x.dataset.see));
   b.querySelectorAll('[data-meets]').forEach(x=>x.onclick=()=>openMeets());
