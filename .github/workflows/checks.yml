@@ -1,0 +1,43 @@
+name: 公開前の検査
+
+on:
+  pull_request:
+    paths: ["site/**", "lp/**", "checks/**", ".github/workflows/**"]
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        required: true
+    outputs:
+      commit:
+        value: ${{ jobs.verify.outputs.commit }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    steps:
+      # PR はマージ予定の版。公開ジョブの順番待ち中に main が進んだら、最新を検査する。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: source
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: ファイル・バージョン・回帰テスト
+        env:
+          RELEASE_SCOPE: ${{ inputs.scope || 'all' }}
+        run: |
+          if [[ "$RELEASE_SCOPE" == lp ]]; then
+            node --test checks/release.test.mjs
+          else
+            node --test checks/*.test.mjs
+          fi
