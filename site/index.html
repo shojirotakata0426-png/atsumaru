@@ -3081,12 +3081,45 @@ let AC=null;function blip(f=660,d=.08,v=.05,type='sine'){if(!settings.sound)retu
 const sfx={tap:()=>{blip(720,.06);if(window.hap)hap(6)},open:()=>{blip(520,.12,.04);setTimeout(()=>blip(780,.14,.04),70)},msg:()=>blip(980,.07,.03,'triangle'),win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.18,.05),i*90))};
 
 /* ================= 3D ================= */
+// Only the race link can use the 2D sky. Login, warp and race access still run as usual.
+const turfLanding=(()=>{
+ const q=new URLSearchParams(location.search);
+ return q.get('keiba')==='1'&&!['bvs','asobi','es','room','dq','quiz','inv','earlyEarth'].some(k=>q.has(k))
+  ?q.get('stable')==='1'?'stable':'watch':null;
+})();
+function turfSky(canvas){
+ const g=canvas.getContext('2d');
+ if(!g)return null;
+ const heading=document.querySelector('#warpDock .wd-meta b');
+ if(heading)heading.textContent='ビジネスの星・競馬';
+ let density=1;
+ function setSize(w,h){
+  canvas.width=Math.ceil(w*density);canvas.height=Math.ceil(h*density);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  g.setTransform(density,0,0,density,0,0);
+  const x=w/2,y=h*.38,r=Math.min(w,h)*.21;
+  const sky=g.createRadialGradient(x,y,0,x,y,Math.hypot(w,h)*.7);
+  sky.addColorStop(0,'#28656b');sky.addColorStop(.34,'#122b42');sky.addColorStop(1,'#080a1c');
+  g.fillStyle=sky;g.fillRect(0,0,w,h);
+  for(let i=1;i<260;i++){
+   g.fillStyle='rgba(229,246,255,'+(.18+i%7*.1)+')';
+   g.beginPath();g.arc(w*((i*.618034)%1),h*((i*i*.17321)%1),i%13 ? .6 : 1.2,0,Math.PI*2);g.fill();
+  }
+  const orb=g.createRadialGradient(x-r*.42,y-r*.45,r*.05,x,y,r);
+  orb.addColorStop(0,'#ebcf93');orb.addColorStop(.28,'#4ba692');orb.addColorStop(.74,'#1b534f');orb.addColorStop(.97,'#0c2833');orb.addColorStop(1,'#77c0b7');
+  g.fillStyle=orb;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+  g.strokeStyle='#fbdf97';g.lineWidth=2;g.beginPath();g.ellipse(x,y,1.45*r,.27*r,-.32,-.38,Math.PI+.37);g.stroke();
+ }
+ return {domElement:canvas,setSize,setPixelRatio(d){density=Math.min(d,1.5)},getPixelRatio(){return density},
+  render(scene,camera){scene.updateMatrixWorld();camera.updateMatrixWorld()},clearDepth(){}};
+}
 const renderer=(()=>{
   const canvas=$('bg');
   try{return new THREE.WebGLRenderer({canvas,antialias:true})}
   catch(first){
     try{return new THREE.WebGLRenderer({canvas,antialias:false})}
     catch(error){
+      if(turfLanding){const sky=turfSky(canvas);if(sky)return sky}
       const splash=$('splash');
       splash.style.cssText='display:block;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#20304b,transparent 65%),#0b101c';
       splash.innerHTML=`<div style="min-height:100%;display:grid;place-items:center;padding:48px 22px 88px">
@@ -6407,10 +6440,12 @@ function stackInvite(q){
 function stackWarpLabel(text){
   const el=$('galBack');el.querySelector('.wd-lbl').textContent=text;el.setAttribute('aria-label',text)
 }
-if(stackInvite(new URLSearchParams(location.search)))stackWarpLabel('ツミアゲ！へワープ');
+if(turfLanding)stackWarpLabel(turfLanding==='stable'?'マイ厩舎へワープ':'競馬場へワープ');
+else if(stackInvite(new URLSearchParams(location.search)))stackWarpLabel('ツミアゲ！へワープ');
 function afterArrive(){const q=new URLSearchParams(location.search);
   if(q.get('keiba')==='1'&&!['bvs','asobi','es','room','dq','quiz','inv'].some(k=>q.has(k))){
     const u=new URL(location.href);u.searchParams.delete('keiba');u.searchParams.delete('stable');history.replaceState(history.state,'',u);
+    stackWarpLabel('スライドしてワープ');
     BZ.hrArrival=true;BZ.openStable=q.get('stable')==='1';setTimeout(()=>{if(view==='system'&&me)goBiz();else BZ.hrArrival=false},450);return
   }
   if(stackInvite(q)){
