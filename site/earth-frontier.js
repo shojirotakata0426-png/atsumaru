@@ -212,8 +212,8 @@ export function createFrontier(ctx){
     el.innerHTML=choices.map(w=>{
       const own=w.wid===wid(),user=isPlayerWorld(w.wid),home=!user&&EA.worlds.has&&w.wid===EA.worlds.me;
       const blocked=!own&&!user&&!home&&(EA.worlds.has||!w.open);
-      const status=own?'選択中':!blocked&&(home||w.has)?'帰還':blocked?(w.open?'切替不可':'受付終了'):w.joined?'参加済み':'参加';
-      return '<button class="ax-choice'+(own?' is-on':'')+'" data-w="'+w.wid+'" '+(blocked?'disabled':'')+'><span>'+worldKey(w.wid)+'</span><div><b>'+esc(w.name)+'</b><small>'+(w.mine?'作成者 ・ ':'')+w.nations+'か国 ・ '+new Date(w.opened).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+' 開設</small></div><em>'+status+'</em></button>'
+      const status=own?'選択中':!blocked&&(home||w.has)?'帰還':blocked?(w.open?'国をリセットしてから移動してね':'受付終了'):w.joined?'参加済み':'参加';
+      return '<button class="ax-choice'+(own?' is-on':'')+'" data-w="'+w.wid+'" '+(blocked?'disabled':'')+'><span>'+worldKey(w.wid)+'</span><div><b>'+esc(w.name)+'</b><small>'+(w.mine?'作成者 ・ ':'')+w.nations+'か国 ・ '+new Date(w.opened).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+' 開設</small>'+(blocked&&w.open?'<em style="display:block;white-space:normal;margin-top:4px">'+status+'</em></div>':'</div><em>'+status+'</em>')+'</button>'
     }).join('')||'<p class="ax-note">'+(filter?'一致する世界がありません':'まだ世界がありません。最初の世界を作ってみよう。')+'</p>';
     el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>pick(Number(b.dataset.w)));
    }
