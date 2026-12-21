@@ -1,10 +1,15 @@
 /* 週末の首脳会議。代表国・開会日時・得票はすべてサーバーの値を使う。 */
 export function createSummit(ctx){
-  const {EA,$,ico,esc,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openWorld,wName,navOn}=ctx;
+  const {EA,$,ico,esc,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openWorld,openLand,openArmy,wName,navOn}=ctx;
   const agenda={
     build:['都市建設','各地の施設を整える'],
     trade:['国際交易','市場で資源を融通し合う'],
     train:['共同訓練','各国で部隊を育てる']
+  };
+  const followUp={
+    build:['施設を見る',()=>openLand('build')],
+    trade:['市場を見る',()=>openLand('mkt')],
+    train:['部隊の生産を見る',()=>openArmy('make')]
   };
   const day=new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',timeZone:'Asia/Tokyo'});
   const clock=new Intl.DateTimeFormat('ja-JP',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Tokyo'});
@@ -15,7 +20,7 @@ export function createSummit(ctx){
   const allowed=d=>d.open&&d.mine;
   const refresh='<svg aria-hidden="true" class="ea-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 10A8 8 0 1 0 19 16M20 4v6h-6"/></svg>';
   let current=null;
-  const active=s=>current===s&&EA.on&&EA.panelKey==='summit'&&wid()===s.w;
+  const active=s=>current===s&&EA.on&&EA.panelKey==='summit'&&wid()===s.w&&alive()&&s.root===$('g7Wrap');
   function reset(){
     current?.off?.();
     current=null;
@@ -32,19 +37,25 @@ export function createSummit(ctx){
       '<button id="g7Update" aria-label="会議を更新">'+refresh+'</button><button data-x aria-label="閉じる">'+ico('x')+'</button></div>'+
       '<div id="g7Nav" class="ax-switch"></div><div id="g7Warn" role="status"></div>'+
       '<div id="g7Body"><div class="ax-note">会場を確認しています…</div></div></section>',true);
-    $('g7Back').onclick=()=>{H(5);typeof back==='function'?back():openWorld('news')};
+    s.root=$('g7Wrap');
+    $('g7Back').onclick=()=>{H(5);s.off?.();typeof back==='function'?back():openWorld('news')};
     $('g7Update').onclick=()=>query(s);
     $('g7Wrap').onclick=async e=>{
       const b=e.target.closest('button');
       if(!b||b.disabled||!active(s))return;
-      const {page,choice,report}=b.dataset;
+      const {page,choice,report,goal}=b.dataset;
+      if(goal&&Object.hasOwn(followUp,goal)&&s.d?.previous?.winners?.includes(goal)){
+        H(5);reset();return followUp[goal][1]();
+      }
       if(page&&page!==s.page&&s.d){
         H(5);s.page=page;s.next=Math.min(s.next,Date.now()+3000);
         paint(s,true);return;
       }
-      if(choice&&!s.writing&&allowed(s.d)&&!s.d.vote){
+      if(choice&&!s.writing&&!s.confirming&&allowed(s.d)&&!s.d.vote){
         const round=s.d.round;
-        if(!await confirmEa('「'+agenda[choice][0]+'」に投票','自国の1票を使います。投票後の変更はできません。','投票する'))return;
+        s.confirming=true;
+        try{if(!await confirmEa('「'+agenda[choice][0]+'」に投票','自国の1票を使います。投票後の変更はできません。','投票する'))return}
+        finally{s.confirming=false}
         if(active(s)&&round===s.d.round&&s.page==='vote'&&allowed(s.d)&&!s.d.vote)query(s,'vote',choice);
       }
       if(report&&!s.writing&&s.page==='chat'&&allowed(s.d)){
@@ -77,16 +88,19 @@ export function createSummit(ctx){
   function history(d){
     const p=d.previous;
     if(!p)return '<p>前回の決議はありません。</p>';
-    const names=p.winners.map(k=>agenda[k][0]);
+    const keys=p.winners.filter(k=>Object.hasOwn(agenda,k));
+    const names=keys.map(k=>agenda[k][0]);
     return '<section class="g7Previous"><span>'+(d.demo?'CPUの投票例':stamp(p.start)+' 開催')+' ・ 前回の決議</span><b>'+
       (names.length?names.join('・'):'投票なし')+'</b><small>'+
-      Object.keys(agenda).map(k=>agenda[k][0]+' '+Number(p.votes[k])+'票').join('　')+'</small></section>';
+      Object.keys(agenda).map(k=>agenda[k][0]+' '+Number(p.votes[k]||0)+'票').join('　')+'</small></section>'+
+      keys.map(k=>'<button type="button" class="ax-button" data-goal="'+k+'">'+
+        ico(k==='build'?'gov':k==='trade'?'shop':'camp',17)+followUp[k][0]+'</button>').join('');
   }
   function vote(d){
     const can=allowed(d)&&!d.vote;
     const count=total(d);
     const votes=Object.entries(agenda).map(([key,[name,desc]])=>{
-      const n=Number(d.votes[key]),mine=d.vote===key;
+      const n=Number(d.votes[key]||0),mine=d.vote===key;
       return '<button class="g7Choice'+(mine?' picked':'')+'" '+(can?'data-choice="'+key+'"':'disabled')+'>'+
           '<i class="g7Thumb '+key+'" aria-hidden="true"></i><span><b>'+name+'</b>'+(mine?'<em>'+ico('check',13)+'自国</em>':'')+
           '<small>'+desc+'</small><progress max="'+(count||1)+'" value="'+n+'" aria-label="'+name+'の得票"></progress></span>'+
@@ -105,7 +119,7 @@ export function createSummit(ctx){
       '<ol class="g7Seats">'+d.members.map(m=>'<li'+(m.mine?' class="picked"':'')+'><i>'+Number(m.rank)+'</i>'+
         '<span><b>'+esc(m.nation)+'</b>'+(m.mine?'<em>自国</em>':'')+'<small>総合戦力 '+Number(m.power).toLocaleString('ja-JP')+'</small></span>'+
         (d.open?m.voted?'<em>'+ico('check',14)+'投票済み</em>':'<small>未投票</small>':'')+'</li>').join('')+'</ol>'+
-        schedule(d)+history(d);
+        (!d.members.length?'<p>現在、代表候補はありません。</p>':'')+schedule(d)+history(d);
   }
   function chat(d){
     if(!allowed(d))return hero(d)+'<div class="ax-note">'+ico('lock',18)+' '+
@@ -128,7 +142,7 @@ export function createSummit(ctx){
       (m.reported?'disabled aria-label="通報済み"':'aria-label="'+esc(m.nation)+'の発言を通報" title="発言を通報"')+'>'+
       ico(m.reported?'check':'flag',15)+'</button>';
     log.innerHTML=s.d.messages.map(m=>'<div class="g7Line'+(m.mine?' mine':'')+'" data-mid="'+esc(m.id)+'"><small><span>'+
-      esc(m.nation)+' ・ '+(s.d.demo?'':stamp(m.at)+' ')+stamp(m.at,true)+'</span>'+flag(m)+'</small><div>'+esc(m.text)+'</div></div>').join('')||
+      esc(m.nation)+' ・ '+(s.d.demo?'':stamp(m.at)+' ')+stamp(m.at,true)+'</span>'+flag(m)+'</small><div style="overflow-wrap:anywhere">'+esc(m.text)+'</div></div>').join('')||
       '<div class="ax-note">まだ発言はありません。どの目標に協力したい？</div>';
     if(follow||newPost)jump.hidden=follow;
     if(follow)log.scrollTop=log.scrollHeight;
@@ -211,7 +225,7 @@ export function createSummit(ctx){
     if(s.nav!==links){nav.innerHTML=links;s.nav=links}
     if(!change&&inChat&&$('g7Log')){
       const added=last(d)!==last(prev);
-      if(added||action==='say'||action==='report')messages(s,action==='say',added);
+      if(added||action==='say'||action==='report'||JSON.stringify(d.messages)!==JSON.stringify(prev.messages))messages(s,action==='say',added);
       return;
     }
     if(!change&&prev&&JSON.stringify([d.members,d.votes,d.vote,d.previous])===JSON.stringify([prev.members,prev.votes,prev.vote,prev.previous]))return;
@@ -271,7 +285,7 @@ export function createSummit(ctx){
     const s=current;if(!s)return;
     if(!active(s)){reset();return}
     if(s.readyAt&&s.page==='chat'&&!document.hidden)sendState(s);
-    if(!s.busy&&Date.now()>=s.next&&!document.hidden&&!$('eaModal').classList.contains('on'))query(s);
+    if(!s.busy&&Date.now()>=s.next&&!document.hidden&&!$('eaUI')?.inert&&!$('eaModal').classList.contains('on'))query(s);
   }
   return {open,reset,tick};
 }

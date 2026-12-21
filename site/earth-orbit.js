@@ -107,7 +107,7 @@ export function createOrbit(ctx){
    s.root.oninput=e=>{
      if(!active(s)||e.target.id!=='obSlider'||s.doing)return;
      const k=goods[s.load],b=target(s,s.dest);
-     if(!b||!capOf(s))return;
+     if(!b||!capOf(s)||!$('obQty')||!$('obShipText'))return;
      s.sliding=true;
      s.amount=Math.min(capOf(s),Math.max(1,Math.round(Number(e.target.value))));
      $('obQty').textContent=String(s.amount);
@@ -236,7 +236,11 @@ export function createOrbit(ctx){
        '<select aria-label="出発する州" id="obFrom">'+list.map(a=>'<option value="'+a.id+'"'+(a===from?' selected':'')+'>'+name(a)+'　'+a.troops+'兵</option>').join('')+'</select>')+'</div>';
      if(from.id!==-1)h+='<div class="ob-quantity">'+btn('less','−','',units<=1,'兵を減らす')+btn('half','半分')+'<strong>'+units+' 兵</strong>'+btn('all','全軍')+btn('plus','＋','',units>=cap,'兵を増やす')+'</div>';
      if(march)h+=big('march','この州に移動する');
-     else h+=note('予想ダメージ '+hit+'　'+(hit>=c.hp?'今の防衛力なら占領できます。':'残り耐久は '+(c.hp-hit)+'。'))+big('attack',units+'兵で出撃　'+duration('attack'),4,off);
+     else{
+       const rest=from.id===-1?'':'出撃後の守備は '+(from.troops-units)+'兵。';
+       const status=transit(s)?'ほかの作戦を実行中':s.d.stock<4?'物資があと '+(4-s.d.stock)+' 必要':units+'兵で出撃　'+duration('attack');
+       h+=note('予想ダメージ '+hit+'　'+(hit>=c.hp?'今の防衛力なら占領できます。':'残り耐久は '+(c.hp-hit)+'。')+rest)+big('attack',status,4,off);
+     }
    }else h+=note(march&&c.troops===99?'この州の駐留は上限の99兵です。':'隣接する自国の州に兵が必要です。兵舎で訓練してから出撃しましょう。');
    if(!march&&c.nation)h+=btn('missile','弾道ミサイル'+cost(6),'ob-sub',!!transit(s)||s.d.stock<6);
    return h;
@@ -330,7 +334,18 @@ export function createOrbit(ctx){
      '<strong>'+(usingStore?'資源倉庫':'地球から輸送')+'</strong><span class="ob-amount">'+svg('stock',15)+'共通物資 '+s.d.stock+'</span>'+
      btn('returnmap',svg('close',20),'ob-solo',false,'閉じる')+'</div>';
    const el=$('obLedger');
-   if(!s.sliding)setHTML(el,nav+'<div class="ob-ledger-body">'+(s.warning?note(esc(s.warning)):'')+(usingStore?store(s,b):freight(s,b))+'</div>');
+   if(!s.sliding){
+     const top=el.scrollTop,left=el.querySelector('.ob-dest')?.scrollLeft||0;
+     const focused=el.contains(document.activeElement)?document.activeElement:null;
+     setHTML(el,nav+'<div class="ob-ledger-body">'+(s.warning?note(esc(s.warning)):'')+(usingStore?store(s,b):freight(s,b))+'</div>');
+     el.scrollTop=top;
+     const dest=el.querySelector('.ob-dest');
+     if(dest)dest.scrollLeft=left;
+     if(focused&&!focused.isConnected){
+       const next=focused.id==='obSlider'?$('obSlider'):Array.from(el.querySelectorAll('[data-ob]')).find(b=>b.dataset.ob===focused.dataset.ob);
+       next?.focus({preventScroll:true});
+     }
+   }
  }
  function facilities(s,b,c){
    const x=b.id===3;
@@ -352,15 +367,23 @@ export function createOrbit(ctx){
  function facilityDetail(s,b,c,k){
    const lv=c[levels[k]]||0,name=facName(b.id,k),mine=k==='quarry',max=lv>=3;
    const req=requirements(lv);
-   const shortage=Object.keys(req).find(g=>(b.res?.[g]||0)<req[g]);
+   const missing=Object.keys(req).filter(g=>(b.res?.[g]||0)<req[g]);
    const barracks=k==='barracks';
    const descr=barracks?'この州に駐留する兵士を訓練します。':(mine&&c.rich?'鉱脈で産出量2倍。':'')+'建設後は'+unitTime+'ごとに自動で'+(mine?'採掘':'生産')+'します。';
    let h='<div class="ob-building">'+art(k)+'<div><b>'+name+' <em>'+(lv?'Lv.'+lv:'未建設')+'</em></b><p>'+descr+'</p></div></div>';
    if(lv)h+=line('現在',effect(b,c,k,lv));
    if(!max){
      h+=line('Lv.'+(lv+1),effect(b,c,k,lv+1))+'<div class="ob-spend">必要量　<small>'+svg('stock',15)+'物資5</small>'+Object.entries(req).map(([g,n])=>'<span class="'+((b.res?.[g]||0)<n?'ob-short':'')+'">'+goodsIcon(g,15)+goodsName[g]+n+'</span>').join('')+'</div>';
-     if(shortage)h+=arrow('import-'+shortage,'地球から'+goodsName[shortage]+'を補給',design('send'));
-     h+=btn(k,(lv?name+'を強化':name+'を建設する'),barracks&&lv?'ob-secondary':'ob-main',!!shortage||s.d.stock<5);
+     if(missing.length){
+       const f=transit(s);
+       h+=missing.map(g=>{
+         const short=Math.ceil(req[g]-(b.res?.[g]||0)),can=earthUnits(s,g);
+         const arrived=f?.kind==='cargo'&&f.to===b.id&&f.resource===g;
+         const how=arrived?'輸送中　'+remain(f.arrival):!can?'地球に在庫なし':f?'輸送を準備':'地球から '+Math.min(short,can)+' 個送る';
+         return btn('import-'+g,goodsIcon(g)+'<span>'+goodsName[g]+'　あと '+short+'</span>'+how+svg('right',15),'ob-arrow',!can||arrived)
+       }).join('');
+     }
+     h+=btn(k,s.d.stock<5?'物資があと '+(5-s.d.stock)+' 必要':(lv?name+'を強化':name+'を建設する'),barracks&&lv?'ob-secondary':'ob-main',!!missing.length||s.d.stock<5);
    }else h+=note('この施設は最大レベルです。');
    if(mine&&lv&&ms(c.jamUntil)<=now()&&b.mineAt)h+=arrow('store','次の自動採掘まで '+remain(b.mineAt),svg('clock',16));
    if(barracks&&lv)h+=training(s,b,c)+arrow('tool-march','隣の州から兵を集める',design('inf'));
@@ -466,7 +489,9 @@ export function createOrbit(ctx){
    if(dead){
      h+=note((r.mine?'討伐に貢献し、異星技術を獲得しました。':'次は一緒に挑もう。')+(r.next?' 次の出現まで '+remain(r.next):''))+big('forge','兵器開発へ');
    }else{
-     h+=note('一撃 '+attack+' ダメージ ・ 討伐に参加した各国に異星技術を1つ支給。')+big('strike',f?.kind==='raid'?'艦隊が接近中':'討伐に出撃　'+duration('raid'),3,!!f||d.stock<3);
+     const hits=Math.ceil(r.hp/attack);
+     const status=f?f.kind==='raid'&&f.to===p?'艦隊が接近中':'ほかの作戦を実行中':d.stock<3?'物資があと '+(3-d.stock)+' 必要':'討伐に出撃　'+duration('raid');
+     h+=line('自国の一撃',attack+' ダメージ')+note('自国だけならあと '+hits+' 回。討伐に参加した各国に異星技術を1つ支給。')+big('strike',status,3,!!f||d.stock<3);
    }
    h+='<h3>各国の与ダメージ</h3>'+line('自国',r.mine||0)+r.leaders.slice(0,5).map((v,i)=>line((i+1)+'　'+esc(v.nation),v.damage)).join('');
    return h+'</div>';
@@ -488,7 +513,7 @@ export function createOrbit(ctx){
  function fleet(s){
    const d=s.d;
    let h='<div class="ob-fleet ob-soil"><h2>進行中の作戦 <small>'+d.flights.length+'</small></h2>';
-   h+=d.flights.slice().sort((a,b)=>Number(b.mine)-Number(a.mine)||ms(a.arrival)-ms(b.arrival)).map(f=>btn('track-'+d.flights.indexOf(f),
+   h+=d.flights.map((f,i)=>({f,i})).sort((a,b)=>Number(b.f.mine)-Number(a.f.mine)||ms(a.f.arrival)-ms(b.f.arrival)).map(({f,i})=>btn('track-'+i,
     '<span>'+svg(f.kind==='scan'?'scan':'fleet',23)+'</span><div><b>'+esc(f.nation)+' ・ '+esc(labels[f.kind]||'航行中')+'</b><small>'+path(s,f)+'</small></div>'+remain(f.arrival),'ob-flight'+(f.mine?' is-mine':''))).join('')||note('今は航行中の艦隊がありません。');
    if(d.lv>=6)h+=btn('war',svg('shield')+'航路戦と増援 '+svg('right',15),'ob-sub');
    h+='<h3>最近の出来事</h3>';
@@ -497,6 +522,7 @@ export function createOrbit(ctx){
  function choose(s,p,mode='map'){
    if(!active(s)||s.doing)return;
    if(locked[p]>s.d.lv){toast('文明 Lv.'+locked[p]+' で開放されます');return}
+   if(mode==='raid'&&s.d.lv<4){toast('共同レイドは文明 Lv.4 で開放されます');return}
    s.sheet='';s.direct=false;s.prevStore=null;s.sliding=false;s.picker=false;s.detail=false;s.fit=null;
    if(p!==s.planet){s.cell=-1;s.layer='normal'}
    clearOrder(s);
@@ -504,13 +530,13 @@ export function createOrbit(ctx){
    s.planet=p;
    if(mode==='surface'&&p===0)return leave(s,'earth');
    if(p===4&&!s.d.discovery&&mode==='surface')mode='map';
-   if(mode==='raid'&&s.d.lv<4){toast('共同レイドは文明 Lv.4 で開放されます');return}
    if(mode==='raid'&&(!p||p===3||!target(s,p)))s.planet=s.d.bodies.find(b=>b.raid&&b.settled)?.id||1;
    s.mode=mode;s.watch=null;
    paint(s,true);
  }
  function watchShip(s,f){
    if(!active(s)||s.doing||!f)return;
+   if(locked[f.to]>s.d.lv)return toast('文明 Lv.'+locked[f.to]+' で開放されます');
    if(f.kind==='attack'){
      choose(s,f.to,'surface');s.cell=f.cell;s.detail=true;paint(s,true);centerCell(s,s.cell);return
    }
@@ -549,7 +575,9 @@ export function createOrbit(ctx){
      }else s.surface.update(opts);
      setHTML($('obMapTools'),mapControls(s));
    }
-   const incoming=d.flights.find(v=>!v.mine&&['attack','missile'].includes(v.kind)&&target(s,v.to)?.cells.some(c=>c.id===v.cell&&c.mine));
+   // 緊急度が最も高い防衛要請を優先する。配列の並び順には依存しない。
+   const incoming=d.flights.reduce((first,v)=>!v.mine&&['attack','missile'].includes(v.kind)&&
+     (!first||ms(v.arrival)<ms(first.arrival))&&target(s,v.to)?.cells.some(c=>c.id===v.cell&&c.mine)?v:first,null);
    const transitBar=s.mode==='fleet'?'':incoming?btn('alert-'+incoming.to+'-'+incoming.cell,'<b>防衛要請</b><span>'+place(s,incoming.to)+' '+province(s,incoming.to,incoming.cell)+'</span>'+remain(incoming.arrival),'ob-travel ob-alert'):f?btn(f.kind==='attack'?'track-'+d.flights.indexOf(f):'map',stats(s,f),'ob-travel'):'';
    let h=({map:overview,surface:ground,raid,forge,fleet})[s.mode](s);
    setHTML(s.below,(s.warning?'<div role="status" class="ob-warn">'+esc(s.warning)+'</div>':'')+transitBar+h);
@@ -582,10 +610,11 @@ export function createOrbit(ctx){
    if(s.loading||!active(s))return;
    s.loading=true;
    const old=s.d;
-   const rpc=async(a,revision=old?.rev)=>{try{
-     const {data,error}=await sb.rpc('ax_orbit',{p_w:s.world,p_do:a,p_place:a==='read'?0:id,p_cell:a==='read'?-1:cell,p_rev:a==='read'?null:revision,...(order&&a===action?order:{})});
-     if(!error&&data)return data;
-   }catch(e){}
+   const rpc=async(a,revision=old?.rev)=>{let timeout;try{
+     const req=sb.rpc('ax_orbit',{p_w:s.world,p_do:a,p_place:a==='read'?0:id,p_cell:a==='read'?-1:cell,p_rev:a==='read'?null:revision,...(order&&a===action?order:{})});
+     const res=a==='read'?await Promise.race([req,new Promise(resolve=>{timeout=setTimeout(()=>resolve(null),10000)})]):await req;
+     if(res?.data&&!res.error)return res.data;
+   }catch(e){}finally{clearTimeout(timeout)}
    return {ok:false,msg:'接続できませんでした。しばらくしてから再度確認してください。'}};
    try{
      let d=await rpc(action);
@@ -631,6 +660,8 @@ export function createOrbit(ctx){
      }
      s.warning=problem||(action==='read'&&s.warnUntil>Date.now()?s.warning:'');s.offset=ms(d.now)-Date.now();
      if(d.lv<locked[s.planet])s.planet=d.lv>=4?1:3;
+     // 未発見の連合星は地図ではなく星図に戻し、探査への案内を表示する。
+     if(s.mode==='surface'&&s.planet===4&&!target(s))s.mode='map';
      if(s.mode==='surface'&&!old&&s.cell<0)s.cell=target(s)?.home??-1;
      if(problem)toast(String(problem));
      if(!problem&&action!=='read'){
@@ -641,7 +672,7 @@ export function createOrbit(ctx){
        if(['march','attack'].includes(action))clearOrder(s);
      }
      feedback(s,old,d);
-     const pending=transit(s),due=[...d.flights.filter(f=>f.mine).map(f=>ms(f.arrival)),
+     const pending=transit(s),due=[...d.flights.filter(f=>f.mine||['attack','missile'].includes(f.kind)&&target(s,f.to)?.cells.some(c=>c.id===f.cell&&c.mine)).map(f=>ms(f.arrival)),
        ...d.bodies.flatMap(b=>[ms(b.mineAt),ms(b.raid?.next),...b.cells.map(c=>ms(c.jamUntil))])].filter(t=>t>now());
      const interval=trial?(pending||s.mode==='raid'?1050:2700):s.mode==='raid'?6500:s.mode==='map'||s.mode==='fleet'?12000:15000;
      s.next=Date.now()+Math.max(350,Math.min(interval,...due.map(t=>t-now()+30)));
@@ -688,7 +719,7 @@ export function createOrbit(ctx){
      if(key==='import'){
        const c=owned(b).find(cell=>cell.id===s.cell);
        const required=requirements(c?.[levels[s.tool]]||0)[num]||1;
-       s.amount=Math.max(1,required-(b.res?.[num]||0))
+       s.amount=Math.max(1,Math.ceil(required-(b.res?.[num]||0)))
      }
      s.sliding=false;s.picker=false;return paint(s,true);
    }
@@ -712,7 +743,11 @@ export function createOrbit(ctx){
      const home=owned(b).find(v=>v.id===b.home)||owned(b)[0];
      pickCell(s,home?.id??-1);if(home)centerCell(s,home.id);return;
    }
-   if(key==='alert'){choose(s,+num,'surface');s.cell=Number(a.split('-')[2]);s.detail=true;paint(s,true);centerCell(s,s.cell);return}
+   if(key==='alert'){
+     const id=Number(a.split('-')[2]),planet=target(s,+num);
+     if(!planet?.cells.some(c=>c.id===id&&c.mine)||locked[+num]>d.lv)return;
+     choose(s,+num,'surface');s.cell=id;s.detail=true;s.tool='defense';paint(s,true);centerCell(s,id);return
+   }
    if(key==='pick')return choose(s,+num,s.mode==='surface'?'surface':s.mode==='raid'&&[1,2,4].includes(+num)&&target(s,+num)?'raid':'map');
    if(key==='view')return choose(s,+num,'surface');
    if(key==='track')return watchShip(s,d.flights[+num]);
@@ -723,7 +758,8 @@ export function createOrbit(ctx){
      s.layer=({normal:'army',army:'ore',ore:'normal'})[s.layer];return paint(s)
    }
    if(key==='startmine'){
-     const home=owned(b).find(c=>c.id===b.home)||owned(b)[0];
+     const mine=owned(b);
+     const home=mine.find(c=>c.rich)||mine.find(c=>c.id===b.home)||mine[0];
      if(!home)return;
      clearOrder(s);s.cell=home.id;s.detail=true;s.tool='quarry';s.fit=null;
      paint(s,true);return centerCell(s,home.id)
@@ -762,7 +798,7 @@ export function createOrbit(ctx){
    }
    const confirms={
      cargo:['資源輸送の確認',actionDetail,'出発する'],
-     settle:[title+(p===3?'に基地をつくる':'へ移住する'),(target(s,origins[p])?.name||'地球')+'から物資'+price[p]+'を使い、'+duration(op)+'で到着します。元の国と拠点はすべて残ります。'+(p===3?'':'Lv.6では他国に領土を奪われる場合があります。'),'出発する'],
+     settle:[title+(p===3?'に基地をつくる':'へ移住する'),'着陸地は'+(cell>=0?province(s,p,cell):'自動選択')+'。'+(target(s,origins[p])?.name||'地球')+'から物資'+price[p]+'を使い、'+duration(op)+'で到着します。元の国と拠点はすべて残ります。'+(p===3?'':'Lv.6では他国に領土を奪われる場合があります。'),'出発する'],
      missile:[s.names?.[cell]+'に弾道ミサイルを発射','物資6を使い、耐久を35減らします。最低1残り、採掘は'+(trial?'20秒':'1時間')+'停止します。','発射する',true],
      attack:[title+'で地上戦を開始',actionDetail,'出撃する',true],
      march:['駐留兵を移動',actionDetail,'移動する'],

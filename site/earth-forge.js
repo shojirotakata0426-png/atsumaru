@@ -40,7 +40,7 @@ const paintColors=['#f3e1bd','#ff6568','#70b5ff','#69f3c7','#c795ff','#a9b7c4'];
 export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,initKind}){
  const n=EA.me.n,w=EA.wid,uid=n.uid,founded=n.founded;
  let st=n.tech?._forge||empty(),money=+n.money,screen='new',overlay='',slot=0,pending=false,error='',done=0;
- const drafts={};let before=null;
+ const drafts={},undo={};let before=null,modalTrigger='';
  for(const k of Object.keys(kinds))drafts[k]=blank(k);
  let d=drafts[initKind||'arm'];
  panel('forge','<div id="fgRoot"></div>',true);
@@ -66,14 +66,22 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
   <span><b>${skills[x.c][x.m]}${active(x)?'<em>覚醒</em>':''}</b>
   <small>${zone[x.c]}で${effect(x.boost||skill(x))}</small>
   ${small?'':`<small>${active(x)?'覚醒条件を達成':req(x.m)+'で覚醒'}</small>`}</span>${small||detail?'':icon('next',16)}</div>`;
+ // 地形が違う能力を足し合わせない。通常時と試着した機体の発動地形での差を分ける。
+ function compare(x,withSkill=false){
+   const old=get(st.active[x.k]);
+   if(!old||old.id===x.id)return '';
+   const live=x.stats||stat(x),was=old.stats||stat(old);
+   const diff=live.map((v,i)=>v-was[i]+(withSkill?(x.boost||skill(x))[i]-(x.c===old.c?(old.boost||skill(old))[i]:0):0));
+   return '<div class="fg-compare"><b>'+(withSkill?'発動時の差':'配備中との差')+'</b>'+diff.map((n,i)=>'<span>'+labels[i]+'<b'+(n<0?' style="color:#ffaba4"':!n?' style="color:var(--dim)"':'')+'>'+(n>0?'＋':'')+n+'%</b></span>').join('')+'</div>';
+ }
  function tune(){
-  return `<div class="fg-tune"><div class="fg-line"><b>性能配分</b><span>残り <strong>${left()}</strong> / 12 pt</span>${btn('reset',icon('reset',14)+'リセット')+btn('auto','おまかせ')}</div>
+  return `<div class="fg-tune"><div class="fg-line"><b>性能配分</b><span>残り <strong>${left()}</strong> / 12 pt</span>${(undo[d.k]?btn('undo',icon('reset',14)+'元に戻す'):btn('reset',icon('reset',14)+'リセット'))+btn('auto','おまかせ')}</div>
   ${labels.map((label,i)=>`<div class="fg-stat" style="--tone:${['#ff9566','#78b9ff','#6ce5c6'][i]}">
   <b>${icon(['flame','shield','fast'][i],16)}${label}</b>
   ${btn('sub:'+i,icon('minus'),'fg-step',!d.p[i],label+'を減らす')}
   <div class="fg-bar">${Array.from({length:8},(_,j)=>`<i class="${j<d.p[i]?'filled':''}"></i>`).join('')}</div>
   <span>${d.p[i]}<small>pt</small></span>
-  ${btn('add:'+i,icon('plus'),'fg-step',!left()||d.p[i]===8,label+'を増やす')}<strong>+${stat(d)[i]}%</strong></div>`).join('')}</div>`;
+  ${btn('add:'+i,icon('plus'),'fg-step',!left()||d.p[i]===8,label+'を増やす')}<strong>+${stat(d)[i]}%</strong></div>`).join('')}${compare(d)}</div>`;
  }
  function design(){
   return `<div class="fg-tabs">${Object.keys(kinds).map(k=>btn('type:'+k,icon(k,21)+kinds[k][0],d.k===k?'chosen':'')).join('')}</div>
@@ -133,7 +141,8 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
        <div class="fg-combos">${list.map((x,i)=>btn((j?'m:':'c:')+i,image((j?'chip':'core')+i)+x,d[j?'m':'c']===i?'chosen':'')).join('')}</div>`).join('')}
      ${ability(d,false,true)}
      <div class="fg-compare"><b>発動時の合計</b>${labels.map((l,i)=>`<span>${l}<b>+${stat(d)[i]+skill(d)[i]}%</b></span>`).join('')}</div>
-     <p>${active(d)?'覚醒中。':req(d.m)+'で「'+effect(skillPower[1][d.m])+'」に強化。'}${d.k==='nav'?'艦隊の攻撃は海沿いのみ。':''} 機動は移動先の地形で判定します。</p>`+btn('apply','この組み合わせで設計','fg-go'));
+     ${compare(d,true)}
+     <p>${current()?'「'+esc(current().name)+'」も同じ地形で比較。':''}${active(d)?'覚醒中。':req(d.m)+'で「'+effect(skillPower[1][d.m])+'」に強化。'}${d.k==='nav'?'艦隊の攻撃は海沿いのみ。':''} 機動は移動先の地形で判定します。</p>`+btn('apply','この組み合わせで設計','fg-go'));
    if(overlay==='purchase'){
      const id=ids(d)[slot];
      return sheet('パーツの購入',`<div class="fg-summary">${image(id)}<span><small>${modes[slot]}</small><b>${names(d)[slot]}</b></span></div><p>購入後もほかの設計に使えます。兵器の製造費は別です。</p>`+btn('buy',cash(price(id))+'で購入する','fg-go',pending));
@@ -143,6 +152,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
     return sheet('製造内容を確認',`<div class="fg-summary">${vehicle(d)}<span><small>${kinds[d.k][0]} ・ ${paintNames[d.paint]}塗装</small><b>${esc(d.name)}</b></span></div>
      ${ids(d).map((id,i)=>`<div class="fg-cost">${names(d)[i]}<span>${st.owned.includes(id)?'購入済み':cash(price(id))}</span></div>`).join('')}
      <div class="fg-cost">製造費<span>${cash(kinds[d.k][3])}</span></div>
+     ${compare(d)}
      <div class="fg-cost fg-total">支払い後の国庫<span>${cash(money-total())}</span></div>
      <p>${old?'「'+esc(old.name)+'」を保管庫に戻し、':''}${kinds[d.k][1]}に配備します。${count?'現在の'+count+'部隊と新しい部隊が対象です。':'「軍事 → 生産」で対象部隊を作ると使えます。'}</p>`+
      btn('craft','確定する　'+cash(total()),'fg-go',pending||!!left()||money<total()));
@@ -153,7 +163,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
    }
    if(['equip','scrap','release'].includes(overlay)){
     const x=get(done),old=get(st.active[x.k]);
-    return sheet(({equip:'配備先を確認',release:'配備を解除',scrap:'兵器を廃棄'})[overlay],`<div class="fg-summary">${vehicle(x)}<span><small>${kinds[x.k][1]}</small><b>${esc(x.name)}</b></span></div><p>${overlay==='equip'?(old?'「'+esc(old.name)+'」を保管庫に戻し、':'')+'今いる部隊と今後生産する同じ兵種に配備します。':overlay==='release'?'性能が通常に戻ります。保管庫から再配備できます。':'この兵器は元に戻せません。購入したパーツは残り、費用は戻りません。'}</p>`+
+    return sheet(({equip:'配備先を確認',release:'配備を解除',scrap:'兵器を廃棄'})[overlay],`<div class="fg-summary">${vehicle(x)}<span><small>${kinds[x.k][1]}</small><b>${esc(x.name)}</b></span></div>${overlay==='equip'?compare(x)+ability(x,true):''}<p>${overlay==='equip'?(old?'「'+esc(old.name)+'」を保管庫に戻し、':'')+'今いる部隊と今後生産する同じ兵種に配備します。':overlay==='release'?'性能が通常に戻ります。保管庫から再配備できます。':'この兵器は元に戻せません。購入したパーツは残り、費用は戻りません。'}</p>`+
       btn('accept',({equip:'配備する',release:'解除する',scrap:'廃棄する'})[overlay],overlay==='scrap'?'fg-go danger':'fg-go',pending));
    }
    return '';
@@ -161,12 +171,23 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
  function draw(reset=false){
   if(!valid())return;
   const y=reset?0:r.querySelector('.fg-scroll')?.scrollTop||0;
-  const sy=r.querySelector('.fg-sheet')?.scrollTop||0;
+  const sy=overlay===r.dataset.fgSheet?r.querySelector('.fg-sheet')?.scrollTop||0:0;
+  const opened=overlay&&overlay!==r.dataset.fgSheet;
+  const closed=!overlay&&!!r.dataset.fgSheet;
+  const focused=document.activeElement?.dataset?.forge;
+  r.dataset.fgSheet=overlay;
   r.innerHTML=`<div class="fg-main" ${overlay?'inert':''}>${head()}<div class="fg-scroll">${screen==='new'?design():store()}</div>${screen==='new'?foot():''}</div>
    ${pop()}${pending?'<div class="fg-wait" role="status">保存中…</div>':''}
    ${error?btn('error',esc(error),'fg-error'):''}`;
   r.querySelector('.fg-scroll').scrollTop=y;
-  if(r.querySelector('.fg-sheet'))r.querySelector('.fg-sheet').scrollTop=sy;
+  const modal=r.querySelector('.fg-sheet');
+  if(modal)modal.scrollTop=sy;
+  const focusKey=closed?modalTrigger:focused;
+  if(opened&&overlay!=='rename')modal?.querySelector('button')?.focus({preventScroll:true});
+  else if(focusKey){
+    const target=Array.from((modal||r).querySelectorAll('[data-forge]')).find(el=>el.dataset.forge===focusKey);
+    target?.focus({preventScroll:true});
+  }
  }
  function notice(msg){
    error=msg;draw();setTimeout(()=>{if(valid()&&error===msg){error='';r.querySelector('.fg-error')?.remove()}},3800);
@@ -210,9 +231,10 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
  r.onclick=e=>{
    const b=e.target.closest('[data-forge]');if(!b||pending||!valid()||b.disabled)return;
    const [cmd,v]=b.dataset.forge.split(':'),i=Number(v);error='';H(5);
+   if(!overlay)modalTrigger=b.dataset.forge;
    if(cmd==='resume'){screen='new';return draw(true)}
    if(cmd==='back')return screen==='store'?(screen='new',draw(true)):back();
-   if(cmd==='new'||cmd==='store'){if(cmd==='new')d=drafts[d.k]=blank(d.k);screen=cmd;overlay='';return draw(true)}
+   if(cmd==='new'||cmd==='store'){if(cmd==='new'){delete undo[d.k];d=drafts[d.k]=blank(d.k)}screen=cmd;overlay='';return draw(true)}
    if(['slot','skills','paint'].includes(cmd))before=spec(d);
    if(cmd==='apply'){before=null;overlay=''}
    if(cmd==='dismiss'){
@@ -228,19 +250,23 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
    if(cmd==='try')d[slots[slot]]=i;
    if(cmd==='m'||cmd==='c')d[cmd]=i;
    if(cmd==='dye')d.paint=i;
+   if(cmd==='auto'||cmd==='reset')undo[d.k]=d.p.slice();
+   if(cmd==='undo'&&undo[d.k]){d.p=undo[d.k];delete undo[d.k]}
+   if(cmd==='add'||cmd==='sub')delete undo[d.k];
    if(cmd==='reset')d.p=[0,0,0];
    if(cmd==='auto')d.p=[[6,3,3],[3,6,3],[3,3,6],[4,4,4]][d.m];
    if(cmd==='add'&&d.p[i]<8&&left()>0)d.p[i]++;
    if(cmd==='sub'&&d.p[i]>0)d.p[i]--;
-   if(['reset','auto','sub','add'].includes(cmd)){
+   if(['reset','auto','undo','sub','add'].includes(cmd)){
      r.querySelector('.fg-tune').outerHTML=tune();
      r.querySelector('.fg-skillbtn').innerHTML=ability(d);
      r.querySelector('.fg-foot').outerHTML=foot();
-     r.querySelector('[data-forge="'+b.dataset.forge+'"]')?.focus({preventScroll:true});
+     const follow=cmd==='reset'?'undo':cmd==='undo'?'reset':b.dataset.forge;
+     r.querySelector('[data-forge="'+follow+'"]')?.focus({preventScroll:true});
      return;
    }
    if(cmd==='copy'){
-     const x=get(i);d=drafts[x.k]=spec(x);d.name=Array.from(x.name).slice(0,9).join('')+'改';screen='new';return draw(true);
+     const x=get(i);delete undo[x.k];d=drafts[x.k]=spec(x);d.name=Array.from(x.name).slice(0,9).join('')+'改';screen='new';return draw(true);
    }
    if(cmd==='saveName'){
      const name=$('fgName').value.trim();
@@ -260,6 +286,13 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
  };
  r.onkeydown=e=>{
    if(e.isComposing||pending||!valid())return;
+   if(e.key==='Tab'&&overlay){
+     const focusables=r.querySelectorAll('.fg-sheet button:enabled,.fg-sheet input');
+     const first=focusables[0],last=focusables[focusables.length-1];
+     if(e.shiftKey&&e.target===first||!e.shiftKey&&e.target===last){
+       e.preventDefault();(e.shiftKey?last:first)?.focus();
+     }
+   }
    if(e.key==='Enter'&&e.target.id==='fgName'){e.preventDefault();r.querySelector('[data-forge="saveName"]').click()}
    if(e.key==='Escape'&&overlay){e.preventDefault();r.querySelector('.fg-sheethead button')?.click()}
  };
