@@ -1,7 +1,7 @@
-import {createBranches} from './earth-branches.js?v=6';
-import {createSiege} from './earth-siege.js?v=5';
-import {createOrbit} from './earth-orbit.js?v=7';
-import {createSummit} from './earth-summit.js?v=2';
+import {createBranches} from './earth-branches.js?v=7';
+import {createSiege} from './earth-siege.js?v=6';
+import {createOrbit} from './earth-orbit.js?v=8';
+import {createSummit} from './earth-summit.js?v=3';
 /* 地球戦争 | 世界の選択、各世界の文明と惑星開拓。地球戦争を開いたときだけ読み込む。 */
 const eras=['地上開発','国際協力','軌道開発','火星移住','恒星間航行','星間戦争'];
 const icons=['gov','globe','orbit','lander','planet','fleet'];
@@ -58,11 +58,16 @@ export function createFrontier(ctx){
    const chip=$('axBadge');if(chip)chip.hidden=true;mapEntry(null);simulation=null;
  }
  async function call(fn,args={}){
+   // 読み取りのタイムアウトだけを扱い、作成や送信を自動で再実行しない。
+   const readOnly=fn==='geo_worlds_info'||fn==='ax_worlds'||fn==='ax_civ'&&['read','badge'].includes(args.p_do);
+   let timeout;
    try{
-    const r=await sb.rpc(fn,args);
+    const req=sb.rpc(fn,args);
+    const r=readOnly?await Promise.race([req,new Promise(resolve=>{timeout=setTimeout(()=>resolve(null),10000)})]):await req;
+    if(!r)return {ok:false,msg:'読み込みに時間がかかっています。もう一度確認してください。'};
     if(!r.error&&r.data)return r.data;
     if(r.error?.code==='PGRST202')return {ok:false,msg:'この世界ではまだ利用できません'};
-   }catch(e){}
+   }catch(e){}finally{clearTimeout(timeout)}
    return {ok:false,msg:'通信できませんでした。再度開いて最新の状態を確認してください'};
  }
  function mapEntry(lv){
@@ -93,9 +98,12 @@ export function createFrontier(ctx){
    {title:'公式 2',goal:[4,5,6,8,10],jobs:'建訓建交訓'},
    {title:'公式 3',goal:[18,22,26,30,36],jobs:'訓交建訓交'}
  ];
+ // 特別任務の表があるのは初期の3世界だけ。以降の公式・ユーザー世界は通常の目安を表示。
+ const planIndex=()=>!ctx.trial&&!isPlayerWorld()&&view?.legacy!==false&&plans[wid()]?wid():0;
  let simulation=null;
  function planPanel(){
-   const q=simulation,plan=plans[q.index],days=q.index?[2,2,2,3,4]:[3,4,5,4,5];
+   const q=simulation,plan=plans[q.index]||plans[0],days=q.index?[2,2,2,3,4]:[3,4,5,4,5];
+   const current=!ctx.trial&&view?.lv<6&&q.index===planIndex();
    const amount=q.effort*q.count,targets=['国際協力','月面開拓','火星移住','ネレイド','星間戦争'];
    let elapsed=0;
    const rows=plan.goal.map((total,i)=>{
@@ -104,8 +112,14 @@ export function createFrontier(ctx){
      return '<tr><td>Lv.'+(i+2)+'　'+targets[i]+'</td><td>'+({建:'建設',交:'交易',訓:'訓練'})[plan.jobs[i]]+'</td><td>'+total+'</td><td>'+days[i]+'日</td><td>'+elapsed+'日</td></tr>'
    }).join('');
    let h=header('本編の文明レベル','civ')+'<div class="ax-planner"><div class="ax-project-intro"><small>Lv.1 から最高レベルまでの目安</small><b>約 '+elapsed+' 日</b></div>';
-   h+='<p>世界の共同目標と最低日数の両方を達成すると、全員で次の時代へ進めます。</p>';
-   h+='<div class="ax-choice">'+plans.map((g,i)=>button('planworld-'+i,g.title,i===q.index?'ax-current':'')).join('')+'</div>';
+   if(current){
+     const left=Math.max(0,view.goal-view.total);
+     const preparation=Date.parse(view.ends)>Date.parse(view.now)?'準備完了 '+date(view.ends):'準備完了';
+     const progress=left?'あと '+left+' pt ・ 1日 '+amount+' pt なら約 '+Math.ceil(left/amount)+' 日分':'ポイント達成';
+     h+='<div class="ax-note" role="status"><b>'+esc(wName())+'　Lv.'+view.lv+' → '+(view.lv+1)+'</b><br>'+progress+'<br>'+preparation+(view.lv>=4&&!view.task?' ・ '+places[view.lv-3]+'の港 Lv.2 が必要':'')+'</div>';
+   }
+   h+='<p>みんなのポイントが目標に届き、準備期間が終わると、次の時代へ進めます。</p>';
+   h+='<div class="ax-choice">'+plans.map((g,i)=>button('planworld-'+i,i===0&&!ctx.trial&&!isPlayerWorld()&&wid()>3?'公式 '+wid()+'・通常':g.title,i===q.index?'ax-current':'')).join('')+'</div>';
    h+='<div class="ax-parties"><span>毎日参加する国</span>'+button('plandown','−','',q.count<=1)+'<b>'+q.count+' か国</b>'+button('planup','＋','',q.count>=50)+'</div>';
    h+='<div class="ax-choice ax-pair">'+button('planeffort-1','調査のみ 1pt',q.effort===1?'ax-current':'')+button('planeffort-4','成果込み 4pt',q.effort===4?'ax-current':'')+'</div>';
    h+='<table><thead><tr><th>次の時代</th><th>活動</th><th>目標pt</th><th>準備</th><th>累計</th></tr></thead><tbody>'+rows+'</tbody></table>';
@@ -133,7 +147,19 @@ export function createFrontier(ctx){
    const w=wid(),i=token;
    if(!alive()){chip(null);return}
    const r=await call('ax_civ',{p_w:w,p_do:'badge'});
-   if(EA.on&&w===wid()&&i===token)chip(r.ok?r.lv:null,r.incoming,r);
+   if(EA.on&&w===wid()&&i===token){
+     if(!r.ok&&alive()){
+       const el=$('axBadge');
+       if(el){
+         el.hidden=false;el.classList.remove('ax-danger');
+         el.innerHTML=icon('refresh',15)+'文明を再読込';
+         el.setAttribute('aria-label','文明レベルを読み直す');
+         el.onclick=()=>enter('civ');
+       }
+       notifyAt=Date.now()+20000;return;
+     }
+     chip(r.ok?r.lv:null,r.incoming,r);
+   }
  }
  function links(){
    return '<div class="ax-links">'+(alive()?button('civ',icon('orbit')+'文明'):'')+
@@ -253,7 +279,7 @@ export function createFrontier(ctx){
   let h=intro(l<=3?l+3:l-3,esc(wName())+'　/　世界共通','<span>Lv.'+l+'</span> '+eras[l-1],
     '<small>'+(l===6?'すべての時代を開放':'次は Lv.'+(l+1)+'　'+eras[l])+'</small>')+rail(d);
   if(l===6)return h+button('plan','本編の条件と所要日数を見る')+'<p>連合軍で新しい星を探せます。各星で領土を広げ、異星生物の討伐で技術を手に入れよう。</p>'+button('orbit',icon('orbit')+'星図を開く','ax-primary')+button('explore-4','連合軍で星を探す')+button('ports','港と移住者を管理')+councilLink(d)+scoreList(d.top,'credit','共同任務に貢献した国');
-  const title=projects[d.legacy?d.wid:0][l-1],done=d.total>=d.goal,ended=Date.parse(d.ends)<=Date.parse(d.now);
+  const title=(d.legacy&&projects[d.wid]||projects[0])[l-1],done=d.total>=d.goal,ended=Date.parse(d.ends)<=Date.parse(d.now);
   const own=d.stage_credit||0,participants=d.contributors??0,left=Math.max(0,d.goal-d.total);
   const step=done?'目標達成':'あと '+left+' pt';
   const credits=scoreList(d.stage_top||[],'credit','この時代の貢献 上位5か国');
@@ -263,7 +289,7 @@ export function createFrontier(ctx){
     (credits||'<p>最初の1か国になろう。</p>')+'</details>';
   h+='<section class="ax-project" aria-label="世界の共同任務"><div class="ax-caption">'+(d.legacy?'この世界の特別任務':'世界の共同任務')+'</div>'+
       '<div class="ax-title"><h4>'+title+'</h4><b>'+step+'</b></div>'+
-      '<div class="ax-meter" role="progressbar" aria-label="みんなの合計" aria-valuemin="0" aria-valuemax="'+d.goal+'" aria-valuenow="'+d.total+'"><i style="width:'+Math.min(100,d.total/d.goal*100)+'%"></i></div>'+
+      '<div class="ax-meter" role="progressbar" aria-label="みんなの合計" aria-valuemin="0" aria-valuemax="'+d.goal+'" aria-valuenow="'+Math.min(d.total,d.goal)+'"><i style="width:'+Math.min(100,d.total/d.goal*100)+'%"></i></div>'+
       '<div class="ax-delta"><span>みんなの合計</span><strong>'+d.total+' / '+d.goal+' pt</strong></div>'+allies+'</section>';
   if(!ctx.trial&&!ended)h+=tag(false,'準備完了まで '+until(d.ends,Date.parse(d.now))+'（'+date(d.ends)+'）');
   if(l>=4)h+=tag(d.task,d.task?places[l-3]+'の港がLv.2に到達':'どこか1か国が'+places[l-3]+'の港をLv.2にする');
@@ -274,7 +300,11 @@ export function createFrontier(ctx){
    if(ctx.trial)h+='<small class="ax-hint">短縮体験 ・ CPUが3ptを報告済み。あと1ptです。</small>';
    else h+='<div class="ax-daily"><small>調査は毎日1回で1pt。'+m[0]+'すると、1日最大3ptを追加できます。日本時間0時に更新。</small>'+button(m[2],m[1]+icon('arrow',14))+'</div>';
   }else if(ended&&d.task)h+='<p>全員で目標を達成しました。最新の状態を確認しよう。</p>';
-  if(l>=4&&!d.task&&d.ports[l-3])h+=button('ports',places[l-3]+'の港を拡張する',done?'ax-primary':'');
+  if(l>=4&&!d.task){
+   const dest=l===5&&d.ports[1]>=2?2:1;
+   if(d.ports[dest])h+=button('planet-'+dest,places[dest]+'の港を拡張する',done?'ax-primary':'');
+   else if(dest!==l-3)h+=button('explore-'+dest,'先に'+places[dest]+'へ移住する',done?'ax-primary':'');
+  }
   if(l>=3)h+=button('explore-'+(l===3?3:l===4?1:2),icon('orbit')+(l===3?'月を開拓する':l===4?'星図で火星を開く':'星図でネレイドを開く'));
   h+=button('plan','本編の条件と所要日数を見る '+icon('arrow',16),'ax-estimate');
   h+=councilLink(d);
@@ -283,6 +313,7 @@ export function createFrontier(ctx){
       '条件がそろえば、どの国でも次の時代へ進めます。</p>'+counted+'<p>Lv.4で火星、Lv.5で海洋惑星ネレイドに移住できます。各星の港をLv.2に拡張し、Lv.6からは2つの星を結ぶ航路を争います。</p></details>';
   return h;
  }
+ const upgradeCost=(d,p)=>6+6*d.ports[p]-(p===1&&d.residents?.[1]>=300?4:0);
  const stores=d=>'<div class="ax-stock">'+icon('iron',19)+'<b>物資 '+d.stock+' <small>/ 90</small></b><span>毎時 +'+d.rate+'</span><small>'+(d.stock===90?'満タン':'次は '+date(d.next).split(' ').pop())+'</small></div>';
  const locked=(d,lv,title,desc,img)=>intro(img,'LV.'+lv+'　 /　'+title,'未解放','<small>現在は文明 Lv.'+d.lv+'</small>')+rail(d)+'<p>'+desc+'</p>'+button('civ','共同任務へ','ax-primary');
  // 航路の線と印は状態から描く。星と現在地は画面サイズに関係なく押せる。
@@ -315,10 +346,11 @@ export function createFrontier(ctx){
    else{
     if(p)h+='<p>'+(p===1?'鉱山都市 ・ 物資の生産に強い。本拠地なら毎時 +2':'海上都市 ・ 航路の防衛に強い。本拠地なら毎時 +1')+'</p>';
     else h+='<p>移住しても、地球の領土や資産は残ります。</p>'+button('earth','地球の地図を開く');
-    const cost=p===1?12:24,up=6+6*lv-(p===1&&d.residents?.[1]>=300?4:0);
-    if(!lv)h+=button('explore-'+p,'星図で移住先を選ぶ','ax-primary');
+    const up=upgradeCost(d,p);
+    if(!lv&&p)h+=button('explore-'+p,'星図で移住先を選ぶ','ax-primary');
     else if(p||!cur)h+='<div class="ax-pair">'+(p?button('upgrade-'+p,lv>=5?'港は最大レベル':'港を拡張<span>物資 '+up+'</span>','',lv>=5||d.stock<up):'')+
       (cur?'':button('move-'+p,(p?'本拠地にする':'地球を本拠地に')+'<span>物資 3</span>','',d.stock<3))+'</div>';
+    if(p&&lv>0&&lv<5&&d.stock<up)h+='<small class="ax-hint">拡張まで物資があと '+(up-d.stock)+' 必要です。'+(d.rate>0?'今の補給なら '+Math.ceil((up-d.stock)/d.rate)+' 回分です。':'')+'</small>';
    }
    if(p&&lv&&d.residents){
      const pop=d.residents[p];
@@ -378,7 +410,15 @@ export function createFrontier(ctx){
       if(g.mine)h+=button('defend-'+g.id,g.reinforced?'増援済み':'増援を送る　物資 8','ax-primary',d.stock<8||g.reinforced);
     }else if(calm)h+='<small>休戦中 ・ あと'+until(g.lock,now)+'</small>';
     else if(g.friendly)h+='<small>同盟・不可侵・停戦中のため出撃できません</small>';
-    else if(!g.mine&&ready)h+=button('launch-'+g.id,busy?'ほかの航路へ出撃中':d.stock<chosen?'物資が足りません':attack<=g.defense?'攻撃力が足りません':'この航路へ出撃　物資 '+chosen,'',!!(busy||d.stock<chosen||attack<=g.defense));
+    else if(!g.mine&&ready){
+      const need=[8,14,20].find(n=>n+d.ports[d.base]>g.defense);
+      if(!busy&&need&&d.stock>=need&&(attack<=g.defense||d.stock<chosen)){
+        h+=button('size-'+need,'物資 '+need+' に変更　攻撃力 '+(need+d.ports[d.base]));
+      }else{
+        const why=busy?'ほかの航路へ出撃中':!need?g.defense>=25?'現在の防衛力では占領できません':'港を強化して攻撃力を上げよう':d.stock<need?'出撃まで物資あと '+(need-d.stock):'';
+        h+=button('launch-'+g.id,why||'この航路へ出撃　物資 '+chosen,'',!!why);
+      }
+    }
     h+='</section>';
   }
   return h+scoreList(d.board,'wins','航路戦の勝利数');
@@ -435,8 +475,8 @@ export function createFrontier(ctx){
    if(a==='earthmap'||a==='earthglobe'){closePanel();if(EA.mode!==a.slice(5))setMode(a.slice(5));return}
    if(a==='freight'&&EA.canFreight)return explore(3,'freight',EA.mode);
    if(a==='atlas')return n?explore(n,'surface',EA.mode==='globe'?'globe':'map'):explore(0,'map',EA.mode);
-   if(a.startsWith('plan')){
-     if(a==='plan'||!simulation)simulation={index:ctx.trial?0:(isPlayerWorld()?0:wid()),count:3,effort:4};
+   if(['plan','planworld','planeffort','planup','plandown'].includes(a)){
+     if(a==='plan'||!simulation)simulation={index:planIndex(),count:3,effort:4};
      if(a==='planworld')simulation.index=n;
      if(a==='planeffort')simulation.effort=n;
      if(a==='planup')simulation.count=Math.min(50,simulation.count+1);
@@ -459,13 +499,19 @@ export function createFrontier(ctx){
    if(['civ','ports','war','log'].includes(a)){if(a==='ports'&&current()!=='ports')selectedPort=view?.lv===5?2:null;return enter(a)}
    if(a==='army')return openArmy('make');
    if(a==='trade'||a==='build')return openLand(a==='trade'?'mkt':'build');
-   if(a==='size'){chosen=n;return show('war',view)}
+   if(a==='size'){
+     const expanded=$('eaPanel').querySelector('.ax-wrap details')?.open;
+     chosen=n;show('war',view);
+     const rules=$('eaPanel').querySelector('.ax-wrap details');if(rules)rules.open=!!expanded;
+     return;
+   }
    if(!view||!active())return;
    const d=view,page=current(),count=chosen;
    const asks={
      convoy:['移住船を送る','物資10で地球から'+places[n]+'へ100人を送ります。1時間で到着します。','出発する'],
      advance:['次の時代へ','この世界のみんなが文明Lv.'+(d.lv+1)+'「'+eras[d.lv]+'」へ進みます。','進む'],
      settle:[places[n]+'に移住','物資'+(n===1?12:24)+'を使って港をつくり、本拠地を移します。地球の国は残ります。','移住する'],
+     upgrade:['港を拡張する',places[n]+'の港をLv.'+(d.ports[n]+1)+'に拡張します。物資'+upgradeCost(d,n)+'を使います。','拡張する'],
      move:['本拠地を移動','物資3で本拠地を'+places[n]+'へ移します。ほかの港は残ります。','移動する'],
      launch:[gates[n-1]+'へ出撃','物資'+count+'を使い、攻撃力'+(count+d.ports[d.base])+'の艦隊を送ります。'+((count-2)/6*10)+'分後に決着します。取り消しはできません。','出撃する']
    }[a];
