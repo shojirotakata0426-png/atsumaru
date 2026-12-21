@@ -1,0 +1,130 @@
+/* Business Planet – match lobby */
+#bizUI .vs-hub{--vs-line:#354a61;--vs-focus:#62e5c3;--vs-inset:#16253a;--vs-text:#f6f5ec;color:var(--vs-text);font-variant-numeric:tabular-nums}
+#bizUI .vs-title{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px}
+#bizUI .vs-hub :is(h3,h4){margin:0;font-size:17px;letter-spacing:.025em}
+#bizUI .vs-hub h3{font-size:21px}
+#bizUI .vs-title button,#bizUI .vs-hub .vs-prac{border:1px solid var(--vs-line);background:#15253a;color:var(--vs-focus);font-size:13px;font-weight:700;min-height:42px;border-radius:10px;padding:7px 12px}
+#bizUI .vs-hub .vs-prac{margin:0;padding:8px 4px;font-size:clamp(12px,3.5vw,14px)}
+#bizUI .vs-pracs{margin-bottom:20px;gap:8px}
+#bizUI .vs-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bizUI .vs-card2{flex-direction:row;justify-content:flex-start;gap:9px;border:1px solid var(--vs-line);border-radius:13px;color:var(--vs-text);background:var(--vs-inset);padding:11px 9px;text-align:left;box-shadow:none}
+#bizUI .vs-card2>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#bizUI .vs-card2 b{font-size:clamp(12px,3.45vw,15px);line-height:1.24}
+#bizUI .vs-card2 small{font-size:12px;color:#bacee3;opacity:1}
+#bizUI .vs-hub .vs-gi{flex:none;filter:none;width:clamp(30px,9vw,42px);height:clamp(30px,9vw,42px)}
+#bizUI .vs-card2.on,#bizUI .vs-chip.on{background:#123c3f;border-color:var(--vs-focus);color:#b9ffeb;box-shadow:inset 0 0 0 1px var(--vs-focus)}
+#bizUI .vs-card2.on:after,#bizUI .vs-chip:before{display:none}
+#bizUI .vs-desc,#bizUI .vs-count,#bizUI .vs-builder p{font-size:13px;opacity:1;color:#c2d5e5;margin:10px 2px;line-height:1.6}
+#bizUI .vs-room{background:var(--vs-inset);border:1px solid var(--vs-line);border-radius:12px;padding:10px}
+#bizUI .vs-room-m{display:grid;gap:2px;grid-template-columns:1fr auto;align-items:center}
+#bizUI .vs-room-m b{font-size:14px}
+#bizUI .vs-room-m small{font-weight:700;color:#f2cc86;grid-row:2;font-size:12px}
+#bizUI .vs-room .vs-avs{grid-row:1/3;grid-column:2;max-width:60px;flex-wrap:wrap;gap:1px}
+#bizUI .vs-room button{margin-left:6px;background:#224147;border:1px solid #447078;color:#c7ffee;min-height:44px;min-width:58px;border-radius:10px}
+#bizUI .vs-builder{margin-top:18px;padding:14px;border:1px solid var(--vs-line);border-radius:16px;background:var(--vs-inset)}
+#bizUI .vs-chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#bizUI .vs-chip{aspect-ratio:auto;min-height:46px;padding:3px 0;border-radius:9px;background:#0e1a2b;color:var(--vs-text);box-shadow:none;opacity:1;border:1px solid var(--vs-line);font-size:clamp(12px,3.4vw,14px)}
+#bizUI .vs-make{min-height:50px;padding:10px 6px;border:0;background:var(--vs-focus);color:#0b2924;font-size:15px;font-weight:800;box-shadow:none;border-radius:12px;justify-content:center}
+#bizUI .vs-builder p:last-child{margin-bottom:0;font-size:12px}
+#vsOv:has(.vs-lob){background:#0c1626;align-items:safe center}
+#vsOv .vs-lob{background:#142237;border:1px solid #354a61;border-radius:18px;padding:14px;color:#f8f6ed;margin-block:auto}
+#vsOv .vs-seat{min-width:0}
+#vsOv .dc-die{width:clamp(24px,8vw,38px);height:clamp(24px,8vw,38px);font-size:clamp(20px,6vw,30px)}
+#vsOv .dc-r{padding:10px;gap:5px}
+#vsOv .dc-r b{flex:1;min-width:0}
+#vsOv .dc-r em{width:24%;text-align:right;overflow-wrap:anywhere}
+#vsOv #wrClock{color:#f4d496;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#vsOv .wr2{min-height:607px}
+#vsOv .wr-bd{width:clamp(224px,calc((100dvh - 304px) * .75),100%)}
+#vsOv .wr-tray button{min-height:44px}
+#vsOv .wr-top .pq-ib,#vsOv .pq-top .pq-ib{min-width:36px;min-height:36px}
+#vsOv .pq-rs input{min-height:34px}
+#vsOv :focus-visible,#bizUI .vs-hub :focus-visible{outline:2px solid #f2cc86;outline-offset:2px}
+@media(max-width:359px){
+ #bizUI .vs-card2{gap:6px;padding:9px 6px}
+ #bizUI .vs-room .vs-avs{display:none}
+ #vsOv .vs-lob{padding:9px}
+ #vsOv .pq-top{gap:3px}
+}
+@media(max-height:650px){#vsOv:has(.wr2){align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){#vsOv .dc-die,#vsOv .wr-fight,#bizUI .rc-strip span.live{animation:none}}
+#vsOv .wr-bd{grid-template-rows:repeat(8,minmax(0,1fr))}
+#vsOv .wr2{min-height:546px}
+@media(max-height:610px){
+ #vsOv .wr2{gap:4px}
+ #vsOv .wr-tray button{min-height:40px}
+ #vsOv .wr-bd{width:clamp(218px,calc((100dvh - 246px) * .75),100%)}
+ #vsOv .wr-pc{min-height:0;padding:1px 0}
+ #vsOv .wr-pc i{font-size:13px}
+ #vsOv .wr-pc b{font-size:10px}
+}
+/* Race timetable, results and stable */
+#bizUI .bz-rv{background:#0e1a2b;padding:0 0 8px;gap:5px}
+#bizUI .bz-rv button,#bizUI .bz-kind button,#bizUI .rc-lg button{background:#182940;color:#ecf2f3;border:1px solid #344960;border-radius:10px;min-height:44px;font-size:14px}
+#bizUI .bz-rv button.on,#bizUI .bz-kind button.on,#bizUI .rc-lg button.on{border-color:#62e5c3;background:#113d3d;color:#a9ffe5}
+#bizUI .rc-lg button{padding:8px 3px}
+#bizUI .rc-lg button small,#bizUI .bz-kind button small{font-size:11.5px;color:#d0e0eb;opacity:1}
+#bizUI .rc-lg button b{font-size:14px}
+#bizUI .rc-strip{mask-image:none;align-items:stretch}
+#bizUI .rc-strip span{background:#18283d;padding:5px 6px;justify-content:center;min-width:48px;opacity:1}
+#bizUI .rc-strip span.done{color:#a3b1c6;background:#142034}
+#bizUI .rc-strip span.sale{color:#8defce;background:#143a3b}
+#bizUI .rc-strip span.big{color:#f2cc86;background:#352e26}
+#bizUI .rc-strip span.big em{font-size:10px;top:0;right:0;transform:translateX(30%);background:#f2cc86;color:#342306;border-radius:4px;padding:0 2px}
+#bizUI .rc-strip span small{font-size:11px}
+#bizUI .bz-er .er-n :is(small,.tr-ability),#bizUI .er-o small,#bizUI .er-c small{font-size:11.5px;opacity:1}
+#bizUI .bz-er .er-n small:not(.tr-ability){color:#c3d7e5}
+#bizUI .bz-er{background:#152339;border:1px solid #364b63}
+#bizUI .bz-er.on{background:#133839;border-color:#65dcbf}
+#bizUI .bz-rh,#bizUI .rc-next{flex-wrap:wrap}
+#bizUI .rc-next{padding:9px;background:#172d40;line-height:1.5}
+#bizUI .rc-pick{color:#8df5db;font-weight:800;margin:18px 0 10px;font-size:15px;overflow-wrap:anywhere}
+#bizUI .rc-pick+.bz-kind{margin-top:8px}
+#bizUI .rc-ledger{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:#0d192a;color:#cae0ed;font-size:13px}
+#bizUI .rc-ledger>div{display:flex;justify-content:space-between;gap:8px}
+#bizUI .rc-ledger small{font-size:12px;color:#b6cadc}
+#bizUI .rc-ledger b{color:#f8f4e9;overflow-wrap:anywhere}
+#bizUI .rc-ledger>div:last-child{border-top:1px solid #354a61;padding-top:7px;color:#fff}
+#bizUI .rc-ledger>div:last-child b{color:#f2cc86}
+#bizUI .bz-tk.miss{opacity:.86}
+#bizUI .bz-tk.hit .tk-r{color:#83520b}
+#bizUI .rc-retry{width:100%;margin-top:8px;min-height:44px}
+#bizUI .bz-stakes button,#bizUI .hs-btns button,#bizUI :is(.tr-actions,.tr-timetable) summary{min-height:44px}
+#bizUI .hs-btns.sm button{font-size:12px}
+#bizUI .hs-btns [data-hr]{color:#ffb2ab}
+#bizUI .hs-card .hs-st{white-space:normal;line-height:1.4}
+#bizUI .hs-head{flex-wrap:wrap;row-gap:4px}
+#bizUI .tr-tips{font-size:12px;color:#bdd0e3}
+@media(max-width:359px){
+ #bizUI .bz-rv button{font-size:12px}
+ #bizUI .bz-er .er-o{flex-basis:41px}
+ #bizUI .bz-er .er-c{flex-basis:32px}
+ #bizUI .bz-er .tr-field{width:46px}
+ #bizUI .rc-lg button small{font-size:11px}
+ #bizUI .bz-tk .tk-r{flex-basis:59px}
+ #bizUI .bz-tk .tk-l{flex-basis:56px}
+}
+#bizUI #vsRb{margin-left:auto;margin-right:6px}
+#bizUI #vsNew{background:#123c3f;border-color:#47837d;color:#b9ffeb}
+#vsOv .vs-res small{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#vsOv .vs-res b{font-size:21px}
+#vsOv .vs-res .cta{background:#62e5c3;color:#0b2924;box-shadow:none}
+#vsOv .vs-lob .dc-die{font-family:system-ui,sans-serif}
+#vsOv .wr-pc.dr{opacity:.96}
+@media(max-width:359px){
+ #bizUI .vs-title button{padding-inline:8px}
+ #bizUI .vs-title h3{font-size:18px}
+}
+/* Leave room beneath the upper seat when opening the raise panel. */
+#vsOv[data-lf] .pq-pot{top:max(82px,18%);font-size:11px;padding:2px 6px;gap:3px}
+@media(max-height:700px){
+ #vsOv[data-lf] .pq-pot{font-size:10px;padding:2px 4px}
+ #vsOv[data-lf] .pq-pot b{font-size:12px}
+}
+#bizUI .bz-tk .tk-l{padding:6px 3px;min-width:0;white-space:normal;text-align:center}
+#bizUI .bz-tk .tk-l small{font-size:11px;line-height:1.35;opacity:1}
+#bizUI .bz-tk .tk-m b{white-space:normal;overflow-wrap:anywhere}
+#bizUI .bz-tk .tk-m{padding:7px 5px;gap:5px}
+#bizUI #rcNext{height:auto;min-height:0;line-height:1.35;row-gap:3px}
+#bizUI #rcNextCd{margin:0;padding:0;min-height:0;line-height:1.35}
+#vsOv .vs-res .cta{background:#62e5c3!important;color:#0b2924!important}
