@@ -16,11 +16,6 @@ const st=document.createElement('style');st.textContent=`
 #v14In .btns button{border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.12)}#v14In .btns button.p{background:linear-gradient(135deg,#2e7bff,#7b3fe4)}
 #v14In .skip{position:absolute;right:14px;top:calc(14px + var(--safe-t,0px));z-index:4;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px}
 .v14-voice{display:inline-block;margin:5px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;max-width:280px}.v14-voice small{display:block;font-size:10.5px;opacity:.6}
-#hrUI{position:fixed;inset:0;z-index:9700;background:#071a10;touch-action:none;-webkit-user-select:none;user-select:none}#hrUI canvas{position:absolute;inset:0;width:100%;height:100%}
-#hrUI .hd{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--safe-t,0px)) 12px 8px;display:flex;align-items:center;gap:8px;color:#fff;z-index:2}
-#hrUI .hd button{border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:12px;height:36px;padding:0 12px;font-weight:800}#hrUI .hd b{flex:1;font-size:15px}
-#hrUI .ov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(0,0,0,.55);color:#fff;text-align:center;padding:20px}
-#hrUI .ov button{border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff7a2e,#e63946)}#hrUI .ov .g{background:rgba(255,255,255,.15)}
 .hr-rk{width:100%;max-width:320px;text-align:left;font-size:13px}.hr-rk div{display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
 .th-tower{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;padding:10px 0 4px;max-height:46vh;overflow:auto}.th-b{width:min(78%,280px);border-radius:6px;padding:6px 10px;font-size:12px;color:#1a1a2e;text-align:left;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}.th-b small{display:block;font-size:10px;opacity:.7}
 .th-base{width:min(90%,320px);height:14px;border-radius:4px;background:linear-gradient(#8a7a5a,#5a4a32)}
@@ -68,70 +63,210 @@ window.v140Intro=intro;
 /* ---------- ホームランダービー（カットバセ！） ---------- */
 const HR={fx:[],trail:[]};let hrBg=null;
 function hrCss(){if($('hrCss'))return;const s=document.createElement('style');s.id='hrCss';s.textContent=`
-#hrUI{position:fixed;inset:0;z-index:60;background:#050b1e;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;font-family:inherit}
-#hrUI canvas{position:absolute;inset:0;width:100%;height:100%}
-#hrUI .hd{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--safe-t,0px)) 12px 8px;display:flex;align-items:center;gap:10px;z-index:2;pointer-events:none}
-#hrUI .hd button{pointer-events:auto;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(10,16,36,.6);color:#fff;font-size:18px;font-family:inherit}
-#hrUI .sc{margin-left:auto;text-align:right;text-shadow:0 2px 8px rgba(0,0,0,.6)}#hrUI .sc b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em}#hrUI .sc small{font-size:11px;opacity:.8}
-#hrUI .balls{display:flex;gap:4px;margin-top:4px;justify-content:flex-end}#hrUI .balls i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}#hrUI .balls i.used{background:#9fb4c8}#hrUI .balls i.hr{background:#ffcf4a;box-shadow:0 0 6px #ffcf4a}#hrUI .balls i.cur{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
-#hrUI .ov{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(10,20,50,.35),rgba(3,6,16,.86))}
-#hrUI .ttl{font-size:38px;font-weight:900;letter-spacing:.06em;line-height:1;background:linear-gradient(180deg,#fff6c8,#ffcf4a 55%,#ff8a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(255,170,40,.45));animation:hrIn .7s cubic-bezier(.2,.9,.25,1.2)}
-#hrUI .sub{font-size:13px;letter-spacing:.4em;opacity:.85}
-@keyframes hrIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-#hrUI .how{display:flex;gap:8px;justify-content:center;font-size:12px}#hrUI .how div{background:rgba(6,12,32,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 6px 10px;width:100px;line-height:1.45;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}#hrUI .how b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:14px;font-weight:900;margin-bottom:4px;color:#3a2600;background:linear-gradient(180deg,#ffe58a,#ffb833);box-shadow:0 0 12px rgba(255,190,60,.55)}
-#hrUI .go{border:0;border-radius:18px;padding:15px 46px;font-size:18px;font-weight:900;color:#2a1600;background:linear-gradient(135deg,#fff3b0,#ffcf4a 45%,#ff8a2a);box-shadow:0 10px 30px rgba(255,160,40,.45);font-family:inherit;letter-spacing:.1em}
-#hrUI .go2{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:11px 24px;font-size:14px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);font-family:inherit}
-#hrUI .hr-rank{width:min(320px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:8px 12px;font-size:12.5px}#hrUI .hr-rank div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}#hrUI .hr-rank div:last-child{border:0}#hrUI .hr-rank b{color:#ffcf4a}
-#hrUI .big{font-size:58px;font-weight:900;letter-spacing:.02em;background:linear-gradient(180deg,#fff,#ffd36a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hrUI{position:fixed;inset:0;z-index:60;color:#fff;background:#050b1e;touch-action:manipulation;-webkit-user-select:none;user-select:none;isolation:isolate;font-variant-numeric:tabular-nums}
+#hrUI canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#hrUI .hd{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--safe-t,0px)) 12px 8px;display:flex;align-items:flex-start;gap:10px;z-index:4;pointer-events:none}
+#hrUI button{pointer-events:auto;font-size:15px;font-weight:800;line-height:1.35;font-family:inherit;min-height:46px;color:#fff;border:1px solid #ecf0ff47;background:#091331d6;border-radius:14px}
+#hrUI .hd button{width:46px;font-size:20px}
+#hrUI .sc{margin-left:auto;text-align:right;text-shadow:0 2px 6px #080a18}
+#hrUI .sc b{display:block;font-size:26px;font-weight:900;letter-spacing:.02em}
+#hrUI .sc small{font-size:13px}
+#hrUI .balls{display:flex;gap:5px;margin-top:4px;justify-content:flex-end}
+#hrUI .balls i{width:9px;height:9px;border-radius:50%;background:#ffffff38}
+#hrUI .balls i.used{background:#9fb4c8}
+#hrUI .balls i.hr{background:#ffcf4a}
+#hrUI .balls i.hit{background:#7fd4ff}
+#hrUI .balls i.cur{background:#fff;box-shadow:0 0 0 2px #ffffff66}
+#hrUI .ov{position:absolute;inset:0;z-index:3;display:none;overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:center;gap:12px;padding:calc(66px + var(--safe-t,0px)) 16px calc(24px + var(--safe-b,0px));text-align:center;background:linear-gradient(#040d20bf,#0b1c38a6 30%,#030819e8 94%);font-size:14px}
+#hrUI .ov>*{flex-shrink:0}
+#hrUI .ov>:first-child{margin-top:auto}
+#hrUI .ov>:last-child{margin-bottom:auto}
+#hrUI .ttl{font-size:clamp(32px,10vw,46px);font-weight:900;letter-spacing:.03em;line-height:1.1;color:#fff6d0;text-shadow:0 3px #8f4e1d}
+#hrUI .sub{font-size:13px;letter-spacing:.24em;color:#d6e6ff;font-weight:bold}
+#hrUI .instructions{padding:15px 10px;background:#040d20bc;border:1px solid #d0dffb38;border-radius:16px;width:min(320px,100%);line-height:1.7;font-size:13px}
+#hrUI .instructions b{display:block;letter-spacing:.02em;margin-bottom:6px;font-size:16px}
+#hrUI .ov button{width:min(286px,100%);padding:12px;font-weight:800;font-size:15px}
+#hrUI .ov button.go{border:0;padding:16px;font-size:18px;font-weight:900;color:#2a1600;background:#ffcf4a;box-shadow:0 4px #bf7120;letter-spacing:.06em}
+#hrUI .ov button:active{transform:translateY(2px)}
+#hrUI .hr-rank{width:min(320px,100%);border-radius:16px;background:#05132dbd;border:1px solid #c8e0ff44;padding:10px 12px;font-size:13px}
+#hrUI .hr-rank summary{cursor:pointer;line-height:30px}
+#hrUI .hr-rank div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #ffffff19}
+#hrUI .hr-rank div:last-child{border:0}
+#hrUI .ov b{color:#ffdc70}
+#hrUI .big{font-size:50px;font-weight:900;letter-spacing:.02em;color:#fff2bf;line-height:1.05}
+#hrUI .hr-counts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(320px,100%);margin:2px 0}
+#hrUI .hr-counts.short{grid-template-columns:repeat(3,1fr)}
+#hrUI .hr-counts span{border-radius:10px;background:#06122ad1;border:1px solid #d7e5ff45;padding:6px 0;font-size:12px;line-height:1.6}
+#hrUI .hr-counts b,#hrUI .hr-counts small{display:block;white-space:nowrap;font-size:11px;color:#d3e0f4}
+#hrUI .hr-counts .hit{color:#91dfff}
+#hrUI .hr-counts .hr{color:#ffda58}
+#hrUI .hr-counts .perfect{background:#103130e8;border-color:#80e9c8;color:#a1ffce}
+#hrUI #hrHint{position:absolute;bottom:calc(var(--safe-b,0px) + 14px);left:50%;transform:translateX(-50%);padding:9px 18px;border-radius:14px;border:1px solid #e4f1ff57;background:#050c22d9;color:white;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;max-width:100%;text-align:center}
+#hrUI #hrHint.charged{color:#ffe495;border-color:#ffcf4a}
+@media(max-height:600px){#hrUI .ov{gap:8px}#hrUI #hrHint{bottom:6px;padding:5px 12px;font-size:12px}#hrUI .sc b{font-size:18px}}
 `;document.head.appendChild(s)}
-function hrOpen(){hap&&hap(10);hrCss();if($('hrUI'))return;const u=document.createElement('div');u.id='hrUI';
-  u.innerHTML='<canvas id="hrCv"></canvas><div class="hd"><button id="hrX" aria-label="もどる">←</button><div class="sc"><small>カットバセ！ ホームランダービー</small><b id="hrSc">0m</b><div class="balls" id="hrBalls"></div></div></div><div class="ov" id="hrOv"></div>';document.body.appendChild(u);
-  $('hrX').onclick=()=>{HR.on=false;u.remove()};const cv=$('hrCv');const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;HR.g=cv.getContext('2d');HR.g.scale(dpr,dpr);HR.W=innerWidth;HR.H=innerHeight;HR.on=true;HR.fx=[];HR.trail=[];
-  if(!hrBg){const im=new Image();im.onload=()=>{hrBg=im};im.src='img/hr_bg.webp'}
+const pitchNames={fast:'ストレート',change:'チェンジアップ',curve:'カーブ'};
+function hrBest(){try{return Math.max(0,Math.floor(Number(localStorage.getItem('hr_best')))||0)}catch(e){return 0}}
+function hrPaint(){
+  cancelAnimationFrame(HR.frame);
+  if(!HR.on)return;
+  if(HR.state==='after'&&!HR.paused&&performance.now()>=HR.nextAt){nextPitch();if(HR.state==='end')return}
+  hrDraw();
+  if(!HR.paused&&HR.state!=='menu'&&HR.state!=='end')HR.frame=requestAnimationFrame(hrPaint)
+}
+function hrOpen(){
+  if($('hrUI'))return;
+  hap(10);hrCss();amPush();
+  const u=document.createElement('div');u.id='hrUI';
+  u.innerHTML='<canvas id="hrCv" aria-label="長押しで構え、ボールが枠に来たら離す"></canvas><div class="hd"><button id="hrX" aria-label="もどる">←</button><div class="sc"><small id="hrCount"></small><b id="hrSc"></b><div class="balls" id="hrBalls"></div></div></div><div id="hrHint" hidden></div><div class="ov" id="hrOv"></div>';
+  document.body.appendChild(u);
+  const cv=$('hrCv');
+  Object.assign(HR,{g:cv.getContext('2d'),on:true,hold:0,pointer:null,fx:[],fl:[],trail:[],paused:0,still:settings.motion===false||matchMedia('(prefers-reduced-motion:reduce)').matches});
+  function resize(){
+    const dpr=Math.min(2,devicePixelRatio||1);
+    HR.W=cv.clientWidth;HR.H=cv.clientHeight;
+    cv.width=Math.round(HR.W*dpr);cv.height=Math.round(HR.H*dpr);HR.g.scale(dpr,dpr);
+    if(!HR.paused)hrPaint()
+  }
+  if(!hrBg){const im=new Image();im.onload=()=>{hrBg=im;if(HR.on&&!HR.paused)hrPaint()};im.src='img/hr_bg.webp'}
   HR.crowd=[...Array(260)].map((_,i)=>({x:Math.random(),y:Math.random(),c:['#e63946','#ffd23f','#2ec4ff','#ffffff','#ff9f1c','#9b5de5'][i%6],p:Math.random()*6}));
   HR.stars=[...Array(70)].map(()=>({x:Math.random(),y:Math.random()*.2,a:Math.random()}));
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(HR.state==='pitch'||HR.state==='wait'){HR.hold=performance.now();try{blip&&blip(300,.03,.02)}catch(_){}}});
-  cv.addEventListener('pointerup',e=>{e.preventDefault();if(HR.hold&&(HR.state==='pitch'||HR.state==='wait'))swing();HR.hold=0});
-  hrMenu();(function loop(){if(!HR.on)return;hrDraw();requestAnimationFrame(loop)})()}
-function balls(){const b=$('hrBalls');if(!b)return;b.innerHTML=[...Array(10)].map((_,i)=>'<i class="'+(i<HR.log.length?(HR.log[i]==='hr'?'hr':'used'):i===HR.n-1&&HR.state!=='end'?'cur':'')+'"></i>').join('');const s=$('hrSc');if(s)s.textContent=Math.round(HR.score)+'m'}
-async function hrMenu(){HR.state='menu';HR.log=[];HR.n=0;HR.score=0;balls();const best=+(localStorage.getItem('hr_best')||0);const ov=$('hrOv');ov.style.display='flex';
-  ov.innerHTML='<div class="sub">カットバセ！</div><div class="ttl">HOME RUN<br>DERBY</div><div class="how"><div><b>1</b><span>おして</span><span>かまえる</span></div><div><b>2</b><span>来たら</span><span>はなす</span></div><div><b>3</b><span>10球の</span><span>合計きょり</span></div></div><div style="font-size:12px;opacity:.85">ジャストで打つほど遠くへ飛ぶ！ 3連続ホームランで2倍</div><div style="font-size:13px">自己ベスト <b style="color:#ffcf4a">'+best+'m</b></div><button class="go" id="hrGo">プレイボール</button><div class="hr-rank" id="hrRk"><div><span>ランキング読みこみ中…</span></div></div>';
-  $('hrGo').onclick=()=>{hap&&hap(12);hrStart()};
-  const rk=await R('game_ranking',{g:'hr'})||[];const el=$('hrRk');if(el)el.innerHTML=Array.isArray(rk)&&rk.length?rk.slice(0,8).map((r,i)=>'<div><span>'+(['🥇','🥈','🥉'][i]||(i+1)+'.')+' '+E(r.name||'')+'</span><b>'+(r.best||r.score||0)+'m</b></div>').join(''):'<div><span>まだ記録がないよ。一番乗りしよう</span></div>'}
-function hrStart(){HR.n=0;HR.score=0;HR.hr=0;HR.combo=0;HR.log=[];HR.fx=[];$('hrOv').style.display='none';nextPitch()}
-function nextPitch(){if(!HR.on||!$('hrUI'))return;if(HR.n>=10)return hrEnd();HR.n++;const r=Math.random();HR.type=r<.5?'fast':r<.78?'change':'curve';
-  HR.T=HR.type==='fast'?560+Math.random()*120:HR.type==='change'?980+Math.random()*120:760+Math.random()*120;HR.kmh=Math.round(HR.type==='fast'?145+Math.random()*15:HR.type==='change'?118+Math.random()*12:128+Math.random()*12);
-  HR.state='wait';HR.t0=performance.now()+1100+Math.random()*700;HR.res=null;HR.fly=null;HR.trail=[];balls()}
-function swing(){const now=performance.now();HR.sw=now;if(HR.state!=='pitch'){HR.res={k:'miss',txt:'まだ早い！',sub:'ボールを見てから'};HR.combo=0;HR.log.push('miss');balls();setTimeout(nextPitch,1000);HR.state='after';return}
+  function pause(){
+    if(HR.paused||HR.state==='menu'||HR.state==='end')return;
+    cancelAnimationFrame(HR.frame);HR.paused=performance.now();HR.hold=0;HR.pointer=null;
+    const ov=$('hrOv');ov.style.display='flex';ov.scrollTop=0;$('hrHint').hidden=true;
+    ov.innerHTML='<div class="sub">一時停止</div><div>'+HR.n+'球目　合計 '+Math.round(HR.score)+'m</div><button id="hrResume" class="go">つづける</button><button id="hrStop">おわる</button>';
+    $('hrResume').onclick=()=>{
+      const now=performance.now(),delta=now-HR.paused;HR.paused=0;
+      if(HR.state==='after'){
+        HR.nextAt+=delta;if(HR.sw)HR.sw+=delta;if(HR.shake)HR.shake+=delta;if(HR.fly)HR.fly.t0+=delta
+      }else{HR.state='wait';HR.t0=now+1300;HR.trail=[]}
+      ov.style.display='none';hrPaint()
+    };
+    $('hrStop').onclick=close
+  }
+  const hide=()=>{if(document.hidden)pause()};
+  function close(){
+    HR.on=false;cancelAnimationFrame(HR.frame);
+    removeEventListener('resize',resize);removeEventListener('blur',pause);document.removeEventListener('visibilitychange',hide);
+    removeEventListener('keydown',key);removeEventListener('keyup',key);
+    u.remove();HR.g=null;HR.pointer=null;HR.hold=0;setFocus('home');ctl.tr=96;updateChrome()
+  }
+  $('hrX').onclick=()=>{if(HR.paused||['end','menu'].includes(HR.state))close();else pause()};
+  function hold(id){
+    if(HR.paused||HR.pointer!==null||!['pitch','wait'].includes(HR.state))return;
+    HR.pointer=id;HR.hold=performance.now();blip(300,.03,.02)
+  }
+  function release(id,cancel){
+    if(HR.pointer!==id)return;
+    if(!cancel&&HR.hold&&!HR.paused&&['pitch','wait'].includes(HR.state))swing();
+    HR.hold=0;HR.pointer=null
+  }
+  function key(e){
+    if(e.code!=='Space'||HR.paused||['end','menu'].includes(HR.state))return;
+    e.preventDefault();if(!e.repeat){if(e.type==='keydown')hold('key');else release('key')}
+  }
+  cv.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}hold(e.pointerId)};
+  cv.onpointerup=e=>release(e.pointerId);cv.onpointercancel=cv.onlostpointercapture=e=>release(e.pointerId,true);
+  addEventListener('resize',resize);addEventListener('blur',pause);document.addEventListener('visibilitychange',hide);
+  addEventListener('keydown',key);addEventListener('keyup',key);
+  hrMenu();resize()
+}
+function balls(){
+  $('hrSc').parentElement.hidden=['menu','end'].includes(HR.state);
+  $('hrCount').textContent=(HR.practice?'練習　':'')+HR.n+' / '+HR.limit+'球';
+  $('hrBalls').innerHTML=Array.from({length:HR.limit},(_,i)=>'<i class="'+(i<HR.log.length?HR.log[i]==='hr'?'hr':HR.log[i]==='hit'?'hit':'used':i===HR.n-1?'cur':'')+'"></i>').join('');
+  $('hrSc').textContent=Math.round(HR.score)+'m'
+}
+async function hrMenu(expand=false){
+  Object.assign(HR,{state:'menu',log:[],n:0,limit:10,score:0,practice:false,fly:null,sw:null,shake:null,fx:[],fl:[],trail:[]});
+  balls();$('hrHint').hidden=true;
+  const ov=$('hrOv');ov.style.display='flex';
+  ov.innerHTML='<div class="sub">カットバセ！</div><div class="ttl">HOME RUN<br>DERBY</div>'+
+    '<div class="instructions"><b>長押しで構えて、枠の中心で離す</b>10球の合計距離で勝負。ヒットは半分、<br>3連続ホームランからは飛距離が2倍！</div>'+
+    '<div>自己ベスト　<b>'+hrBest()+'m</b></div><button class="go" id="hrGo">10球で勝負する</button><button id="hrTrain">3球で練習　記録なし</button>'+
+    '<details class="hr-rank" '+(expand?'open':'')+'><summary>ランキングを見る</summary><section id="hrRk">読み込み中…</section></details>';
+  ov.scrollTop=0;
+  $('hrGo').onclick=()=>hrStart(false);$('hrTrain').onclick=()=>hrStart(true);
+  const rank=$('hrRk');
+  const load=async()=>{
+    rank.textContent='読み込み中…';
+    const rk=await R('game_ranking',{g:'hr'});
+    if(!rank.isConnected)return;
+    const rows=Array.isArray(rk)?rk:rk&&rk.top;
+    if(!Array.isArray(rows)){rank.innerHTML='<button>読み込めなかったので再試行</button>';rank.firstChild.onclick=load;return}
+    rank.innerHTML=(rk.rank?'<div>あなたの順位 <b>'+E(rk.rank)+'位</b></div>':'')+(rows.length?rows.slice(0,8).map((r,i)=>'<div><span>'+(i+1)+'　'+E(r.name)+'</span><b>'+E(r.best||r.score||0)+'m</b></div>').join(''):'まだ記録がないよ');
+    if(expand)ov.scrollTop=ov.scrollHeight
+  };
+  await load()
+}
+function hrStart(practice){
+  hap(12);Object.assign(HR,{practice,limit:practice?3:10,n:0,score:0,hr:0,combo:0,log:[],report:[],fx:[],hold:0,pointer:null});
+  $('hrOv').style.display='none';nextPitch();hrPaint()
+}
+function nextPitch(){
+  if(!HR.on)return;
+  if(HR.n>=HR.limit)return hrEnd();
+  HR.n++;const r=Math.random();
+  HR.type=HR.practice?['fast','change','curve'][HR.n-1]:r<.5?'fast':r<.78?'change':'curve';
+  HR.T=HR.type==='fast'?560+Math.random()*120:HR.type==='change'?980+Math.random()*120:760+Math.random()*120;
+  HR.kmh=Math.round(HR.type==='fast'?145+Math.random()*15:HR.type==='change'?118+Math.random()*12:128+Math.random()*12);
+  Object.assign(HR,{state:'wait',t0:performance.now()+1100+Math.random()*700,res:null,fly:null,trail:[],hold:0,pointer:null,sw:null});
+  balls()
+}
+function finishPitch(k,delay,offset){
+  HR.hold=0;HR.pointer=null;HR.log.push(k);
+  HR.report.push({type:HR.type,k,offset,d:HR.res.d||0,mult:HR.combo>=3?2:1,perfect:HR.res.tag==='PERFECT'});
+  HR.state='after';HR.nextAt=performance.now()+delay;balls()
+}
+function swing(){const now=performance.now();HR.sw=now;if(HR.state!=='pitch'){HR.res={k:'miss',txt:'まだ早い！',sub:'ボールを見てから'};HR.combo=0;finishPitch('miss',1000,null);return}
   const arrive=HR.t0+HR.T;const dt=now-arrive;const a=Math.abs(dt);const charge=Math.min(1,(now-(HR.hold||now))/600);let dist=0,k='foul',tag='';
   if(a<30){dist=125+Math.random()*25+charge*10;k='hr';tag='PERFECT'}else if(a<60){dist=104+Math.random()*24+charge*8;k='hr';tag='GREAT'}else if(a<100){dist=65+Math.random()*45+charge*8;k=dist>=100?'hr':'hit';tag='GOOD'}else if(a<150){dist=20+Math.random()*30;k='foul'}else{k='miss'}
   const late=dt>0;
-  if(k==='hr'){HR.hr++;HR.combo++;let pts=dist;if(HR.combo>=3)pts*=2;HR.score+=pts;HR.res={k,txt:'HOME RUN!',tag,d:Math.round(dist),x:HR.combo>=3?'3連続 ×2':HR.combo===2?'2連続！':''};crack(true);hap&&hap([15,30,15])}
+  if(k==='hr'){HR.hr++;HR.combo++;let pts=dist;if(HR.combo>=3)pts*=2;HR.score+=pts;HR.res={k,txt:'HOME RUN!',tag,d:Math.round(dist),x:HR.combo>=3?HR.combo+'連続 ×2':HR.combo===2?'2連続！':''};crack(true);hap&&hap([15,30,15])}
   else if(k==='hit'){HR.combo=0;HR.score+=dist*.5;HR.res={k,txt:'ヒット',tag,d:Math.round(dist),sub:late?'少し遅い':'少し早い'};crack(false);hap&&hap(10)}
   else{HR.combo=0;HR.res={k,txt:k==='foul'?'ファウル':'空振り',sub:late?'振り遅れ！ もう少し早く':'早すぎ！ もう少し待って'};if(k==='foul')crack(false)}
-  HR.log.push(k);balls();
-  HR.fly=k==='miss'?null:{t0:now,dist,dir:(late?1:-1)*Math.min(1,a/110)*0.55+(Math.random()-.5)*.25,slow:tag==='PERFECT'};
-  if(k==='hr')HR.shake=now;HR.state='after';setTimeout(nextPitch,k==='hr'?(tag==='PERFECT'?3000:2500):1300)}
-function crack(big){try{const A=window.AC||(window.AC=new(window.AudioContext||window.webkitAudioContext)());if(settings&&settings.sound===false)return;const t=A.currentTime;
+  HR.trail=[];HR.fly=k==='miss'?null:{t0:now,dist,dir:(late?1:-1)*Math.min(1,a/110)*0.55+(Math.random()-.5)*.25,slow:tag==='PERFECT'};
+  if(k==='hr'&&!HR.still)HR.shake=now;finishPitch(k,k==='hr'?(tag==='PERFECT'?3000:2500):1300,Math.round(dt))}
+function crack(big){try{if(settings&&settings.sound===false)return;const A=window.AC||(window.AC=new(window.AudioContext||window.webkitAudioContext)());const t=A.currentTime;
   const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(big?1900:1300,t);o.frequency.exponentialRampToValueAtTime(220,t+.06);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.14);
   const n=A.createBufferSource(),len=big?2.6:1,b=A.createBuffer(1,A.sampleRate*len,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const k=i/d.length;d[i]=(Math.random()*2-1)*(big?Math.min(1,k*6)*Math.pow(1-k,1.2):Math.pow(1-k,2))*.5}
   n.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=big?900:1600;f.Q.value=.6;const g2=A.createGain();g2.gain.value=big?.22:.08;n.connect(f).connect(g2).connect(A.destination);n.start(t+.04)}catch(e){}}
 function pop(){try{const A=window.AC;if(!A||(settings&&settings.sound===false))return;const t=A.currentTime;const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.setValueAtTime(120+Math.random()*60,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.32)}catch(e){}}
 function firework(x,y){const cols=['#ffcf4a','#ff5a7a','#4ad8ff','#a8ff6a','#ffffff','#c48aff'];const c=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<46;i++){const a=i/46*6.283,s=1.6+Math.random()*2.4;HR.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,life:1})}pop()}
-async function hrEnd(){if(!HR.on)return;HR.state='end';balls();const sc=Math.round(HR.score);const best=+(localStorage.getItem('hr_best')||0);if(sc>best)localStorage.setItem('hr_best',sc);
-  if(typeof subScore==='function')await subScore('hr',sc);else await R('submit_score',{g:'hr',score:sc});
-  const ov=$('hrOv');ov.style.display='flex';ov.innerHTML='<div class="sub">GAME SET</div><div class="big">'+sc+'m</div><div style="font-size:15px">ホームラン <b style="color:#ffcf4a">'+HR.hr+'本</b>'+(sc>best?' ・ <b style="color:#7fffb0">自己ベスト更新！</b>':' ・ 自己ベスト '+best+'m')+'</div><div style="display:flex;gap:4px">'+HR.log.map(k=>'<i style="width:14px;height:14px;border-radius:50%;background:'+(k==='hr'?'#ffcf4a':k==='hit'?'#7fd4ff':'rgba(255,255,255,.2)')+'"></i>').join('')+'</div><button class="go" id="hrAg">もう一回</button><button class="go2" id="hrRk2">ランキングを見る</button>';
-  $('hrAg').onclick=hrStart;$('hrRk2').onclick=hrMenu;if(sc>best&&window.confetti)confetti(140)}
+function hrEnd(){
+  if(!HR.on||HR.state==='end')return;
+  Object.assign(HR,{state:'end',fly:null,sw:null,shake:null,fx:[],fl:[],trail:[],res:null});balls();hrDraw();
+  const sc=Math.round(HR.score),best=hrBest(),record=!HR.practice&&sc>best;
+  if(record)try{localStorage.setItem('hr_best',sc)}catch(e){}
+  const timing=r=>r.offset==null?r.k==='take'?'見送り':'投球前':r.perfect?'ぴったり':r.offset>0?'遅い':'早い';
+  const early=HR.report.filter(r=>timing(r)==='早い'||timing(r)==='投球前').length;
+  const late=HR.report.filter(r=>timing(r)==='遅い'||timing(r)==='見送り').length;
+  const advice=early+late===0?'全打席でタイミングぴったり！':early>late?'次はもう少し待ってから離そう':late>early?'次は少し早めに指を離そう':'変化球でも白い球の中心を見よう';
+  const dist=r=>r.k==='hr'?r.d+'m'+(r.mult===2?'×2':''):r.k==='hit'?Math.round(r.d/2)+'m加点':r.k==='foul'?'ファウル':'—';
+  const ov=$('hrOv');ov.style.display='flex';
+  ov.innerHTML='<div class="sub">'+(HR.practice?'練習終了 ・ 記録なし':'試合終了')+'</div><div class="big">'+sc+'m</div>'+
+    '<div>ホームラン <b>'+HR.hr+'本</b>'+(record?' ・ <b>自己ベスト更新！</b>':HR.practice?'':' ・ ベスト '+best+'m')+'</div>'+
+    '<div class="hr-counts'+(HR.practice?' short':'')+'">'+HR.report.map((r,i)=>'<span class="'+(r.perfect?'perfect':r.k)+'"><small>'+(i+1)+'　'+({fast:'直球',change:'チェンジ',curve:'カーブ'})[r.type]+'</small>'+dist(r)+'<b>'+timing(r)+'</b></span>').join('')+'</div>'+
+    '<div>'+advice+'</div>'+(sc?'<small>合計は飛距離を四捨五入する前の値で計算</small>':'')+'<button class="go" id="hrAg">'+(HR.practice?'10球で勝負する':'もう一回')+'</button>'+
+    '<button id="hrRk2">'+(HR.practice?'もう一度練習する':'ランキングを見る')+'</button>';
+  ov.scrollTop=0;$('hrAg').onclick=()=>hrStart(false);
+  $('hrRk2').onclick=()=>{if(HR.practice)hrStart(true);else{hrMenu(true);hrPaint()}};
+  if(HR.practice)return;
+  if(record&&window.confetti&&!HR.still)confetti(100);
+  // 結果と再挑戦は通信を待たせない
+  if(typeof subScore==='function')subScore('hr',sc).catch(()=>{});else R('submit_score',{g:'hr',score:sc})
+}
 function hrDraw(){const g=HR.g,W=HR.W,H=HR.H;if(!g)return;const now=performance.now();
   let sx=0,sy=0;if(HR.shake&&now-HR.shake<500){const k=1-(now-HR.shake)/500;sx=(Math.random()-.5)*14*k;sy=(Math.random()-.5)*10*k}g.save();g.translate(sx,sy);
   const hz=H*.36,plate={x:W/2,y:H*.80},mound={x:W/2,y:H*.565};
-  if(hrBg){const r=Math.max(W/hrBg.width,H/hrBg.height);const iw=hrBg.width*r,ih=hrBg.height*r,oy=(H-ih)/2;g.drawImage(hrBg,(W-iw)/2,oy,iw,ih);mound.y=oy+ih*.563;HR.fl=HR.fl||[];if(Math.random()<.35)HR.fl.push({x:(W-iw)/2+Math.random()*iw,y:oy+ih*(.29+Math.random()*.18),t:now,s:2+Math.random()*3});HR.fl=HR.fl.filter(f=>now-f.t<180);g.globalCompositeOperation='lighter';HR.fl.forEach(f=>{const k=1-(now-f.t)/180,rg=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.s*4);rg.addColorStop(0,'rgba(255,255,255,'+(.9*k)+')');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(f.x-f.s*4,f.y-f.s*4,f.s*8,f.s*8)});g.globalCompositeOperation='source-over';const vg=g.createLinearGradient(0,0,0,H*.22);vg.addColorStop(0,'rgba(2,6,20,.55)');vg.addColorStop(1,'rgba(2,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,W,H*.22)}
+  if(hrBg){const r=Math.max(W/hrBg.width,H/hrBg.height);const iw=hrBg.width*r,ih=hrBg.height*r,oy=(H-ih)/2;g.drawImage(hrBg,(W-iw)/2,oy,iw,ih);mound.y=Math.min(H*.565,oy+ih*.563);HR.fl=HR.fl||[];if(!HR.still&&Math.random()<.35)HR.fl.push({x:(W-iw)/2+Math.random()*iw,y:oy+ih*(.29+Math.random()*.18),t:now,s:2+Math.random()*3});HR.fl=HR.fl.filter(f=>now-f.t<180);g.globalCompositeOperation='lighter';HR.fl.forEach(f=>{const k=1-(now-f.t)/180,rg=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.s*4);rg.addColorStop(0,'rgba(255,255,255,'+(.9*k)+')');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(f.x-f.s*4,f.y-f.s*4,f.s*8,f.s*8)});g.globalCompositeOperation='source-over';const vg=g.createLinearGradient(0,0,0,H*.22);vg.addColorStop(0,'rgba(2,6,20,.55)');vg.addColorStop(1,'rgba(2,6,20,0)');g.fillStyle=vg;g.fillRect(0,0,W,H*.22)}
   else{// 夜空と星
     const sky=g.createLinearGradient(0,0,0,hz);sky.addColorStop(0,'#030818');sky.addColorStop(1,'#16295a');g.fillStyle=sky;g.fillRect(-20,-20,W+40,hz+20);
-    HR.stars.forEach(s=>{g.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin(now/900+s.a*9)))+')';g.fillRect(s.x*W,s.y*H,1.4,1.4)});
+    HR.stars.forEach(s=>{g.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin((HR.still?0:now)/900+s.a*9)))+')';g.fillRect(s.x*W,s.y*H,1.4,1.4)});
     // 観客席
     const st=g.createLinearGradient(0,H*.18,0,hz);st.addColorStop(0,'#141b33');st.addColorStop(1,'#232c4c');g.fillStyle=st;g.beginPath();g.moveTo(-20,H*.24);g.quadraticCurveTo(W/2,H*.13,W+20,H*.24);g.lineTo(W+20,hz);g.lineTo(-20,hz);g.fill();
-    HR.crowd.forEach(c=>{const x=c.x*W,yb=H*.24-(Math.sin(c.x*Math.PI))*H*.1;const y=yb+c.y*(hz-yb-6);const fl=Math.sin(now/120+c.p*30)>.985;g.fillStyle=fl?'#fff':c.c;g.globalAlpha=fl?1:.5;g.fillRect(x,y,fl?3:2.4,fl?3:2.4)});g.globalAlpha=1;
+    HR.crowd.forEach(c=>{const x=c.x*W,yb=H*.24-(Math.sin(c.x*Math.PI))*H*.1;const y=yb+c.y*(hz-yb-6);const fl=!HR.still&&Math.sin(now/120+c.p*30)>.985;g.fillStyle=fl?'#fff':c.c;g.globalAlpha=fl?1:.5;g.fillRect(x,y,fl?3:2.4,fl?3:2.4)});g.globalAlpha=1;
     // 照明
     [[.1,.06],[.9,.06]].forEach(([x])=>{const cx=W*x,cy=H*.07;g.fillStyle='#2a3350';g.fillRect(cx-1.5,cy,3,H*.12);for(let i=0;i<3;i++)for(let j=0;j<4;j++){g.fillStyle='rgba(255,255,235,.95)';g.fillRect(cx-14+j*7,cy-10+i*6,5,4)}
       const gr=g.createRadialGradient(cx,cy,0,cx,cy,W*.35);gr.addColorStop(0,'rgba(255,255,225,.45)');gr.addColorStop(.25,'rgba(255,255,225,.12)');gr.addColorStop(1,'rgba(255,255,225,0)');g.fillStyle=gr;g.fillRect(cx-W*.35,cy-W*.35,W*.7,W*.7)});
@@ -154,42 +289,88 @@ function hrDraw(){const g=HR.g,W=HR.W,H=HR.H;if(!g)return;const now=performance.
   const px=mound.x,py=mound.y;g.fillStyle='#e8edf5';g.beginPath();g.arc(px,py-24,5.5,0,7);g.fill();g.fillStyle='#1d3557';g.beginPath();g.arc(px,py-25.5,5.8,Math.PI,0);g.fill();g.fillStyle='#e8edf5';g.fillRect(px-5,py-18,10,13);g.fillStyle='#1d3557';g.fillRect(px-5,py-5,4,8);g.fillRect(px+1,py-5,4,8);
   g.strokeStyle='#e8edf5';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(px+4,py-15);const aa=-1.2-wind*2.2;g.lineTo(px+4+Math.cos(aa)*11,py-15+Math.sin(aa)*11);g.stroke();
   // ストライクゾーンと、タイミングの輪
-  const zx=plate.x,zy=H*.715,zw=W*.15,zh=H*.085;
-  if(HR.state==='pitch'||HR.state==='wait'){g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1.5;g.setLineDash([4,4]);g.strokeRect(zx-zw/2,zy-zh/2,zw,zh);g.setLineDash([])}
+  const zx=plate.x,zy=H*.715,zw=Math.min(W*.15,H*.12),zh=H*.085;
+  const hint=$('hrHint');
+  if(HR.state==='pitch'||HR.state==='wait'){
+    const power=HR.hold?Math.min(100,Math.floor((now-HR.hold)/6)):0;
+    const msg=HR.hold?'パワー '+power+'％　枠の中心で離す':'画面を長押しで構える';
+    if(hint.textContent!==msg)hint.textContent=msg;
+    hint.hidden=false;hint.classList.toggle('charged',power===100);
+    {
+      g.strokeStyle='#ffe180';g.lineWidth=2;
+      g.beginPath();g.moveTo(zx-zw*.75,zy);g.lineTo(zx-zw*.32,zy);g.moveTo(zx+zw*.32,zy);g.lineTo(zx+zw*.75,zy);g.stroke()
+    }
+  }else hint.hidden=true;
+  if(HR.state==='pitch'||HR.state==='wait'){g.strokeStyle='rgba(255,255,255,.64)';g.lineWidth=1.5;g.setLineDash([4,4]);g.strokeRect(zx-zw/2,zy-zh/2,zw,zh);g.setLineDash([])}
   if(HR.state==='wait'&&now>=HR.t0)HR.state='pitch';
   if(HR.state==='pitch'){const k=Math.max(0,(now-HR.t0)/HR.T);
     if(HR.n<=3){const rr=zw*.55+(1-Math.min(1,k))*zw*1.4;g.strokeStyle='rgba(255,207,74,'+(k<1?.85:.2)+')';g.lineWidth=2.5;g.beginPath();g.arc(zx,zy,rr,0,7);g.stroke()}
-    if(k>1.25){HR.state='after';HR.res={k:'miss',txt:'見のがし',sub:'ボールがゾーンに来たらスイング'};HR.combo=0;HR.log.push('miss');balls();setTimeout(nextPitch,1000)}
+    if(k>1.25){HR.state='after';HR.res={k:'miss',txt:'見のがし',sub:'ボールがゾーンに来たらスイング'};HR.combo=0;finishPitch('take',1000,null)}
     const e=Math.pow(k,1.85);const cx=mound.x+(HR.type==='curve'?Math.sin(k*Math.PI)*W*.09:HR.type==='change'?Math.sin(k*Math.PI*.5)*W*.015:0)+(zx-mound.x)*e;const y=py-16+(zy-py+16)*e;const r=1.8+e*12;
     HR.trail.push({x:cx,y,r});if(HR.trail.length>7)HR.trail.shift();HR.trail.forEach((t,i)=>{g.fillStyle='rgba(255,255,255,'+(i/HR.trail.length*.18)+')';g.beginPath();g.arc(t.x,t.y,t.r*.9,0,7);g.fill()});
     g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,py+(H*.86-py)*e+3,r,r*.32,0,0,7);g.fill();
     g.fillStyle='#fff';g.beginPath();g.arc(cx,y,r,0,7);g.fill();g.strokeStyle='#e63946';g.lineWidth=Math.max(.5,r*.13);g.beginPath();g.arc(cx-r*.42,y,r*.72,-.95+k*8,.95+k*8);g.stroke();
-    if(k<.45){g.font='800 13px sans-serif';g.textAlign='center';g.fillStyle='rgba(255,255,255,.92)';g.fillText({fast:'ストレート',change:'チェンジアップ',curve:'カーブ'}[HR.type]+' '+HR.kmh+'km/h',W/2,H*.47)}}
-  // バッター（キャッチャー側から見た背中）
-  const bx=plate.x-W*.2,by=H*.9;const sw=HR.sw&&now-HR.sw<240?(now-HR.sw)/240:null;
-  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(bx+6,by+4,28,7,0,0,7);g.fill();
-  g.fillStyle='#1d3557';g.fillRect(bx-12,by-34,10,36);g.fillRect(bx+3,by-34,10,36);g.fillStyle='#f0f3f8';g.beginPath();g.moveTo(bx-16,by-80);g.lineTo(bx+17,by-80);g.lineTo(bx+15,by-34);g.lineTo(bx-14,by-34);g.fill();
-  g.fillStyle='#1d3557';g.font='900 16px sans-serif';g.textAlign='center';g.fillText('1',bx,by-52);
-  g.fillStyle='#14234a';g.beginPath();g.arc(bx,by-92,13,0,7);g.fill();g.fillRect(bx-13,by-93,26,7);g.fillStyle='#22366e';g.beginPath();g.ellipse(bx+12,by-88,7,3,0,0,7);g.fill();
-  const ang=sw!=null?(-2.5+sw*3.9):(HR.hold?-2.75:-2.25);g.save();g.translate(bx+10,by-70);g.rotate(ang);
-  if(sw!=null){g.fillStyle='rgba(255,230,180,.18)';g.beginPath();g.moveTo(0,0);g.arc(0,0,74,-0.4,0.4);g.fill()}
-  const bt=g.createLinearGradient(0,0,70,0);bt.addColorStop(0,'#6b4220');bt.addColorStop(.25,'#c48a4a');bt.addColorStop(1,'#e2b37a');g.fillStyle=bt;g.beginPath();g.moveTo(0,-2.4);g.lineTo(70,-4.2);g.arc(70,0,4.2,-Math.PI/2,Math.PI/2);g.lineTo(0,2.4);g.fill();g.restore();
-  g.strokeStyle='#f0f3f8';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(bx-10,by-74);g.lineTo(bx+8,by-70);g.moveTo(bx+12,by-76);g.lineTo(bx+10,by-70);g.stroke();
+    if(k<.45||HR.practice){
+      const label=pitchNames[HR.type]+' '+HR.kmh+'km/h';
+      g.font='800 13px sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='#06132ab8';g.strokeText(label,W/2,H*.435);
+      g.fillStyle='#fff';g.fillText(label,W/2,H*.435)
+    }}
+  // 打者の両手を支点に、スイングの途中でバットの芯を打点に合わせる
+  const size=Math.min(H*.0019,W*.0042),bx=plate.x-59*size,by=H*.90;
+  const sw=HR.sw&&now-HR.sw<290?(now-HR.sw)/290:null;
+  const turn=sw!=null?Math.sin(sw*Math.PI):0,ready=HR.hold?1:0;
+  g.save();g.translate(bx,by);g.scale(size,size);g.lineCap='round';g.lineJoin='round';
+  function line(col,width,...xy){
+    g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(xy[0],xy[1]);
+    for(let n=2;n<xy.length;n+=2)g.lineTo(xy[n],xy[n+1]);g.stroke()
+  }
+  g.fillStyle='#04163366';g.beginPath();g.ellipse(3,3,32,6,0,0,7);g.fill();
+  const lean=turn*7-ready*2;
+  for(const i of [-1,1]){
+    const foot=i*20;
+    line('#b6cbdf',11,i*7,-36,i*15+lean,-22,foot,-5);
+    line('#203d6a',8,i*16+lean,-16,foot,-5);
+    line('#091c3f',8,foot-1,-3,foot+6,-1);
+    line('#7886a1',2,foot-4,1,foot+9,2)
+  }
+  g.save();g.translate(0,-36);g.rotate(.07+lean*.015);
+  const kit=g.createLinearGradient(-18,0,17,0);kit.addColorStop(0,'#849dbb');kit.addColorStop(.36,'#f5fcff');kit.addColorStop(1,'#b8cbdf');
+  g.fillStyle=kit;g.beginPath();g.moveTo(-13,2);g.lineTo(-18,-36);g.quadraticCurveTo(-14,-45,0,-44);g.quadraticCurveTo(17,-44,18,-33);g.lineTo(13,2);g.closePath();g.fill();
+  line('#172f5b',4,-11,0,12,0);line('#d84b40',2,-14,-38,-5,-38);
+  g.fillStyle='#173961';g.font='900 19px sans-serif';g.textAlign='center';g.fillText('1',0,-12);
+  g.fillStyle='#efb387';g.beginPath();g.arc(4,-53,11,0,7);g.fill();line('#e4b089',8,12,-54,15,-52);
+  const cap=g.createLinearGradient(0,-71,0,-42);cap.addColorStop(0,'#385791');cap.addColorStop(.72,'#0a1d46');
+  g.fillStyle=cap;g.beginPath();g.arc(1,-57,14,0,7);g.fill();line('#10264a',4,12,-58,22,-56);
+  line('#eb7048',2,-10,-53,9,-53);line('#7d9ad0',1.5,-8,-65,-4,-68,2,-69);g.restore();
+  const hx=10+turn*10,hy=-67-turn*4-ready*4;
+  line('#173763',7,16,-70,22,-60,hx+4,hy);
+  line('#b2c9e1',9,-12,-69,-9,-57);line('#233d67',7,-9,-57,3,-50,hx,hy);
+  const angle=Math.atan2((zy-by)/size-hy,59-hx);
+  const ang=sw==null?(ready?-2.12:-2.48):sw<.32?-2.12+(angle+2.12)*(sw/.32):angle+Math.sin((sw-.32)/.68*1.9)*1.68;
+  g.save();g.translate(hx,hy);g.rotate(ang);
+  if(sw!=null&&!HR.still){g.fillStyle='#ffe1b02e';g.beginPath();g.moveTo(0,0);g.arc(0,0,65,-.65,0);g.fill()}
+  const bat=g.createLinearGradient(0,-4,0,4);bat.addColorStop(0,'#975020');bat.addColorStop(.4,'#ffdb94');bat.addColorStop(1,'#ab5723');
+  line(bat,5,-6,0,28,0);line(bat,8,28,0,61,0);line('#b33f30',5,6,0,16,0);
+  g.restore();
+  line('#f0f4f9',8,hx-1,hy,hx+4,hy+1);g.restore();
   // 打球（スローモーションあり）
-  if(HR.fly){const dur=HR.fly.slow?2400:1700;const k=Math.min(1,(now-HR.fly.t0)/dur);const d=HR.fly.dist;const tgtY=plate.y-(plate.y-hz)*Math.min(1.3,d/112);const x=plate.x+HR.fly.dir*W*.5*k;const y=plate.y-(plate.y-tgtY)*k-Math.sin(k*Math.PI)*H*.24*Math.min(1,d/100);const r=Math.max(1.2,8*(1-k*.85));
+  if(HR.fly){const dur=HR.fly.slow?2400:HR.res.k==='hr'?1700:1050;const k=Math.max(0,Math.min(1,(now-HR.fly.t0-92)/dur));const d=HR.fly.dist;const tgtY=plate.y-(plate.y-hz)*Math.min(1.3,d/112);const x=plate.x+HR.fly.dir*W*.5*k;const y=zy-(zy-tgtY)*k-Math.sin(k*Math.PI)*H*.24*Math.min(1,d/100);const r=Math.max(1.2,8*(1-k*.85));
     HR.trail.push({x,y,r});if(HR.trail.length>14)HR.trail.shift();HR.trail.forEach((t,i)=>{g.fillStyle='rgba(255,240,200,'+(i/HR.trail.length*.35)+')';g.beginPath();g.arc(t.x,t.y,t.r,0,7);g.fill()});
     g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();
-    if(k<1){g.font='900 24px sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.45)';const t=Math.round(d*k)+'m';g.strokeText(t,x,y-16);g.fillStyle='#fff';g.fillText(t,x,y-16)}
-    if(HR.res&&HR.res.k==='hr'&&k>.55&&!HR.fly.fw){HR.fly.fw=true;for(let i=0;i<5;i++)setTimeout(()=>firework(W*(.15+Math.random()*.7),H*(.06+Math.random()*.16)),i*260)}}
+    if(k>.05&&k<1&&y>H*.3+102){g.font='900 22px sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.45)';const t=Math.round(d*k)+'m';g.strokeText(t,x,y-16);g.fillStyle='#fff';g.fillText(t,x,y-16)}
+    if(!HR.still&&HR.res&&HR.res.k==='hr'&&k>.55){
+      const n=HR.fly.fw||0;
+      if(n<4&&now-HR.fly.t0>dur*.55+n*230){HR.fly.fw=n+1;firework(W*(.15+Math.random()*.7),H*(.06+Math.random()*.16))}
+    }}
   // 花火
   HR.fx=HR.fx.filter(p=>p.life>0);HR.fx.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life-=.012;g.globalAlpha=Math.max(0,p.life);g.fillStyle=p.c;g.fillRect(p.x,p.y,2.4,2.4)});g.globalAlpha=1;
   // 結果の文字
-  if(HR.res&&HR.state==='after'){const age=Math.min(1,(now-(HR.sw||now))/260);const sc=HR.res.k==='hr'?.6+.4*Math.min(1,age*1.3)+.06*Math.sin(now/90):1;g.save();g.translate(W/2,H*.3);g.scale(sc,sc);g.textAlign='center';
-    if(HR.res.tag){g.font='900 15px sans-serif';g.fillStyle=HR.res.tag==='PERFECT'?'#7fffb0':HR.res.tag==='GREAT'?'#7fd4ff':'#fff';g.fillText(HR.res.tag,0,-34)}
-    g.font='900 '+(HR.res.k==='hr'?46:28)+'px sans-serif';g.lineWidth=7;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(HR.res.txt,0,0);
+  if(HR.res&&HR.state==='after'){const age=Math.min(1,(now-(HR.sw||now))/260);const sc=HR.res.k==='hr'&&!HR.still?.6+.4*Math.min(1,age*1.3)+.06*Math.sin(now/90):1;g.save();g.translate(W/2,H*.3);g.scale(sc*Math.min(1,W/320),sc*Math.min(1,W/320));g.textAlign='center';
+    if(HR.res.tag){g.font='900 15px sans-serif';g.fillStyle=HR.res.tag==='PERFECT'?'#7fffb0':HR.res.tag==='GREAT'?'#7fd4ff':'#fff';g.fillText(HR.res.tag,0,-48)}
+    g.font='900 '+(HR.res.k==='hr'?46:28)+'px sans-serif';g.lineJoin='round';g.lineWidth=7;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(HR.res.txt,0,0);
     if(HR.res.k==='hr'){const tg=g.createLinearGradient(0,-36,0,8);tg.addColorStop(0,'#fff6c8');tg.addColorStop(.6,'#ffcf4a');tg.addColorStop(1,'#ff8a2a');g.fillStyle=tg}else g.fillStyle='#fff';g.fillText(HR.res.txt,0,0);
-    g.font='800 17px sans-serif';g.fillStyle='#fff';if(HR.res.d)g.fillText(HR.res.d+'m'+(HR.res.x?'  '+HR.res.x:''),0,30);if(HR.res.sub){g.font='700 13px sans-serif';g.fillStyle='rgba(255,255,255,.85)';g.fillText(HR.res.sub,0,HR.res.d?52:28)}g.restore()}
-  if(HR.combo>=2&&HR.state!=='menu'&&HR.state!=='end'){g.font='900 13px sans-serif';g.textAlign='left';g.fillStyle='#ff9f4a';g.fillText(HR.combo+'連続ホームラン中'+(HR.combo===2?'・次も打てば×2':HR.combo>=3?'・×2':''),12,H*.97-18)}
+    g.shadowColor='#000';g.shadowBlur=5;g.font='800 17px sans-serif';g.fillStyle='#fff';if(HR.res.d)g.fillText(HR.res.d+'m'+(HR.res.x?'  '+HR.res.x:''),0,30);if(HR.res.sub){g.font='700 13px sans-serif';g.fillStyle='#fff';g.lineWidth=4;g.strokeText(HR.res.sub,0,HR.res.d?52:28);g.fillText(HR.res.sub,0,HR.res.d?52:28)}g.restore()}
+  if(HR.combo>=2&&HR.state!=='menu'&&HR.state!=='end'){g.font='900 13px sans-serif';g.textAlign='left';g.fillStyle='#ff9f4a';g.fillText(HR.combo+'連続ホームラン中'+(HR.combo===2?'・次も打てば×2':HR.combo>=3?'・×2':''),12,H*.97-56)}
   g.restore()}
 window.hrOpen=hrOpen;
 
