@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v287',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v288',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2838,7 +2838,7 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 </style>
 <link rel="stylesheet" href="orbit.css?v=2">
 <link rel="stylesheet" href="planets.css?v=285">
-<link rel="stylesheet" href="ui-core.css?v=286">
+<link rel="stylesheet" href="ui-core.css?v=288">
 <style>
 body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-height:92dvh}
 #sheet[data-k=feedback] #fbBody{font-size:16px}
@@ -7663,7 +7663,11 @@ function enterView(v){view=v;try{warpTxtOff()}catch(e){}
   const f=$('flashW');f.style.transition='none';f.style.opacity=settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.85;requestAnimationFrame(()=>{f.style.transition='opacity .9s';f.style.opacity=0});
   updateChrome();track();const cb=warpCb;warpCb=null;cb&&cb()}
 /* この端末のお気に入り。ゲームの開始処理は通常の入口と共通 */
-const orbitArt={sync:0,quiz:1,mystery:2,chain:3,draw:4,merge:5,dodge:6,rogue:7,hr:8,jump:9,stack:10,ippo:11,fit:12};
+const orbitArt={
+  sync:'lp/k0.webp',quiz:'lp/k1.webp',mystery:'lp/k2.webp',chain:'lp/k3.webp',draw:'lp/k4.webp',
+  merge:'lp/k5.webp',dodge:'lp/k6.webp',rogue:'lp/k7.webp',hr:'lp/k8.webp',jump:IC.jump,
+  stack:'lp/k10.webp',ippo:'lp/k11.webp',fit:'lp/k12.webp'
+};
 const orbitExtras=[{id:'earth',name:'地球戦争'},{id:'biz',name:'ビジネスの星'},{id:'world',name:'バトル星'}];
 const orbitGames=new Map([...PLANETS,...orbitExtras].map(p=>[p.id,p]));
 const orbitKey='am_favorites_v1';
@@ -7685,7 +7689,8 @@ function orbitStart(g){
 function orbitIcon(id){
   const key=id==='world'?'battle':id;
   if(IC[key])return icI(key);
-  const src=id==='earth'?'img/w_globe.webp':'lp/k'+orbitArt[id]+'.webp';
+  if(id==='earth')return '<span class="ici orbit-earth" aria-hidden="true"></span>';
+  const src=orbitArt[id];
   return '<img class="ici" src="'+src+'" alt="" draggable="false">';
 }
 function orbitDock(){
@@ -7869,7 +7874,7 @@ function planetMenu(id){
   sheet.style.setProperty('--planet-base',p.c1);
   if(planetHints[id])$('shS').textContent=planetHints[id];
   const art=document.createElement('img');
-  art.src='lp/k'+orbitArt[id]+'.webp';art.className='planet-cover';art.alt='';art.draggable=false;
+  art.src=orbitArt[id];art.className='planet-cover';art.alt='';art.draggable=false;
   const icon=$('shIc');
   art.onload=()=>{if(art.isConnected)icon.classList.add('cover-on')};
   icon.classList.remove('cover-on');icon.append(art);
@@ -8470,7 +8475,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();if(PLAYV==='today')r
     '</div>'+
     '<div class="pn-st"><b>ミニゲーム</b><small>GAMES</small></div><div class="pn-list">'+
     PLANETS.map(p=>{const m=GAME_META[p.id]||{tags:[],desc:p.sub||''};const c=C[p.id]||0;
-      return '<div class="orbit-tile"><button class="pn-g" data-g="'+p.id+'" style="--planet:'+p.c1+';--rim:'+p.c2+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="lp/k'+K[p.id]+'.webp" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span></button>'+orbitStar(p.id)+'</div>'}).join('')+'</div>'+
+      return '<div class="orbit-tile"><button class="pn-g" data-g="'+p.id+'" style="--planet:'+p.c1+';--rim:'+p.c2+'"><span class="art" style="--c:'+p.c1+'">'+(K[p.id]!=null?'<img src="'+K[p.id]+'" alt="" loading="lazy">':planetArt(p))+'</span><span class="tx"><span class="tg">'+m.tags.map(x=>'<em>'+esc(x)+'</em>').join('')+(c?'<em class="on">● '+c+'人</em>':'')+'</span><b>'+esc(p.name==='イッポ'?'一歩の育毛日記':p.name)+'</b><span class="ds">'+esc(m.desc||p.sub||'')+'</span></span></button>'+orbitStar(p.id)+'</div>'}).join('')+'</div>'+
     skRow()+'<div class="pn-st"><b>みんなと話す</b><small>PLAZA</small></div><button class="pn-plaza" data-g="plaza"><img src="img/pl_plaza.webp" alt=""><span class="tx"><b>広場</b><span>いまオンラインの誰とでも、自由にチャット'+(C.plaza?' ・ '+C.plaza+'人':'')+'</span></span><span class="ar">'+CH+'</span></button><a class="pn-plaza pn-tg" href="https://tsunagaru-578.pages.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" width="54" height="54" style="flex:none"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#ff8a6b" stroke-width="3.4"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#8fb4e6" stroke-width="3.4"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#ff8a6b" stroke-width="3.4"/></svg><span class="tx"><b>ツナガル <small style="font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:#ff7a59;color:#fff;vertical-align:2px">NEW</small></b><span>写真や診断の結果を投稿して、いいね・コメント・フォロー。アツマルのアカウントで使えるSNS</span></span><span class="ar">'+CH+'</span></a>';
   $('playSub').textContent='☆ でホームに追加';
   document.querySelectorAll('#playList [data-g]').forEach(b=>b.onclick=()=>orbitStart(b.dataset.g));
@@ -14317,7 +14322,7 @@ setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toIS
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'287',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'288',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
