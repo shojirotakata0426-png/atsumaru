@@ -813,7 +813,7 @@ function atlasRelief(g,paths){
     if(!pattern?.setTransform)return;
     pattern.setTransform(new DOMMatrix().scale(S/n));reliefPattern=pattern;
   }
-  g.fillStyle=reliefPattern;g.globalAlpha=(EA.pol?.31:.42)*Math.max(.57,Math.min(1,8/V.s));
+  g.fillStyle=reliefPattern;g.globalAlpha=.42*Math.max(.57,Math.min(1,8/V.s));
   if(paths.overview){
     g.globalCompositeOperation='source-atop';g.fillRect(0,0,S,S);g.globalCompositeOperation='source-over';
   }else for(const p of paths.land)g.fill(p.path);
@@ -943,9 +943,9 @@ function atlasLand(g,s,paths,vis,mk){
     else{TER.forEach(t=>{g.fillStyle=TERC[t];g.fill(paths.terr[t])});
       DECO.d.forEach(d=>{if(!vis(d))return;g.fillStyle=d.k==='m'?'rgba(80,66,52,.45)':d.k==='d'?'rgba(230,200,140,.4)':'rgba(150,140,110,.3)';g.fill(d.path)});
       EA.ownMap.forEach((k,id)=>{if(k.startsWith('u:')&&vis(P[id])){g.fillStyle=keyColor(k)+'77';g.fill(P[id].path);g.globalAlpha=.6;skinFill(g,k,P[id].path,s);g.globalAlpha=1}})}
-    atlasRelief(g,paths);
+    if(!EA.pol)atlasRelief(g,paths);
     g.fillStyle='#17536a';DECO.l.forEach(d=>{if(vis(d))g.fill(d.path)});
-    if(s>.9){g.strokeStyle='rgba(24,95,119,.76)';g.lineWidth=.95/s;DECO.r.forEach(d=>{if(vis(d))g.stroke(d.path)})}
+    if(!EA.pol&&s>.9){g.strokeStyle='rgba(24,95,119,.76)';g.lineWidth=.95/s;DECO.r.forEach(d=>{if(vis(d))g.stroke(d.path)})}
     g.lineJoin='round';
     g.strokeStyle='rgba(28,44,48,'+Math.min(.68,.29+s*.072)+')';g.lineWidth=1/s;g.stroke(paths.borderP);
     g.strokeStyle='rgba(9,28,40,.84)';g.lineWidth=1.42/s;g.stroke(paths.borderC);
