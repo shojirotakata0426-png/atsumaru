@@ -1,0 +1,79 @@
+/* ホーム外からも開けるヘルプ、ゲーム案内、要望箱。 */
+:root{color-scheme:dark;--cream:#f3d99f;--page-line:#93b2e537;--dim:#c3d1e8}
+body:is(.guide,.requests){margin:0;font:16px/1.8 system-ui,"Hiragino Sans",sans-serif;background:linear-gradient(#162643,#0b1323 420px) #0b1323;color:#f6f9ff;min-height:100svh}
+:is(.guide,.requests,.admin,.early,.about) :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #94e6ff;outline-offset:2px}
+:is(.guide,.requests,.admin,.early,.about) :is(a,button,summary){touch-action:manipulation}
+:is(.guide,.requests) main{padding:calc(14px + env(safe-area-inset-top)) clamp(16px,4vw,22px) calc(44px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.guide a,.requests .top a{color:#b6dfff;text-underline-offset:4px}
+.guide a.top,.requests .top{display:flex;align-items:center;gap:10px;min-height:46px;font-size:17px;color:#fff;text-decoration:none;font-weight:800;margin:0 0 18px}
+.guide .top img{border-radius:11px}
+.guide h1,.requests .hero h1{font-size:clamp(22px,6.3vw,30px);line-height:1.45;letter-spacing:.01em;text-wrap:pretty}
+.guide .hero{max-height:300px;object-fit:cover;border-radius:20px;border:1px solid var(--page-line)}
+.guide img.art{height:clamp(155px,23svh,232px);object-fit:contain;background:radial-gradient(ellipse at bottom,#46568d,#162442 75%)}
+.guide img.art-business{object-fit:cover}
+.guide .lead,.guide dd{color:var(--dim)}
+.guide .doc{font-size:15.5px;line-height:1.9}
+.guide h2{border-left:3px solid var(--cream);font-size:19px;margin:32px 0 13px}
+.guide :is(ul,ol){padding-left:1.55em}
+.guide li::marker{color:var(--cream);font-weight:700}
+.guide :is(dt,li){margin-block:10px}
+.guide .rel{gap:12px}
+.guide .rel a{position:relative;padding:14px 29px 14px 16px;line-height:1.55;color:#fff;background:#17243b;border-color:var(--page-line)}
+.guide .rel a:after{content:'›';position:absolute;right:11px;top:calc(50% - 19px);color:var(--cream);font-size:22px}
+.guide .rel a span{margin-top:5px;display:block;font-size:13.5px;color:var(--dim)}
+.guide footer{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;border-top:1px solid var(--page-line);padding-top:12px;color:#aabdda}
+.guide footer a,.requests .top a,.admin .admin-back,.lost .return{display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;min-height:44px;font-size:14px;margin:0}
+.guide .cta,.requests .send,.requests .req-jump a:first-child{display:block;padding:14px;font-weight:800;color:#271f13;background:var(--cream);border-radius:15px;box-shadow:inset 0 1px #fff5;text-decoration:none;text-align:center}
+.guide .ctaw{max-width:400px;margin:24px auto}
+.lost main{max-width:400px;margin:auto;text-align:center}
+.lost .lost-star{object-fit:contain;margin-top:6vh}
+.lost p{font-size:14px;color:var(--dim)}
+.lost .return{margin-top:10px}
+.requests .hero{text-align:left;padding:0}
+.requests .hero p{font-size:14px;color:var(--dim)}
+.requests .req-jump{display:flex;align-items:center;gap:10px;margin:18px 0}
+.requests .req-jump a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--page-line);border-radius:15px;color:var(--dim);padding:8px 12px;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.requests .req-jump a:first-child{flex:1;padding:10px 6px}
+.requests :is(.card,.qa,.it){background:#152238;border-color:var(--page-line)}
+.requests #form,.requests #requests{scroll-margin-top:15px}
+.requests #form h2,.requests .qa h2{font-size:18px;margin:0 0 8px}
+.requests :is(.qa .sub,.who,.row,.lbl,.empty,.it .m){font-size:13px;color:var(--dim)}
+.requests :is(.top a,.tabs button,.ideas button,.qa-tp button,.qa-hit button,.qa-q,.cats button,#again,#qaAsk){min-height:44px;font-size:13.5px}
+.requests :is(.qa-tp button,.cats button){padding:8px 12px}
+.requests .qa-tp{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:3px}
+.requests .qa-tp button{flex:none}
+.requests :is(#form input,#qaQ,#body){background:#0a1324;border-color:#95b8eb66;font-size:16px}
+.requests .tabs{flex-wrap:wrap}
+.requests .tabs button{min-width:54px;padding:6px}
+.requests #qaAsk{display:inline-flex;align-items:center}
+.admin .admin-back{color:#cadfff;text-decoration:none;padding-left:0}
+.admin :is(.rf,.act button,.seg button,.aibar button,button){min-height:44px}
+.admin .seg,.admin .act,.admin .aibar{display:flex;flex-wrap:wrap;gap:7px}
+.admin :is(.card,.msg,.seg button){overflow-wrap:anywhere;min-width:0}
+.admin textarea{font-size:16px;max-width:100%}
+.early :is(.note,footer,#msg,small){font-size:13px;line-height:1.65}
+.early header span{letter-spacing:0}
+.early #msg:not(:empty){border-radius:12px;padding:10px;background:#30271e;color:#ffe5b4}
+.early :is(input,label){overflow-wrap:anywhere}
+.about #hd .cta-top,.about footer a{min-height:44px;display:inline-flex;align-items:center}
+.about #intro .iskip{color:#d9e5fc!important;min-height:44px}
+.about .hero .hplanet{pointer-events:none;z-index:0}
+.about .hero .hcard :is(h1,.sub,.chips,.pill){position:relative;z-index:1}
+@media(max-width:390px){
+ .about .hero .hplanet{scale:.7;transform-origin:top right;right:-12px}
+ .about .hero h1{font-size:clamp(36px,12.6vw,48px)!important}
+ .admin .card{padding:13px}
+ .requests .card,.requests .qa{padding:13px}
+ .requests .tabs h2{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.requests *,body.admin *,body.about *{transition:none!important;animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+  body.about #intro{display:none!important}
+  body.about.go .hero .hcard,body.about.go .hero h1 span,body.about.go .hero .sub,body.about.go .hero .chips,body.about.go .hero .pill,body.about.go header{animation:none!important;visibility:visible;opacity:1;transform:none;clip-path:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body.about.go .hero .chips span{animation:none!important;opacity:1!important;transform:none!important}
+}
+.guide .poker-art{isolation:isolate;position:relative;display:flex;align-items:center;aspect-ratio:1.89;border:1px solid var(--page-line);background:#061919;overflow:hidden;border-radius:20px;container-type:inline-size}
+.guide .poker-art img{z-index:-1;width:60%;height:100%;max-width:none;object-fit:cover;object-position:right center;position:absolute;right:0;top:0;margin:0;mask-image:linear-gradient(to right,transparent 1%,black 25%);-webkit-mask-image:linear-gradient(to right,transparent 1%,black 25%)}
+.guide .poker-art b{margin-left:5%;color:#f6e3b9;font:normal 22px/1.1 Georgia,serif;font-size:7.6cqw;letter-spacing:.02em}

@@ -1,0 +1,218 @@
+/* 惑星の入口とプレイ画面は planets.css に任せ、四季のあそびだけを補う。 */
+#sheet:is([data-k=shiki],[data-k^="shiki_"]) {
+  --accent:#91dbff;
+  max-height: min(92dvh, calc(100dvh - var(--safe-t) - 8px));
+  height: auto;
+  --sub: #ccd7ed;
+  --mute: #b3c2dd;
+}
+#sheet #shBody:has(.game-guide) .cta,
+#stage:has(.jp-wrap:not(.arc-play)):not(.gz-jump) .cta {
+  background:var(--accent,#ffce78)!important;color:#132035!important;
+  border:1px solid #fff4;border-radius:15px;box-shadow:inset 0 -3px 0 #0002!important;
+  min-height:46px;height:auto;padding:12px 10px;font-size:15px;font-weight:900
+}
+#sheet #shBody:has(.game-guide) .cta::after,
+#stage:has(.jp-wrap:not(.arc-play)):not(.gz-jump) .cta::after {display:none}
+#sheet #shBody:has(.game-guide) .cta:active,
+#stage:has(.jp-wrap:not(.arc-play)):not(.gz-jump) .cta:active {transform:translateY(1px);box-shadow:inset 0 2px 0 #0003!important}
+#sheet #shBody:has(.game-guide) {padding:12px 15px calc(18px + var(--safe-b,0px))}
+#sheet #shBody:has(.game-guide) > .card {padding:13px;background:#192338!important;border-color:#35435c!important;backdrop-filter:none;box-shadow:none}
+#sheet #shBody:has(.game-guide) h5,
+#stage #stBody:has(.code) .card h5 {font-size:13px;font-weight:800;color:#e2ebff;letter-spacing:.02em;margin-bottom:8px}
+#sheet #shBody:has(.game-guide) .btns {margin-top:12px;gap:9px}
+#sheet #shBody:has(.game-guide) .ghost,
+#stage #stBody .code + .btns .ghost {height:auto;min-height:46px;font-size:14px;padding:10px 6px;border-radius:14px;color:#f1f5ff;background:#233049!important;border-color:#415271!important;box-shadow:none}
+#sheet #shBody:has(.game-guide) .note,
+#stage #stBody:has(.code) .note {font-size:12.5px;color:#c2cde1;line-height:1.6;margin-top:8px}
+#sheet #shBody .game-guide {border-radius:16px;border:1px solid #344361;background:#161f33;color:#fff}
+#sheet #shBody .game-guide:not(:first-child) {margin-top:10px}
+#sheet .game-guide summary {list-style:none;position:relative;display:grid;gap:3px;cursor:pointer;padding:10px 34px 10px 14px;color:var(--accent);font-size:13px;font-weight:800}
+#sheet .game-guide summary::-webkit-details-marker {display:none}
+#sheet .game-guide summary span {color:#e6ecfa;font-size:14px;font-weight:600;line-height:1.5;text-wrap:pretty}
+#sheet .game-guide summary:after {content:'';position:absolute;width:8px;height:8px;right:16px;top:calc(50% - 7px);border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#sheet .game-guide[open] summary:after {transform:translateY(4px) rotate(225deg)}
+#sheet #shBody .game-guide .card {padding:10px 14px 12px!important;margin:0;box-shadow:none;border:0!important;border-top:1px solid #344361!important;border-radius:0!important;backdrop-filter:none;background:none!important}
+#sheet #shBody .game-guide h5 {display:none}
+#sheet .game-guide .mr-card-chr {display:none}
+#sheet .game-guide .rules {color:#c5d3ed;font-size:14px;line-height:1.65;padding-left:20px}
+#sheet .game-guide .rules li+li {margin-top:6px}
+#sheet .game-guide .rules li::marker {color:var(--accent);font-weight:800}
+#sheet #shBody .game-best {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px!important}
+#sheet #shBody .game-best h5 {margin:0}
+#sheet #shBody .game-best div {font:800 26px/1.4 system-ui!important;font-variant-numeric:tabular-nums!important;color:var(--accent);overflow-wrap:anywhere}
+#sheet #shBody .game-start {display:grid;grid-template-columns:1fr 1fr}
+#sheet #shBody .game-start .cta:only-child {grid-column:1/-1}
+#sheet #shBody .sk-prac h5 small {font-size:12px;color:var(--accent)}
+#sheet #shBody .fitd-p {font-size:13px;line-height:1.65;color:#cbd8eb}
+#sheet #shBody .fitd-card :is(.cta,.ghost){min-width:0;height:auto;line-height:1.45;font-size:14px}
+#sheet[data-k=shiki] .sk-card {padding:12px;gap:5px}
+#sheet[data-k=shiki] .sk-d {font-size:13px;color:#dae3f4}
+#sheet[data-k=shiki] .sk-b {align-self:stretch;color:var(--sc);background:#030b1d61;padding:6px 8px;font-size:13px;border-radius:10px}
+#sheet[data-k=shiki] .sk-card b {flex-wrap:wrap;gap:3px}
+#sheet[data-k=shiki] .sk-now {font-size:11px;right:6px}
+
+#sheet.planet-menu .planet-private input {font:700 17px system-ui;letter-spacing:.1em}
+#sheet.planet-menu .planet-private input::placeholder {color:#acbddc}
+#sheet.planet-menu .planet-private .inrow button {min-width:74px}
+#sheet.planet-menu .pub-r b {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet.planet-menu .pub h5 small {display:block;margin:3px 0 0;letter-spacing:0}
+#sheet.planet-menu .bar em {white-space:normal}
+#sheet:is([data-k=arcrank],[data-k=jumprank],[data-k=rogueRk]) :is(.rk,.rk-row) {min-height:54px}
+#sheet:is([data-k=arcrank],[data-k=jumprank],[data-k=rogueRk]) .ip-myrank {position:sticky;top:0;background:#172a45;border:1px solid #38587f;z-index:1;color:#d8e6fd;font-size:14px;padding:12px;border-radius:14px}
+#sheet :is(.rk-row,.rk) :is(.p,em,span:not(.av)),#stage .rk .p {font-variant-numeric:tabular-nums}
+
+/* ゲーム中のチャットを上部の専用スペースへ。描画、投票、全消去ボタンと重ねない。 */
+body.staging:not(.bw-on,.planet-stage) #qcBtn {top:calc(var(--safe-t,0px) + 10px);bottom:auto;right:calc(10px + env(safe-area-inset-right,0px));left:auto;width:44px;height:44px;border-radius:15px;background:#28344e;border:1px solid #43526f;font-size:19px}
+body.staging:not(.bw-on) #qcPanel {top:calc(var(--safe-t,0px) + 64px);right:10px;left:auto;bottom:auto;height:min(64dvh,410px)}
+body:not(.planet-stage) #stage:not(.gz-battle) > .st-head {min-height:64px;flex:none;gap:7px;padding:8px calc(62px + env(safe-area-inset-right,0px)) 8px 10px}
+body:not(.planet-stage) #stage:not(.gz-battle) #stIc {margin:0;flex:none}
+body:not(.planet-stage) #stage:not(.gz-battle) #stT {font-size:clamp(14px,4vw,18px);letter-spacing:0;line-height:1.3}
+body:not(.planet-stage) #stage:not(.gz-battle) #stS {margin:0;text-align:right;font-size:12px;line-height:1.4;flex-shrink:0}
+body:not(.planet-stage) #stage:not(.gz-battle) #stS:empty {display:none}
+body:not(.planet-stage) #stage:not(.gz-battle) .onl-b.st {margin:0 0 0 auto;padding:3px 6px}
+
+/* 対戦ロビー。部屋番号と開始操作は長い説明から独立させる。 */
+#stage.gz-quiz {--room-color:#ffbc8a}
+#stage.gz-mystery {--room-color:#c6adff}
+#stage.gz-chain,#stage.gz-draw {--room-color:var(--paint-accent)}
+#stage #stBody:has(.code) {padding:5px 13px calc(16px + var(--safe-b))}
+#stage #stBody .code {font:800 clamp(30px,8.8vw,40px)/1.3 ui-monospace,monospace;color:var(--room-color)!important;letter-spacing:.15em;margin:2px auto 6px;user-select:text;-webkit-user-select:text}
+#stage #stBody .code + .btns {gap:8px}
+#stage #stBody:has(.code) .card {background:#192439f5!important;backdrop-filter:none;border-color:#384761!important;padding:12px;margin-top:10px}
+#stage #stBody .mem {font-size:13px;max-width:100%;overflow-wrap:anywhere}
+#stage #stBody .mems {gap:6px}
+#stage #stBody .hostb {font-size:11px;flex-shrink:0}
+#stage #stBody .vote {gap:6px}
+#stage #stBody .vote .sel {color:#101c2c!important;background:var(--room-color,var(--accent))!important;border-color:#fff6!important}
+#stage #stBody .vote .sel:disabled {opacity:.86}
+#stage #stBody .btns {margin-top:14px}
+#stage #stBody .mchat:empty {min-height:0;height:0;padding:0}
+#stage #stBody :is(.my-hb,.hint,.clue,.es-topic,.es-rt,.dq-log,.vote) {overflow-wrap:anywhere}
+#stage #stBody .role {background:#252344;border-color:#726397}
+#stage #stBody .role small {color:#e2d3ff;font-size:13px;letter-spacing:.08em}
+#stage .choices .ch:not(:is(.sel,.ok,.ng,.dim)) {background:#23314b;border-color:#526381}
+#stage .choices .ch.ok {box-shadow:inset 0 0 0 2px #7dffb2}
+#stage .rk.mine {border-color:#90ddff!important;background:#173751}
+#stage .q-res-ic {width:68px;height:68px;margin:6px auto}
+#stage #stBody .btns:has(#qAgain) {display:grid;grid-template-columns:1fr 1fr}
+#stage #qAgain {grid-column:1/-1}
+#stage #stBody .btns:has(#qAgain) .tg-1tap {grid-column:1/-1;order:3;margin-top:0}
+#stage .q-res-ic+.win {margin:0;font-size:29px}
+#stage .code~.card .rules {line-height:1.6;font-size:13px}
+#stage #stBody .code~.card.mr-card {padding-left:60px!important}
+#stage .code~.card .mr-card-chr {width:44px;height:46px}
+#stage #stBody .code~.card .mr-tag {display:none}
+#stage #stBody .code~.btns:has(#myStart,#esStart) {position:sticky;bottom:calc(-16px - var(--safe-b));z-index:2;padding:10px 13px calc(12px + var(--safe-b));margin-inline:-13px;background:#10192c;border-top:1px solid #40516b}
+#stage #stBody .btns:has(#qAgain) .ghost {margin:0;font-size:13px}
+
+#stage #stBody:has(#myStart,#esStart) {scroll-padding-bottom:calc(74px + var(--safe-b))}
+#stage .code~.btns:has(#myStart,#esStart) .cta:disabled {color:#d4deed!important;background:#31415c!important;opacity:1}
+#stage .dq-scores {overflow-x:auto;scrollbar-width:thin}
+#stage .dq-scores .dqs {flex:none}
+#stage .es-stamps button,#stage .gst-b {min-height:44px}
+#stage .es-rev .es-rh {flex-wrap:wrap}
+#stage .es-rev .es-ri {border-color:#42516b;background:#182339}
+#stage .es-rt {font-size:18px}
+
+/* プレイ前と結果画面。スコアと成績が背景に埋もれないようにする。 */
+body:not(.planet-stage) #stage .jp-wrap {height:100%;min-height:0}
+body:not(.planet-stage) #stage .jp-hud div {background:#0b142ac9;color:#fff;min-width:64px;padding:5px 10px;border:1px solid #ffffff2e;border-radius:13px;font-variant-numeric:tabular-nums}
+body:not(.planet-stage) #stage .jp-hud small {font:700 11px/1.25 system-ui;letter-spacing:.08em;color:#c5d5ee}
+body:not(.planet-stage) #stage .jp-hud div b {font:800 21px/1.2 system-ui}
+body:not(.planet-stage) #stage .jp-hud div:last-child b {color:#ffde8e}
+body:not(.planet-stage) #stage .jp-ov {padding:14px 12px calc(16px + var(--safe-b));justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+body:not(.planet-stage) #stage .jp-ov>*>* {flex-shrink:0;max-width:100%}
+body:not(.planet-stage) #stage .jp-ov>:first-child>:first-child {margin-top:auto}
+body:not(.planet-stage) #stage .jp-ov>:last-child>:last-child {margin-bottom:auto}
+body:not(.planet-stage) #stage .jp-ov .jp-t {font-size:clamp(23px,7vw,32px);text-align:center}
+body:not(.planet-stage) #stage .jp-ov :is(.jp-s,.jp-rank) {font-size:14px;color:#e0eafd;line-height:1.6;text-align:center;text-wrap:balance}
+body:not(.planet-stage) #stage .jp-ov .jp-sc {font:900 clamp(40px,13vw,60px)/1.15 system-ui;font-variant-numeric:tabular-nums}
+body:not(.planet-stage) #stage .jp-ov .jp-btns {width:min(94%,320px)}
+body:not(.planet-stage) #stage .ar-mr {width:min(100%,380px);gap:6px}
+body:not(.planet-stage) #stage .ar-mr .mr-card-chr {flex:0 0 42px;height:46px}
+body:not(.planet-stage) #stage .ar-mr .ar-mrb {padding:12px 13px;max-height:45dvh;scrollbar-width:thin;background:#fff9fc;box-shadow:0 0 0 1px #ffe5f0,0 6px 16px #060f293d}
+body:not(.planet-stage) #stage .ar-mr .ar-mrb > b {background:none;color:#9c3165;font-size:13px;padding:0}
+body:not(.planet-stage) #stage .ar-mr .ar-mrb ol {font-size:13px;line-height:1.65;font-weight:500}
+body:not(.planet-stage) #stage .ar-mr .ar-mrb ol b {color:#a42159}
+body:not(.planet-stage) #stage .ar-mr .ar-mrb li+li {margin-top:4px}
+
+#hrUI #hrOv .hr-rank summary {min-height:44px;line-height:44px}
+#hrUI #hrOv .hr-rank div span {overflow-wrap:anywhere}
+#hrUI #hrOv .hr-rank div b {flex:none}
+#liveUI .lh #lvX {min-height:44px;min-width:44px;white-space:nowrap}
+#liveUI #lvB {overflow-y:auto;justify-content:safe center;padding-block:10px}
+#liveUI #lvB > * {flex-shrink:0}
+@media (max-width:500px) {
+  #liveUI > .lh {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+  #liveUI #lvP {grid-column:1;text-wrap:balance}
+  #liveUI #lvX {grid-column:2;grid-row:1/3}
+}
+#liveUI .ch button {min-height:52px;overflow-wrap:anywhere}
+#liveUI .ch button.me {box-shadow:inset 0 0 0 2px #ffd23f}
+#liveUI .ch button.ok:before {content:'○ ';font-weight:900}
+
+#stage .ip-item .ic {white-space:normal;min-width:0;max-width:38%;overflow-wrap:anywhere}
+#stage .ip-item .ic small {font-size:11px}
+#stage .ip-ach {overflow-wrap:anywhere}
+
+/* 横持ちのバトル。試合中のスティックや攻撃判定は変えない。 */
+#bwRot .bw-rot-back,#brawl :is(.bw-back,.bw-btn-y,.bw-btn-g) {min-height:44px}
+#brawl :is(.bw-btn-y,.bw-btn-g,.bw-back,.bw-mcard,.bw-hs button,.bw-card):focus-visible {outline:3px solid white;outline-offset:2px}
+#brawl .bw-hs button b:not(.bw-gear) {font-size:11px}
+#brawl .bw-mcard .bw-tag {font-size:12px}
+#brawl .bw-modebtn {gap:4px}
+#brawl .bw-modebtn small {font-size:11px;white-space:normal}
+#brawl .bw-modebtn b {font-size:14px;white-space:normal;line-height:1.2}
+#brawl .bw-modebtn span {font-size:11px}
+#brawl .bw-modebtn i {font-size:18px}
+#brawl .bw-first {background:#b83829;animation:none}
+#brawl .bw-mbox {max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 30px);overflow-y:auto}
+@media (orientation:landscape) and (max-height:430px) {
+  #brawl .bw-hm {column-gap:8px;row-gap:5px;grid-template-columns:64px minmax(0,1fr) minmax(292px,43%)}
+  #brawl .bw-hm>.bw-bottom .bw-modebtn {flex-basis:56%}
+  #brawl .bw-hm .bw-play {font-size:23px;min-height:62px;white-space:nowrap}
+  #brawl .bw-hm .bw-hs button {height:clamp(47px,14dvh,54px);width:64px;border-width:8px}
+  #brawl .bw-hm .bw-hs button .bw-ic {height:20px;width:20px}
+  #brawl .bw-hm .bw-hs button b:not(.bw-gear) {font-size:10px}
+  #brawl .bw-hm .bw-hs button .bw-gear {font-size:19px}
+}
+@media (max-height:680px) {
+  #stage .q-res-ic {width:48px;height:48px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #stage :is(.rp,.ch,.rk,.mr-card-chr,.ip-gold,.jp-new,.jp-sc,.win,.es-ri,.es-progress i,.radar i),
+  #brawl :is(.bw-atk,.bw-hs button.glow,.bw-super.ready,.bw-ch,.bw-grp,.bw-hero),
+  #sheet :is(.game-guide,.sk-card,.game-best),#hrUI .ttl {animation:none!important}
+}
+
+/* 縦の短い端末。練習・入室・日替わりをスクロールせずに選べるようにする。 */
+body:has(#sheet.planet-menu.on) #qcBtn,
+body:has(#stage.es-shared.on) #qcPanel {display:none!important}
+body.planet-stage #stage .onl-b.st {display:none!important}
+#stage #stBody .code~.btns :is(#myStart,#esStart):enabled {
+  background:var(--room-color)!important;color:#142136!important;
+  border:none;box-shadow:inset 0 -3px 0 #0002!important;
+}
+#sheet.planet-menu #shBody > .btns:has(#qmGo,#arGo,#jpGo,#rwGo),
+#stage.gz-draw #stBody .btns:has(#dqRetry) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
+}
+#sheet.planet-menu #shBody > .btns:has(#qmGo,#arGo,#jpGo,#rwGo) button,
+#stage.gz-draw #stBody .btns:has(#dqRetry) button {
+  min-width:0;font-size:14px;line-height:1.4;padding:10px 4px;text-wrap:balance;margin-top:0
+}
+#stage.gz-draw #dqRoom {grid-column:1/-1}
+@media (max-height:650px) {
+  #sheet.planet-menu #shBody {padding-block:9px calc(12px + var(--safe-b,0px))}
+  #sheet.planet-menu #shBody .planet-modes {margin:8px 0}
+  #sheet.planet-menu #shBody .planet-guide {margin-bottom:8px}
+  #sheet.planet-menu #shBody .btns,#sheet.planet-menu #shBody .note {margin-top:8px}
+  #sheet.planet-menu #shBody .pub,#sheet.planet-menu #shBody .planet-private {padding:10px 12px}
+  #sheet.planet-menu #shBody .planet-private h5 {margin-top:0}
+  #sheet.planet-menu #shBody .pub-empty {padding:2px 0}
+  #stage.gz-draw #stBody:has(#dqRetry) .es-padwrap {width:min(100%,max(176px,calc(100dvh - 377px)))}
+  #stage.gz-draw #stBody:has(#dqRetry) .center {margin-top:0!important}
+  #stage.gz-draw #stBody .btns:has(#dqRetry) {margin-top:6px}
+  #stage.gz-draw #stBody .btns:has(#dqRetry) button {min-height:46px;height:auto;font-size:13px;padding-inline:2px}
+}

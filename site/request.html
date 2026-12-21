@@ -55,31 +55,32 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 .qa-none{font-size:13px;color:#c3c7ee;text-align:center;padding:12px 6px;line-height:1.7}.qa-none a{color:var(--y);font-weight:800}
 .qa-hit{margin-top:10px;border:1px dashed rgba(160,175,255,.35);border-radius:14px;padding:9px 11px;font-size:12.5px;color:#cfd3ff;animation:qaUp .3s both}.qa-hit b{display:block;margin-bottom:4px;color:#fff}.qa-hit button{display:block;width:100%;text-align:left;border:0;background:none;color:#ffe6a6;font-size:13px;font-weight:700;padding:5px 0;font-family:inherit}
 @media (prefers-reduced-motion:reduce){.qa-i,.qa-hit{animation:none}.qa-a,.qa-a p,.qa-q i{transition:none}.hero .bulb{animation:none}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="/ui-pages.css?v=286"></head><body class="requests"><main>
 <div class="top"><img src="icon-192.png" alt="アツマル" width="34" height="34"><b>アツマル</b><a href="./">アツマルを開く</a></div>
-<div class="hero"><span class="bulb">💡</span><h1>アツマルへのリクエスト</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
+<div class="hero"><h1>要望箱</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
 
+<nav class="req-jump" aria-label="要望箱のメニュー"><a href="#form">リクエストを書く</a><a href="#requests">みんなの声</a></nav>
 <section class="qa" id="qa"><h2>しくみQ&amp;A</h2><p class="sub">送る前に、ここで答えがすぐ見つかるかも。見つからない質問は、下から送ってね（運営が12時間ごとに読んで、答えます）。答えは、アップデートのたびに見直しています。</p>
-<div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" type="search" maxlength="40" placeholder="知りたいこと（例：貯金、馬、核、引き継ぎ）" enterkeyhint="search"></div>
+<div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" aria-label="しくみを検索" type="search" maxlength="40" placeholder="知りたいこと（例：貯金、馬、核、引き継ぎ）" enterkeyhint="search"></div>
 <div class="qa-tp" id="qaT"></div><div class="qa-l" id="qaL"></div></section>
 
-<div class="card" id="form">
+<div class="card" id="form" tabindex="-1"><h2>リクエストを書く</h2>
   <div style="margin-bottom:16px;font-size:13px;line-height:1.6">ここに送った内容はみんなに公開されます。本名や連絡先は書かないでね。<a href="./?bug=1" style="display:block;padding:12px 0;color:inherit;font-weight:bold;text-decoration:underline">運営にだけ相談する（別の画面で入力）</a></div>
   <p class="lbl">なにについて？</p>
   <div class="cats" id="cats"></div>
-  <textarea id="body" maxlength="600" placeholder=""></textarea>
+  <textarea id="body" aria-label="公開するリクエスト" maxlength="600" placeholder=""></textarea>
   <div class="ideas" id="ideas"></div>
   <div id="qaHit"></div>
-  <input id="name" maxlength="20" placeholder="なまえ（なくてもOK）" style="display:none">
+  <input id="name" aria-label="ニックネーム（任意）" maxlength="20" placeholder="なまえ（なくてもOK）" style="display:none">
   <div class="row"><span id="hint">みんなに公開されるよ</span><span><b id="n">0</b>/600</span></div>
   <button class="send" id="send">公開して送る</button>
   <p class="who" id="who"></p>
 </div>
 <div class="card done" id="done"><div class="big">🎉</div><b>とどいた！ありがとう！</b><p>みんなのリクエストは下にのってるよ。<br>同じ気持ちのものには「それな！」してね</p><button id="again">もうひとつ送る</button></div>
 
-<div class="tabs"><h2>みんなのリクエスト</h2><button data-s="new" class="on">新着</button><button data-s="top">人気</button></div>
+<div class="tabs" id="requests" tabindex="-1"><h2>みんなのリクエスト</h2><button data-s="new" class="on">新着</button><button data-s="top">人気</button></div>
 <div class="list" id="list"><div class="empty">読みこみ中…</div></div>
-</main><div class="toast" id="toast"></div>
+</main><div class="toast" role="status" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SB_URL='https://xzofibxlfescszjhrjyd.supabase.co',SB_KEY='sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl';

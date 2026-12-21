@@ -398,8 +398,8 @@ body.go .hero .scroll-cue{animation:softIn .8s ease 1.6s forwards!important}
 header{transition-delay:.6s!important}
 @media (prefers-reduced-motion:reduce){.hero h1 .l1,.hero h1 .l2,.hero h1 .l3{clip-path:none;transform:none}}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="/ui-pages.css?v=286"></head>
+<body class="about">
 <div id="intro"><div class="ib"><img class="iic" src="lp/icon.webp" alt=""><div class="iword"><i style="--k:0">ア</i><i style="--k:1">ツ</i><i style="--k:2">マ</i><i style="--k:3">ル</i></div><div class="iline"></div><div class="isub">GATHER &amp; PLAY</div></div><div class="iskip">TAP TO SKIP</div></div><div class="flash"></div>
 <div class="sky"></div><canvas id="stars"></canvas><div class="aurora"></div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -414,10 +414,10 @@ header{transition-delay:.6s!important}
   <div class="hero-bg"></div><div class="shock"></div>
   <div class="hcard">
     <div class="hplanet"><i class="sp"></i><i class="rg"></i><i class="mn"></i></div>
-    <span class="pill">FREE<b>・</b>NO SIGN UP</span>
+    <span class="pill">ATSUMARU<b>・</b>FREE</span>
     <h1><span class="l1">友だちと</span><br><span class="acc l2">集まって</span><br><span class="l3">遊ぼう。</span></h1>
     <p class="sub">国を取り合う世界大戦、株と会社経営、競馬、早押しクイズ、お絵かき。リンクを送るだけで、みんなで集まって遊べるゲームを集めました。</p>
-    <div class="chips"><span>✦ 15以上のゲーム</span><span>✦ ぜんぶ無料</span><span>✦ 登録なし</span></div>
+    <div class="chips"><span>✦ 15以上のゲーム</span><span>✦ ぜんぶ無料</span><span>✦ スマホ対応</span></div>
   </div>
   <div class="scroll-cue">SCROLL</div>
 </div>
@@ -466,7 +466,7 @@ header{transition-delay:.6s!important}
 <script>
 function go(){location.href='./'}
 const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W,H,lastT=0,scrT=0;
-const LITE=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(LITE)document.documentElement.classList.add('lite');
+const LITE=matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(LITE)document.documentElement.classList.add('lite');
 function rs(){const d=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);st=[];const n=Math.min(90,W/5);for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,a:Math.random()*6,s:Math.random()*.05+.01})}
 rs();let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(Math.abs(innerWidth-W)>2)rs()},250)});
 addEventListener('scroll',()=>{scrT=performance.now()},{passive:true});
