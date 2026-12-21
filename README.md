@@ -4,3 +4,17 @@
 
 - `site/` … 公開されるファイル（Cloudflare Pages）
 - `main` に push すると、GitHub Actions が自動で Cloudflare Pages（プロジェクト `atsumaru`）に公開します。
+
+## 公開前の確認
+
+Node.js 24 でリポジトリの直下から `node --test checks/*.test.mjs` を実行します。追加のパッケージや実アカウントは不要です。本体だけなら `RELEASE_SCOPE=site node --test checks/*.test.mjs`、仲間サイトだけなら `RELEASE_SCOPE=lp node --test checks/release.test.mjs` で確認できます。
+
+- 本体のリリースでは `site/version.json`、メイン画面の `UPD.v` とエラー報告の版を合わせます。履歴は `UPD_REL` の先頭に追加します。過去101件は `updates-286.json` に保存しています。
+- `site/vendor` のファイルは配信後に同じ名前で差し替えません。更新時は配布パッケージと照合して、新しい版を含むファイル名、ライセンス、HTMLの参照先、テストのハッシュを一緒に更新します。
+- 公開後は本番の `/version.json` と `/api/ping`、初回と既存アカウントの入室、通信復帰を確認します。プレイ中の端末には次回起動まで更新を強制しません。
+
+## 障害が出たとき
+
+1. Cloudflare Pages の atsumaru で、正常だったコミットと公開日時を照合します。起動不能など緊急時はそのデプロイへロールバックします。
+2. 競合する更新がないか main を確認し、原因の変更だけを取り消すプルリクエストを作ります。本体の版は新しい番号に進め、テストを通してから反映します。
+3. もう一度公開先の版と起動を確認します。サイトを戻してもDBの状態は変わりません。プレイヤーのデータを巻き戻す操作は分けて判断します。

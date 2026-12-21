@@ -1,9 +1,5 @@
 name: 誘導サイトをCloudflare Pagesに公開
 
-# lp/<フォルダ>/ ひとつが、独立した Cloudflare Pages のプロジェクト1つになる。
-# lp/<フォルダ>/site.json の "project" がプロジェクト名、public/ が公開するファイル。
-# プロジェクトが無ければ作り、公開後の URL を lp/urls.json に書き戻す。
-
 on:
   push:
     branches: [main]
@@ -15,66 +11,110 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
+# 別フォルダへの連続 push で、待機中の公開が取り消されないようにする。
 concurrency:
   group: lp-deploy
-  cancel-in-progress: false
+  queue: max
 
 jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/checks.yml
+    with:
+      scope: lp
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 45
+    outputs:
+      updates: ${{ steps.publish.outputs.updates }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.checks.outputs.commit }}
+          persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
-      - name: 公開するフォルダを決める
-        id: pick
+          node-version: "24"
+          package-manager-cache: false
+      - name: 公開ツールを準備
+        run: npm install --prefix "$RUNNER_TEMP/pages" --no-fund --no-audit wrangler@4.176.0
+      - name: この変更で対象になった仲間サイトを検査済みの版から公開
+        id: publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
-            dirs=$(ls -d lp/*/ 2>/dev/null | cut -d/ -f2)
-          else
-            base="${{ github.event.before }}"
-            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base" 2>/dev/null; then base="HEAD~1"; fi
-            dirs=$(git diff --name-only "$base" HEAD -- lp/ | awk -F/ 'NF>2{print $2}' | sort -u)
-          fi
-          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
-          echo "公開するフォルダ: $dirs"
-      - name: 公開
-        if: steps.pick.outputs.dirs != ''
-        run: |
-          [ -f lp/urls.json ] || echo '{}' > lp/urls.json
-          fail=0
-          for d in ${{ steps.pick.outputs.dirs }}; do
-            [ -f "lp/$d/site.json" ] && [ -d "lp/$d/public" ] || { echo "skip $d（site.json か public/ が無い）"; continue; }
-            p=$(jq -r '.project' "lp/$d/site.json")
-            echo "::group::$d → $p"
-            if ! npx -y wrangler@4 pages project list 2>/dev/null | grep -qw "$p"; then
-              npx -y wrangler@4 pages project create "$p" --production-branch=main || echo "作成に失敗（もうある可能性）"
+          set -euo pipefail
+          wrangler="$RUNNER_TEMP/pages/node_modules/.bin/wrangler"
+          if [[ "$ALL" != true ]]; then
+            if [[ -z "$BEFORE" || "$BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+              BEFORE="$GITHUB_SHA^"
             fi
-            if npx -y wrangler@4 pages deploy "lp/$d/public" --project-name="$p" --branch=main --commit-dirty=true; then
-              sub=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-                "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$p" | jq -r '.result.subdomain // empty')
-              [ -n "$sub" ] || sub="$p.pages.dev"
-              tmp=$(mktemp); jq --arg d "$d" --arg u "https://$sub/" --arg p "$p" --arg t "$(date -u +%FT%TZ)" \
-                '.[$d] = {project:$p, url:$u, deployed:$t}' lp/urls.json > "$tmp" && mv "$tmp" lp/urls.json
-              echo "公開できた: https://$sub/"
+            git diff --no-renames --name-only "$BEFORE" "$GITHUB_SHA" -- lp/ | cut -d/ -f2 > "$RUNNER_TEMP/dirs"
+          fi
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          project_info() {
+            curl -sS --max-time 20 --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/$1"
+          }
+          updates='{}'
+          fail=0
+          for meta in lp/*/site.json; do
+            d=$(basename "$(dirname "$meta")")
+            [[ "$d" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || continue
+            if [[ "$ALL" != true ]] && ! grep -Fxq "$d" "$RUNNER_TEMP/dirs"; then continue; fi
+            p=$(jq -er '.project' "$meta")
+            [[ "$p" =~ ^[a-z0-9][a-z0-9-]*$ && "$p" != atsumaru ]]
+            echo "::group::$d → $p"
+            if ! project_info "$p" | jq -e '.success' >/dev/null; then
+              "$wrangler" pages project create "$p" --production-branch=main || echo "既存のプロジェクトか確認します"
+            fi
+            if "$wrangler" pages deploy "lp/$d/public" --project-name="$p" --branch=main --commit-dirty=true &&
+               sub=$(project_info "$p" | jq -er '.result.subdomain') && [[ "$sub" =~ ^[a-z0-9-]+\.pages\.dev$ ]]; then
+              updates=$(jq -c --arg d "$d" --arg p "$p" --arg u "https://$sub/" \
+                '.[$d]={project:$p, url:$u, deployed:(now|todateiso8601)}' <<< "$updates")
+              echo "- [$d](https://$sub/)" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "::error::$d の公開に失敗"; fail=1
+              echo "::error::$d の配信またはURL確認に失敗しました"
+              fail=1
             fi
             echo "::endgroup::"
           done
+          echo "updates=$updates" >> "$GITHUB_OUTPUT"
+          exit "$fail"
+
+  # 配信ジョブはGitHubに書き込めない。成功したURLの反映だけ別の権限で行う。
+  record:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.outputs.updates != '' && needs.deploy.outputs.updates != '{}' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 配信済みのURLを記録
+        env:
+          UPDATES: ${{ needs.deploy.outputs.updates }}
+        run: |
+          set -euo pipefail
+          jq --argjson updates "$UPDATES" '. + $updates' lp/urls.json > "$RUNNER_TEMP/urls.json"
+          mv "$RUNNER_TEMP/urls.json" lp/urls.json
           if ! git diff --quiet -- lp/urls.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
             git add lp/urls.json
             git commit -m "誘導サイトのURLを記録 [skip ci]"
-            git pull --rebase -q origin main && git push origin HEAD:main
+            git pull --rebase -q origin main
+            git push origin HEAD:main
           fi
-          exit $fail
