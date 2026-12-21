@@ -190,7 +190,7 @@ async function rpc(fn,args,quiet){const scope=generation,w=EA.wid;const ae=docum
           if(!quiet)toast('この操作は公式サーバー専用です');return null
         }
         res=await sb.rpc('ax_rpc',{p_w:w,p_fn:fn,p_args:args||{}});
-      }else res=await (window.edgeRpc?window.edgeRpc(fw,args||{}):sb.rpc(fw,args||{}));
+      }else res=await (fn!=='geo_world'&&window.edgeRpc?window.edgeRpc(fw,args||{}):sb.rpc(fw,args||{}));
       if(scope!==generation)return null
     }catch(e){res={error:{message:'network '+(e&&e.message||'')}}}const{data,error}=res;
     if(!error){if(data&&data.ok===false&&!quiet)advSay(data.msg||'できませんでした','warn');return data}
@@ -212,10 +212,19 @@ async function refreshWorld(){const w=await rpc('geo_world',{p_v:EA.wv},true);if
   const old=EA.ownMap;EA.ownMap=new Map(w.own.map(x=>[x[0],x[1]]));
   if(EA.world&&old){const mk=myKey();EA.ownMap.forEach((k,id)=>{if(k===mk&&old.get(id)!==mk)fxClaim(id)})}
   EA.claims=new Map((w.claims||[]).map(c=>[c[0],c]));
+  const sight=new Set(w.sight||[]),prior=EA.world;
+  for(const id in PI)if(PI[id].observed!==sight.has(+id))delete PI[id];
   const oldB=new Set((EA.world&&EA.world.battles||[]).map(b=>b.prov));
   let warPrev=null;try{if(EA.world&&old&&EA.rel){const mk0=myKey();warPrev=[];Object.values(EA.rel).forEach(r=>{if(r.war&&(r.a===mk0||r.b===mk0)){const e=r.a===mk0?r.b:r.a;let n=0;old.forEach(k=>{if(k===e)n++});if(n>0)warPrev.push([e,n,keyName(e)])}})}}catch(e){warPrev=null}
   EA.world=w;EA.nat={};w.nations.forEach(n=>EA.nat[n.k]=n);EA.rel={};(w.rel||[]).forEach(r=>{EA.rel[r.a+'|'+r.b]=r});try{calcFront()}catch(e){}EA.bat=new Set(w.battles.map(b=>b.prov));
-  oldB.forEach(p=>{if(!EA.bat.has(p))fxEnd(p)});
+  oldB.forEach(p=>{if(sight.has(p)&&!EA.bat.has(p))fxEnd(p)});
+  if(EA.panelKey?.startsWith('ar:')&&!w.armies.some(a=>a.id===EA.army))closePanel();
+  if(EA.panelKey?.startsWith('prov:')&&prior){
+    const id=EA.sel,rows=v=>JSON.stringify(v.armies.filter(a=>a.prov===id));
+    if(sight.has(id)!==prior.sight?.includes(id)||rows(w)!==rows(prior)){
+      selectProv(id,EA.provTab,true);if(!PI[id])fetchPI(id)
+    }
+  }
   try{if(warPrev&&warPrev.length)warWinCheck(warPrev,old)}catch(e){}
   EA.dirty=true;ovDirty=true;hud();try{alertCheck()}catch(e){}try{bossWatch()}catch(e){}}
 async function refreshMe(){if(!EA.alli||Date.now()-(EA.alliAt||0)>60000)try{alliLoad()}catch(e){}if(!me){EA.me=null;return}const m=await rpc('geo_me',{},true);if(!m||m.ok===false)return;const before=EA.me;EA.me=m;if(EA.on&&(!before||!!before.n?.alive!==alive()||$('axBadge').hidden))frontier?.badge();diffMe(before,m);try{bplanTimer(m)}catch(e){}try{repWatch(before,m);const nb=document.querySelector('#eaNav [data-nv="army"]');if(nb)nb.classList.toggle('ea-has-report',(m.rep_n|0)>0)}catch(e){}hud();missionCard();timersDock();if(EA.panelKey)rerenderPanel()}
@@ -720,10 +729,10 @@ function mapResize(){
   V.w=innerWidth;V.h=innerHeight;clampV();
   // スマホの実画素を活かし、大画面・低メモリ端末では総画素数で制限する。
   const pixels=navigator.deviceMemory&&navigator.deviceMemory<=4?1850000:2800000;
-  V.dpr=Math.min(3,window.devicePixelRatio||1,Math.max(1,Math.sqrt(pixels/Math.max(1,V.w*V.h))));
+  V.dpr=Math.min(3.5,Math.max(2,window.devicePixelRatio||1),Math.max(1,Math.sqrt(pixels/Math.max(1,V.w*V.h))));
   const w=Math.round(V.w*V.dpr),h=Math.round(V.h*V.dpr);
   if(c.width!==w||c.height!==h){c.width=w;c.height=h}
-  mctx=c.getContext('2d',{alpha:false});ARMS=[];BOSSES=[];EA.dirty=true
+  mctx=c.getContext('2d',{alpha:false});mctx.imageSmoothingQuality='high';ARMS=[];BOSSES=[];EA.dirty=true
 }
 function s2w(x,y){return [(x-V.w/2)/V.s+V.cx,(y-V.h/2)/V.s+V.cy]}
 const mapEdge=merc(0,84)[1];
@@ -804,7 +813,7 @@ function atlasRelief(g,paths){
     if(!pattern?.setTransform)return;
     pattern.setTransform(new DOMMatrix().scale(S/n));reliefPattern=pattern;
   }
-  g.fillStyle=reliefPattern;g.globalAlpha=(EA.pol?.23:.39)*Math.min(1,6/V.s);
+  g.fillStyle=reliefPattern;g.globalAlpha=(EA.pol?.31:.42)*Math.max(.57,Math.min(1,8/V.s));
   if(paths.overview){
     g.globalCompositeOperation='source-atop';g.fillRect(0,0,S,S);g.globalCompositeOperation='source-over';
   }else for(const p of paths.land)g.fill(p.path);
@@ -938,7 +947,7 @@ function atlasLand(g,s,paths,vis,mk){
     g.fillStyle='#17536a';DECO.l.forEach(d=>{if(vis(d))g.fill(d.path)});
     if(s>.9){g.strokeStyle='rgba(24,95,119,.76)';g.lineWidth=.95/s;DECO.r.forEach(d=>{if(vis(d))g.stroke(d.path)})}
     g.lineJoin='round';
-    g.strokeStyle='rgba(28,44,48,'+Math.min(.59,.24+s*.072)+')';g.lineWidth=.84/s;g.stroke(paths.borderP);
+    g.strokeStyle='rgba(28,44,48,'+Math.min(.68,.29+s*.072)+')';g.lineWidth=1/s;g.stroke(paths.borderP);
     g.strokeStyle='rgba(9,28,40,.84)';g.lineWidth=1.42/s;g.stroke(paths.borderC);
     g.strokeStyle='rgba(209,245,234,.86)';g.lineWidth=1.02/s;g.stroke(paths.coast);
     EA.ownMap.forEach((k,id)=>{
@@ -1005,7 +1014,7 @@ function drawLabels(g){
   // データの取得順に左右されず、自国、選択した国、表示中の国を優先する。
   NL.sort((a,b)=>b.me-a.me||b.focus-a.focus||Number(!!b.prev)-Number(!!a.prev)||b.main-a.main||b.area-a.area||a.id-b.id).forEach(l=>{
     if(nameCount>=nameLimit||pins.has(l.key))return;
-    const N=l.N,tag=l.main&&N.al&&N.al.tag,fw=l.main?21:15,fh=l.main?14:10,w=l.tw+fw+18,h=l.main?25:20;
+    const N=l.N,tag=l.main&&N.al&&N.al.tag?.trim()!==N.name.trim()&&N.al.tag,fw=l.main?21:15,fh=l.main?14:10,w=l.tw+fw+18,h=l.main?25:20;
     const ax=l.x,ay=l.y+(l.main?40:14),extra=tag?15:0;
     let x,y;
     const slots=l.me||l.focus?[...offsets,[0,-78],[0,113],[.78,80],[-.78,80]]:offsets;
@@ -1024,7 +1033,7 @@ function drawLabels(g){
     }
     box(x,y,w,h,l.me?'#0a3238':'rgba(7,24,36,.94)',edge,6);
     const im=flagBitmap(N.flag);if(im.complete&&im.naturalWidth)g.drawImage(im,x-w/2+6,y-fh/2,fw,fh);
-    g.font=l.main?'900 13px sans-serif':'800 10.5px sans-serif';g.fillStyle='#fffbed';g.fillText(N.name,x+fw/2+2,y+.5);
+    g.font=l.main?'700 14px sans-serif':'700 12px sans-serif';g.fillStyle='#fffbed';g.fillText(N.name,x+fw/2+2,y+.5);
     if(tag){g.font='800 10px sans-serif';const wt=g.measureText(tag).width+14;
       box(x,y-20,wt,14,'#142535',N.al.color||edge,4);g.fillStyle='#f6f3e9';g.fillText(tag,x,y-19.5)}
   });
@@ -1119,7 +1128,7 @@ function natLabels(g,s){
     }
     if(id==null)continue;
     const p=P[id],main=group===clusters[key][0]||key===mk||key===focus;
-    g.font=main?'900 13px sans-serif':'800 10.5px sans-serif';
+    g.font=main?'700 14px sans-serif':'700 12px sans-serif';
     L.push({N,key,id,x:wrapX(p.lx),y:sy(p.ly)-(main?40:14),main,area:group.area,
       tw:g.measureText(N.name).width,me:key===mk,focus:key===focus,prev:prev?.id===id?prev:null})
   }
@@ -1127,7 +1136,7 @@ function natLabels(g,s){
   if(s>=2.8&&EA.ownMap.size){
     const id=provAtW(V.cx,V.cy),key=id==null?null:EA.ownMap.get(id),N=EA.nat[key];
     if(N&&!L.some(l=>l.key===key)){
-      g.font='900 13px sans-serif';
+      g.font='700 14px sans-serif';
       L.push({N,key,id,x:V.w/2,y:V.h/2-40,main:true,area:P[id].area,tw:g.measureText(N.name).width,
         me:key===mk,focus:true,prev:null})
     }
@@ -1839,13 +1848,13 @@ function confirmEa(t,b,okLabel,warn){return new Promise(res=>{const m=$('eaModal
 function closeModal(){const m=$('eaModal');m.classList.remove('on','adv-scene','rp-on');m.innerHTML=''}
 const resChips=(r,prov)=>'<div class="ea-chips">'+RES.map(k=>{const v=Array.isArray(r)?r[RES.indexOf(k)]:(r||{})[k];if(!v)return '';return '<button class="ea-chip ea-resc" data-resi="'+k+'|'+(prov??'')+'"><i style="background:'+RESC[k]+'"></i>'+RESN[k]+' '+(k==='food'?(+v).toFixed(1):'★'.repeat(Math.max(1,Math.min(3,Math.round(v)))))+' <span style="opacity:.6">ⓘ</span></button>'}).join('')+'</div>';
 const unitStr=u=>Object.keys(UNIT).filter(k=>u&&u[k]).map(k=>UNIT[k]+u[k]).join(' ')||'—';
-const stLabel=a=>a.status==='rally'?(a.leg_at?'同時攻撃の出発待ち（あと <span data-cd="'+a.leg_at+'">…</span>）':'招集に参加中（出発待ち）'):a.status==='train'?'訓練中':a.status==='move'?'移動中（次の州まで <span data-cd="'+a.leg_at+'">…</span>）':a.status==='battle'?'戦闘中':'待機中';
+const stLabel=a=>a.status==='move'&&!a.leg_at?'移動中':a.status==='rally'?(a.leg_at?'同時攻撃の出発待ち（あと <span data-cd="'+a.leg_at+'">…</span>）':'招集に参加中（出発待ち）'):a.status==='train'?'訓練中':a.status==='move'?'移動中（次の州まで <span data-cd="'+a.leg_at+'">…</span>）':a.status==='battle'?'戦闘中':'待機中';
 
 /* ---------- 強さの目安 ---------- */
 const UST={inf:[2,3,4],art:[4,1.5,3.5],arm:[6,4,6],air:[7,2,15],nav:[5,6,7]};
 function armyAtk(a,terr){const t=(EA.me&&EA.me.n&&EA.me.n.tech)||{};let s=0;for(const k in a.units){let m=1;if(k==='arm')m={mount:.5,jungle:.55,forest:.7,wet:.6,desert:1.1}[terr]||1;if(k==='art'&&terr==='mount')m=.8;s+=a.units[k]*UST[k][0]*m*(1+.06*((k==='air'||k==='nav'?t.navy:t.army)|0))}return s*(a.hp||1)}
 const TM={mount:1.6,jungle:1.4,wet:1.3,high:1.25,forest:1.25,tundra:1.15,ice:1.3};
-function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);return pi.gar*2*(1+.4*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
+function defEst(id,pi){const p=P[id];if(!pi)return null;if(pi.mil>0)return pi.mil_hp*2*(TM[p.terr]||1);if(pi.gar==null)return null;return pi.gar*2*(1+.4*((pi.b||{}).fort|0))*(TM[p.terr]||1)*(p.pop>5e6?1.2:1)}
 function oddsChip(att,def){if(def==null)return '';const r=att/Math.max(.1,def);return oddsChip0(r,att,def)+'<small class="ea-odn" style="display:inline-block;font-size:10px;opacity:.6;margin-left:4px" title="体力・守りの施設・地形・援軍で結果は変わります">攻撃力だけの目安</small>'}
 function oddsChip0(r,att,def){return r>=1.6?'<span class="ea-chip good">'+ico('check',12)+'優勢</span>':r>=1?'<span class="ea-chip gold">互角</span>':'<span class="ea-chip bad">劣勢（あと'+Math.ceil(def-att)+'の攻撃力）</span>'}
 
@@ -1856,7 +1865,7 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   if(tab)EA.provTab=tab;else if(!quiet)EA.provTab=null;
   const p=P[id];const k=ownerOf(id);const mk=myKey();const mine=k===mk;const pi=PI[id];const ml=EA.mil.get(id)||0;const cl=EA.claims.get(id);
   const head='<div class="ea-ph">'+(k==='x'?'<span class="ea-dot" style="background:'+(ml?'#e1503f':XCOL)+'"></span>':keyBadge(k,28,19))+'<h3>'+esc2(p.name)+'<small>'+esc2(p.cn)+' ・ '+esc2(k==='x'?(ml?'武装勢力の拠点':'まだ誰も治めていない土地'):keyName(k)+(k.startsWith('c:')?'（CPU）':''))+' ・ '+TERN[p.terr]+(p.coast?' ・ 海ぞい':'')+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>';
-  let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b id="sgGDP">'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?Math.round(defEst(id,pi)||0):'…')+'</b></div></div>'+resChips(p.res,id);
+  let h=head+'<div class="ea-grid g3"><div><small>人口</small><b>'+fp(p.pop)+'</b></div><div><small>GDP（年）</small><b id="sgGDP">'+fm(p.gdp)+'</b></div><div><small>'+(ml?'武装勢力':'守備力')+'</small><b>'+(ml?'Lv'+ml+(pi?'・'+pi.mil_hp:''):pi?pi.gar==null?'未確認':Math.round(defEst(id,pi)):'…')+'</b></div></div>'+resChips(p.res,id);
   if(EA.rad?.has(id)){
     if(!quiet&&Date.now()-radChecked>5000)refreshRad();
     h+='<div class="ea-sec">'+ico('clock',15)+'汚染のため利用停止中</div><p style="font-size:13px;line-height:1.65;margin:0 0 8px">汚染が解けるまで建国・開拓・建設・訓練はできません。地図では、黄土色の斜線と点線のふちで表しています。</p>';
@@ -1885,7 +1894,8 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
       else h+='<div class="ea-row">'+(r.ally?'':'<button class="ea-b" data-d="ally">同盟を提案</button>')+(r.trade?'':'<button class="ea-b" data-d="trade">貿易を提案</button>')+(r.nap?'':'<button class="ea-b" data-d="nap">不可侵を提案</button>')+'</div>'+((r.ally||r.nap||r.trade)?'<div class="ea-row">'+(r.ally?'<button class="ea-b warn" data-d="cancel_ally">同盟を解消</button>':'')+(r.nap?'<button class="ea-b warn" data-d="cancel_nap">不可侵を破棄</button>':'')+(r.trade?'<button class="ea-b" data-d="cancel_trade">貿易協定をやめる</button>':'')+'</div>':'')+'<div class="ea-row"><button class="ea-b" data-d="aid">'+ico('coin',15)+'援助</button><button class="ea-b warn" data-d="war">宣戦布告</button></div><div class="ea-row"><button class="ea-b" data-rg="gift">'+ico('gift',15)+'資源を贈る</button><button class="ea-b ok" data-rg="resoffer">'+ico('coin',15)+'資源を売る（貿易）</button></div>'+(myAllyBq&&myAllyBq.bq?'<div class="ea-row"><button class="ea-b ok" id="eaAllyHelp">'+ico('hand')+'工事を手伝う（'+myAllyBq.bq+'件）</button></div>':'')}}
   h+=armiesHere(id,pi,true);
   panel('prov:'+id,h);bindProv(id)}
-function armiesHere(id,pi,mini){const L=(EA.world&&EA.world.armies||[]).filter(a=>a.prov===id);if(!L.length)return mini?'':'<p style="font-size:12.5px;opacity:.7">この州に軍はいません。「生産」で作りましょう。</p>';
+function armiesHere(id,pi,mini){const L=(EA.world&&EA.world.armies||[]).filter(a=>a.prov===id);if(!L.length&&!EA.world?.sight?.includes(id))return '<p class="ea-note">視界外で他国の軍は未確認です。通常は隣の州まで、航空団を含む偵察部隊は2州先まで見えます。</p>';
+  if(!L.length)return mini?'':'<p style="font-size:12.5px;opacity:.7">この州に軍はいません。「生産」で作りましょう。</p>';
   const mk0=myKey();L.sort((x,y)=>(y.k===mk0)-(x.k===mk0));
   return '<div class="ea-sec">'+ico('sword',14)+'この州の軍</div><div class="ea-list">'+L.map(a=>{const mine=a.k===mk0;const hp=typeof a.hp==='number'?a.hp:1;const own=mine?'':esc2(keyName(a.k))+(String(a.k).startsWith('c:')?'（CPU）':'')+' ・ ';return '<button class="ea-li" '+(mine?'data-ar="'+a.id+'"':'')+'>'+keyBadge(a.k)+'<div class="t"><b>'+esc2(a.name||'軍')+(a.ck?' <span style="color:#ffcf4a">★</span>':'')+'</b><small>'+own+unitStr(a.units)+' ・ '+stLabel(a)+(hp<.995?' ・ <span style="color:'+(hp<.4?'#ff7a6b':'inherit')+'">体力'+Math.round(hp*100)+'%</span>':'')+'</small></div>'+(mine?ico('up',16):'')+'</button>'}).join('')+'</div>'}
 function bindProv(id){const pn=$('eaPanel');EA.siege?.bind(id);
@@ -1955,7 +1965,7 @@ function selectArmy(id,quiet){const a=(EA.world.armies||[]).find(x=>x.id===id);i
   let h='<div class="ea-ph">'+keyBadge(a.k,28,19)+'<h3>'+esc2(a.name||'軍')+'<small>'+esc2(keyName(a.k))+' ・ '+esc2(P[a.prov].name)+'</small></h3><button class="ea-b" data-x>'+ico('x')+'</button></div>'+
     '<div class="ea-list">'+Object.keys(UNIT).filter(k=>a.units[k]).map(k=>'<div class="ea-li">'+unitIcon(k)+'<div class="t"><b>'+UNITF[k]+'</b><small>攻'+UST[k][0]+'・守'+UST[k][1]+'</small></div><b style="font-size:18px">'+a.units[k]+'</b></div>').join('')+'</div>'+
     '<div class="ea-grid"><div><small>状態</small><b style="font-size:12.5px">'+stLabel(a)+'</b></div><div><small>体力</small><b>'+Math.round(a.hp*100)+'%</b><div class="ea-bar'+(a.hp<.4?' red':'')+'" style="margin-top:4px"><u style="width:'+a.hp*100+'%"></u></div></div></div>'+(mine&&a.status==='move'?armyEtaH(a):'')+(mine&&a.hp<.995?'<div class="ea-note" style="font-size:11.5px;opacity:.8;margin:6px 2px 0">'+(a.status==='idle'?healEtaH(a):'🩹 自分か同盟国の土地で待機すると回復します')+'</div>'+(a.status==='idle'?'<button class="ea-b" id="eaHeal" style="width:100%;margin-top:8px">🩹 すぐ全回復する（'+fm(healCost(a))+'）</button>':''):'');
-  if(mine){h+='<div class="ea-sec">'+ico('star',14)+'指揮官</div>'+(cm?'<button class="ea-li" id="eaCm"><span style="width:40px;height:52px;border-radius:9px;overflow:hidden;flex:none;display:block">'+cmdrImg(cm.k)+'</span><div class="t"><b>'+esc2(cd.n)+' Lv'+cm.lv+'</b><small>'+esc2(cd.s)+'</small></div>'+ico('up',16)+'</button>':'<button class="ea-li" id="eaCm"><span class="ea-ui">'+ico('plus')+'</span><div class="t"><b>指揮官を任命する</b><small>軍が特別につよくなります</small></div></button>');h+=captSlotsH(a);
+  if(mine){h+='<p class="ea-note">'+(a.status==='train'?'訓練完了後に周囲を確認できます':a.units.air>0?'航空偵察中 ・ 2州先まで確認できます':'周辺警戒中 ・ 隣の州まで確認できます。航空団を加えると2州先まで偵察できます。')+'</p><div class="ea-sec">'+ico('star',14)+'指揮官</div>'+(cm?'<button class="ea-li" id="eaCm"><span style="width:40px;height:52px;border-radius:9px;overflow:hidden;flex:none;display:block">'+cmdrImg(cm.k)+'</span><div class="t"><b>'+esc2(cd.n)+' Lv'+cm.lv+'</b><small>'+esc2(cd.s)+'</small></div>'+ico('up',16)+'</button>':'<button class="ea-li" id="eaCm"><span class="ea-ui">'+ico('plus')+'</span><div class="t"><b>指揮官を任命する</b><small>軍が特別につよくなります</small></div></button>');h+=captSlotsH(a);
     if(a.status==='idle'||a.status==='move')h+='<div class="ea-row"><button class="ea-b pri big shine" id="eaMv">'+ico('send')+'行き先をえらぶ</button></div>';
     h+='<div class="ea-row"><button class="ea-b" id="eaAuto1" style="flex:1">'+ico('bolt',15)+'自動で動かす</button>'+(a.status==='idle'?'<button class="ea-b gold" id="eaTp" style="flex:1">'+ico('send',15)+'母艦で送る</button>':'')+'</div>';
     h+='<div class="ea-row">'+(others.length&&a.status==='idle'?'<button class="ea-b" id="eaMg">合流（'+others.length+'）</button>':'')+(a.status==='idle'?'<button class="ea-b ok" id="eaOrg">'+ico('people',15)+'編成</button>':'')+'<button class="ea-b" id="eaRn">名前</button>'+(a.status==='move'?'<button class="ea-b" id="eaStop">止まる</button>':'')+'<button class="ea-b warn" id="eaDis">解散</button></div>'}
@@ -2359,7 +2369,7 @@ function bplanTimer(m){clearTimeout(EA.bpT);if(!m||!(m.bplan||[]).length)return;
 function drawArmyToken(g,o){
   const {x,y,main,n,col,mine,sel,train,inB,hp,ck,na,more,cpu}=o;
   const im=V.s>=2.5?uImg(main):null;
-  g.save();g.translate(x,y);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  g.save();g.translate(Math.round(x*V.dpr)/V.dpr,Math.round(y*V.dpr)/V.dpr);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
   // 所属色は縁、数字は濃紺の地。白や黄色の国でも兵数が読める。
   const plate=(x0,y0,w,h,r,c,edge,lw=1)=>{
     rr(g,x0-w/2,y0-h/2,w,h,r);g.fillStyle=c;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=lw;g.stroke()}};
@@ -2376,8 +2386,8 @@ function drawArmyToken(g,o){
     g.font='900 14px sans-serif';g.fillStyle=train?'#9eb7c3':'#fbe4b8';g.fillText(UL[main]||'軍',0,-1.5)
   }
   const txt=(im?(UL[main]||'軍')+' ':'')+String(n);
-  g.font='800 11px sans-serif';const pw=Math.min(47,Math.max(25,g.measureText(txt).width+10));
-  plate(0,16,pw,15,5,'#091d2a',sel?'#ffd07b':col);
+  g.font='700 12px sans-serif';const pw=Math.min(52,Math.max(28,g.measureText(txt).width+10));
+  plate(0,16,pw,17,5,'#091d2a',sel?'#ffd07b':col);
   g.fillStyle=train?'#b9d3d6':'#fffbed';g.fillText(txt,0,16,pw-4);
   if(ck){plate(13,-13,12,12,6,'#ffd077','#302519');g.fillStyle='#302519';g.font='900 9px sans-serif';g.fillText('★',13,-12.4)}
   const badge=(tx,x0,y0,c,ink)=>{g.font='800 9px sans-serif';const w=Math.max(14,g.measureText(tx).width+6);
