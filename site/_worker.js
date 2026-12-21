@@ -1,79 +1,45 @@
-// アツマル Cloudflare 中継：みんな共通のデータを数秒だけためて、まとめて配る（DBの負担を減らす）
+// アツマル Cloudflare Pages。プレイヤーごとの応答は共有しない。
 const SB = 'https://xzofibxlfescszjhrjyd.supabase.co';
 const KEY = 'sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl';
-// 関数名 → ためておく秒数（ログイン中の人に関係なく、全員に同じ結果を返す関数だけ）
-const ALLOW = { geo_world: 3 };
-const mem = new Map();
-const inflight = new Map();
+// _headers は静的ファイル用。Worker が作る応答にも同じ制限を付ける。
+const commonHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "base-uri 'self'; object-src 'none'; frame-ancestors 'self'",
+  'Referrer-Policy': 'strict-origin',
+  'Permissions-Policy': 'geolocation=(), microphone=(), payment=()',
+};
+const unavailable = { 'Cache-Control': 'private, no-store', 'Retry-After': '5' };
 
-function out(v, how) {
-  return new Response(v.body, {
-    status: v.status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      'x-edge': how,
-      'x-age': String(Math.max(0, Date.now() - v.t)),
-    },
-  });
-}
-
-async function edge(req, fn, ctx) {
-  const ttl = ALLOW[fn];
-  if (!ttl) return new Response('{"message":"not allowed"}', { status: 404, headers: { 'x-edge': 'deny' } });
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'x-edge': 'opt' } });
-  const body = req.method === 'POST' ? await req.text() : '{}';
-  if (body.length > 400) return new Response('{"message":"too big"}', { status: 400, headers: { 'x-edge': 'deny' } });
-  const key = fn + '|' + body;
-  const now = Date.now();
-  const c = mem.get(key);
-  if (c && now - c.t < ttl * 1000) return out(c, 'mem');
-  const ck = new Request('https://edge.atsumaru.cache/' + encodeURIComponent(key));
+// 招待のフォームは最大1200文字。分割して送られた場合も読み込む量を制限する。
+async function readForm(req) {
+  const maxBytes = 4800;
+  if (Number(req.headers.get('Content-Length')) > maxBytes) return { status: 413 };
+  if (!req.body) return { status: 400 };
+  const reader = req.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let raw = '', size = 0;
   try {
-    const hit = await caches.default.match(ck);
-    if (hit) {
-      const t = +hit.headers.get('x-t') || now;
-      if (now - t < ttl * 1000) {
-        const v = { t, body: await hit.text(), status: 200 };
-        mem.set(key, v);
-        return out(v, 'cache');
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        try { await reader.cancel(); } catch {}
+        return { status: 413 };
       }
+      raw += decoder.decode(value, { stream: true });
     }
-  } catch (e) {}
-  let p = inflight.get(key);
-  const shared = !!p;
-  if (!p) {
-    p = (async () => {
-      const r = await fetch(SB + '/rest/v1/rpc/' + fn, {
-        method: 'POST',
-        headers: { apikey: KEY, 'content-type': 'application/json', accept: 'application/json' },
-        body,
-      });
-      return { t: Date.now(), body: await r.text(), status: r.status };
-    })();
-    inflight.set(key, p);
-    p.finally(() => inflight.delete(key)).catch(() => {});
+    raw += decoder.decode();
+    if (raw.length > 1200) return { status: 413 };
+    const form = JSON.parse(raw);
+    if (!form || typeof form !== 'object' || Array.isArray(form)) return { status: 400 };
+    return { form };
+  } catch {
+    return { status: 400 };
+  } finally {
+    reader.releaseLock();
   }
-  let v;
-  try {
-    v = await p;
-  } catch (e) {
-    if (c) return out(c, 'stale');
-    return new Response('{"message":"upstream fetch failed"}', { status: 503, headers: { 'x-edge': 'err' } });
-  }
-  if (v.status === 200) {
-    if (!shared) {
-      if (mem.size > 300) mem.clear();
-      mem.set(key, v);
-      try {
-        ctx.waitUntil(caches.default.put(ck, new Response(v.body, { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + ttl, 'x-t': String(v.t) } })));
-      } catch (e) {}
-    }
-    return out(v, shared ? 'join' : 'miss');
-  }
-  // DBが混んでいて失敗したときは、少し古くても前の結果を返す（30秒以内）
-  if (c && now - c.t < 30000) return out(c, 'stale');
-  return out(v, 'fail');
 }
 
 // 限定公開の期間と署名鍵は Pages の非公開 KV に置く。設定がない時は通常営業。
@@ -100,9 +66,10 @@ async function earlyAPI(req,kv,c){
  const end=c.start+72*hours;
  const reset={'Set-Cookie':'__Host-amEarly=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax'};
  if(req.method==='GET')return reply({active:true,end,updated:!!c.updated});
- if(req.method!=='POST'||req.headers.get('Origin')!==new URL(req.url).origin||!req.headers.get('Content-Type')?.startsWith('application/json'))return reply({},403);
- const raw=await req.text();if(raw.length>1200)return reply({},413);
- const {action,invite,name,handle}=JSON.parse(raw);
+ if(req.method!=='POST'||req.headers.get('Origin')!==new URL(req.url).origin||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply({},403);
+ const {form,status}=await readForm(req);
+ if(status)return reply({},status);
+ const {action,invite,name,handle}=form;
  if(!['status','lookup','register','setHandle'].includes(action))return reply({},400);
  const auth=req.headers.get('Authorization');
  const headers={apikey:KEY,'Content-Type':'application/json'};
@@ -132,7 +99,7 @@ async function earlyAPI(req,kv,c){
    if(typeof handle!=='string'||!handleRE.test(handle)||!await db('/rest/v1/rpc/handle_available',{h:handle}))return reply({taken:true});
  }
  if(p&&!p.handle&&action==='setHandle'){
-   const res=await fetch(SB+'/rest/v1/profiles?id=eq.'+id+'&handle=is.null',{method:'PATCH',headers,body:JSON.stringify({handle})});
+   const res=await fetch(SB+'/rest/v1/profiles?id=eq.'+id+'&handle=is.null',{method:'PATCH',headers,body:JSON.stringify({handle}),signal:AbortSignal.timeout(9000)});
    if(res.status===409)return reply({taken:true});
    if(!res.ok)throw Error('db');
    p=await profile(id);
@@ -188,19 +155,58 @@ async function early(req,env,url){
  return new Response(html,{headers:h});
 }
 
+async function imageRequests() {
+  const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
+  try {
+    const r = await fetch('https://raw.githubusercontent.com/shojirotakata0426-png/atsumaru/dev/site/img-requests.md', {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (r.ok) return new Response(await r.text(), { headers: { ...headers, 'Cache-Control': 'public, max-age=300' } });
+    if (r.status === 404) return new Response('まだリストがありません', { headers: { ...headers, 'Cache-Control': 'no-store' } });
+  } catch {}
+  return new Response('リストを取得できませんでした。しばらくしてからもう一度開いてください。', {
+    status: 503, headers: { ...headers, ...unavailable },
+  });
+}
+
+async function route(req, env, url) {
+  const path = url.pathname;
+  if (path === '/api/early' || /^\/(?:index(?:\.html)?\/?)?$/.test(path)) {
+    const gate = await early(req, env, url);
+    if (gate) return gate;
+  }
+  if (path === '/api/ping') return Response.json({ ok: true }, { headers: { 'X-Edge': 'ping', 'Cache-Control': 'no-store' } });
+  if (path === '/api/img-requests') return imageRequests();
+  // 地球戦争はプレイヤーごとに視界が違う。共有中継を使っていた旧版は
+  // X-Edge がないとき、ログイン中のセッションで直接取得する。
+  if (path.startsWith('/api/rpc/')) return reply({ message: 'use direct RPC' }, 410);
+  if (path.startsWith('/api/')) return reply({ message: 'not found' }, 404);
+  return env.ASSETS.fetch(req);
+}
+
 export default {
-  async fetch(req, env, ctx) {
-    const u = new URL(req.url);
-    if(u.pathname==='/api/early'||/^\/(?:index(?:\.html)?\/?)?$/.test(u.pathname)){
-      try{const gate=await early(req,env,u);if(gate)return gate}
-      catch(e){return u.pathname==='/api/early'?reply({retry:true},e.message==='db:401'?401:503):new Response('通信を確認して、もう一度開いてください。',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8',...earlyHeaders}})}
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    let response;
+    try {
+      response = await route(req, env, url);
+    } catch (error) {
+      if (url.pathname === '/api/early' && error?.message === 'db:401') {
+        response = reply({ login: true }, 401);
+      } else if (url.pathname.startsWith('/api/')) {
+        response = reply({ retry: true }, 503, unavailable);
+      } else {
+        response = new Response('通信を確認して、もう一度開いてください。', {
+          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...earlyHeaders, ...unavailable },
+        });
+      }
     }
-    if (u.pathname === '/api/ping') return new Response('{"ok":true}', { headers: { 'content-type': 'application/json', 'x-edge': 'ping' } });
-        if (u.pathname === '/api/img-requests') {
-      const r = await fetch('https://raw.githubusercontent.com/shojirotakata0426-png/atsumaru/dev/site/img-requests.md');
-      return new Response(r.ok ? await r.text() : 'まだリストがありません', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex' } });
-        }
-    if (u.pathname.startsWith('/api/rpc/')) return edge(req, u.pathname.slice(9), ctx);
-    return env.ASSETS.fetch(req);
+    const result = new Response(req.method === 'HEAD' ? null : response.body, response);
+    for (const [key, value] of Object.entries(commonHeaders)) result.headers.set(key, value);
+    if (!url.pathname.startsWith('/api/') && !result.headers.has('X-AM-Access') && result.status < 400) {
+      // 通常公開の本体は毎回再確認し、更新がなければ ETag で転送を省く。
+      result.headers.set('Cache-Control', 'private, no-cache, must-revalidate');
+    }
+    return result;
   },
 };
