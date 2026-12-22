@@ -119,6 +119,20 @@ function closeShoot(force=false) { return SH.close(force); }
     if(guide.free) return '自由なポーズで！';
     return guide.points.length>0&&guide.points.length<=2?'丸に手を合わせよう':'線にそってポーズ！';
   }
+  function poseIdea(){
+    const n=ROOM.cols, col=SH.idx%n, row=Math.floor(SH.idx/n);
+    const side=col<n/2?'右':'左';
+    const center=col*2+1===n&&row*2+1===n;
+    switch(ROOM.mark){
+      case 'heart':return center?'ハートの真ん中で、指ハートはどう？':'画面の'+side+'に小さなハートを作ってみる？';
+      case 'star':return '星をつかむように、画面の'+side+'に手を伸ばそう';
+      case 'circle':return '両手で丸をつくって、顔をのぞかせる？';
+      case 'smile':return '画面の'+side+'に顔を寄せて、にっこり！';
+      case 'bolt':return row<n/2?'画面の'+side+'へ、指先からビリビリ！':'雷にびっくりした顔はどう？';
+      case 'moon':return row<n/2?'月を見つけた！ 画面の'+side+'を指さしてみる？':'両手をほっぺに当てて、寝たふりはどう？';
+      default:return '白いわくの中が写真になります';
+    }
+  }
   // ライブ映像の object-fit: cover と同じ切り取り範囲を使う。
   function frame(){
     const w=stage.clientWidth,h=stage.clientHeight,size=Math.min(w,h)-8;
@@ -209,7 +223,7 @@ function closeShoot(force=false) { return SH.close(force); }
       if(!video.videoWidth||track.readyState==='ended') throw new Error('camera');
       clearTimeout(cameraWatchdog);
       setMode('live',poseTip());
-      $('sHint').textContent=guide.free?'白いわくの中が写真になります':'白いわくの中だけ写るよ。線は写りません。';
+      $('sHint').textContent=guide.free?poseIdea():'白いわくの中だけ写るよ。線は写りません。';
       paint();
       $('sShot').focus({preventScroll:true});
       if(actual!==nextFace) toast('この端末ではカメラを切り替えられません');

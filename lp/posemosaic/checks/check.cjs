@@ -170,7 +170,22 @@ spec('compact-preview',async h=>{
 spec('free-poses-guided',async h=>{
   await h.shoot(4);const tip=await h.p.locator('#sTip').textContent();
   assert(/自由|すきな|好きな|フリー/.test(tip),'unmarked tile prompts users to follow an invisible line');
+  await h.wait('#sShot');
+  assert.match(await h.p.textContent('#sHint'),/指ハート/);
 },'?r=BCDEF');
+spec('free-count-and-moon-poses',async h=>{
+  await h.click('#goMake');await h.click('[data-m="moon"]');
+  assert.match(await h.p.textContent('#makeHint'),/2マス/);
+  await h.click('#doMake');await h.wait(h.cell(3));
+  assert.equal(await h.p.locator('#tgrid .free').count(),2);
+  for(const [i,idea] of [[1,/左/],[3,/寝たふり/],[0,/線は写りません/]]){
+    await h.shoot(i);await h.wait('#sShot');
+    assert.match(await h.p.textContent('#sHint'),idea);
+    assert(await h.read(()=>document.getElementById('sHint').getBoundingClientRect().height<26));
+    await h.click('#sClose');
+  }
+  assert.equal(await h.read(()=>fake.writes),0);
+},'',{width:320,height:568});
 spec('leave-before-complete',async h=>{
   await h.wait('#goDone');await h.click('#rmHome');await h.p.waitForTimeout(1100);assert(await h.vis('#vHome'),'stale animation redirected user after leaving room');
 },'?r=F1234',{reducedMotion:'no-preference'});

@@ -133,10 +133,13 @@ document.querySelector('.brand').onclick=e=>{
 // 絵の選択
 const choice={mark:'heart',n:2};
 function markPicker(){
+  const count=poseLayout(pmMark(choice.mark),choice.n).free.size;
+  $('makeHint').textContent=count?'自由ポーズは'+count+'マス。ひとり何枚でもOK。':'ひとりで何マス撮ってもOK。';
   for(const b of $('mkGrid').children){
     b.setAttribute('aria-pressed',b.dataset.m===choice.mark);
     const step=100/choice.n;
     const dots=Array.from({length:choice.n-1},(_,k)=>'M'+(k+1)*step+' 0v100M0 '+(k+1)*step+'h100').join('');
+    b.querySelector('svg g').setAttribute('transform','translate(8 8) scale(.84)');
     b.querySelector('svg path:last-child.grid').setAttribute('d',dots);
   }
   for(const b of $('szSeg').children)b.setAttribute('aria-pressed',+b.dataset.n===choice.n);

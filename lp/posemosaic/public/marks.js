@@ -24,27 +24,33 @@ function trace(g,m,width,color,lineWidth){
   for(const path of m.p) g.stroke(new Path2D(path));
   g.restore();
 }
-function guides(m,n){
-  const w=n*GPX,[gR,r]=cv(w,w),[gC,c]=cv(w,w);
-  trace(r,m,w,'#e85642',5.4);
-  trace(c,m,w,'#ffe04c',6.5);
-  // Downsample once. Measure line coverage and place each + away from the pose.
-  const size=40,[,sample]=cv(size,size),free=new Set(),corners=[];
+// The picker and the board use the same small, photo-free layout. Read pixels only once.
+const layouts=new Map();
+function poseLayout(m,n){
+  const key=m.id+n;
+  if(layouts.has(key))return layouts.get(key);
+  const size=40,w=size*n,[,sample]=cv(w,w),free=new Set(),corners=[];
+  trace(sample,m,w,'#ffe04c',6.5);
+  const pixels=sample.getImageData(0,0,w,w).data;
   for(let i=0;i<n*n;i++){
-    const x=(i%n)*GPX,y=Math.floor(i/n)*GPX;
-    sample.clearRect(0,0,size,size);
-    sample.drawImage(gC,x,y,GPX,GPX,0,0,size,size);
-    const pixels=sample.getImageData(0,0,size,size).data;
+    const x=(i%n)*size,y=Math.floor(i/n)*size;
     const scores=[0,0,0,0];
     let count=0;
-    for(let j=0;j<size*size;j++){
-      if(pixels[j*4+3]<100)continue;
+    for(let b=0;b<size;b++)for(let a=0;a<size;a++){
+      if(pixels[((y+b)*w+x+a)*4+3]<100)continue;
       count++;
-      const a=j%size,b=Math.floor(j/size);
       if((a<16||a>23)&&(b<16||b>23))scores[Number(a>23)+2*Number(b>23)]++;
     }
     if(count<size*size*.05)free.add(i);
     corners[i]=scores.indexOf(Math.min(...scores));
   }
-  return {gR,gC,free,corners};
+  const layout={free,corners};
+  layouts.set(key,layout);
+  return layout;
+}
+function guides(m,n){
+  const w=n*GPX,[gR,r]=cv(w,w),[gC,c]=cv(w,w);
+  trace(r,m,w,'#e85642',5.4);
+  trace(c,m,w,'#ffe04c',6.5);
+  return {gR,gC,...poseLayout(m,n)};
 }
