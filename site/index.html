@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v291',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v292',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2835,6 +2835,31 @@ body:not(.no-motion) .yr-card::after{content:"";position:absolute;top:0;bottom:0
 .yr-note{font-size:11px;color:rgba(244,239,230,.45)}
 @media (prefers-reduced-motion:reduce){.yr-sl>*{opacity:1;transform:none}.yr-card::after{display:none}}
 .q-res-ic{display:block;width:88px;height:88px;margin:2px auto -6px;object-fit:contain;animation:qResIc .62s cubic-bezier(.2,1.3,.4,1) both}@keyframes qResIc{from{opacity:0;transform:translateY(-14px) scale(.86)}to{opacity:1;transform:none}}.q-hg{width:26px;height:26px;object-fit:contain;vertical-align:-6px;margin-right:4px}body.lowfx .q-res-ic{animation-duration:.01s}@media (prefers-reduced-motion:reduce){.q-res-ic{animation:none}}
+
+/* v291 バトル星ロビーの登場と数え上げ */
+#bh .bh-top{animation:bhEnTop .42s cubic-bezier(.2,.8,.3,1) backwards}
+#bh .bh-side.l button{animation:bhEnL .38s cubic-bezier(.2,.8,.3,1) backwards}
+#bh .bh-side.r button{animation:bhEnR .38s cubic-bezier(.2,.8,.3,1) backwards}
+#bh .bh-side button:nth-child(2){animation-delay:.05s}#bh .bh-side button:nth-child(3){animation-delay:.1s}#bh .bh-side button:nth-child(4){animation-delay:.15s}#bh .bh-side button:nth-child(5){animation-delay:.2s}
+#bh .bh-bot>*{animation:bhEnUp .44s cubic-bezier(.2,.8,.3,1) backwards}#bh .bh-bot>*:nth-child(2){animation-delay:.07s}
+#bh .bh-chn{animation:bhEnFade .5s .18s ease-out backwards}
+#bh .bh-side em{animation:bhBadge .36s .34s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes bhEnTop{from{opacity:0;transform:translateY(-12px)}}
+@keyframes bhEnL{from{opacity:0;transform:translateX(-18px)}}
+@keyframes bhEnR{from{opacity:0;transform:translateX(18px)}}
+@keyframes bhEnUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes bhEnFade{from{opacity:0;transform:translateY(6px)}}
+@keyframes bhBadge{from{transform:scale(0)}}
+.bh-res span,.bh-me small{position:relative}
+.bh-gain{position:absolute;right:2px;top:-14px;font-style:normal;font-size:11px;font-weight:900;color:#ffe066;text-shadow:0 1px 0 rgba(0,0,0,.5);pointer-events:none;animation:bhGain 1.4s ease-out both}
+@keyframes bhGain{0%{opacity:0;transform:translateY(6px)}18%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.bh-ticking{color:#ffe066}
+.bh-landed{display:inline-block;animation:bhLand .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bhLand{50%{transform:scale(1.12)}}
+.br-sv{display:inline-block}.bh-side i .br-sv{filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+body.lowfx #bh .bh-top,body.lowfx #bh .bh-side button,body.lowfx #bh .bh-bot>*,body.lowfx #bh .bh-chn,body.lowfx #bh .bh-side em{animation-duration:.2s;animation-delay:0s}
+body.no-motion #bh *,body.no-motion .bh-gain{animation:none!important}
+@media (prefers-reduced-motion:reduce){#bh .bh-top,#bh .bh-side button,#bh .bh-bot>*,#bh .bh-chn,#bh .bh-side em,.bh-gain,.bh-landed{animation:none!important}}
 </style>
 <link rel="stylesheet" href="orbit.css?v=2">
 <link rel="stylesheet" href="planets.css?v=285">
@@ -3541,7 +3566,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=291-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=292-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -6754,7 +6779,8 @@ function hrProfile(h){
 }
 function hrRaceLength(r){
  const x=rcInfo(r);
- return x.lg==='central'?(x.big||x.no%3===0?2000:1600):(x.big||x.no%4===0?1600:1000);
+ // 12/24から中央は 1000m・1600m・2000m が同じくらい（要望箱 #72）
+ return x.lg==='central'?(x.big||x.no%3===0?2000:(rcDn(r)>=20811&&x.no%3===1?1000:1600)):(x.big||x.no%4===0?1600:1000);
 }
 function hrAbility(h){
  const t=hrProfile(h);
@@ -10639,19 +10665,27 @@ function brDiff(){const d=localStorage.getItem('br_diff');return BR_DIFF[d]?d:((
 const BR_RULES=[['speed','⚡ スピード祭り','全員の移動が1.35倍'],['giant','🛡️ ジャイアント','全員の体力が2倍'],['super','💥 必殺フィーバー','必殺ゲージが2倍の速さでたまる'],['rapid','🔫 弾むげん','弾の回復が2倍速']];
 function brRuleToday(){const d=new Date();return BR_RULES[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%BR_RULES.length]}
 function brTrain(){const ch=localStorage.getItem('br_ch')||'gonta';const ps=[{id:me.id,n:me.name,av:me.avatar,ch,lv:brLv(ch)}];brStart({room:'tr'+Date.now().toString(36),seed:Math.floor(Math.random()*1e9),mode:'train',ids:[me.id],ps,host:me.id,at:Date.now()+600})}
+/* バトル星ロビー：絵文字のかわりの線の図形と、もどってきたときのコイン・トロフィーの数え上げ */
+function brSv(k,c){const P={pass:'M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM9 4v16M13 9h5M13 13h3',help:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7M12 17h.01',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-5.6-3.6-9S9.4 5.6 12 3',flag:'M5 21V4M5 4h11l-2 4 2 4H5',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z'};const z=c==='s'?14:c==='l'?34:26;return '<svg class="br-sv" width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="'+(P[k]||'')+'"/></svg>'}
+function brLobbyGain(coin,tr){let old=null;try{old=JSON.parse(sessionStorage.getItem('br_last')||'null')}catch(e){}try{sessionStorage.setItem('br_last',JSON.stringify({c:coin,t:tr}))}catch(e){}
+  if(!old||bnReduced())return;
+  const run=(id,a,b)=>{const el=$(id);if(!el||!(b>a))return;const t0=performance.now(),d=Math.min(900,420+(b-a)*4);const host=el.closest('span,small');if(host){const g=document.createElement('em');g.className='bh-gain';g.textContent='+'+(b-a).toLocaleString('ja-JP');host.appendChild(g);setTimeout(()=>g.remove(),1500)}
+    el.classList.add('bh-ticking');(function f(){const k=Math.min(1,(performance.now()-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f);else{el.classList.remove('bh-ticking');el.classList.add('bh-landed');setTimeout(()=>el.classList.remove('bh-landed'),420)}})()};
+  setTimeout(()=>{run('bhCoin',+old.c||0,coin);run('bhTr',+old.t||0,tr)},380)}
 function brLobby(){BR_IMGK.forEach(brImg);['m_tree','m_cactus','m_pine','m_lava','m_rock','m_crate','m_bush','gad','skull'].forEach(uImg);const b=SB();const pg=brProg();brQuests(pg);brProgSave(pg);let ch=localStorage.getItem('br_ch')||'gonta';if(!BR_CH[ch]||!brOwned(ch))ch='gonta';let lm=localStorage.getItem('br_mode')||'showdown';if(!['showdown','team','island','event','train'].includes(lm))lm='showdown';const tot=brTrTotal(pg);
-  const MD={event:['🎪','イベント','今日：'+brRuleToday()[1]],train:['🎯','トレーニング','ひとりで練習'],showdown:[uI('swords'),'ショーダウン','10人 ・ 最後のひとり'],team:[uI('team'),'チームバトル','3vs3 ・ 先に10キル'],island:[uI('island'),'ビッグアイランド','20人 ・ 武器を集める']};
+  const MD={event:[brSv('flag'),'イベント','今日：'+brRuleToday()[1]],train:[brSv('target'),'トレーニング','ひとりで練習'],showdown:[uI('swords'),'ショーダウン','10人 ・ 最後のひとり'],team:[uI('team'),'チームバトル','3vs3 ・ 先に10キル'],island:[uI('island'),'ビッグアイランド','20人 ・ 武器を集める']};
   const roadN=BR_ROAD.filter((r,i)=>tot>=r[0]&&!(pg.rd||[]).includes(i)).length,qN=(pg.q.list||[]).filter(q=>!q.done).length;
   b.innerHTML='<div class="bh" id="bh"><div class="bh-bg"><i></i><i></i></div>'+
-   '<div class="bh-top"><div class="bh-me">'+avH(me.avatar,'bh-avi')+'<div><b>'+esc(me.name||'')+'</b><small>'+icI('trophy','s')+' '+tot+'</small></div></div><div class="bh-res"><span>'+icI('coin','s')+' <b id="bhCoin">'+pg.coin+'</b></span><span>'+icI('box','s')+' <b id="bhBoxN">'+(pg.box||0)+'</b></span><span id="brRank">🌏 –位</span></div></div>'+
-   '<div class="bh-side l"><button data-bh="box"><i>'+icI('box')+'</i><small>ボックス</small>'+((pg.box||0)?'<em>'+pg.box+'</em>':'')+'</button><button data-bh="quest"><i>'+icI('quest')+'</i><small>クエスト</small>'+(qN?'<em>'+qN+'</em>':'')+'</button><button data-bh="road"><i>'+icI('trophy')+'</i><small>ロード</small>'+(roadN?'<em>!</em>':'')+'</button><button data-bh="pass"><i>🎫</i><small>パス</small>'+(brPassN(pg)?'<em>'+brPassN(pg)+'</em>':'')+'</button><button data-bh="help"><i>❓</i><small>あそびかた</small></button></div>'+
+   '<div class="bh-top"><div class="bh-me">'+avH(me.avatar,'bh-avi')+'<div><b>'+esc(me.name||'')+'</b><small>'+icI('trophy','s')+' <span id="bhTr">'+tot+'</span></small></div></div><div class="bh-res"><span>'+icI('coin','s')+' <b id="bhCoin">'+pg.coin+'</b></span><span>'+icI('box','s')+' <b id="bhBoxN">'+(pg.box||0)+'</b></span><span id="brRank">'+brSv('globe','s')+' –位</span></div></div>'+
+   '<div class="bh-side l"><button data-bh="box"><i>'+icI('box')+'</i><small>ボックス</small>'+((pg.box||0)?'<em>'+pg.box+'</em>':'')+'</button><button data-bh="quest"><i>'+icI('quest')+'</i><small>クエスト</small>'+(qN?'<em>'+qN+'</em>':'')+'</button><button data-bh="road"><i>'+icI('trophy')+'</i><small>ロード</small>'+(roadN?'<em>!</em>':'')+'</button><button data-bh="pass"><i>'+brSv('pass')+'</i><small>パス</small>'+(brPassN(pg)?'<em>'+brPassN(pg)+'</em>':'')+'</button><button data-bh="help"><i>'+brSv('help')+'</i><small>あそびかた</small></button></div>'+
    '<div class="bh-side r"><button data-bh="chars"><i>'+icI('chars')+'</i><small>キャラ</small></button><button data-bh="party"><i>'+icI('party')+'</i><small>パーティー</small></button></div>'+
    '<div class="bh-stage" id="bhStage"><div class="bh-ped"></div><canvas id="brlBig" width="360" height="360"></canvas><div class="bh-chn" style="--c:'+BR_CH[ch].col+'"><b>'+BR_CH[ch].n+'</b><span>'+icI('trophy','s')+' '+((pg.tr||{})[ch]||0)+' ・ Lv.'+brLv(ch)+'</span></div></div>'+
    '<div class="bh-bot"><button class="bh-mode" id="bhMode"><i>'+MD[lm][0]+'</i><div><small>モード</small><b>'+MD[lm][1]+'</b></div></button><button class="bh-play" id="bhPlay">プレイ</button></div></div>';
+  brLobbyGain(pg.coin,tot);
   window.BR_LCH=ch;let alive=true;const anim=()=>{const big=$('brlBig');if(!big||!alive)return;brArt(big,BR_LCH,performance.now()/1000);requestAnimationFrame(anim)};anim();
   $('bhPlay').onclick=()=>{hap(12);if(lm==='train')brTrain();else brMatch(lm)};
   $('bhStage').onclick=()=>brSheetChars();
-  $('bhMode').onclick=()=>{const s=brSheet('モードをえらぶ','<div class="brl-modes">'+[['event','ev','イベント：'+brRuleToday()[1],'10人 ・ 今日だけの特別ルール',brRuleToday()[2]+' ・ 勝つとボックス'],['showdown','sd','ショーダウン','10人 ・ 選んだキャラで戦う','毒ガス ・ パワーキューブ ・ 必殺技 ・ ガジェット'],['team','tm','チームバトル','3vs3 ・ 先に10キルしたチームの勝ち','やられても3秒で復活 ・ 2分30秒'],['island','is','ビッグアイランド','20人 ・ 降下して武器を集める','5種の武器 ・ 建築 ・ ストーム'],['train','tr','トレーニング','ひとりで練習 ・ 撃ってこない的','毒ガスなし ・ キャラの使い方をためせる']].map(([k,c,n,a,d])=>'<button class="brl-mode '+c+(lm===k?' last':'')+'" data-m="'+k+'"><div class="brl-mart '+c+'" style="position:relative"><i></i><i></i><i></i>'+({ev:'<b class="br-mart-ic" style="font-size:34px;display:flex;align-items:center;justify-content:center">🎪</b>',tr:'<b class="br-mart-ic" style="font-size:34px;display:flex;align-items:center;justify-content:center">🎯</b>'}[c]||uI({sd:'swords',tm:'team',is:'island'}[c],'br-mart-ic'))+'</div><div><b>'+n+'</b><small>'+a+'</small><em>'+d+'</em></div><span class="brl-go">'+(lm===k?'✓':'▶')+'</span></button>').join('')+'</div><div class="sec-t" style="margin-top:14px">CPUの強さ</div><div class="br-diff">'+Object.entries(BR_DIFF).map(([k,d])=>'<button data-df="'+k+'" class="'+(brDiff()===k?'on':'')+'"><b>'+d[0]+'</b><small>'+d[1]+'</small></button>').join('')+'</div>');s.querySelectorAll('[data-df]').forEach(x=>x.onclick=()=>{localStorage.setItem('br_diff',x.dataset.df);hap(6);s.querySelectorAll('[data-df]').forEach(y=>y.classList.toggle('on',y===x))});s.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{localStorage.setItem('br_mode',x.dataset.m);alive=false;brLobby()})};
+  $('bhMode').onclick=()=>{const s=brSheet('モードをえらぶ','<div class="brl-modes">'+[['event','ev','イベント：'+brRuleToday()[1],'10人 ・ 今日だけの特別ルール',brRuleToday()[2]+' ・ 勝つとボックス'],['showdown','sd','ショーダウン','10人 ・ 選んだキャラで戦う','毒ガス ・ パワーキューブ ・ 必殺技 ・ ガジェット'],['team','tm','チームバトル','3vs3 ・ 先に10キルしたチームの勝ち','やられても3秒で復活 ・ 2分30秒'],['island','is','ビッグアイランド','20人 ・ 降下して武器を集める','5種の武器 ・ 建築 ・ ストーム'],['train','tr','トレーニング','ひとりで練習 ・ 撃ってこない的','毒ガスなし ・ キャラの使い方をためせる']].map(([k,c,n,a,d])=>'<button class="brl-mode '+c+(lm===k?' last':'')+'" data-m="'+k+'"><div class="brl-mart '+c+'" style="position:relative"><i></i><i></i><i></i>'+({ev:'<b class="br-mart-ic" style="display:flex;align-items:center;justify-content:center;color:#fff">'+brSv('flag','l')+'</b>',tr:'<b class="br-mart-ic" style="display:flex;align-items:center;justify-content:center;color:#fff">'+brSv('target','l')+'</b>'}[c]||uI({sd:'swords',tm:'team',is:'island'}[c],'br-mart-ic'))+'</div><div><b>'+n+'</b><small>'+a+'</small><em>'+d+'</em></div><span class="brl-go">'+(lm===k?'✓':'▶')+'</span></button>').join('')+'</div><div class="sec-t" style="margin-top:14px">CPUの強さ</div><div class="br-diff">'+Object.entries(BR_DIFF).map(([k,d])=>'<button data-df="'+k+'" class="'+(brDiff()===k?'on':'')+'"><b>'+d[0]+'</b><small>'+d[1]+'</small></button>').join('')+'</div>');s.querySelectorAll('[data-df]').forEach(x=>x.onclick=()=>{localStorage.setItem('br_diff',x.dataset.df);hap(6);s.querySelectorAll('[data-df]').forEach(y=>y.classList.toggle('on',y===x))});s.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{localStorage.setItem('br_mode',x.dataset.m);alive=false;brLobby()})};
   b.querySelectorAll('[data-bh]').forEach(x=>x.onclick=()=>{const k=x.dataset.bh;hap(6);
     if(k==='chars')brSheetChars();
     else if(k==='party'){const s=brSheet('パーティー','<button class="brp-new" id="brpNew" style="width:100%"><b>🎉 パーティーを作る</b><small>コードを友だちに送って、いっしょに出撃</small></button><div class="bh-join"><input class="bz-in" id="brpCode" maxlength="6" placeholder="コードを入力" autocapitalize="characters"><button class="mini ok" id="brpJoin">参加する</button></div>');s.querySelector('#brpNew').onclick=()=>{alive=false;brPartyOpen(brPartyCode(),true)};s.querySelector('#brpJoin').onclick=()=>{alive=false;brPartyOpen(s.querySelector('#brpCode').value,false)}}
@@ -10660,7 +10694,7 @@ function brLobby(){BR_IMGK.forEach(brImg);['m_tree','m_cactus','m_pine','m_lava'
     else if(k==='pass')brSheetPass();
     else if(k==='box')brSheetBox();
     else if(k==='help')brSheet('あそびかた','<ol class="rules"><li>左の丸で<b>移動</b>。右の丸を<b>引っぱってねらい、はなすと撃つ</b>。タップだけなら近くの敵を自動でねらう</li><li>引っぱったまま<b>真ん中にもどすとキャンセル</b></li><li>攻撃を当てると<b>必殺ゲージ</b>がたまる。⚡<b>ガジェット</b>は1試合2回まで</li><li>試合の順位で<b>トロフィー</b>がふえる。トロフィーロードで報酬と新キャラ</li><li>ショーダウン：箱をこわすと<b>パワーキューブ</b>で体力と攻撃アップ</li><li>ビッグアイランド：武器・回復をひろう。木や岩で<b>素材</b>→「🧱」で壁</li><li>草むらの中は、近くの敵からしか見えない。スマホを<b>横にすると横画面</b>で遊べる</li><li>🔵<b>ジャンプ台</b>に乗ると大ジャンプ。🍄<b>回復キノコ</b>は20秒ごとに復活。ショーダウンでは途中で📦<b>補給物資</b>が落ちてくる（キューブ×3）</li><li>試合で🎫<b>バトルパス</b>のEXP。1日の初勝利はボーナスコイン</li></ol>')});
-  sb.rpc('game_ranking',{g:'br'}).then(({data})=>{const r=$('brRank');if(r&&data)r.innerHTML='🌏 <b>'+(data.rank||'–')+'</b>位'}).catch(()=>{})}
+  sb.rpc('game_ranking',{g:'br'}).then(({data})=>{const r=$('brRank');if(r&&data)r.innerHTML=brSv('globe','s')+' <b>'+(data.rank||'–')+'</b>位'}).catch(()=>{})}
 function brSheet(title,html){const bh=$('bh')||SB();const old=bh.querySelector('.bh-sheet');if(old)old.remove();const s=document.createElement('div');s.className='bh-sheet';s.innerHTML='<div class="bh-sh-c"><div class="bh-sh-h"><b>'+title+'</b><button class="bh-x">✕</button></div><div class="bh-sh-b">'+html+'</div></div>';bh.appendChild(s);const close=()=>{s.classList.add('out');setTimeout(()=>s.remove(),200)};s.querySelector('.bh-x').onclick=close;s.onclick=e=>{if(e.target===s)close()};s.close=close;return s}
 function brSheetChars(){const pg=brProg();let ch=localStorage.getItem('br_ch')||'gonta';if(!brOwned(ch))ch='gonta';const tot=brTrTotal(pg);
   const s=brSheet('キャラクター','<div class="bh-chs">'+Object.entries(BR_CH).map(([k,c])=>{const own=brOwned(k);return '<button data-ch="'+k+'" class="'+(ch===k?'on':'')+(own?'':' lock')+'" style="--c:'+c.col+'"><canvas width="140" height="140" data-pt="'+k+'"></canvas><b>'+c.n+'</b>'+(own?'<em>🏆'+((pg.tr||{})[k]||0)+' ・ Lv.'+brLv(k)+'</em>':'<em>🔒 🏆'+c.lock+'で解放</em>')+'</button>'}).join('')+'</div><div class="bh-cinfo" id="brlInfo"></div>');
@@ -14398,12 +14432,12 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
- {date:'12/22 夜',items:[['','地球戦争でサーバー間の引っ越し','公式サーバーの空き地を選び、新しい首都にできます。今より古いサーバーに限り軍を引き継げます。元の領土は手放し、国庫や研究は初期化されます。'],['','元首報酬が2倍に','1日1回、税収に応じて国庫から2億〜20億円分をビジネスの星に送れます。']]},
-
+ {date:'12/23 未明',items:[['','地球戦争でサーバー間の引っ越し','公式サーバーの空き地を選び、新しい首都にできます。今より古いサーバーに限り軍を引き継げます。元の領土は手放し、国庫や研究は初期化されます。'],['','元首報酬が2倍に','1日1回、税収に応じて国庫から2億〜20億円分をビジネスの星に送れます。']]},
+ {date:'12/23',items:[['','地球戦争：核で首都がなくなっても、首都がうつるように','首都に核が落ちると、首都が消えたままになり、新しい建物が建てられなくなっていました。いちばんGDPの高い州に首都がうつり、政府庁舎（レベル1）が建つようにしました。いま困っていた4つの国も直しました（要望箱から）'],['','競馬：中央のレースの距離','12/24から、中央のレースは1000m・1600m・2000mがだいたい同じ数になります（要望箱から）'],['','バトル星のロビー','開いたときにボタンが順番に出てきて、試合のあとはコインとトロフィーが数え上がります'],['','ツナガル：コメントにいいね','コメントのハートを押すと、いいねできます。いいねされた人にお知らせが届きます']]},
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'291',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'292',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}

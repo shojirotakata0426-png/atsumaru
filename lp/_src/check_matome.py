@@ -21,9 +21,9 @@ arcade = open(os.path.join(MT, 'arcade.js'), encoding='utf-8').read()
 block = html.split('const SITES=')[1].split('\n];')[0] if 'const SITES=' in html else html
 sites = [m.groups() for m in (re.match(r"^\s*\['([\w-]+)','([^']*)','([^']*)','([^']*)','(https://[^']*)',(.*)\],?\s*$", l) for l in block.split('\n')) if m]
 covers = {}
-for sheet, keys in re.findall(r"\['(\w+)','([\w\s-]+)'\]", html.split('const sheets=')[1].split('];')[0]):
+for sheet, keys, side in re.findall(r"\['([\w-]+)','([\w\s-]+)'(?:,(\d+))?\]", html.split('const sheets=')[1].split('];')[0]):
     for i, k in enumerate(keys.split()):
-        covers[k] = (sheet, i)
+        covers[k] = (sheet, i, int(side or 4))
 short = dict(re.findall(r"([\w-]+):'([^']*)'", arcade.split('const short={')[1].split('}')[0]))
 cats = set()
 for name in ('make', 'quiz'):
@@ -36,10 +36,10 @@ problems, ok = [], 0
 for key, title, tag, desc, url, art in sites:
     p = []
     if key in covers:
-        sheet, i = covers[key]
+        sheet, i, side = covers[key]
         f = os.path.join(MT, 'img', 'covers-%s.webp' % sheet)
         if not os.path.exists(f): p.append('表紙シート %s がない' % f)
-        if i > 15: p.append('表紙シートの位置 %d が16をこえている' % i)
+        if i >= side * side: p.append('表紙シートの位置 %d がマスの数をこえている' % i)
     else:
         m = re.search(r'<img[^>]*src="([^"]+)"', art)
         if not m: p.append('専用サムネイルがない（簡易アイコンだけ）')
