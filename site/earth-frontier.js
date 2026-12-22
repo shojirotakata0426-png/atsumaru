@@ -59,7 +59,7 @@ export function createFrontier(ctx){
  }
  async function call(fn,args={}){
    // 読み取りのタイムアウトだけを扱い、作成や送信を自動で再実行しない。
-   const readOnly=fn==='geo_worlds_info'||fn==='ax_worlds'||fn==='ax_civ'&&['read','badge'].includes(args.p_do);
+   const readOnly=fn==='earth_vacancies'||fn==='geo_worlds_info'||fn==='ax_worlds'||fn==='ax_civ'&&['read','badge'].includes(args.p_do);
    let timeout;
    try{
     const req=sb.rpc(fn,args);
@@ -194,7 +194,7 @@ export function createFrontier(ctx){
       '<form id="axNew"><label for="axName">サーバー名</label><input class="ea-in" type="text" id="axName" maxlength="10" placeholder="1〜10文字" required autocomplete="off"><p>本名や学校名などの個人情報は入れないでね。作成後は建国し、10分たつと次の世界を作れます。</p>'+
       '<div id="axError" role="status"></div><button class="ax-button ax-primary" type="submit">'+icon('plus')+'作成して参加</button></form>';
     }else{
-     html+='<p>'+(mode==='official'?'公式で持てる国は1つ。みんなの世界に移っても、元の国に戻れます。':'みんなの世界では公式の所持金やスキンを使いません。国は世界ごとに持てます。')+'</p>';
+     html+='<p>'+(mode==='official'?'公式で持てる国は1つ。今より古い公式サーバーにだけ軍を引き継げます。':'みんなの世界では公式の所持金やスキンを使いません。国は世界ごとに持てます。')+'</p>';
      if(mode==='user')html+='<input type="search" id="axFilter" autocomplete="off" class="ea-in" placeholder="サーバー名・番号で探す" aria-label="世界を検索" value="'+esc(filter)+'">';
      if(mode==='user'&&isPlayerWorld()&&EA.worlds.worlds.some(w=>w.wid===wid()&&w.open)&&location.protocol!=='file:')
        html+=button('invite',icon('send')+'この世界に友だちを招待');
@@ -237,15 +237,76 @@ export function createFrontier(ctx){
     if(mode==='user')choices.sort((x,y)=>(+(y.wid===wid())-+(x.wid===wid()))||(+y.joined-+x.joined)||(y.wid-x.wid));
     el.innerHTML=choices.map(w=>{
       const own=w.wid===wid(),user=isPlayerWorld(w.wid),home=!user&&EA.worlds.has&&w.wid===EA.worlds.me;
-      const blocked=!own&&!user&&!home&&(EA.worlds.has||!w.open);
-      const status=own?'選択中':!blocked&&(home||w.has)?'帰還':blocked?(w.open?'国をリセットしてから移動してね':'受付終了'):w.joined?'参加済み':'参加';
+      const moving=!own&&!user&&w.open&&w.wid<=4&&EA.worlds.has&&EA.worlds.me===wid()&&alive();
+      const older=moving&&Date.parse(w.opened)<Date.parse(list.find(v=>v.wid===wid())?.opened);
+      const blocked=!own&&!user&&!home&&!moving&&(EA.worlds.has||!w.open);
+      const status=own?'選択中':moving?(older?'軍を引き継ぐ':'初期部隊で移る'):!blocked&&(home||w.has)?'帰還':blocked?(w.open?'公式の自国に戻ってから引っ越せます':'受付終了'):w.joined?'参加済み':'参加';
       return '<button class="ax-choice'+(own?' is-on':'')+'" data-w="'+w.wid+'" '+(blocked?'disabled':'')+'><span>'+worldKey(w.wid)+'</span><div><b>'+esc(w.name)+'</b><small>'+(w.mine?'作成者 ・ ':'')+w.nations+'か国 ・ '+new Date(w.opened).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})+' 開設</small>'+(blocked&&w.open?'<em style="display:block;white-space:normal;margin-top:4px">'+status+'</em></div>':'</div><em>'+status+'</em>')+'</button>'
     }).join('')||'<p class="ax-note">'+(filter?'一致する世界がありません':'まだ世界がありません。最初の世界を作ってみよう。')+'</p>';
     el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>pick(Number(b.dataset.w)));
    }
+   async function relocate(to){
+    const from=wid(),account=EA.account,params={p_from:from,p_to:to},seq=++token;
+    const valid=()=>seq===token&&EA.on&&EA.account===account&&wid()===from&&current()==='relocate';
+    const top=header(esc(wName(to))+' の空き地','servers');
+    display('relocate',top+'<p>移動できる州を確認中…</p>');
+    const z=await call('earth_vacancies',params);
+    if(!valid())return;
+    const fail=msg=>display('relocate',top+warning(msg)+button('servers','サーバーに戻る'));
+    if(!z.ok)return fail(z.msg);
+    const places=z.ids.map(id=>ctx.provinces[id]).filter(Boolean).sort((a,b)=>b.pop-a.pop);
+    if(!places.length)return fail('今は空き地がありません。別のサーバーを選んでね。');
+    const carry=z.carry&&z.armies>0;
+    const rule=carry?'古いサーバーなので、全'+z.armies+'部隊を新首都へ移します。':
+     z.carry?'移せる部隊がないため、初期部隊で始めます。':'新しいサーバーなので、今の軍は失われ、初期部隊で始めます。';
+    const loss='今の'+z.lands+'州をすべて手放し、国庫・資源・研究・施設・外交は初期化されます。';
+    display('relocate',top+'<h4>'+esc(wName(from))+' → '+esc(wName(to))+'</h4>'+
+      '<p>'+rule+' 国名と国旗はそのままです。指揮官・隊長は移りません。</p>'+
+      warning(loss)+'<p>新しい首都を選んでね。引っ越しとやり直しは合わせて24時間に1回です。</p>'+
+      '<input class="ea-in" type="search" id="axPlace" autocomplete="off" aria-label="空き地を検索" placeholder="国名・州名で検索">'+
+      '<p id="axCount" role="status"></p><div id="axLands"></div><button class="ax-button" id="axMore">さらに表示</button>');
+    const input=$('axPlace'),out=$('axLands'),more=$('axMore');
+    let matches=[],end=0;
+    const norm=v=>v.normalize('NFKC').toLowerCase().trim();
+    function append(){
+     const batch=matches.slice(end,end+20);
+     out.insertAdjacentHTML('beforeend',batch.map(p=>'<button class="ax-choice" data-place="'+p.id+'"><div><b>'+esc(p.name)+'</b><small>'+esc(p.cn)+' ・ '+(p.coast?'沿岸':'内陸')+' ・ '+(p.pop>=10000?Math.round(p.pop/10000).toLocaleString()+'万':p.pop.toLocaleString())+'人</small></div><em>選ぶ</em></button>').join(''));
+     end+=batch.length;more.hidden=end>=matches.length;
+     more.style.display=more.hidden?'none':'';
+    }
+    input.oninput=()=>{
+     const q=norm(input.value);
+     matches=places.filter(p=>norm([p.cn,p.cc,p.name].join(' ')).includes(q));
+     $('axCount').textContent=matches.length?'空き地 '+matches.length+'州 ・ 人口順':'一致する空き地がありません';
+     end=0;out.replaceChildren();append()
+    };
+    more.onclick=append;input.oninput();
+    out.onclick=async e=>{
+     const el=e.target.closest('[data-place]');if(!el||pending||!valid())return;
+     const p=ctx.provinces[Number(el.dataset.place)];
+     pending=true;
+     const yes=await confirmEa(wName(to)+'・'+p.name+'へ引っ越す？',rule+loss+' 元には戻せません。','引っ越す',true);
+     if(!valid()){if(seq===token)pending=false;return}
+     if(!yes){pending=false;return}
+     display('relocate','<p role="status">国を移動中です…</p>');
+     const res=await call('earth_relocate',{...params,p_prov:p.id,p_confirm:z.stamp});
+     if(!EA.on||EA.account!==account||wid()!==from)return;
+     pending=false;
+     if(!res.ok){
+      // 通信が切れた場合、確定を再送せず現在地を問い合わせる。
+      const state=await call('geo_worlds_info');
+      if(!EA.on||EA.account!==account||wid()!==from)return;
+      if(!state.has||state.me!==to){if(valid())fail(res.msg);return}
+     }
+     EA.worlds.me=to;EA.worlds.has=true;
+     const loaded=await switchWorld(to);
+     if(EA.on&&EA.account===account)toast(loaded?p.name+'に引っ越しました':'移動は完了しました。地球戦争を開き直してね')
+    };
+   }
    async function pick(w,created=false){
     if(pending)return;
     if(w===wid()&&EA.me&&EA.world){if(alive())closePanel();return}
+    if(!created&&w!==wid()&&!isPlayerWorld(w)&&EA.worlds.has&&EA.worlds.me===wid()&&alive())return relocate(w);
     if(!created&&isPlayerWorld(w)&&!list.find(x=>x.wid===w)?.joined&&
        !await confirmEa('新しい世界に参加','「'+wName(w)+'」に参加します。今の国は元の世界に残ります。','参加する'))return;
     if(current()!=='servers')return;

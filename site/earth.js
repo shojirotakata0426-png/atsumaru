@@ -684,7 +684,7 @@ function build(){if($('eaUI'))return;css();
     const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-polish'?'9':file==='earth-atlas'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
- const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=9';document.head.appendChild(preload);
+ const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=10';document.head.appendChild(preload);
  const u=document.createElement('div');u.id='eaUI';u.innerHTML=
  '<canvas id="eaMap"></canvas><div id="eaGlobeHit"></div>'+
  '<div id="eaTop"><button class="ea-b" id="eaBack" aria-label="もどる">'+ico('back')+'</button><button class="ea-nat" id="eaNat" style="color:inherit;font-family:inherit;text-align:left"></button><button class="ea-pw" id="eaPw" type="button"><small>総合戦力</small><b>0</b></button></div>'+
@@ -3288,7 +3288,7 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
       const spark=hist.length>1?'<svg width="56" height="22" viewBox="0 0 56 22"><polyline fill="none" stroke="'+RESC[x.res]+'" stroke-width="1.6" points="'+hist.map((v,i)=>(i/(hist.length-1)*56).toFixed(1)+','+(20-(v-mn)/Math.max(1,mx-mn)*18).toFixed(1)).join(' ')+'"/></svg>':'';
       return '<div class="ea-li mk-row"><span class="ea-ui" style="color:'+RESC[x.res]+'">'+ico(x.res)+'</span><div class="t"><b>'+esc2(x.name)+' <span style="opacity:.75;font-size:12px">'+fm(x.price)+'</span></b><small>もっている：'+have.toFixed(1)+'</small></div>'+'<span class="mk-sp">'+spark+'</span><div class="mk-bt"><button class="ea-b ok" data-tr="'+x.res+'|10">買う10</button><button class="ea-b ok" data-tr="'+x.res+'|100">買う100</button><button class="ea-b" data-tr="'+x.res+'|-10" '+(have<10?'disabled':'')+'>売る10</button><button class="ea-b" data-tr="'+x.res+'|-100" '+(have<100?'disabled':'')+'>売る100</button></div></div>'}).join('')+'</div>'}
   else if(tab==='biz'){const yen=m.yen;const cos=m.cos||[];const today=m.today;
-    h+='<div class="ea-li" style="border-color:rgba(255,207,74,.4)"><span class="ea-ui" style="color:#ffcf4a">'+ico('crown')+'</span><div class="t"><b>元首報酬（1日1回）</b><small>国庫のドルをビジネスの星の円で受け取る（100万ドル＝1億円・最大10億円）</small></div><button class="ea-b gold" id="eaPay" '+(N.pay_day===today?'disabled':'')+'>'+(N.pay_day===today?'受取済':'受け取る')+'</button></div>'+
+    h+='<div class="ea-li" style="border-color:rgba(255,207,74,.4)"><span class="ea-ui" style="color:#ffcf4a">'+ico('crown')+'</span><div class="t"><b>元首報酬（1日1回）</b><small>1日2億〜20億円。国庫100万ドルにつき1億円をビジネスの星で受け取れます。</small></div><button class="ea-b gold" id="eaPay" '+(N.pay_day===today?'disabled':'')+'>'+(N.pay_day===today?'受取済':'受け取る')+'</button></div>'+
       '<div class="ea-sec">'+ico('biz',14)+'国営企業 <small>自分の会社と連携</small></div>'+(m.co?'<div class="ea-li"><span class="ea-ui">'+ico('biz')+'</span><div class="t"><b>'+esc2(m.co.name)+'（Lv'+m.co.level+'）</b><small>国のGDP +'+m.co.bonus+'% ・ 1日1回「政府調達」で会社に仕事を発注できる</small></div></div><div class="ea-row"><button class="ea-b ok" id="eaOrder" '+(N.order_day===today?'disabled':'')+'>'+ico('send')+(N.order_day===today?'きょうは発注済み':'政府調達を発注（'+fy(Math.min(1e9,(st.prov||1)*1e8))+'）')+'</button></div>':'')+
       (cos.length?'<div class="ea-list">'+cos.map(c=>'<button class="ea-li" data-co="'+c.id+'"><span class="ea-ui">'+ico('biz')+'</span><div class="t"><b>'+esc2(c.name)+'</b><small>Lv'+c.level+' ・ 国営企業にするとGDP +'+(5+Math.min(15,c.level*1.5))+'%</small></div>'+(m.co&&m.co.id===c.id?'<span class="ea-chip good">連携中</span>':ico('plus',16))+'</button>').join('')+'</div>':'<p style="font-size:12px;opacity:.8">ビジネスの星で会社をつくると、国営企業にできます。</p>')+
       '<div class="ea-sec">'+ico('coin',14)+'両替（ビジネスの星の円 → 国庫のドル）</div><p style="font-size:12px;opacity:.8;margin:0 0 6px">1億5000万円 ＝ 100万ドル（1日50億ドルまで）。手もち '+(yen!=null?fy(yen):'—')+'</p><div class="ea-row"><input class="ea-in" id="eaYen" inputmode="numeric" placeholder="円（例：1500000000）" style="flex:1"><button class="ea-b pri" id="eaConv">両替</button></div>'}
@@ -3324,7 +3324,8 @@ async function openLand(tab,quiet){if(!alive())return startFound();tab=tab||EA.l
   });
   const py=$('eaPay');if(py)py.onclick=async()=>{
     const scope=generation;
-    if(!await confirmEa('元首報酬を受け取る','国庫のドルをビジネスの星の円に換えます。1日1回、最大10億円です。','受け取る')||scope!==generation)return;
+    const cost=2*Math.min(10,Math.max(1,Math.round((+st.inc_d||0)*.002)));
+    if(!await confirmEa('元首報酬を受け取る','国庫から約'+(cost*100).toLocaleString()+'万ドルを使い、ビジネスの星で約'+fy(cost*1e8)+'を受け取ります。金額は受取時の税収で決まります。','受け取る')||scope!==generation)return;
     await businessAction('geo_pay',{},r=>{confettiS(50);advSay('元首報酬 '+fy(r.yen)+' をビジネスの星の財布に送りました')})
   };
   const od=$('eaOrder');if(od)od.onclick=async()=>{
@@ -4777,9 +4778,9 @@ window.earthEnter=async function(){
     failure='追加機能を読み込めませんでした';
     loadUI('世界を確認しています…',.4);
     if(!frontier){
-      const {createFrontier}=await readWithin(import(extraAttempt?'./earth-frontier.js?v=9&retry='+extraAttempt:'./earth-frontier.js?v=9'));
+      const {createFrontier}=await readWithin(import(extraAttempt?'./earth-frontier.js?v=10&retry='+extraAttempt:'./earth-frontier.js?v=10'));
       if(!current())return;
-      frontier=createFrontier({EA,$,ico,esc:esc2,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openLand,openArmy,openWorld,startFound,switchWorld,wName,isPlayerWorld,navOn,setMode,earthInvite,flagBitmap,resBar,refreshAll,selectProv,pName,fm,rpc,myArm,myLands,findPath,sendArmyList});
+      frontier=createFrontier({EA,provinces:P,$,ico,esc:esc2,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openLand,openArmy,openWorld,startFound,switchWorld,wName,isPlayerWorld,navOn,setMode,earthInvite,flagBitmap,resBar,refreshAll,selectProv,pName,fm,rpc,myArm,myLands,findPath,sendArmyList});
     }
     failure='サーバーに接続できませんでした';
     if(!me&&EA.account){clearWorld(1);EA.account=null;EA.worlds=null}
