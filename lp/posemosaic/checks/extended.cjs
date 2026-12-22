@@ -161,7 +161,7 @@ const download=async h=>{
   const chunks=[];for(let off=8;off<png.length;off+=png.readUInt32BE(off)+12)chunks.push(png.toString('ascii',off+4,off+8));
   assert(!chunks.some(c=>['tEXt','zTXt','iTXt','eXIf'].includes(c)));
   await h.click('#imSh');await h.click('#imX');
-  const msg=await h.read(()=>fake.shared.at(-1));assert.equal(msg.files[0].name,'posemosaic.png');assert.equal(msg.files[0].size,png.length);assert.equal(msg.text,'');assert(!msg.url);
+  const msg=await h.read(()=>fake.shared.at(-1));assert.equal(msg.files[0].name,'posemosaic.png');assert.equal(msg.files[0].size,png.length);assert.equal(msg.text,undefined);assert(!msg.url);
   return PNG.sync.read(png);
 };
 add('download-and-validate-pixels',async env=>{

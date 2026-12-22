@@ -13,6 +13,7 @@ async function open(browser,url='',opts={}) {
   const errors=[],blocked=[];
   await ctx.route('**/*',async route=>{
     const u=new URL(route.request().url());
+    if(u.protocol==='blob:'&&u.origin===host)return route.continue();
     if(u.origin===host){
       const f=path.resolve(base,'.'+(u.pathname==='/'?'/index.html':u.pathname));
       if(f.startsWith(base+'/')&&fs.existsSync(f)&&fs.statSync(f).isFile()){
@@ -26,7 +27,7 @@ async function open(browser,url='',opts={}) {
       const packet=await route.request().frame().evaluate(async ([fn,args])=>fake.rpc(fn,args),[u.pathname.split('/').pop(),route.request().postDataJSON()]);
       return route.fulfill({status:packet.error?500:200,json:packet.error??packet.data,headers:{'access-control-allow-origin':'*'}});
     }
-    // No route.continue. No network access. Any other remote requests are refused.
+    // Only local blob: URLs may continue. No network access. Any other remote requests are refused.
     if(['fetch','xhr','document'].includes(route.request().resourceType()))blocked.push(u.origin+u.pathname);
     return route.abort();
   });
