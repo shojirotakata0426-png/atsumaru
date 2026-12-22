@@ -169,6 +169,23 @@ async function imageRequests() {
   });
 }
 
+// 非公開の素材庫への引っこし用。暗号化した素材を、鍵を知っているときだけ元にもどす（終わったら消す）
+async function libAsset(path) {
+  const m = /^\/api\/lib\/([0-9a-f]{64})\/(\d{3})\/[\w-]+\.(glb|mp3|webp|png)$/.exec(path);
+  if (!m) return null;
+  const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
+  try {
+    const r = await fetch('https://raw.githubusercontent.com/shojirotakata0426-png/atsumaru/lib-tmp/' + m[2] + '.bin', { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return null;
+    const b = new Uint8Array(await r.arrayBuffer());
+    const raw = Uint8Array.from(m[1].match(/../g), x => parseInt(x, 16));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12));
+    const type = { glb: 'model/gltf-binary', mp3: 'audio/mpeg', webp: 'image/webp', png: 'image/png' }[m[3]];
+    return new Response(data, { headers: { ...headers, 'Content-Type': type, 'Content-Length': String(data.byteLength) } });
+  } catch { return null; }
+}
+
 async function route(req, env, url) {
   const path = url.pathname;
   if (path === '/api/early' || /^\/(?:index(?:\.html)?\/?)?$/.test(path)) {
@@ -180,6 +197,7 @@ async function route(req, env, url) {
   // 地球戦争はプレイヤーごとに視界が違う。共有中継を使っていた旧版は
   // X-Edge がないとき、ログイン中のセッションで直接取得する。
   if (path.startsWith('/api/rpc/')) return reply({ message: 'use direct RPC' }, 410);
+  if (path.startsWith('/api/lib/')) { const a = await libAsset(path); if (a) return a; }
   if (path.startsWith('/api/')) return reply({ message: 'not found' }, 404);
   return env.ASSETS.fetch(req);
 }
