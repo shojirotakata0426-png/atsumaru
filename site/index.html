@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v292',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v293',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2736,6 +2736,7 @@ input:not([type=range]):not([type=checkbox]):focus,textarea:focus{outline:none;b
 .pn-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
 .pn-rail::-webkit-scrollbar{display:none}
 .pn-big{flex:0 0 78%;scroll-snap-align:start;position:relative;height:236px;border-radius:22px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-align:left;color:#fff;border:0;font:inherit;background:#111}
+.pn-one{margin-bottom:4px}.pn-one .orbit-wide{position:relative}.pn-one .pn-big{flex:1 1 100%;width:100%;height:224px}.pn-one .pn-big img{object-position:50% 40%}#playList .pn-one .pn-big::before{background:linear-gradient(90deg,rgba(16,20,54,.88),rgba(16,20,54,.35) 46%,transparent 66%)!important}
 .pn-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .pn-big::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,var(--sh) 92%)}
 .pn-big .en{font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.26em;font-weight:700;opacity:.8}
@@ -3567,6 +3568,8 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
 function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=292-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+/* ホシトモシ（3Dオープンワールド）。スマホの力をぜんぶ使えるように、別のページとして開く */
+function goHoshi(){hap(15);sfx.open();amTrack('game_hoshi');location.href='hoshi/'}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -7694,7 +7697,7 @@ const orbitArt={
   merge:'lp/k5.webp',dodge:'lp/k6.webp',rogue:'lp/k7.webp',hr:'lp/k8.webp',jump:IC.jump,
   stack:'lp/k10.webp',ippo:'lp/k11.webp',fit:'lp/k12.webp'
 };
-const orbitExtras=[{id:'earth',name:'地球戦争'},{id:'biz',name:'ビジネスの星'},{id:'world',name:'バトル星'}];
+const orbitExtras=[{id:'earth',name:'地球戦争'},{id:'biz',name:'ビジネスの星'},{id:'world',name:'バトル星'},{id:'hoshi',name:'ホシトモシ'}];
 const orbitGames=new Map([...PLANETS,...orbitExtras].map(p=>[p.id,p]));
 const orbitKey='am_favorites_v1';
 function orbitRead(){
@@ -7707,7 +7710,8 @@ function orbitRead(){
 let orbitPins=orbitRead();
 function orbitStart(g){
   hap();
-  if(g==='earth'||g==='biz'){
+  if(g==='hoshi')goHoshi();
+  else if(g==='earth'||g==='biz'){
     tab='home';updateChrome();
     if(g==='earth')goEarth();else goBiz();
   }else openGame(g);
@@ -7716,6 +7720,7 @@ function orbitIcon(id){
   const key=id==='world'?'battle':id;
   if(IC[key])return icI(key);
   if(id==='earth')return '<span class="ici orbit-earth" aria-hidden="true"></span>';
+  if(id==='hoshi')return '<img class="ici" src="hoshi/icon.webp" alt="" draggable="false" style="border-radius:28%">';
   const src=orbitArt[id];
   return '<img class="ici" src="'+src+'" alt="" draggable="false">';
 }
@@ -8407,8 +8412,8 @@ function playTools(){
 }
 function bindGameFilter(){
   const root=$('playList'),input=$('gameQuery'),feedback=$('gameHits'),reset=$('gameReset');
-  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節'};
-  const groups={party:['earth','biz','world','quiz','chain','mystery','draw'],solo:['earth','biz','world','quiz','draw','ippo','hr','stack','fit','merge','dodge','rogue','jump','sync','shiki']};
+  const extra={hoshi:'ほしともし 冒険 ぼうけん アクション RPG オープンワールド 剣 まもの',earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節'};
+  const groups={party:['earth','biz','world','quiz','chain','mystery','draw'],solo:['hoshi','earth','biz','world','quiz','draw','ippo','hr','stack','fit','merge','dodge','rogue','jump','sync','shiki']};
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[!！・\s]/g,'');
   const cards=Array.from(root.querySelectorAll('.orbit-wide,.orbit-tile,.sk-row'),el=>{
     const id=el.querySelector('[data-g]')?.dataset.g||'shiki';
@@ -8439,7 +8444,7 @@ function bindGameFilter(){
   reset.onclick=()=>{input.value='';group='all';filter();input.focus()};
 }
 /* v259（要望箱）：みんなの様子。人数が変わるたびに全体を作り直さず、人数のところだけ書きかえる */
-const LV_NAMES={earth:'地球戦争',plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！',hr:'カットバセ！'};
+const LV_NAMES={hoshi:'ホシトモシ',earth:'地球戦争',plaza:'広場・ホーム',sync:'アワセロ！',quiz:'ハヤオセ！',mystery:'ミヤブレ！',ippo:'一歩の育毛日記',chain:'ツナゲ！',draw:'アテロ！',jump:'トベ！イッポ',rogue:'ナガアタマ遠征隊',world:'バトル星',biz:'ビジネスの星',stack:'ツミアゲ！',merge:'ガッタイ！',dodge:'ヨケロ！',fit:'ハメロ！',hr:'カットバセ！'};
 function lvName(k){return LV_NAMES[k]||(typeof planetById!=='undefined'&&planetById[k]&&planetById[k].name)||'そのほかの画面'}
 function lvCountsHtml(){const n=+($('onlineN').textContent||0);const cs=Object.entries(lastCounts||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);const sum=cs.reduce((t,x)=>t+x[1],0);if(n>sum&&sum>0)cs.push(['_other',n-sum]);const mx=Math.max(1,...cs.map(x=>x[1]));
   return cs.length?cs.map(([k,v])=>'<button class="lv-g" data-lg="'+esc(k)+'"'+(k==='plaza'||orbitGames.has(k)?'':' disabled')+'><span>'+esc(k==='_other'?'ほかの画面・移動中':lvName(k))+'</span><u><i style="--w:'+(v/mx).toFixed(3)+'"></i></u><b>'+v+'人</b></button>').join(''):(n>1?'<div class="pub-empty">'+n+'人がアツマルにいるよ<br><small>どの画面にいるかは、少しあとで出てきます</small></div>':'<div class="pub-empty">いまはだれも遊んでいないみたい<br><small>部屋をつくって、みんなを待とう</small></div>')}
@@ -8494,6 +8499,7 @@ function renderPlay(){if(PLAYV==='live')return renderLive();if(PLAYV==='today')r
   $('playList').className='pn'+(window._pnAnim&&!document.body.classList.contains('no-motion')?' pn-in':'');window._pnAnim=0;
   $('playList').innerHTML=playSeg()+
     '<div id="orbitShelf" aria-label="お気に入り" role="group" hidden></div>'+playTools()+
+    '<div class="pn-st"><b>あたらしい冒険</b><small>NEW</small></div><div class="pn-one">'+big('hoshi','img/hoshi.webp','OPEN WORLD','ホシトモシ','広い3Dの世界を旅する、ひとり用の冒険ゲーム','#141a3e')+'</div>'+
     '<div class="pn-st"><b>みんなの星</b><small>ONLINE</small></div><div class="pn-rail">'+
       big('earth','lp/earth.webp','EARTH WAR','地球戦争','建国・同盟・戦略','#0b1036')+
       big('biz','lp/biz.webp','BUSINESS','ビジネスの星','会社経営・株・競馬','#1c1006')+
@@ -8517,6 +8523,7 @@ function renderToday(){
   /* v275：ホームの「きょうのこと」を順番に見せる */
   const W=window._wnSt,items=[];
   if(W&&W.open&&!W.got)items.push({k:'wn',ic:'<img src="img/w_globe.webp" alt="" width="34" height="36">',s:'冬休みイベント ・ '+((W.n|0)+1)+'日目',b:(jstDay()==='2026-12-25'||jstDay()==='2027-01-01')?'特別な日のボーナス（G 100）':'きょうのボーナスを受け取ろう',g:'受け取る',go:()=>openWinter()});
+  items.push({k:'hoshi',ic:'<img src="hoshi/icon.webp" alt="" width="40" height="40" style="border-radius:12px">',s:'新しいゲーム ・ 3Dオープンワールド',b:'ホシトモシ：消えた四つの星を、もう一度ともせ',g:'あそぶ',go:goHoshi});
   items.push({k:'sync',ic:ICON.globe,s:'今日のアワセロ！'+(syncDone?' ・ 回答ずみ':''),b:syncInfo?syncInfo.prompt:'読み込み中…',g:syncDone?'結果':'答える',go:()=>focusOn('sync')});
   items.push({k:'fit',ic:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>',s:'ハメロ！ きょうのチャレンジ',b:'全員同じ順番のブロックで60秒',g:'あそぶ',go:()=>focusOn('fit')});
   TDC.items=items;if(TDC.i>=items.length)TDC.i=0;tcDraw(false)}
@@ -14432,12 +14439,13 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/23 朝',items:[['','新しいゲーム「ホシトモシ」','広い3Dの世界を、歩いて・走って・空をとんで旅する、ひとり用の冒険ゲームです。村・森・砂漠・雪山・火山・やみの地をめぐり、消えた四つの星の灯を ともします。まもの51しゅるい、仲間の星の精ルル、武器きたえ・料理・ウマ・たのまれごともあります。「あそぶ」のいちばん上から、いつでも無料で遊べます。記録は、このスマホの中に残ります（G や お金は もらえません）']]},
  {date:'12/23 未明',items:[['','地球戦争でサーバー間の引っ越し','公式サーバーの空き地を選び、新しい首都にできます。今より古いサーバーに限り軍を引き継げます。元の領土は手放し、国庫や研究は初期化されます。'],['','元首報酬が2倍に','1日1回、税収に応じて国庫から2億〜20億円分をビジネスの星に送れます。']]},
  {date:'12/23',items:[['','地球戦争：核で首都がなくなっても、首都がうつるように','首都に核が落ちると、首都が消えたままになり、新しい建物が建てられなくなっていました。いちばんGDPの高い州に首都がうつり、政府庁舎（レベル1）が建つようにしました。いま困っていた4つの国も直しました（要望箱から）'],['','競馬：中央のレースの距離','12/24から、中央のレースは1000m・1600m・2000mがだいたい同じ数になります（要望箱から）'],['','バトル星のロビー','開いたときにボタンが順番に出てきて、試合のあとはコインとトロフィーが数え上がります'],['','ツナガル：コメントにいいね','コメントのハートを押すと、いいねできます。いいねされた人にお知らせが届きます']]},
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'292',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'293',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
