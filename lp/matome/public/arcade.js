@@ -39,10 +39,10 @@ function sync(){cancelAnimationFrame(anim);if(live&&!document.hidden&&!reduce.ma
 new IntersectionObserver(e=>{live=e[0].isIntersecting;sync()}).observe(canvas)
 document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync)
 const cards=[...document.querySelectorAll('#list .site')]
-const make='kodama karakuri machigai furudome posemosaic dotnenga post tree yose'.split(' ')
+const make='karakuri machigai furudome posemosaic dotnenga post tree yose'.split(' ')
 const quiz='kokoiro omikuji ichiji kentei koi santa mado atama'.split(' ')
 const short={
- tsunagaru:'アツマルの仲間とつながるSNS',kodama:'光の玉で鈴を鳴らして曲に',hitomezukan:'ひとめで覚えて見分ける図鑑',yukutoshi:'電飾をつないで窓を灯す',post:'質問を入れて返事をひらく',furudome:'雪の町をガラスに閉じ込めて',shikimusubi:'四季をひと筆でつなぐ48問',lunafelt:'カードを読む3Dポーカー',orrivaeq:'夕焼けの海岸を駆け抜ける',hoshidome:'星が隠れたら、勘でストップ',posemosaic:'ポーズをつないで一枚の絵に',karakuri:'動くしかけで手紙をつくる',tsuriai:'ぴたりと釣り合う場所を探す',machigai:'絵の中にちがいを仕込む',yukikoro:'雪玉を育てて陣取り勝負',yukimichi:'ひと筆で町じゅうに配達',passbomb:'答えたら次の人にパス！',mikanhockey:'湯のみでみかんを打ち合う',seenostop:'目標ぴったりで時計を止める',yomiai:'1が5に勝つ、5枚の心理戦',dotnenga:'ひと粒ずつ描く年賀状',santa:'今年は何の賞がもらえる？',omikuji:'筒をふって運だめし',ichiji:'今年の自分を漢字で表すと？',kokoiro:'100色から見つける心の色',kentei:'自分が主役のクイズを作る',koi:'恋のタイプとふたりの相性',atama:'名前でのぞく頭の中',mado:'生まれ変わったら何になる？',yose:'ひとことを集めて贈ろう',hayami:'光った瞬間にタップ！',tree:'思いを込めてツリーを飾る'
+ post:'質問を入れて返事をひらく',furudome:'雪の町をガラスに閉じ込めて',shikimusubi:'四季をひと筆でつなぐ48問',lunafelt:'カードを読む3Dポーカー',orrivaeq:'夕焼けの海岸を駆け抜ける',hoshidome:'星が隠れたら、勘でストップ',posemosaic:'ポーズをつないで一枚の絵に',karakuri:'動くしかけで手紙をつくる',tsuriai:'ぴたりと釣り合う場所を探す',machigai:'絵の中にちがいを仕込む',yukikoro:'雪玉を育てて陣取り勝負',yukimichi:'ひと筆で町じゅうに配達',passbomb:'答えたら次の人にパス！',mikanhockey:'湯のみでみかんを打ち合う',seenostop:'目標ぴったりで時計を止める',yomiai:'1が5に勝つ、5枚の心理戦',dotnenga:'ひと粒ずつ描く年賀状',santa:'今年は何の賞がもらえる？',omikuji:'筒をふって運だめし',ichiji:'今年の自分を漢字で表すと？',kokoiro:'100色から見つける心の色',kentei:'自分が主役のクイズを作る',koi:'恋のタイプとふたりの相性',atama:'名前でのぞく頭の中',mado:'生まれ変わったら何になる？',yose:'ひとことを集めて贈ろう',hayami:'光った瞬間にタップ！',tree:'思いを込めてツリーを飾る'
 }
 const trial=document.querySelector('.mast details')
 const filters=[...document.querySelectorAll('#library [aria-pressed]')]
