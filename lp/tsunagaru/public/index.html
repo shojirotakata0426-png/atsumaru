@@ -231,6 +231,14 @@ a{color:inherit}
 .strip a span.nm{display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--min);font-weight:700}
 .strip .on-dot{position:relative;display:inline-block}
 .strip .on-dot::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#4f9a6a;border:2px solid var(--bg)}
+.hsync{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(43,111,214,.28);background:linear-gradient(100deg,rgba(43,111,214,.08),rgba(43,111,214,.02));color:var(--ink);text-decoration:none;animation:up .45s .08s ease both;transition:transform .16s ease}
+.hsync:active{transform:scale(.98)}
+.hsync .k{flex:none;font-size:10px;line-height:1.35;font-weight:800;letter-spacing:.08em;color:#2b6fd6;border-left:2px solid #2b6fd6;padding-left:8px}
+.hsync .t{flex:1;min-width:0}
+.hsync .t small{display:block;font-size:11px;opacity:.65}
+.hsync .t b{display:block;font-family:var(--min);font-size:16px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.hsync .g{flex:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;background:#2b6fd6;color:#fff}
+@media(prefers-reduced-motion:reduce){.hsync{animation:none;transition:none}}
 .odai{position:relative;margin:12px 12px 0;padding:18px 18px 16px;border-radius:20px;background:var(--ink);color:var(--bg);overflow:hidden;animation:up .45s ease both}
 .odai::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(168,131,74,.5);box-shadow:0 0 0 14px rgba(168,131,74,.06),0 0 0 30px rgba(168,131,74,.04)}
 .odai small{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;color:#d9b77a;font-weight:700}
@@ -625,7 +633,7 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
@@ -634,6 +642,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
   loadFeed($("feed"),{mode:HMODE});
   POLL=setInterval(newCheck,30000);
   loadMoments();
+  rpc("sync_today").then(function(t){var box=$("hsync");if(!box||!t||!t.prompt)return;box.innerHTML='<a class="hsync" href="https://atsumaru-7sn.pages.dev/?from=tsunagaru_home" target="_blank" rel="noopener"><span class="k">アツマル<br>アワセロ！</span><span class="t"><small>みんなと答えが合うかな？</small><b>'+esc(t.prompt)+'</b></span><span class="g">答える</span></a>'}).catch(function(){});
   rpc("tg_meet_list").then(function(L){var box=$("hmeet");if(!box)return;box.innerHTML='<div class="sec">これからの集合</div>'+(L.length?'<div class="mlist" id="mlist"></div>':'')+'<button class="mnew" id="mNew"><b>集合をかける</b><span>「21時からハヤオセやろう」みたいに、時間を決めてみんなを集めよう</span></button>';
     var ml=$("mlist");L.forEach(function(p){var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="ph"><a href="#/u/'+esc(p.user.id)+'">'+avatar(p.user,30)+'</a><a class="nm" href="#/p/'+p.id+'" style="text-decoration:none"><b>'+esc(p.user.name)+'</b><small>'+esc(p.body||"")+'</small></a></div>'+meetHtml(p.meet);ml.appendChild(c);bindMeet(p,c)});$("mNew").onclick=meetCompose}).catch(function(){});
   try{var S=await rpc("tg_suggest");var st=S.stats||{};
@@ -750,7 +759,7 @@ function isQuote(c){return !!(c&&typeof c.u==="string"&&c.u.indexOf(QPRE)===0)}
 function quoteHtml(c){if(c.gone)return '<div class="qt" style="opacity:.6"><small><i>引用</i></small><span>'+esc(c.r)+'</span></div>';var id=c.u.slice(QPRE.length).replace(/[^0-9]/g,"");return '<a class="qt" href="#/p/'+id+'"><small><i>引用</i>'+esc(c.t)+'</small><span>'+esc(c.r)+'</span></a>'}
 function quotePost(p){if(needLogin())return;var u=p.user||{};var r=(p.body||"").replace(/\s+/g," ").trim();if(!r)r=p.images&&p.images.length?"写真の投稿":p.card&&p.card.r?p.card.r:"投稿";if(r.length>88)r=r.slice(0,87)+"…";
   compose({t:String(u.name||"だれか").slice(0,24),r:r,u:QPRE+p.id,c:"#2c4a6b"},null)}
-function cardHtml(c){if(isQuote(c))return quoteHtml(c);var host="";try{host=new URL(c.u).host}catch(e){}return '<a class="card" style="--cc:'+esc(c.c||"#b8402e")+'" href="'+esc(c.u)+'" target="_blank" rel="noopener"><div><small>'+esc(c.t)+'</small><b>'+esc(c.r)+'</b><em>あなたも<br>やってみる</em></div></a>'}
+function cardHtml(c){if(isQuote(c))return quoteHtml(c);var host="";try{host=new URL(c.u).host}catch(e){}return '<a class="card" style="--cc:'+esc(c.c||"#b8402e")+'" href="'+esc(c.u)+'" target="_blank" rel="noopener"><div><small>'+esc(c.t)+'</small><b>'+esc(c.r)+'</b><em>'+(/^atsumaru-7sn\.pages\.dev$/.test(host)?'アツマルで<br>あそぶ':'あなたも<br>やってみる')+'</em></div></a>'}
 async function like(p,d,on){var b=d.querySelector(".lk");p.liked=on;p.like_n=Math.max(0,(p.like_n||0)+(on?1:-1));b.classList.toggle("on",on);var ls=b.querySelector("span");ls.textContent=p.like_n||"";ls.classList.remove("tick");void ls.offsetWidth;ls.classList.add("tick");
   try{var r=await rpc("tg_like",{p_id:p.id,p_on:on});p.like_n=r.like_n;b.querySelector("span").textContent=r.like_n||""}catch(e){err(e)}}
 /* しおり（あとで読む）：この端末に、アカウントごとに保存。だれにも見えない */

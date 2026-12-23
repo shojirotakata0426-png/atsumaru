@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v300',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v301',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2863,8 +2863,8 @@ body.no-motion #bh *,body.no-motion .bh-gain{animation:none!important}
 @media (prefers-reduced-motion:reduce){#bh .bh-top,#bh .bh-side button,#bh .bh-bot>*,#bh .bh-chn,#bh .bh-side em,.bh-gain,.bh-landed{animation:none!important}}
 </style>
 <link rel="stylesheet" href="orbit.css?v=2">
-<link rel="stylesheet" href="planets.css?v=300">
-<link rel="stylesheet" href="ui-core.css?v=300">
+<link rel="stylesheet" href="planets.css?v=301">
+<link rel="stylesheet" href="ui-core.css?v=301">
 <style>
 body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-height:92dvh}
 #sheet[data-k=feedback] #fbBody{font-size:16px}
@@ -3567,7 +3567,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=292-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=301-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -8370,6 +8370,35 @@ async function openSync(sentDay){
   }catch(e){if(syncCurrent(seq))syncRetry(sentDay)}
 }
 function fmtDay(d){const [y,m,dd]=d.split('-');return (+m)+'月'+(+dd)+'日'}
+const SYN_CH='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function syncTier(total,same){const pct=Math.round(same/total*100),others=same-1;return total===1?'一番乗り':!others?'唯一無二':pct>=50?'みんなの代表':pct>=25?'大シンクロ':pct>=10?'なかなか':'少数精鋭'}
+// v301：結果をツナガルに投稿（ツナガルの「結果カード」のしくみを使う。名前や答えの一覧は入れない）
+function syncTgLink(day,prompt,total,same,tier){
+  const pr=String(prompt||'').slice(0,40);
+  const r='「'+pr+'」'+(total>1?total+'人中'+same+'人と同じ答え（'+tier+'）':'一番乗りで答えたよ');
+  return 'https://tsunagaru-578.pages.dev/?share=1&t='+encodeURIComponent('アワセロ！ '+fmtDay(day))+'&r='+encodeURIComponent(r.slice(0,88))+'&u='+encodeURIComponent('https://atsumaru-7sn.pages.dev/?from=tsunagaru_sync')+'&c='+encodeURIComponent('#2b6fd6');
+}
+// v301：アワセロ！の「これまでの結果」（要望箱から）。12/24より前のお題は記録がないので、答えと人数だけを出す。
+async function openSyncHistory(seq){
+  const body=$('shBody');if(!body)return;
+  $('shS').textContent='これまでの結果　・　さいきんの30日';
+  body.innerHTML='<div class="syn-hh"><button class="ghost" id="synBack"><u>'+SYN_CH+'</u>今日のお題</button></div><div class="syn-hlist" id="synHL"><div class="syn-hsk"></div><div class="syn-hsk"></div><div class="syn-hsk"></div></div>';
+  $('synBack').onclick=()=>{sfx.tap();openSync()};
+  let L;
+  try{L=await planetRead(sb.rpc('sync_history',{p_limit:30}))}catch(e){if(!syncCurrent(seq))return;const hl=$('synHL');if(hl)hl.innerHTML='<div class="syn-retry" role="status"><b>読み込めなかったよ</b><p>通信を確認して、もう一度ためしてね。</p><button id="synHR" class="ghost">再読み込み</button></div>';const r=$('synHR');if(r)r.onclick=()=>openSyncHistory(seq);return}
+  if(!syncCurrent(seq))return;
+  const hl=$('synHL');if(!hl)return;
+  if(!Array.isArray(L)||!L.length){hl.innerHTML='<div class="syn-hempty"><b>まだ前の日の答えがないよ</b><p>今日の答えは、あしたの0時からここで見られるよ。</p></div>';return}
+  hl.innerHTML=L.map((x,i)=>{const total=+x.total||0,same=+x.same||0,pct=total?Math.round(same/total*100):0,tier=total?syncTier(total,same):'';
+    const top=(Array.isArray(x.top)?x.top:[]);
+    return '<article class="syn-hc" style="--i:'+Math.min(i,10)+'"><header><time>'+esc(fmtDay(String(x.day)))+'</time><em>'+esc(tier)+'</em></header>'+
+      '<h3'+(x.prompt?'':' class="none"')+'>'+(x.prompt?esc(x.prompt):'この日のお題は記録がありません')+'</h3>'+
+      '<div class="syn-hm"><span>あなたの答え</span><b>'+esc(x.mine||'')+'</b><i>'+(total>1?pct+'<small>%</small>':'')+'</i></div>'+
+      '<p class="syn-hcap">'+(total===1?'この日の回答はあなただけ':total+'人中、あなたを含めて '+same+'人 が同じ答え')+'</p>'+
+      (total>1?'<div class="syn-hb">'+top.map(t=>'<div class="'+(t.m?'mine':'')+'"><i style="--w:'+Math.min(100,(+t.c||0)/total*100).toFixed(1)+'%"></i><em>'+esc(t.a||'')+'</em><u>'+(+t.c||0)+'人</u></div>').join('')+'</div>':'')+
+    '</article>'}).join('')+'<p class="note">12/24より前のお題は、記録が残っていないので出ません</p>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=$('synHL');if(h)h.classList.add('go')}));
+}
 function renderSyncAsk(t,s,seq){
   $('shBody').innerHTML='<div class="syn-prompt"><small>'+(s.total?'回答した人　'+(+s.total)+'人':'一番乗りのチャンス')+'</small><h2>'+esc(t.prompt)+'</h2></div>'+
     '<div class="ans"><input id="syncIn" aria-label="今日の答え" maxlength="20" placeholder="みんなが書きそうな答え" autocomplete="off" enterkeyhint="done"><button class="cta" id="syncGo">決定</button></div>'+
@@ -8415,15 +8444,18 @@ async function renderSyncResult(t,s,seq=syncRequest){
   const total=+s.total,same=+s.same,top=s.top||[],mine=top.find(x=>x.n===s.mine);
   if(!total||!same||same>total){syncRetry(t.day);return}
   const pct=Math.round(same/total*100),others=same-1;
-  const tier=total===1?'一番乗り':!others?'唯一無二':pct>=50?'みんなの代表':pct>=25?'大シンクロ':pct>=10?'なかなか':'少数精鋭';
+  const tier=syncTier(total,same);
   const real=others===0?0:others<=2?1:2;
   let choice=null;try{choice=localStorage.getItem(syncGuessKey(t.day))}catch(e){}
   const guess=/^[0-2]$/.test(choice)?'<p class="syn-pred">'+(total===1?'判定は2人目から':+choice===real?'いまのところ的中！':'いまのところ惜しい！')+'　予想は「'+syncGuesses[choice]+'」</p>':'';
   $('shBody').innerHTML='<div class="syn-tally"><div><small>'+esc(t.prompt)+'</small><strong id="syncMine">'+esc(mine?.a||s.mine||'回答ずみ')+'</strong><em>'+tier+'</em></div>'+
     (total>1?'<b>'+pct+'<small>%</small></b>':'')+'</div><p class="syn-caption">'+(total===1?'最初の回答だよ。次の人が答えたら割合が出るよ。':total+'人中、あなたを含めて <b>'+same+'人</b> が同じ答え')+'</p>'+guess+
     '<div class="syn-actions"><button class="ghost" id="syncRefresh">最新の結果</button><button class="cta" id="shareBtn">シェアする</button></div>'+
+    '<div class="syn-more"><button class="ghost" id="syncHist"><span>これまでの結果</span><u>'+SYN_CH+'</u></button><a class="ghost" id="syncTg" href="'+esc(syncTgLink(t.day,t.prompt,total,same,tier))+'" target="_blank" rel="noopener"><span>ツナガルに投稿</span><u>'+SYN_CH+'</u></a></div>'+
     '<div id="syncWeek"></div><div class="bars" id="bars"></div><div class="note">次のお題は日本時間の0時に更新</div>';
   $('syncRefresh').onclick=()=>openSync(t.day);
+  $('syncHist').onclick=()=>{sfx.tap();openSyncHistory(seq)};
+  if(total>1){const pe=document.querySelector('.syn-tally>b');if(pe&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('lowfx')){const sm=pe.querySelector('small');const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/650),e=1-Math.pow(1-k,3);if(pe.firstChild)pe.firstChild.nodeValue=String(Math.round(pct*e));if(k<1)requestAnimationFrame(f)})()}}
   $('bars').innerHTML=top.map(x=>'<div class="bar'+(x.n===s.mine?' mine':'')+'"><i style="width:'+Math.min(100,+x.c/total*100)+'%"></i><em>'+esc(x.a)+'</em><u>'+Number(x.c)+'人</u></div>').join('');
   $('shareBtn').onclick=async()=>{const txt='アツマル「アワセロ！」 '+fmtDay(t.day)+'\n「'+t.prompt+'」\n'+(total===1?'一番乗り！ 同じ答えになるかな？':total+'人中'+same+'人が同じ答え！（'+tier+'）')+'\n'+appLink();
     try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}
@@ -14527,6 +14559,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/24',items:[['','アワセロ！：これまでの結果が見られるように','結果の画面の「これまでの結果」から、前の日に自分が答えたお題・答え・同じ答えだった人数・多かった答えを、さいきんの30日ぶん見返せます（要望箱から）。12/24より前のお題は記録が残っていないので、答えと人数だけ出ます'],['','アワセロ！の結果をツナガルに投稿','結果の画面の「ツナガルに投稿」から、お題と「何人中何人と同じ答えだったか」をツナガルに投稿できます。ほかの人の答えや名前はのりません'],['','アワセロ！のお題が1日の途中で変わることがあったのを直しました','お題をふやしたときに、その日のお題が途中で別のものに入れかわることがありました。いまは1日1つに決まります']]},
  {date:'12/23 夕方',items:[['','お気に入りをすぐに探せるよ','「あそぶ」で検索欄の横の星を押すと、お気に入りだけが並びます。星をもう一度押すと戻ります。'],['','遊ぶ準備を短く','待機室では参加者とスタートを先に表示。詳しいルールや設定は、見出しを押して開けます。'],['','地球戦争とビジネスの星','値段や持ち物を見比べやすくしました。地球戦争の市場では、資源を選ぶと売り買いのボタンが開きます。']]},
  {date:'12/23 お昼',items:[['','おせちづめ！：はじめての人に、ルールの見本','はじめて遊ぶときだけ、よこの列・たての列のルールを金色のわくで見せます。最初のマスを詰めるまで、時間は減りません。まちがえたときは、赤い色だけでなく、その列に点線のわくと×印が出ます。'],['','競馬：回復ニンジンが「ぜんぶ回復」に','回復ニンジン（50万円）を使うと、疲れがぜんぶなくなります。休ませる（無料）は、これまでどおり50回復です（運営への相談から）。'],['','運営への相談に、まとめてお返事しました','「運営に知らせる」から届いていた相談に、返事を書きました。返事が届いた人には、画面にお知らせが出ます。返事がおそくなってごめんなさい。'],['','ツナガル：最近さがしたことば','さがす画面に、最近さがしたことばが出ます（このスマホだけ・8こまで）。']]},
  {date:'12/23 未明',items:[['','地球戦争でサーバー間の引っ越し','公式サーバーの空き地を選び、新しい首都にできます。今より古いサーバーに限り軍を引き継げます。元の領土は手放し、国庫や研究は初期化されます。'],['','元首報酬が2倍に','1日1回、税収に応じて国庫から2億〜20億円分をビジネスの星に送れます。']]},
@@ -14534,7 +14567,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'300',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'301',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15156,16 +15189,16 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=285" defer></script>
-<link rel="stylesheet" href="ui-account.css?v=300">
-<script src="ui-account.js?v=300" defer></script>
-<link rel="stylesheet" href="ui-community.css?v=300">
-<script src="ui-community.js?v=300" defer></script>
-<link rel="stylesheet" href="ui-games.css?v=300">
-<script src="ui-games.js?v=300" defer></script>
-<link rel="stylesheet" href="ui-biz.css?v=300">
-<link rel="stylesheet" href="ui-earth.css?v=300">
-<script src="ui-earth.js?v=300" defer></script>
+<script src="v140.js?v=301" defer></script>
+<link rel="stylesheet" href="ui-account.css?v=301">
+<script src="ui-account.js?v=301" defer></script>
+<link rel="stylesheet" href="ui-community.css?v=301">
+<script src="ui-community.js?v=301" defer></script>
+<link rel="stylesheet" href="ui-games.css?v=301">
+<script src="ui-games.js?v=301" defer></script>
+<link rel="stylesheet" href="ui-biz.css?v=301">
+<link rel="stylesheet" href="ui-earth.css?v=301">
+<script src="ui-earth.js?v=301" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
