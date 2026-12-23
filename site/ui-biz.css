@@ -31,3 +31,273 @@
   #vsOv .pq-ttl{display:none}
   #vsOv .pq-pill.gold{order:2;width:100%;text-align:center;padding:1px}
 }
+
+/* 操作の階層を分ける。画面の切り替えは下線、並べ替えは小さな目印。 */
+#bizUI #bzTabs{padding:0 clamp(10px,3.6vw,20px) 0;gap:0;border-bottom:1px solid #27394e}
+#bizUI #bzTabs button{font-weight:600;position:relative;min-height:44px;border-radius:0}
+#bizUI #bzTabs button.on{background:none;color:#85ebcf;font-weight:800;animation:none!important}
+#bizUI #bzTabs button.on::after{content:"";position:absolute;bottom:-1px;width:min(60%,54px);height:3px;background:var(--bn-mint);border-radius:4px}
+#bizUI #bzGrp button.on{background:none}
+#bizUI #bzGrp button:not(.on) i{filter:saturate(.75)}
+#bizUI .mk-art{display:inline-block;flex:none;width:36px;height:36px;background:url("img/market-art.webp") no-repeat;background-size:500% 500%}
+#bizUI .mk-icon{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#bizUI[data-tab=stock] #bzBody{--mk-edge:clamp(10px,3.6vw,20px);padding-top:0}
+#bizUI :is(.mk-stocknav,#mkStocks) [hidden]{display:none!important}
+#bizUI #bzBody .mk-stocknav{
+  display:flex;flex-direction:column;align-items:flex-start;position:relative;isolation:isolate;
+  margin:0 calc(-1 * var(--mk-edge)) 6px;padding:7px var(--mk-edge) 0;border:0;background:none
+}
+#bizUI .mk-stocknav::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(90deg,#0d1829 0%,#0d1829e8 35%,#0d182900 65%),linear-gradient(0deg,#0d1829,transparent 36%,#0d182914),url("img/market-sky.webp") center/cover no-repeat;
+
+}
+#bizUI .mk-stocknav .mk-title{display:flex;align-items:center;min-height:44px}
+#bizUI #mkMarket{font-size:clamp(19px,5.1vw,23px);line-height:1.35;letter-spacing:.02em;font-weight:750;margin:0;color:#fff}
+#bizUI .mk-stocknav button,#bizUI #mkStocks :is(.mk-toolbar button,#mkNewsBtn){
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  line-height:1.3;padding:0;min-height:44px;margin:0;background:transparent;
+  font-size:13px;color:#c3d2e1;border:none;box-shadow:none;border-radius:0;font-weight:600;
+}
+#bizUI .mk-stocknav #mkGuide{min-width:44px;color:#c6d3df}
+#bizUI .mk-stocknav [data-market]{color:#94ecd6;font-weight:600;justify-content:flex-start;margin-top:-7px}
+#bizUI .mk-stocknav .mk-icon{width:17px;height:17px}
+#bizUI #mkStocks .mk-wallet{padding:6px 0 14px}
+#bizUI #mkStocks .mk-wallet .mk-fig{display:flex;flex-wrap:wrap;gap:8px 20px}
+#bizUI #mkStocks .mk-wallet .mk-fig span{flex:1 0 auto;max-width:100%;border:0;padding:0;font-size:12px;color:#c1cedd}
+#bizUI #mkStocks .mk-wallet .mk-fig b{display:block;margin:3px 0 0;font:700 clamp(17px,4.9vw,22px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#bizUI #mkStocks #bzDiv{background:#b9f2df;color:#0b3229;border:0;min-height:44px;margin-top:10px;border-radius:11px;font-weight:750}
+#bizUI #mkStocks #bzDiv[data-paid]{opacity:1;background:none;color:#b3c9dc;text-align:left;padding:4px 0;min-height:0}
+#bizUI .mk-tools{display:flex;align-items:center;gap:14px;margin-top:2px}
+#bizUI .mk-search{display:flex;gap:8px;align-items:center;padding:0 11px;height:44px;flex:1;min-width:0;background:#1b2b40;color:#b6c7d9;border-radius:12px}
+#bizUI .mk-search:focus-within{box-shadow:0 0 0 2px var(--bn-mint)}
+#bizUI #mkFind{flex:1;width:100%;height:100%;min-width:0;outline:none;color:var(--ink);background:transparent;font:inherit;font-size:16px;text-align:left;margin:0;padding:0;border:0;user-select:text;-webkit-user-select:text;appearance:none;color-scheme:dark}
+#bizUI #mkFind::placeholder{color:#abbdd0;font-size:14px;opacity:1}
+#bizUI #mkStocks #mkNewsBtn{white-space:nowrap;font-size:13px}
+#bizUI #mkNewsBtn span{color:var(--bn-gold);font-weight:700}
+#bizUI #mkStocks #mkNewsBtn[aria-expanded=true]{color:var(--bn-mint)}
+#bizUI #bzNews{margin-top:4px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+#bizUI #bzNews .bz-nw{min-height:48px}
+#bizUI #mkStocks .mk-toolbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0}
+#bizUI #mkStocks .bz-sort{display:flex;flex:1;justify-content:space-between;max-width:310px;margin:0;padding:0;gap:2px}
+#bizUI #mkStocks .bz-sort button{position:relative;min-width:44px;padding:0 2px;white-space:nowrap}
+#bizUI #mkStocks .bz-sort button.on{color:#85efd1!important;background:none!important;box-shadow:none!important;font-weight:800}
+#bizUI #mkStocks .bz-sort .on::before{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:5px;height:5px;border-radius:50%;background:currentColor}
+#bizUI #mkStocks #mkRefresh{font-size:12px;font-variant-numeric:tabular-nums;margin-left:clamp(12px,6vw,32px);min-width:58px;color:#b4c6d9}
+#bizUI #mkRefresh .mk-icon{width:17px;height:17px}
+#bizUI #mkList .bz-sec{margin:12px 0 0;padding:10px 1px;border-bottom:1px solid var(--line);color:#e3edf8;font-size:13px}
+#bizUI #mkList .bz-sec:first-child{margin-top:0;padding-top:4px}
+#bizUI #mkList .bz-row{
+  display:grid;grid-template-columns:36px minmax(0,1fr) minmax(min-content,auto);
+  align-items:center;gap:12px;width:100%;padding:11px 1px;margin:0;min-height:64px;
+  border:none;border-radius:0;box-shadow:none;background:none;border-bottom:1px solid #26364a;
+}
+#bizUI #mkList .bz-row .mk-name{text-align:left;line-height:1.4}
+#bizUI #mkList .bz-row .mk-name b{font-weight:700;font-size:14.5px}
+#bizUI #mkList .bz-row .mk-name span{display:flex;align-items:baseline;gap:1px 7px;flex-wrap:wrap;color:#aebfd2;font-size:11.5px;margin-top:3px}
+#bizUI #mkList .bz-row em{border-radius:0;padding:0;background:none;color:#b0c2d5;font-size:11.5px}
+#bizUI #mkList .bz-row em.real{color:#82c9ee}
+#bizUI #mkList .bz-row em.own{color:var(--bn-gold)}
+#bizUI #mkList .bz-row .r{white-space:nowrap;min-width:0;font-variant-numeric:tabular-nums;line-height:1.35}
+#bizUI #mkList .bz-row .r b{font-size:16px;font-weight:700;font-family:system-ui,sans-serif}
+#bizUI #mkList .bz-row .r b small{font-size:11px;font-weight:500}
+#bizUI #mkList .bz-row .r span{font-size:12.5px;display:block;margin-top:3px}
+#bizUI #mkList .bz-row.on,#bizUI #mkList #bzDet{background:#15283b;border:0;box-shadow:none;margin-inline:calc(-1 * var(--mk-edge));padding-inline:var(--mk-edge)}
+#bizUI #mkList .bz-row.on{width:calc(100% + 2 * var(--mk-edge));border-radius:0}
+#bizUI #mkList #bzDet{padding-top:0;border-radius:0;border-bottom:1px solid #38536b}
+#bizUI #bzDet .bz-split{flex-wrap:wrap}
+#bizUI #bzDet .mk-picks{gap:4px;margin:0}
+#bizUI #bzDet .mk-picks button{min-height:44px;padding:0 3px;background:none;border:0;color:#8ee5cd}
+#bizUI #bzDet .mk-picks button:disabled{color:#afc3d9;opacity:.75}
+#bizUI #bzDet .bz-qty{margin-bottom:0}
+#bizUI .mk-manual h5{font-size:15px;color:var(--bn-mint);margin:18px 0 4px}
+#bizUI .mk-manual p{font-size:14px;line-height:1.7;color:#d3dfeb;margin:0 0 10px}
+#bizUI #mkGuideClose{width:100%;min-height:46px}
+@media(max-width:360px){
+ #bizUI #mkList .bz-row{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding-block:10px}
+ #bizUI #mkList .mk-art{width:30px;height:30px}
+ #bizUI #mkStocks .bz-sort button{font-size:12px;gap:3px}
+ #bizUI #mkStocks #mkRefresh{margin-left:9px;gap:2px}
+ #bizUI #mkList .bz-row .mk-name b{font-size:14px}
+ #bizUI #mkList .bz-row .r b{font-size:15px}
+ #bizUI .mk-tools{gap:9px}
+}
+/* ホームは総資産を主役に。内訳は写真を押すと開く。 */
+#bizUI[data-tab=home] .bz-hero{border:0;border-radius:15px;box-shadow:none;margin:0 0 8px}
+#bizUI .bn-sky{
+  background:linear-gradient(90deg,#0e223bfa,#0e223bac 49%,#0e223b33 90%),url("lp/biz.webp") center right 35% / cover;
+  padding:18px 16px;color:#fff;text-shadow:0 1px 4px #041020
+}
+#bizUI .bn-sky:has([data-digits=xl],[data-digits=lg]){background-color:#08172855;background-blend-mode:normal,multiply}
+#bizUI .bn-ribbon{flex-wrap:wrap;gap:4px 8px}
+#bizUI .bn-today{gap:8px;margin:0 0 4px}
+#bizUI .bn-today button{min-height:68px;background:none;border:0;padding:9px 10px;gap:8px;border-radius:12px}
+#bizUI #bzSal:disabled{background:none;opacity:1}
+#bizUI #bzSal:disabled img{opacity:.65}
+#bizUI #bzSal:not(:disabled){background:#b5ebd9;color:#0b322a}
+#bizUI .bn-today #bnWork{border-radius:0}
+#bizUI .bn-today:has(#bzSal:disabled) #bnWork{box-shadow:-1px 0 0 #30455c}
+#bizUI :is(.bn-sheet,.bn-more,.bn-day,.ev-au){padding:0 3px;background:none;border:0;border-radius:0;box-shadow:none;margin:0}
+#bizUI .bn-sheet .bn-row{min-height:60px;padding:10px 4px;gap:13px;border-radius:0}
+#bizUI .bn-sheet .bn-row:active,#bizUI .bn-today #bnWork:active,#bizUI .bz-job:active{background:#15283b}
+#bizUI #bzBank{min-height:60px;border-top:1px solid #2b4057}
+#bizUI #bnRank strong{font-size:20px;font-weight:500}
+#bizUI .bn-section{margin:17px 2px 6px}
+#bizUI :is(.bn-more,.bn-day,.ev-au){border-top:1px solid #273b51}
+#bizUI #evPaper{border:0;border-radius:4px;box-shadow:none;padding:10px 12px 11px}
+#bizUI .ev-au{padding-block:14px}
+#bizUI .ev-au-it{flex-wrap:wrap}
+#bizUI .bn-filter{background:none;margin:0;padding:0;gap:0}
+#bizUI .bn-filter button{border-radius:0;border-bottom:2px solid #2b4057}
+#bizUI .bn-filter button[aria-pressed=true]{background:transparent;border-color:var(--bn-mint)}
+#bizUI .bn-history .bz-tx{margin:0}
+
+/* バイトは選択モードとひと目で分かる3つの仕事だけを並べる。 */
+#bizUI .mk-jobs h3{display:flex;align-items:center;justify-content:space-between;font-size:20px;margin:14px 0;gap:8px}
+#bizUI .mk-jobs h3 small{color:var(--sub);font-size:13px;font-weight:600}
+#bizUI .job-modes{display:flex;gap:16px}
+#bizUI .mk-jobs .job-modes button{display:flex;gap:8px;align-items:center;justify-content:center;flex:1;border:none;color:var(--sub);background:none;font-weight:700;border-radius:24px;font-size:15px;min-height:44px}
+#bizUI .mk-jobs .job-modes button:before{content:"";border:1.5px solid currentColor;border-radius:50%;width:10px;height:10px}
+#bizUI .mk-jobs .job-modes button.on{color:var(--bn-mint);background:#163539}
+#bizUI .mk-jobs .job-modes button.on:before{background:currentColor;box-shadow:inset 0 0 0 2px #163539}
+#bizUI .mk-jobs .bz-note{margin:12px 0 18px;min-height:1.65em}
+#bizUI .bz-job{
+  width:100%;text-align:left;background:none;box-shadow:none;border:0;border-radius:0;border-top:1px solid #2b4057;
+  padding:20px 2px;gap:12px;color:var(--ink)
+}
+#bizUI .bz-job .mk-art{width:clamp(40px,12vw,56px);height:clamp(40px,12vw,56px);flex:none;animation:none}
+#bizUI .bz-job span{margin:0}
+#bizUI .bz-job b{color:var(--ink);margin-bottom:4px}
+#bizUI .bz-job em{margin-left:auto;flex-shrink:0;font-weight:600}
+#bizUI .bz-job:after{content:'›';font-size:20px;color:var(--sub)}
+#bizUI .job-streak{border-top:1px solid #2b4057;padding-top:14px;margin:0}
+@media(max-width:365px){
+  #bizUI .bn-today button{padding:7px;gap:6px}
+  #bizUI .bn-heading{flex-wrap:wrap}
+  #bizUI .bn-heading .onl-b{font-size:10.5px}
+  #bizUI .bz-job{gap:8px;padding-block:16px}
+  #bizUI .bz-job:after{display:none}
+  #bizUI .bz-job b{font-size:14px}
+  #bizUI .bz-job span{font-size:11.5px}
+}
+/* FX、不動産、みんなの会社。数値の比較を優先し、色付きの面は注文・受け取りに使う。 */
+#bizUI #bzBody :is(.mk-fx,.mk-prop,#coStk){padding:0;background:none;border:0;box-shadow:none;border-radius:0;margin:0}
+#bizUI #bzBody :is(.mk-fx,.mk-prop,#coStk) [hidden]{display:none!important}
+#bizUI #bzBody :is(.mk-options summary,#mkFxPairs summary){display:flex;align-items:center;list-style:none;cursor:pointer;min-height:44px}
+#bizUI #bzBody :is(.mk-options summary,#mkFxPairs summary)::-webkit-details-marker{display:none}
+#bizUI #bzBody :is(.mk-options summary,#mkFxPairs summary)::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 3px 7px;flex-shrink:0}
+#bizUI #bzBody :is(.mk-options details,#mkFxPairs)[open] summary::after{transform:rotate(225deg);margin-block:4px 0}
+#bizUI #bzBody :is(#fxAt,#mkCoReload){font-size:12px;min-height:44px;min-width:44px;border:0;background:transparent;box-shadow:none;color:var(--bn-mint);padding:0 3px}
+#bizUI #bzBody .mk-options{position:relative;display:flex;align-items:start;justify-content:space-between;border-bottom:1px solid var(--line)}
+#bizUI #bzBody .mk-options summary{font-size:12px;color:var(--sub);justify-content:flex-end}
+#bizUI #bzBody .mk-options:has([open]){display:block}
+#bizUI #bzBody .mk-options details[open] summary{position:absolute;right:0;top:0}
+#bizUI #bzBody .mk-options .bz-seg{width:max-content;max-width:68%;background:none;border:0;gap:clamp(6px,3vw,18px);margin:0;padding:0}
+#bizUI #bzBody .mk-options .bz-seg button{font-size:13px;flex:auto;min-width:44px;padding:0 2px;height:44px;border:0;border-radius:0}
+#bizUI #bzBody :is(.mk-options .bz-seg,.mk-fx .bz-chips) button.on{background:none!important;color:var(--bn-mint)!important;box-shadow:inset 0 -2px var(--bn-mint)!important}
+#bizUI #mkFxPairs summary{gap:10px;padding:6px 0 7px;color:var(--ink)}
+#bizUI #mkFxPairs summary .ici,#bizUI .pr-summary h5 .ici{width:40px;height:40px;flex:none;object-fit:contain}
+#bizUI #mkFxPairs summary b{display:block;font-size:16px}
+#bizUI #mkFxPairs summary .fx-big{font-size:clamp(18px,5vw,24px);line-height:1.22;margin:0}
+#bizUI #mkFxPairs summary span:last-of-type{text-align:right;margin-left:auto}
+#bizUI #mkFxPairs summary small{font-size:12px}
+#bizUI #mkFxPairs summary span:first-of-type small{color:var(--bn-mint)}
+#bizUI #mkFxPairs .fx-pairs{display:block}
+#bizUI #mkFxPairs .fx-pairs button{display:grid;grid-template-columns:1fr auto minmax(64px,auto);align-items:center;width:100%;padding:4px 8px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;border-radius:0}
+#bizUI #mkFxPairs .fx-pairs button.on{background:#173438;box-shadow:inset 3px 0 var(--bn-mint)}
+#bizUI #mkFxPairs .fx-pairs b{grid-column:auto;font-size:13px}
+#bizUI #mkFxPairs .fx-pairs em{text-align:right;font-size:12px}
+#bizUI .mk-fx .fx-at{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;color:var(--sub);font-size:12px;border-block:1px solid var(--line)}
+#bizUI #bzBody .mk-fx .bz-lbl{color:var(--sub);font-size:13px;margin:12px 0 0}
+#bizUI #bzBody .mk-fx .bz-chips{gap:0;border-bottom:1px solid var(--line);margin:0 0 12px}
+#bizUI #bzBody .mk-fx .bz-chips.fx-l{grid-template-columns:repeat(6,minmax(0,1fr))}
+#bizUI #bzBody .mk-fx .bz-chips button{padding:0;min-height:44px;background:none;border:0;border-radius:0;font-size:13px}
+#bizUI #bzBody .mk-fx .bz-split{flex-wrap:wrap;align-items:center}
+#bizUI .mk-fx :is(#mkFxRisk.dn,#fxStatus){color:#ff9b99}
+#bizUI #bzBody .fx-held h5{padding-top:18px;margin-bottom:6px;color:var(--sub)}
+#bizUI #bzBody .mk-prop.pr-summary{padding:5px 0 7px;border-bottom:1px solid var(--line)}
+#bizUI #bzBody .pr-summary h5{gap:10px;justify-content:start;margin:0}
+#bizUI #bzBody .pr-summary h5 small{display:block;font-weight:500;font-size:12px}
+#bizUI #bzBody .pr-summary #prClaim{margin:0 0 0 auto;padding:6px 13px;min-height:44px;width:auto;height:auto;font-size:13px}
+#bizUI #bzBody .pr-summary .mk-fig{margin-top:12px}
+#bizUI #bzBody .pr-summary #prLimit{margin:6px 0 0}
+#bizUI #bzBody .pr-row .pr-ic{display:block;font-size:25px}
+#bizUI #bzBody .pr-row button{box-shadow:none;background:none;border:0;min-height:46px;text-align:right;align-items:end;padding:0 3px;color:var(--ink);font-size:14px}
+#bizUI #bzBody .pr-row button small{font-size:12px;color:var(--bn-mint)}
+#bizUI #bzBody .pr-row>div small{font-size:12px;color:var(--sub)}
+#bizUI #coStk .mk-co-search{display:flex;align-items:center;gap:10px}
+#bizUI #coStk .mk-query{flex:1;margin:0;border:0;min-height:44px;background-color:var(--bn-pane)}
+#bizUI #coStk .co-srow{width:100%;text-align:left;grid-template-columns:34px minmax(0,1fr) auto auto;padding:12px 0;gap:9px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink)}
+#bizUI #coStk .co-srow:active,#bizUI #bzBody .pr-row button:active{background:#173438}
+#bizUI #coStk .co-srow .co-lg{display:grid;width:34px;height:34px;background:none;box-shadow:none}
+#bizUI #coStk .co-srow .ici{width:32px;height:32px}
+#bizUI #coStk .co-sn small{font-size:12px;opacity:1;color:var(--sub)}
+#bizUI #coStk .co-sn small.mk-owned,#bizUI #coStk .co-go{font-size:12px;color:var(--bn-mint)}
+#bizUI #coStk .co-sp b{font:700 14px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:360px){
+ #bizUI #coStk .co-srow{gap:6px}
+ #bizUI #mkFxPairs summary{gap:6px}
+ #bizUI #bzBody .mk-fx .bz-chips button{font-size:12px}
+}
+
+#bizUI .mk-manual header{display:flex;align-items:center;justify-content:space-between}
+#bizUI .mk-manual header h4{margin:0}
+#bizUI #mkGuideX{width:44px;height:44px;border:0;display:grid;place-items:center;background:none;color:var(--ink)}
+#bizUI [data-market]{touch-action:manipulation}
+#bizUI #mkStocks .mk-wallet:has(> #bzDiv:only-child){padding:0}
+#bizUI #mkStocks .mk-wallet #bzDiv:only-child{margin:0}
+
+/* フレンドは応援だけを直接置き、相手ごとの操作をその場で展開。 */
+#bizUI .soc .soc-tabs button[aria-pressed=true]{border-bottom-color:transparent;background:#193342;border-radius:22px;min-height:40px}
+#bizUI .soc .soc-tabs{border:0;margin:5px 0 14px;gap:2px}
+#bizUI .soc :is(#socPane[data-section=list]>section,#bzRk,#socCatalog){background:none;border:0;padding:0;box-shadow:none;border-radius:0}
+#bizUI #socPane[data-section=list] .soc-pay{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#bizUI .soc :is(#socAdd,#socRefreshRank,#socOwned,#socReload){
+  width:auto;min-width:44px;background:none!important;border:none!important;color:var(--bn-mint);min-height:44px;padding-inline:4px;box-shadow:none!important
+}
+#bizUI .soc #socNames article{
+  position:relative;display:grid;align-items:center;gap:7px;grid-template-columns:minmax(0,1fr) auto auto;padding:8px 0
+}
+#bizUI #socNames article[hidden]{display:none!important}
+#bizUI #socNames article:has(details[open]){padding-bottom:60px}
+#bizUI #socNames summary,#bizUI #socNames [data-c]{
+  display:flex;align-items:center;justify-content:center;gap:8px;list-style:none;padding:0 5px;
+  min-height:44px;min-width:52px;background:none;border:0;color:#c0d3e6;font-size:13px;font-weight:600
+}
+#bizUI #socNames summary::-webkit-details-marker{display:none}
+#bizUI #socNames summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px 0}
+#bizUI #socNames details[open] summary::after{transform:rotate(225deg);margin-top:6px}
+#bizUI #socNames [data-c]:enabled{color:var(--bn-mint);font-weight:750}
+#bizUI #socNames details .soc-options{position:absolute;bottom:10px;left:0;right:0;margin:0;background:#182b41;border-radius:12px;gap:0}
+#bizUI #socNames details .soc-options button{background:none;border:0;min-height:44px}
+#bizUI #socNames details .soc-options button+button{border-left:1px solid #30445d;border-radius:0}
+#bizUI #socCatalog .soc-product button{background:none!important;border:none;color:#8dedcf;padding-inline:2px;min-height:44px}
+#bizUI #socCatalog .soc-product button:not(:disabled)::after{content:" ›";font-size:15px}
+#bizUI #socCatalog .soc-product button:disabled{color:var(--sub)}
+#bizUI #socCatalog .soc-product small{line-height:1.5}
+#bizUI #socCatalog .soc-product>i,#bizUI #socCatalog .soc-product>i img{width:35px;height:35px;object-fit:contain}
+
+/* 対戦ロビーはゲームの絵を選択の目印に。作成フォームは選んだときだけ表示。 */
+#bizUI #vsBuilder[hidden]{display:none!important}
+#bizUI .vs-hub .vs-title button,#bizUI .vs-hub .vs-prac{background:none;border:0;box-shadow:none;padding-inline:5px;min-height:44px}
+#bizUI .vs-hub .vs-title h3{flex:1}
+#bizUI .vs-hub .vs-title button{min-width:44px}
+#bizUI .vs-hub .vs-title #vsNew{padding-inline:14px;background:#b9f2df;color:#0c352d;border-radius:22px;margin-left:10px}
+#bizUI .vs-hub .vs-card2{background:none;box-shadow:none;border:0;padding-block:13px}
+#bizUI .vs-hub .vs-card2.on{background:#183b43;color:#a1f3d8}
+#bizUI .vs-hub .vs-gi{width:40px;height:40px}
+#bizUI .vs-hub .vs-pracs{display:flex;align-items:center;gap:12px;border-block:1px solid var(--line);padding-block:4px}
+#bizUI .vs-hub .vs-pracs>span{font-size:13px;color:var(--sub);padding-inline:3px;font-weight:650}
+#bizUI .vs-hub .vs-prac{flex:1;color:#85ebcf;font-size:13px}
+#bizUI .vs-hub .vs-prac::after{content:" ›"}
+#bizUI #vsBuilder{border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:19px 0 0}
+#bizUI #vsBuilder .vs-chip{border:0;border-radius:0;background:none;box-shadow:none}
+#bizUI #vsBuilder .vs-chip.on{color:var(--bn-mint);box-shadow:inset 0 -2px var(--bn-mint)}
+@media(max-width:360px){
+ #bizUI .vs-hub .vs-gi{width:29px;height:29px}
+ #bizUI .vs-hub .vs-title #vsNew{padding-inline:10px;margin-left:6px}
+}
+@media(min-width:450px){
+ #bizUI .mk-stocknav::before{background-size:100%,100%,auto 145%;background-position:right center}
+ #bizUI .mk-stocknav::before{mask-image:linear-gradient(to left,#000 290px,transparent 401px)}
+}
