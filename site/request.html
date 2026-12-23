@@ -13,8 +13,6 @@ main{max-width:560px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-i
 .hero h1{font-size:22px;margin:4px 0 6px}.hero p{margin:0;color:#c3c7ee;font-size:14px;line-height:1.7}
 .card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:16px}
 .lbl{font-size:12.5px;font-weight:800;color:#b9bdf0;margin:0 0 8px}
-.cats{display:flex;flex-wrap:wrap;gap:7px}.cats button{border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700}
-.cats button.on{border-color:var(--y);background:rgba(255,211,77,.15)}
 textarea{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color:#fff;border-radius:14px;padding:12px;font-size:16px;line-height:1.6;font-family:inherit;margin-top:14px}
 textarea:focus,input:focus{outline:none;border-color:var(--y)}
 .ideas{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.ideas::-webkit-scrollbar{display:none}.ideas button{flex:none;border:1px dashed rgba(255,255,255,.22);background:none;color:#cfd3ff;border-radius:999px;padding:6px 11px;font-size:12px}
@@ -41,7 +39,6 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 .qa{margin-top:16px;background:linear-gradient(180deg,rgba(130,150,255,.08),rgba(255,255,255,.03));border:1px solid rgba(160,175,255,.22);border-radius:20px;padding:16px}
 .qa h2{font-size:16px;margin:0 0 4px}.qa .sub{font-size:12.5px;color:#b9bdf0;margin:0 0 10px;line-height:1.6}
 .qa-in{position:relative}.qa-in input{margin:0;padding-left:38px}.qa-in svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7}
-.qa-tp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.qa-tp button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d5d8ff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;transition:transform .15s,background .2s}.qa-tp button:active{transform:scale(.95)}.qa-tp button.on{background:rgba(160,175,255,.22);border-color:rgba(160,175,255,.6);color:#fff}
 .qa-l{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .qa-i{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);overflow:hidden;animation:qaUp .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0s)}
 @keyframes qaUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -55,19 +52,18 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 .qa-none{font-size:13px;color:#c3c7ee;text-align:center;padding:12px 6px;line-height:1.7}.qa-none a{color:var(--y);font-weight:800}
 .qa-hit{margin-top:10px;border:1px dashed rgba(160,175,255,.35);border-radius:14px;padding:9px 11px;font-size:12.5px;color:#cfd3ff;animation:qaUp .3s both}.qa-hit b{display:block;margin-bottom:4px;color:#fff}.qa-hit button{display:block;width:100%;text-align:left;border:0;background:none;color:#ffe6a6;font-size:13px;font-weight:700;padding:5px 0;font-family:inherit}
 @media (prefers-reduced-motion:reduce){.qa-i,.qa-hit{animation:none}.qa-a,.qa-a p,.qa-q i{transition:none}.hero .bulb{animation:none}}
-</style><link rel="stylesheet" href="/ui-pages.css?v=286"></head><body class="requests"><main>
+</style><link rel="stylesheet" href="/ui-pages.css?v=300"></head><body class="requests"><main>
 <div class="top"><img src="icon-192.png" alt="アツマル" width="34" height="34"><b>アツマル</b><a href="./">アツマルを開く</a></div>
-<div class="hero"><h1>要望箱</h1><p>「こうしてほしい！」「こんなゲームがほしい」<br>「ここバグってる」…なんでも、ひとことでOK！</p></div>
+<div class="hero"><img src="img/vote_box.webp" width="68" height="68" alt=""><h1>要望箱</h1><p>遊びたいゲームや、困ったことを教えてね。</p></div>
 
 <nav class="req-jump" aria-label="要望箱のメニュー"><a href="#form">リクエストを書く</a><a href="#requests">みんなの声</a></nav>
-<section class="qa" id="qa"><h2>しくみQ&amp;A</h2><p class="sub">送る前に、ここで答えがすぐ見つかるかも。見つからない質問は、下から送ってね（運営が12時間ごとに読んで、答えます）。答えは、アップデートのたびに見直しています。</p>
-<div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" aria-label="しくみを検索" type="search" maxlength="40" placeholder="知りたいこと（例：貯金、馬、核、引き継ぎ）" enterkeyhint="search"></div>
-<div class="qa-tp" id="qaT"></div><div class="qa-l" id="qaL"></div></section>
+<section class="qa" id="qa"><div class="qa-heading"><h2>質問を探す</h2><select id="qaT" aria-label="質問のカテゴリ"></select></div>
+<div class="qa-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3ff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qaQ" aria-label="しくみを検索" type="search" maxlength="40" placeholder="貯金、馬、引き継ぎなど" enterkeyhint="search"></div>
+<div class="qa-l" id="qaL"></div></section>
 
 <div class="card" id="form" tabindex="-1"><h2>リクエストを書く</h2>
-  <div style="margin-bottom:16px;font-size:13px;line-height:1.6">ここに送った内容はみんなに公開されます。本名や連絡先は書かないでね。<a href="./?bug=1" style="display:block;padding:12px 0;color:inherit;font-weight:bold;text-decoration:underline">運営にだけ相談する（別の画面で入力）</a></div>
-  <p class="lbl">なにについて？</p>
-  <div class="cats" id="cats"></div>
+  <div style="margin-bottom:16px;font-size:13px;line-height:1.6">運営が12時間ごとに確認します。送った内容はみんなに公開されます。本名や連絡先は書かないでね。<a href="./?bug=1" style="display:block;padding:12px 0;color:inherit;font-weight:bold;text-decoration:underline">運営にだけ相談する（別の画面で入力）</a></div>
+  <label class="topic">内容<select id="cats"></select></label>
   <textarea id="body" aria-label="公開するリクエスト" maxlength="600" placeholder=""></textarea>
   <div class="ideas" id="ideas"></div>
   <div id="qaHit"></div>
@@ -86,14 +82,14 @@ input{width:100%;border:1.5px solid var(--line);background:rgba(0,0,0,.25);color
 const SB_URL='https://xzofibxlfescszjhrjyd.supabase.co',SB_KEY='sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl';
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id);const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[['new','✨ 新しいゲーム'],['game','🎮 ゲームの改善'],['biz','🏢 ビジネス・競馬'],['brawl','⚔️ バトル'],['bug','🐛 バグ'],['look','🎨 見た目・使いやすさ'],['other','💬 その他']];
+const CATS=[['new','新しいゲーム'],['game','ゲームの改善'],['biz','ビジネス・競馬'],['brawl','バトル'],['bug','バグ'],['look','見た目・使いやすさ'],['other','その他']];
 const IDEAS={new:['〇〇みたいなゲームがほしい','みんなで遊べる〇〇','ひとりでも遊べる〇〇'],game:['〇〇をもっと簡単に','〇〇のルールを変えてほしい','〇〇にランキングがほしい'],biz:['会社で〇〇できるようにして','競馬に〇〇がほしい','株の〇〇を変えてほしい'],brawl:['〇〇が強すぎる','新しいキャラがほしい','〇〇モードがほしい'],bug:['〇〇を押すと固まる','〇〇の画面がずれる','〇〇がもらえない'],look:['〇〇が見にくい','〇〇の文字を大きく','ダークモードの〇〇'],other:['〇〇してほしい','〇〇が好き！','アツマルの〇〇がいい']};
 const PH={new:'例：人狼みたいなゲームがほしい！',game:'例：早押しクイズのジャンルをえらびたい',biz:'例：会社どうしで株を買い合えるようにして',brawl:'例：新しいマップがほしい',bug:'例：競馬の画面でボタンが重なる（スマホ：iPhone）',look:'例：文字が小さくて読みにくい',other:'なんでもどうぞ！'};
 const STN={new:['受付','new'],think:['考え中','think'],done:['やった！','done'],no:['見送り','no']};
 let cat='new',sort='new',user=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
-function drawCats(){$('cats').innerHTML=CATS.map(([k,n])=>'<button data-c="'+k+'" class="'+(k===cat?'on':'')+'">'+n+'</button>').join('');
-  $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;drawCats()});$('body').placeholder=PH[cat];
+function drawCats(){
+  $('cats').value=cat;$('body').placeholder=PH[cat];
   $('ideas').innerHTML=IDEAS[cat].map(t=>'<button>'+esc(t)+'</button>').join('');$('ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ta=$('body');ta.value=b.textContent;ta.focus();const i=ta.value.indexOf('〇〇');if(i>=0)ta.setSelectionRange(i,i+2);upd()})}
 function upd(){$('n').textContent=$('body').value.length}
 $('body').oninput=()=>{upd();qaHint()};
@@ -157,14 +153,17 @@ function qaRender(){const q=$('qaQ').value.trim(),L=$('qaL');let rs;
   if(!rs.length){L.innerHTML='<div class="qa-none">まだ答えが見つかりませんでした。<br><a href="#form" id="qaAsk">この質問を送る</a></div>';const a=$('qaAsk');if(a)a.onclick=ev=>{ev.preventDefault();cat='other';drawCats();$('body').value=q+'について教えてください';upd();$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>$('body').focus(),350)};return}
   L.innerHTML=rs.map((e,i)=>'<div class="qa-i'+(q&&i===0?' open':'')+'" style="--d:'+(i*.04).toFixed(2)+'s"><button class="qa-q" aria-expanded="'+(q&&i===0)+'"><b>Q</b><span>'+esc(e[1])+'</span><i></i></button><div class="qa-a"><div><p>'+esc(e[2])+'<small>'+esc((QAT.find(t=>t[0]===e[0])||['',''])[1])+'　・　'+(e[4]?'v281（12/21）で見直し':'v279（12/21）で確認')+'</small></p></div></div></div>').join('');
   L.querySelectorAll('.qa-q').forEach(b=>b.onclick=()=>{const it=b.parentNode,on=!it.classList.contains('open');it.classList.toggle('open',on);b.setAttribute('aria-expanded',on);try{on&&navigator.vibrate&&navigator.vibrate(8)}catch(e){}})}
-function qaInit(){$('qaT').innerHTML=QAT.map(([k,n])=>'<button data-t="'+k+'" class="'+(k===qaTab?'on':'')+'">'+n+'</button>').join('');
-  $('qaT').querySelectorAll('button').forEach(b=>b.onclick=()=>{qaTab=b.dataset.t;$('qaQ').value='';$('qaT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));qaRender()});
+function qaInit(){
+  for(const [k,n] of QAT)$('qaT').add(new Option(n,k));
+  $('qaT').onchange=()=>{qaTab=$('qaT').value;$('qaQ').value='';qaRender()};
   let t;$('qaQ').oninput=()=>{clearTimeout(t);t=setTimeout(qaRender,160)};qaRender()}
 let qaHT;function qaHint(){clearTimeout(qaHT);qaHT=setTimeout(()=>{const v=$('body').value.trim(),el=$('qaHit');if(!el)return;if(v.length<3){el.innerHTML='';return}
   const rs=QA.map(e=>[qaScore(v,e),e]).filter(x=>x[0]>=3.2).sort((a,b)=>b[0]-a[0]).slice(0,2);if(!rs.length){el.innerHTML='';return}
   el.innerHTML='<div class="qa-hit"><b>もしかして、これで分かるかも</b>'+rs.map(x=>'<button data-q="'+QA.indexOf(x[1])+'">Q. '+esc(x[1][1])+'</button>').join('')+'</div>';
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=QA[+b.dataset.q];$('qaQ').value=e[1];qaRender();$('qa').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})})},400)}
 
+for(const [k,n] of CATS)$('cats').add(new Option(n,k));
+$('cats').onchange=()=>{cat=$('cats').value;drawCats()};
 (async()=>{drawCats();qaInit();try{const{data}=await sb.auth.getSession();user=data&&data.session&&data.session.user}catch(e){}
   if(user){const{data:p}=await sb.from('profiles').select('name').eq('id',user.id).maybeSingle();$('who').textContent=(p&&p.name?p.name+' として':'アツマルのアカウントで')+'送るよ'}
   else{$('name').style.display='';$('who').innerHTML='アツマルを開いたことがあるスマホなら、自動で名前がつくよ'}

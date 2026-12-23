@@ -38,7 +38,7 @@
   #eaUI #eaSide button.ea-b {min-height:44px}
   #eaUI #eaSide #eaMkt {border:0}
 }
-#eaUI #eaNav button.on {background:#123438;color:#a2f7e2;box-shadow:inset 0 3px var(--ea-mint)}
+#eaUI #eaNav button.on {background:none;color:#a2f7e2;box-shadow:inset 0 3px var(--ea-mint)}
 
 /* 見出しの写真を端まで広げ、写真から文字を分離。短い画面では本文を優先。 */
 #eaUI #eaPanel[data-screen] > .ea-ph:first-child {
@@ -69,7 +69,7 @@
 }
 #eaUI #eaPanel .ea-tabs button {font-size:12px;gap:3px;padding:6px 2px}
 #eaUI #eaPanel .ea-tabs button.on {
-  background:#163942;color:#9cf7e4;box-shadow:inset 0 -3px var(--ea-mint);
+  background:none;color:#9cf7e4;box-shadow:inset 0 -3px var(--ea-mint);
   border-radius:0;
 }
 #eaUI #eaPanel .ea-short-name {display:none}
@@ -95,13 +95,6 @@
 #eaUI #eaPanel button.ea-chip {min-height:42px}
 #eaUI #eaPanel .ea-sugg button[data-sg] {min-height:44px!important}
 #eaUI #eaPanel .ea-chips button.ea-chip {min-width:42px}
-#eaUI #eaPanel .ea-sel button {
-  display:flex; flex-direction:column; align-items:stretch;
-}
-#eaUI #eaPanel .ea-sel button.on b::after {
-  content:'✓'; color:var(--ea-mint); float:right;
-}
-#eaUI #eaPanel .ea-sel button:last-child:nth-child(odd) {grid-column:1 / -1}
 #eaUI #eaPanel input[type=range] {height:42px}
 #eaUI #eaPanel .hq-r {grid-template-columns:34px minmax(0,1fr) 42px 57px;gap:6px}
 #eaUI #eaPanel .hq-mix {gap:1px}
@@ -231,7 +224,7 @@
   #eaUI #eaPanel .ax-links :is(.ax-button,#eaFeedback) {font-size:12px}
   #eaUI #eaPanel .ax-links :is(.ax-button,#eaFeedback) svg {display:none}
 }
-#eaUI #fgRoot .fg-tabs button {height:42px;transform:skew(-6deg)}
+#eaUI #fgRoot .fg-tabs button {height:44px;transform:none}
 #eaUI #fgRoot :is(.fg-link,.fg-line button,.fg-sign,.fg-coat) {min-height:40px}
 #eaUI #fgRoot .fg-stat {
   grid-template-columns:50px 42px minmax(0,1fr) 30px 42px 42px;
@@ -244,3 +237,164 @@
 @media(prefers-reduced-motion:reduce) {
   #eaUI #eaPanel :is(.ea-b,.ea-chip,.ea-gc,.ea-skc,.ea-wc,.hq-sw i) {transition:none;animation:none}
 }
+
+/* 写真は各画面の見出しに1枚。地図や数値の背景には重ねない。 */
+#eaUI #eaPanel[data-screen="land:auto"] {--scene:url('geo/command.webp')}
+#eaUI #eaPanel[data-screen="land:tech"] {--scene:url('geo/command.webp')}
+#eaUI #eaPanel[data-screen="land:set"] {--scene:var(--ea-summit-art)}
+#eaUI #eaPanel[data-screen="army:cmdr"] {--scene:url('geo/command.webp')}
+#eaUI #eaPanel[data-screen="army:rep"] {--scene:url('geo/armor.webp')}
+#eaUI #eaPanel[data-screen="world:war"] {--scene:url('geo/armor.webp')}
+#eaUI #eaPanel[data-screen="world:guide"] {--scene:var(--ea-chat-art)}
+#eaUI #eaPanel .ea-ph > .ea-ui:has(svg) {background:none;width:28px}
+#eaUI #eaSide:not(:has(.ea-busy)) {border-radius:10px}
+#eaUI #eaRes .ea-rc:not(.low):not([data-rk=items]) {background:none;border-radius:0}
+#eaUI #eaPanel .ea-tabs button:active,
+#eaUI #eaPanel :is(.ea-list,.ea-sel,.ea-fcb,.ax-links,.ax-switch,#axList) button:enabled:active {
+  background-color:#254557;
+  color:var(--ea-fg);
+}
+
+/* 軍、外交、会社、戦報、国の一覧。未読や自分の国などの状態色は残す。 */
+#eaUI #eaPanel .ea-list {gap:0}
+#eaUI #eaPanel .ea-list > .ea-li:not(.me,.mine,.unread,.on,.bk,.selected),
+#eaUI #eaPanel #axList > .ax-choice,
+#eaUI #eaPanel div.ea-fc:has(.ea-fcb),
+#eaUI #eaPanel .ea-sel button,
+#eaUI #eaPanel .ea-capg,
+#eaUI #eaModal :is(.au-md,.au-ck):not(:has(input:checked)) {
+  background:none;
+  border:0;
+  border-radius:0;
+  border-bottom:1px solid var(--ea-line);
+  box-shadow:none;
+  padding-inline:2px;
+}
+#eaUI #eaPanel .ea-list > .ea-li {min-height:52px}
+#eaUI #eaPanel .ea-list > .ea-li > .ea-ui {background:none}
+#eaUI #eaPanel .ea-list > .ea-li:is(.me,.mine,.unread,.on) {margin-block:3px}
+#eaUI #eaPanel .ea-list > .ea-li .t small {color:var(--ea-sub)}
+#eaUI #eaPanel .ea-study-art {width:44px;height:44px;object-fit:contain;flex:none}
+#eaUI #eaPanel .ea-li [data-rs] {min-width:48px}
+#eaUI #eaPanel .ea-li [data-rs]:enabled {
+  color:var(--ea-mint);background:none;border:0;box-shadow:none;
+}
+#eaUI #eaPanel .ea-sel {grid-template-columns:1fr;gap:0}
+#eaUI #eaPanel .ea-sel button {
+  display:grid;grid-template-columns:minmax(6.5em,auto) 1fr;
+  align-items:center;gap:10px;padding:10px 4px 10px 21px;min-height:48px;
+}
+#eaUI #eaPanel .ea-sel button b {margin:0;position:relative}
+#eaUI #eaPanel .ea-sel button b::before {
+  content:'';position:absolute;left:-20px;top:50%;transform:translateY(-50%);
+  width:11px;height:11px;border-radius:50%;border:1px solid var(--ea-sub);
+}
+#eaUI #eaPanel .ea-sel button.on b::before {
+  background:var(--ea-mint);border-color:var(--ea-mint);box-shadow:inset 0 0 0 2px var(--ea-deep);
+}
+#eaUI #eaPanel .ea-sel button.on {color:var(--ea-mint)}
+#eaUI #eaPanel .ea-sel button small {text-wrap:pretty}
+#eaUI #eaPanel :is(.ea-grid,.ea-hm-top) {
+  background:none;border:0;border-radius:0;gap:0;
+}
+#eaUI #eaPanel :is(.ea-grid,.ea-hm-top) > div {background:none;border-bottom:1px solid var(--ea-rule)}
+#eaUI #eaPanel .ea-hm-top .ea-b {border-radius:8px;margin-top:6px}
+#eaUI #eaPanel .ea-idles {margin:4px 0 12px;gap:0}
+#eaUI #eaPanel .ea-idles button {background:none;border:0;box-shadow:none;border-radius:0}
+#eaUI #eaPanel .ea-idles button + button {border-left:1px solid var(--ea-line)}
+#eaUI #eaPanel .ea-idles button b {color:var(--ea-mint)}
+#eaUI #eaPanel .ea-capg {padding-top:2px}
+#eaUI #eaPanel :is([data-scn],[data-cpull]):disabled {background:none;border-color:transparent;opacity:.72}
+#eaUI #eaPanel :is(.ea-skc,button.ea-fc):not(.on,.busy,.hl) {
+  background:none;border:0;border-bottom:1px solid var(--ea-line);border-radius:0;
+}
+
+/* 施設ごとに1行。建設・強化・生産は内容と対象を同じ行に揃える。 */
+#eaUI #eaPanel[data-screen="land:build"] .ea-fgrid {grid-template-columns:1fr;gap:0}
+#eaUI #eaPanel div.ea-fc:has(.ea-fcb) {
+  flex-direction:row;align-items:center;justify-content:space-between;
+  padding-block:10px;min-height:68px;gap:6px;
+}
+#eaUI #eaPanel .ea-fch b {font-size:14px}
+#eaUI #eaPanel .ea-fcb {flex-direction:row;align-items:center;margin-top:0;gap:3px;flex:none}
+#eaUI #eaPanel .ea-fcb .ea-b {
+  width:auto;padding-inline:8px;min-width:46px;white-space:nowrap;border-radius:7px;
+}
+#eaUI #eaPanel .ea-fcb :is([data-bu],[data-bn]) {
+  background:none;border:0;color:var(--ea-mint);box-shadow:none;
+}
+#eaUI #eaPanel .ea-fcb [data-bu] {color:var(--ea-fg)}
+#eaUI #eaPanel .ea-fcb .ea-b + .ea-b {position:relative}
+#eaUI #eaPanel .ea-fcb [data-bu] + [data-bn]::before {
+  content:'';position:absolute;left:-1px;top:12px;height:20px;border-left:1px solid var(--ea-line);
+}
+@media(max-width:379px) {
+  #eaUI #eaPanel div.ea-fc:has(.ea-fcb > :nth-child(3)) {flex-direction:column;align-items:stretch}
+  #eaUI #eaPanel .ea-fcb:has(> :nth-child(3)) button {flex:1}
+  #eaUI #eaPanel .ea-study-art {width:35px;height:35px}
+}
+
+/* 取引パネル。色分けに加えて矢印で開閉状態を示す。 */
+#eaUI #eaPanel .ea-li.mk-row {
+  grid-template-columns:28px minmax(0,1fr) 56px auto;gap:6px;
+}
+#eaUI #eaPanel .ea-li.mk-row > .ea-ui {width:28px}
+#eaUI #eaPanel .ea-trade-toggle {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;min-width:61px;font:inherit;font-size:14px;font-weight:700;
+  background:none;border:0;padding:4px;color:var(--ea-mint);cursor:pointer;
+}
+#eaUI #eaPanel .ea-trade-toggle::after {
+  content:'';width:6px;height:6px;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);
+}
+#eaUI #eaPanel .ea-trade-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#eaUI #eaPanel .mk-bt[hidden] {display:none!important}
+#eaUI #eaPanel .mk-bt:not([hidden]) {grid-column:1 / -1;grid-template-columns:repeat(4,minmax(0,1fr))}
+#eaUI #eaPanel .mk-bt .ea-b {padding-inline:1px}
+#eaUI #eaPanel .ea-trade-toggle:focus-visible {outline:2px solid var(--ea-mint);outline-offset:-2px}
+
+/* サーバー、文明、首脳会議、兵器工房、宇宙の共通の選択状態。 */
+#eaUI #eaPanel .ax-links {gap:0;border-bottom:1px solid var(--ea-line)}
+#eaUI #eaPanel .ax-links :is(button,#eaFeedback),
+#eaUI #eaPanel .ax-switch :is(.ax-button,button),
+#eaUI #fgRoot .fg-tabs button {
+  background:none;border:0;box-shadow:none;border-radius:0;
+}
+#eaUI #eaPanel .ax-links :is(button,#eaFeedback) {color:var(--ea-mint)}
+#eaUI #eaPanel .ax-switch {border-radius:0;padding:0;background:var(--ea-deep)}
+#eaUI #eaPanel .ax-switch .ax-button.is-on,
+#eaUI #fgRoot .fg-tabs button.chosen,
+#eaUI #obRoot :is(.ob-provtabs,.ob-dest) button.ob-on {
+  background:none;box-shadow:inset 0 -2px var(--ea-mint);color:var(--ea-mint);
+}
+#eaUI #eaPanel #axList > .ax-choice {margin:0;padding:14px 9px}
+#eaUI #eaPanel #axList > .ax-choice.is-on {box-shadow:inset 3px 0 var(--ea-mint);background:#74dfc70a}
+#eaUI #eaPanel .ax-wrap .ax-project {background:none;padding:8px 0;border:0}
+#eaUI #obRoot .ob-facilities {gap:0 12px}
+#eaUI #obRoot .ob-facilities .ob-fac {
+  border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;padding-block:8px 12px;
+}
+#eaUI #eaPanel .br-entry,
+#eaUI #eaBranches :is(.br-company,.br-explain) {
+  background:none;border:0;border-bottom:1px solid var(--ea-line);border-radius:0;
+  box-shadow:none;padding-inline:2px;
+}
+#eaUI #eaPanel .br-entry:active {background:#17434b}
+#eaUI #eaPanel .ea-sugg {
+  flex-wrap:nowrap;gap:0;overflow-x:auto;scroll-snap-type:x proximity;
+  border-block:1px solid var(--ea-line);margin:8px 0 12px;padding-bottom:0;
+}
+#eaUI #eaPanel .ea-sugg button[data-sg] {
+  position:relative;scroll-snap-align:start;padding-inline:12px;
+  color:var(--ea-mint);background:none;border:0;border-radius:0;box-shadow:none;
+}
+#eaUI #eaPanel .ea-sugg button[data-sg] + button::before {
+  content:'';position:absolute;left:0;height:16px;top:14px;border-left:1px solid var(--ea-line);
+}
+#eaUI #eaPanel .ea-sugg button[data-sg]:active {background:#17434b}
+#eaUI #eaPanel .g7 .g7Choice {
+  padding:12px 3px;margin:0;border-radius:0;border:0;border-bottom:1px solid var(--ea-line);
+}
+#eaUI #eaPanel .g7 .g7Choice:not(.picked,:active) {background:none}
+#eaUI #eaPanel .g7 .g7Choice .g7Thumb {margin:0;min-height:54px;border-radius:5px;box-shadow:none}
