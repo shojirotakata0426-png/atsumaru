@@ -1,4 +1,4 @@
-/* 惑星の入口とプレイ画面は planets.css に任せ、四季のあそびだけを補う。 */
+/* 惑星ゲームの待機室・プレイ画面・結果と四季のあそび。 */
 #sheet:is([data-k=shiki],[data-k^="shiki_"]) {
   --accent:#91dbff;
   max-height: min(92dvh, calc(100dvh - var(--safe-t) - 8px));
@@ -76,10 +76,7 @@ body:not(.planet-stage) #stage:not(.gz-battle) .onl-b.st {margin:0 0 0 auto;padd
 #stage.gz-quiz {--room-color:#ffbc8a}
 #stage.gz-mystery {--room-color:#c6adff}
 #stage.gz-chain,#stage.gz-draw {--room-color:var(--paint-accent)}
-#stage #stBody:has(.code) {padding:5px 13px calc(16px + var(--safe-b))}
 #stage #stBody .code {font:800 clamp(30px,8.8vw,40px)/1.3 ui-monospace,monospace;color:var(--room-color)!important;letter-spacing:.15em;margin:2px auto 6px;user-select:text;-webkit-user-select:text}
-#stage #stBody .code + .btns {gap:8px}
-#stage #stBody:has(.code) .card {background:#192439f5!important;backdrop-filter:none;border-color:#384761!important;padding:12px;margin-top:10px}
 #stage #stBody .mem {font-size:13px;max-width:100%;overflow-wrap:anywhere}
 #stage #stBody .mems {gap:6px}
 #stage #stBody .hostb {font-size:11px;flex-shrink:0}
@@ -103,7 +100,6 @@ body:not(.planet-stage) #stage:not(.gz-battle) .onl-b.st {margin:0 0 0 auto;padd
 #stage #stBody .code~.card.mr-card {padding-left:60px!important}
 #stage .code~.card .mr-card-chr {width:44px;height:46px}
 #stage #stBody .code~.card .mr-tag {display:none}
-#stage #stBody .code~.btns:has(#myStart,#esStart) {position:sticky;bottom:calc(-16px - var(--safe-b));z-index:2;padding:10px 13px calc(12px + var(--safe-b));margin-inline:-13px;background:#10192c;border-top:1px solid #40516b}
 #stage #stBody .btns:has(#qAgain) .ghost {margin:0;font-size:13px}
 
 #stage #stBody:has(#myStart,#esStart) {scroll-padding-bottom:calc(74px + var(--safe-b))}
@@ -187,7 +183,7 @@ body:not(.planet-stage) #stage .ar-mr .ar-mrb li+li {margin-top:4px}
 }
 
 /* 縦の短い端末。練習・入室・日替わりをスクロールせずに選べるようにする。 */
-body:has(#sheet.planet-menu.on) #qcBtn,
+body:has(#sheet.planet-menu.on,#sheet[data-k^="shiki"].on) #qcBtn,
 body:has(#stage.es-shared.on) #qcPanel {display:none!important}
 body.planet-stage #stage .onl-b.st {display:none!important}
 #stage #stBody .code~.btns :is(#myStart,#esStart):enabled {
@@ -215,4 +211,242 @@ body.planet-stage #stage .onl-b.st {display:none!important}
   #stage.gz-draw #stBody:has(#dqRetry) .center {margin-top:0!important}
   #stage.gz-draw #stBody .btns:has(#dqRetry) {margin-top:6px}
   #stage.gz-draw #stBody .btns:has(#dqRetry) button {min-height:46px;height:auto;font-size:13px;padding-inline:2px}
+}
+
+/* 対戦の待合室。招待はあいことばの下に、参加者と設定は区切り線でまとめる。 */
+#stage.gz-quiz {--play-art:url("lp/k1.webp")}
+#stage.gz-mystery {--play-art:url("lp/k2.webp")}
+#stage.gz-chain {--play-art:url("lp/k3.webp")}
+#stage.gz-draw {--play-art:url("lp/k4.webp")}
+#stage #stBody:has(>.code, [data-local]) {
+  --play-line:1px solid #d3e2ff30;
+  padding:12px clamp(16px,5vw,28px) calc(18px + var(--safe-b));
+  background:#111a2c
+}
+#stage #stBody:has(>.code) > .center.subt {text-align:left;margin:8px 0 0!important}
+#stage #stBody > .code {text-align:left;margin:0;position:relative}
+#stage #stBody > .code::after,
+#stage #stBody:has([data-local]) > .center::before {
+  content:"";position:absolute;right:0;bottom:-4px;width:clamp(78px,25vw,102px);aspect-ratio:1.16;
+  background:var(--play-art) center 20% / cover no-repeat;
+  mask-image:linear-gradient(to top,transparent,#000 20%);pointer-events:none
+}
+#stage #stBody:has([data-local]) > .center {position:relative;text-align:left;padding-right:28%}
+#stage #stBody:has([data-local]) > .center::before {bottom:4px}
+#stage #stBody:has([data-local]) .h1 {font-size:clamp(17px,5.2vw,22px)}
+#stage #stBody > .code + .btns {gap:0;margin:4px 0!important}
+#stage #stBody > .code + .btns .ghost {
+  min-height:46px;color:var(--room-color);background:none!important;box-shadow:none!important;
+  border:0!important;border-radius:0;position:relative
+}
+#stage #stBody > .code + .btns .ghost + .ghost::before {
+  content:"";position:absolute;inset:30% auto 30% 0;border-left:var(--play-line)
+}
+#stage #stBody:has(>.code, [data-local]) .card {
+  margin:0;padding:14px 0;background:none!important;box-shadow:none!important;
+  border:0!important;border-top:var(--play-line)!important;border-radius:0!important;backdrop-filter:none
+}
+#stage #stBody:has(>.code) .mems {gap:6px 15px}
+#stage #stBody:has(>.code) .mem {
+  margin:0;padding:0;border:none;background:none;box-shadow:none;min-height:32px
+}
+#stage #stBody:has(>.code) .mem.pl-cpu {color:#c3cee2;font-size:12px}
+#stage #stBody:has(>.code, [data-local]) .vote {gap:5px 0;margin:0}
+#stage #stBody:has(>.code, [data-local]) .vote button {
+  border:0!important;border-radius:0;padding:8px 3px;min-height:44px;
+  background:none!important;color:#dbe5f6!important;box-shadow:inset 0 -1px #d3e2ff30!important
+}
+#stage #stBody:has(>.code) .mysGenres button {font-size:clamp(12px,3.52vw,14px)}
+#stage #stBody:has(>.code, [data-local]) .vote button.sel {
+  color:var(--room-color)!important;box-shadow:inset 0 -3px currentColor!important
+}
+#stage #stBody:has(>.code) .btns:has(#myStart,#esStart) {
+  position:sticky;bottom:calc(-16px - var(--safe-b));z-index:2;
+  border:none;margin:0;padding:10px 0 calc(12px + var(--safe-b));background:#111a2c
+}
+#stage #stBody:has(>.code) .cta:enabled,
+#stage #stBody:has([data-local]) #esStart {
+  color:#111a2c!important;background:var(--room-color)!important;box-shadow:none!important;border-radius:13px
+}
+#stage #stBody:has(>.code) .cta::after {display:none}
+#stage #stBody :is(.pl-options,.pl-rules) {border-top:var(--play-line)}
+#stage #stBody :is(.pl-options,.pl-rules) summary {
+  list-style:none;display:flex;align-items:center;font-weight:800;font-size:14px;
+  min-height:54px;gap:9px;cursor:pointer
+}
+#stage #stBody :is(.pl-options,.pl-rules) summary::-webkit-details-marker {display:none}
+#stage #stBody :is(.pl-options,.pl-rules) summary small {
+  margin-left:auto;color:var(--room-color);font-size:12px;text-align:right;max-width:63%
+}
+#stage #stBody :is(.pl-options,.pl-rules) summary::after {
+  content:"";flex:none;width:7px;height:7px;margin-right:4px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)
+}
+#stage #stBody :is(.pl-options,.pl-rules)[open] summary::after {transform:rotate(225deg)}
+#stage #stBody .pl-rules .rules {margin:0 0 15px;padding-left:1.5em;font-size:14px;line-height:1.85}
+#stage #stBody .pl-rules li::marker {color:var(--room-color)}
+#stage #stBody :is(.es-tools .es-sz:not(.on),.rp:not(.me,.done)) {background:none;border-color:transparent}
+#stage #stBody .rk:not(.me,.mine,.first),#sheet:is([data-k=arcrank],[data-k=jumprank],[data-k=rogueRk]) :is(.rk,.rk-row):not(.me,.mine,.first) {
+  background:none;border:0;border-bottom:1px solid #d3e2ff26;box-shadow:none;border-radius:0;margin:0
+}
+#stage #stBody .pl-rules.mr-card {
+  min-height:0;padding:0!important;background:none!important;border:0!important;border-top:var(--play-line)!important;border-radius:0!important
+}
+#stage #stBody .pl-rules .mr-card-chr {display:none}
+#stage.gz-draw #stBody:has(#dqFive) > .center:first-child {margin-top:clamp(8px,3vh,24px)!important}
+#stage.gz-draw #stBody #dqFive {
+  padding:0 6px;display:flex;justify-content:space-between;align-items:center;
+  background:none!important;box-shadow:none!important;border:none
+}
+#stage.gz-draw #stBody #dqFive[aria-pressed=false] + .dq-five-help {display:none}
+#stage.gz-draw #stBody .dq-ch {gap:0}
+#stage.gz-draw #stBody .dq-ch button {
+  display:flex;align-items:center;justify-content:space-between;
+  text-align:left;padding:14px 8px;border:none;border-bottom:1px solid #ffffff26;
+  background:none;border-radius:0;box-shadow:none;font-size:19px
+}
+#stage.gz-draw #stBody .dq-ch button::after {content:"›";color:var(--room-color);font-size:25px}
+
+/* 中断・結果画面。遊びの絵は盤面の外に置き、再開だけを強調する。 */
+#stage.gz-merge {--play-art:url("lp/k5.webp")}
+#stage.gz-dodge {--play-art:url("lp/k6.webp")}
+#stage.gz-jump {--play-art:url("img/ui/7620a0f271f9a20c.webp")}
+#stage.gz-stack {--play-art:url("lp/k10.webp")}
+#stage.gz-fit {--play-art:url("lp/k12.webp")}
+#hrUI {--play-art:url("lp/k8.webp")}
+#stage .arc-play #arOv:not(.hide)::before,
+#stage.gz-jump #jpOv:not(.hide)::before,
+#hrUI #hrOv:has(.instructions)::before {
+  content:"";flex:none;width:130px;height:clamp(60px,14dvh,112px);margin:auto auto 0;
+  background:var(--play-art) center / contain no-repeat;
+  mask-image:linear-gradient(to top,transparent,#000 16%);pointer-events:none
+}
+#stage .arc-play #arOv:not(.hide)>:first-child,
+#stage.gz-jump #jpOv:not(.hide)>:first-child,
+#hrUI #hrOv:has(.instructions)>:first-child {margin-top:0}
+#stage .arc-play #arOv .cta,#stage.gz-jump #jpOv .cta {
+  background:#ffc475!important;box-shadow:none!important;color:#201708!important
+}
+#stage .arc-play #arOv .cta::after,#stage.gz-jump #jpOv .cta::after {display:none}
+#stage #stBody #dqShuffle,#stage #stBody #dqSame,
+#stage .arc-play #arOv .ghost,#stage.gz-jump #jpOv .ghost,
+#sheet #shBody #syncRefresh,#sheet[data-k^="shiki_"] #shBody .ghost,
+#hrUI #hrOv button:not(.go) {
+  color:#d9e7ff;background:none!important;box-shadow:none!important;border:0;min-height:44px
+}
+#stage #stBody #dqShuffle {color:var(--room-color)}
+#hrUI #hrOv {gap:9px;background:rgba(4,13,32,.77)}
+#hrUI #hrOv :is(.instructions,.hr-rank) {
+  padding:5px;background:none;border:none;border-radius:0
+}
+#hrUI #hrOv .hr-rank {border-top:1px solid #d3e2ff40}
+@media (max-height:640px) {
+  #hrUI #hrOv:has(.instructions)::before,#stage.gz-merge .arc-play #arOv::before {display:none}
+}
+#sheet[data-k=sync] #shBody .syn-guess button {
+  background:none;border:0;border-radius:0;box-shadow:inset 0 -1px #d3e2ff33
+}
+#sheet[data-k=sync] #shBody .syn-guess button[aria-pressed=true] {box-shadow:inset 0 -3px currentColor}
+#sheet[data-k=sync] #shBody .syn-pred {background:none;padding:0;color:var(--planet-ink)}
+
+/* 成長ゲームのページ切替は下線、買い物の単位はひとつの切替欄にする。 */
+#stage.gz-ippo #stBody .ip-tabs,#stage.gz-rogue #stBody .rw-tabs {
+  background:none;border:0;border-radius:0;padding:0;gap:2px;box-shadow:none
+}
+#stage.gz-ippo #stBody .ip-tabs button,#stage.gz-rogue #stBody .rw-tabs button {
+  color:#e5e7f5!important;background:none!important;border:0!important;border-radius:0;
+  box-shadow:inset 0 -1px #ffffff24;padding-inline:0
+}
+#stage.gz-ippo #stBody .ip-tabs button.on,#stage.gz-rogue #stBody .rw-tabs button.on {
+  color:#ffda8c!important;box-shadow:inset 0 -3px currentColor
+}
+#stage.gz-ippo #stBody .ip-qty {background:#ffffff0e;border-radius:10px}
+#stage.gz-ippo #stBody .ip-qty button:not(.on) {background:none;border-color:transparent;box-shadow:none}
+#stage.gz-ippo #stBody .ip-item:not(.ipx),#stage.gz-rogue #stBody .rw-row:not(:focus-within) {
+  margin:0;background:none;border:0;border-bottom:1px solid #ffffff24;
+  border-radius:0;box-shadow:none;padding-inline:4px
+}
+#stage.gz-ippo #stBody .ip-item .ic {min-width:3em;font-variant-numeric:tabular-nums}
+#stage.gz-rogue #stBody .rw-hud > div {border:0;border-radius:0;background:none}
+#stage.gz-rogue #stBody .rw-hud > div + div {border-left:1px solid #ffffff24}
+
+/* 季節選択。季節の図柄と記録を横に並べ、補足はその下で読む。 */
+#sheet[data-k=shiki] #shBody .sk-grid {grid-template-columns:1fr;gap:0}
+#sheet[data-k=shiki] #shBody .sk-card {
+  display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:5px 10px;
+  padding:14px 2px;border:0;border-radius:0;border-top:1px solid #d3e2ff33;
+  background:none;box-shadow:none
+}
+#sheet[data-k=shiki] .sk-e {grid-row:1/3}
+#sheet[data-k=shiki] .sk-e svg {max-width:100%;height:auto}
+#sheet[data-k=shiki] .sk-d {grid-column:2/-1;grid-row:2;opacity:1}
+#sheet[data-k=shiki] .sk-card .sk-b {grid-area:1/3;align-self:center;background:none;padding:0;margin:0}
+#sheet[data-k=shiki] .sk-now {grid-column:2/-1;grid-row:3;position:static;justify-self:start;background:none;padding:0;color:var(--sc)}
+#sheet[data-k^="shiki_"] #shBody :is(.game-best,.game-guide) {
+  border:0!important;box-shadow:none;background:none!important;border-radius:0;border-bottom:1px solid #d3e2ff33!important
+}
+
+#sheet[data-k=shiki] #shIc {display:none!important}
+#sheet[data-k=shiki] .sh-head #shX {position:static;margin-left:auto}
+#sheet[data-k^="shiki_"] #shIc {background:none!important}
+#sheet[data-k^="shiki_"] #shBody:has(.game-guide) .sk-prac {
+  background:none!important;border:0!important;border-top:1px solid #d3e2ff26!important;border-radius:0
+}
+
+#stage #stBody :is(#dqShuffle,#dqFive,#arcExit,#jpExit),
+#sheet #shBody #syncRefresh,#sheet[data-k^="shiki_"] #shBody #arPrac {border:0!important}
+
+/* バトル星。ホームは左右それぞれにひとつの台紙を敷き、技や移動操作には触れない。 */
+#brawl .bw-hm .bw-hs {
+  background:#0a241edb;border-radius:8px;gap:2px;box-shadow:0 2px 0 #021b1599
+}
+#brawl .bw-hm .bw-hs button {
+  background:none;color:#fff;border:none;border-image:none;filter:none;animation:none
+}
+#brawl .bw-hm .bw-hs .bw-gear {color:#bbe6f8}
+#brawl .bw-hm .bw-hs em {right:-4px;top:-2px;min-width:18px;height:18px;border:1px solid #fff}
+#brawl .bw-hm .bw-hs button:active {background:#ffffff2e}
+#brawl .bw-hm .bw-first {border:none;background:#0b221ede;color:#ffe591;padding:4px 10px}
+#brawl .bw-hm .bw-modebtn {border:none;background:#14312eee!important;padding:6px;color:#fff;box-shadow:none;filter:none}
+#brawl .bw-hm .bw-modebtn span {color:#ffdb6f;background:none}
+#brawl :is(.bw-mlist,.bw-pmodes,.bw-shop,.bw-list:not(:empty)) {
+  background:#0a231ff0;border-radius:8px;gap:0
+}
+#brawl :is(.bw-mlist,.bw-pmodes) .bw-mcard {
+  display:grid;grid-template-columns:clamp(26px,5vw,42px) 1fr;
+  grid-template-areas:"icon text" "icon text";gap:8px;align-items:center;
+  padding:12px 10px;border:0;border-bottom:1px solid #ffffff27;
+  background:none;filter:none;box-shadow:none
+}
+#brawl .bw-mcard i {grid-area:icon;width:auto;font-size:clamp(24px,4.2vw,32px)}
+#brawl .bw-mcard div {grid-area:text}
+#brawl .bw-mcard b {font-size:clamp(14px,2.25vw,18px);text-shadow:none;padding-right:66px}
+#brawl .bw-mcard .bw-tag {
+  position:absolute;top:12px;right:10px;padding:0;color:#a9e6be;background:none;font-size:11px
+}
+#brawl .bw-mcard .bw-tag.solo {color:#ffe597}
+#brawl :is(.bw-mlist,.bw-pmodes) .bw-mcard.on {background:#ffffff17;box-shadow:inset 4px 0 var(--mc)!important}
+#brawl .bw-mcard.on b {color:#ffe597}
+#brawl .bw-shop .bw-item {
+  box-shadow:none;background:none;border:none;border-bottom:1px solid #ffffff26;padding:12px 6px;filter:none
+}
+#brawl .bw-list .bw-row:not(.me,.top1,.top2,.top3),
+#brawl .bw-modal.set .bw-set {
+  padding:11px 12px;border:0;border-bottom:1px solid #ffffff26;
+  margin:0;background:none;box-shadow:none;filter:none
+}
+#brawl .bw-list .bw-row.lock {opacity:.76}
+#brawl .bw-modal.set .bw-set.on i {color:#18211e}
+#brawl .bw-roadlist {background:#0a231ff0;border-radius:8px;gap:0}
+#brawl .bw-roadlist .bw-rn:not(.ok) {
+  padding:10px;border:0;border-bottom:1px solid #ffffff26;background:none
+}
+#brawl .bw-mcard:not(:has(.bw-tag)) b {padding-right:0}
+#brawl .bw-hm .bw-modebtn span {padding-inline:2px}
+@media (max-height:405px) {
+  #brawl .bw-hm .bw-modebtn b {font-size:12px}
+  #brawl .bw-modal.set .bw-set {padding:6px 7px;min-height:44px}
+  #brawl .bw-modal.set .bw-mbox {padding:0 4px;border-width:11px}
+  #brawl .bw-modal.set .bw-mbox h2 {margin:3px 0;font-size:17px}
+  #brawl .bw-modal.set .bw-btn-y {margin-top:6px}
 }

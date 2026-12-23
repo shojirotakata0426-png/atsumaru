@@ -4,6 +4,14 @@
   const body = document.getElementById('shBody');
   const friends = document.getElementById('frBody');
   if (!sheet || !body || !friends) return;
+  function artwork(src,css='community-art') {
+    const image=document.createElement('img');
+    image.alt='';
+    image.src=src;
+    image.decoding='async';
+    image.className=css;
+    return image;
+  }
 
   const stamp = document.getElementById('stampBtn');
   if (stamp) {
@@ -36,6 +44,23 @@
 
   // リンク・投票カードにはボタンを入れず、全文をそのまま表示。
   function notices() {
+    for (const tile of body.querySelectorAll('.nt-ops .nt-tile')) {
+      if (tile.firstElementChild) continue;
+      const item = tile.closest('.nt-ops');
+      const topic = item.querySelector('.nt-cat')?.textContent;
+      const headline = item.querySelector('.nt-h')?.textContent || '';
+      const src = item.hasAttribute('data-poll') ? 'img/vote_box.webp'
+        : item.hasAttribute('data-go') ? IC.chars
+        : topic==='地球戦争' ? 'img/sp_planet.webp'
+        : topic==='朝刊・夕刊' || /^(朝刊|夕刊)/.test(headline) ? 'img/ic/book.webp'
+        : topic==='競馬' || /^競馬/.test(headline) ? IC.race
+        : /メンテ|不具合/.test(headline) ? IC.gear
+        : 'img/ic/flag.webp';
+      tile.replaceChildren(artwork(src));
+    }
+    for (const mark of body.querySelectorAll('.nt-av > span')) {
+      if (mark.textContent==='\u{1F381}'&&!mark.classList.contains('av')) mark.replaceChildren(artwork('img/winter_gift.webp'));
+    }
     for (const tab of body.querySelectorAll('[data-ntf]')) {
       tab.setAttribute('aria-pressed',String(tab.classList.contains('on')));
     }
@@ -95,10 +120,33 @@
   }
   function refresh() {
     const kind = sheet.dataset.k;
+    const icon = document.getElementById('shIc');
+    const image = {plaza:'img/tab_plaza.webp',online:'img/tab_friends.webp',
+      meets:'img/ic/calendar.webp',upd:'img/sp_rocket.webp',poll:'img/vote_box.webp',
+      titles:'img/star_medal.webp',push:'img/tab_plaza.webp'}[kind];
+    if (image && icon && !icon.querySelector('img')) {
+      icon.classList.add('has-img');
+      icon.replaceChildren(artwork(image,'ici shi'));
+    }
     if (kind === 'notif') notices();
+    if (kind === 'invite' || kind === 'dm') {
+      for (const notice of body.querySelectorAll('.note,.sys')) {
+        if (/setup_v\d+\.sql/.test(notice.textContent)) notice.textContent=kind==='dm'
+          ? 'メッセージを読み込めませんでした。もう一度開いてね。'
+          : '招待の記録を読み込めませんでした。あとでまた開いてね。';
+      }
+    }
     if (kind === 'upd') updates();
     if (kind === 'meets') {
       body.querySelector('#mtNote')?.setAttribute('aria-label','待ち合わせのひとこと');
+      for(const button of body.querySelectorAll('[data-mg]')){
+        const game=PG[button.dataset.mg];
+        if(game && IC[game.pub] && !button.querySelector('img')) button.replaceChildren(artwork(IC[game.pub]),game.name);
+      }
+      for(const icon of body.querySelectorAll('.mt-c .mt-g')){
+        const game=Object.values(PG).find(g=>g.ic===icon.textContent);
+        if(game && IC[game.pub]) icon.replaceChildren(artwork(IC[game.pub]));
+      }
       pressed();
     }
     if (kind === 'dm' || kind === 'plaza') {

@@ -398,7 +398,7 @@ body.go .hero .scroll-cue{animation:softIn .8s ease 1.6s forwards!important}
 header{transition-delay:.6s!important}
 @media (prefers-reduced-motion:reduce){.hero h1 .l1,.hero h1 .l2,.hero h1 .l3{clip-path:none;transform:none}}
 </style>
-<link rel="stylesheet" href="/ui-pages.css?v=286"></head>
+<link rel="stylesheet" href="/ui-pages.css?v=300"></head>
 <body class="about">
 <div id="intro"><div class="ib"><img class="iic" src="lp/icon.webp" alt=""><div class="iword"><i style="--k:0">ア</i><i style="--k:1">ツ</i><i style="--k:2">マ</i><i style="--k:3">ル</i></div><div class="iline"></div><div class="isub">GATHER &amp; PLAY</div></div><div class="iskip">TAP TO SKIP</div></div><div class="flash"></div>
 <div class="sky"></div><canvas id="stars"></canvas><div class="aurora"></div>
@@ -413,29 +413,28 @@ header{transition-delay:.6s!important}
 <div class="hero">
   <div class="hero-bg"></div><div class="shock"></div>
   <div class="hcard">
-    <div class="hplanet"><i class="sp"></i><i class="rg"></i><i class="mn"></i></div>
-    <span class="pill">ATSUMARU<b>・</b>FREE</span>
+    <img class="hplanet" src="lp/m_wave.webp" width="138" height="138" alt="">
+    <span class="pill">スマホで遊べる無料ゲーム</span>
     <h1><span class="l1">友だちと</span><br><span class="acc l2">集まって</span><br><span class="l3">遊ぼう。</span></h1>
-    <p class="sub">国を取り合う世界大戦、株と会社経営、競馬、早押しクイズ、お絵かき。リンクを送るだけで、みんなで集まって遊べるゲームを集めました。</p>
-    <div class="chips"><span>✦ 15以上のゲーム</span><span>✦ ぜんぶ無料</span><span>✦ スマホ対応</span></div>
+    <p class="sub">早押しクイズも、世界地図で国を取り合うゲームも。友だちにリンクを送って、一緒に遊ぼう。</p>
+
   </div>
-  <div class="scroll-cue">SCROLL</div>
+
 </div>
 
 <section id="games">
-  <img class="mascot gm" src="lp/m_float.webp" alt="">
-  <div class="reveal"><div class="ey">Galaxy of Games</div><div class="h2">遊べる星、たくさん。</div>
-  <p class="lead">気分で選ぶ。ひとりでも、みんなでも。タップしたその星が、今日のあそび場。</p></div>
+  <div class="reveal"><div class="ey">Galaxy of Games</div><div class="h2">どれで遊ぶ？</div>
+  <p class="lead">星を選ぶと、遊び方が見られるよ。</p></div>
   <div class="koma" id="cards"></div>
 </section>
 
 <section>
   <div class="reveal"><div class="ey">Big Worlds</div><div class="h2">本気で遊ぶ、2つの星。</div></div>
   <div class="spot">
-    <div class="feature earth cine"><div class="bg"></div><span class="em2">🌍</span>
+    <div class="feature earth cine"><div class="bg"></div>
       <span class="tag">地球戦争</span><h3>世界を、取り合え。</h3>
       <p>本物の地図で国を建て、軍を動かし、同盟を組む。資源・外交・連合軍。あなたの留守中も世界は動き続ける。</p></div>
-    <div class="feature biz cine"><div class="bg"></div><span class="em2">📈</span>
+    <div class="feature biz cine"><div class="bg"></div>
       <span class="tag">ビジネスの星</span><h3>お金で、頂点へ。</h3>
       <p>株を売買し、会社を育て、国営化でGDPを跳ね上げる。競馬にパチンコ、いろんな稼ぎ方で資産を競う。</p></div>
   </div>
@@ -474,10 +473,10 @@ function tw(t){requestAnimationFrame(tw);if(LITE||document.hidden||t-lastT<42||t
 if(!LITE)requestAnimationFrame(tw);else{cx.fillStyle='#fff';for(const q of st){cx.globalAlpha=.6;cx.fillRect(q.x,q.y,q.r*1.4,q.r*1.4)}}
 /* ---- コマ割り：斜めの線で順に切り分け、線の両側を同じ幅(GAP)だけ離す ---- */
 const G=[
- ['アワセロ！','毎日のお題で、みんなとシンクロ','SYNC','せーの！','#2b6cff','#7a3cff'],
+ ['アワセロ！','毎日のお題で答え合わせ','SYNC','せーの！','#2b6cff','#7a3cff'],
  ['ハヤオセ！','早押しクイズ','QUIZ','ピンポン！','#ff9a1f','#ff4d4d'],
  ['ミヤブレ！','ワードウルフ','WOLF','ジーッ…','#3a2a7a','#8a4cff'],
- ['ツナゲ！','絵しりとり','CHAIN','スラスラ','#0fa6a0','#2bd47a'],
+ ['ツナゲ！','伝言お絵かき','CHAIN','スラスラ','#0fa6a0','#2bd47a'],
  ['アテロ！','お絵かきクイズ','DRAW','わかった！','#ff4fa3','#ff8a3d'],
  ['ガッタイ！','星の合体パズル','MERGE','ドッカーン','#ff6a2b','#ffc23a'],
  ['ヨケロ！','いん石よけ','DODGE','ヒュンッ','#1a2b6b','#ff3d7f'],
@@ -485,7 +484,7 @@ const G=[
  ['カットバセ！','ホームランダービー','HOMERUN','カキーン！','#0b5bd3','#26c6ff'],
  ['トベ！イッポ','ひとりでアクション','JUMP','ぴょーん','#ff5fa8','#b45cff'],
  ['ツミアゲ！','タワーづくり','STACK','グラグラ','#c2412b','#ff9b3a'],
- ['イッポ','育成ゲーム','RAISE','すくすく','#ff8fb8','#ffc7a1']];
+ ['一歩の育毛日記','髪を育てる','RAISE','すくすく','#ff8fb8','#ffc7a1']];
 // 分割の木：h=横に切る / v=縦に切る、at=位置(0〜1)、k=傾き(1=標準)、数字=コマ番号
 const TREE={h:1,at:.26,k:1,a:{v:1,at:.6,k:-1,a:0,b:{h:1,at:.5,k:-1,a:1,b:2}},
   b:{h:1,at:.19,k:-1,a:{v:1,at:.5,k:1,a:3,b:4},
@@ -512,7 +511,7 @@ function layout(node,poly,res){
  ['ハヤオセ！','lp/k1.webp','#ffb35a','#b2201b','rgba(255,120,60,.7)','center 22%',80,38,30,0],
  ['ガッタイ！','lp/k5.webp','#ffd96a','#c2441b','rgba(255,170,60,.7)','center 45%',90,2,57,1],
  ['カットバセ！','lp/k8.webp','#7fd8ff','#0b4bb5','rgba(80,180,255,.7)','30% 30%',92,70,53,0],
- ['イッポ','lp/k11.webp','#ffc7dc','#c2457a','rgba(255,140,190,.7)','center 62%',78,40,70,0]];
+ ['一歩の育毛日記','img/ui/594da59d6880e2d2.webp','#ffc7dc','#c2457a','rgba(255,140,190,.7)','center 62%',78,40,70,0]];
  const box=document.getElementById('worlds');if(!box)return;
  box.insertAdjacentHTML('beforeend',W.map((w,i)=>'<div class="wp" style="--i:'+i+';--s:'+w[6]+'px;left:'+w[7]+'%;top:'+w[8]+'%;--c1:'+w[2]+';--c2:'+w[3]+';--gl:'+w[4]+';--op:'+w[5]+';--d:-'+(i*.7).toFixed(1)+'s"><div class="ball"><img src="'+w[1]+'" alt=""></div>'+(w[9]?'<span class="ring"></span>':'')+'<span class="lb">'+w[0]+'</span></div>').join(''));
  box.addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}))})();
@@ -525,7 +524,7 @@ function buildKoma(){const box=document.getElementById('cards');const W=box.clie
     const cp='polygon('+poly.map(p=>(p[0]-x0).toFixed(1)+'px '+(p[1]-y0).toFixed(1)+'px').join(',')+')';
     const small=bw<150||bh<150;
     return '<div class="kp reveal'+(keep?' in':'')+'" style="left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px;--a:'+g[4]+';--b:'+g[5]+';--cp:'+cp+';--fx:'+(bw*.7).toFixed(0)+'px;--fy:'+(bh*.35).toFixed(0)+'px;--fr:'+Math.max(bw,bh).toFixed(0)+'px">'+
-      '<img class="ka" src="lp/k'+i+'.webp" alt="" loading="lazy" style="object-position:'+(KP[i]||'center')+'">'+
+      '<img class="ka" src="'+(i===11?'img/ui/594da59d6880e2d2.webp':'lp/k'+i+'.webp')+'" alt="" loading="lazy" style="object-position:'+(KP[i]||'center')+'">'+
       '<div class="kc">'+
       '<span class="en" style="font-size:'+es+'px">'+g[2]+'</span><span class="no">No.'+String(i+1).padStart(2,'0')+'</span>'+
       (small?'':'<span class="on" style="font-size:'+os+'px">'+g[3]+'</span>')+

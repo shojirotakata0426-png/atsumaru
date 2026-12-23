@@ -301,3 +301,143 @@
  #bizUI .mk-stocknav::before{background-size:100%,100%,auto 145%;background-position:right center}
  #bizUI .mk-stocknav::before{mask-image:linear-gradient(to left,#000 290px,transparent 401px)}
 }
+
+/* 会社・競馬の中は、見出し、行、必要なときに開く操作の三段にする。 */
+#bizUI #bzBody :is(.co-seg,.bz-rv){
+  gap:0;padding:0;margin:0 0 9px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:var(--bn-bg);box-shadow:none
+}
+#bizUI #bzBody :is(.co-seg,.bz-rv,.rc-lg,.bz-kind) button,
+#bizUI #bzBody :is(.ph-tabs,.ph-top,.bg-chips,.bd-price) button{
+  background:none!important;border:0;box-shadow:none!important;border-radius:0;min-height:44px;color:var(--sub)!important
+}
+#bizUI #bzBody :is(.co-seg,.bz-rv,.rc-lg,.bz-kind,.ph-tabs,.ph-top,.bg-chips,.bd-price) button.on{
+  color:var(--bn-mint)!important;box-shadow:inset 0 -2px var(--bn-mint)!important
+}
+#bizUI #bzBody :is(.co-seg,.bz-rv) button.on{
+  background:var(--bn-pane)!important;color:#f8d89d!important;box-shadow:none!important;border-radius:22px
+}
+#bizUI #bzBody :is(.co-seg,.bz-rv){padding-block:4px}
+#bizUI #bzBody .co-seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:360px){
+  #bizUI #bzBody .co-seg{grid-template-columns:1fr 1fr 1fr 1.3fr 1fr 1.5fr}
+  #bizUI #bzBody .co-seg button{padding:0 1px}
+}
+#bizUI[data-tab=co] #bzBody :is(.bz-card,.co-stats>div,.co-lg),
+#bizUI #bzBody .bz-card:is([data-rv],#bgScratch,.ph-rule),
+#bizUI[data-tab]:is([data-tab=roul],[data-tab=hl]) #bzBody>.bz-card:not(.bz-roul,.hl-table){
+  background:none!important;border:0;border-radius:0;padding:10px 0;margin:0;box-shadow:none
+}
+#bizUI[data-tab=co] #bzBody .co-stats>div{padding:4px 1px}
+#bizUI[data-tab=co] #bzBody .co-stats>div+div{border-left:1px solid var(--line)}
+#bizUI[data-tab=co] #bzBody .bz-card.co-hero{
+  background:linear-gradient(90deg,#0d1829 0%,#0d1829dc 42%,#0d182922),url('lp/biz.webp') right center / cover!important;
+  border-radius:0 12px 12px 0;padding:18px 0 14px;margin-bottom:8px;text-shadow:0 1px 4px #000
+}
+#bizUI #bzBody .co-hero h4{font-size:21px;margin:0}
+#bizUI #bzBody .co-hero p{font-size:13px;margin:5px 0}
+#bizUI #bzBody .co-hero .cta{width:auto;min-height:44px;height:auto;padding:10px 14px;font-size:14px}
+#bizUI[data-tab=co] #bzBody :is(.co-row,.co-mem) .mini:not(.bad),
+#bizUI #bzMbox :is(#bnMax,#auRefresh,.au-m .soc-bids button,.bz-btns:has(#bnMove,#coGo) .ghost){
+  background:none;border:0;box-shadow:none;min-width:44px;min-height:44px;color:var(--bn-mint);padding-inline:5px
+}
+#bizUI[data-tab=co] .co-row{gap:6px;padding:9px 0}
+#bizUI #bzBody :is(.bd-project,.bd-money,.co-office h5,#bgScratch h5):before,
+#bizUI #bzMbox:has(#bnMove) h4:before,#bizUI #bzMbox .au-m h4:before{
+  display:inline-block;vertical-align:middle;content:'';width:32px;height:32px;flex:none;background-position:center;background-size:contain;background-repeat:no-repeat
+}
+#bizUI #bzBody .bd-project:before{background-image:url(img/ic/book.webp)}
+#bizUI #bzBody .bd-money:before{background-image:url(img/u_money.webp)}
+#bizUI #bzBody .co-office h5:before{background-image:url(img/u_work.webp)}
+#bizUI #bzBody :is(.co-office h5,.bd-project){justify-content:start}
+#bizUI #bzBody .co-office h5 small{margin-left:auto}
+#bizUI #bzMbox .co-inds button,#bizUI #bzMbox .co-logos button{border:0;background:none;box-shadow:none;min-height:44px}
+#bizUI #bzMbox .co-inds button{border-bottom:1px solid var(--line);border-radius:0}
+#bizUI #bzMbox :is(.co-inds,.co-logos) button.on{background:#75f3e015;box-shadow:inset 0 -2px var(--bn-mint)}
+#bizUI :is(.bd-price,.bd-settings,.bd-lots,.hs-rule,.ph-rule)>summary{
+  color:var(--ink);font-size:14px;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;
+  border-block:1px solid var(--line);font-weight:750
+}
+#bizUI :is(.bd-price,.bd-settings,.bd-lots,.hs-rule,.ph-rule)>summary::-webkit-details-marker{display:none}
+#bizUI :is(.bd-price,.bd-settings,.bd-lots,.hs-rule,.ph-rule)>summary:after{
+  content:'';width:7px;height:7px;transform:rotate(45deg);border:solid var(--bn-mint);
+  border-width:0 2px 2px 0;margin:-3px 6px 0 auto;flex:none
+}
+#bizUI :is(.bd-price,.bd-settings,.bd-lots,.hs-rule,.ph-rule)[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+#bizUI .bd-settings summary small,#bizUI .bd-price summary span{font-weight:500;font-size:12px;color:var(--sub)}
+
+/* 競馬場の写真は入口に一度だけ置き、競走馬は実際の馬の姿で見比べる。 */
+#bizUI #bzBody #hrVenue{
+  background:linear-gradient(90deg,#08191ffa 0%,#08191fdd calc(100% - 174px),#08191f26 calc(100% - 105px),#08191f1c calc(100% - 72px),#08191fe6 calc(100% - 36px)),#08191f url(img/turf-finish.webp) right 34px center / auto 116% no-repeat!important;
+  border:none!important;min-height:74px;text-shadow:0 1px 4px #051316
+}
+#bizUI #hrVenue svg{display:none}
+#bizUI #bzBody .rc-lg{margin-bottom:2px}
+#bizUI #bzBody .rc-lg button{padding:4px 1px}
+#bizUI #bzBody .rc-lg button small{opacity:1;font-size:11px}
+#bizUI #bzBody .rc-strip{gap:2px;margin:4px 0;padding-bottom:1px}
+#bizUI #bzBody .rc-strip span{border:0;background:none;border-radius:0;padding-block:2px;animation:none}
+#bizUI #bzBody .rc-strip span:is(.sale,.soon){color:var(--bn-mint);background:#193b41}
+#bizUI #bzBody .rc-strip span.live{color:#ffaaa5;background:#411b2e}
+#bizUI #bzBody .rc-strip span.done{opacity:.75}
+#bizUI #bzBody :is(.rc-hint,.rc-next,#bzStable .hs-rule){border:none;background:none;padding:4px 0;box-shadow:none}
+#bizUI #bzBody .bz-ent{gap:0}
+#bizUI #bzBody .bz-ent .bz-er{
+  display:flex;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 3px;box-shadow:none
+}
+#bizUI #bzBody .bz-ent .bz-er.on{background:#123d40;box-shadow:inset 3px 0 var(--bn-mint);padding-left:7px}
+#bizUI #bzStable .hs-card{border:0;border-radius:0;padding:15px 0 6px;border-top:2px solid #62b59b;background:none;box-shadow:none}
+#bizUI #bzStable .hs-btns{gap:2px}
+#bizUI #bzStable .hs-card .hs-btns button{background:none;border:0;border-radius:0;color:#a6e9db;min-height:44px}
+#bizUI #bzStable .hs-card .hs-btns:not(.sm) button+button{border-left:1px solid var(--line)}
+#bizUI #bzStable .hs-card .hs-btns:not(.sm){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#bizUI #bzStable .hs-card .hs-btns button{padding-inline:2px}
+#bizUI #bzStable .hs-card .tr-actions summary{min-height:48px}
+#bizUI #bzStable .hs-head{flex-wrap:wrap}
+
+/* 金額にかかわる画面は確定ボタンを主役に。 */
+#bizUI #bzMbox:has(#bnMove) h4:before{background-image:url(img/u_piggy.webp);margin-right:10px}
+#bizUI #bzMbox .au-m h4:before{background-image:url(img/ic/chest.webp);margin-right:8px}
+#bizUI #bzMbox .au-m h4{justify-content:start}
+#bizUI #bzMbox .au-m h4 #auRefresh{margin-left:auto}
+#bizUI #bzMbox .au-m :is(.au-st>div,.au-auto,.au-lots button){background:none;border:0;box-shadow:none;border-radius:0;padding:8px 0}
+#bizUI #bzMbox .au-m .au-lots button[aria-pressed=true]{background:#f2cc8612;box-shadow:inset 3px 0 var(--bn-gold);padding-left:9px}
+#bizUI #bzMbox .au-m .au-st{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));margin:0;gap:9px}
+#bizUI #bzMbox .au-m .au-st>div{padding-block:4px}
+#bizUI #bzMbox .au-m .au-st b{font-size:clamp(13px,3.7vw,17px)}
+#bizUI #bzMbox .au-m .au-it{background:none;padding:14px 0 6px}
+#bizUI #bzBody #bgScratch h5{justify-content:start;font-size:18px}
+#bizUI #bzBody #bgScratch h5:before{background-image:url(img/u_kuji.webp);width:56px;height:56px}
+#bizUI #bzBody :is(.bg-prizes,.bg-receipt){padding-block:12px;border-block:1px solid var(--line)}
+#bizUI #bzBody :is(.bg-prizes,.bg-receipt)>div{border:0;border-radius:0;box-shadow:none;background:none;padding:2px 1px}
+#bizUI #bzBody :is(.bg-prizes,.bg-receipt)>div+div{border-left:1px solid var(--line)}
+#bizUI #bzBody .bg-chips{gap:0;margin:10px 0 16px;background:var(--bn-pane);border-radius:12px;overflow:hidden}
+#bizUI #bzBody :is(.bg-chips,.bd-price) button.on{background:#1f3946!important}
+#bizUI #bzBody .bd-price summary em{font-size:12px;color:var(--bn-mint);margin-left:auto;font-style:normal}
+#bizUI #bzBody .bd-price summary:after{margin-left:2px}
+#bizUI #bzBody .bd-price summary{flex-wrap:wrap;gap:6px}
+#bizUI #bzBody .ph-top{gap:8px}
+#bizUI #bzBody .ph-top button{padding:5px 4px}
+#bizUI #bzBody .ph-hall .ph-sign{padding:7px 0;box-shadow:none;border:0;background:none}
+#bizUI #bzBody .ph-tabs{gap:4px}
+#bizUI #bzBody .ph-tabs button{padding:3px 8px}
+#bizUI #bzBody .co-head{border:none!important}
+#bizUI #bzBody .co-hero.bz-card{border:0!important}
+#bizUI #bzMbox :is(.au-m .soc-bids button,.bz-btns:has(#bnMove,#coGo) .ghost){background:none!important;border:none!important}
+#bizUI #bzMbox .au-m .soc-bids{gap:0;border-block:1px solid var(--line)}
+#bizUI #bzMbox .au-m .soc-bids button{height:44px}
+#bizUI #bzMbox .au-m .soc-bids button:not(:disabled):active{background:#1f3946!important}
+#bizUI #bzBody .rl-opts{gap:0}
+#bizUI #bzBody .rl-opts button{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+#bizUI #bzBody .rl-opts button:not(.on):not([data-o=red],[data-o=black]){background:none}
+#bizUI #bzBody .rl-opts button.on{box-shadow:inset 0 -3px var(--bn-gold);color:var(--bn-gold)}
+#bizUI #bzBody .ph-hall .bd-price summary{min-height:50px}
+#bizUI #bzBody .ph-hall .ph-tabs{scrollbar-width:thin}
+#bizUI #bzBody .ph-hall .ph-tabs button{flex:none}
+#bizUI #bzBody:has(.ph-hall) #phHall{color:var(--bn-mint)!important}
+#bizUI #bzBody .ph-hall .pc-isl{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0}
+#bizUI #bzBody .ph-hall .pc-floor{opacity:.2}
+@media(max-width:359px){
+  #bizUI #bzBody .co-seg{grid-template-columns:1fr 1fr 1fr 1.25fr 1fr 1.48fr}
+  #bizUI #bzBody .co-seg button{font-size:11px;padding:0 1px}
+}

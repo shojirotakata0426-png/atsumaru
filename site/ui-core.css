@@ -63,7 +63,7 @@ body .page[data-tab]{padding-top:calc(64px + var(--safe-t));padding-bottom:calc(
 #gameHits:not(:empty){color:#d9ebff;font-size:14px;line-height:1.6;padding:4px 2px 13px}
 #gameReset,.daily-news{color:var(--ui-warm);background:#19253c;border:1px solid var(--ui-edge);min-height:46px;font-size:14px;font-weight:700;padding:11px 15px;border-radius:14px}
 .daily-news{display:flex;justify-content:space-between;width:100%;margin:14px 0}
-#playList [hidden],#playList.filtered :is(#orbitShelf,.pn-plaza,.sk-row+.pn-st){display:none!important}
+#playList [hidden],#playList.filtered :is(.pn-plaza,.sk-row+.pn-st){display:none!important}
 #playList #orbitShelf:not([hidden]){padding-bottom:10px}
 #playList .pn-st{margin:15px 0 10px;gap:9px;align-items:center}
 #playList .pn-st b{font-size:16px}
@@ -179,3 +179,162 @@ body:not(.wn-home)>.leaf,body.am-panel>.leaf{display:none}
 #hud #onlMini:focus-visible{outline:3px solid var(--ui-sky);outline-offset:2px}
 /* 詳細を開いている間は、短い通知を見出しの上に置く。 */
 body.am-panel:not(.staging) #toast.glass{top:calc(7px + var(--safe-t));padding:8px 14px}
+
+/* 銀河の表示を覆わないように、操作列ごとに背景をひとつだけ置く。 */
+#hud #top .glass:not(#acChip),#hud #top #reqBtn{
+  background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;color:#eef5ff
+}
+#hud #top :is(.icb,.pill){filter:drop-shadow(0 1px 2px #030712)}
+#hud #top #meAv img{border-radius:50%}
+#hud #top #onlinePill{gap:4px;padding:0 4px}
+#hud #top .logo-ic{border-radius:10px}
+#hud #top .logo-ic,#hud #top #meChip{box-shadow:none}
+body #tabbar.glass{border:0!important;border-top:1px solid #a9c2ed29!important;background:#0b1526fa!important;border-radius:0;box-shadow:none!important;bottom:0;left:0;right:0;padding:3px max(4px,calc((100vw - 670px)/2)) calc(3px + var(--safe-b))}
+body #tabbar.glass button{border-radius:0;gap:4px;min-height:58px}
+body #tabbar.glass button:before{display:none}
+body #tabbar.glass button.on:after{content:"";display:block;position:absolute;inset:-3px auto auto 50%;width:24px;height:2px;background:currentColor;transform:translateX(-50%);border-radius:3px}
+body #tabbar.glass button .tbi,body #tabbar.glass button.on svg{display:none}
+body #tabbar.glass button.on .tbi{display:block;width:26px;height:26px;transform:none;filter:none}
+body #tabbar.glass button:not(.on) svg{height:26px;width:25px}
+#hud #gDock{bottom:calc(74px + var(--safe-b));padding:16px 10px 6px;gap:2px;background:linear-gradient(transparent,#07101ec7 24%,#07101ee6);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+#hud #gDock button,#hud #gDock button.pinned{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;min-height:64px;border-radius:0;color:#eaf1ff}
+#hud #gDock button.pinned small{color:var(--ui-warm)}
+#hud #gDock .ici{width:34px;height:34px}
+#hud #warpDock .wd-alts{background:#080f1dcf;box-shadow:none;border:0;border-radius:14px;gap:2px}
+#hud #warpDock .wd-alt{background:none;border:0;box-shadow:none}
+#hud #warpDock .wd-alt::before{display:none}
+#hud #warpDock .wd-alt i{width:30px;height:30px}
+#hud #warpDock .wd-k{display:none}
+#hud #warpDock .wd-meta{margin-bottom:14px}
+#hud #todayCard.glass{border:0!important;border-radius:14px;background:#0c182bd9!important;box-shadow:none!important}
+#hud #todayCard .tc-ic{box-shadow:none;background:none}
+#hud #todayCard .tc-ic img.ici{width:34px;height:34px;object-fit:contain}
+#hud #todayCard .tc-go{background:none;color:var(--ui-warm);padding:3px 0;box-shadow:none}
+#hud #todayCard .tc-go:after{content:" ›"}
+#hud .lbl.has-ic:not(.lb-min) b{border:0;background:#081226bc;box-shadow:none;text-shadow:0 1px 4px #000}
+#hud .lbl .lic{filter:none}
+body #hud #gDock button:focus-visible,body #tabbar.glass button:focus-visible,#playList :is(button,select,summary):focus-visible{outline:2px solid var(--ui-sky);outline-offset:-2px}
+
+/* あそぶ。検索と人数、お気に入りの条件は併用できる。 */
+#playList .pv-seg{margin-bottom:14px;gap:0;padding:0;border:0;border-bottom:1px solid var(--ui-edge);background:none;box-shadow:none;border-radius:0}
+#playList .pv-seg button,#playList .pv-seg button.on{height:44px;min-height:44px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ui-mist);border-radius:0;font-weight:700}
+#playList .pv-seg button.on{color:var(--ui-warm)!important}
+#playList .pv-seg button.on:before{content:"";position:absolute;inset:auto 25% -1px;height:3px;border-radius:3px;background:var(--ui-warm)}
+#playList .game-finder{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+#playList .game-finder label{flex:1;min-width:0;border:none;background:#1c2b42;gap:8px;height:44px;border-radius:12px;padding-left:12px;box-shadow:none}
+#playList .game-finder #gameQuery{width:100%;height:44px}
+#playList .play-filter{position:relative}
+#playList .play-filter:after,#playList details.live-more>summary:after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 6px;pointer-events:none}
+#playList .play-filter:after{position:absolute;right:4px;top:17px;color:#bdcde6}
+#playList #playGroup{appearance:none;-webkit-appearance:none;background:none;color:#d7e3f6;font:700 13px/1.35 system-ui,sans-serif;height:44px;min-height:44px;padding:0 21px 0 4px;margin:0;width:auto;max-width:91px;cursor:pointer;border:none;box-shadow:none;letter-spacing:0}
+#playList #playGroup option{background:#12213b;color:white}
+#playList #playGroup.active{color:var(--ui-warm)}
+#playList .game-finder #orbitShelf{flex:none;display:flex;gap:3px;min-width:44px;height:44px;align-items:center;justify-content:center;font-size:14px;color:#ecd096;overflow:visible;background:none;border:0;padding:0;box-shadow:none}
+#playList #orbitShelf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#playList #orbitShelf[aria-pressed=true] svg{fill:currentColor}
+#playList .play-feedback{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#playList .play-feedback #gameHits:not(:empty){padding:0;font-size:13px}
+#playList.filtered .game-finder{margin-bottom:2px}
+#playList #gameReset{min-height:44px;flex:none;border:0;color:var(--ui-warm);background:none;padding:4px;font-size:13px}
+#playList .play-feedback+.pn-st{display:none}
+#playList .pn-rail{gap:9px}
+#playList .pn-rail .orbit-wide,#playList .pn-rail .orbit-wide .pn-big{border-radius:13px;box-shadow:none;border:none}
+#playList .pn-rail .orbit-wide .pn-big:not(.pn-battle){min-height:clamp(122px,36vw,195px);padding:10px}
+#playList .pn-rail .orbit-wide .pn-big .d{font-size:12px;color:#dae6ff}
+#playList .pn-rail .orbit-wide .pn-big.pn-battle{background:linear-gradient(100deg,#6a3028,#261e32 55%,#151f35);min-height:72px}
+#playList .pn-rail .pn-battle img{width:26%;object-position:center top}
+#playList .orbit-wide .orbit-star:before,#playList .orbit-day .orbit-star:before{border:none;background:none}
+#playList .orbit-wide .orbit-star svg,#playList .orbit-day .orbit-star svg{filter:drop-shadow(0 1px 3px #030718)}
+#playList .orbit-tile .pn-g{padding-block:10px;border-radius:0}
+#playList .pn-g .tx .tg:empty{display:none}
+#playList .pn-g .tx .tg em.on{background:none;color:#8aefc9;font-size:11.5px;padding:0}
+#playList .pn-g .tx .ds{font-size:13px;line-height:1.45;margin-top:2px}
+#playList .pn-g .art{width:clamp(54px,15.5vw,68px);height:clamp(54px,15.5vw,68px);box-shadow:none;border:0;background:none;border-radius:10px}
+#playList .pn-g .art:before,#playList .pn-g .art:after{display:none}
+#playList .pn-g .art img{object-fit:contain}
+#playList .pn-st{margin:22px 0 6px}
+#playList .pn-st:after,#playList .pn-st small{display:none}
+#playList .pn-list{border-top:none}
+#playList .pn-plaza,#playList :is(.sk-row,.wn-row){border-radius:0;background:none!important;border:0!important;box-shadow:none!important;margin:0;padding:14px 3px;min-height:74px;border-bottom:1px solid var(--ui-edge)!important}
+#playList .sk-row .sk-row-t small,#playList .wn-row .wn-row-k{display:none}
+#playList .sk-row-e{width:54px}
+#playList .mis-card{margin:12px 0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;padding:10px 2px}
+#playList .mis-card .mis-h{padding:0;align-items:center}
+#playList .mis-card .mis-row{background:none;box-shadow:none}
+#playList .daily-news{align-items:center;justify-content:flex-start;gap:12px;background:none;border-radius:0;padding:10px 2px;min-height:60px;margin:0;color:#e4edff;border:0;border-top:1px solid var(--ui-edge)}
+#playList .daily-news img{width:32px;height:32px;object-fit:contain}
+#playList .daily-news span{margin-left:auto;font-size:20px;color:var(--ui-warm)}
+#playList .live-more{border-top:1px solid var(--ui-edge)}
+#playList .live-places{border-top:none}
+#playList details.live-more>summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+#playList .live-more>summary::-webkit-details-marker{display:none}
+#playList details.live-more:not(.live-places)>summary:after{margin-left:auto}
+#playList details[open].live-more>summary:after{transform:rotate(225deg);margin-bottom:-3px}
+#playList .live-places .lv-on{justify-content:flex-start;color:#e4f1ff;padding:0}
+#playList .lv-on>span{margin-left:auto;font-size:12px;font-weight:600;color:var(--ui-mist)}
+#playList .lv-c{border:0!important;box-shadow:none!important;background:none!important;padding:0 0 16px;border-radius:0;margin:0}
+#playList .lv-new{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#playList .lv-new button{display:grid;justify-items:center;align-items:center;gap:7px;background:none;padding:7px 0;border:none;min-height:82px;border-radius:0;font-size:clamp(11px,3.2vw,14px);color:white}
+#playList .lv-new button img{width:min(100%,62px);object-fit:contain;height:56px}
+#playList .lv-create{padding-top:15px;border-top:1px solid var(--ui-edge)}
+#playList .lv-c .pub-empty{text-align:left;padding:10px 0}
+#playList .sec-t{margin-top:14px}
+
+/* 惑星の入口。メイン操作以外は一行のリンクと開閉式の案内に。 */
+#sheet.planet-menu #shBody .card:not(.planet-guide>.card){
+  box-shadow:none!important;background:none!important;border:0!important;border-radius:0;margin:5px 0;padding:6px 2px
+}
+#sheet.planet-menu #shBody .planet-guide{background:none;border-radius:0;border-top:1px solid var(--ui-edge);border-bottom:1px solid var(--ui-edge);margin:10px 0}
+#sheet.planet-menu #shBody .planet-guide summary{padding-inline:4px;font-weight:650;color:#dce7fa}
+#sheet.planet-menu #shBody .planet-guide>.card{padding:3px 6px 12px!important}
+#sheet.planet-menu #shBody .btns>.ghost,#sheet.planet-menu #shBody .pub-meet,#sheet.planet-menu #shBody .planet-solo,#sheet.planet-menu #shBody .planet-private>.ghost{
+  border:0!important;background:none!important;box-shadow:none!important;color:var(--planet-ink);font-size:14px;min-height:46px;padding:9px 4px
+}
+#sheet.planet-menu #shBody .btns{gap:12px;align-items:center}
+#sheet.planet-menu #shBody .btns>.cta{flex:1.4}
+#sheet.planet-menu #shBody .btns>.ghost{flex:1}
+#sheet.planet-menu #shBody .btns>.ghost:after{content:' ›';font-weight:400}
+#sheet.planet-menu #shBody .planet-modes{margin:12px 0 6px;background:none;border-radius:0;border-bottom:1px solid var(--ui-edge);padding:0}
+#sheet.planet-menu #shBody .planet-modes button{background:none;border-radius:0}
+#sheet.planet-menu #shBody .planet-modes button[aria-pressed=true]{color:var(--planet-ink);box-shadow:inset 0 -2px currentColor}
+#sheet.planet-menu #shBody .pub h5{font-weight:500;letter-spacing:0;font-size:12.5px;color:var(--ui-mist);margin-bottom:4px}
+#sheet.planet-menu #shBody .pub .pub-empty{font-size:13px;padding-block:6px}
+#sheet.planet-menu[data-k=quiz] #shBody .pub-new{background:#253953!important;color:#ffe5b1!important;border:0}
+#sheet.planet-menu #shBody .rw-intro .rw-parade{margin:0 0 12px}
+#sheet.planet-menu #shBody .rw-intro summary{font-size:14px}
+#sheet.planet-menu #shBody .cta{box-shadow:none!important;border-radius:13px}
+body #dlg .box.glass{border:0!important;border-radius:18px;box-shadow:0 18px 60px #03081285!important}
+body #dlg #dlgCancel{background:none!important;border:none!important;box-shadow:none!important;color:#c5d5ed;margin-bottom:0}
+body #dlg #dlgOpts .opt{border-radius:12px}
+#sheet .upd-old,#sheet .upd-i{border-radius:0;background:none;box-shadow:none}
+@media(max-width:355px){
+  #playList .game-finder{gap:5px}
+  #playList .game-finder label{gap:4px;padding-left:7px}
+  #playList .game-finder #gameQuery::placeholder{font-size:13px}
+  #playList #playGroup{font-size:12px;padding-right:18px}
+  #playList .pn-rail .orbit-wide .pn-big:not(.pn-battle){padding:9px 7px}
+  #playList .pn-rail .orbit-wide .pn-big .d{font-size:11px}
+  #playList .orbit-tile .pn-g{gap:9px}
+  #playList .pn-g .tx .ds{font-size:12px}
+  #playList .pn-g .tx>b{font-size:15px}
+}
+#playList button.wn-row,#playList button.sk-row{grid-template-columns:45px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;text-align:left}
+#playList .wn-row-art{position:static;width:45px;grid-column:1;grid-row:1/3;transform:none;filter:none}
+#playList .wn-row b{grid-column:2;align-self:end}
+#playList .wn-row small{align-self:start}
+#playList .sk-row .sk-row-e{text-align:center}
+#playList .orbit-wide .pn-big.pn-battle .pn-live{position:static;order:3;margin:4px 0 0;border:0;background:none;padding:0;color:#92e5cf;font-size:12px}
+#playList .pub-r,.planet-menu #pubList .pub-r{padding:13px 2px;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--ui-edge);border-radius:0;min-height:66px}
+#playList .pub-r b,.planet-menu #pubList .pub-r b{overflow-wrap:anywhere;line-height:1.5}
+#playList .pub-r small,.planet-menu #pubList .pub-r small{font-size:12px}
+#playList .pub-r em,.planet-menu #pubList .pub-r em{flex:none;background:none;padding:0 3px;color:var(--ui-warm);font-size:13px}
+#playList .pub-r[data-c] em:after,.planet-menu #pubList .pub-r em:after{content:' ›';font-size:16px}
+#playList .pv-seg button[data-pv=live].ready:after{background:#7addbb}
+body:not([data-sky=system]) #pbar,body:is(.tab-other,.am-panel,.staging,.in-world,.in-biz) #pbar{display:none}
+#pbar{bottom:calc(159px + var(--safe-b));max-width:510px;margin-inline:auto}
+#pbar .pb-main{padding:9px 11px;background:#0b1929ef;border:0;border-radius:11px;box-shadow:none;backdrop-filter:none;min-height:50px}
+#pbar .pb-main em{color:#ffdf94;background:none;padding:8px 1px}
+#pbar .pb-dot{animation:none;box-shadow:none}
+#pbar .pb-t small{color:#bcdbde}
+@media(max-height:460px){#pbar{display:none}}

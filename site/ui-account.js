@@ -13,6 +13,12 @@
     node.textContent = label;
     return node;
   }
+  function statIcons(root,keys) {
+    root?.querySelectorAll(':scope > div').forEach((cell,i)=>{
+      const svg=cell.querySelector('svg');
+      if(svg&&keys[i])svg.outerHTML=icI(keys[i],'record-art');
+    });
+  }
   function init() {
     const onb = $('onb'), foot = onb?.querySelector('.ob-foot');
     if (!foot || foot.querySelector('.account-links')) return;
@@ -32,6 +38,14 @@
     $('onbHandle')?.setAttribute('aria-describedby','hdlNote');
     $('hdlNote')?.setAttribute('aria-live','polite');
     $('onbErr')?.setAttribute('role','alert');
+    const chips=$('obChips');
+    if(chips){
+      const examples=element('details','ob-examples','');
+      chips.before(examples);
+      examples.append(element('summary','','例文から選ぶ'),chips);
+      const hint=chips.closest('.ob-pane')?.querySelector('p');
+      if(hint)hint.textContent='あとで書いてもいいよ';
+    }
     const photo = onb.querySelector('.photo-btn');
     if (photo) {
       photo.tabIndex=0;
@@ -94,45 +108,53 @@
     // ウィジェットを作り直さず、元の行を分類して並べ直す。
     observe($('meBody'),()=>{
       const panel=$('meBody').querySelector('.stg'), list=panel?.querySelector('.list');
-      if(!list||panel.querySelector('.my-jump')||!list.querySelector('#rowEdit'))return;
+      if(!list||panel.classList.contains('account-layout')||!list.querySelector('#rowEdit'))return;
       const first=list.previousElementSibling;
-      const last=panel.querySelector('.bgrid')?.previousElementSibling;
+      const progress=panel.querySelector('.bprog'), grid=panel.querySelector('.bgrid');
+      const last=progress?.previousElementSibling;
       const help=panel.querySelector('#rowFb')?.closest('.list')?.previousElementSibling;
-      if(!first||!last||!help)return;
-      const nav=element('div','my-jump','');
-      nav.setAttribute('role','navigation');
-      nav.setAttribute('aria-label','マイページの目次');
-      const jump=(title,dest)=>{
-        const b=element('button','',title);
-        b.type='button';
-        dest.tabIndex=-1;
-        b.addEventListener('click',()=>{
-          dest.focus({preventScroll:true});
-          dest.scrollIntoView({block:'start'});
-        });
-        nav.appendChild(b);
+      if(!first||!last||!grid||!help)return;
+      panel.classList.add('account-layout');
+      statIcons(panel.querySelector('.me-stats'),['sync','ippo','chars']);
+      const edit=panel.querySelector('#meEdit');
+      if(edit){
+        edit.setAttribute('aria-label','プロフィールを編集');
+        edit.append('編集');
+      }
+      // 同じ操作を並べず、見出しの下で必要な設定だけ開けるようにする。
+      const section=(heading,art,...content)=>{
+        const group=element('details','my-folder','');
+        const label=element('summary','','');
+        const icon=element('img','folder-art','');
+        icon.src=art;
+        icon.alt='';
+        icon.decoding='async';
+        label.append(icon,...heading.childNodes);
+        heading.replaceWith(group);
+        group.append(label,...content);
+        return group;
       };
-      first.textContent='プロフィールと持ちもの';
+      first.textContent='称号とGショップ';
       help.textContent='サポートとアプリ情報';
       const sections=[
-        ['通知となかま',['rowPush','v14Auto','swInvite','swQchat','swChatBadge','rowBlock']],
-        ['音・振動・画面',['swSound','rgVol','swVib','swMotion','rowGfx','rowFont']],
-        ['アプリと引き継ぎ',['rowXfer','rowInstall','rowNews','rowUpd']]
+        ['通知となかま','img/tab_plaza.webp',['rowPush','v14Auto','swInvite','swQchat','swChatBadge','rowBlock']],
+        ['音・振動・画面',IC.gear,['swSound','rgVol','swVib','swMotion','rowGfx','rowFont']],
+        ['アプリと引き継ぎ','img/sp_rocket.webp',['rowXfer','rowInstall','rowNews','rowUpd']]
       ];
       let after=list;
-      for(const [title,ids] of sections){
-        const group=element('div','list',''), head=element('div','sec-t',title);
+      for(const [title,art,ids] of sections){
+        const group=element('div','list',''), head=element('div','',title);
         ids.forEach(id=>{const row=list.querySelector('#'+id)?.closest('.row');if(row)group.appendChild(row)});
-        after.after(head,group);
-        after=group;
-        if(title==='通知となかま')jump('通知',head);
-        if(title==='音・振動・画面')jump('音と画面',head);
+        after.after(head);
+        after=section(head,art,group);
+        // ビジネスの星の設定ショートカットはこの行までスクロールする。
+        if(group.querySelector('#rowPush')&&document.body.classList.contains('peek'))after.open=true;
       }
-      jump('実績',last);
-      jump('サポート',help);
-      panel.querySelector('.me-card')?.after(nav);
       const helpList=panel.querySelector('#rowFb').closest('.list');
       list.querySelectorAll('a[href="request.html"],[onclick*="openSurvey"],[onclick*="tipOpen"]').forEach(row=>helpList.prepend(row));
+      const shop=section(first,IC.shop,list);
+      shop.after(section(last,'img/star_medal.webp',progress,grid));
+      section(help,'img/ic/book.webp',helpList);
       // 行の先頭にある装飾絵文字を同じ線幅の既存アイコンに統一する。
       if(typeof ICON!=='undefined') {
         for (const [sel,key] of Object.entries({
@@ -163,7 +185,16 @@
 
     observe($('shBody'),()=>{
       const body=$('shBody'), kind=$('sheet')?.dataset.k;
-      if(kind==='push')markSwitches(body);
+      if(kind==='push'){
+        for(const button of body.querySelectorAll('[data-tp]')){
+          const label=button.parentElement.querySelector('.ri');
+          const art={social:'chars',race:'race'}[button.dataset.tp];
+          if(!label||!art||label.querySelector('img'))continue;
+          label.textContent=label.textContent.replace(/^\S+ +/,'');
+          label.insertAdjacentHTML('afterbegin',icI(art,'topic-icon'));
+        }
+        markSwitches(body);
+      }
       if(kind==='delacct')$('delIn')?.setAttribute('aria-label','確認のため「削除する」と入力');
       if(kind==='titles'){
         body.querySelectorAll('[data-flt],[data-tc]').forEach(btn=>{
@@ -173,6 +204,15 @@
       if(kind!=='acshop'||!body.querySelector('.ac-bal')||body.querySelector('.shop-nav'))return;
       const heads=body.querySelectorAll('.card h5');
       if(heads.length<2)return;
+      const sections={'ビジネスの星':'biz','一歩の育毛日記':'ippo','Gでしか買えない称号':'trophy'};
+      for(const head of heads){
+        const art=sections[head.textContent.trim()];
+        if(art)head.insertAdjacentHTML('afterbegin',icI(art,'topic-icon'));
+      }
+      for(const label of body.querySelectorAll('.ac-it>span:first-child')){
+        const t=label.firstChild;
+        if(t?.nodeType===3)t.textContent=t.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F]+\s*/u,'');
+      }
       const nav=element('select','shop-nav','');
       nav.setAttribute('aria-label','ショップの売り場へ移動');
       nav.add(new Option('売り場を選ぶ',''));
@@ -210,6 +250,7 @@
         node.appendChild(close);
         const card=node.querySelector('.pc-card');
         observe(card,()=>{
+          statIcons(card.querySelector('.pc-stats'),['sync','ippo','jump','chars']);
           const detail=card.querySelector('.empty span');
           if(detail?.textContent.includes('.sql'))detail.textContent='いったん閉じて、もう一度開いてね。';
         });

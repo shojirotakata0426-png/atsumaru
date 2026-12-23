@@ -165,12 +165,40 @@ body{background:radial-gradient(120% 60% at 50% -10%,#ffd9c4 0,#fff4ec 60%) fixe
 .empty{padding:40px 10px;text-align:center;color:var(--sub);font-size:13px}
 .more{margin:14px auto 0;display:block}
 .rules{font-size:11.5px;color:var(--sub);line-height:1.7;margin:18px 2px 0}
+
+/* 自分で作る入口と、みんなの作品を分ける。 */
+body{background:#fff9f0;color:#2c2937;--sub:#695969}
+.hd .back{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;text-decoration:none;color:inherit;font:32px/1 system-ui}
+.hero{padding:0;color:inherit;background:none;box-shadow:none;margin:14px 0 10px}
+.hero h1{font-size:16px;margin:0}
+.hero p{color:var(--sub);margin:3px 0 4px}
+.mk a,.mk a:active{color:inherit;background:none;box-shadow:none;font-size:13px}
+.mk i,.feed .pc .ic{display:block;background:url(../img/covers-b42f.webp) var(--pos)/400% 400%;border-radius:13px;width:clamp(54px,16.5vw,76px);aspect-ratio:1}
+.kentei{--pos:0 33.333%}.tree{--pos:100% 66.667%}.post{--pos:33.333% 33.333%}.yose{--pos:33.333% 66.667%}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:0;margin:0;gap:0;border-bottom:1px solid #46313033}
+.tabs button,.tabs button.on{min-height:46px;color:var(--sub);background:none;box-shadow:none;border-radius:0;border-bottom:3px solid transparent;padding:4px 0;font-size:clamp(12px,3.5vw,15px)}
+.tabs button.on{color:#9b3440;border-bottom-color:currentColor}
+.sorts{margin:3px 0}
+.sorts button{min-width:48px;min-height:44px}
+.sorts button.on{color:#9b3440}
+.feed{gap:0}
+.feed .pc{background:none;padding:15px 0 8px;border:0;border-top:1px solid #46313022;box-shadow:none;border-radius:0;overflow-wrap:anywhere}
+.feed .pc .ic{width:46px;height:46px;border-radius:50%}
+.pc .me+.ic+.bd .kd{padding-right:52px}
+.pc .kd,.pc .mt{font-size:12px}
+.pc .ft2{margin-top:3px}
+.pc .ft2>*{background:none;box-shadow:none;border:0;min-height:44px;border-radius:0}
+.pc .ft2 .go{justify-content:start;color:#9b3440;font-size:14px}
+.pc .ft2 .mo2{width:44px}
+.pc .lk.on{color:#ac184c}
+.ft-grid a{background:none;border-radius:0;border-width:1px 0 0;padding-inline:2px}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><div class="lg">🌏</div><div><b>みんなのひろば</b><span>アツマルのあそびば</span></div></div>
-  <div class="hero"><h1>みんなが作ったもので、<br>遊ぼう。</h1><p>検定を解いたり、ツリーに飾りをつけたり、質問を送ったり。じぶんで作ったものも投稿できるよ。</p><div class="mk" id="mk"></div></div>
+  <div class="hd"><a class="back" href="../#library" aria-label="あそびばに戻る">‹</a><div><b>みんなのひろば</b><span>アツマルのあそびば</span></div></div>
+  <div class="hero"><h1>作品をつくる</h1><p>完成した作品をここに投稿できるよ。</p><div class="mk" id="mk"></div></div>
   <div class="tabs" id="tabs"></div>
   <div class="sorts" id="sorts"></div>
   <div class="feed" id="feed"><div class="spin"></div></div>
@@ -389,16 +417,16 @@ window.SITE={key:'hiroba',name:'みんなのひろば',
 const KIND={kentei:{n:'トモダチ検定',s:'検定',ic:'📝',p:'q',go:'挑戦する',u:'人が挑戦'},tree:{n:'ツリデコ',s:'ツリー',ic:'🎄',p:'t',go:'飾りをつける',u:'この飾り'},post:{n:'ひみつポスト',s:'質問箱',ic:'📮',p:'b',go:'質問を送る',u:'通の質問'},yose:{n:'よせがき色紙',s:'色紙',ic:'💌',p:'y',go:'メッセージを書く',u:'件のメッセージ'}};
 const siteURL=k=>{const x=SITE_LIST.find(s=>s[0]===k);return x?x[3]:'#'};
 let TAB='',SORT='hot',OFF=0,ITEMS=[];
-$('mk').innerHTML=Object.entries(KIND).map(([k,v])=>'<a href="'+esc(siteURL(k))+'"><i>'+v.ic+'</i>'+v.n.replace('トモダチ','').replace('よせがき','')+'<br>をつくる</a>').join('');
-function tabs(){$('tabs').innerHTML=[['','すべて']].concat(Object.entries(KIND).map(([k,v])=>[k,v.ic+' '+v.n])).map(([k,n])=>'<button data-t="'+k+'" class="'+(TAB===k?'on':'')+'">'+n+'</button>').join('');
+$('mk').innerHTML=Object.entries(KIND).map(([k,v])=>'<a class="'+k+'" href="'+esc(siteURL(k))+'" aria-label="'+v.n+'をつくる"><i aria-hidden="true"></i>'+v.s+'</a>').join('');
+function tabs(){$('tabs').innerHTML=[['','すべて']].concat(Object.entries(KIND).map(([k,v])=>[k,v.s])).map(([k,n])=>'<button data-t="'+k+'" aria-pressed="'+(TAB===k)+'" class="'+(TAB===k?'on':'')+'">'+n+'</button>').join('');
   $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;hap();tabs();load(true)});
-  $('sorts').innerHTML='<button data-s="hot" class="'+(SORT==='hot'?'on':'')+'">🔥 人気</button><button data-s="new" class="'+(SORT==='new'?'on':'')+'">🆕 新着</button><span class="sp"></span>';
+  $('sorts').innerHTML='<button data-s="hot" class="'+(SORT==='hot'?'on':'')+'">人気順</button><button data-s="new" class="'+(SORT==='new'?'on':'')+'">新着順</button><span class="sp"></span>';
   $('sorts').querySelectorAll('button').forEach(b=>b.onclick=()=>{SORT=b.dataset.s;hap();tabs();load(true)})}
 function rel(t){const d=(Date.now()-new Date(t))/1000;if(d<3600)return Math.max(1,Math.floor(d/60))+'分前';if(d<86400)return Math.floor(d/3600)+'時間前';return Math.floor(d/86400)+'日前'}
 function card(x,i){const k=KIND[x.site];const url=siteURL(x.site)+'?'+k.p+'='+encodeURIComponent(x.code)+'&from=hiroba';
   const meta=[];if(x.site==='kentei'){if(x.qn)meta.push(x.qn+'問');meta.push((x.n||0)+k.u)}else if(x.site==='tree')meta.push('飾り '+(x.n||0)+'こ');else meta.push((x.n||0)+k.u);meta.push(rel(x.created_at));
-  return '<div class="pc '+x.site+'" style="animation-delay:'+(i%10*.04)+'s">'+(x.mine?'<span class="me">じぶん</span>':'')+'<div class="ic">'+k.ic+'</div><div class="bd"><div class="kd">'+k.n+' ・ '+esc(x.nick)+'</div><h3>'+esc(x.title)+'</h3>'+(x.note?'<div class="nt">'+esc(x.note)+'</div>':'')+'<div class="mt">'+meta.map(esc).join('<span>・</span>')+'</div>'+
-    '<div class="ft2"><a class="go" href="'+esc(url)+'" data-go="'+x.id+'">'+k.go+' ›</a><button class="lk'+(x.liked?' on':'')+'" data-lk="'+x.id+'">♥ '+x.likes+'</button><button class="mo2" data-mo="'+x.id+'">…</button></div></div></div>'}
+  return '<div class="pc '+x.site+'" style="animation-delay:'+(i%10*.04)+'s">'+(x.mine?'<span class="me">じぶん</span>':'')+'<div class="ic" aria-hidden="true"></div><div class="bd"><div class="kd">'+k.n+' ・ '+esc(x.nick)+'</div><h3>'+esc(x.title)+'</h3>'+(x.note?'<div class="nt">'+esc(x.note)+'</div>':'')+'<div class="mt">'+meta.map(esc).join('<span>・</span>')+'</div>'+
+    '<div class="ft2"><a class="go" href="'+esc(url)+'" data-go="'+x.id+'">'+k.go+' ›</a><button class="lk'+(x.liked?' on':'')+'" data-lk="'+x.id+'">♥ '+x.likes+'</button><button class="mo2" aria-label="その他の操作" data-mo="'+x.id+'">…</button></div></div></div>'}
 async function load(reset){if(reset){OFF=0;ITEMS=[];$('feed').innerHTML='<div class="spin"></div>'}
   try{await ensureAuth();const{data,error}=await sb.rpc('hub_list',{p_site:TAB||null,p_sort:SORT,p_offset:OFF});if(error)throw error;const rows=Array.isArray(data)?data:[];ITEMS=ITEMS.concat(rows);OFF+=rows.length;
     $('feed').innerHTML=ITEMS.length?ITEMS.map(card).join(''):'<div class="empty">まだ投稿がありません。<br>いちばん乗りで投稿してみよう！</div>';$('more').style.display=rows.length>=30?'block':'none';bind()}

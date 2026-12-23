@@ -9,6 +9,10 @@
     if (!sheet.dataset.k?.startsWith('shiki_') || sheet.classList.contains('planet-menu')) return;
     const card = body.querySelector(':scope > .card > ol.rules')?.parentElement;
     if (!card) return;
+    // 一覧と同じ季節の図柄を使い、星の汎用アイコンを置き換える。
+    const icon = document.getElementById("shIc");
+    const season = sheet.dataset.k.slice("shiki_".length);
+    if (icon && typeof SK_EMB !== "undefined" && SK_EMB[season]) icon.innerHTML = SK_EMB[season];
     const guide = document.createElement('details');
     guide.className = 'game-guide';
     const label = document.createElement('summary');
