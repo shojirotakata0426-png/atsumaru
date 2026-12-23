@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v298',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v299',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3803,30 +3803,29 @@ function bzHome(){
   b.innerHTML=`
   <div class="bn-heading"><h3>ビジネスの星</h3><button data-onlall class="onl-b"><i></i><em data-onl>0</em>人オンライン</button><button id="bnHelp">遊び方</button></div>
   <section class="bz-card bz-hero">
-    <button class="bn-sky" onclick="bnPortfolio()"><div class="bn-overline">総資産 <span>内訳を見る　›</span></div><div id="bzNet"></div>
+    <button class="bn-sky" aria-haspopup="dialog" onclick="bnPortfolio()"><div class="bn-overline">総資産 <span>内訳を見る　›</span></div><div id="bzNet"></div>
       <div class="bn-ribbon">${BZ_TITLES[m.title]?'<span>'+BZ_TITLES[m.title][0]+'</span>':''}Lv.${m.office}　${of[0]}</div>
     </button>
-    <button id="bnBreak" aria-label="現金、株・FX、貯金の内訳を見る"><span>現金<b id="bnWallet">—</b></span><span>株・FX<b id="bzStk">—</b></span><span>貯金<b id="bnSaved">—</b></span></button>
   </section>
   <div class="bn-today">
     <button id="bzSal">${uI('money')}<span><b></b><small></small></span></button>
-    <button id="bnWork">${uI('work')}<span><b>バイトする</b><small>今日はあと ${m.work_left} 回</small></span></button>
+    <button id="bnWork">${uI('work')}<span><b>バイトする</b><small>${m.work_left>0?"今日あと "+m.work_left+" 回":"練習のみ"}</small></span></button>
   </div>
   <div class="bz-card bn-sheet">
     <div id="bzBank"><p class="bz-note" role="status">貯金を確認中…</p></div>
     <button class="bn-row" id="bnOffice">${icI('co')}<span><b>オフィス</b><small id="bnNext"></small></span><strong>${isMax?'最大レベル':'強化へ'}　›</strong></button>
-    <button class="bn-row" id="bnRank">${icI('trophy')}<span><b>ランキング</b><small id="bnStanding">総資産と今週の稼ぎ</small></span><strong>順位を見る　›</strong></button>
+    <button class="bn-row" id="bnRank">${icI('trophy')}<span><b>ランキング</b><small id="bnStanding">総資産と今週の稼ぎ</small></span><strong aria-hidden="true">›</strong></button>
   </div>
   <h4 class="bn-section">星のできごと<button id="bnSync">更新</button></h4>
   <div id="bzEvt"></div>
-  <details class="bn-more"><summary>今日のおすすめ・週間報酬</summary><div id="bzGrow" class="gw-wrap"></div></details>
-  <section class="bz-card bn-history"><h5>最近の取引<small id="bnCount"></small></h5>
+  <details class="bn-more"><summary>おすすめ・週間報酬</summary><div id="bzGrow" class="gw-wrap"></div></details>
+  <details class="bn-more bn-history"><summary>最近の取引<small id="bnCount"></small></summary>
     <div class="bn-filter"><button data-flow="all">すべて</button><button data-flow="in">入金</button><button data-flow="out">出金</button></div>
     <div id="bnHistory"></div>
-  </section>
+  </details>
   <p class="bz-foot">ゲーム内専用のお金です。現金での購入や換金はできません。株価は実際の値動きに連動し、取得できないときはシミュレーションを使います。</p>`;
   onlSync();
-  $('bnHelp').onclick=bizHelp;$('bnBreak').onclick=bnPortfolio;$('bnWork').onclick=()=>bizTab('work');$('bnRank').onclick=()=>bizTab('rank');$('bnOffice').onclick=bnOffice;
+  $('bnHelp').onclick=bizHelp;$('bnWork').onclick=()=>bizTab('work');$('bnRank').onclick=()=>bizTab('rank');$('bnOffice').onclick=bnOffice;
   $('bnSync').onclick=async e=>{
     const x=e.currentTarget;x.disabled=true;x.textContent='更新中';
     try{await Promise.all([bizLoad(),bzEvtLoad(),bzBankLoad()])}finally{x.textContent='更新';x.disabled=false}
@@ -3857,10 +3856,8 @@ function bnMini(value){
 }
 function bnRefresh(){
   if(!$('bzNet')||BZ.tab!=='home'||!BZ.me)return;
-  const m=BZ.me,r=BZ.bank;
-  bnAmount($('bzNet'),m.net);$('bnWallet').textContent=bnMini(m.cash);
-  $('bzStk').textContent=r?bnMini(Math.max(0,m.net-m.cash-r.bal)):'—';
-  $('bnSaved').textContent=r?bnMini(r.bal):'—';
+  const m=BZ.me;
+  bnAmount($('bzNet'),m.net);
   const sal=$('bzSal');sal.disabled=BZ.paying||!m.salary_ok;
   sal.querySelector('b').textContent=BZ.paying?'確認中…':m.salary_ok?'日給をもらう':'日給 受取済み';
   sal.querySelector('small').textContent='+'+yen(bnSalary(m))+' / 日';
@@ -3873,7 +3870,7 @@ function bnHistory(){
   const rows=BZ.me.tx||[],mode=BZ.flow||'all';
   el.parentNode.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.flow===mode));
   const filtered=rows.filter(x=>mode==='all'||(mode==='in'?x.amount>0:x.amount<0));
-  $('bnCount').textContent='直近'+rows.length+'件中 '+filtered.length+'件';
+  $('bnCount').textContent=mode==='all'?rows.length+'件':'直近'+rows.length+'件中 '+filtered.length+'件';
   const fmt=new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'});
   el.innerHTML=filtered.map(x=>{
     const time=Date.parse(x.created_at);
@@ -3990,17 +3987,50 @@ async function bzPrices(){
 function bzFx(){const u=BZ.prices.find(p=>p.sym==='USDJPY=X');return u?+u.price:150}
 function bzYen(p){return (p.cur==='USD'?p.price*bzFx():+p.price)/100}
 function mkUnit(p){return bzYen(p).toLocaleString('ja-JP',{maximumFractionDigits:4})}
+// 株の入口。絵は業種の目印。銘柄名とコードはいつも表示する。
+// market-art.webp 左上から5列。0 飲料、5 日用品、10 カメラ、15 通信、20 カフェ。
+const mkArt={
+  '2502.T':0,'2702.T':1,'2914.T':2,'3382.T':3,'3659.T':4,'4452.T':5,'4661.T':6,'4689.T':7,
+  '6098.T':8,'6501.T':9,'6758.T':10,'6861.T':11,'7011.T':9,'7203.T':12,'7267.T':12,
+  '7751.T':10,'7832.T':4,'7974.T':4,'8001.T':18,'8035.T':11,'8306.T':17,'9020.T':13,
+  '9201.T':14,'9432.T':15,'9433.T':15,'9434.T':15,'9697.T':4,'9766.T':4,'9983.T':16,'9984.T':2,
+  AAPL:23,ABNB:24,ADBE:19,AMD:11,AMZN:18,COST:3,DIS:22,GOOGL:19,INTC:11,JPM:17,KO:0,
+  MCD:1,META:7,MSFT:19,NFLX:22,NKE:16,NVDA:11,ORCL:19,PEP:0,PLTR:19,RBLX:4,SBUX:20,
+  SPOT:21,TSLA:12,UBER:12,V:17,WMT:3
+};
+function mkArtIcon(n){
+  return '<i class="mk-art" aria-hidden="true" style="background-position:'+n%5*25+'% '+Math.floor(n/5)*25+'%"></i>'
+}
+function mkIcon(path){return '<svg viewBox="0 0 24 24" class="mk-icon" aria-hidden="true"><path d="'+path+'"/></svg>'}
+function mkGuide(){
+  const rate=BZ.prices.some(p=>p.sym==='USDJPY=X')?'1ドル '+bzFx().toFixed(2)+'円で計算中。':'為替を取得できないため、1ドル150円で仮計算中。';
+  bzModal('<div class="mk-manual"><header><h4>株の見方</h4><button id="mkGuideX" aria-label="とじる">'+mkIcon('M6 6l12 12M6 18L18 6')+'</button></header>'+
+    '<h5>1口は、1株の100分の1</h5><p>銘柄を選ぶと、値動きや手数料を見てから口数を決められます。米国株は円で表示します。'+rate+'</p>'+
+    '<h5>配当を受け取るには</h5><p>保有する株の評価額が合計1,000以上になると、この画面の上で1日1回、評価額の0.3％を受け取れます。</p>'+
+    '<h5>リアルとシミュの違い</h5><p>「リアル」は市場価格を数分〜20分遅れで表示。「シミュ」は市場が閉まっているときや、データが届かないときに動くゲーム内価格です。取引時間は祝日や短縮営業を含まない目安です。</p>'+
+    '<p>使うのはゲーム内のお金だけです。</p><button class="ghost" id="mkGuideClose">とじる</button></div>');
+  $('mkGuideX').onclick=$('mkGuideClose').onclick=bzClose
+}
 async function bzStock(force=false){
   if(BZ.tab!=='stock')return;
   const b=$('bzBody'),page=BZ.mkPage,token=BZ.stockReq={};
-  b.innerHTML='<div class="bz-seg mk-stocknav"><button data-market="quote">日本株・米国株</button><button data-market="co">みんなの会社</button></div><div id="mkStocks"><p class="bz-note">株価を読み込み中…</p></div><div class="bz-card co-stk" id="coStk"></div>';
+  b.innerHTML='<div class="mk-stocknav">'+
+    '<div class="mk-title"><h3 id="mkMarket"></h3><button id="mkGuide" aria-haspopup="dialog" aria-label="株の見方・配当の条件">'+mkIcon('M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5m0-9v.3')+'</button></div>'+
+    ['quote','co'].map((key,i)=>'<button data-market="'+key+'">'+mkIcon('M3 8h17l-4-4M21 16H4l4 4')+(i?'みんなの会社':'日本株・米国株')+'へ</button>').join('')+
+    '</div><div id="mkStocks"><p class="bz-note" role="status">株価を読み込み中…</p></div><div class="bz-card co-stk" id="coStk" hidden></div>';
+  $('mkGuide').onclick=mkGuide;
   const section=key=>{
     BZ.stockKind=key;
-    b.querySelectorAll('[data-market]').forEach(x=>{x.classList.toggle('on',key===x.dataset.market);x.setAttribute('aria-pressed',key===x.dataset.market)});
+    $('mkMarket').textContent=key==='co'?'みんなの会社':'日本株・米国株';
+    $('mkGuide').hidden=key==='co';
+    b.querySelectorAll('[data-market]').forEach(x=>x.hidden=key===x.dataset.market);
     $('mkStocks').hidden=key==='co';$('coStk').hidden=key!=='co';
     if(key==='co'&&!$('coStk').childElementCount)coStockSection()
   };
-  b.querySelectorAll('[data-market]').forEach(x=>x.onclick=()=>section(x.dataset.market));
+  b.querySelectorAll('[data-market]').forEach(x=>x.onclick=()=>{
+    section(x.dataset.market);
+    b.querySelector('[data-market]:not([hidden])').focus({preventScroll:true})
+  });
   section(BZ.stockKind||'quote');
   if(force||!BZ.prices.length||!BZ.pT||Date.now()-BZ.pT>60000){
     const prices=await bzPrices();if(page!==BZ.mkPage||BZ.stockReq!==token||BZ.tab!=='stock')return;
@@ -4014,19 +4044,39 @@ function bzStockRender(){
   const m=BZ.me||{},hold=(m.hold||[]).filter(h=>h.qty>0),bySym=new Map(BZ.prices.map(p=>[p.sym,p]));
   const known=!!BZ.me&&hold.every(h=>bySym.has(h.sym)),total=known?hold.reduce((s,h)=>s+bzYen(bySym.get(h.sym))*h.qty,0):0;
   const pnl=known?total-hold.reduce((s,h)=>s+Number(h.cost),0):0;
-  b.innerHTML='<div class="bz-card mk-wallet"><h5>保有 '+hold.length+' 銘柄 <button class="mini" id="mkRefresh">'+esc(BZ.priceTime||'')+' 取得 ・ 更新</button></h5>'+
-    '<div class="mk-fig"><span>評価額<b>'+(known?yen(total):'—')+'</b></span><span>評価損益<b class="'+mkTone(pnl)+'">'+(known?(pnl>0?'+':'')+yen(pnl):'—')+'</b></span></div>'+
-    '<p class="bz-note">'+(known?'':'一部の情報がないため計算できません。<br>')+'1口は1株の100分の1。1ドル '+bzFx().toFixed(2)+' 円</p><button class="ghost" id="bzDiv">'+(!known?'今日の配当を確認':total<1000?'配当は評価額1,000から':'今日の配当を受け取る（約'+yen(Math.floor(total*.003))+'）')+'</button></div>'+
-    '<div id="bzNews"></div><input type="search" class="bz-in mk-query" aria-label="銘柄を検索" id="mkFind" placeholder="銘柄名・コードで探す" value="'+esc(BZ.stockQ||'')+'">'+
-    '<div class="bz-seg bz-sort">'+[['all','すべて'],['up','値上がり'],['cheap','安い順'],['mine','保有中']].map(o=>'<button data-o="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><div id="mkList"></div>'+
-    '<p class="bz-foot">配当は評価額1,000以上で1日1回、評価額の0.3%。取引時間は祝日・短縮営業を含まない目安です。「リアル」は市場価格を数分〜20分遅れで表示。市場が閉まっている間やデータが取れないときは「シミュ」でゲーム用の価格が動きます。ゲーム内のお金のみを使います。</p>';
+  const hasShares=hold.length>0;
+  const day=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+  const paid=()=>(BZ.divDay===day()&&BZ.divUser===me?.id);
+  const reward=known?'配当を受け取る　約'+yen(Math.floor(total*.003)):'今日の配当を確認';
+  b.innerHTML='<div class="mk-wallet" '+(known&&!hasShares&&!paid()?'hidden':'')+'>'+
+    (known&&!hasShares?'':known?'<div class="mk-fig"><span>評価額（'+hold.length+'銘柄）<b>'+yen(total)+'</b></span><span>評価損益<b class="'+mkTone(pnl)+'">'+(pnl>0?'+':'')+yen(pnl)+'</b></span></div>':
+      '<p class="bz-note">一部の情報がないため、評価額と損益を計算できません。</p>')+
+    '<button id="bzDiv">'+reward+'</button></div>'+
+    '<div class="mk-tools"><label class="mk-search">'+mkIcon('M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 16l5 5')+
+    '<input type="search" id="mkFind" aria-label="銘柄を検索" placeholder="銘柄名・コード" value="'+esc(BZ.stockQ||'')+'"></label>'+
+    '<button id="mkNewsBtn" aria-controls="bzNews" aria-expanded="false">'+mkIcon('M4 20h15a2 2 0 0 0 2-2V8h-4M5 20a2 2 0 0 1-2-2V4h14v14q0 2 2 2M7 8h6m-6 4h6m-6 4h3')+'ニュース<span></span></button></div>'+
+    '<div id="bzNews" hidden><p class="bz-note" role="status">ニュースを読み込み中…</p></div>'+
+    '<div class="mk-toolbar"><div class="bz-sort" role="group" aria-label="表示する銘柄">'+[['all','すべて'],['up','値上がり'],['cheap','安い順'],['mine','保有中']].map(o=>'<button data-o="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'+
+    '<button id="mkRefresh" aria-label="'+esc(BZ.priceTime||'')+'取得。株価を更新">'+mkIcon('M20 10a8 8 0 1 0-1 6M20 4v6h-6')+esc((BZ.priceTime||'更新').slice(0,5))+'</button></div><div id="mkList"></div>'+
+    '<p class="bz-foot">ゲーム内のお金を使います。米国株は1ドル '+bzFx().toFixed(2)+'円'+(BZ.prices.some(p=>p.sym==='USDJPY=X')?'':'（仮）')+'で換算。</p>';
+  $('mkNewsBtn').onclick=()=>{
+    const box=$('bzNews');
+    box.hidden=!box.hidden;$('mkNewsBtn').setAttribute('aria-expanded',String(!box.hidden))
+  };
   $('mkRefresh').onclick=()=>bzStock(true);
+  $('mkList').onclick=e=>{
+    const row=e.target.closest('.bz-row[data-s]');
+    if(!row)return;
+    const sym=row.dataset.s;
+    hap(5);BZ.sel=BZ.sel===sym?null:sym;BZ.qty=100;mkList();
+    if(BZ.sel)mkRevealOrder();
+    else Array.from($('mkList').querySelectorAll('[data-s]')).find(x=>x.dataset.s===sym)?.focus({preventScroll:true})
+  };
   b.querySelectorAll('.bz-sort button').forEach(x=>x.onclick=()=>{hap(5);BZ.ssort=x.dataset.o;BZ.sel=null;mkList()});
   $('mkFind').oninput=e=>{BZ.stockQ=e.target.value;BZ.sel=null;mkList()};
-  const dv=$('bzDiv'),day=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-  const paid=()=>(BZ.divDay===day()&&BZ.divUser===me?.id);
+  const dv=$('bzDiv');
   if(paid()){dv.dataset.paid='1';dv.textContent='配当受取済み　+'+yen(BZ.divAmount)}
-  if(known&&total<1000)dv.dataset.ineligible='1';
+  if(known&&total<1000){dv.dataset.ineligible='1';dv.hidden=!paid()}
   dv.disabled=!!BZ.divBusy||paid()||!!dv.dataset.ineligible;
   dv.onclick=async()=>{
     if(BZ.divBusy)return;dv.disabled=BZ.divBusy=true;
@@ -4044,14 +4094,24 @@ function mkList(){
   $('mkStocks').querySelectorAll('[data-o]').forEach(x=>{x.classList.toggle('on',sort===x.dataset.o);x.setAttribute('aria-pressed',sort===x.dataset.o)});
   const L=BZ.prices.filter(p=>!p.sym.endsWith('=X')&&mkFind(p,BZ.stockQ||'')&&(sort!=='mine'||hold.has(p.sym)));
   const row=p=>{const h=hold.get(p.sym),open=BZ.sel===p.sym;
-    return '<button class="bz-row'+(open?' on':'')+'" aria-expanded="'+open+'" data-s="'+esc(p.sym)+'"><div><b>'+esc(p.name)+'</b><span>'+esc(p.sym.replace('.T',''))+(p.real?' <em class="real">リアル</em>':' <em>シミュ</em>')+(h?' <em class="own">'+yen(h.qty)+'口</em>':'')+'</span></div><div class="r"><b>'+mkUnit(p)+'<small>/口</small></b><span class="'+mkTone(mkChange(p))+'">'+mkPct(p)+'</span></div></button>'+(open?'<div class="bz-det" id="bzDet"></div>':'')};
+    return '<button class="bz-row'+(open?' on':'')+'" aria-expanded="'+open+'" data-s="'+esc(p.sym)+'">'+mkArtIcon(Object.prototype.hasOwnProperty.call(mkArt,p.sym)?mkArt[p.sym]:2)+
+      '<div class="mk-name"><b>'+esc(p.name)+'</b><span>'+esc(p.sym.replace('.T',''))+(p.real?' <em class="real">リアル</em>':' <em>シミュ</em>')+(h?' <em class="own">'+yen(h.qty)+'口</em>':'')+'</span></div>'+
+      '<div class="r"><b>'+mkUnit(p)+'<small>/口</small></b><span class="'+mkTone(mkChange(p))+'">'+mkPct(p)+'</span></div></button>'+(open?'<div class="bz-det" id="bzDet"></div>':'')};
   if(sort==='up')L.sort((a,b)=>(mkChange(b)??-Infinity)-(mkChange(a)??-Infinity));
   if(sort==='cheap')L.sort((a,b)=>bzYen(a)-bzYen(b));
   list.innerHTML=!L.length?'<p class="bz-note">'+(sort==='mine'&&!hold.size?'保有中の銘柄はありません。':'該当する銘柄がありません。')+'</p>':sort==='all'?['JPY','USD'].map(cur=>{
     const group=L.filter(p=>p.cur===cur);return group.length?'<div class="bz-sec">'+(cur==='JPY'?'日本株':'米国株 ・ 円換算')+bzMkt(cur)+'</div>'+group.map(row).join(''):''
   }).join(''):L.map(row).join('');
-  list.querySelectorAll('[data-s]').forEach(r=>r.onclick=()=>{hap(5);BZ.sel=BZ.sel===r.dataset.s?null:r.dataset.s;BZ.qty=100;mkList();$('bzDet')?.scrollIntoView({block:'nearest'})});
   if($('bzDet'))bzDet();
+}
+// 売買する銘柄と注文欄をまとめて見せる。背の低い端末では銘柄名を優先。
+function mkRevealOrder(){
+  const panel=$('bzDet'), scroller=$('bzBody'), row=panel?.previousElementSibling;
+  if(!row||!scroller)return;
+  row.focus({preventScroll:true});
+  const area=scroller.getBoundingClientRect(),start=row.getBoundingClientRect().top,end=panel.getBoundingClientRect().bottom;
+  if(start<area.top)scroller.scrollTop+=start-area.top;
+  else if(end>area.bottom)scroller.scrollTop+=Math.min(start-area.top,end-area.bottom+8)
 }
 async function bzNewsLoad(){
   const el=$('bzNews');if(!el)return;
@@ -4059,10 +4119,15 @@ async function bzNewsLoad(){
     const d=await bzRpc('biz_news_list');if(!el.isConnected)return;if(!Array.isArray(d)){mkRetry(el,'ニュース',bzNewsLoad);return}
     BZ.news=d;BZ.newsT=Date.now()
   }
-  el.innerHTML=BZ.news.length?'<details class="bz-card bz-news"><summary>マーケットニュース　'+Math.min(4,BZ.news.length)+'件</summary>'+BZ.news.slice(0,4).map(n=>'<button class="bz-nw" data-s="'+esc(n.sym)+'"><span class="'+mkTone(n.pct)+'">'+(n.pct>=0?'▲':'▼')+Math.abs(n.pct*100).toFixed(1)+'%</span><b>'+esc(n.text)+'</b><small>'+ago(n.at)+'</small></button>').join('')+'</details>':'';
+  const btn=$('mkNewsBtn');
+  btn.hidden=!BZ.news.length;
+  if(btn.hidden){el.hidden=true;btn.setAttribute('aria-expanded','false')}
+  btn.querySelector('span').textContent=Math.min(4,BZ.news.length);
+  el.innerHTML=BZ.news.slice(0,4).map(n=>'<button class="bz-nw" data-s="'+esc(n.sym)+'"><span class="'+mkTone(n.pct)+'">'+(n.pct>=0?'▲':'▼')+Math.abs(n.pct*100).toFixed(1)+'%</span><b>'+esc(n.text)+'</b><small>'+ago(n.at)+'</small></button>').join('');
   el.querySelectorAll('.bz-nw').forEach(x=>x.onclick=()=>{
     if(!BZ.prices.some(p=>p.sym===x.dataset.s&&!p.sym.endsWith('=X'))){toast('現在の銘柄一覧にはありません');return}
-    BZ.ssort='all';$('mkFind').value=BZ.stockQ='';BZ.sel=x.dataset.s;BZ.qty=100;mkList();$('bzDet')?.scrollIntoView({block:'center'})
+    el.hidden=true;btn.setAttribute('aria-expanded','false');
+    BZ.ssort='all';$('mkFind').value=BZ.stockQ='';BZ.sel=x.dataset.s;BZ.qty=100;mkList();mkRevealOrder()
   })
 }
 function mkOrder(px,q){
@@ -4078,7 +4143,7 @@ async function bzDet(){
   const d=$('bzDet'),p=BZ.prices.find(x=>x.sym===BZ.sel);if(!d||!p)return;
   const h=((BZ.me||{}).hold||[]).find(x=>x.sym===p.sym),px=bzYen(p),own=Number(h?.qty||0),max=mkMaxBuy(px,Number(BZ.me?.cash||0));
   d.innerHTML='<canvas id="bzSpark" width="640" height="144" role="img" aria-label="直近の値動き"></canvas><p id="mkRange" class="bz-note">値動きを読み込み中…</p>'+
-    '<div class="bz-split"><span>保有 <b>'+yen(own)+'口</b></span><span>平均 <b>'+(own?mkUnit({price:h.cost/own*100}):'—')+'/口</b></span></div>'+
+    '<div class="bz-split"><span>1口 ＝ 1株の100分の1</span>'+(own?'<span>平均 <b>'+mkUnit({price:h.cost/own*100})+'/口</b></span>':'')+'</div>'+
     '<div class="bz-qty"><button data-q="-100">−100</button><input aria-label="注文口数" id="bzQ" class="bz-in" inputmode="numeric" value="'+BZ.qty+'"><button data-q="100">＋100</button></div>'+
     '<div class="mk-picks"><button class="mini" data-set="1">1口</button><button class="mini" data-set="'+max+'" '+(!max?'disabled':'')+'>購入上限</button><button class="mini" data-set="'+Math.min(own,100000)+'" '+(!own?'disabled':'')+'>売却上限</button></div>'+
     '<p class="bz-note" id="mkCost" aria-live="polite"></p><div class="bz-btns"><button class="cta bz-buy" id="bzBuy"></button><button class="cta bz-sell" id="bzSell"></button></div>';
@@ -4529,7 +4594,7 @@ function mkFxFields(){
   if(!$('fxBig'))return;
   const d=BZ.fx,{sel,mg,fee,units,lev}=mkFxCosts(),cash=d.cash??BZ.me?.cash,full=d.pos.length>=10;
   const stop=BZ.fxStale?'更新が止まりました。再取得してください。':full?'保有上限は10件。決済すると注文できます。':cash==null?'現金を確認中です。':mg+fee>cash?'あと '+yen(mg+fee-cash)+' 必要です。':'';
-  $('fxAt').textContent=BZ.fxStale?'再取得':BZ.fxAt+' 取得 ・ 更新';
+  $('fxAt').textContent=BZ.fxStale?'再取得':BZ.fxAt+' 更新';
   $('fxStatus').textContent=stop;$('fxStatus').hidden=!stop;
   $('fxBig').textContent=mkFxPrice(sel.price)+' 円';$('mkFxSource').textContent=sel.real?'市場レート':'シミュレーション';
   $('mkMg').textContent=yen(mg);$('mkFee').textContent=yen(fee);$('mkNeed').textContent=yen(mg+fee);
@@ -4542,8 +4607,9 @@ function mkFxFields(){
     const pct=x.querySelector('em');pct.textContent=mkPct(pair);pct.className=mkTone(mkChange(pair));
   });
   $('mkFxName').textContent=sel.name;
-  b.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',+x.dataset.u===units));
-  b.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',+x.dataset.l===lev));
+  const delta=$('mkFxDelta');delta.textContent=mkPct(sel);delta.className=mkTone(mkChange(sel));
+  b.querySelectorAll('[data-u]').forEach(x=>{const on=+x.dataset.u===units;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  b.querySelectorAll('[data-l]').forEach(x=>{const on=+x.dataset.l===lev;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
   const pl=d.pos.reduce((s,x)=>s+Number(x.pnl),0);
   $('fxTot').className=mkTone(pl);$('fxTot').textContent=(pl>0?'+':'')+yen(pl);
   b.querySelectorAll('[data-pos]').forEach((el,i)=>{
@@ -4559,18 +4625,19 @@ function mkFxFields(){
 function bzFxRender(){
   const b=$('bzBody'),d=BZ.fx,P=d.pairs;
   if(!P.some(p=>p.sym===BZ.fxSel))BZ.fxSel=P[0].sym;
-  b.innerHTML='<div class="bz-card mk-fx"><h5>通貨ペア <button class="mini" id="fxAt" aria-label="レートを再取得"></button></h5><div class="fx-pairs">'+P.map(p=>'<button data-p="'+esc(p.sym)+'"><b>'+esc(p.name)+'</b><span></span><em></em></button>').join('')+'</div></div>'+
-    '<div class="bz-card mk-fx"><h5><span id="mkFxName"></span><small><span id="mkFxSource"></span> ・ 10秒ごと</small></h5><div class="fx-big" id="fxBig"></div>'+
-    '<p class="bz-lbl">注文数量（通貨）</p><div class="bz-chips fx-u">'+[100,1000,10000,100000,1000000].map(v=>'<button data-u="'+v+'">'+chipY(v)+'</button>').join('')+'</div>'+
-    '<p class="bz-lbl">レバレッジ</p><div class="bz-chips fx-l">'+[1,5,10,25,50,100].map(v=>'<button data-l="'+v+'">×'+v+'</button>').join('')+'</div>'+
+  b.innerHTML='<div class="bz-card mk-fx"><details id="mkFxPairs"><summary>'+uI('fx2')+'<span><b id="mkFxName"></b><small>通貨を選ぶ</small></span><span><b class="fx-big" id="fxBig"></b><small id="mkFxDelta"></small></span></summary><div class="fx-pairs">'+P.map(p=>'<button data-p="'+esc(p.sym)+'"><b>'+esc(p.name)+'</b><span></span><em></em></button>').join('')+'</div></details>'+
+    '<div class="fx-at"><span><span id="mkFxSource"></span> ・ 10秒ごと</span><button class="mini" id="fxAt" aria-label="レートを再取得"></button></div>'+
+    '<p class="bz-lbl">注文数量（通貨）</p><div class="bz-chips fx-u" role="group" aria-label="注文数量（通貨）">'+[100,1000,10000,100000,1000000].map(v=>'<button data-u="'+v+'">'+chipY(v)+'</button>').join('')+'</div>'+
+    '<p class="bz-lbl">レバレッジ</p><div class="bz-chips fx-l" role="group" aria-label="レバレッジ">'+[1,5,10,25,50,100].map(v=>'<button data-l="'+v+'">×'+v+'</button>').join('')+'</div>'+
     '<div class="bz-split"><span>証拠金 <b id="mkMg"></b></span><span>手数料 <b id="mkFee"></b></span></div>'+
     '<div class="bz-split"><span>必要な現金</span><b id="mkNeed"></b></div><p class="bz-note" id="mkFxRisk"></p><p class="bz-note dn" role="status" id="fxStatus"></p>'+
     '<div class="fx-btns"><button class="fx-buy" id="fxB">買い<small>上がると思う</small></button><button class="fx-sell" id="fxS">売り<small>下がると思う</small></button></div></div>'+
-    '<div class="bz-card mk-fx"><h5>保有 '+d.pos.length+' / 10件 <small>評価損益 <span id="fxTot"></span></small></h5>'+(d.pos.length?d.pos.map(x=>'<div class="fx-pos" data-pos="'+x.id+'"><div><b>'+esc(P.find(p=>p.sym===x.pair)?.name||x.pair)+' <i class="'+(x.side>0?'b':'s')+'">'+(x.side>0?'買い':'売り')+'</i></b><span></span><em class="fx-bar"><s></s></em><small></small></div><strong></strong><button class="mini" data-c="'+x.id+'">決済</button></div>').join(''):'<p class="bz-note">まだ保有している取引はありません。</p>')+'</div>';
+    '<div class="bz-card mk-fx fx-held"><h5>保有 '+d.pos.length+' / 10件 <small'+(d.pos.length?'':' hidden')+'>評価損益 <span id="fxTot"></span></small></h5>'+(d.pos.length?d.pos.map(x=>'<div class="fx-pos" data-pos="'+x.id+'"><div><b>'+esc(P.find(p=>p.sym===x.pair)?.name||x.pair)+' <i class="'+(x.side>0?'b':'s')+'">'+(x.side>0?'買い':'売り')+'</i></b><span></span><em class="fx-bar"><s></s></em><small></small></div><strong></strong><button class="mini" data-c="'+x.id+'">決済</button></div>').join(''):'')+'</div>';
   const at=$('fxAt');at.onclick=()=>bzFxTab();
   b.querySelectorAll('[data-p],[data-u],[data-l]').forEach(x=>x.onclick=()=>{
     if(BZ.fxBusy)return;
-    if(x.dataset.p)BZ.fxSel=x.dataset.p;if(x.dataset.u)BZ.fxU=+x.dataset.u;if(x.dataset.l)BZ.fxL=+x.dataset.l;
+    if(x.dataset.p){BZ.fxSel=x.dataset.p;const picker=$('mkFxPairs');picker.open=false;picker.querySelector('summary').focus({preventScroll:true})}
+    if(x.dataset.u)BZ.fxU=+x.dataset.u;if(x.dataset.l)BZ.fxL=+x.dataset.l;
     hap(5);mkFxFields()
   });
   const trade=async(args,ok)=>{
@@ -4736,13 +4803,13 @@ async function coStockSection(){
   const token=BZ.coStkReq={};card.innerHTML='<p class="bz-note">みんなの会社を読み込み中…</p>';
   const L=await bzRpc('biz_co_stocks');if(!card.isConnected||token!==BZ.coStkReq)return;
   if(!Array.isArray(L)){mkRetry(card,'会社の株',coStockSection);return}
-  card.innerHTML='<h5>みんなの会社 <button class="mini" id="mkCoReload">更新</button></h5><p class="bz-note">購入額の5%が会社に入ります。毎日の配当は会社のお金の1%を株主で分けます。</p>'+
-    '<input type="search" class="bz-in mk-query" aria-label="会社を検索" placeholder="会社名・社長名で探す" id="mkCoQuery" value="'+esc(BZ.coQuery||'')+'">'+
-    '<div class="bz-seg"><button data-co-filter="all">全'+L.length+'社</button><button data-co-filter="mine">保有中</button></div><div id="mkCoList"></div>';
+  card.innerHTML='<div class="mk-co-search">'+
+    '<input type="search" class="bz-in mk-query" aria-label="会社を検索" placeholder="会社名・社長名で探す" id="mkCoQuery" value="'+esc(BZ.coQuery||'')+'"><button class="mini" id="mkCoReload">更新</button></div>'+
+    '<div class="mk-options"><div class="bz-seg"><button data-co-filter="all">全'+L.length+'社</button><button data-co-filter="mine">保有中</button></div><details><summary>配当の仕組み</summary><p class="bz-note">購入額の5%が会社に入ります。毎日の配当は会社のお金の1%を株主で分けます。</p></details></div><div id="mkCoList"></div>';
   const draw=()=>{
-    card.querySelectorAll('[data-co-filter]').forEach(x=>x.classList.toggle('on',x.dataset.coFilter===(BZ.coFilter||'all')));
+    card.querySelectorAll('[data-co-filter]').forEach(x=>{const on=x.dataset.coFilter===(BZ.coFilter||'all');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
     const rows=L.filter(c=>(BZ.coFilter!=='mine'||c.mine>0)&&mkFind({name:c.name,sym:c.owner_name||''},BZ.coQuery||''));
-    $('mkCoList').innerHTML=rows.length?rows.map(c=>'<div class="co-srow"><span class="co-lg">'+esc(c.logo)+'</span><div class="co-sn"><b>'+esc(c.name)+'</b><small>'+(CO_IND[c.industry]||['',''])[1]+' ・ Lv.'+c.level+' ・ '+esc(c.owner_name||'')+'</small>'+(c.mine?'<small class="mk-owned">保有 '+yen(c.mine)+'株 ・ 評価 '+coMan(c.mine*c.price)+'</small>':'')+'</div><div class="co-sp"><b>'+yen(c.price)+'</b>'+coChg(c.price,c.prev)+'</div><button class="mini ok" data-cst="'+c.id+'">売買</button></div>').join(''):'<p class="bz-note">'+(!L.length?'まだ会社がありません。会社タブで設立できます。':'該当する会社はありません。')+'</p>';
+    $('mkCoList').innerHTML=rows.length?rows.map(c=>'<button class="co-srow" data-cst="'+esc(c.id)+'" aria-haspopup="dialog"><span class="co-lg">'+((!c.logo||c.logo==='🏢')&&Object.prototype.hasOwnProperty.call(CO_IND,c.industry)?uI('ci_'+c.industry):esc(c.logo))+'</span><span class="co-sn"><b>'+esc(c.name)+'</b><small>'+(CO_IND[c.industry]||['',''])[1]+' ・ Lv.'+c.level+' ・ '+esc(c.owner_name||'')+'</small>'+(c.mine?'<small class="mk-owned">保有 '+yen(c.mine)+'株 ・ 評価 '+coMan(c.mine*c.price)+'</small>':'')+'</span><span class="co-sp"><b>'+yen(c.price)+'</b>'+coChg(c.price,c.prev)+'</span><span class="co-go">売買</span></button>').join(''):'<p class="bz-note">'+(!L.length?'まだ会社がありません。会社タブで設立できます。':'該当する会社はありません。')+'</p>';
     card.querySelectorAll('[data-cst]').forEach(x=>x.onclick=()=>coTrade(L.find(y=>String(y.id)===x.dataset.cst)));
   };
   $('mkCoReload').onclick=coStockSection;$('mkCoQuery').oninput=e=>{BZ.coQuery=e.target.value;draw()};
@@ -4834,11 +4901,12 @@ async function bzProp(){
   if(!Array.isArray(d?.items)){mkRetry(b,'不動産',bzProp);return}
   const ownerCount=d.items.reduce((a,x)=>a+Number(x.own),0),at=Date.now();
   const pending=()=>Math.min(24*d.rent_h,Math.floor(Number(d.pending)+(Date.now()-at)*d.rent_h/36e5));
-  b.innerHTML='<div class="bz-card mk-prop"><h5>家賃収入 <small>所有 '+yen(ownerCount)+'件</small></h5>'+
-    '<div class="mk-fig"><span>受取見込み<b id="prPending"></b></span><span>1時間の家賃<b>'+yen(d.rent_h)+'</b></span></div><progress id="prMeter" max="24" aria-label="24時間分まで貯まる家賃"></progress>'+
-    '<p class="bz-note" id="prLimit"></p><button class="cta" id="prClaim">家賃を受け取る</button></div>'+
-    '<div class="bz-card mk-prop"><h5>物件を選ぶ <small>1種類につき50件まで</small></h5><div class="bz-seg">'+[['price','安い順'],['hours','回収が早い順'],['own','所有中']].map(a=>'<button data-pr="'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'+
-    '<p class="bz-note">同じ物件を買うごとに価格が12%上がります。回収期間は、24時間ごとに家賃を受け取った場合の目安です。</p><div id="prRows"></div></div>';
+  const empty=!ownerCount&&!Number(d.rent_h)&&!Number(d.pending);
+  b.innerHTML='<div class="bz-card mk-prop pr-summary"><h5>'+uI('prop')+'<span>家賃収入<small>所有 '+yen(ownerCount)+'件</small></span><button class="cta" id="prClaim"'+(empty?' hidden':'')+'>家賃を受け取る</button></h5>'+
+    '<div'+(empty?' hidden':'')+'><div class="mk-fig"><span>受取見込み<b id="prPending"></b></span><span>1時間の家賃<b>'+yen(d.rent_h)+'</b></span></div><progress id="prMeter" max="24" aria-label="24時間分まで貯まる家賃"></progress></div>'+
+    '<p class="bz-note" id="prLimit"></p></div>'+
+    '<div class="bz-card mk-prop"><div class="mk-options"><div class="bz-seg">'+[['price','安い順'],['hours','回収が早い順'],['own','所有中']].map(a=>'<button data-pr="'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'+
+    '<details><summary>購入ルール</summary><p class="bz-note">1種類につき50件まで。同じ物件を買うごとに価格が12%上がります。回収期間は24時間ごとに家賃を受け取った場合の目安です。</p></details></div><div id="prRows"></div></div>';
   const claim=$('prClaim');
   const tick=()=>{
     const est=pending(),hours=d.rent_h?est/d.rent_h:0,min=Math.ceil((24-hours)*60);
@@ -4858,9 +4926,9 @@ async function bzProp(){
   };
   const draw=()=>{
     const sort=BZ.propOrder||'price',L=d.items.filter(x=>sort!=='own'||x.own>0);
-    b.querySelectorAll('[data-pr]').forEach(x=>x.classList.toggle('on',x.dataset.pr===sort));
+    b.querySelectorAll('[data-pr]').forEach(x=>{const on=x.dataset.pr===sort;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
     L.sort((a,b)=>sort==='hours'?a.price/a.rent-b.price/b.rent:a.price-b.price);
-    $('prRows').innerHTML=L.length?L.map(it=>'<div class="pr-row"><span class="pr-ic" aria-hidden="true">'+esc(it.ic)+'</span><div><b>'+esc(it.n)+(it.own?' <em>×'+it.own+'</em>':'')+'</b><small>家賃 '+yen(it.rent)+'／時<br>回収 約'+Math.ceil(it.price/it.rent)+'時間</small></div><button class="mini ok" data-pb="'+esc(it.k)+'" '+(it.own>=50||BZ.prBusy?'disabled':'')+'>'+(it.own>=50?'上限':yen(it.price)+'<small>購入へ</small>')+'</button></div>').join(''):'<p class="bz-note">所有している物件はありません。</p>';
+    $('prRows').innerHTML=L.length?L.map(it=>'<div class="pr-row"><span class="pr-ic" aria-hidden="true">'+esc(it.ic)+'</span><div><b>'+esc(it.n)+(it.own?' <em>×'+it.own+'</em>':'')+'</b><small>家賃 '+yen(it.rent)+'／時 ・ 回収 約'+Math.ceil(it.price/it.rent)+'時間</small></div><button class="mini" aria-haspopup="dialog" data-pb="'+esc(it.k)+'" '+(it.own>=50||BZ.prBusy?'disabled':'')+'>'+(it.own>=50?'上限':yen(it.price)+'<small>購入へ</small>')+'</button></div>').join(''):'<p class="bz-note">所有している物件はありません。</p>';
     b.querySelectorAll('[data-pb]').forEach((btn,i)=>btn.onclick=()=>{
       const it=L[i],short=it.price-Number(BZ.me?.cash||0)-pending();
       dialog(it.n+'を1件購入？','支払 '+yen(it.price)+' ／ 購入後の家賃 '+yen(+d.rent_h+Number(it.rent))+'／時\n貯まった家賃も自動で回収します。'+(short>0?'\n現金が約'+yen(short)+'不足しています。':''),short>0?[{label:'もどる'}]:[{label:yen(it.price)+' で購入する',fn:()=>transact(it)}])
@@ -5085,7 +5153,7 @@ function coBotHire(kind){const k=BOT_K[kind];bzModal('<div class="bot-m"><div cl
 const PP_IC={scandal:'📉',hit:'📈',taxraid:'🏛️',scam:'🕵️',lottery:'🎟️',boom:'🔥',slump:'🌪️',bank:'🏦',horse:'🐴',thief:'🦹'};
 function ppName(id){const m=String(id).match(/^(\d{4})-(\d{2})-(\d{2})(am|pm)$/);return m?(+m[2])+'月'+(+m[3])+'日 '+(m[4]==='am'?'朝刊':'夕刊'):''}
 function ppCardHTML(){const P=BZ.paper;if(!P||!P[0])return '';const p=P[0];let rd='';try{rd=localStorage.getItem('am_paper')||''}catch(e){}
-  return '<button class="bz-card ev-pp" id="evPaper"><div class="ev-pp-h"><b>📰 銀河新聞</b><span>'+ppName(p.id)+(rd!==p.id?' <em>NEW</em>':'')+'</span></div>'+(p.items||[]).slice(0,1).map(it=>'<div class="ev-pp-it"><i>'+(PP_IC[it.k]||'📰')+'</i><span>'+esc(it.h)+'</span></div>').join('')+'<small>7時と19時に発行 ・ バックナンバーも読む</small></button>'}
+  return '<button class="bz-card ev-pp" id="evPaper"><div class="ev-pp-h"><b>銀河新聞</b><span>'+ppName(p.id)+(rd!==p.id?' <em>NEW</em>':'')+'</span></div>'+(p.items||[]).slice(0,1).map(it=>'<div class="ev-pp-it"><i>'+(PP_IC[it.k]||'📰')+'</i><span>'+esc(it.h)+'</span></div>').join('')+'<small>7時・19時発行　過去の号も読む　›</small></button>'}
 function ppOpen(i){const P=BZ.paper||[];const p=P[i];if(!p)return;try{localStorage.setItem('am_paper',P[0].id)}catch(e){}
   bzModal('<div class="pp-paper"><div class="pp-mast"><small>GALAXY TIMES</small><b>銀河新聞</b><span>'+ppName(p.id)+' ・ 第'+(1000+P.length-i)+'号</span></div>'+(p.items||[]).map((it,k)=>'<article class="'+(k===0?'top':'')+'"><i>'+(PP_IC[it.k]||'📰')+'</i><h3>'+esc(it.h)+'</h3><p>'+esc(it.b||'')+'</p></article>').join('')+
    '<div class="pp-nav">'+(i<P.length-1?'<button class="ghost" id="ppOld">← 前の号</button>':'<span></span>')+(i>0?'<button class="ghost" id="ppNew">次の号 →</button>':'')+'</div><button class="cta" onclick="bzClose()">とじる</button></div>');
@@ -6033,18 +6101,22 @@ function bzCard(r,bet){const ticket=BZ.kTicket,box=$('bzKcard');if(!box||!ticket
 
 /* ---------- バイト（本当に作業する：レジ・品出し・カフェ） ---------- */
 const BZ_JOBS=[
-  {k:'cashier',ic:'🏪',n:'コンビニのレジ',d:'お客さんのお会計。もらったお金から、ぴったりのおつりをわたそう',pt:'正解 ＋4点'},
-  {k:'stock',ic:'📦',n:'スーパーの品出し',d:'流れてくる商品を、正しいたなに入れていこう。スピード勝負',pt:'正解 ＋1点'},
-  {k:'cafe',ic:'☕',n:'カフェの店員',d:'注文票どおりにドリンクを作ろう。材料をまちがえたらやり直し',pt:'正解 ＋3点'}];
+  {k:'cashier',art:3,n:'コンビニのレジ',d:'おつりをぴったり返そう',pt:'正解 ＋4点'},
+  {k:'stock',art:18,n:'スーパーの品出し',d:'流れてくる商品を正しい棚へ',pt:'正解 ＋1点'},
+  {k:'cafe',art:20,n:'カフェの店員',d:'注文どおりにドリンクを作ろう',pt:'正解 ＋3点'}];
 function bzWork(){
   const b=$('bzBody'),m=BZ.me||{},left=Math.max(0,Number(m.work_left??0)),practice=!!BZ.jobPractice||!left;
   if(BZ.job&&!BZ.job.done){clearInterval(BZ.job.countdown);cancelAnimationFrame(BZ.job.frame);BZ.job.done=true}
   BZ.job=null;
-  b.innerHTML='<div class="bz-card mk-jobs"><h5>30秒バイト <small>本番は今日あと '+left+' 回</small></h5>'+
-    '<div class="bz-seg"><button data-practice="0" '+(!left?'disabled':'')+' class="'+(!practice?'on':'')+'">本番</button><button data-practice="1" class="'+(practice?'on':'')+'">練習</button></div>'+
-    '<p class="bz-note">'+(practice?(left?'':'今日の本番は終了。')+'練習は何回でも遊べます。回数は減らず、給料もありません。':'1点につき150、最大4,000。27点で満額です。')+' 5連続正解から毎回＋1点。</p></div>'+
-    BZ_JOBS.map(j=>'<button class="bz-card bz-job" data-j="'+j.k+'"><i aria-hidden="true">'+j.ic+'</i><div><b>'+j.n+'</b><span>'+j.d+'</span><em>'+j.pt+(practice?'　練習':'')+'</em></div></button>').join('');
-  b.querySelectorAll('[data-practice]').forEach(x=>x.onclick=()=>{BZ.jobPractice=x.dataset.practice==='1';bzWork()});
+  b.innerHTML='<section class="mk-jobs"><h3>30秒バイト <small>'+(left?'本番は今日あと '+left+' 回':'今日の本番は終了')+'</small></h3>'+
+    '<div class="job-modes" role="group" aria-label="バイトのモード"><button data-practice="0" '+(!left?'disabled':'')+' aria-pressed="'+!practice+'" class="'+(!practice?'on':'')+'">本番</button><button data-practice="1" aria-pressed="'+practice+'" class="'+(practice?'on':'')+'">練習</button></div>'+
+    '<p class="bz-note">'+(practice?'練習は何回でも。給料なしで本番の回数も減りません。':'1点につき150、27点で満額の4,000。')+'</p></section>'+
+    BZ_JOBS.map(j=>'<button class="bz-job" data-j="'+j.k+'">'+mkArtIcon(j.art)+'<span><b>'+j.n+'</b><span>'+j.d+'</span></span><em>'+j.pt+'</em></button>').join('')+
+    '<p class="bz-note job-streak">5連続正解から、毎回さらに＋1点。</p>';
+  b.querySelectorAll('[data-practice]').forEach(x=>x.onclick=()=>{
+    BZ.jobPractice=x.dataset.practice==='1';bzWork();
+    b.querySelector('[data-practice].on').focus({preventScroll:true})
+  });
   b.querySelectorAll('.bz-job').forEach(x=>x.onclick=()=>{
     if(!practice&&(BZ.workPending||!(BZ.me?.work_left>0))){toast('先に給料と回数を確認しています');return}
     hap(10);sfx.tap();bzJob(x.dataset.j,practice)
@@ -6238,7 +6310,7 @@ async function bzFriends(keep=false){
         (F?note('今日の応援はあと '+left+'人。相手に +1,500、自分に +500。'):'')+
         '<div id="socNames">'+fr.map(f=>{
           const id=esc(f.id),cheered=F?.cheered?.includes(f.id);
-          return '<article data-find="'+esc(f.name)+'">'+person(f.avatar,f.name,f.id)+'<div class="soc-options"><button data-c="'+id+'"'+(!F||cheered||left<=0?' disabled':'')+'>'+(cheered?'応援済み':'応援')+'</button><button data-g="'+id+'">贈る</button><button data-b="'+id+'">借りる</button><button data-v="'+id+'">対決</button></div></article>'
+          return '<article data-find="'+esc(f.name)+'">'+person(f.avatar,f.name,f.id)+'<button data-c="'+id+'"'+(!F||cheered||left<=0?' disabled':'')+'>'+(cheered?'応援済み':'応援')+'</button><details class="soc-more"><summary aria-label="'+esc(f.name||'友だち')+'のメニュー">メニュー</summary><div class="soc-options"><button data-g="'+id+'">贈る</button><button data-b="'+id+'">借りる</button><button data-v="'+id+'">対決</button></div></details></article>'
         }).join('')+'</div>':note('「なかまを開く」からフレンドを追加できます。')):'')
   }
   function loanHTML(){
@@ -6274,7 +6346,7 @@ async function bzFriends(keep=false){
       card('対決の結果',finished.length?finished.map(d=>'<div class="soc-row"><span>'+esc(d.other_name)+'<small>'+bzDate(d.ends_at)+'</small></span><b class="'+(d.i_won?'up':'dn')+'">'+(d.i_won?'勝ち ・ 受取 '+yen(d.stake*2):'負け −'+yen(d.stake))+'</b></div>').join(''):note('終了した対決はありません。'))
   }
   function draw(t){
-    BZ.socTab=t;
+    BZ.socTab=t;pane.dataset.section=t;
     socTabs(el.querySelector('.soc-tabs'),tabs,t,draw);
     pane.innerHTML=({list:peopleHTML,loan:loanHTML,board:boardHTML,duel:duelHTML}[t]||peopleHTML)();
     if($('socNames'))socSearch($('socNames'),'フレンド名で検索',BZ.socQuery,q=>BZ.socQuery=q);
@@ -6399,7 +6471,7 @@ function bzShop(keep=false){
     const list=t==='office'?office?[office]:[]:t==='goods'?goods:only?owned:titles;
     pane.innerHTML=(t==='office'?'<h5>オフィス <small>Lv.'+lv+' / '+(BZ_OFFICE.length-1)+'</small></h5><div class="soc-office">'+icI('co')+'<div><b>'+BZ_OFFICE[lv][0]+'</b><strong>日給 '+yen(salary)+'</strong><small>基本 '+yen(BZ_SAL[lv])+' ＋ 信用ボーナス '+yen(bonus)+'</small></div></div><progress max="'+(BZ_OFFICE.length-1)+'" value="'+lv+'" aria-label="オフィスのレベル"></progress><p class="bz-note">'+(nx?'次のオフィスに移ると毎日の日給が増えます。':'最高レベルのオフィスです。')+'</p>':
       t==='goods'?'<h5>ほかの星で使えるアイテム</h5>':'<h5>称号 '+owned.length+' / '+titles.length+'<button class="ghost" id="socOwned" aria-pressed="'+!!only+'" '+(!owned.length?'disabled':'')+'>'+(only?'すべて表示':'所持分だけ')+'</button></h5>')+
-      list.map(row).join('')+'<div class="soc-row soc-balance"><span>持ち金</span><b>'+yen(cash)+'</b></div>';
+      list.map(row).join('');
     if($('socOwned'))$('socOwned').onclick=()=>{BZ.storeOwned=!only;draw(t)};
     pane.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{
       const [k,,n,p,desc]=list.find(g=>g[0]===x.dataset.i),equip=items.includes(k),title=!!BZ_TITLES[k];
@@ -6531,11 +6603,11 @@ async function bzVs(){
   const b=$('bzBody');clearInterval(VSL.t);
   let g=VSL.game||'poker',st=100000;
   const GP={poker:'2〜6人',dice:'2〜6人',war:'1対1',duel:'1対1'};
-  b.innerHTML='<div class="vs-hub"><div class="vs-title"><h3>対戦ロビー</h3><button id="vsRb">ルール</button><button id="vsNew">部屋作成へ</button></div>'+
+  b.innerHTML='<div class="vs-hub"><div class="vs-title"><h3>対戦ロビー</h3><button id="vsRb">ルール</button><button id="vsNew" aria-expanded="false" aria-controls="vsBuilder">部屋を作る</button></div>'+
    '<div class="vs-cards">'+Object.entries(VS_G).map(([k,v])=>'<button data-vg="'+k+'" class="vs-card2 '+k+'">'+vsGameIcon(k)+'<span><b>'+v[1]+'</b><small>'+GP[k]+'</small></span></button>').join('')+'</div>'+
-   '<p class="vs-desc" id="vsGd"></p><div class="vs-pracs" aria-label="無料練習"><button class="vs-prac" id="vsPr">無料練習・ポーカー</button><button class="vs-prac" id="vsPw">無料練習・軍略</button></div>'+
+   '<p class="vs-desc" id="vsGd"></p><div class="vs-pracs" role="group" aria-label="無料練習"><span>無料練習</span><button class="vs-prac" id="vsPr">ポーカー</button><button class="vs-prac" id="vsPw">軍略</button></div>'+
    '<div class="vs-title"><h4>参加できる部屋</h4><button id="vsRefresh">更新</button></div><div id="vsList"><p class="bz-p">読みこみ中…</p></div>'+
-   '<div class="vs-builder"><h4>部屋を作る</h4><p>1人あたりの参加額を選んでね。ゲーム内のお金だけを使います。</p>'+
+   '<div class="vs-builder" id="vsBuilder" hidden><h4>1人あたりの参加額</h4><p>ゲーム内のお金を使います。</p>'+
    '<div class="vs-chips">'+[[1e4,"1万"],[1e5,"10万"],[1e6,"100万"],[1e7,"1000万"]].map(([v,t])=>'<button data-st="'+v+'" class="vs-chip">'+t+'</button>').join('')+'</div>'+
    '<button class="vs-make" id="vsMk"></button><p>開始前にぬけると全額返金。場代は総額の5%。途中で止まった対戦は20分後に全員に返金されます。</p></div></div>';
   const list=$('vsList'),make=$('vsMk'),refresh=$('vsRefresh');
@@ -6551,9 +6623,13 @@ async function bzVs(){
   b.querySelectorAll('[data-vg]').forEach(x=>x.onclick=()=>{g=x.dataset.vg;hap(6);upd()});
   b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{st=+x.dataset.st;hap(6);upd()});
   $('vsNew').onclick=()=>{
+    const builder=$('vsBuilder'),toggle=$('vsNew');
+    builder.hidden=!builder.hidden;
+    toggle.setAttribute('aria-expanded',String(!builder.hidden));toggle.textContent=builder.hidden?'部屋を作る':'作成をとじる';
+    if(builder.hidden)return;
     const amount=b.querySelector('.vs-chip.on');
     amount.focus({preventScroll:true});
-    amount.scrollIntoView({block:'center',behavior:bnReduced()?'auto':'smooth'})
+    builder.scrollIntoView({block:'nearest',behavior:bnReduced()?'auto':'smooth'})
   };
   make.onclick=()=>vsAsk(g,st);
   $('vsPr').onclick=()=>{if(!VSL.pending){VSL.game='poker';pkrPractice()}};
@@ -6573,7 +6649,7 @@ async function bzVs(){
     morph(list,rows.map(r=>{
       const players=r.players||[];
       return '<div class="vs-room">'+vsGameIcon(r.game)+'<div class="vs-room-m"><b>'+VS_G[r.game][1]+'</b><small>'+players.length+'/'+r.maxp+'人　'+yen(r.stake)+'</small><div class="vs-avs">'+players.slice(0,6).map(p=>avH(p.avatar,'vs-av')).join('')+'</div></div><button class="mini ok" data-room="'+r.id+'">'+(r.mine?'もどる':'参加')+'</button></div>'
-    }).join('')+(rows.length?'':'<p class="bz-note">いまは空きがありません。CPUとの練習は無料です。</p>')+(count?'<small class="vs-count">ほかに対戦中・満員の部屋が'+count+'件</small>':''));
+    }).join('')+(rows.length?'':'<p class="bz-note">いま参加できる部屋はありません。</p>')+(count?'<small class="vs-count">ほかに対戦中・満員の部屋が'+count+'件</small>':''));
     list.querySelectorAll('[data-room]').forEach(x=>x.onclick=()=>{
       if(VSL.pending)return;
       const r=rows.find(row=>String(row.id)===x.dataset.room);if(!r)return;
@@ -14445,7 +14521,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'298',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'299',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15074,7 +15150,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-community.js?v=286" defer></script>
 <link rel="stylesheet" href="ui-games.css?v=286">
 <script src="ui-games.js?v=286" defer></script>
-<link rel="stylesheet" href="ui-biz.css?v=286">
+<link rel="stylesheet" href="ui-biz.css?v=299">
 <link rel="stylesheet" href="ui-earth.css?v=286">
 <script src="ui-earth.js?v=286" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
