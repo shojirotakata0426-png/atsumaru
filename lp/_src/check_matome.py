@@ -25,6 +25,7 @@ for sheet, keys, side in re.findall(r"\['([\w-]+)','([\w\s-]+)'(?:,(\d+))?\]", h
     for i, k in enumerate(keys.split()):
         covers[k] = (sheet, i, int(side or 4))
 short = dict(re.findall(r"([\w-]+):'([^']*)'", arcade.split('const short={')[1].split('}')[0]))
+short.update(dict(re.findall(r"^short\.([\w-]+)='([^']*)'", arcade, re.M)))  # short.<作品ID>='…' の行も読む
 cats = set()
 for name in ('make', 'quiz'):
     m = re.search(r"const %s='([^']*)'" % name, arcade)
