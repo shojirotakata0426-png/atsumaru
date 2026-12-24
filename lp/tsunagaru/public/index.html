@@ -437,6 +437,9 @@ a{color:inherit}
 .taghd .btn{height:40px}
 
 /* ひとこま（24時間で消える投稿） */
+.hkc .hkw{margin-top:10px}.hkc .hkw .pe-row{animation:hkwIn .34s cubic-bezier(.2,.8,.3,1) both}.hkc .pv img.wkin{object-fit:contain;background:#14110e;animation:hkwImg .3s ease-out both}
+@keyframes hkwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes hkwImg{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hkc .hkw .pe-row,.hkc .pv img.wkin{animation:none}}
 .hk{display:flex;gap:10px;overflow-x:auto;padding:12px 18px 6px;scrollbar-width:none}
 .hk::-webkit-scrollbar{display:none}
 .hk .k{flex:0 0 auto;width:66px;text-align:center;font-size:11px;animation:hkIn .42s cubic-bezier(.2,.7,.2,1) both}
@@ -1030,14 +1033,23 @@ async function loadMoments(){var box=$("hmom");if(!box)return;
   box.querySelectorAll("[data-hk]").forEach(function(b){b.onclick=function(){hap();if(b.dataset.hk==="new")momentCompose();else momentView(+b.dataset.hk,0)}})}
 var HKHINT=["ふと思いついたこと","今日のうれしい発見","ちょっと笑ったこと","今の気分をひとことで","今日の自分に拍手","なんとなく気になること","心に残ったひとこと","今ひらめいたアイデア","今日の小さな達成","最近のお気に入り","今食べたいおやつ","今日の気分を色にすると","つい口ずさみたくなる曲","今日のほっとした瞬間","今やってみたい遊び","思わずにっこりしたこと","明日の小さな楽しみ","今の気分を天気にすると","今日をひとことで","いま見えている空の色"];
 function momentCompose(){if(needLogin())return;var bg=HKBG[Math.floor(Math.random()*HKBG.length)],pic=null,hi=Math.floor(Math.random()*HKHINT.length);
-  sheet('<div class="hkc"><h3>ひとこま</h3><p class="note" style="margin-top:-4px">みんなからは24時間で見えなくなります（ルール違反の確認のため、記録は残ります）。名前・学校・連絡先は書かないでね</p><div class="pv" id="hkP" style="--c:'+bg+'"><span id="hkT">きょうのひとこま</span></div><div class="bgs" id="hkB">'+HKBG.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===bg?"on":"")+'" aria-label="背景の色"></button>'}).join("")+'</div><textarea class="inp" id="hkI" rows="3" maxlength="120" placeholder="'+esc(HKHINT[hi])+'（120文字まで）"></textarea><div class="hint">書き出しのヒント：<span id="hkH">'+esc(HKHINT[hi])+'</span><button type="button" id="hkHn">ほかのヒント</button></div><div style="display:flex;gap:8px;margin-top:10px"><label class="btn sub" style="flex:1;cursor:pointer">写真をえらぶ<input type="file" accept="image/*" id="hkF" hidden></label><button class="btn" style="flex:1" id="hkS">のせる</button></div></div>',function(ov,close){
+  sheet('<div class="hkc"><h3>ひとこま</h3><p class="note" style="margin-top:-4px">みんなからは24時間で見えなくなります（ルール違反の確認のため、記録は残ります）。名前・学校・連絡先は書かないでね</p><div class="pv" id="hkP" style="--c:'+bg+'"><span id="hkT">きょうのひとこま</span></div><div class="bgs" id="hkB">'+HKBG.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===bg?"on":"")+'" aria-label="背景の色"></button>'}).join("")+'</div><textarea class="inp" id="hkI" rows="3" maxlength="120" placeholder="'+esc(HKHINT[hi])+'（120文字まで）"></textarea><div class="hint">書き出しのヒント：<span id="hkH">'+esc(HKHINT[hi])+'</span><button type="button" id="hkHn">ほかのヒント</button></div><div class="hkw" id="hkW" hidden><div class="pe-lab">写真のわく</div><div class="pe-row">'+PE_W.map(function(f,i){return '<button class="pe-w'+(i?'':' on')+'" data-w="'+i+'"><canvas width="64" height="64"></canvas>'+f[0]+'</button>'}).join("")+'</div></div><div style="display:flex;gap:8px;margin-top:10px"><label class="btn sub" style="flex:1;cursor:pointer">写真をえらぶ<input type="file" accept="image/*" id="hkF" hidden></label><button class="btn" style="flex:1" id="hkS">のせる</button></div></div>',function(ov,close){
     var P=ov.querySelector("#hkP"),T=ov.querySelector("#hkT"),I2=ov.querySelector("#hkI");
     I2.oninput=function(){T.textContent=I2.value||"きょうのひとこま"};
     var HH=ov.querySelector("#hkH");ov.querySelector("#hkHn").onclick=function(){hap();hi=(hi+1+Math.floor(Math.random()*(HKHINT.length-1)))%HKHINT.length;HH.classList.add("sw");setTimeout(function(){HH.textContent=HKHINT[hi];I2.placeholder=HKHINT[hi]+"（120文字まで）";HH.classList.remove("sw")},180)};
     ov.querySelectorAll("#hkB button").forEach(function(b){b.onclick=function(){bg=b.dataset.c;P.style.setProperty("--c",bg);ov.querySelectorAll("#hkB button").forEach(function(x){x.classList.toggle("on",x===b)})}});
-    ov.querySelector("#hkF").onchange=async function(e){var f=e.target.files[0];if(!f)return;try{pic=await shrink(f);var old=P.querySelector("img");if(old)old.remove();var im=document.createElement("img");im.src=URL.createObjectURL(pic);P.insertBefore(im,T);P.classList.add("hasph")}catch(x){toast("写真を読みこめませんでした")}};
+    var raw=null,wk="",W=ov.querySelector("#hkW");
+    var showPic=function(url){var old=P.querySelector("img");if(old)old.remove();var im=document.createElement("img");im.src=url;P.insertBefore(im,T);P.classList.add("hasph")};
+    var wDraw=function(){if(!raw)return;if(!wk){showPic(URL.createObjectURL(pic));return}var c=document.createElement("canvas");peDraw(c,raw,{r:0,f:"",w:wk,fx:.5,fy:.5},720);showPic(c.toDataURL("image/jpeg",.86));var pi=P.querySelector("img");if(pi){pi.classList.add("wkin")}};
+    ov.querySelector("#hkF").onchange=async function(e){var f=e.target.files[0];if(!f)return;try{pic=await shrink(f);var u=URL.createObjectURL(pic);showPic(u);
+      raw=await new Promise(function(ok,ng){var m=new Image();m.onload=function(){ok(m)};m.onerror=ng;m.src=u});
+      W.hidden=false;W.querySelectorAll(".pe-w canvas").forEach(function(c,i){var g=c.getContext("2d"),t=document.createElement("canvas");peDraw(t,raw,{r:1,f:"",fx:.5,fy:.5},64);g.drawImage(t,0,0,64,64);peFrame(g,64,64,PE_W[i][1])});wDraw()}catch(x){raw=null;W.hidden=true;toast("写真を読みこめませんでした")}};
+    W.querySelectorAll(".pe-w").forEach(function(b){b.onclick=function(){hap();wk=PE_W[+b.dataset.w][1];W.querySelectorAll(".pe-w").forEach(function(x){x.classList.toggle("on",x===b)});wDraw()}});
+    var wBlob=function(){return new Promise(function(ok){if(!wk||!raw)return ok(pic);var out=document.createElement("canvas");peDraw(out,raw,{r:0,f:"",w:wk,fx:.5,fy:.5},1280);
+      var tryQ=function(q){out.toBlob(function(x){if(!x)return ok(pic);if(x.size>560000&&q>.5)return tryQ(q-.12);ok(x)},"image/webp",q)};
+      out.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.86);else out.toBlob(function(j){ok(j||pic)},"image/jpeg",.84)},"image/webp",.86)})};
     ov.querySelector("#hkS").onclick=async function(){var b=this,t=I2.value.trim();if(!t&&!pic){toast("何か書くか、写真をえらんでね");return}b.disabled=true;b.textContent="のせています…";
-      try{var path=pic?await upload(pic):null;await rpc("tg_moment_create",{p_body:t,p_image:path,p_bg:bg});close();hap(14);toast("ひとこまをのせました");loadMoments()}catch(x){err(x);b.disabled=false;b.textContent="のせる"}};
+      try{var path=pic?await upload(await wBlob()):null;await rpc("tg_moment_create",{p_body:t,p_image:path,p_bg:bg});close();hap(14);toast("ひとこまをのせました");loadMoments()}catch(x){err(x);b.disabled=false;b.textContent="のせる"}};
   })}
 function momentView(gi,ii){var g=HK[gi];if(!g||!g.items.length)return;var u=g.user||{},me=ME&&u.id===ME.id,DUR=5200,t0=0,el=0,raf=0,paused=false,dead=false;
   var v=document.createElement("div");v.className="hv";document.body.appendChild(v);document.body.style.overflow="hidden";
