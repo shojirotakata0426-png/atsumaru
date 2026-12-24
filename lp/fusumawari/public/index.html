@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル</title>
+<meta name="description" content="札の数だけ畳をかこんで、屋敷をふすまでひと間ずつ分けるパズル。毎日の3軒（全員同じ）、屋敷めぐり36軒、れんしゅうつき。出題工房で自分の屋敷を作ると、答えが1つになるかを自動でしらべて、リンクで友だちに出題できる。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#efe6d4">
+<link rel="canonical" href="https://fusumawari.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ふすま割り">
+<meta property="og:title" content="ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル">
+<meta property="og:description" content="札の数だけ畳をかこんで、屋敷をひと間ずつ分けよう。自分で作った屋敷をリンクで友だちに出題できる。何秒で解ける？">
+<meta property="og:image" content="https://fusumawari.pages.dev/og.png">
+<meta property="og:url" content="https://fusumawari.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル">
+<meta name="twitter:description" content="札の数だけ畳をかこんで、屋敷をひと間ずつ分けよう。友だちに出題もできる。何秒で解ける？">
+<meta name="twitter:image" content="https://fusumawari.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe6d4;--bg2:#e6dbc4;--card:#f8f2e6;--card2:#efe5d2;--ink:#3a2a1e;--sub:#7d6a58;--line:rgba(58,42,30,.14);--shu:#c4553a;--shu2:#93391f;--ai:#2f4d6e;--ai2:#1d324b;--kin:#b48a3c;--take:#4f7a5a;--wood:#6b4a2f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1.4px),radial-gradient(rgba(120,90,50,.05) 1px,transparent 1.2px);background-size:7px 9px,11px 13px;background-position:0 0,3px 5px;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;min-height:100vh;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+input{font:inherit}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+.mc{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 0 8px}
+.bar .ttl{flex:1;text-align:center;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib.off svg{opacity:.4}
+/* ホーム */
+.hero{text-align:center;padding:16px 0 2px}
+.hero svg{width:min(66vw,250px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(70,45,20,.18))}
+.hero h1{margin:10px 0 0;font-family:"Zen Old Mincho",serif;font-weight:900;font-size:40px;letter-spacing:.14em}
+.hero p{margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.75}
+.menu{display:grid;gap:10px;margin-top:18px}
+.mb{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;transition:transform .15s;box-shadow:0 2px 0 rgba(58,42,30,.06)}
+.mb:active{transform:scale(.98)}
+.mb .ic{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--bg2);overflow:hidden}
+.mb .ic svg{width:44px;height:44px}
+.mb b{display:block;font-size:17px;font-weight:900}
+.mb span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.mb.main{background:linear-gradient(135deg,#c4553a,#a9432c);border-color:transparent;box-shadow:0 5px 0 var(--shu2);color:#fff8ee}
+.mb.main span{color:#ffe0d2}
+.mb.main .ic{background:rgba(255,248,238,.18)}
+.mb.duo{background:linear-gradient(135deg,#2f4d6e,#263f5c);border-color:transparent;box-shadow:0 5px 0 var(--ai2);color:#f4ede0}
+.mb.duo span{color:#d3deec}
+.mb.duo .ic{background:rgba(255,255,255,.12)}
+.mb em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--kin);white-space:nowrap;text-align:right}
+.mb.main em,.mb.duo em{color:#ffe7a8}
+.vsb{margin-top:16px;padding:14px;border-radius:18px;background:#fff6e2;border:1.5px solid var(--kin);font-size:14.5px;line-height:1.75}
+.vsb b{color:var(--shu)}
+.vsb .btn{margin-top:10px}
+.vsb .mini{display:flex;gap:12px;align-items:center}
+.vsb .mini svg{width:84px;height:84px;flex:none}
+.sec{margin-top:22px}
+.sec h3{margin:0 2px 8px;font-size:14px;color:var(--shu);letter-spacing:.06em;font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;font-size:13.5px}
+.li small{color:var(--sub);font-size:11.5px;white-space:nowrap}
+.li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li b{white-space:nowrap}
+.empty{color:var(--sub);font-size:13px;padding:8px 2px}
+.tiny{color:var(--sub);font-size:12px;line-height:1.7;margin:8px 2px 0}
+.btn{display:block;width:100%;text-align:center;padding:14px 12px;border-radius:16px;font-weight:900;font-size:16px;background:var(--card2);border:1px solid var(--line);text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--shu);color:#fff8ee;border-color:var(--shu);box-shadow:0 4px 0 var(--shu2)}
+.btn.ai{background:var(--ai);color:#f4ede0;border-color:var(--ai);box-shadow:0 4px 0 var(--ai2)}
+.btn.sm{padding:11px 10px;font-size:14px;border-radius:14px}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shb{display:grid;gap:8px}
+.b-am{background:#e0503a;color:#fff;border-color:#e0503a}.b-amf{background:#2f5fb0;color:#fff;border-color:#2f5fb0}.b-tg{background:#2b9a8a;color:#fff;border-color:#2b9a8a}.b-x{background:#000;color:#fff;border:1px solid #000}.b-line{background:#06c755;color:#fff;border-color:#06c755}
+.nm{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fffaf0;color:var(--ink);font-size:16px;margin-bottom:8px}
+.atm{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#f0b34a,#e07a4c);color:#2a1808;text-decoration:none;box-shadow:0 5px 0 #a8552c}
+.atm svg{width:44px;height:44px;flex:none}
+.atm b{display:block;font-size:17px;font-weight:900}
+.atm span{display:block;font-size:12px;line-height:1.5;margin-top:2px}
+.atm em{margin-left:auto;font-style:normal;font-size:26px;font-weight:900}
+/* プレイ */
+.info{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:2px 2px 8px}
+.info .nmb{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:19px;min-width:0}
+.info .nmb small{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:11.5px;color:var(--sub);font-weight:500}
+.info .cnt{display:flex;gap:14px;text-align:right;flex:none}
+.info .cnt div{font-size:11px;color:var(--sub)}
+.info .cnt b{display:block;font-size:20px;color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.info .cnt b u{text-decoration:none;font-size:11.5px;color:var(--sub);margin-left:2px}
+.boardw{position:relative;width:100%;max-width:452px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.boardw svg{width:100%;height:auto;display:block}
+.float{position:absolute;pointer-events:none;transform:translate(-50%,-130%);background:var(--ink);color:#fff8ee;font-weight:900;font-size:15px;padding:5px 10px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.float.on{opacity:.92}
+.ovl{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:12px;background:linear-gradient(rgba(40,28,18,0) 35%,rgba(40,28,18,.55));opacity:0;pointer-events:none;transition:opacity .4s;border-radius:16px}
+.ovl.on{opacity:1;pointer-events:auto}
+.ovl .in{background:#fffaf0;color:var(--ink);border-radius:20px;padding:12px 16px;box-shadow:0 8px 24px rgba(40,25,10,.3);text-align:center;width:min(86%,310px);transform:translateY(10px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.ovl.on .in{transform:none}
+.ovl .in b.t{display:block;font-family:"Zen Old Mincho",serif;font-size:22px;font-weight:900;letter-spacing:.1em}
+.ovl .in p{margin:4px 0 6px;font-size:13.5px;line-height:1.55}
+.ovl .in .btn{margin-top:6px}
+.stars{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.stars svg{width:26px;height:26px}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ctl .ib{width:auto;padding:0 12px;gap:6px;display:flex;font-size:13px;font-weight:700}
+.ctl .ib[disabled]{opacity:.38}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend svg{width:22px;height:22px}
+.coach{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(47,77,110,.08);border:1px solid rgba(47,77,110,.25);font-size:13px;line-height:1.75}
+/* 工房 */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:52px;padding:9px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:900;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--ai);color:#f4ede0;border-color:var(--ai)}
+.tools3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.tools3 button{padding:10px 4px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:900;font-size:14px;line-height:1.3}
+.tools3 button small{display:block;font-size:10.5px;font-weight:500;color:var(--sub)}
+.tools3 button[aria-pressed="true"]{border-color:var(--shu);background:#fff1e6;box-shadow:inset 0 0 0 1px var(--shu)}
+.stat{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-size:14px;line-height:1.7}
+.stat.ok{border-color:var(--take);background:#eef5e9}
+.stat.ng{border-color:var(--shu);background:#fff1e9}
+.stat b{font-weight:900}
+.stat .btn{margin-top:8px}
+/* 一覧 */
+.day{display:grid;gap:10px}
+.du{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%}
+.du svg{width:72px;height:72px;flex:none}
+.du b{display:block;font-size:16px;font-family:"Zen Old Mincho",serif;font-weight:900}
+.du span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.du em{margin-left:auto;font-style:normal;font-size:13px;font-weight:900;color:var(--shu);text-align:right;white-space:nowrap}
+.ch{margin-top:16px}
+.ch h4{margin:0 2px 2px;font-size:15px;font-family:"Zen Old Mincho",serif}
+.ch p{margin:0 2px 8px;font-size:12px;color:var(--sub)}
+.stg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stg button{aspect-ratio:1;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.stg button small{font-size:9px;letter-spacing:-1px;color:var(--kin)}
+.stg button[disabled]{opacity:.35}
+.stg button.cl{background:#f3e3c4}
+/* 結果 */
+.rtop{text-align:center}
+.rtop .rt{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:22px}
+.rtop .rs{color:var(--sub);font-size:12.5px;margin-top:2px}
+.rb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;align-items:end}
+.rb.one{grid-template-columns:1fr;max-width:230px;margin-left:auto;margin-right:auto}
+.rb div{font-size:12px;color:var(--sub)}
+.rb svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.rb b{display:block;color:var(--ink);font-size:13px}
+.big{display:flex;justify-content:center;gap:18px;margin-top:12px}
+.big div{font-size:12px;color:var(--sub)}
+.big b{display:block;font-size:28px;color:var(--ink);font-weight:900;font-variant-numeric:tabular-nums}
+.big b u{text-decoration:none;font-size:13px;color:var(--sub);margin-left:2px}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th{font-size:11.5px;color:var(--sub);font-weight:700}
+.cmp td:first-child{text-align:left}
+.cmp .w{color:var(--shu);font-weight:900}
+.say{margin-top:10px;font-size:14px;line-height:1.75}
+.how{display:grid;gap:12px}
+.how .card{display:flex;gap:12px;align-items:center}
+.how svg{width:100px;height:100px;flex:none}
+.how b{display:block;font-size:15px;margin-bottom:2px}
+.how p{margin:0;font-size:13px;line-height:1.75;color:var(--sub)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff8ee;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s,transform .25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.ft{margin-top:34px;padding:20px 4px 4px;border-top:1px solid var(--line);text-align:center}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ft-links a{display:block;padding:12px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:900;font-size:14px}
+.ft-links span{display:block;font-size:10.5px;color:var(--sub);font-weight:500;margin-top:2px}
+.ft p{font-size:11.5px;color:var(--sub);line-height:1.8;margin:0}
+.ft nav{margin-top:8px;font-size:12px}
+@keyframes lit{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.hintr{animation:pulse 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== ホーム ===== -->
+<section id="s-home">
+  <div class="hero">
+    <svg id="heroB" viewBox="0 0 220 220" aria-hidden="true"></svg>
+    <h1 class="mc">ふすま割り</h1>
+    <p>札の数だけ畳をかこんで、<br>屋敷をふすまで、ひと間ずつ分けよう。</p>
+  </div>
+  <div id="vsBox"></div>
+  <div class="menu">
+    <button class="mb main" id="goDaily"><span class="ic"><svg viewBox="0 0 44 44" id="icDaily"></svg></span><div><b>きょうの3軒</b><span>全員同じ3軒の屋敷。タイムをくらべよう</span></div><em id="dailyState"></em></button>
+    <button class="mb duo" id="goMake"><span class="ic"><svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32" rx="2" fill="#d9cf98"/><path d="M6 20h18M24 6v32M24 26h14" stroke="#3a2a1e" stroke-width="3"/><rect x="10" y="9" width="9" height="9" rx="1.5" fill="#fffaf0"/><path d="M31 31l6-6 3 3-6 6h-3z" fill="#f0b34a"/></svg></span><div><b>出題工房</b><span>屋敷を作って、リンクで友だちに出題する</span></div><em id="makeState"></em></button>
+    <button class="mb" id="goStages"><span class="ic"><svg viewBox="0 0 44 44"><rect x="9" y="6" width="26" height="32" rx="3" fill="#fffaf0" stroke="#c9b89a"/><path d="M15 14h14M15 20h14M15 26h9" stroke="#7d6a58" stroke-width="2.5" stroke-linecap="round"/><path d="M9 6h5v32H9z" fill="#2f4d6e"/></svg></span><div><b>屋敷めぐり</b><span>6つの町で36軒。しかけを1つずつおぼえる</span></div><em id="stState"></em></button>
+    <div class="row2">
+      <button class="mb" id="goPrac" style="padding:12px"><div><b style="font-size:15px">れんしゅう</b><span>毎回ちがう屋敷</span></div></button>
+      <button class="mb" id="goHow" style="padding:12px"><div><b style="font-size:15px">あそびかた</b><span>ルールは3つ</span></div></button>
+    </div>
+  </div>
+  <a class="atm" data-atm="home" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <div class="sec" id="madeSec" hidden><h3>作った問題</h3><div class="list" id="madeHome"></div></div>
+  <div class="sec"><h3>これまでの結果</h3><div class="list" id="histHome"></div></div>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== きょうの3軒 ===== -->
+<section id="s-day" hidden>
+  <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="dayTtl">きょうの3軒</div><span style="width:40px"></span></div>
+  <p class="tiny" id="dayNote" style="margin:0 2px 10px;font-size:13px"></p>
+  <div class="day" id="dayList"></div>
+  <div style="margin-top:14px" id="dayRes"></div>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== プレイ ===== -->
+<section id="s-play" hidden>
+  <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div>
+  <div class="info" id="plInfo"></div>
+  <div class="boardw" id="bw"><svg id="board"></svg><div class="float" id="flt"></div><div class="ovl" id="ovl"><div class="in" id="ovlIn"></div></div></div>
+  <div class="ctl">
+    <button class="ib" id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>もどす</button>
+    <button class="ib" id="bHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>ヒント</button>
+    <button class="ib" id="bReset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>はじめから</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="coach" id="coach" hidden></div>
+</section>
+
+<!-- ===== 屋敷めぐり ===== -->
+<section id="s-stages" hidden>
+  <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">屋敷めぐり</div><span style="width:40px"></span></div>
+  <p class="tiny" style="margin:0 2px 2px;font-size:13px">分けると次の屋敷へ進めます。★3つ＝ヒントなしで目安のタイム以内。★2つ＝目安の2倍まで（ヒント1回まで）。</p>
+  <div id="stList"></div>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 出題工房 ===== -->
+<section id="s-make" hidden>
+  <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">出題工房</div><span style="width:40px"></span></div>
+  <div class="seg" id="mkSize"></div>
+  <div class="tools3" id="mkTools">
+    <button data-tool="room" aria-pressed="true">部屋<small>ドラッグでかこむ</small></button>
+    <button data-tool="tag" aria-pressed="false">札<small>動かす・種類</small></button>
+    <button data-tool="garden" aria-pressed="false">坪庭<small>タップで置く</small></button>
+  </div>
+  <div class="boardw" id="mw"><svg id="mboard"></svg><div class="float" id="mflt"></div></div>
+  <div class="ctl">
+    <button class="ib" id="mkUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>もどす</button>
+    <button class="ib" id="mkAuto"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7z"/></svg>のこりをおまかせ</button>
+    <button class="ib" id="mkClear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>ぜんぶ消す</button>
+  </div>
+  <div class="stat" id="mkStat"></div>
+  <div class="sec" id="mkPub" hidden><h3>送る準備</h3>
+    <input class="nm" id="mkTitle" maxlength="16" placeholder="屋敷の名前（16文字まで・なくてもOK）" autocomplete="off">
+    <input class="nm" id="mkName" maxlength="10" placeholder="出題者のなまえ（10文字まで・なくてもOK）" autocomplete="off">
+    <div class="row2"><button class="btn sm" id="mkTry">ためし解きする</button><button class="btn sm pri" id="mkSend">友だちに出題する</button></div>
+    <p class="tiny" id="mkTryNote">ためし解きすると、あなたのタイムも問題に入って、友だちが「出題者に勝てるか」をくらべられます。</p>
+  </div>
+  <p class="tiny">屋敷はリンクの中にだけ入ります（どこにも保存しません）。作りかけはこの端末に残ります。</p>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 出題を送る ===== -->
+<section id="s-send" hidden>
+  <div class="bar"><button class="ib" id="sdBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">出題する</div><span style="width:40px"></span></div>
+  <div class="card rtop" id="sdCard"></div>
+  <div class="sec"><h3>友だちに送る</h3><div class="shb">
+    <button class="btn pri" id="sdNative">友だちに出題する</button>
+    <div class="row2"><a class="btn sm b-x" id="sdX" href="#" target="_blank" rel="noopener">Xで出題</a><a class="btn sm b-line" id="sdL" href="#" target="_blank" rel="noopener">LINEで送る</a></div>
+    <button class="btn sm ghost" id="sdCopy">出題のリンクをコピー</button>
+  </div><p class="tiny">リンクをひらいた人は、この屋敷に挑戦できます。解いた人が「結果を送りかえす」と、あなたの「作った問題」に記録が入ります。</p></div>
+  <div class="sec"><h3>アツマルのみんなに出題する</h3><div class="shb">
+    <a class="btn sm b-am" id="sdAmP" href="#" target="_blank" rel="noopener">広場に投稿</a>
+    <a class="btn sm b-amf" id="sdAmF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
+    <a class="btn sm b-tg" id="sdAmT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+  </div></div>
+  <div style="margin-top:16px;display:grid;gap:8px"><button class="btn sm" id="sdNew">もう1軒つくる</button></div>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== あそびかた ===== -->
+<section id="s-how" hidden>
+  <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">あそびかた</div><span style="width:40px"></span></div>
+  <div class="how" id="howList"></div>
+  <button class="btn pri" id="howGo" style="margin-top:16px">さっそく1軒目を分ける</button>
+  <div class="ftbox"></div>
+</section>
+
+<!-- ===== 結果 ===== -->
+<section id="s-res" hidden>
+  <div class="bar"><button class="ib" data-home aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button><div class="ttl" id="rsTtl">分けられた</div><span style="width:40px"></span></div>
+  <div class="card rtop" id="rsCard"></div>
+  <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
+  <div id="rsMine">
+  <div class="sec" id="nextSec"></div>
+  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
+    <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
+    <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
+    <a class="btn sm b-tg" id="amT" href="#" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a>
+  </div></div>
+  <div class="sec"><h3>友だちに送る</h3><div class="shb">
+    <button class="btn ai" id="shBack" hidden>出題者に結果を送りかえす</button>
+    <button class="btn" id="shNative">友だちにもやってもらう</button>
+    <div class="row2"><a class="btn sm b-x" id="shX" href="#" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="shL" href="#" target="_blank" rel="noopener">LINEで送る</a></div>
+    <button class="btn sm ghost" id="shCopy">挑戦のリンクをコピー</button>
+    <button class="btn sm ghost" id="shView">見るだけのリンクをコピー</button>
+  </div><p class="tiny">挑戦のリンクをひらいた人は、同じ屋敷に挑戦して、あなたの結果とくらべられます。</p></div>
+  <div class="sec"><h3>名前入りの画像</h3>
+    <input class="nm" id="nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off">
+    <button class="btn sm pri" id="imgBtn">名前入りの画像を作る</button>
+    <p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>
+  <div class="sec"><h3>これまでの結果</h3><div class="list" id="histRes"></div></div>
+  </div>
+  <div id="rsView" hidden>
+    <div style="margin-top:16px;display:grid;gap:10px"><button class="btn pri" id="vwTry">同じ屋敷に挑戦する</button><button class="btn ghost" data-home>ホームへ</button></div>
+    <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  </div>
+  <div class="ftbox"></div>
+</section>
+
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+var SITE="https://fusumawari.pages.dev/",PROJECT="fusumawari",SITE_NAME="ふすま割り",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function atsuUrl(w){return ATSU+"?from="+PROJECT+"_"+w}
+function ls(k,v){try{if(v===undefined){var s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
+function copy(t){function ok(){toast("コピーしました")}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("コピーできませんでした")}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function fmtTj(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60);return(m?m+"分":"")+String(s%60).padStart(m?2:1,"0")+"秒"}
+function today(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+function dsLabel(ds){return(+ds.slice(4,6))+"/"+(+ds.slice(6,8))}
+function cleanTxt(s,n){return String(s||"").replace(/[\r\n\t<>]/g," ").trim().slice(0,n)}
+// ===== ふすま割り：パズルの中身 =====
+function rng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function hashStr(str){var h=2166136261>>>0;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+// P = {w,h,g:[0/1...], clues:[{i,n,sq,hid}]}
+// 部屋の候補（札ごと）
+function candsOf(P){var w=P.w,h=P.h,N=w*h,SG=new Int16Array((w+1)*(h+1)),SC=new Int16Array((w+1)*(h+1)),isC=new Int16Array(N).fill(-1),k,x,y;
+ P.clues.forEach(function(c,ci){isC[c.i]=ci});
+ for(y=0;y<h;y++)for(x=0;x<w;x++){k=y*w+x;var a=(y+1)*(w+1)+(x+1);SG[a]=(P.g[k]?1:0)+SG[a-1]+SG[a-(w+1)]-SG[a-(w+1)-1];SC[a]=(isC[k]>=0?1:0)+SC[a-1]+SC[a-(w+1)]-SC[a-(w+1)-1]}
+ function sum(S,x0,y0,x1,y1){return S[(y1+1)*(w+1)+(x1+1)]-S[y0*(w+1)+(x1+1)]-S[(y1+1)*(w+1)+x0]+S[y0*(w+1)+x0]}
+ return P.clues.map(function(c){var cx=c.i%w,cy=Math.floor(c.i/w),out=[];
+  for(var wd=1;wd<=w;wd++)for(var ht=1;ht<=h;ht++){var a=wd*ht;if(!c.hid&&a!==c.n)continue;if(c.sq&&wd!==ht)continue;if(c.hid&&a<2)continue;
+   for(var x0=Math.max(0,cx-wd+1);x0<=cx&&x0+wd<=w;x0++)for(var y0=Math.max(0,cy-ht+1);y0<=cy&&y0+ht<=h;y0++){var x1=x0+wd-1,y1=y0+ht-1;
+    if(sum(SG,x0,y0,x1,y1)||sum(SC,x0,y0,x1,y1)!==1)continue;var cells=[];for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++)cells.push(yy*w+xx);out.push({x0:x0,y0:y0,x1:x1,y1:y1,cells:cells})}}
+  return out})}
+function inR(r,i,w){var x=i%w,y=(i-x)/w;return x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1}
+// 推理だけで進める。st={cands, owner}  返り値 'solved'|'stuck'|'fail'
+function propagate(P,st,info){var w=P.w,N=w*P.h,C=st.cands,own=st.owner,nc=C.length,changed=true,rounds=0,ci,i,r;
+ while(changed){changed=false;rounds++;
+  for(ci=0;ci<nc;ci++){var L=C[ci],L2=[];for(r=0;r<L.length;r++){var ok=true,cs=L[r].cells;for(i=0;i<cs.length;i++){var o=own[cs[i]];if(o!==-1&&o!==ci){ok=false;break}}if(ok)L2.push(L[r])}
+   if(!L2.length)return"fail";if(L2.length!==L.length){C[ci]=L2;changed=true}
+   // どの候補にも入るマスは、この札の部屋
+   var cnt=new Int16Array(N);for(r=0;r<L2.length;r++){cs=L2[r].cells;for(i=0;i<cs.length;i++)cnt[cs[i]]++}
+   for(i=0;i<N;i++)if(cnt[i]===L2.length){if(own[i]===-1){own[i]=ci;changed=true}else if(own[i]!==ci)return"fail"}}
+  // 1つの札しか届かないマス
+  var cov=new Int16Array(N),last=new Int16Array(N).fill(-1);
+  for(ci=0;ci<nc;ci++){var seen=new Uint8Array(N);C[ci].forEach(function(rr){rr.cells.forEach(function(c){if(!seen[c]){seen[c]=1;cov[c]++;last[c]=ci}})})}
+  for(i=0;i<N;i++){if(P.g[i])continue;if(!cov[i])return"fail";if(cov[i]===1){var cc=last[i];if(own[i]===-1){own[i]=cc;changed=true}var Lc=C[cc].filter(function(rr){return inR(rr,i,w)});if(!Lc.length)return"fail";if(Lc.length!==C[cc].length){C[cc]=Lc;changed=true}}}
+ }
+ if(info)info.rounds=(info.rounds||0)+rounds;
+ for(ci=0;ci<nc;ci++)if(C[ci].length!==1)return"stuck";
+ // ぜんぶ1つに決まったら、重なり・すきまがないか
+ var fill=new Int16Array(N).fill(-1);for(ci=0;ci<nc;ci++){var cs2=C[ci][0].cells;for(i=0;i<cs2.length;i++){if(fill[cs2[i]]!==-1)return"fail";fill[cs2[i]]=ci}}
+ for(i=0;i<N;i++)if(!P.g[i]&&fill[i]===-1)return"fail";return"solved"}
+function cloneSt(st){return{cands:st.cands.map(function(l){return l.slice()}),owner:Int16Array.from(st.owner)}}
+function initSt(P){return{cands:candsOf(P),owner:new Int16Array(P.w*P.h).fill(-1)}}
+// 解の数（limit まで）。sols に答え（札ごとの部屋）
+function solveAll(P,limit,sols){limit=limit||2;var n=0,nodes=0,root=initSt(P);
+ (function dfs(st){if(n>=limit||nodes>20000)return;nodes++;var s=propagate(P,st);if(s==="fail")return;if(s==="solved"){n++;if(sols)sols.push(st.cands.map(function(l){return l[0]}));return}
+  var best=-1,bl=1e9;st.cands.forEach(function(l,ci){if(l.length>1&&l.length<bl){bl=l.length;best=ci}});
+  for(var r=0;r<st.cands[best].length&&n<limit;r++){var s2=cloneSt(st);s2.cands[best]=[st.cands[best][r]];dfs(s2)}})(root);
+ return{n:n,nodes:nodes,timeout:nodes>20000}}
+// 推理だけで解けるか・むずかしさ
+function grade(P){var st=initSt(P),info={},tot=0;st.cands.forEach(function(l){tot+=l.length});var s=propagate(P,st,info);return{ok:s==="solved",rounds:info.rounds||0,cand:tot,st:st}}
+// 目安の秒数
+function parSec(P,gr){var cells=0;for(var i=0;i<P.g.length;i++)if(!P.g[i])cells++;var hid=P.clues.filter(function(c){return c.hid}).length;return Math.max(20,Math.round((cells*1.15+P.clues.length*2.2+gr.rounds*4+hid*6+gr.cand*.25)*.75/5)*5)}
+
+// ===== 作る =====
+var AW=[0,.12,.9,1,1.1,.95,1,.4,.75,.6,.35,.15,.4,0,0,.08,.15]; // 広さの好み
+function partition(w,h,g,R,o){o=o||{};var N=w*h,own=new Int16Array(N).fill(-1),rooms=[],maxA=o.maxA||12;
+ for(var i=0;i<N;i++){if(g[i]||own[i]!==-1)continue;var x=i%w,y=(i-x)/w,opts=[],tw=0;
+  for(var wd=1;wd<=w-x;wd++){if(g[i+wd-1]||own[i+wd-1]!==-1)break;
+   for(var ht=1;ht<=h-y;ht++){var a=wd*ht;if(a>maxA)break;var ok=true;for(var xx=0;xx<wd&&ok;xx++){var k=(y+ht-1)*w+x+xx;if(g[k]||own[k]!==-1)ok=false}if(!ok)break;
+    var wt=AW[a]||0;if(!wt)continue;var asp=Math.max(wd,ht)/Math.min(wd,ht);if(asp>=4)wt*=.25;else if(asp>=3)wt*=.55;if(o.sq&&wd===ht&&a>=4)wt*=2.2;opts.push([wd,ht,wt]);tw+=wt}}
+  var pick=opts.length?opts[opts.length-1]:[1,1];if(opts.length){var q=R()*tw;for(var j=0;j<opts.length;j++){q-=opts[j][2];if(q<=0){pick=opts[j];break}}}
+  var rm={x0:x,y0:y,x1:x+pick[0]-1,y1:y+pick[1]-1,cells:[]};for(var yy=rm.y0;yy<=rm.y1;yy++)for(var xx2=rm.x0;xx2<=rm.x1;xx2++){own[yy*w+xx2]=rooms.length;rm.cells.push(yy*w+xx2)}rooms.push(rm)}
+ return rooms}
+function placeGardens(w,h,k,R){var g=new Array(w*h).fill(0),t=0;while(k>0&&t<200){t++;var x=Math.floor(R()*w),y=Math.floor(R()*h),hor=R()<.5,len=R()<.45?1:2,cells=[];for(var j=0;j<len;j++){var xx=x+(hor?j:0),yy=y+(hor?0:j);if(xx>=w||yy>=h)break;cells.push(yy*w+xx)}
+  if(cells.length<len)continue;var bad=cells.some(function(c){var cx=c%w,cy=(c-cx)/w;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var nx=cx+dx,ny=cy+dy;if(nx>=0&&ny>=0&&nx<w&&ny<h&&g[ny*w+nx])return true}return false});if(bad)continue;cells.forEach(function(c){g[c]=1});k--}return g}
+// spec={w,h,garden,hid,sq,seed,tries,pickHard}
+function makePuzzle(spec){var R=rng(spec.seed),best=null,found=0,want=spec.pick||1;
+ for(var t=0;t<400&&found<want;t++){var g=spec.garden?placeGardens(spec.w,spec.h,spec.garden,R):new Array(spec.w*spec.h).fill(0);
+  var rooms=partition(spec.w,spec.h,g,R,{sq:spec.sq,maxA:spec.maxA});
+  if(rooms.filter(function(r){return r.cells.length===1}).length>Math.max(1,Math.floor(rooms.length/9)))continue;
+  var sqRooms=rooms.filter(function(r){return r.x1-r.x0===r.y1-r.y0&&r.cells.length>=4});if(spec.sq&&sqRooms.length<spec.sq)continue;
+  for(var u=0;u<30;u++){var clues=rooms.map(function(r){return{i:r.cells[Math.floor(R()*r.cells.length)],n:r.cells.length,sq:0,hid:0}});
+   if(spec.sq){var si=rooms.map(function(r,k){return k}).filter(function(k){var r=rooms[k];return r.x1-r.x0===r.y1-r.y0&&r.cells.length>=4});for(var q=0;q<spec.sq;q++){var kk=si.splice(Math.floor(R()*si.length),1)[0];clues[kk].sq=1;if(spec.sqHid)clues[kk].hid=1}}
+   if(spec.hid){var hi=rooms.map(function(r,k){return k}).filter(function(k){return!clues[k].sq&&rooms[k].cells.length>=2});for(q=0;q<spec.hid&&hi.length;q++){kk=hi.splice(Math.floor(R()*hi.length),1)[0];clues[kk].hid=1}}
+   var P={w:spec.w,h:spec.h,g:g,clues:clues.sort(function(a,b){return a.i-b.i})};var gr=grade(P);
+   if(gr.ok){P.rooms=gr.st.cands.map(function(l){return l[0]});P.rounds=gr.rounds;P.cand=gr.cand;P.par=parSec(P,gr);found++;if(!best||P.rounds+P.cand*.02>best.rounds+best.cand*.02)best=P;break}}}
+ return best}
+// ===== リンクに入れる =====
+// "WxH-" + 空きマスの連続(A..Z=1..26) / 庭 "_" / 数字札 "<数>n" / ます席 "<数>s" / ないしょ "h" / ないしょのます席 "q"
+function encP(P){var s=P.w+"x"+P.h+"-",run=0,map={};P.clues.forEach(function(c){map[c.i]=c});
+ function flush(){while(run>0){var k=Math.min(26,run);s+=String.fromCharCode(64+k);run-=k}}
+ for(var i=0;i<P.w*P.h;i++){if(P.g[i]){flush();s+="_"}else if(map[i]){flush();var c=map[i];s+=c.hid?(c.sq?"q":"h"):(c.n+(c.sq?"s":"n"))}else run++}flush();return s}
+function decP(s){var m=/^(\d{1,2})x(\d{1,2})-([A-Za-z_0-9]+)$/.exec(s||"");if(!m)return null;var w=+m[1],h=+m[2];if(w<3||h<3||w>10||h>10)return null;
+ var N=w*h,g=new Array(N).fill(0),clues=[],i=0,re=/([A-Z])|(_)|(\d{1,3})([ns])|([hq])/g,t,body=m[3],pos=0;
+ while((t=re.exec(body))){if(t.index!==pos)return null;pos=re.lastIndex;
+  if(t[1]){i+=t[1].charCodeAt(0)-64}
+  else if(t[2]){if(i>=N)return null;g[i++]=1}
+  else if(t[3]){var n=+t[3];if(n<1||n>N||i>=N)return null;clues.push({i:i++,n:n,sq:t[4]==="s"?1:0,hid:0})}
+  else{if(i>=N)return null;clues.push({i:i++,n:0,sq:t[5]==="q"?1:0,hid:1})}}
+ if(pos!==body.length||i!==N||!clues.length)return null;return{w:w,h:h,g:g,clues:clues}}
+
+// ===== 屋敷の名前・色 =====
+var YNAMES=["つばき亭","ゆずり葉庵","こもれび荘","うぐいす邸","すずかぜ亭","しらゆき庵","やまぶき荘","ほたる邸","あさがお亭","もみじ庵","くすのき荘","かすみ邸","ふくろう亭","さざなみ庵","ひだまり荘","ともしび邸","まつかぜ亭","うめが香庵","みずき荘","こはる邸","わかたけ亭","ささめ庵","つきみ荘","すみれ邸","かえで亭","はなびし庵","ゆきみ荘","おぼろ邸","あかね亭","こがらし庵","なのはな荘","しののめ邸"];
+var RC=["#e9b8a2","#b6cfa4","#bfbade","#ecd497","#a9cbd6","#dcb0c8","#cad79f","#e8bf96","#b9c6e0","#d9c3a2"];
+function yname(P,seed){return YNAMES[(seed>>>0)%YNAMES.length]}
+// ===== 描く =====
+var S=40,M=12;
+function cellOf(P,i){var x=i%P.w;return[x,(i-x)/P.w]}
+function cmap(P){if(P._cm)return P._cm;var m={};P.clues.forEach(function(c){m[c.i]=c});P._cm=m;return m}
+function roomCheck(P,r){var cm=cmap(P),found=[],a=(r.x1-r.x0+1)*(r.y1-r.y0+1),g=false;for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++){var i=y*P.w+x;if(cm[i])found.push(cm[i]);if(P.g[i])g=true}
+ if(g)return{ok:false,a:a,why:"庭"};if(found.length!==1)return{ok:false,a:a,why:found.length?"札が"+found.length+"枚":"札がない",n:found.length};var c=found[0];
+ if(c.sq&&r.x1-r.x0!==r.y1-r.y0)return{ok:false,a:a,c:c,why:"ます席は正方形"};if(c.hid){return{ok:a>=2,a:a,c:c}}return{ok:a===c.n,a:a,c:c}}
+function rk(r){return r.x0+","+r.y0+","+r.x1+","+r.y1}
+function tagSVG(c,cx,cy,sz,o){var s="",w=sz*.62,h=sz*.7,x=cx-w/2,y=cy-h/2,lab=c.hid?"？":String(c.n),fs=sz*(lab.length>1?.4:.46);
+ s+='<rect x="'+(x+1.2)+'" y="'+(y+1.8)+'" width="'+w+'" height="'+h+'" rx="'+(sz*.08)+'" fill="rgba(60,40,20,.25)"/>';
+ s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(sz*.08)+'" fill="'+(o&&o.dim?"#f6efe0":"#fffaf0")+'" stroke="#8a6a46" stroke-width="'+(sz*.03)+'"/>';
+ if(c.sq){var p=sz*.07;s+='<rect x="'+(x+p)+'" y="'+(y+p)+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" fill="none" stroke="#c4553a" stroke-width="'+(sz*.035)+'"/>'}
+ s+='<circle cx="'+cx+'" cy="'+(y+sz*.07)+'" r="'+(sz*.03)+'" fill="#8a6a46"/>';
+ s+='<text x="'+cx+'" y="'+(cy+fs*.36+sz*.03)+'" text-anchor="middle" font-family="Zen Old Mincho,serif" font-weight="900" font-size="'+fs+'" fill="'+(c.hid?"#2f4d6e":"#3a2a1e")+'">'+lab+'</text>';return s}
+function gardenSVG(x,y,s,seed){var R=rng(seed),o='<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" fill="#6f8f5c"/>';
+ for(var k=0;k<3;k++)o+='<path d="M'+(x+3)+' '+(y+s*(.25+k*.25))+'q'+(s*.25)+' -4 '+(s*.5-3)+' 0t'+(s*.5-3)+' 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>';
+ o+='<ellipse cx="'+(x+s*(.3+R()*.15))+'" cy="'+(y+s*(.62+R()*.1))+'" rx="'+(s*.17)+'" ry="'+(s*.12)+'" fill="#a9a597" stroke="#6f6a5c" stroke-width="1"/>';
+ o+='<ellipse cx="'+(x+s*(.66+R()*.1))+'" cy="'+(y+s*(.34+R()*.1))+'" rx="'+(s*.12)+'" ry="'+(s*.09)+'" fill="#bdb8a8" stroke="#6f6a5c" stroke-width="1"/>';
+ o+='<circle cx="'+(x+s*.75)+'" cy="'+(y+s*.75)+'" r="'+(s*.08)+'" fill="#4f6e40"/>';return o}
+// o: {rooms:[{x0..,ci?}], mini, done:0..1, prev:{room,ok,label}, hint:room, make:true, diff:{cells}, mtags:[clue], dim}
+var BUID=0;
+function boardSVG(P,o){o=o||{};var w=P.w,h=P.h,W=w*S+2*M,H=h*S+2*M,s="",i,x,y,cm=cmap(P),U="b"+(++BUID);
+ s+='<defs><pattern id="'+U+'t" width="'+S+'" height="'+S+'" patternUnits="userSpaceOnUse"><rect width="'+S+'" height="'+S+'" fill="#dcd39c"/>';
+ for(i=2;i<S;i+=3)s+='<line x1="0" y1="'+i+'" x2="'+S+'" y2="'+i+'" stroke="rgba(130,110,50,.13)" stroke-width="1"/>';
+ s+='</pattern><pattern id="'+U+'u" width="'+S+'" height="'+S+'" patternUnits="userSpaceOnUse"><rect width="'+S+'" height="'+S+'" fill="#dcd39c"/>';
+ for(i=2;i<S;i+=3)s+='<line y1="0" x1="'+i+'" y2="'+S+'" x2="'+i+'" stroke="rgba(130,110,50,.13)" stroke-width="1"/>';
+ s+='</pattern><radialGradient id="'+U+'l"><stop offset="0" stop-color="#fff2c0" stop-opacity=".75"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient></defs>';
+ // 縁側の木枠
+ s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="16" fill="#7a5535"/><rect x="4" y="4" width="'+(W-8)+'" height="'+(H-8)+'" rx="13" fill="#8e6641"/>';
+ for(i=1;i<6;i++)s+='<line x1="10" y1="'+(H*i/6)+'" x2="'+(W-10)+'" y2="'+(H*i/6+3)+'" stroke="rgba(60,35,15,.18)" stroke-width="1"/>';
+ // 畳
+ for(y=0;y<h;y++)for(x=0;x<w;x++){var k=y*w+x,X=M+x*S,Y=M+y*S;if(P.g[k]){s+=gardenSVG(X,Y,S,k*7+3);continue}
+  s+='<rect x="'+X+'" y="'+Y+'" width="'+S+'" height="'+S+'" fill="url(#'+U+((x+y)%2?"t":"u")+')"/><rect x="'+(X+.5)+'" y="'+(Y+.5)+'" width="'+(S-1)+'" height="'+(S-1)+'" fill="none" stroke="rgba(90,75,30,.28)" stroke-width="1"/>'}
+ // 部屋
+ var rooms=o.rooms||[];
+ rooms.forEach(function(r,ri){var X=M+r.x0*S,Y=M+r.y0*S,RW=(r.x1-r.x0+1)*S,RH=(r.y1-r.y0+1)*S,chk=o.make?{ok:true}:roomCheck(P,r),col=RC[(o.make?ri:(r.x0*7+r.y0*13+r.x1*3))%RC.length];
+  if(chk.ok){s+='<rect x="'+X+'" y="'+Y+'" width="'+RW+'" height="'+RH+'" fill="'+col+'" fill-opacity="'+(o.done?.62:.5)+'"/>'}
+  else s+='<rect x="'+X+'" y="'+Y+'" width="'+RW+'" height="'+RH+'" fill="#efe9dc" fill-opacity=".55"/>';
+  if(o.done&&chk.ok&&!o.mini)s+='<ellipse cx="'+(X+RW/2)+'" cy="'+(Y+RH/2)+'" rx="'+(RW*.55)+'" ry="'+(RH*.55)+'" fill="url(#'+U+'l)" style="animation:lit .5s ease '+(ri*.06).toFixed(2)+'s both"/>';
+  s+='<rect x="'+(X+1.5)+'" y="'+(Y+1.5)+'" width="'+(RW-3)+'" height="'+(RH-3)+'" rx="2" fill="none" stroke="#3b2717" stroke-width="'+(o.mini?5:3.4)+'"'+(chk.ok?'':' stroke-dasharray="7 5"')+'/>';
+  if(!o.mini&&chk.ok)s+='<rect x="'+(X+4.5)+'" y="'+(Y+4.5)+'" width="'+(RW-9)+'" height="'+(RH-9)+'" rx="1" fill="none" stroke="rgba(255,240,200,.55)" stroke-width="1"/>';
+  if(!o.mini&&!chk.ok&&!o.make){var lb=chk.a+"畳";if(chk.c&&!chk.c.hid&&!chk.why)lb=chk.a+"／"+chk.c.n;else if(chk.why)lb=chk.a+"畳・"+chk.why;var tw=lb.length*10+12;s+='<rect x="'+(X+RW-tw-4)+'" y="'+(Y+RH-22)+'" width="'+tw+'" height="18" rx="9" fill="#c4553a"/><text x="'+(X+RW-tw/2-4)+'" y="'+(Y+RH-9)+'" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff8ee">'+esc(lb)+'</text>'}});
+ // 札
+ var clues=o.mtags||P.clues;clues.forEach(function(c){var p=cellOf(P,c.i);s+=tagSVG(c,M+p[0]*S+S/2,M+p[1]*S+S/2,S,{dim:o.dim})});
+ if(o.diff)o.diff.forEach(function(i){var p=cellOf(P,i);s+='<rect class="hintr" x="'+(M+p[0]*S+3)+'" y="'+(M+p[1]*S+3)+'" width="'+(S-6)+'" height="'+(S-6)+'" rx="4" fill="rgba(196,85,58,.25)" stroke="#c4553a" stroke-width="2"/>'});
+ if(o.hint){var r=o.hint;s+='<rect class="hintr" x="'+(M+r.x0*S+2)+'" y="'+(M+r.y0*S+2)+'" width="'+((r.x1-r.x0+1)*S-4)+'" height="'+((r.y1-r.y0+1)*S-4)+'" rx="4" fill="none" stroke="#2f8f7a" stroke-width="4"/>'}
+ if(o.prev){var q=o.prev.room;s+='<rect x="'+(M+q.x0*S+2)+'" y="'+(M+q.y0*S+2)+'" width="'+((q.x1-q.x0+1)*S-4)+'" height="'+((q.y1-q.y0+1)*S-4)+'" rx="3" fill="'+(o.prev.ok?"rgba(240,179,74,.28)":"rgba(196,85,58,.18)")+'" stroke="'+(o.prev.ok?"#e0951f":"#c4553a")+'" stroke-width="3.5"/>'}
+ return{vb:"0 0 "+W+" "+H,s:s}}
+function boardHTML(P,o){var b=boardSVG(P,o);return'<svg viewBox="'+b.vb+'">'+b.s+'</svg>'}
+function starSVG(on){return'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="'+(on?"#e0a12f":"rgba(58,42,30,.12)")+'" stroke="'+(on?"#a8741c":"rgba(58,42,30,.18)")+'" stroke-width="1.2" stroke-linejoin="round"/></svg>'}
+function starsOf(sec,par,h){if(!h&&sec<=par)return 3;if(h<=1&&sec<=par*2)return 2;return 1}
+function featTxt(P){var a=[];if(P.g.some(Boolean))a.push("坪庭");if(P.clues.some(function(c){return c.hid}))a.push("ないしょの札");if(P.clues.some(function(c){return c.sq}))a.push("ます席");return a.length?"・"+a.join("・"):""}
+
+// ===== 音 =====
+var SND=ls("fsw_snd")!==false,AC=null;
+function ac(){if(!SND)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function tone(f,t,d,v,type){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(v,c.currentTime+t+.006);g.gain.exponentialRampToValueAtTime(.0005,c.currentTime+t+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05)}
+function sPut(ok){tone(ok?330:220,0,.12,.14,"triangle");tone(ok?660:330,0,.05,.05,"sine")}
+function sDel(){tone(180,0,.08,.1,"triangle")}
+function sDone(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,i*.08,.9,.07)})}
+function sndIcon(){$("sndBtn").classList.toggle("off",!SND)}
+$("sndBtn").addEventListener("click",function(){SND=!SND;ls("fsw_snd",SND);sndIcon();if(SND)sPut(true)});sndIcon();
+
+// ===== 屋敷を用意する =====
+function dailySpecs(ds){var h=hashStr("fsw"+ds),R=rng(h),tw=[{garden:2},{hid:1},{sq:1}],t2=tw[Math.floor(R()*3)],big=[{garden:3,hid:2},{garden:3,sq:2},{hid:2,sq:2},{garden:2,hid:1,sq:1}][Math.floor(R()*4)];
+ return[{w:6,h:6,seed:h^0x1111},Object.assign({w:7,h:8,seed:h^0x22222,pick:2},t2),Object.assign({w:9,h:9,seed:h^0x333333,pick:4},big)]}
+var CHAPS=[
+ {t:"はじめての間",d:"札の数だけ畳をかこむ。1つの部屋に札は1枚",st:[[5,5],[5,5],[5,5],[5,6],[6,6],[6,6]].map(function(a){return{w:a[0],h:a[1],maxA:6}})},
+ {t:"ひろい屋敷",d:"大きな部屋は、かこみ方がいろいろ。まず決まるところから",st:[[6,6],[6,7],[7,7],[7,7],[7,8],[8,8]].map(function(a){return{w:a[0],h:a[1]}})},
+ {t:"坪庭",d:"苔の庭は、どの部屋にも入らない",st:[[6,6,2],[6,7,2],[7,7,3],[7,7,3],[7,8,3],[8,8,4]].map(function(a){return{w:a[0],h:a[1],garden:a[2]}})},
+ {t:"ないしょの札",d:"「？」の札は、何畳でもいい（2畳から）",st:[[6,6,1],[6,6,1],[7,7,2],[7,7,2],[7,8,2],[8,8,3]].map(function(a){return{w:a[0],h:a[1],hid:a[2]}})},
+ {t:"ます席",d:"朱色の枠の札は、正方形の部屋になる",st:[[6,6,1],[6,7,1],[7,7,2],[7,7,2],[8,8,2],[8,8,3]].map(function(a){return{w:a[0],h:a[1],sq:a[2]}})},
+ {t:"大屋敷",d:"ぜんぶのしかけが入った、町いちばんの屋敷",st:[[8,8,2,1,1],[8,9,3,1,1],[9,9,3,2,0],[9,9,2,1,2],[9,10,3,2,1],[10,10,4,2,2]].map(function(a){return{w:a[0],h:a[1],garden:a[2],hid:a[3],sq:a[4],pick:3}})}];
+var STAGES=[];CHAPS.forEach(function(c,ci){c.st.forEach(function(s,si){s.seed=hashStr("fstage"+ci+"-"+si+"v1");STAGES.push({ch:ci,i:si,spec:s})})});
+function withName(P,seed){if(P){P.name=yname(P,seed);P.seed=seed}return P}
+var DAYC={},STC={};
+function dayP(ds){return DAYC[ds]||(DAYC[ds]=dailySpecs(ds).map(function(sp){return withName(makePuzzle(sp),sp.seed)}))}
+function stageP(i){return STC[i]||(STC[i]=withName(makePuzzle(STAGES[i].spec),STAGES[i].spec.seed))}
+function solOf(P){if(P.rooms)return P.rooms;var sols=[];solveAll(P,1,sols);P.rooms=sols[0]||[];return P.rooms}
+
+// ===== ゲーム =====
+var G=null; // {P, rooms, hist, moves, t0, el, hints, mode, ds, slot, sidx, quiz, done}
+function newGame(P,o){G={P:P,rooms:[],hist:[],moves:0,t0:0,el:0,hints:0,mode:o.mode,ds:o.ds,slot:o.slot,sidx:o.sidx,quiz:o.quiz,done:false,hint:null,prev:null};
+ $("ovl").classList.remove("on");show("play");layoutPlay();draw()}
+function elapsed(){return G.t0?(G.el+(G.done?0:(Date.now()-G.t0)/1000)):G.el}
+function overlaps(a,b){return!(a.x1<b.x0||b.x1<a.x0||a.y1<b.y0||b.y1<a.y0)}
+function hasGarden(P,r){for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)if(P.g[y*P.w+x])return true;return false}
+function putRoom(r){if(!G||G.done)return;if(hasGarden(G.P,r)){toast("坪庭はかこめません");return}if(!G.t0)G.t0=Date.now();
+ G.hist.push(G.rooms.slice());G.rooms=G.rooms.filter(function(q){return!overlaps(q,r)});G.rooms.push(r);G.moves++;G.hint=null;var ok=roomCheck(G.P,r).ok;sPut(ok);after()}
+function delRoom(idx){if(!G||G.done)return;G.hist.push(G.rooms.slice());G.rooms.splice(idx,1);G.hint=null;sDel();after()}
+function undo(){if(!G||G.done||!G.hist.length)return;G.rooms=G.hist.pop();G.hint=null;sDel();after()}
+function reset(){if(!G||G.done||!G.rooms.length)return;G.hist.push(G.rooms.slice());G.rooms=[];G.hint=null;after()}
+function after(){draw();layoutInfo();if(isSolved())win()}
+function isSolved(){var P=G.P,cov=new Uint8Array(P.w*P.h);for(var k=0;k<G.rooms.length;k++){var r=G.rooms[k];if(!roomCheck(P,r).ok)return false;for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)cov[y*P.w+x]=1}
+ for(var i=0;i<cov.length;i++)if(!P.g[i]&&!cov[i])return false;return true}
+function hint(){if(!G||G.done)return;var sol=solOf(G.P),have={};G.rooms.forEach(function(r){have[rk(r)]=1});
+ // まだ置いていない正しい部屋のうち、置いた部屋とぶつかるもの → それ以外の順で
+ var miss=sol.filter(function(r){return!have[rk(r)]});if(!miss.length){toast("まちがった部屋を消してみよう");return}
+ var wrong=G.rooms.filter(function(r){return!sol.some(function(q){return rk(q)===rk(r)})});
+ var pick=miss.find(function(r){return wrong.some(function(q){return overlaps(q,r)})})||miss.slice().sort(function(a,b){return(a.x1-a.x0+1)*(a.y1-a.y0+1)-(b.x1-b.x0+1)*(b.y1-b.y0+1)})[0];
+ G.hints++;if(!G.t0)G.t0=Date.now();G.el+=20;G.hint=pick;toast("緑の枠が正しい部屋のひとつ（+20秒）");draw();layoutInfo()}
+function win(){G.el=elapsed();G.done=true;G.t0=0;G.hint=null;sDone();draw();setTimeout(onWin,REDUCE?0:900)}
+function draw(){var b=boardSVG(G.P,{rooms:G.rooms,done:G.done?1:0,prev:G.prev,hint:G.hint});var sv=$("board");sv.setAttribute("viewBox",b.vb);sv.innerHTML=b.s;
+ $("bUndo").disabled=!G.hist.length||G.done;$("bReset").disabled=!G.rooms.length||G.done;$("bHint").disabled=G.done}
+setInterval(function(){if(G&&!G.done&&G.t0&&!$("s-play").hidden)layoutInfo()},500);
+function parOf(){return G.P.par}
+function layoutInfo(){var P=G.P,m=G.mode,title=m==="daily"?"きょうの"+["小屋敷","中屋敷","大屋敷"][G.slot]:m==="stage"?"屋敷めぐり "+(G.sidx+1)+"軒目":m==="quiz"?"出題":m==="try"?"ためし解き":"れんしゅう";
+ $("plTtl").textContent=m==="daily"&&G.ds!==today()?dsLabel(G.ds)+"の"+["小屋敷","中屋敷","大屋敷"][G.slot]:title;
+ var nmT=m==="quiz"||m==="try"?(G.quiz&&G.quiz.t?G.quiz.t:"出題の屋敷"):P.name||"屋敷";
+ $("plInfo").innerHTML='<div class="nmb">「'+esc(nmT)+'」<small>'+P.w+'×'+P.h+'・'+P.clues.length+'部屋'+featTxt(P)+'</small></div><div class="cnt"><div>部屋<b>'+G.rooms.filter(function(r){return roomCheck(P,r).ok}).length+'<u>/'+P.clues.length+'</u></b></div><div>タイム<b>'+fmtT(elapsed())+'<u>目安'+fmtT(parOf())+'</u></b></div></div>'}
+function layoutPlay(){var P=G.P,lg=[];
+ lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({n:4},20,20,40)+'</svg>この数だけ畳をかこむ</span>');
+ if(P.clues.some(function(c){return c.hid}))lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({hid:1},20,20,40)+'</svg>何畳でもいい（2畳から）</span>');
+ if(P.clues.some(function(c){return c.sq}))lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({n:4,sq:1},20,20,40)+'</svg>正方形の部屋</span>');
+ if(P.g.some(Boolean))lg.push('<span><svg viewBox="0 0 40 40">'+gardenSVG(0,0,40,5)+'</svg>坪庭：かこめない</span>');
+ $("legend").innerHTML=lg.join("");var c=$("coach");c.hidden=true;
+ if(G.mode==="stage"&&G.sidx===0){c.hidden=false;c.innerHTML="畳の上を<b>指でななめにドラッグ</b>すると、四角い部屋がかこめます。札の数と同じ畳の数ならふすまが閉まって色がつきます。部屋をタップすると消せます。"}
+ else if(G.mode==="stage"&&[12,18,24].indexOf(G.sidx)>=0){c.hidden=false;c.innerHTML=CHAPS[STAGES[G.sidx].ch].d+"。"}
+ else if(G.mode==="quiz"&&G.quiz){c.hidden=false;c.innerHTML=(G.quiz.by?esc(G.quiz.by)+"さん":"友だち")+"からの出題です。"+(G.quiz.ct?"出題者は <b>"+fmtTj(G.quiz.ct)+"</b> で解きました。":"")}
+ layoutInfo()}
+// ===== さわる =====
+function bindBoard(wrapId,svgId,fltId,h){var wr=$(wrapId),d=null;
+ function cellAt(e){var P=h.P();if(!P)return null;var r=$(svgId).getBoundingClientRect(),sx=(P.w*S+2*M)/r.width,x=Math.floor(((e.clientX-r.left)*sx-M)/S),y=Math.floor(((e.clientY-r.top)*sx-M)/S);return{x:Math.max(0,Math.min(P.w-1,x)),y:Math.max(0,Math.min(P.h-1,y)),inside:x>=0&&y>=0&&x<P.w&&y<P.h,px:e.clientX-wr.getBoundingClientRect().left,py:e.clientY-wr.getBoundingClientRect().top}}
+ wr.addEventListener("pointerdown",function(e){if(!h.on())return;var c=cellAt(e);if(!c||!c.inside)return;e.preventDefault();try{wr.setPointerCapture(e.pointerId)}catch(_){}d={a:c,b:c,id:e.pointerId,moved:false};h.down&&h.down(c)});
+ wr.addEventListener("pointermove",function(e){if(!d||e.pointerId!==d.id)return;var c=cellAt(e);if(!c)return;if(c.x!==d.b.x||c.y!==d.b.y){d.b=c;d.moved=true}if(d.moved&&h.drag){var r={x0:Math.min(d.a.x,d.b.x),y0:Math.min(d.a.y,d.b.y),x1:Math.max(d.a.x,d.b.x),y1:Math.max(d.a.y,d.b.y)};var lab=h.drag(r);var f=$(fltId);if(lab){f.textContent=lab;f.style.left=c.px+"px";f.style.top=c.py+"px";f.classList.add("on")}}});
+ function up(e){if(!d||e.pointerId!==d.id)return;var dd=d;d=null;$(fltId).classList.remove("on");var r={x0:Math.min(dd.a.x,dd.b.x),y0:Math.min(dd.a.y,dd.b.y),x1:Math.max(dd.a.x,dd.b.x),y1:Math.max(dd.a.y,dd.b.y)};if(dd.moved)h.end(r);else h.tap(dd.a)}
+ wr.addEventListener("pointerup",up);wr.addEventListener("pointercancel",function(e){if(d&&e.pointerId===d.id){d=null;$(fltId).classList.remove("on");h.cancel&&h.cancel()}})}
+bindBoard("bw","board","flt",{P:function(){return G&&G.P},on:function(){return G&&!G.done},
+ drag:function(r){var a=(r.x1-r.x0+1)*(r.y1-r.y0+1),chk=roomCheck(G.P,r);G.prev={room:r,ok:chk.ok};draw();return(r.x1-r.x0+1)+"×"+(r.y1-r.y0+1)+"＝"+a+"畳"},
+ end:function(r){G.prev=null;putRoom(r)},cancel:function(){G.prev=null;draw()},
+ tap:function(c){var idx=-1;G.rooms.forEach(function(q,i){if(c.x>=q.x0&&c.x<=q.x1&&c.y>=q.y0&&c.y<=q.y1)idx=i});if(idx>=0)delRoom(idx);else putRoom({x0:c.x,y0:c.y,x1:c.x,y1:c.y})}});
+$("bUndo").addEventListener("click",undo);$("bHint").addEventListener("click",hint);$("bReset").addEventListener("click",reset);
+$("plBack").addEventListener("click",function(){var m=G&&G.mode;if(m==="daily")openDay(G.ds);else if(m==="stage")openStages();else if(m==="try")openMake();else goHome()});
+
+// ===== 解けたとき =====
+function onWin(){var P=G.P,sec=Math.round(G.el),h=G.hints,st=starsOf(sec,P.par,h),btns="",msg=fmtTj(sec)+"（目安"+fmtTj(P.par)+"）"+(h?"・ヒント"+h:"")+"・"+G.moves+"手";
+ if(G.mode==="daily"){var key="fsw_d_"+G.ds,rec=ls(key)||{r:[null,null,null]};if(!rec.r[G.slot]){rec.r[G.slot]={t:sec,h:h,m:G.moves};ls(key,rec)}
+  var left=rec.r.map(function(v,i){return v?-1:i}).filter(function(i){return i>=0});
+  if(left.length)btns='<button class="btn pri sm" id="ovNext">次の屋敷へ</button><button class="btn sm ghost" id="ovList">3軒の一覧へ</button>';else btns='<button class="btn pri sm" id="ovRes">3軒の結果を見る</button>';
+  if(rec.r[G.slot].t!==sec)msg+="<br><small>記録は1回目のものを残しています</small>";showOvl(st,msg,btns);var ds=G.ds;
+  if($("ovNext"))$("ovNext").onclick=function(){playDaily(ds,left[0])};if($("ovList"))$("ovList").onclick=function(){openDay(ds)};
+  if($("ovRes"))$("ovRes").onclick=function(){var c=dayCode(ds,rec);addHist(c);openRes(parse(c))}}
+ else if(G.mode==="stage"){var bs=ls("fsw_st")||[];if(!bs[G.sidx]||bs[G.sidx]<st){bs[G.sidx]=st;ls("fsw_st",bs)}var code="s"+G.sidx+"-"+sec+"-"+h+"-"+G.moves;addHist(code);var si=G.sidx;
+  btns=(si<STAGES.length-1?'<button class="btn pri sm" id="ovNext">次の屋敷へ</button>':'')+'<div class="row2" style="margin-top:6px"><button class="btn sm ghost" id="ovAgain" style="margin:0">もう一度</button><button class="btn sm ghost" id="ovShare" style="margin:0">挑戦状を送る</button></div>';
+  showOvl(st,msg,btns);if($("ovNext"))$("ovNext").onclick=function(){playStage(si+1)};$("ovAgain").onclick=function(){playStage(si)};$("ovShare").onclick=function(){openRes(parse(code))}}
+ else if(G.mode==="quiz"){var q=G.quiz,c={k:"q",p:q.p,t:q.t,by:q.by,ct:q.ct,sec:sec,h:h,mv:G.moves};addHist(c);btns='<button class="btn pri sm" id="ovRes">結果を見る</button>';showOvl(st,msg,btns);$("ovRes").onclick=function(){openRes(c)}}
+ else if(G.mode==="try"){MK.ct=sec+(h?0:0);MK.ctH=h;saveMk();btns='<button class="btn pri sm" id="ovSend">このまま出題する</button><button class="btn sm ghost" id="ovBack">工房にもどる</button>';showOvl(st,"ためし解き "+fmtTj(sec)+(h?"（ヒント"+h+"）":""),btns);$("ovSend").onclick=function(){openSend()};$("ovBack").onclick=function(){openMake()}}
+ else{btns='<button class="btn pri sm" id="ovNext">もう1軒</button><button class="btn sm ghost" id="ovBack">もどる</button>';showOvl(st,msg,btns);$("ovNext").onclick=playPrac;$("ovBack").onclick=goHome}}
+function showOvl(st,msg,btns){$("ovlIn").innerHTML='<b class="t">分けられた</b><div class="stars">'+[1,2,3].map(function(i){return starSVG(i<=st)}).join("")+'</div><p>'+msg+'</p>'+btns;$("ovl").classList.add("on")}
+
+// ===== 毎日・めぐり・れんしゅう =====
+function playDaily(ds,slot){newGame(dayP(ds)[slot],{mode:"daily",ds:ds,slot:slot})}
+function dayCode(ds,rec){var r=rec.r;return"d"+ds+"-"+r.map(function(v){return v.t}).join("-")+"-"+r.reduce(function(a,v){return a+v.h},0)}
+function openDay(ds){show("day");var ps=dayP(ds),rec=ls("fsw_d_"+ds)||{r:[null,null,null]};
+ $("dayTtl").textContent=ds===today()?"きょうの3軒":dsLabel(ds)+"の3軒";
+ $("dayNote").innerHTML=(ds===today()?"毎日0時に新しい3軒。全員同じ屋敷です。":"友だちと同じ日の3軒です。")+"3軒の合計タイムでくらべます（ヒント1回で+20秒）。記録は1回目のものが残ります。";
+ $("dayList").innerHTML=ps.map(function(P,i){var r=rec.r[i];return'<button class="du" data-slot="'+i+'">'+boardHTML(P,{mini:true,rooms:r?P.rooms:[]})+'<div><b>'+["小屋敷","中屋敷","大屋敷"][i]+"「"+esc(P.name)+'」</b><span>'+P.w+'×'+P.h+'・'+P.clues.length+'部屋'+featTxt(P)+'<br>目安'+fmtTj(P.par)+'</span></div><em>'+(r?fmtT(r.t)+(r.h?"<br><small>ヒント"+r.h+"</small>":""):"分ける ›")+'</em></button>'}).join("");
+ $("dayList").querySelectorAll(".du").forEach(function(b){b.onclick=function(){playDaily(ds,+b.dataset.slot)}});
+ var all=rec.r.every(Boolean);$("dayRes").innerHTML=all?'<button class="btn pri" id="dayResB">3軒の結果を見る</button>':"";
+ if(all)$("dayResB").onclick=function(){var c=dayCode(ds,rec);addHist(c);openRes(parse(c))}}
+function playStage(i){newGame(stageP(i),{mode:"stage",sidx:i})}
+function openStages(){show("stages");var bs=ls("fsw_st")||[],h="";CHAPS.forEach(function(c,ci){h+='<div class="ch"><h4>'+(ci+1)+"の町　"+esc(c.t)+'</h4><p>'+esc(c.d)+'</p><div class="stg">';
+ for(var k=0;k<6;k++){var i=ci*6+k,open=i===0||bs[i-1]||bs[i];h+='<button data-st="'+i+'"'+(open?"":" disabled")+(bs[i]?' class="cl"':'')+'>'+(i+1)+'<small>'+(bs[i]?"★".repeat(bs[i]):"")+'</small></button>'}h+='</div></div>'});
+ $("stList").innerHTML=h;$("stList").querySelectorAll("[data-st]").forEach(function(b){b.onclick=function(){playStage(+b.dataset.st)}})}
+function playPrac(){var R=Math.random,sz=[[6,6],[6,7],[7,7],[7,8],[8,8]][Math.floor(R()*5)],sp={w:sz[0],h:sz[1],seed:Math.floor(R()*4e9)};if(R()<.5)sp.garden=1+Math.floor(R()*3);if(R()<.4)sp.hid=1+Math.floor(R()*2);if(R()<.35)sp.sq=1;var P=makePuzzle(sp)||makePuzzle({w:6,h:6,seed:sp.seed});newGame(withName(P,sp.seed),{mode:"prac"})}
+
+// ===== 結果のコード =====
+// d20261224-41-80-190-1（毎日：3軒のタイムとヒント） s12-75-0-14（めぐり） 出題は {k:"q",p,t,by,ct,sec,h,mv}
+function parse(code){if(!code)return null;if(typeof code==="object")return code.k==="q"&&decP(code.p)?code:null;var m=String(code).match(/^d(\d{8})-(\d{1,4})-(\d{1,4})-(\d{1,4})-(\d{1,2})$/);
+ if(m){var ds=m[1],y=+ds.slice(0,4),mo=+ds.slice(4,6),d=+ds.slice(6,8);if(y<2026||y>2100||mo<1||mo>12||d<1||d>31)return null;return{k:"d",ds:ds,ts:[+m[2],+m[3],+m[4]],sec:+m[2]+(+m[3])+(+m[4]),h:+m[5],code:code}}
+ m=String(code).match(/^s(\d{1,2})-(\d{1,4})-(\d{1,2})-(\d{1,4})$/);if(m&&+m[1]<STAGES.length)return{k:"s",i:+m[1],sec:+m[2],h:+m[3],mv:+m[4],code:code};return null}
+var QPC={};function quizP(p){return QPC[p]||(QPC[p]=(function(){var P=decP(p);if(!P)return null;var gr=grade(P);P.par=parSec(P,gr);P.name="";return P})())}
+function psOf(c){return c.k==="d"?dayP(c.ds):c.k==="s"?[stageP(c.i)]:[quizP(c.p)]}
+function parOfC(c){return psOf(c).reduce(function(a,P){return a+P.par},0)}
+function labelOf(c){return c.k==="d"?dsLabel(c.ds)+"の3軒":c.k==="s"?"屋敷めぐり "+(c.i+1)+"軒目":"出題「"+(c.t||"名もない屋敷")+"」"}
+function cStars(c){return starsOf(c.sec,parOfC(c),c.h)}
+function quizUrl(q,r,rn,view){var u=SITE+"?vs="+q.p;if(q.t)u+="&t="+encodeURIComponent(q.t);if(q.by)u+="&by="+encodeURIComponent(q.by);if(q.ct)u+="&ct="+q.ct;if(r)u+="&r="+r.sec+"-"+r.h+"-"+(r.mv||0);if(rn)u+="&rn="+encodeURIComponent(rn);if(view)u+="&v=1";return u}
+function resUrl(c){return c.k==="q"?quizUrl(c,c):SITE+"?vs="+c.code}
+function viewUrl(c){return c.k==="q"?quizUrl(c,c,myName(),true):SITE+"?k="+c.code}
+function myName(){try{return cleanTxt(localStorage.getItem("lp_nm")||"",10)}catch(e){return""}}
+function shareText(c){if(c.k==="d")return"ふすま割り "+dsLabel(c.ds)+"の3軒を "+fmtTj(c.sec)+(c.h?"（ヒント"+c.h+"）":"")+" で分けた。あなたは勝てる？";
+ if(c.k==="s")return"ふすま割り「屋敷めぐり」"+(c.i+1)+"軒目を "+fmtTj(c.sec)+" で分けた。何秒で解ける？";
+ return"ふすま割り "+(c.by?c.by+"さんの":"")+"出題「"+(c.t||"名もない屋敷")+"」を "+fmtTj(c.sec)+" で解いた。あなたは勝てる？"}
+function oneLine(c){return labelOf(c)+"を"+fmtTj(c.sec)+(c.h?"（ヒント"+c.h+"）":"")+"で分けた。勝てる？"}
+function hist(){return ls("fsw_hist")||[]}
+function hkey(c){return typeof c==="string"?c:"q:"+c.p+":"+c.sec}
+function addHist(c){var k=hkey(c),h=hist().filter(function(x){return hkey(x.c)!==k});h.unshift({c:c,at:Date.now()});ls("fsw_hist",h.slice(0,30))}
+function histHTML(){var h=hist();if(!h.length)return'<div class="empty">まだありません。1軒分けると、ここに残ります。</div>';return h.map(function(x,i){var c=parse(x.c);if(!c)return"";var d=new Date(x.at);return'<button class="li" data-hi="'+i+'"><small>'+(d.getMonth()+1)+"/"+d.getDate()+'</small><span>'+esc(labelOf(c))+'</span><b>'+fmtT(c.sec)+'</b></button>'}).join("")}
+function bindHist(el){el.innerHTML=histHTML();var h=hist();el.querySelectorAll("[data-hi]").forEach(function(b){b.onclick=function(){openRes(parse(h[+b.dataset.hi].c))}})}
+function myRecordFor(c){if(c.k==="d"){var rec=ls("fsw_d_"+c.ds);return rec&&rec.r.every(Boolean)?parse(dayCode(c.ds,rec)):null}
+ if(c.k==="q"){var f=hist().map(function(x){return parse(x.c)}).filter(function(x){return x&&x.k==="q"&&x.p===c.p});return f.length?f[f.length-1]:null}return null}
+
+// ===== 結果 =====
+var RES=null,VS=null,VSQ=null; // VSQ={q, fr:{sec,h,mv,rn}}
+function resBoards(c){var ps=psOf(c);return'<div class="rb'+(ps.length===1?" one":"")+'">'+ps.map(function(P,i){return'<div>'+boardHTML(P,{mini:true,rooms:solOf(P),done:1})+'<b>'+(c.k==="q"?esc(P.w+"×"+P.h):"「"+esc(P.name)+"」")+'</b>'+(c.k==="d"?fmtT(c.ts[i])+"／目安"+fmtT(P.par):"目安"+fmtT(P.par))+'</div>'}).join("")+'</div>'}
+function resCardHTML(c,who){var st=cStars(c);return'<div class="rs">'+esc(who||"")+'</div><div class="rt">'+esc(labelOf(c))+'</div>'+(c.k==="q"&&c.by?'<div class="rs">出題：'+esc(c.by)+'</div>':'')+resBoards(c)+'<div class="big"><div>タイム<b>'+fmtT(c.sec)+'</b></div><div>目安<b>'+fmtT(parOfC(c))+'</b></div><div>ヒント<b>'+c.h+'</b></div></div><div class="stars">'+[1,2,3].map(function(i){return starSVG(i<=st)}).join("")+'</div>'}
+function cmpRows(rows){var best=Math.min.apply(null,rows.map(function(r){return r.sec}));return'<table class="cmp"><tr><th></th><th>タイム</th><th>ヒント</th><th>手数</th></tr>'+rows.map(function(r){return'<tr><td>'+esc(r.who)+'</td><td class="'+(r.sec===best?"w":"")+'">'+fmtT(r.sec)+'</td><td>'+(r.h==null?"-":r.h)+'</td><td>'+(r.mv==null?"-":r.mv)+'</td></tr>'}).join("")+'</table>'}
+function sayOf(me,fr,frName){var d=fr.sec-me.sec,n=frName||"友だち";if(d>0)return"あなたの勝ち。"+n+"より"+fmtTj(d)+"早く分けられた。"+(me.h?"":"ヒントなし、見事な大工の目。");if(d<0)return n+"の勝ち。あと"+fmtTj(-d)+"縮めたら追いつける。決まる部屋から先に閉めていくのがコツ。";return"タイムまでまったく同じ。息がぴったり。"}
+function openRes(c,o){if(!c)return goHome();o=o||{};RES={c:c};show("res");history.replaceState(null,"",location.pathname);
+ $("rsTtl").textContent=o.view?(o.title||"友だちの結果"):"分けられた";$("rsCard").innerHTML=resCardHTML(c,o.view?(o.who||"友だちの結果"):"");$("rsMine").hidden=!!o.view;$("rsView").hidden=!o.view;
+ if(o.view){$("vwTry").textContent=o.mine?"作った問題を見る":"同じ屋敷に挑戦する";$("vwTry").onclick=function(){if(o.mine){openMade(o.mine)}else{if(c.k==="q"){VSQ={q:c,fr:c};playQuiz(c)}else{VS=c;tryVs(c)}}};
+  $("cmpSec").hidden=!o.cmp;if(o.cmp){$("cmpBox").innerHTML=cmpRows(o.cmp.rows);$("cmpSay").textContent=o.cmp.say}return}
+ // くらべる
+ var rows=null,say="";
+ if(c.k==="q"){rows=[{who:"あなた",sec:c.sec,h:c.h,mv:c.mv}];var fr=VSQ&&VSQ.q.p===c.p?VSQ.fr:null;
+  if(fr&&fr.sec!=null){rows.push({who:fr.rn||"友だち",sec:fr.sec,h:fr.h,mv:fr.mv});say=sayOf(c,fr,fr.rn)}
+  if(c.ct){rows.push({who:"出題者"+(c.by?"（"+c.by+"）":""),sec:c.ct,h:null,mv:null});if(!say)say=c.sec<c.ct?"出題者より"+fmtTj(c.ct-c.sec)+"早かった。作った本人に勝つなんて！":c.sec>c.ct?"出題者のほうが"+fmtTj(c.sec-c.ct)+"早かった。さすが作った本人。":"出題者とまったく同じタイム。"}
+  if(rows.length<2)rows=null}
+ else{var v=VS&&sameSet(VS,c)?VS:null;if(v){rows=[{who:"あなた",sec:c.sec,h:c.h,mv:c.mv},{who:"友だち",sec:v.sec,h:v.h,mv:v.mv}];say=sayOf(c,v)}}
+ $("cmpSec").hidden=!rows;if(rows){$("cmpBox").innerHTML=cmpRows(rows);$("cmpSay").textContent=say}
+ var nx="";if(c.k==="s")nx=c.i<STAGES.length-1?'<button class="btn pri" id="rsNext">屋敷めぐりの次の屋敷へ</button>':"";else if(c.k==="d")nx='<button class="btn pri" id="rsNext">出題工房で、友だちに屋敷を出す</button>';else nx='<button class="btn pri" id="rsNext">自分も屋敷を作って出題する</button>';$("nextSec").innerHTML=nx;
+ if($("rsNext"))$("rsNext").onclick=function(){if(c.k==="s")playStage(c.i+1);else openMake()};
+ $("shBack").hidden=c.k!=="q";
+ var url=resUrl(c),txt=shareText(c),col="#c4553a";
+ $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+" #ふすま割り")+"&url="+encodeURIComponent(url);
+ $("shL").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+ var am=ATSU+"?lpshare=1&t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(cleanTxt(oneLine(c),90))+"&u="+encodeURIComponent(url)+"&c="+encodeURIComponent(col);
+ $("amP").href=am;$("amF").href=am+"&to=friends";$("amT").href=am.replace(ATSU+"?lpshare=1",TGR+"?share=1");
+ $("nm").value=myName();bindHist($("histRes"))}
+function sameSet(a,b){return a.k===b.k&&(a.k==="s"?a.i===b.i:a.ds===b.ds)}
+$("shNative").addEventListener("click",function(){if(!RES)return;var u=resUrl(RES.c),t=shareText(RES.c);if(navigator.share)navigator.share({title:SITE_NAME,text:t,url:u}).catch(function(){});else copy(t+" "+u)});
+$("shCopy").addEventListener("click",function(){if(RES)copy(shareText(RES.c)+" "+resUrl(RES.c))});
+$("shView").addEventListener("click",function(){if(RES)copy(viewUrl(RES.c))});
+$("shBack").addEventListener("click",function(){if(!RES)return;var c=RES.c,nm=cleanTxt($("nm").value,10);if(nm){try{localStorage.setItem("lp_nm",nm)}catch(e){}}var u=quizUrl(c,c,nm),t=(nm||"わたし")+"は「"+(c.t||"名もない屋敷")+"」を"+fmtTj(c.sec)+"で解いたよ。";if(navigator.share)navigator.share({title:SITE_NAME,text:t,url:u}).catch(function(){});else copy(t+" "+u)});
+function tryVs(c){if(c.k==="s"){playStage(c.i);return}var mine=myRecordFor(c);if(mine){openRes(mine);return}openDay(c.ds)}
+function playQuiz(q){var P=quizP(q.p);if(!P){toast("この出題はひらけませんでした");return goHome()}newGame(P,{mode:"quiz",quiz:q})}
+
+// ===== 出題工房 =====
+var MK=ls("fsw_mk")||{w:6,h:6,g:[],rooms:[]},MKH=[],MTOOL="room",MPREV=null,MSTAT=null,MDIFF=null;
+if(!MK.g||MK.g.length!==MK.w*MK.h)MK.g=new Array(MK.w*MK.h).fill(0);
+function saveMk(){ls("fsw_mk",MK)}
+function mkPush(){MKH.push(JSON.stringify({w:MK.w,h:MK.h,g:MK.g,rooms:MK.rooms}));if(MKH.length>60)MKH.shift()}
+function mkChanged(){MK.ct=0;MK.ctH=0;saveMk();mkCheck();mkDraw()}
+function areaOf(r){return(r.x1-r.x0+1)*(r.y1-r.y0+1)}
+function mkClues(){return MK.rooms.map(function(r){return{i:r.ci,n:areaOf(r),sq:r.t==="s"||r.t==="q"?1:0,hid:r.t==="h"||r.t==="q"?1:0}}).sort(function(a,b){return a.i-b.i})}
+function mkP(){return{w:MK.w,h:MK.h,g:MK.g.slice(),clues:mkClues()}}
+function mkFree(){var cov=new Uint8Array(MK.w*MK.h),n=0;MK.rooms.forEach(function(r){for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)cov[y*MK.w+x]=1});for(var i=0;i<cov.length;i++)if(!MK.g[i]&&!cov[i])n++;return{n:n,cov:cov}}
+function newRoomTag(r){var cs=[];for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)cs.push(y*MK.w+x);return cs[Math.floor(Math.random()*cs.length)]}
+function inRoom(r,x,y){return x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1}
+function mkCheck(){var f=mkFree(),st=$("mkStat");MDIFF=null;MSTAT=null;$("mkPub").hidden=true;
+ if(!MK.rooms.length){st.className="stat";st.innerHTML="畳の上を<b>ドラッグして部屋をかこもう</b>。屋敷ぜんぶを部屋で分けたら、答えが1つに決まるかを工房がしらべます。<br>札は部屋の中に1枚、自動で置かれます（「札」でうごかせます）。";return}
+ if(f.n){st.className="stat";st.innerHTML="あと <b>"+f.n+"マス</b>、部屋に入っていません。<br>「のこりをおまかせ」で、空いているところを自動で分けられます。";return}
+ var P=mkP(),sols=[],r=solveAll(P,2,sols);
+ if(r.timeout){st.className="stat ng";st.innerHTML="むずかしすぎて、しらべきれませんでした。ないしょの札をへらすか、数字にしてみてください。";return}
+ if(r.n===1){var gr=grade(P),par=parSec(P,gr),lv=Math.min(5,Math.max(1,Math.round(par/35)+(gr.ok?0:1)));MSTAT={P:P,par:par,lv:lv,logic:gr.ok};
+  st.className="stat ok";st.innerHTML="<b>答えが1つに決まりました。</b>出題できます。<br>むずかしさ "+"★".repeat(lv)+"☆".repeat(5-lv)+"　目安 "+fmtTj(par)+"<br><small>"+(gr.ok?"推理だけで解ける屋敷です。":"推理のとちゅうで、ためしてみる場面がある屋敷です。")+"</small>";
+  $("mkPub").hidden=false;$("mkTryNote").textContent=MK.ct?"ためし解き済み："+fmtTj(MK.ct)+"。このタイムも問題に入ります。":"ためし解きすると、あなたのタイムも問題に入って、友だちが「出題者に勝てるか」をくらべられます。";return}
+ // ほかの分け方
+ var mine={};MK.rooms.forEach(function(rr,ri){for(var y=rr.y0;y<=rr.y1;y++)for(var x=rr.x0;x<=rr.x1;x++)mine[y*MK.w+x]=rk(rr)});
+ var alt=sols.find(function(s){return s.some(function(q){return!MK.rooms.some(function(rr){return rk(rr)===rk(q)})})})||sols[1],d=[];
+ if(alt)alt.forEach(function(q){if(MK.rooms.some(function(rr){return rk(rr)===rk(q)}))return;for(var y=q.y0;y<=q.y1;y++)for(var x=q.x0;x<=q.x1;x++)d.push(y*MK.w+x)});
+ MDIFF=d;st.className="stat ng";st.innerHTML="<b>ほかの分け方もできてしまいます。</b>赤く光っているところが、ちがう分け方になる場所です。札の場所や種類を変えると、答えが1つになります。<button class=\"btn sm\" id=\"mkFix\">札を動かして自動で直す</button>";
+ $("mkFix").onclick=mkAutoFix}
+function mkAutoFix(){var t0=Date.now(),base=JSON.stringify(MK.rooms),tried=0;mkPush();
+ function uniq(){var r=solveAll(mkP(),2);return r.n===1&&!r.timeout}
+ var order=MK.rooms.map(function(r,i){return i}).sort(function(a,b){var da=MDIFF&&MDIFF.some(function(c){return inRoom(MK.rooms[a],c%MK.w,Math.floor(c/MK.w))})?0:1,db=MDIFF&&MDIFF.some(function(c){return inRoom(MK.rooms[b],c%MK.w,Math.floor(c/MK.w))})?0:1;return da-db});
+ for(var k=0;k<order.length;k++){var r=MK.rooms[order[k]],keep={ci:r.ci,t:r.t};if(r.t==="h"){r.t="n";tried++;if(uniq()){done();return}r.t=keep.t}if(r.t==="q"){r.t="s";tried++;if(uniq()){done();return}r.t=keep.t}
+  for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++){var i=y*MK.w+x;if(i===keep.ci)continue;r.ci=i;tried++;if(uniq()){done();return}}r.ci=keep.ci;if(Date.now()-t0>2500)break}
+ // ふたつ同時に動かす（時間まで）
+ while(Date.now()-t0<3500){var a=MK.rooms[Math.floor(Math.random()*MK.rooms.length)],b=MK.rooms[Math.floor(Math.random()*MK.rooms.length)],ka=a.ci,kb=b.ci;a.ci=newRoomTag(a);b.ci=newRoomTag(b);if(a.t==="h"&&Math.random()<.5)a.t="n";if(uniq()){done();return}a.ci=ka;b.ci=kb}
+ MK.rooms=JSON.parse(base);MKH.pop();toast("自動では直せませんでした。部屋の形を少し変えてみて");
+ function done(){toast("札を動かして、答えを1つにしました");mkChanged()}}
+function mkDraw(){var P={w:MK.w,h:MK.h,g:MK.g,clues:[]},tags=MK.rooms.map(function(r){return{i:r.ci,n:areaOf(r),sq:r.t==="s"||r.t==="q",hid:r.t==="h"||r.t==="q"}});
+ var b=boardSVG(P,{rooms:MK.rooms,make:true,mtags:tags,diff:MDIFF,prev:MPREV});var sv=$("mboard");sv.setAttribute("viewBox",b.vb);sv.innerHTML=b.s;$("mkUndo").disabled=!MKH.length}
+function mkSizeBar(){var sz=[[5,5],[6,6],[7,7],[8,8],[9,9]];$("mkSize").innerHTML=sz.map(function(s){return'<button data-w="'+s[0]+'" data-h="'+s[1]+'" aria-pressed="'+(MK.w===s[0]&&MK.h===s[1])+'">'+s[0]+'×'+s[1]+'</button>'}).join("");
+ $("mkSize").querySelectorAll("button").forEach(function(b){b.onclick=function(){var w=+b.dataset.w,h=+b.dataset.h;if(w===MK.w&&h===MK.h)return;mkPush();MK.w=w;MK.h=h;MK.g=new Array(w*h).fill(0);MK.rooms=[];mkSizeBar();mkChanged()}})}
+document.querySelectorAll("#mkTools [data-tool]").forEach(function(b){b.onclick=function(){MTOOL=b.dataset.tool;document.querySelectorAll("#mkTools [data-tool]").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
+bindBoard("mw","mboard","mflt",{P:function(){return{w:MK.w,h:MK.h}},on:function(){return!$("s-make").hidden},
+ drag:function(r){if(MTOOL!=="room")return null;var bad=false;for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)if(MK.g[y*MK.w+x])bad=true;MPREV={room:r,ok:!bad};mkDraw();return(r.x1-r.x0+1)+"×"+(r.y1-r.y0+1)+"＝"+areaOf(r)+"畳"},
+ cancel:function(){MPREV=null;mkDraw()},
+ end:function(r){MPREV=null;if(MTOOL!=="room"){mkDraw();return}mkAddRoom(r)},
+ tap:function(c){var idx=-1;MK.rooms.forEach(function(q,i){if(inRoom(q,c.x,c.y))idx=i});var i=c.y*MK.w+c.x;
+  if(MTOOL==="room"){if(idx>=0){mkPush();MK.rooms.splice(idx,1);sDel();mkChanged()}else mkAddRoom({x0:c.x,y0:c.y,x1:c.x,y1:c.y})}
+  else if(MTOOL==="tag"){if(idx<0){toast("札は部屋の中に置きます");return}var r=MK.rooms[idx];mkPush();if(r.ci===i){var sq=r.x1-r.x0===r.y1-r.y0&&areaOf(r)>=4,cyc=sq?["n","h","s","q"]:areaOf(r)>=2?["n","h"]:["n"];r.t=cyc[(cyc.indexOf(r.t||"n")+1)%cyc.length];toast({n:"数字の札",h:"ないしょの札（何畳でもいい）",s:"ます席（正方形・数字つき）",q:"ないしょのます席（正方形）"}[r.t])}else r.ci=i;sPut(true);mkChanged()}
+  else{mkPush();if(MK.g[i])MK.g[i]=0;else{if(idx>=0)MK.rooms.splice(idx,1);MK.g[i]=1}sPut(true);mkChanged()}}});
+function mkAddRoom(r){for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)if(MK.g[y*MK.w+x]){toast("坪庭はかこめません");mkDraw();return}
+ mkPush();MK.rooms=MK.rooms.filter(function(q){return!overlaps(q,r)});r.ci=newRoomTag(r);r.t="n";MK.rooms.push(r);sPut(true);mkChanged()}
+$("mkUndo").onclick=function(){if(!MKH.length)return;var s=JSON.parse(MKH.pop());MK.w=s.w;MK.h=s.h;MK.g=s.g;MK.rooms=s.rooms;mkSizeBar();sDel();mkChanged()};
+$("mkClear").onclick=function(){if(!MK.rooms.length&&!MK.g.some(Boolean))return;mkPush();MK.rooms=[];MK.g=new Array(MK.w*MK.h).fill(0);mkChanged()};
+$("mkAuto").onclick=function(){var f=mkFree();if(!f.n){toast("もう全部のマスが部屋に入っています");return}mkPush();var blocked=MK.g.map(function(v,i){return v||f.cov[i]?1:0});
+ var best=null;for(var t=0;t<30;t++){var rooms=partition(MK.w,MK.h,blocked,Math.random,{});var cand=MK.rooms.concat(rooms.map(function(r){return{x0:r.x0,y0:r.y0,x1:r.x1,y1:r.y1,ci:r.cells[Math.floor(Math.random()*r.cells.length)],t:"n"}}));
+  var save=MK.rooms;MK.rooms=cand;var ok=solveAll(mkP(),2).n===1;MK.rooms=save;if(ok){best=cand;break}if(!best)best=cand}
+ MK.rooms=best;sPut(true);mkChanged()};
+function openMake(){show("make");mkSizeBar();$("mkTitle").value=MK.title||"";$("mkName").value=MK.by||myName();mkCheck();mkDraw()}
+$("mkTitle").oninput=function(){MK.title=cleanTxt(this.value,16);saveMk()};
+$("mkName").oninput=function(){MK.by=cleanTxt(this.value,10);saveMk();try{localStorage.setItem("lp_nm",MK.by)}catch(e){}};
+$("mkTry").onclick=function(){if(!MSTAT)return;var P=mkP();P.par=MSTAT.par;P.rooms=MK.rooms.map(function(r){return{x0:r.x0,y0:r.y0,x1:r.x1,y1:r.y1}});newGame(P,{mode:"try",quiz:{t:MK.title}})};
+$("mkSend").onclick=function(){if(MSTAT)openSend()};
+function made(){return ls("fsw_made")||[]}
+function openSend(){var P=mkP(),q={p:encP(P),t:cleanTxt(MK.title,16),by:cleanTxt(MK.by,10),ct:MK.ct||0};var m=made().filter(function(x){return x.p!==q.p});var old=made().find(function(x){return x.p===q.p});q.res=old?old.res:[];q.at=Date.now();m.unshift(q);ls("fsw_made",m.slice(0,30));openMade(q)}
+var SD=null;
+function openMade(q){SD=q;show("send");var P=quizP(q.p);if(!P)return goHome();var lv=Math.min(5,Math.max(1,Math.round(P.par/35)));
+ var res=(made().find(function(x){return x.p===q.p})||q).res||[];
+ $("sdCard").innerHTML='<div class="rt">「'+esc(q.t||"名もない屋敷")+'」</div><div class="rs">'+(q.by?"出題："+esc(q.by)+"・":"")+P.w+"×"+P.h+"・"+P.clues.length+"部屋"+featTxt(P)+'</div><div class="rb one" style="max-width:250px">'+boardHTML(P,{mini:false})+'</div><div class="rs">むずかしさ '+"★".repeat(lv)+"☆".repeat(5-lv)+"　目安 "+fmtTj(P.par)+(q.ct?"　出題者 "+fmtTj(q.ct):"")+'</div>'+
+  (res.length?'<div style="margin-top:12px;text-align:left"><b style="font-size:13px;color:var(--shu)">届いた結果</b>'+cmpRows(res.map(function(r){return{who:r.rn||"友だち",sec:r.sec,h:r.h,mv:r.mv}}).concat(q.ct?[{who:"あなた（ためし解き）",sec:q.ct,h:null,mv:null}]:[]))+'</div>':'<p class="tiny">解いた友だちが「結果を送りかえす」と、ここにタイムがならびます。</p>');
+ var url=quizUrl(q),txt=(q.by?q.by+"から":"")+"ふすま割りの出題「"+(q.t||"名もない屋敷")+"」。"+P.w+"×"+P.h+"の屋敷、"+(q.ct?"出題者は"+fmtTj(q.ct)+"。勝てる？":"何秒で解ける？");
+ $("sdX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+" #ふすま割り")+"&url="+encodeURIComponent(url);
+ $("sdL").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+ var am=ATSU+"?lpshare=1&t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(cleanTxt(txt,90))+"&u="+encodeURIComponent(url)+"&c="+encodeURIComponent("#2f4d6e");
+ $("sdAmP").href=am;$("sdAmF").href=am+"&to=friends";$("sdAmT").href=am.replace(ATSU+"?lpshare=1",TGR+"?share=1");
+ $("sdNative").onclick=function(){if(navigator.share)navigator.share({title:SITE_NAME,text:txt,url:url}).catch(function(){});else copy(txt+" "+url)};
+ $("sdCopy").onclick=function(){copy(txt+" "+url)}}
+$("sdBack").onclick=function(){openMake()};$("sdNew").onclick=function(){mkPush();MK.rooms=[];MK.g=new Array(MK.w*MK.h).fill(0);MK.title="";mkChanged();openMake()};
+function madeHTML(){var m=made();return m.map(function(q,i){var P=quizP(q.p);if(!P)return"";return'<button class="li" data-mi="'+i+'"><small>'+P.w+"×"+P.h+'</small><span>「'+esc(q.t||"名もない屋敷")+'」</span><b>'+((q.res||[]).length?"結果"+q.res.length+"件":"送る ›")+'</b></button>'}).join("")}
+
+// ===== 名前入りの画像 =====
+function drawBoardCtx(x,P,rooms,X,Y,size,mini){var cw=size/Math.max(P.w,P.h),bw=cw*P.w,bh=cw*P.h,ox=X-bw/2,oy=Y-bh/2,cm=cmap(P),i;
+ x.fillStyle="#7a5535";x.beginPath();x.roundRect?x.roundRect(ox-cw*.3,oy-cw*.3,bw+cw*.6,bh+cw*.6,cw*.35):x.rect(ox-cw*.3,oy-cw*.3,bw+cw*.6,bh+cw*.6);x.fill();
+ for(i=0;i<P.w*P.h;i++){var cx=i%P.w,cy=(i-cx)/P.w;x.fillStyle=P.g[i]?"#6f8f5c":"#dcd39c";x.fillRect(ox+cx*cw,oy+cy*cw,cw,cw);if(!P.g[i]){x.strokeStyle="rgba(90,75,30,.25)";x.lineWidth=1;x.strokeRect(ox+cx*cw+.5,oy+cy*cw+.5,cw-1,cw-1)}else{x.fillStyle="#bdb8a8";x.beginPath();x.ellipse(ox+cx*cw+cw*.4,oy+cy*cw+cw*.6,cw*.17,cw*.12,0,0,7);x.fill()}}
+ rooms.forEach(function(r){var col=RC[(r.x0*7+r.y0*13+r.x1*3)%RC.length];x.globalAlpha=.6;x.fillStyle=col;x.fillRect(ox+r.x0*cw,oy+r.y0*cw,(r.x1-r.x0+1)*cw,(r.y1-r.y0+1)*cw);x.globalAlpha=1;x.strokeStyle="#3b2717";x.lineWidth=Math.max(2.5,cw*.09);x.strokeRect(ox+r.x0*cw+x.lineWidth/2,oy+r.y0*cw+x.lineWidth/2,(r.x1-r.x0+1)*cw-x.lineWidth,(r.y1-r.y0+1)*cw-x.lineWidth)});
+ if(!mini)P.clues.forEach(function(c){var cx=c.i%P.w,cy=(c.i-cx)/P.w,tx=ox+cx*cw+cw/2,ty=oy+cy*cw+cw/2;x.fillStyle="#fffaf0";x.fillRect(tx-cw*.31,ty-cw*.35,cw*.62,cw*.7);x.strokeStyle=c.sq?"#c4553a":"#8a6a46";x.lineWidth=c.sq?3:1.5;x.strokeRect(tx-cw*.31,ty-cw*.35,cw*.62,cw*.7);x.fillStyle=c.hid?"#2f4d6e":"#3a2a1e";var lab=c.hid?"？":String(c.n);x.font="900 "+Math.round(cw*(lab.length>1?.4:.46))+"px "+MF;x.textAlign="center";x.textBaseline="middle";x.fillText(lab,tx,ty+cw*.02)});
+ x.textBaseline="alphabetic"}
+var MF='"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif',GF='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+function makeImage(c,nm){var W=1080,H=1500,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d"),ps=psOf(c),i;
+ x.fillStyle="#efe6d4";x.fillRect(0,0,W,H);var R=rng(hashStr(JSON.stringify(c)));x.fillStyle="rgba(120,90,50,.08)";for(i=0;i<900;i++){x.fillRect(R()*W,R()*H,1+R()*2,1+R()*2)}
+ x.strokeStyle="#7a5535";x.lineWidth=5;x.strokeRect(40,40,W-80,H-80);x.strokeStyle="rgba(122,85,53,.35)";x.lineWidth=2;x.strokeRect(56,56,W-112,H-112);
+ x.textAlign="center";x.fillStyle="#c4553a";x.font="900 34px "+GF;x.fillText(c.k==="q"?(c.by?c.by+"さんの出題":"友だちの出題"):"分けた屋敷",W/2,138);
+ x.fillStyle="#3a2a1e";var title=(nm?nm+"の":"")+"ふすま割り",fs=88;x.font="900 "+fs+"px "+MF;while(x.measureText(title).width>W-160&&fs>48){fs-=4;x.font="900 "+fs+"px "+MF}x.fillText(title,W/2,236);
+ x.font="700 36px "+GF;x.fillStyle="#7d6a58";var lb=labelOf(c);while(x.measureText(lb).width>W-180)lb=lb.slice(0,-2)+"…";x.fillText(lb,W/2,296);
+ if(ps.length===1){drawBoardCtx(x,ps[0],solOf(ps[0]),W/2,640,560);x.font="700 30px "+GF;x.fillStyle="#7d6a58";x.fillText(ps[0].w+"×"+ps[0].h+"・"+ps[0].clues.length+"部屋"+featTxt(ps[0])+(c.k==="q"&&c.ct?"　出題者 "+fmtT(c.ct):""),W/2,1010)}
+ else{drawBoardCtx(x,ps[2],solOf(ps[2]),W/2,530,360);drawBoardCtx(x,ps[0],solOf(ps[0]),262,895,250);drawBoardCtx(x,ps[1],solOf(ps[1]),W-262,895,250);x.font="700 26px "+GF;x.fillStyle="#7d6a58";x.fillText("小 "+fmtT(c.ts[0])+"　中 "+fmtT(c.ts[1])+"　大 "+fmtT(c.ts[2]),W/2,1075)}
+ var y=1100;x.fillStyle="rgba(58,42,30,.07)";x.beginPath();x.roundRect?x.roundRect(100,y,W-200,190,28):x.rect(100,y,W-200,190);x.fill();
+ var cols=[["タイム",fmtT(c.sec)],["目安",fmtT(parOfC(c))],["ヒント",c.h+"回"]];cols.forEach(function(k,j){var cx=100+(W-200)*(j+.5)/3;x.fillStyle="#7d6a58";x.font="700 30px "+GF;x.fillText(k[0],cx,y+60);x.fillStyle="#3a2a1e";x.font="900 70px "+GF;x.fillText(k[1],cx,y+145)});
+ var st=cStars(c);for(i=0;i<3;i++){x.save();x.translate(W/2+(i-1)*70-29,1318);x.scale(2.4,2.4);x.fillStyle=i<st?"#e0a12f":"rgba(58,42,30,.13)";x.fill(new Path2D("M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"));x.restore()}
+ x.font="700 26px "+GF;x.fillStyle="#8a7764";x.textAlign="left";x.fillText("No."+String(hashStr(JSON.stringify(c))%10000).padStart(4,"0")+"　"+new Date().toLocaleDateString("ja-JP"),90,1418);x.textAlign="right";x.fillText("#ふすま割り　fusumawari.pages.dev",W-90,1418);
+ return cv}
+$("imgBtn").addEventListener("click",function(){if(!RES)return;var nm=cleanTxt($("nm").value,10);$("nm").value=nm;try{localStorage.setItem("lp_nm",nm)}catch(e){}
+ var go=function(){var cv=makeImage(RES.c,nm);cv.toBlob(function(b){if(!b)return;var f=new File([b],"fusumawari.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:SITE_NAME,text:shareText(RES.c)}).catch(function(){dl(b)});else dl(b)},"image/png")};
+ if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('900 80px "Zen Old Mincho"'),document.fonts.load('900 40px "Zen Maru Gothic"')]).then(go,go);else go()});
+function dl(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fusumawari.png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast("画像を保存しました")}
+
+// ===== 画面 =====
+function show(id){["home","day","play","stages","make","send","how","res"].forEach(function(s){$("s-"+s).hidden=s!==id});window.scrollTo(0,0)}
+function goHome(){show("home");renderHome()}
+document.addEventListener("click",function(e){if(e.target.closest("[data-home]"))goHome()});
+function renderHome(){var ds=today(),ps=dayP(ds),rec=ls("fsw_d_"+ds),bs=ls("fsw_st")||[];
+ var b=boardSVG(ps[0],{mini:true,rooms:ps[0].rooms,done:1});$("icDaily").setAttribute("viewBox",b.vb);$("icDaily").innerHTML=b.s;
+ var dn=rec?rec.r.filter(Boolean).length:0;$("dailyState").textContent=dn===3?"3軒できた":dn?dn+"/3":"";
+ var sc=bs.filter(Boolean).length;$("stState").textContent=sc?sc+"/36":"";var mm=made();$("makeState").textContent=mm.length?mm.length+"問":"";
+ $("madeSec").hidden=!mm.length;if(mm.length){$("madeHome").innerHTML=madeHTML();$("madeHome").querySelectorAll("[data-mi]").forEach(function(el){el.onclick=function(){openMade(made()[+el.dataset.mi])}})}
+ var v=$("vsBox");
+ if(VSQ){var q=VSQ.q,P=quizP(q.p),fr=VSQ.fr;v.innerHTML='<div class="vsb"><div class="mini">'+boardHTML(P,{mini:true})+'<div><b>'+esc(q.by?q.by+"さん":"友だち")+'からの出題</b><br>「'+esc(q.t||"名もない屋敷")+'」'+P.w+'×'+P.h+'・'+P.clues.length+'部屋<br>'+(fr&&fr.sec!=null?esc(fr.rn||"友だち")+'は <b>'+fmtTj(fr.sec)+'</b>。':q.ct?'出題者は <b>'+fmtTj(q.ct)+'</b>。':'')+'あなたは勝てる？</div></div><button class="btn pri" id="vsGo">この屋敷に挑戦する</button></div>';$("vsGo").onclick=function(){var mine=myRecordFor({k:"q",p:q.p});if(mine)openRes(mine);else playQuiz(q)}}
+ else if(VS){v.innerHTML='<div class="vsb">友だちは <b>'+esc(labelOf(VS))+'</b> を <b>'+fmtTj(VS.sec)+'</b>'+(VS.h?'（ヒント'+VS.h+'）':'')+' で分けた。あなたは勝てる？<button class="btn pri" id="vsGo">同じ屋敷に挑戦する</button></div>';$("vsGo").onclick=function(){tryVs(VS)}}else v.innerHTML="";
+ bindHist($("histHome"))}
+// ヒーロー：部屋が1つずつ閉まっていく
+var HERO=withName(makePuzzle({w:5,h:5,seed:hashStr("hero-fsw"),maxA:6}),1),heroK=0;
+function heroDraw(){if($("s-home").hidden)return;var n=HERO.rooms.length,k=REDUCE?n:heroK%(n+4),rs=HERO.rooms.slice(0,Math.min(k,n));var b=boardSVG(HERO,{rooms:rs,done:k>=n?1:0});$("heroB").setAttribute("viewBox",b.vb);$("heroB").innerHTML=b.s}
+heroDraw();if(!REDUCE)setInterval(function(){if(!document.hidden&&!$("s-home").hidden){heroK++;heroDraw()}},650);
+$("goDaily").onclick=function(){openDay(today())};$("goMake").onclick=openMake;$("goStages").onclick=openStages;$("goPrac").onclick=playPrac;$("goHow").onclick=function(){show("how");renderHow()};$("howGo").onclick=function(){playStage(0)};
+function renderHow(){var P=HERO,r0=P.rooms[0],big=P.rooms.slice().sort(function(a,b){return areaOf(b)-areaOf(a)})[0],wrong={x0:big.x0,y0:big.y0,x1:big.x1,y1:big.y1};if(wrong.x1>wrong.x0)wrong.x1--;else if(wrong.y1>wrong.y0)wrong.y1--;
+ var A=boardHTML(P,{prev:{room:big,ok:true}}),B=boardHTML(P,{rooms:[r0,wrong]}),C=boardHTML(P,{rooms:P.rooms,done:1});
+ $("howList").innerHTML='<div class="card">'+A+'<div><b>1. ドラッグでかこむ</b><p>畳の上を指でななめにドラッグすると、四角い部屋がかこめます。部屋をタップすると消せます。</p></div></div>'+
+ '<div class="card">'+B+'<div><b>2. 札の数だけ畳を</b><p>1つの部屋に札は1枚。札の数と畳の数が同じなら、ふすまが閉まって色がつきます。ちがうと、赤い札で「何畳か」が出ます。</p></div></div>'+
+ '<div class="card">'+C+'<div><b>3. 屋敷ぜんぶを分ける</b><p>すき間なく全部の畳を部屋に分けたら完成。答えはいつも1つだけ。決まるところから閉めていこう。</p></div></div>'}
+document.querySelectorAll("[data-atm]").forEach(function(a){a.href=atsuUrl(a.getAttribute("data-atm"))});
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><div class="ft-links"><a href="'+atsuUrl("footer")+'">アツマルで遊ぶ<span>友だちとオンラインで遊べるミニゲーム集</span></a><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a></div><p>ふすま割り は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>記録はこの端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+// ===== はじまり =====
+(function(){var q=new URLSearchParams(location.search),k=parse(q.get("k")),raw=q.get("vs");
+ if(k){openRes(k,{view:true});return}
+ var P=raw&&decP(raw);
+ if(P){var qz={k:"q",p:encP(P),t:cleanTxt(q.get("t"),16),by:cleanTxt(q.get("by"),10),ct:Math.min(99999,parseInt(q.get("ct"),10)||0)},rm=/^(\d{1,5})-(\d{1,2})-(\d{1,4})$/.exec(q.get("r")||""),fr=rm?{sec:+rm[1],h:+rm[2],mv:+rm[3],rn:cleanTxt(q.get("rn"),10)}:null;
+  var mine=made().find(function(x){return x.p===qz.p});
+  if(fr&&q.get("v")==="1"){openRes(Object.assign({},qz,fr),{view:true,who:(fr.rn||"友だち")+"の結果",title:"友だちの結果"});return}
+  if(fr&&mine){var m=made();var it=m.find(function(x){return x.p===qz.p});it.res=(it.res||[]).filter(function(r){return!(r.sec===fr.sec&&r.rn===fr.rn)});it.res.unshift({sec:fr.sec,h:fr.h,mv:fr.mv,rn:fr.rn,at:Date.now()});it.res=it.res.slice(0,30);ls("fsw_made",m);
+   var rows=[{who:fr.rn||"友だち",sec:fr.sec,h:fr.h,mv:fr.mv}];if(it.ct)rows.push({who:"あなた（ためし解き）",sec:it.ct,h:null,mv:null});
+   openRes(Object.assign({},qz,fr,{t:it.t,by:it.by}),{view:true,who:"あなたの出題に、結果が届いた",title:"結果が届いた",mine:it,cmp:{rows:rows,say:it.ct?(fr.sec===it.ct?"出題者とまったく同じタイム。":fr.sec<it.ct?(fr.rn||"友だち")+"の勝ち。出題者より"+fmtTj(it.ct-fr.sec)+"早かった。":"出題者の勝ち。"+(fr.rn||"友だち")+"より"+fmtTj(fr.sec-it.ct)+"早かった。"):(fr.rn||"友だち")+"は "+fmtTj(fr.sec)+" で解きました。"}});return}
+  VSQ={q:qz,fr:fr};var done=myRecordFor(qz);if(done){openRes(done);return}goHome();return}
+ var v=parse(raw);if(v){VS=v;var my=myRecordFor(v);if(my){openRes(my);return}}
+ goHome()})();
+
+</script>
+</body>
+</html>

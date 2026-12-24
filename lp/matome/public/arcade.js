@@ -53,7 +53,7 @@ const short={
  post:'質問を入れて返事をひらく',furudome:'雪の町をガラスに閉じ込めて',shikimusubi:'四季をひと筆でつなぐ48問',lunafelt:'カードを読む3Dポーカー',orrivaeq:'夕焼けの海岸を駆け抜ける',hoshidome:'星が隠れたら、勘でストップ',posemosaic:'ポーズをつないで一枚の絵に',karakuri:'動くしかけで手紙をつくる',tsuriai:'ぴたりと釣り合う場所を探す',machigai:'絵の中にちがいを仕込む',yukikoro:'雪玉を育てて陣取り勝負',yukimichi:'ひと筆で町じゅうに配達',passbomb:'答えたら次の人にパス！',mikanhockey:'湯のみでみかんを打ち合う',seenostop:'目標ぴったりで時計を止める',yomiai:'1が5に勝つ、5枚の心理戦',dotnenga:'ひと粒ずつ描く年賀状',santa:'今年は何の賞がもらえる？',omikuji:'筒をふって運だめし',ichiji:'今年の自分を漢字で表すと？',kokoiro:'100色から見つける心の色',kentei:'自分が主役のクイズを作る',koi:'恋のタイプとふたりの相性',atama:'名前でのぞく頭の中',mado:'生まれ変わったら何になる？',yose:'ひとことを集めて贈ろう',hayami:'光った瞬間にタップ！',tree:'思いを込めてツリーを飾る'
 }
 const trial=document.querySelector('.mast details')
-Object.assign(short,{kasahiraki:'骨をのばして和傘をひらく',tsunagaru:'写真や診断をシェア',kodama:'光の玉で鈴を鳴らそう',hitomezukan:'ふしぎな生きものを覚える',yukutoshi:'電飾をつないで窓をともす'})
+Object.assign(short,{fusumawari:'屋敷を分ける間取りパズル',kasahiraki:'骨をのばして和傘をひらく',tsunagaru:'写真や診断をシェア',kodama:'光の玉で鈴を鳴らそう',hitomezukan:'ふしぎな生きものを覚える',yukutoshi:'電飾をつないで窓をともす'})
 const input=document.getElementById('lookup'),reset=document.getElementById('show-all')
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,k=>String.fromCharCode(k.charCodeAt(0)-96))
 const keywords=new Map()
