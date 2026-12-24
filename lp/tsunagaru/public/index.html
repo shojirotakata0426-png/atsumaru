@@ -424,7 +424,10 @@ a{color:inherit}
 .pe-f{flex:0 0 auto;width:64px;text-align:center;font-size:11px;font-weight:700;color:var(--sub);transition:transform .12s}
 .pe-f canvas{display:block;width:64px;height:64px;border-radius:12px;margin-bottom:4px;box-shadow:0 0 0 0 var(--ink);transition:box-shadow .2s}
 .pe-f.on{color:var(--ink)}.pe-f.on canvas{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
-.pe-r:active,.pe-f:active{transform:scale(.94)}
+.pe-r:active,.pe-f:active,.pe-w:active{transform:scale(.94)}
+.pe-w{flex:0 0 auto;width:64px;text-align:center;font-size:11px;font-weight:700;color:var(--sub);transition:transform .12s}
+.pe-w canvas{display:block;width:64px;height:64px;border-radius:12px;margin-bottom:4px;transition:box-shadow .2s}
+.pe-w.on{color:var(--ink)}.pe-w.on canvas{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .pe-b{display:flex;gap:8px;margin-top:14px}
 /* タグのページ */
 .taghd{margin:10px 18px 4px;padding:18px 18px 16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);animation:up .35s ease both}
@@ -961,26 +964,47 @@ function peApply(d,f){if(!f)return;var a=d.data,n=a.length,i,r,g,b,l;
     else if(f==="soft"){l=.299*r+.587*g+.114*b;r=l+(r-l)*.85;g=l+(g-l)*.85;b=l+(b-l)*.85;r=r*.86+34;g=g*.86+32;b=b*.86+30}
     else if(f==="dusk"){r=r*1.08+14;g=g*.94+2;b=b*.98+18;l=.299*r+.587*g+.114*b;r=l+(r-l)*.9;g=l+(g-l)*.9;b=l+(b-l)*.9}
     a[i]=r<0?0:r>255?255:r;a[i+1]=g<0?0:g>255?255:g;a[i+2]=b<0?0:b>255?255:b}}
+/* v302：写真の「わく」。すべてキャンバスの線と形だけで描く（画像ファイルなし） */
+var PE_W=[["なし",""],["雪","snow"],["年賀","nenga"],["和紙","washi"],["フィルム","film"],["藍の線","ai"]];
+function peRnd(seed){var x=seed||1;return function(){x=(x*16807)%2147483647;return (x-1)/2147483646}}
+function peFrame(g,w,h,f){if(!f)return;var s=Math.min(w,h),i,R;g.save();
+  if(f==="snow"){var gr=g.createLinearGradient(0,0,0,h*.2);gr.addColorStop(0,"rgba(255,255,255,.3)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,h*.2);
+    g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=Math.max(1,s*.006);var q=s*.035;g.strokeRect(q,q,w-q*2,h-q*2);
+    R=peRnd(7);for(i=0;i<34;i++){var x=R()*w,y=i<22?R()*h*.24:R()*h,r=s*(.004+R()*.009);if(i>=22&&x>w*.18&&x<w*.82&&y>h*.2&&y<h*.82)continue;g.fillStyle="rgba(255,255,255,"+(.5+R()*.45).toFixed(2)+")";g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    [[w*.1,h*.11,s*.05],[w*.9,h*.89,s*.042]].forEach(function(c){g.strokeStyle="rgba(255,255,255,.92)";g.lineWidth=Math.max(1,s*.005);g.lineCap="round";for(var k=0;k<6;k++){var an=k*Math.PI/3,ex=c[0]+Math.cos(an)*c[2],ey=c[1]+Math.sin(an)*c[2];g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(ex,ey);
+      var mx=c[0]+Math.cos(an)*c[2]*.6,my=c[1]+Math.sin(an)*c[2]*.6,b=c[2]*.28;g.moveTo(mx,my);g.lineTo(mx+Math.cos(an+.7)*b,my+Math.sin(an+.7)*b);g.moveTo(mx,my);g.lineTo(mx+Math.cos(an-.7)*b,my+Math.sin(an-.7)*b);g.stroke()}})}
+  else if(f==="nenga"){var b=s*.055;g.fillStyle="#f3ead8";g.fillRect(0,0,w,b);g.fillRect(0,h-b,w,b);g.fillRect(0,0,b,h);g.fillRect(w-b,0,b,h);
+    g.strokeStyle="#c8442c";g.lineWidth=Math.max(1,s*.004);g.strokeRect(b,b,w-b*2,h-b*2);g.strokeStyle="rgba(200,68,44,.45)";g.lineWidth=Math.max(1,s*.0025);g.strokeRect(b*.4,b*.4,w-b*.8,h-b*.8);
+    var L=s*.07,o=b+s*.014;g.strokeStyle="#c8442c";g.lineWidth=Math.max(1.5,s*.008);g.lineCap="square";[[o,o,1,1],[w-o,o,-1,1],[o,h-o,1,-1],[w-o,h-o,-1,-1]].forEach(function(c){g.beginPath();g.moveTo(c[0],c[1]+L*c[3]);g.lineTo(c[0],c[1]);g.lineTo(c[0]+L*c[2],c[1]);g.stroke()});
+    var z=s*.075,zx=w-b-z-s*.03,zy=h-b-z-s*.03;g.fillStyle="#c8442c";g.globalAlpha=.92;g.fillRect(zx,zy,z,z);g.globalAlpha=1;g.strokeStyle="#f3ead8";g.lineWidth=Math.max(1,s*.004);g.strokeRect(zx+z*.16,zy+z*.16,z*.68,z*.68);g.beginPath();g.moveTo(zx+z*.5,zy+z*.16);g.lineTo(zx+z*.5,zy+z*.84);g.moveTo(zx+z*.16,zy+z*.5);g.lineTo(zx+z*.84,zy+z*.5);g.stroke()}
+  else if(f==="washi"){var rg=g.createRadialGradient(w/2,h/2,s*.3,w/2,h/2,Math.hypot(w,h)/2);rg.addColorStop(0,"rgba(243,234,216,0)");rg.addColorStop(1,"rgba(243,234,216,.82)");g.fillStyle=rg;g.fillRect(0,0,w,h);
+    R=peRnd(11);g.strokeStyle="rgba(150,120,80,.16)";g.lineWidth=Math.max(.6,s*.0016);for(i=0;i<46;i++){var e=R()<.5,x0=e?(R()<.5?R()*w*.12:w-R()*w*.12):R()*w,y0=e?R()*h:(R()<.5?R()*h*.12:h-R()*h*.12),a2=R()*6.3,l2=s*(.02+R()*.05);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x0+Math.cos(a2+.5)*l2*.5,y0+Math.sin(a2+.5)*l2*.5,x0+Math.cos(a2)*l2,y0+Math.sin(a2)*l2);g.stroke()}}
+  else if(f==="film"){var t=s*.075,sd=s*.022;g.fillStyle="#1b1916";g.fillRect(0,0,w,t);g.fillRect(0,h-t,w,t);g.fillRect(0,0,sd,h);g.fillRect(w-sd,0,sd,h);
+    var hw=s*.03,hh=t*.38,gap=s*.062;g.fillStyle="rgba(236,228,210,.85)";for(var xx=gap*.5;xx<w-hw;xx+=gap){[t*.31,h-t*.69].forEach(function(yy){g.beginPath();if(g.roundRect)g.roundRect(xx,yy,hw,hh,hh*.3);else g.rect(xx,yy,hw,hh);g.fill()})}}
+  else if(f==="ai"){g.strokeStyle="#2d4a7a";g.lineWidth=Math.max(1.5,s*.008);var a1=s*.03;g.strokeRect(a1,a1,w-a1*2,h-a1*2);g.lineWidth=Math.max(1,s*.0028);var a3=s*.047;g.strokeRect(a3,a3,w-a3*2,h-a3*2)}
+  g.restore()}
 function peRect(w,h,ratio,fx,fy){if(!ratio)return{x:0,y:0,w:w,h:h};var cw=w,ch=w/ratio;if(ch>h){ch=h;cw=h*ratio}return{x:(w-cw)*fx,y:(h-ch)*fy,w:cw,h:ch}}
 function peDraw(cv,im,st,maxS){var rc=peRect(im.naturalWidth,im.naturalHeight,st.r,st.fx,st.fy),k=Math.min(1,maxS/Math.max(rc.w,rc.h));cv.width=Math.max(1,Math.round(rc.w*k));cv.height=Math.max(1,Math.round(rc.h*k));
   var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,rc.x,rc.y,rc.w,rc.h,0,0,cv.width,cv.height);
-  if(st.f){var d=g.getImageData(0,0,cv.width,cv.height);peApply(d,st.f);g.putImageData(d,0,0)}return rc}
+  if(st.f){var d=g.getImageData(0,0,cv.width,cv.height);peApply(d,st.f);g.putImageData(d,0,0)}if(st.w)peFrame(g,cv.width,cv.height,st.w);return rc}
 function picEdit(idx,done){var src=PICS[idx];if(!src)return;var im=new Image();im.onload=function(){
-  var st=src._st?Object.assign({},src._st):{r:0,f:"",fx:.5,fy:.5};
-  sheet('<div class="pe"><h3>写真を整える</h3><div class="pe-stage" id="peS"><canvas id="peC"></canvas><span class="pe-tip" id="peT">ドラッグで位置をずらせます</span></div><div class="pe-lab">切り抜き</div><div class="pe-row" id="peR">'+PE_R.map(function(r,i){return '<button class="pe-r" data-r="'+i+'">'+r[0]+'</button>'}).join("")+'</div><div class="pe-lab">色味</div><div class="pe-row" id="peF">'+PE_F.map(function(f,i){return '<button class="pe-f" data-f="'+i+'"><canvas width="64" height="64"></canvas>'+f[0]+'</button>'}).join("")+'</div><div class="pe-b"><button class="btn sub" data-x>やめる</button><button class="btn" id="peOk">この写真にする</button></div></div>',function(ov,close){
+  var st=src._st?Object.assign({w:""},src._st):{r:0,f:"",w:"",fx:.5,fy:.5};
+  sheet('<div class="pe"><h3>写真を整える</h3><div class="pe-stage" id="peS"><canvas id="peC"></canvas><span class="pe-tip" id="peT">ドラッグで位置をずらせます</span></div><div class="pe-lab">切り抜き</div><div class="pe-row" id="peR">'+PE_R.map(function(r,i){return '<button class="pe-r" data-r="'+i+'">'+r[0]+'</button>'}).join("")+'</div><div class="pe-lab">色味</div><div class="pe-row" id="peF">'+PE_F.map(function(f,i){return '<button class="pe-f" data-f="'+i+'"><canvas width="64" height="64"></canvas>'+f[0]+'</button>'}).join("")+'</div><div class="pe-lab">わく</div><div class="pe-row" id="peW">'+PE_W.map(function(f,i){return '<button class="pe-w" data-w="'+i+'"><canvas width="64" height="64"></canvas>'+f[0]+'</button>'}).join("")+'</div><div class="pe-b"><button class="btn sub" data-x>やめる</button><button class="btn" id="peOk">この写真にする</button></div></div>',function(ov,close){
     var cv=ov.querySelector("#peC"),tip=ov.querySelector("#peT"),stage=ov.querySelector("#peS");
     var thumb=document.createElement("canvas");peDraw(thumb,im,{r:1,f:"",fx:.5,fy:.5},64);
     ov.querySelectorAll(".pe-f canvas").forEach(function(c,i){var g=c.getContext("2d");g.drawImage(thumb,0,0,64,64);if(PE_F[i][1]){var d=g.getImageData(0,0,64,64);peApply(d,PE_F[i][1]);g.putImageData(d,0,0)}});
+    ov.querySelectorAll(".pe-w canvas").forEach(function(c,i){var g=c.getContext("2d");g.drawImage(thumb,0,0,64,64);peFrame(g,64,64,PE_W[i][1])});
     var raf=0,render=function(anim){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){peDraw(cv,im,st,720);if(anim){cv.classList.add("flip");requestAnimationFrame(function(){requestAnimationFrame(function(){cv.classList.remove("flip")})})}})};
-    var mark=function(){ov.querySelectorAll(".pe-r").forEach(function(b){b.classList.toggle("on",PE_R[+b.dataset.r][1]===st.r)});ov.querySelectorAll(".pe-f").forEach(function(b){b.classList.toggle("on",PE_F[+b.dataset.f][1]===st.f)});tip.style.opacity=st.r?1:0};
+    var mark=function(){ov.querySelectorAll(".pe-r").forEach(function(b){b.classList.toggle("on",PE_R[+b.dataset.r][1]===st.r)});ov.querySelectorAll(".pe-f").forEach(function(b){b.classList.toggle("on",PE_F[+b.dataset.f][1]===st.f)});ov.querySelectorAll(".pe-w").forEach(function(b){b.classList.toggle("on",PE_W[+b.dataset.w][1]===st.w)});tip.style.opacity=st.r?1:0};
     ov.querySelectorAll(".pe-r").forEach(function(b){b.onclick=function(){hap();st.r=PE_R[+b.dataset.r][1];st.fx=.5;st.fy=.5;mark();render(true)}});
     ov.querySelectorAll(".pe-f").forEach(function(b){b.onclick=function(){hap();st.f=PE_F[+b.dataset.f][1];mark();render(true)}});
+    ov.querySelectorAll(".pe-w").forEach(function(b){b.onclick=function(){hap();st.w=PE_W[+b.dataset.w][1];mark();render(true)}});
     var drag=null;stage.addEventListener("pointerdown",function(e){if(!st.r)return;drag={x:e.clientX,y:e.clientY,fx:st.fx,fy:st.fy};try{stage.setPointerCapture(e.pointerId)}catch(x){}tip.style.opacity=0});
     stage.addEventListener("pointermove",function(e){if(!drag)return;var rc=peRect(im.naturalWidth,im.naturalHeight,st.r,0,0),sx=im.naturalWidth-rc.w,sy=im.naturalHeight-rc.h,k=rc.w/Math.max(1,cv.getBoundingClientRect().width);
       if(sx>0)st.fx=Math.min(1,Math.max(0,drag.fx-(e.clientX-drag.x)*k/sx));if(sy>0)st.fy=Math.min(1,Math.max(0,drag.fy-(e.clientY-drag.y)*k/sy));render(false)});
     var end=function(){drag=null};stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
     ov.querySelector("#peOk").onclick=function(){var b=this;b.disabled=true;b.textContent="仕上げ中…";setTimeout(function(){var out=document.createElement("canvas");peDraw(out,im,st,1280);
-      var fin=function(nb){if(!nb){toast("うまく保存できませんでした");b.disabled=false;b.textContent="この写真にする";return}nb._st=Object.assign({},st);nb._ed=!!(st.r||st.f);nb._orig=src._orig||src;close();done(nb)};
+      var fin=function(nb){if(!nb){toast("うまく保存できませんでした");b.disabled=false;b.textContent="この写真にする";return}nb._st=Object.assign({},st);nb._ed=!!(st.r||st.f||st.w);nb._orig=src._orig||src;close();done(nb)};
       var tryQ=function(q){out.toBlob(function(x){if(!x)return fin(null);if(x.size>560000&&q>.5)return tryQ(q-.12);fin(x)},"image/webp",q)};
       out.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.86);else out.toBlob(fin,"image/jpeg",.84)},"image/webp",.86)},30)};
     mark();render(false)})};
