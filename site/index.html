@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v304',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v305',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2935,7 +2935,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 <link rel="stylesheet" href="biz-home.css?v=284">
 <link rel="stylesheet" href="biz-markets.css?v=284">
 <link rel="stylesheet" href="biz-games.css?v=284">
-<link rel="stylesheet" href="biz-arena.css?v=284">
+<link rel="stylesheet" href="biz-arena.css?v=305">
 <link rel="stylesheet" href="biz-society.css?v=284">
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -3571,7 +3571,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=304-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=305-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -6612,7 +6612,8 @@ async function bzVs(){
    '<p class="vs-desc" id="vsGd"></p><div class="vs-pracs" role="group" aria-label="無料練習"><span>無料練習</span><button class="vs-prac" id="vsPr">ポーカー</button><button class="vs-prac" id="vsPw">軍略</button></div>'+
    '<div class="vs-title"><h4>参加できる部屋</h4><button id="vsRefresh">更新</button></div><div id="vsList"><p class="bz-p">読みこみ中…</p></div>'+
    '<div class="vs-builder" id="vsBuilder" hidden><h4>1人あたりの参加額</h4><p>ゲーム内のお金を使います。</p>'+
-   '<div class="vs-chips">'+[[1e4,"1万"],[1e5,"10万"],[1e6,"100万"],[1e7,"1000万"]].map(([v,t])=>'<button data-st="'+v+'" class="vs-chip">'+t+'</button>').join('')+'</div>'+
+   '<div class="vs-chips">'+[[1e4,"1万"],[1e5,"10万"],[1e6,"100万"],[1e7,"1000万"],[1e8,"1億"]].map(([v,t])=>'<button data-st="'+v+'" class="vs-chip">'+t+'</button>').join('')+'</div>'+
+   '<label class="vs-free"><span>金額を自由に</span><input id="vsFree" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="1〜10000"><b>万円</b></label><p class="vs-free-n" id="vsFreeN">1万円〜1億円のあいだで、1万円ごとに決められます。</p>'+
    '<button class="vs-make" id="vsMk"></button><p>開始前にぬけると全額返金。場代は総額の5%。途中で止まった対戦は20分後に全員に返金されます。</p></div></div>';
   const list=$('vsList'),make=$('vsMk'),refresh=$('vsRefresh');
   const upd=()=>{
@@ -6625,14 +6626,18 @@ async function bzVs(){
     make.textContent=VS_G[g][1]+'・'+yen(st)+' で作る';
   };
   b.querySelectorAll('[data-vg]').forEach(x=>x.onclick=()=>{g=x.dataset.vg;hap(6);upd()});
-  b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{st=+x.dataset.st;hap(6);upd()});
+  b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{st=+x.dataset.st;hap(6);const fi=$('vsFree');if(fi)fi.value='';make.disabled=false;const n0=$('vsFreeN');if(n0){n0.classList.remove('ng');n0.textContent='1万円〜1億円のあいだで、1万円ごとに決められます。'}upd()});
+  // v305：参加額を自由に（1万〜1億・1万円ごと。サーバーの範囲と同じ）。要望箱から
+  const fi=$('vsFree'),fn=$('vsFreeN');if(fi)fi.oninput=()=>{const v=Math.floor(+fi.value);if(!fi.value){fn.textContent='1万円〜1億円のあいだで、1万円ごとに決められます。';fn.classList.remove('ng');make.disabled=false;return}
+    if(!(v>=1&&v<=10000)){fn.textContent='1〜10000（万円）で入れてね';fn.classList.add('ng');make.disabled=true;return}
+    st=v*1e4;make.disabled=false;fn.classList.remove('ng');fn.textContent='1人あたり '+yen(st)+'（全員で同じ額）';upd()};
   $('vsNew').onclick=()=>{
     const builder=$('vsBuilder'),toggle=$('vsNew');
     builder.hidden=!builder.hidden;
     toggle.setAttribute('aria-expanded',String(!builder.hidden));toggle.textContent=builder.hidden?'部屋を作る':'作成をとじる';
     if(builder.hidden)return;
-    const amount=b.querySelector('.vs-chip.on');
-    amount.focus({preventScroll:true});
+    const amount=b.querySelector('.vs-chip.on')||$('vsFree');
+    amount?.focus({preventScroll:true});
     builder.scrollIntoView({block:'nearest',behavior:bnReduced()?'auto':'smooth'})
   };
   make.onclick=()=>vsAsk(g,st);
@@ -8526,7 +8531,7 @@ function playTools(){
 }
 function bindGameFilter(){
   const root=$('playList'),input=$('gameQuery'),feedback=$('gameHits'),reset=$('gameReset');
-  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節'};
+  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節 おせち 初夢 はつゆめ 影 かげ 富士 お正月 パズル'};
   const groups={party:['earth','biz','world','quiz','chain','mystery','draw'],solo:['earth','biz','world','quiz','draw','ippo','hr','stack','fit','merge','dodge','rogue','jump','sync','shiki']};
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[!！・\s]/g,'');
   const cards=Array.from(root.querySelectorAll('.orbit-wide,.orbit-tile,.sk-row'),el=>{
@@ -8653,6 +8658,8 @@ function renderToday(){
     if(d>='2026-12-26'&&d<='2026-12-31'&&ms>0){const dd=Math.ceil((Date.parse('2027-01-01')-Date.parse(d))/864e5),hh=Math.ceil(ms/36e5);
       items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年まで',b:d==='2026-12-31'?(hh<=1?'もうすぐ年が明けます':'大みそか。あと'+hh+'時間'):'あと'+dd+'日。ことしの遊びおさめはなにで？',g:'冬休み',go:()=>openWinter()})}
     else if(d>='2027-01-01'&&d<='2027-01-03')items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年',b:'あけましておめでとう。ことしもアツマルでいっしょに遊ぼう',g:'冬休み',go:()=>openWinter()})}
+  /* v305：初夢の日（1/2〜1/4）は「はつゆめ影あわせ」へ */
+  {const d=jstDay();if(d>='2027-01-02'&&d<='2027-01-04')items.push({k:'ht',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M4 40L18 18h12l14 22z" fill="#3d5a8a"/><path d="M18 18h12v6H18z" fill="#eef3fb"/><circle cx="37" cy="11" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/></svg>',s:'初夢の日（1/2〜1/4）',b:'はつゆめ影あわせで、一富士・二鷹・三茄子をそろえよう',g:'あそぶ',go:()=>openShiki()})}
   items.push({k:'fit',ic:orbitIcon('fit'),s:'ハメロ！ きょうのチャレンジ',b:'全員同じ順番のブロックで60秒',g:'あそぶ',go:()=>focusOn('fit')});
   TDC.items=items;if(TDC.i>=items.length)TDC.i=0;tcDraw(false)}
 function tcHtml(it){return '<div class="tc-ic'+(it.k==='wn'?' wn':'')+'">'+it.ic+'</div><div class="tc-t"><small>'+esc(it.s)+'</small><b>'+esc(it.b)+'</b></div><div class="tc-go">'+esc(it.g)+'</div>'}
@@ -13037,7 +13044,8 @@ async function arcOver(){if(!AR||AR.over)return;AR.over=true;
   const hinted=!!(AR.S&&AR.S.hinted),key=(AR.key||id)+(hinted?'_hint':''),daily=AR.mode==='daily';const prev=arcRead(key+'_best'),isBest=score>prev;try{if(!daily&&!hinted)bump(id+'Best',score,'max')}catch(e){}if(isBest)try{localStorage.setItem(key+'_best',score)}catch(e){};let first=null;if(daily){try{first=localStorage.getItem(key+'_first');if(first==null){localStorage.setItem(key+'_first',score);first=score}else first=+first}catch(e){first=null}}mis('games');sfHit(id);
   const ov=$('arOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">'+(daily?'TODAY\'S CHALLENGE':'GAME OVER')+'</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">'+(hinted?'ヒントありのベスト更新':'ベスト更新！')+'</div>':'<div class="jp-s">'+(hinted?'ヒントありのベスト ':'ベスト ')+Math.max(prev,score)+'</div>')+(daily?'<div class="jp-s">'+(first!=null?'きょうの1回目 <b>'+first+'</b> ・ ベスト <b>'+Math.max(prev,score)+'</b>':'きょうのチャレンジ（60秒）')+'</div>':'')+''+(AR.S.miss?'<p class="arc-tip">'+esc(AR.S.miss)+'</p>':'')+'<div class="jp-rank" id="arRk" role="status">順位を確認中…</div><div class="jp-btns"><button class="cta" id="arAgain">もう一回</button><button class="ghost" id="arShare" style="margin-top:0">シェア</button></div>';
   const summary=id==='stack'?'ぴったり '+AR.S.perfect+'回　最長 '+AR.S.streak+'連続':
-    id==='merge'?'観測 '+skyCount(AR.S.sky)+' / 5'+(AR.S.skyNew.length?'　新しく見つけた星　'+AR.S.skyNew.join('・'):''):'';
+    id==='merge'?'観測 '+skyCount(AR.S.sky)+' / 5'+(AR.S.skyNew.length?'　新しく見つけた星　'+AR.S.skyNew.join('・'):''):
+    id==='hatsuyume'?'完成 '+(AR.S.solved|0)+' / 3'+(AR.S.stamp?'　初夢のしるしを手に入れた（このスマホに残ります）':''):'';
   if(summary){const record=document.createElement('div');record.className='arc-recap';record.textContent=summary;$('arRk').before(record)}
   if(isBest&&!hinted&&!arcadeStill())confetti(80);if(!hinted)$('arBest').textContent=Math.max(prev,score);if(score>0&&settings.motion!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const sc=ov.querySelector('.jp-sc');if(sc)countUp(sc,score)}
   $('arAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';arcStart()};
@@ -13240,6 +13248,75 @@ const ARC_OSECHI={name:'おせちづめ！',sub:'冬のパズル ・ お重に�
    c.fillStyle=on?'#ffe3a0':'rgba(255,255,255,.7)';c.font='800 10.5px "Zen Kaku Gothic New"';c.textAlign='center';c.fillText(OS_FOOD[S.foods[i]][1],x+tw/2,y+L.th-22);c.fillStyle='rgba(255,255,255,.5)';c.font='700 10px "Zen Kaku Gothic New"';c.fillText('あと '+Math.max(0,left),x+tw/2,y+L.th-9)}
   S.pops.forEach(p=>{c.globalAlpha=Math.min(1,p.l*2);c.fillStyle=p.c;c.font='900 16px "Zen Maru Gothic"';c.textAlign='center';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;const y=p.y-(still?0:(1.2-p.l)*22);c.strokeText(p.t,p.x,y);c.fillText(p.t,p.x,y)});c.globalAlpha=1}};
 ARC['osechi']=ARC_OSECHI;LV_NAMES['osechi']='おせちづめ！';
+// v305 はつゆめ影あわせ：一富士・二鷹・三茄子の影に、形をまわして合わせるパズル（お正月の四季のあそび。初夢の日は1/2〜1/4）
+const HT_PZ=[
+ {n:'一富士',s:'富士山の影',p:[[[0,8],[4,3],[4,8],'#3d5a8a'],[[6,3],[10,8],[6,8],'#34507d'],[[4,3],[6,3],[6,5],[4,5],'#eef3fb'],[[4,5],[6,5],[6,8],[4,8],'#2e4a74']]},
+ {n:'二鷹',s:'空をとぶ鷹の影',p:[[[5,1.6],[6,4],[5,6.6],[4,4],'#7a5236'],[[4.4,1.9],[5,.6],[5.6,1.9],'#e9dcc4'],[[4,4],[0,2.2],[1.2,4.6],[4.3,5.2],'#5e3f2a'],[[6,4],[10,2.2],[8.8,4.6],[5.7,5.2],'#664530'],[[4.4,6],[5.6,6],[6.4,7.8],[3.6,7.8],'#6b4630']]},
+ {n:'三茄子',s:'なすの影',p:[[[2,5.2],[3.8,4],[6.8,4.4],[8,6.4],[6.4,7.9],[3.2,7.8],'#4b2a63'],[[3.8,4],[5.2,2.7],[7,3],[6.8,4.4],'#5a3375'],[[4.6,3.2],[6,1.9],[7.8,2.5],[7.2,3.6],'#3f7a3c'],[[6.3,.6],[6.9,.6],[6.9,2.2],[6.3,2.2],'#5e7a3a'],[[7.8,2.5],[8.8,3.4],[7.2,3.6],'#4c8a46']]}];
+function htRot(pts,r){let o=pts;for(let k=0;k<((r%4)+4)%4;k++)o=o.map(([x,y])=>[-y,x]);return o}
+function htSame(a,b){if(a.length!==b.length)return false;return a.every(([x,y])=>b.some(([X,Y])=>Math.abs(x-X)<.02&&Math.abs(y-Y)<.02))}
+function htDay(){const d=new Date(Date.now()+9*36e5);return {m:d.getUTCMonth()+1,d:d.getUTCDate(),y:d.getUTCFullYear()}}
+function htFest(){const t=htDay();return t.m===1&&t.d>=2&&t.d<=4}
+function htLayout(S){const W=S.W,H=S.H,u=Math.max(18,Math.min((W-32)/10,(H-150)/14.2,42));return{u,bx:Math.round((W-u*10)/2),by:104,ty:104+u*8+14}}
+function htLoad(S){const L=htLayout(S),u=L.u,P=HT_PZ[S.k];S.L=L;
+ S.ps=P.p.map((raw,i)=>{const pts=raw.slice(0,-1),col=raw[raw.length-1],cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+  return{i,col,loc:pts.map(([x,y])=>[x-cx,y-cy]),tx:cx,ty:cy,x:0,y:0,rot:0,ang:0,done:false,dt:0}});
+ const n=S.ps.length,cols=3,rows=Math.ceil(n/cols),tw=S.W-32,th=Math.max(u*3,S.H-L.ty-16);
+ osShuf(S.ps.slice()).forEach((p,k)=>{const c=k%cols,r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols);
+  p.x=16+tw*(c+.5+(cols-inRow)/2)/cols+(Math.random()-.5)*u*.4;p.y=L.ty+th*(r+.5)/rows+(Math.random()-.5)*u*.3;
+  p.rot=1+Math.floor(Math.random()*3);p.ang=p.rot*Math.PI/2});
+ S.order=S.ps.map((p,i)=>i);S.pt=0;S.win=0;S.sel=-1;S.drag=null;S.slide=.4;S.hintT=0}
+function htPoly(S,p){const u=S.L.u;if(p.done){return p.loc.map(([x,y])=>[S.L.bx+(p.tx+x)*u,S.L.by+(p.ty+y)*u])}
+ const a=p.ang,c=Math.cos(a),s=Math.sin(a);return p.loc.map(([x,y])=>[p.x+(x*c-y*s)*u,p.y+(x*s+y*c)*u])}
+function htIn(pt,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>pt.y)!==(yj>pt.y))&&pt.x<(xj-xi)*(pt.y-yi)/(yj-yi)+xi)ins=!ins}return ins}
+function htTry(S,p){const L=S.L,u=L.u,cur=htRot(p.loc,p.rot);
+ const dx=p.x-(L.bx+p.tx*u),dy=p.y-(L.by+p.ty*u);if(Math.hypot(dx,dy)>u*.5)return false;
+ if(!htSame(cur,p.loc)){S.hintT=1.6;return false}
+ p.done=true;p.dt=0;p.rot=0;p.ang=0;hap(14);blip(780+S.ps.filter(z=>z.done).length*60,.07,.035,'triangle');
+ if(S.ps.every(z=>z.done)){const add=Math.max(150,1000-Math.floor(S.pt*6));S.score+=add;S.solved++;S.win=1.7;S.pops.push({t:'+'+add,c:'#ffd36a',l:1.3,x:S.W/2,y:L.by+8*u+58});
+  if(S.solved>=2&&htFest()){S.stamp=true;try{localStorage.setItem('hatsu_stamp_'+htDay().y,'1')}catch(e){}}
+  setTimeout(()=>blip(1046,.12,.04,'triangle'),80);setTimeout(()=>blip(1318,.16,.04,'triangle'),200);hap(28)}
+ return true}
+const ARC_HATSU={name:'はつゆめ影あわせ',sub:'お正月のパズル ・ 一富士・二鷹・三茄子の影に、形をまわして合わせよう',icon:'star',col:'rgba(120,110,200,.16)',kick:'HATSUYUME PUZZLE',
+ hint:'形をドラッグで動かして、タップでまわす。影にぴったり合うと、はまるよ',
+ rules:['下の <b>形をドラッグ</b> して、上の <b>影</b> に運ぶ','形を <b>タップすると90度まわる</b>。向きと場所が合うと、ぴたっとはまる','一富士・二鷹・三茄子の <b>3つの影</b> を完成させよう。早いほど点が多い','<b>1/2〜1/4は初夢の日</b>。2つ以上完成させると、このスマホに「初夢のしるし」が残る（お金やGはもらえません）'],
+ init(S){S.k=0;S.solved=0;S.score=0;S.pops=[];S.stamp=false;S.t=0;htLoad(S)},
+ down(S,p){if(S.win>0||!S.ps)return;for(let k=S.order.length-1;k>=0;k--){const q=S.ps[S.order[k]];if(q.done)continue;if(htIn(p,htPoly(S,q))){S.sel=q.i;S.order.splice(k,1);S.order.push(q.i);S.drag={ox:p.x-q.x,oy:p.y-q.y,sx:p.x,sy:p.y,mv:0};hap(5);return}}},
+ move(S,p){if(!S.drag||S.sel<0)return;const q=S.ps[S.sel];if(!q||q.done)return;S.drag.mv=Math.max(S.drag.mv,Math.hypot(p.x-S.drag.sx,p.y-S.drag.sy));
+  q.x=Math.max(8,Math.min(S.W-8,p.x-S.drag.ox));q.y=Math.max(60,Math.min(S.H-8,p.y-S.drag.oy))},
+ up(S,p){if(!S.drag||S.sel<0){S.drag=null;return}const q=S.ps[S.sel],d=S.drag;S.drag=null;if(!q||q.done){S.sel=-1;return}
+  if(d.mv<8){q.rot=(q.rot+1)%4;blip(520,.04,.03,'triangle');hap(6)}
+  htTry(S,q);S.sel=-1},
+ key(S,k){},
+ step(S,dt){S.t+=dt;if(!S.ps)return;S.pops=S.pops.filter(p=>(p.l-=dt)>0);if(S.hintT>0)S.hintT-=dt;if(S.slide>0)S.slide=Math.max(0,S.slide-dt);
+  const still=arcadeStill();for(const p of S.ps){p.dt+=dt;const tg=p.rot*Math.PI/2;if(still)p.ang=tg;else{let df=tg-p.ang;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;p.ang+=df*Math.min(1,dt*18)}}
+  if(S.win>0){S.win-=dt;if(S.win<=0){S.win=0;if(S.k>=HT_PZ.length-1){arcOver();return}S.k++;htLoad(S)}return}
+  S.pt+=dt},
+ draw(c,S,W,H,run){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1230');g.addColorStop(.55,'#231f4a');g.addColorStop(1,'#43283c');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,246,220,.55)';for(let i=0;i<26;i++){const x=(i*97.3)%W,y=(i*53.7)%(H*.5);c.fillRect(x,y,i%3?1:1.6,i%3?1:1.6)}
+  if(!run||!S.ps)return;const still=arcadeStill(),L=S.L,u=L.u,P=HT_PZ[S.k];
+  c.textAlign='center';c.fillStyle='rgba(255,236,190,.95)';c.font='900 19px "Zen Maru Gothic"';c.fillText(P.n,W/2,78);
+  c.fillStyle='rgba(255,255,255,.6)';c.font='700 11.5px "Zen Kaku Gothic New"';c.fillText(P.s+' ・ '+(S.k+1)+'/3 ・ '+Math.floor(S.pt)+'秒',W/2,96);
+  const sl=still?0:S.slide/.4;c.save();c.globalAlpha=1-sl;c.translate(0,sl*sl*14);
+  // 影（ひとつの形として塗る。形の切れ目は見せない）
+  c.beginPath();for(const p of S.ps){const ip=p.loc.map(([x,y])=>[L.bx+(p.tx+x)*u,L.by+(p.ty+y)*u]);c.moveTo(ip[0][0],ip[0][1]);ip.slice(1).forEach(q=>c.lineTo(q[0],q[1]));c.closePath()}
+  c.fillStyle='rgba(186,176,246,.15)';c.fill('nonzero');c.fillStyle='rgba(6,8,24,.35)';c.fill('nonzero');
+  c.strokeStyle='rgba(214,176,98,.22)';c.lineWidth=1;c.beginPath();c.moveTo(L.bx-6,L.by+8*u+2);c.lineTo(L.bx+10*u+6,L.by+8*u+2);c.stroke();
+  // はまった形
+  for(const p of S.ps){if(!p.done)continue;const poly=htPoly(S,p);let s=1;if(!still&&p.dt<.22)s=1+.08*Math.sin(p.dt/.22*Math.PI);
+   const cx=L.bx+p.tx*u,cy=L.by+p.ty*u;c.save();c.translate(cx,cy);c.scale(s,s);c.translate(-cx,-cy);c.beginPath();poly.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=p.col;c.fill();c.strokeStyle='rgba(255,240,210,.28)';c.lineWidth=1;c.stroke();c.restore()}
+  if(S.win>0){const wa=1-S.win/1.7;if(!still){c.save();c.beginPath();for(const p of S.ps){const ip=htPoly(S,p);c.moveTo(ip[0][0],ip[0][1]);ip.slice(1).forEach(q=>c.lineTo(q[0],q[1]));c.closePath()}c.clip();const gx=L.bx-40+(10*u+80)*Math.min(1,wa/.6),gg=c.createLinearGradient(gx-36,0,gx+36,0);gg.addColorStop(0,'rgba(255,224,150,0)');gg.addColorStop(.5,'rgba(255,224,150,.45)');gg.addColorStop(1,'rgba(255,224,150,0)');c.fillStyle=gg;c.fillRect(gx-36,L.by-10,72,8*u+20);c.restore()}
+   c.globalAlpha=Math.min(1,wa*3)*(1-sl);c.fillStyle='#ffe3a0';c.font='900 15px "Zen Maru Gothic"';c.fillText(S.k>=2?'初夢、そろいました':P.n+' 完成',W/2,L.by+8*u+30-(still?0:Math.min(1,wa*3)*6));c.globalAlpha=1-sl}
+  c.restore();c.globalAlpha=1;
+  // 動かせる形
+  for(const idx of S.order){const p=S.ps[idx];if(p.done)continue;const poly=htPoly(S,p),on=idx===S.sel;
+   c.save();c.beginPath();poly.forEach((q,k)=>k?c.lineTo(q[0]+2,q[1]+4):c.moveTo(q[0]+2,q[1]+4));c.closePath();c.fillStyle='rgba(0,0,0,.28)';c.fill();
+   if(on){c.translate(p.x,p.y);c.scale(1.04,1.04);c.translate(-p.x,-p.y)}
+   c.beginPath();poly.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=p.col;c.fill();c.strokeStyle=on?'#ffd36a':'rgba(255,240,210,.5)';c.lineWidth=on?2:1.2;c.stroke();c.restore()}
+  if(S.hintT>0&&S.win<=0){c.globalAlpha=Math.min(1,S.hintT*2);c.fillStyle='#ffe3a0';c.font='800 12px "Zen Kaku Gothic New"';c.fillText('場所は合ってる。タップで向きをかえてみよう',W/2,L.ty-2);c.globalAlpha=1}
+  else if(S.k===0&&S.pt<6&&S.ps.every(p=>!p.done)){c.fillStyle='rgba(255,255,255,.55)';c.font='700 11.5px "Zen Kaku Gothic New"';c.fillText('ドラッグで動かす ・ タップでまわす',W/2,L.ty-2)}
+  S.pops.forEach(p=>{c.globalAlpha=Math.min(1,p.l*2);c.fillStyle=p.c;c.font='900 16px "Zen Maru Gothic"';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;const y=p.y-(still?0:(1.3-p.l)*22);c.strokeText(p.t,p.x,y);c.fillText(p.t,p.x,y)});c.globalAlpha=1}};
+ARC['hatsuyume']=ARC_HATSU;LV_NAMES['hatsuyume']='はつゆめ影あわせ';
 const SK_EMB={
  haru:'<svg viewBox="0 0 48 48" width="46" height="46"><g fill="none" stroke="#ff9ec0" stroke-width="2.2" stroke-linejoin="round">'+[0,72,144,216,288].map(a=>'<path transform="rotate('+a+' 24 24)" d="M24 24C18 18 18 9 24 6c6 3 6 12 0 18z"/>').join('')+'</g><circle cx="24" cy="24" r="3" fill="#ffd3e2"/></svg>',
  natsu:'<svg viewBox="0 0 48 48" width="46" height="46"><g fill="none" stroke="#7cc8ff" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="19" r="7"/><path d="M24 6v3M13 10l2 2M35 10l-2 2M9 19h3M36 19h3"/><path d="M6 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0M6 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/></g></svg>',
@@ -13247,10 +13324,13 @@ const SK_EMB={
  fuyu:'<svg viewBox="0 0 48 48" width="46" height="46"><g fill="none" stroke="#bfe3ff" stroke-width="2.2" stroke-linecap="round">'+[0,60,120].map(a=>'<g transform="rotate('+a+' 24 24)"><path d="M24 5v38M24 11l-4-4M24 11l4-4M24 37l-4 4M24 37l4 4"/></g>').join('')+'</g></svg>'};
 function skRow(){try{return skRowH()}catch(e){return ''}}
 function skRowH(){const k=skNow();return '<button class="sk-row" type="button" onclick="hap();openShiki()"><span class="sk-row-e">'+SK_EMB[k]+'</span><span class="sk-row-t"><small>SHIKI</small><b>四季のあそび　シキあつめ！</b><span>春・夏・秋・冬で、ルールがちがう4つのゲーム</span></span><em>›</em></button>'}
-function openShiki(){openSheet('shiki',{icon:'star',title:'四季のあそび',sub:'季節をえらんで遊ぼう。冬だけのパズルもあるよ',color:'rgba(255,190,150,.16)'});const now=skNow();
- $('shBody').innerHTML='<p class="sk-lead">かごを左右に動かそう。季節ごとに集めるものが変わるよ。</p><div class="sk-grid">'+SK_ORDER.map((k,i)=>{const s=SK[k],b=+(localStorage.getItem('shiki_'+k+'_best')||0);return '<button class="sk-card sk-'+k+(k===now?' now':'')+'" data-sk="'+k+'" style="--d:'+(i*.06).toFixed(2)+'s;--sc:'+s.c+'">'+(k===now?'<i class="sk-now">いまの季節</i>':'')+'<span class="sk-e">'+SK_EMB[k]+'</span><b>'+s.n+'<small>'+s.t+'</small></b><span class="sk-d">'+esc(s.d)+'</span><span class="sk-b">ベスト <u>'+b+'</u></span></button>'}).join('')+'</div><button class="os-card" type="button" data-os="1"><span class="os-e" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="os-t"><small>冬だけのパズル</small><b>おせちづめ！</b><span>お重に、たて・よこ同じものが1つずつになるように詰めよう</span></span><span class="sk-b">ベスト <u>'+(+(localStorage.getItem('osechi_best')||0))+'</u></span></button><p class="sk-note">記録はランキングに残ります。お金やGはもらえません。</p>';
+function htCard(){let st=false;try{st=localStorage.getItem('hatsu_stamp_'+htDay().y)==='1'}catch(e){}const f=htFest(),t=htDay(),soon=t.m===12||(t.m===1&&t.d<2);
+ return '<button class="os-card ht-card'+(f?' fest':'')+'" type="button" data-ht="1"><span class="ht-e" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><path d="M4 40L18 18h12l14 22z" fill="#3d5a8a"/><path d="M18 18h12v6H18z" fill="#eef3fb"/><circle cx="37" cy="11" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/></svg></span><span class="os-t"><small>'+(f?'きょうは初夢の日（1/2〜1/4）':soon?'お正月のパズル・1/2〜1/4は初夢の日':'お正月のパズル')+'</small><b>はつゆめ影あわせ</b><span>一富士・二鷹・三茄子の影に、形をまわして合わせよう</span></span><span class="sk-b">'+(st?'<i class="ht-st">初夢のしるし</i>':'')+'ベスト <u>'+(+(localStorage.getItem('hatsuyume_best')||0))+'</u></span></button>'}
+function openShiki(){openSheet('shiki',{icon:'star',title:'四季のあそび',sub:'季節をえらんで遊ぼう。冬とお正月のパズルもあるよ',color:'rgba(255,190,150,.16)'});const now=skNow();
+ $('shBody').innerHTML='<p class="sk-lead">かごを左右に動かそう。季節ごとに集めるものが変わるよ。</p><div class="sk-grid">'+SK_ORDER.map((k,i)=>{const s=SK[k],b=+(localStorage.getItem('shiki_'+k+'_best')||0);return '<button class="sk-card sk-'+k+(k===now?' now':'')+'" data-sk="'+k+'" style="--d:'+(i*.06).toFixed(2)+'s;--sc:'+s.c+'">'+(k===now?'<i class="sk-now">いまの季節</i>':'')+'<span class="sk-e">'+SK_EMB[k]+'</span><b>'+s.n+'<small>'+s.t+'</small></b><span class="sk-d">'+esc(s.d)+'</span><span class="sk-b">ベスト <u>'+b+'</u></span></button>'}).join('')+'</div><button class="os-card" type="button" data-os="1"><span class="os-e" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="os-t"><small>冬だけのパズル</small><b>おせちづめ！</b><span>お重に、たて・よこ同じものが1つずつになるように詰めよう</span></span><span class="sk-b">ベスト <u>'+(+(localStorage.getItem('osechi_best')||0))+'</u></span></button>'+htCard()+'<p class="sk-note">記録はランキングに残ります。お金やGはもらえません。</p>';
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('shiki_'+b.dataset.sk)});
  document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('osechi')});
+ document.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('hatsuyume')});
  if(settings.motion!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.body.classList.contains('lowfx'))document.querySelectorAll('.sk-b u').forEach(u=>{const v=+u.textContent;if(v>0)setTimeout(()=>countUp(u,v),300)})}
 
 // 一度閉じた盤面の結果が、次のプレイに割りこまないようにする
@@ -14583,6 +14663,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/26',items:[['','お正月のパズル「はつゆめ影あわせ」','「四季のあそび」に新しいパズル。一富士・二鷹・三茄子の影に、下の形をドラッグで運んで、タップでまわして合わせます。3つの影を早く完成させるほど点が多くなります。1/2〜1/4の「初夢の日」に2つ以上完成させると、このスマホに「初夢のしるし」が残ります（お金やGはもらえません）'],['','対戦の参加額を自由に','ビジネスの星の対戦ロビー（ポーカー・ダイスなど）で、部屋を作るときの参加額を1万円〜1億円のあいだで自由に入れられるようになりました。「1億」のボタンも足しました（要望箱から）'],['','ツナガル：ひとこまにも「ことば札」','文字だけのひとこまを、和紙・藍・朱のふち・雪・夜・抹茶の札にしてのせられます。ひとこまを作る画面の「ことば札」から']]},
  {date:'12/25 お昼',items:[['','ツナガル：「ことば札」','文字だけの短い投稿（80字まで）を、和紙・藍・朱のふち・雪・夜・抹茶の6つの紙の札にして投稿できるようになりました。投稿画面の「ことば札」から。札は2回タップでいいねできます。'],['','ホームに「2027年まで あと◯日」','12/26から大みそかまで、ホームの「きょうのこと」に年越しまでの日数が出ます。1/1〜1/3は新年のあいさつに変わります。'],['','銀河オークション：のこりの数と「出品休止中」','自動入札の欄に、まだ出品していない称号の数を出すようにしました。出品がない日は、ホームに「出品休止中（準備中）」と出ます。'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8つ・アワセロ！のお題2つを足しました。']]},
  {date:'12/25',items:[['','銀河オークションが再開！ 第2弾の称号18種','30個の称号がぜんぶ落札されて、12/22から出品がお休みになっていました。新しく「星雲のオーナー」「天の川の船長」「新年の大富豪」など18個の称号を用意して、きょうから毎日1つずつ出品します（どれも世界に1つだけ。ビジネスの星のホームから）。'],['','地球戦争：国土がなくなった国を、うすく表示','核などで州がひとつもなくなったプレイヤーの国が、外交の画面で「ふつうの国」のように並んでいました。いまは「国土なし」と出て、一覧の下のほうにうすく並びます（要望箱から）。'],['','ツナガル：ひとこまの写真にも「わく」','ひとこまで写真をえらぶと、雪・年賀・和紙・フィルム・藍の線の5つのわくをつけられるようになりました。'],['','相談の返事について','バグ・こまったことの相談の画面に、運営が読む時間（毎日0時ごろと12時ごろ）を書きました。バグの相談から先に返事をします。']]},
  {date:'12/24 お昼',items:[['','ホームに「きのうのアワセロ！」','ホームの「きょうのこと」に、きのうのお題と、いちばん多かった答えが出るようになりました（3人以上が答えた日だけ。2人以上が同じだった答えだけを出します）。'],['','あそぶ：見つからないときに、さがし方の例','ゲームをさがして見つからないときは、「早押し」「お絵かき」「競馬」などのことばを押してさがし直せます。'],['','ツナガル：写真に「わく」','写真を整える画面で、雪・年賀・和紙・フィルム・藍の線の5つのわくをえらべるようになりました。'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8つ・アワセロ！のお題2つを足しました。']]},
@@ -14594,7 +14675,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'304',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'305',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -14695,6 +14776,10 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 @keyframes osIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.os-card{animation:none;opacity:1;transform:none}}
 body.lowfx .os-card{animation-duration:.01s;animation-delay:0s}
+.ht-card{border-color:rgba(160,150,230,.34);background:linear-gradient(120deg,rgba(30,34,78,.7),rgba(66,40,62,.6));animation-delay:.38s}
+.ht-card .ht-e{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:rgba(10,14,40,.55);grid-row:span 2}
+.ht-card.fest{border-color:rgba(255,211,106,.6)}.ht-card .os-t small{letter-spacing:.06em}
+.ht-card .ht-st{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:5px;border:1px solid rgba(255,211,106,.6);color:#ffe3a0;font-style:normal;font-size:10.5px}
 .sk-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 16%,transparent),rgba(255,255,255,.02));color:var(--ink);text-align:left;font:inherit;animation:skIn .42s cubic-bezier(.2,.8,.3,1) var(--d) both;transition:transform .15s ease}
 .sk-card:active{transform:scale(.97)}.sk-card.now{border-color:var(--sc);box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 40%,transparent) inset}
 .sk-card b{font-size:22px;font-family:'Zen Maru Gothic';display:flex;align-items:baseline;gap:6px;color:var(--sc)}.sk-card b small{font-size:12px;color:var(--ink);font-family:inherit}
@@ -15216,7 +15301,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=304" defer></script>
+<script src="v140.js?v=305" defer></script>
 <link rel="stylesheet" href="ui-account.css?v=301">
 <script src="ui-account.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-community.css?v=301">
@@ -15225,7 +15310,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=303">
-<script src="ui-earth.js?v=304" defer></script>
+<script src="ui-earth.js?v=305" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
