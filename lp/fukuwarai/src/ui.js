@@ -1,5 +1,5 @@
 // ===== 画面のしくみ =====
-var SITE="https://fukuwarai.pages.dev/",PROJECT="fukuwarai",SITE_NAME="めかくし福笑い",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
+var SITE="https://fukuwarai-vu4.pages.dev/",PROJECT="fukuwarai",SITE_NAME="めかくし福笑い",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var DPR=Math.min(2,window.devicePixelRatio||1);
 function $(i){return document.getElementById(i)}
@@ -194,7 +194,7 @@ function imgBase(title,sub){var W=1080,H=1500,cv=mkCv(W,H),c=cv.getContext("2d")
  c.strokeStyle="#c8402a";c.lineWidth=6;c.strokeRect(34,34,W-68,H-68);c.strokeStyle="#c99a3c";c.lineWidth=2;c.strokeRect(50,50,W-100,H-100);
  c.textAlign="center";c.fillStyle="#c8402a";fitText(c,title,W/2,150,W-180,72,FD);c.fillStyle="#7a6a5c";c.font="900 30px "+GO;c.fillText(sub,W/2,205);return{cv:cv,c:c,W:W,H:H}}
 function imgFoot(o,no){var c=o.c,W=o.W,H=o.H;c.textAlign="left";c.fillStyle="#7a6a5c";c.font="700 26px "+GO;c.fillText("No."+no,90,H-150);c.textAlign="right";c.fillText(todayStr(),W-90,H-150);
- c.textAlign="center";c.fillStyle="#c8402a";c.font="900 34px "+GO;c.fillText("#めかくし福笑い",W/2,H-100);c.fillStyle="#7a6a5c";c.font="700 24px "+GO;c.fillText("fukuwarai.pages.dev　／　アツマルの仲間のサイト",W/2,H-62)}
+ c.textAlign="center";c.fillStyle="#c8402a";c.font="900 34px "+GO;c.fillText("#めかくし福笑い",W/2,H-100);c.fillStyle="#7a6a5c";c.font="700 24px "+GO;c.fillText("fukuwarai-vu4.pages.dev　／　アツマルの仲間のサイト",W/2,H-62)}
 function hankoImg(c,t,x,y,s){c.save();c.translate(x,y);c.rotate(-.12);c.font="400 "+s+"px "+FD;var w=c.measureText(t).width+s*.7,h=s*1.45;c.strokeStyle="#c8402a";c.lineWidth=s*.09;rrect(c,-w/2,-h/2,w,h,s*.25);c.stroke();c.fillStyle="#c8402a";c.textAlign="center";c.textBaseline="middle";c.fillText(t,0,s*.04);c.restore();c.textBaseline="alphabetic"}
 function imgDaily(dk,n){var o=imgBase((n?n+"の":"")+"福笑い",dsLabel(dk)+"　きょうの福笑い（全員同じお面）"),c=o.c,W=o.W,tot=0;
  [0,1,2].forEach(function(i){var cfg=dailyCfg(dk,i),pl=dayPl(dk,i),sc=scoreCfg(cfg,pl),y=255+i*330;tot+=sc.tot;c.save();c.shadowColor="rgba(120,60,20,.2)";c.shadowBlur=18;c.shadowOffsetY=6;c.drawImage(staticCv(cfg,pl,620),110,y,300,300);c.restore();
