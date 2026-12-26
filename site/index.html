@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v306',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v307',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2935,7 +2935,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 <link rel="stylesheet" href="biz-home.css?v=284">
 <link rel="stylesheet" href="biz-markets.css?v=284">
 <link rel="stylesheet" href="biz-games.css?v=284">
-<link rel="stylesheet" href="biz-arena.css?v=306">
+<link rel="stylesheet" href="biz-arena.css?v=307">
 <link rel="stylesheet" href="biz-society.css?v=284">
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -3571,7 +3571,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=306';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=307';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -8531,7 +8531,7 @@ function playTools(){
 }
 function bindGameFilter(){
   const root=$('playList'),input=$('gameQuery'),feedback=$('gameHits'),reset=$('gameReset');
-  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節 おせち 初夢 はつゆめ 影 かげ 富士 お正月 パズル'};
+  const extra={earth:'地球戦争 国取り 戦略 せんそう アース ちきゅう 地図',biz:'びじねす 競馬 けいば 馬 ポーカー パチンコ スロット 株 会社 経営 カジノ ルーレット オークション',world:'ばとる バトロワ バトルロイヤル サバイバル',chain:'伝言ゲーム お絵かき お絵描き',draw:'お絵描き',mystery:'人狼 わーどうるふ',hr:'野球 ホームラン',quiz:'早押し はやおし クイズ',ippo:'イッポ',shiki:'四季 春 夏 秋 冬 シキあつめ 季節 おせち 初夢 はつゆめ 影 かげ 富士 お正月 パズル 七草 ななくさ せり すずな すずしろ'};
   const groups={party:['earth','biz','world','quiz','chain','mystery','draw'],solo:['earth','biz','world','quiz','draw','ippo','hr','stack','fit','merge','dodge','rogue','jump','sync','shiki']};
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[!！・\s]/g,'');
   const cards=Array.from(root.querySelectorAll('.orbit-wide,.orbit-tile,.sk-row'),el=>{
@@ -8660,6 +8660,8 @@ function renderToday(){
     else if(d>='2027-01-01'&&d<='2027-01-03')items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年',b:'あけましておめでとう。ことしもアツマルでいっしょに遊ぼう',g:'冬休み',go:()=>openWinter()})}
   /* v305：初夢の日（1/2〜1/4）は「はつゆめ影あわせ」へ */
   {const d=jstDay();if(d>='2027-01-02'&&d<='2027-01-04')items.push({k:'ht',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M4 40L18 18h12l14 22z" fill="#3d5a8a"/><path d="M18 18h12v6H18z" fill="#eef3fb"/><circle cx="37" cy="11" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/></svg>',s:'初夢の日（1/2〜1/4）',b:'はつゆめ影あわせで、一富士・二鷹・三茄子をそろえよう',g:'あそぶ',go:()=>openShiki()})}
+  /* v307：七草の日（1/5〜1/7）は「七草つみ」へ */
+  {const d=jstDay();if(d>='2027-01-05'&&d<='2027-01-07')items.push({k:'nn',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 40V16" stroke="#5f8f43" stroke-width="2"/><path d="M24 22c-8-2-10-9-9-14 6 1 9 6 9 14zM24 28c7-2 10-8 9-13-6 1-9 6-9 13z" fill="#71bf58"/><ellipse cx="24" cy="38" rx="9" ry="6" fill="#f3f0e6"/></svg>',s:d==='2027-01-07'?'きょうは七草の日':'七草の日（1/5〜1/7）',b:'七草つみで、せり・なずな…を歌の順につもう',g:'あそぶ',go:()=>openShiki()})}
   items.push({k:'fit',ic:orbitIcon('fit'),s:'ハメロ！ きょうのチャレンジ',b:'全員同じ順番のブロックで60秒',g:'あそぶ',go:()=>focusOn('fit')});
   TDC.items=items;if(TDC.i>=items.length)TDC.i=0;tcDraw(false)}
 function tcHtml(it){return '<div class="tc-ic'+(it.k==='wn'?' wn':'')+'">'+it.ic+'</div><div class="tc-t"><small>'+esc(it.s)+'</small><b>'+esc(it.b)+'</b></div><div class="tc-go">'+esc(it.g)+'</div>'}
@@ -13045,7 +13047,8 @@ async function arcOver(){if(!AR||AR.over)return;AR.over=true;
   const ov=$('arOv');ov.classList.remove('hide');ov.innerHTML='<div class="jp-k mono">'+(daily?'TODAY\'S CHALLENGE':'GAME OVER')+'</div><div class="jp-sc">'+score+'</div>'+(isBest?'<div class="jp-new">'+(hinted?'ヒントありのベスト更新':'ベスト更新！')+'</div>':'<div class="jp-s">'+(hinted?'ヒントありのベスト ':'ベスト ')+Math.max(prev,score)+'</div>')+(daily?'<div class="jp-s">'+(first!=null?'きょうの1回目 <b>'+first+'</b> ・ ベスト <b>'+Math.max(prev,score)+'</b>':'きょうのチャレンジ（60秒）')+'</div>':'')+''+(AR.S.miss?'<p class="arc-tip">'+esc(AR.S.miss)+'</p>':'')+'<div class="jp-rank" id="arRk" role="status">順位を確認中…</div><div class="jp-btns"><button class="cta" id="arAgain">もう一回</button><button class="ghost" id="arShare" style="margin-top:0">シェア</button></div>';
   const summary=id==='stack'?'ぴったり '+AR.S.perfect+'回　最長 '+AR.S.streak+'連続':
     id==='merge'?'観測 '+skyCount(AR.S.sky)+' / 5'+(AR.S.skyNew.length?'　新しく見つけた星　'+AR.S.skyNew.join('・'):''):
-    id==='hatsuyume'?'完成 '+(AR.S.solved|0)+' / 3'+(AR.S.stamp?'　初夢のしるしを手に入れた（このスマホに残ります）':''):'';
+    id==='hatsuyume'?'完成 '+(AR.S.solved|0)+' / 3'+(AR.S.stamp?'　初夢のしるしを手に入れた（このスマホに残ります）':''):
+    id==='nanakusa'?'そろえたかご '+(AR.S.done|0)+' / 3'+(AR.S.stamp?'　七草のしるしを手に入れた（このスマホに残ります）':''):'';
   if(summary){const record=document.createElement('div');record.className='arc-recap';record.textContent=summary;$('arRk').before(record)}
   if(isBest&&!hinted&&!arcadeStill())confetti(80);if(!hinted)$('arBest').textContent=Math.max(prev,score);if(score>0&&settings.motion!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const sc=ov.querySelector('.jp-sc');if(sc)countUp(sc,score)}
   $('arAgain').onclick=e=>{e.stopPropagation();ov.innerHTML='';arcStart()};
@@ -13317,6 +13320,83 @@ const ARC_HATSU={name:'はつゆめ影あわせ',sub:'お正月のパズル ・ 
   else if(S.k===0&&S.pt<6&&S.ps.every(p=>!p.done)){c.fillStyle='rgba(255,255,255,.55)';c.font='700 11.5px "Zen Kaku Gothic New"';c.fillText('ドラッグで動かす ・ タップでまわす',W/2,L.ty-2)}
   S.pops.forEach(p=>{c.globalAlpha=Math.min(1,p.l*2);c.fillStyle=p.c;c.font='900 16px "Zen Maru Gothic"';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;const y=p.y-(still?0:(1.3-p.l)*22);c.strokeText(p.t,p.x,y);c.fillText(p.t,p.x,y)});c.globalAlpha=1}};
 ARC['hatsuyume']=ARC_HATSU;LV_NAMES['hatsuyume']='はつゆめ影あわせ';
+// v307 七草つみ：せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろを、歌の順につむ（お正月の四季のあそび。七草の日は1/5〜1/7）
+const NN_HERB=[['せり','水辺にはえる、ぎざぎざの葉'],['なずな','ハートの形の実がつく（ぺんぺん草）'],['ごぎょう','白い毛の葉に、黄色い花'],['はこべら','小さな丸い葉に、白い星の花'],['ほとけのざ','地面に広がる、ロゼットの葉'],['すずな','かぶのこと。白くて丸い根'],['すずしろ','だいこんのこと。白くて長い根']];
+const NN_ROUND=[{c:4,r:4,show:1,n:'一番かご'},{c:5,r:5,show:1,n:'二番かご'},{c:5,r:6,show:0,n:'三番かご'}];
+function nnDay(){const d=new Date(Date.now()+9*36e5);return {m:d.getUTCMonth()+1,d:d.getUTCDate(),y:d.getUTCFullYear()}}
+function nnFest(){const t=nnDay();return t.m===1&&t.d>=5&&t.d<=7}
+function nnLeaf(c,x,y,w,h,a,col){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(w,-h*.5,0,-h);c.quadraticCurveTo(-w,-h*.5,0,0);c.fillStyle=col;c.fill();c.restore()}
+function nnDraw(c,k,x,y,s){const u=s/40;c.save();c.translate(x,y);c.scale(u,u);c.lineCap='round';c.lineJoin='round';
+ if(k===0){c.strokeStyle='#4f8f3c';c.lineWidth=2;c.beginPath();c.moveTo(0,16);c.lineTo(0,-2);c.stroke();
+  [[-.9,-1],[0,-6],[.9,-1]].forEach(([a,dy])=>{c.save();c.translate(0,dy);c.rotate(a);c.beginPath();c.moveTo(0,0);for(let i=0;i<=6;i++){const yy=-i*2.6,xx=(i%2?5.5:3.2)*(1-i/7);c.lineTo(xx,yy)}for(let i=6;i>=0;i--){const yy=-i*2.6,xx=-(i%2?5.5:3.2)*(1-i/7);c.lineTo(xx,yy)}c.closePath();c.fillStyle='#5fa84a';c.fill();c.restore()})}
+ else if(k===1){c.strokeStyle='#6c9a48';c.lineWidth=1.8;c.beginPath();c.moveTo(0,16);c.lineTo(0,-15);c.stroke();
+  for(let i=0;i<5;i++){const yy=-13+i*5.4,sd=i%2?1:-1;c.beginPath();c.moveTo(0,yy+1.5);c.lineTo(sd*5,yy-1);c.stroke();c.save();c.translate(sd*6.6,yy-1.6);c.beginPath();c.moveTo(0,2.8);c.lineTo(-3.2,-1.6);c.quadraticCurveTo(-1.6,-3.4,0,-1.8);c.quadraticCurveTo(1.6,-3.4,3.2,-1.6);c.closePath();c.fillStyle='#a6cf74';c.fill();c.restore()}
+  [-.5,.5].forEach(a=>nnLeaf(c,0,16,4,10,a*2.2,'#5f8f43'))}
+ else if(k===2){[[-.55,'#a7b8a2'],[0,'#b6c5af'],[.55,'#a2b39c']].forEach(([a,col])=>nnLeaf(c,0,16,4.2,22,a,col));
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.8;c.beginPath();c.moveTo(0,15);c.lineTo(0,-4);c.stroke();
+  [[-3,-9],[0,-11.5],[3,-9],[-1.5,-7],[1.6,-7]].forEach(([px,py])=>{c.beginPath();c.arc(px,py,2.3,0,7);c.fillStyle='#f2c94c';c.fill()})}
+ else if(k===3){c.strokeStyle='#5d9a45';c.lineWidth=1.5;c.beginPath();c.moveTo(-8,16);c.quadraticCurveTo(-4,0,2,-12);c.moveTo(6,16);c.quadraticCurveTo(4,4,9,-4);c.stroke();
+  [[-6,8],[-3.4,0],[0,-7],[5.6,9],[7.4,2]].forEach(([px,py],i)=>{c.fillStyle='#71bf58';c.beginPath();c.ellipse(px-3,py,2.8,1.8,-.4,0,7);c.fill();c.beginPath();c.ellipse(px+3,py,2.8,1.8,.4,0,7);c.fill()});
+  [[2,-13],[9.4,-5.4]].forEach(([px,py])=>{c.fillStyle='#fff';for(let i=0;i<5;i++){c.save();c.translate(px,py);c.rotate(i*Math.PI*2/5);c.beginPath();c.ellipse(0,-2.1,1,2,0,0,7);c.fill();c.restore()}c.fillStyle='#e9d36a';c.beginPath();c.arc(px,py,.9,0,7);c.fill()})}
+ else if(k===4){for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;c.save();c.translate(0,4);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(4,-5,2.4,-9);c.lineTo(4.2,-10.4);c.quadraticCurveTo(2.6,-15,0,-16);c.quadraticCurveTo(-2.6,-15,-4.2,-10.4);c.lineTo(-2.4,-9);c.quadraticCurveTo(-4,-5,0,0);c.fillStyle=i%2?'#3f7d3a':'#4a8b42';c.fill();c.restore()}
+  c.fillStyle='#f2d04a';c.beginPath();c.arc(0,4,2.6,0,7);c.fill()}
+ else if(k===5){[-.5,0,.5].forEach(a=>nnLeaf(c,0,-2,4.4,15,a,'#5a9a44'));c.beginPath();c.ellipse(0,6,10,9.2,0,0,7);c.fillStyle='#f6f3ea';c.fill();c.strokeStyle='rgba(120,110,90,.35)';c.lineWidth=1;c.stroke();
+  c.fillStyle='rgba(190,170,210,.5)';c.beginPath();c.ellipse(0,-1,7,2.4,0,Math.PI,0);c.fill();c.strokeStyle='#d9d2c0';c.beginPath();c.moveTo(0,15);c.lineTo(0,19);c.stroke()}
+ else if(k===6){[-.45,0,.45].forEach(a=>nnLeaf(c,0,-8,4.2,13,a,'#5a9a44'));c.beginPath();c.moveTo(-5.4,-8);c.quadraticCurveTo(-6.4,8,-1.4,19);c.lineTo(1.4,19);c.quadraticCurveTo(6.4,8,5.4,-8);c.closePath();c.fillStyle='#f3f0e6';c.fill();c.strokeStyle='rgba(120,110,90,.35)';c.lineWidth=1;c.stroke();
+  c.strokeStyle='rgba(150,140,120,.4)';c.lineWidth=.8;[[-3,0],[2,6],[-2,11]].forEach(([px,py])=>{c.beginPath();c.moveTo(px,py);c.lineTo(px+2.4,py);c.stroke()})}
+ else if(k===10){c.fillStyle='#4f9a52';[[0,-6],[-5.2,2],[5.2,2]].forEach(([px,py])=>{c.beginPath();c.arc(px,py,5.4,0,7);c.fill()});c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1;[[0,-6],[-5.2,2],[5.2,2]].forEach(([px,py])=>{c.beginPath();c.moveTo(px-2.2,py+.6);c.lineTo(px,py-1.4);c.lineTo(px+2.2,py+.6);c.stroke()});c.strokeStyle='#4f8a46';c.lineWidth=1.6;c.beginPath();c.moveTo(0,2);c.lineTo(1,16);c.stroke()}
+ else if(k===11){c.strokeStyle='#7c9a44';c.lineWidth=2.2;[[-9,-12],[-4,-16],[1,-17],[6,-13],[10,-8]].forEach(([px,py])=>{c.beginPath();c.moveTo(0,16);c.quadraticCurveTo(px*.3,0,px,py);c.stroke()})}
+ else if(k===12){c.fillStyle='#9aa1a8';c.beginPath();c.ellipse(-2,8,10,6.4,-.2,0,7);c.fill();c.fillStyle='#b9bfc5';c.beginPath();c.ellipse(-4,6,5,2.4,-.2,0,7);c.fill();c.fillStyle='#8a9097';c.beginPath();c.ellipse(9,12,4,2.8,0,0,7);c.fill()}
+ else{c.strokeStyle='#b49a62';c.lineWidth=1.8;[[-8,-10],[-2,-15],[4,-12],[9,-6]].forEach(([px,py])=>{c.beginPath();c.moveTo(0,16);c.quadraticCurveTo(px*.5,2,px,py);c.stroke()});c.strokeStyle='#9c8350';[[-5,-4],[6,-2]].forEach(([px,py])=>{c.beginPath();c.moveTo(0,10);c.lineTo(px,py);c.stroke()})}
+ c.restore()}
+function nnLoad(S){const R=NN_ROUND[S.k],W=S.W,H=S.H,top=S.hTop,bot=96,cs=Math.floor(Math.min((W-28)/R.c,(H-top-bot-10)/R.r,84));
+ const bx=Math.round((W-cs*R.c)/2),by=top+Math.max(0,Math.round(((H-top-bot-10)-cs*R.r)/2)),n=R.c*R.r,dec=[];for(let i=0;i<n-7;i++)dec.push(10+(i%4));
+ const kinds=osShuf([0,1,2,3,4,5,6].concat(dec));S.R=R;S.cs=cs;S.bx=bx;S.by=by;
+ S.cells=kinds.map((k,i)=>({k,cx:bx+(i%R.c+.5)*cs,cy:by+(Math.floor(i/R.c)+.5)*cs,gone:false,bad:0,rot:(Math.random()-.5)*.5}));
+ S.next=0;S.rt=0;S.miss=0;S.fly=[];S.win=0;S.slide=.45;S.msg=null}
+const ARC_NANA={name:'七草つみ',sub:'お正月のパズル ・ 春の七草を、歌の順につもう',icon:'star',col:'rgba(120,190,120,.16)',kick:'NANAKUSA',
+ hint:'「せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ」の順にタップ',
+ rules:['畑の中から、春の七草を <b>歌の順</b>（せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ）にタップしてつむ','上に <b>つぎにつむ草</b> が出る。一番かご・二番かごは絵つき、<b>三番かごは名前だけ</b>','順番ちがいや、七草でない草をつむと <b>2秒</b> ふえる。早いほど点が多く、1回もまちがえないと <b>ていねいボーナス</b>','<b>1/5〜1/7は七草の日</b>。3つのかごをそろえると、このスマホに「七草のしるし」が残る（お金やGはもらえません）'],
+ init(S){S.k=0;S.score=0;S.pops=[];S.done=0;S.stamp=false;S.t=0;S.hTop=124;nnLoad(S)},
+ down(S,p){if(S.win>0||S.slide>.2||!S.cells)return;const cs=S.cs;const cell=S.cells.find(q=>!q.gone&&Math.abs(p.x-q.cx)<cs/2&&Math.abs(p.y-q.cy)<cs/2);if(!cell)return;
+  if(cell.k===S.next){cell.gone=true;const still=arcadeStill(),slot=nnSlot(S,S.next);S.fly.push({k:cell.k,x0:cell.cx,y0:cell.cy,x1:slot[0],y1:slot[1],t:still?1:0});S.next++;hap(10);blip(620+S.next*55,.07,.04,'triangle');
+   if(S.next>=7){const tt=S.rt+S.miss*2,add=Math.max(120,1400-Math.floor(tt*25))+(S.miss?0:200);S.score+=add;S.done++;S.win=1.8;S.pops.push({t:'+'+add+(S.miss?'':'　ていねい'),c:'#ffe3a0',l:1.4,x:S.W/2,y:S.H-112});
+    if(S.done>=3&&nnFest()){S.stamp=true;try{localStorage.setItem('nana_stamp_'+nnDay().y,'1')}catch(e){}}
+    setTimeout(()=>blip(988,.12,.04,'triangle'),120);setTimeout(()=>blip(1318,.16,.04,'triangle'),260);hap(26)}}
+  else{cell.bad=.5;S.miss++;S.msg={t:cell.k<7?'まだだよ。つぎは「'+NN_HERB[S.next][0]+'」':'それは七草じゃないよ',l:1.4};S.pops.push({t:'+2秒',c:'#ffb3a0',l:.9,x:cell.cx,y:cell.cy-S.cs*.3});blip(200,.1,.04,'square');hap(18)}},
+ move(){},up(){},key(){},
+ step(S,dt){S.t+=dt;if(!S.cells)return;S.pops=S.pops.filter(p=>(p.l-=dt)>0);if(S.msg&&(S.msg.l-=dt)<=0)S.msg=null;S.cells.forEach(q=>{if(q.bad>0)q.bad=Math.max(0,q.bad-dt)});S.fly.forEach(f=>{f.t=Math.min(1,f.t+dt/.45)});if(S.slide>0)S.slide=Math.max(0,S.slide-dt);
+  if(S.win>0){S.win-=dt;if(S.win<=0){S.win=0;if(S.k>=NN_ROUND.length-1){arcOver();return}S.k++;nnLoad(S)}return}
+  if(S.slide<=0)S.rt+=dt},
+ draw(c,S,W,H,run){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b2a2a');g.addColorStop(.5,'#24382c');g.addColorStop(1,'#33402c');c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(!run||!S.cells)return;const still=arcadeStill(),R=S.R,cs=S.cs;
+  c.textAlign='center';c.fillStyle='rgba(255,240,200,.95)';c.font='900 18px "Zen Maru Gothic"';c.fillText('七草つみ　'+R.n,W/2,70);
+  c.fillStyle='rgba(255,255,255,.6)';c.font='700 11.5px "Zen Kaku Gothic New"';c.fillText((S.k+1)+'/3 ・ '+Math.floor(S.rt+S.miss*2)+'秒'+(S.miss?' ・ まちがい '+S.miss:''),W/2,88);
+  // つぎにつむ草
+  if(S.next<7){const nm=NN_HERB[S.next][0];c.fillStyle='rgba(10,20,14,.55)';const bw=Math.min(W-40,250);c.beginPath();c.roundRect?c.roundRect(W/2-bw/2,96,bw,24,12):c.rect(W/2-bw/2,96,bw,24);c.fill();
+   c.fillStyle='#e8f6d8';c.font='800 13px "Zen Kaku Gothic New"';c.fillText('つぎは「'+nm+'」'+(R.show?'':'（名前だけ）'),W/2+(R.show?11:0),113);if(R.show)nnDraw(c,S.next,W/2-bw/2+18,108,20)}
+  const sl=still?0:S.slide/.45;c.save();c.globalAlpha=1-sl;c.translate(sl*sl*26,0);
+  // 畑（雪の残るあぜ）
+  c.fillStyle='rgba(84,62,40,.55)';c.fillRect(S.bx-6,S.by-6,cs*R.c+12,cs*R.r+12);
+  S.cells.forEach((q,i)=>{const x=q.cx-cs/2,y=q.cy-cs/2;c.fillStyle=(i+Math.floor(i/R.c))%2?'rgba(110,84,54,.55)':'rgba(98,74,48,.55)';c.fillRect(x+1,y+1,cs-2,cs-2);
+   c.fillStyle='rgba(236,242,248,.18)';c.fillRect(x+1,y+1,cs-2,3);
+   if(q.gone)return;let ox=0;if(q.bad>0&&!still)ox=Math.sin(q.bad*40)*2*q.bad;c.save();c.translate(q.cx+ox,q.cy);c.rotate(q.rot*.25);nnDraw(c,q.k,0,0,cs*.78);c.restore();
+   if(q.bad>0){c.strokeStyle='rgba(255,140,120,'+(q.bad*1.6).toFixed(2)+')';c.lineWidth=2;c.strokeRect(x+3,y+3,cs-6,cs-6)}});
+  c.restore();c.globalAlpha=1;
+  // かご
+  const ky=H-62,kw=Math.min(W-24,7*44+16),kx=(W-kw)/2;c.fillStyle='rgba(176,132,74,.85)';c.beginPath();c.moveTo(kx,ky-16);c.lineTo(kx+kw,ky-16);c.lineTo(kx+kw-10,ky+34);c.lineTo(kx+10,ky+34);c.closePath();c.fill();
+  c.strokeStyle='rgba(120,86,44,.8)';c.lineWidth=1;for(let i=1;i<4;i++){const yy=ky-16+i*12.5;c.beginPath();c.moveTo(kx+i*2.5,yy);c.lineTo(kx+kw-i*2.5,yy);c.stroke()}
+  for(let i=0;i<7;i++){const [sx,sy]=nnSlot(S,i);if(i>=S.next){c.fillStyle='rgba(255,255,255,.75)';c.font='700 9.5px "Zen Kaku Gothic New"';c.fillText(NN_HERB[i][0],sx,sy+24)}}
+  S.fly.forEach(f=>{const e=still?1:1-Math.pow(1-f.t,3),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(e*Math.PI)*40,sc=still?1:(f.t<.18?1+f.t:1.18-.18*e);nnDraw(c,f.k,x,y,34*sc)});
+  if(S.win>0){const wa=1-S.win/1.8;if(!still&&wa<.6){const gx=kx+kw*(wa/.6),gg=c.createLinearGradient(gx-30,0,gx+30,0);gg.addColorStop(0,'rgba(255,230,160,0)');gg.addColorStop(.5,'rgba(255,230,160,.35)');gg.addColorStop(1,'rgba(255,230,160,0)');c.fillStyle=gg;c.fillRect(kx,ky-16,kw,50)}
+   c.globalAlpha=Math.min(1,wa*3);c.fillStyle='#ffe3a0';c.font='900 15px "Zen Maru Gothic"';c.fillText(S.k>=2?'七草、ぜんぶそろいました':'七草、そろいました',W/2,ky-28-(still?0:Math.min(1,wa*3)*6));c.globalAlpha=1}
+  if(S.msg){c.globalAlpha=Math.min(1,S.msg.l*2);c.fillStyle='#ffd0c0';c.font='800 12px "Zen Kaku Gothic New"';c.fillText(S.msg.t,W/2,S.by-12);c.globalAlpha=1}
+  else if(S.k===0&&S.rt<5&&S.next===0){c.fillStyle='rgba(255,255,255,.55)';c.font='700 11.5px "Zen Kaku Gothic New"';c.fillText('歌の順に、タップしてつもう',W/2,S.by-12)}
+  S.pops.forEach(p=>{c.globalAlpha=Math.min(1,p.l*2);c.fillStyle=p.c;c.font='900 15px "Zen Maru Gothic"';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=3;const y=p.y-(still?0:(1.4-p.l)*18);c.strokeText(p.t,p.x,y);c.fillText(p.t,p.x,y)});c.globalAlpha=1}};
+function nnSlot(S,i){const W=S.W,H=S.H,kw=Math.min(W-24,7*44+16),kx=(W-kw)/2;return [kx+8+(kw-16)*(i+.5)/7,H-62]}
+ARC['nanakusa']=ARC_NANA;LV_NAMES['nanakusa']='七草つみ';
+function nnCard(){let st=false;try{st=localStorage.getItem('nana_stamp_'+nnDay().y)==='1'}catch(e){}const f=nnFest(),t=nnDay(),soon=t.m===12||(t.m===1&&t.d<5);
+ return '<button class="os-card nn-card'+(f?' fest':'')+'" type="button" data-nn="1"><span class="nn-e" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><path d="M24 40V16" stroke="#5f8f43" stroke-width="2"/><path d="M24 22c-8-2-10-9-9-14 6 1 9 6 9 14zM24 28c7-2 10-8 9-13-6 1-9 6-9 13z" fill="#71bf58"/><ellipse cx="24" cy="38" rx="9" ry="6" fill="#f3f0e6"/></svg></span><span class="os-t"><small>'+(f?'きょうは七草の日（1/5〜1/7）':soon?'お正月のパズル・1/7は七草の日':'お正月のパズル')+'</small><b>七草つみ</b><span>春の七草を、歌の順につもう</span></span><span class="sk-b">'+(st?'<i class="ht-st">七草のしるし</i>':'')+'ベスト <u>'+(+(localStorage.getItem('nanakusa_best')||0))+'</u></span></button>'}
 const SK_EMB={
  haru:'<svg viewBox="0 0 48 48" width="46" height="46"><g fill="none" stroke="#ff9ec0" stroke-width="2.2" stroke-linejoin="round">'+[0,72,144,216,288].map(a=>'<path transform="rotate('+a+' 24 24)" d="M24 24C18 18 18 9 24 6c6 3 6 12 0 18z"/>').join('')+'</g><circle cx="24" cy="24" r="3" fill="#ffd3e2"/></svg>',
  natsu:'<svg viewBox="0 0 48 48" width="46" height="46"><g fill="none" stroke="#7cc8ff" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="19" r="7"/><path d="M24 6v3M13 10l2 2M35 10l-2 2M9 19h3M36 19h3"/><path d="M6 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0M6 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/></g></svg>',
@@ -13327,10 +13407,11 @@ function skRowH(){const k=skNow();return '<button class="sk-row" type="button" o
 function htCard(){let st=false;try{st=localStorage.getItem('hatsu_stamp_'+htDay().y)==='1'}catch(e){}const f=htFest(),t=htDay(),soon=t.m===12||(t.m===1&&t.d<2);
  return '<button class="os-card ht-card'+(f?' fest':'')+'" type="button" data-ht="1"><span class="ht-e" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><path d="M4 40L18 18h12l14 22z" fill="#3d5a8a"/><path d="M18 18h12v6H18z" fill="#eef3fb"/><circle cx="37" cy="11" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/></svg></span><span class="os-t"><small>'+(f?'きょうは初夢の日（1/2〜1/4）':soon?'お正月のパズル・1/2〜1/4は初夢の日':'お正月のパズル')+'</small><b>はつゆめ影あわせ</b><span>一富士・二鷹・三茄子の影に、形をまわして合わせよう</span></span><span class="sk-b">'+(st?'<i class="ht-st">初夢のしるし</i>':'')+'ベスト <u>'+(+(localStorage.getItem('hatsuyume_best')||0))+'</u></span></button>'}
 function openShiki(){openSheet('shiki',{icon:'star',title:'四季のあそび',sub:'季節をえらんで遊ぼう。冬とお正月のパズルもあるよ',color:'rgba(255,190,150,.16)'});const now=skNow();
- $('shBody').innerHTML='<p class="sk-lead">かごを左右に動かそう。季節ごとに集めるものが変わるよ。</p><div class="sk-grid">'+SK_ORDER.map((k,i)=>{const s=SK[k],b=+(localStorage.getItem('shiki_'+k+'_best')||0);return '<button class="sk-card sk-'+k+(k===now?' now':'')+'" data-sk="'+k+'" style="--d:'+(i*.06).toFixed(2)+'s;--sc:'+s.c+'">'+(k===now?'<i class="sk-now">いまの季節</i>':'')+'<span class="sk-e">'+SK_EMB[k]+'</span><b>'+s.n+'<small>'+s.t+'</small></b><span class="sk-d">'+esc(s.d)+'</span><span class="sk-b">ベスト <u>'+b+'</u></span></button>'}).join('')+'</div><button class="os-card" type="button" data-os="1"><span class="os-e" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="os-t"><small>冬だけのパズル</small><b>おせちづめ！</b><span>お重に、たて・よこ同じものが1つずつになるように詰めよう</span></span><span class="sk-b">ベスト <u>'+(+(localStorage.getItem('osechi_best')||0))+'</u></span></button>'+htCard()+'<p class="sk-note">記録はランキングに残ります。お金やGはもらえません。</p>';
+ $('shBody').innerHTML='<p class="sk-lead">かごを左右に動かそう。季節ごとに集めるものが変わるよ。</p><div class="sk-grid">'+SK_ORDER.map((k,i)=>{const s=SK[k],b=+(localStorage.getItem('shiki_'+k+'_best')||0);return '<button class="sk-card sk-'+k+(k===now?' now':'')+'" data-sk="'+k+'" style="--d:'+(i*.06).toFixed(2)+'s;--sc:'+s.c+'">'+(k===now?'<i class="sk-now">いまの季節</i>':'')+'<span class="sk-e">'+SK_EMB[k]+'</span><b>'+s.n+'<small>'+s.t+'</small></b><span class="sk-d">'+esc(s.d)+'</span><span class="sk-b">ベスト <u>'+b+'</u></span></button>'}).join('')+'</div><button class="os-card" type="button" data-os="1"><span class="os-e" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="os-t"><small>冬だけのパズル</small><b>おせちづめ！</b><span>お重に、たて・よこ同じものが1つずつになるように詰めよう</span></span><span class="sk-b">ベスト <u>'+(+(localStorage.getItem('osechi_best')||0))+'</u></span></button>'+htCard()+nnCard()+'<p class="sk-note">記録はランキングに残ります。お金やGはもらえません。</p>';
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('shiki_'+b.dataset.sk)});
  document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('osechi')});
  document.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('hatsuyume')});
+ document.querySelectorAll('[data-nn]').forEach(b=>b.onclick=()=>{hap(8);sfx.open();arcSheet('nanakusa')});
  if(settings.motion!==false&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.body.classList.contains('lowfx'))document.querySelectorAll('.sk-b u').forEach(u=>{const v=+u.textContent;if(v>0)setTimeout(()=>countUp(u,v),300)})}
 
 // 一度閉じた盤面の結果が、次のプレイに割りこまないようにする
@@ -14663,6 +14744,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/27',items:[['','お正月のパズル「七草つみ」','「四季のあそび」に新しいパズル。畑の中から、春の七草（せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ）を歌の順にタップしてつみます。一番かご・二番かごは「つぎにつむ草」の絵が出て、三番かごは名前だけ。まちがえると2秒ふえます。1/5〜1/7の「七草の日」に3つのかごをそろえると、このスマホに「七草のしるし」が残ります（お金やGはもらえません）。'],['','ツナガル：お正月の書き出しと、年の区切り','ツナガルの「ことば札」に、年末年始の書き出し（「ことしいちばんの思い出は」「あけましておめでとう」など）を押して入れられるようにしました。ホームで2027年の投稿と2026年の投稿のあいだに、年の区切りが出ます。']]},
  {date:'12/26 お昼',items:[['','フレンドに年賀状','「なかま」から、フレンドに2027年の年賀状を送れるようになりました。5つのはがき（朱の判・初日の出・梅・藍と金・未）から選んで、ひとこと（60字まで）を書きます。1月1日の0時に相手にとどきます（それまでは何度でも書きなおせます）。年賀状はえらんだフレンドにだけ見えます。1月7日まで送れて、1月15日まで見られます。'],['','地球戦争：サーバー2で軍を送れない不具合を直しました','12/26の11時半ごろから、サーバー2で軍を動かすと「geo_army」というエラーが出ていました。要望箱で教えてもらい、すぐに直しました。'],['','ツナガル：写真のわくを、横長・縦長の写真でも同じ太さに','横長（16:9）の写真では、わくの線や判が細く小さく見えていたので、写真の形にあわせて太さをそろえました。']]},
  {date:'12/26',items:[['','お正月のパズル「はつゆめ影あわせ」','「四季のあそび」に新しいパズル。一富士・二鷹・三茄子の影に、下の形をドラッグで運んで、タップでまわして合わせます。3つの影を早く完成させるほど点が多くなります。1/2〜1/4の「初夢の日」に2つ以上完成させると、このスマホに「初夢のしるし」が残ります（お金やGはもらえません）'],['','対戦の参加額を自由に','ビジネスの星の対戦ロビー（ポーカー・ダイスなど）で、部屋を作るときの参加額を1万円〜1億円のあいだで自由に入れられるようになりました。「1億」のボタンも足しました（要望箱から）'],['','ツナガル：ひとこまにも「ことば札」','文字だけのひとこまを、和紙・藍・朱のふち・雪・夜・抹茶の札にしてのせられます。ひとこまを作る画面の「ことば札」から']]},
  {date:'12/25 お昼',items:[['','ツナガル：「ことば札」','文字だけの短い投稿（80字まで）を、和紙・藍・朱のふち・雪・夜・抹茶の6つの紙の札にして投稿できるようになりました。投稿画面の「ことば札」から。札は2回タップでいいねできます。'],['','ホームに「2027年まで あと◯日」','12/26から大みそかまで、ホームの「きょうのこと」に年越しまでの日数が出ます。1/1〜1/3は新年のあいさつに変わります。'],['','銀河オークション：のこりの数と「出品休止中」','自動入札の欄に、まだ出品していない称号の数を出すようにしました。出品がない日は、ホームに「出品休止中（準備中）」と出ます。'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8つ・アワセロ！のお題2つを足しました。']]},
@@ -14676,7 +14758,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'306',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'307',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -14781,6 +14863,9 @@ body.lowfx .os-card{animation-duration:.01s;animation-delay:0s}
 .ht-card .ht-e{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:rgba(10,14,40,.55);grid-row:span 2}
 .ht-card.fest{border-color:rgba(255,211,106,.6)}.ht-card .os-t small{letter-spacing:.06em}
 .ht-card .ht-st{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:5px;border:1px solid rgba(255,211,106,.6);color:#ffe3a0;font-style:normal;font-size:10.5px}
+.nn-card{border-color:rgba(130,200,130,.32);background:linear-gradient(120deg,rgba(26,52,36,.72),rgba(58,62,34,.6));animation-delay:.46s}
+.nn-card .nn-e{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:rgba(10,26,16,.55);grid-row:span 2}
+.nn-card.fest{border-color:rgba(255,211,106,.6)}.nn-card .os-t small{letter-spacing:.06em}
 .sk-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 16%,transparent),rgba(255,255,255,.02));color:var(--ink);text-align:left;font:inherit;animation:skIn .42s cubic-bezier(.2,.8,.3,1) var(--d) both;transition:transform .15s ease}
 .sk-card:active{transform:scale(.97)}.sk-card.now{border-color:var(--sc);box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 40%,transparent) inset}
 .sk-card b{font-size:22px;font-family:'Zen Maru Gothic';display:flex;align-items:baseline;gap:6px;color:var(--sc)}.sk-card b small{font-size:12px;color:var(--ink);font-family:inherit}
@@ -15302,7 +15387,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=306" defer></script>
+<script src="v140.js?v=307" defer></script>
 <link rel="stylesheet" href="ui-account.css?v=301">
 <script src="ui-account.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-community.css?v=301">
@@ -15311,7 +15396,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=303">
-<script src="ui-earth.js?v=306" defer></script>
+<script src="ui-earth.js?v=307" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">

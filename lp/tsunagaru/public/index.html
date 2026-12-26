@@ -414,6 +414,8 @@ a{color:inherit}
 .chips button.on{background:#f8e6de;border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
 .chips.tm button{font-size:13px}
 /* 新しい投稿のお知らせ・固定投稿・下書き */
+.yearln{display:flex;align-items:center;gap:10px;margin:10px 4px 16px;color:var(--ai);font:700 12px var(--got);letter-spacing:.06em;animation:seenIn .5s cubic-bezier(.2,.8,.3,1) both}.yearln:before,.yearln:after{content:"";flex:1;height:1px;background:currentColor;opacity:.4;transform-origin:center;animation:seenLn .7s .12s cubic-bezier(.2,.8,.3,1) both}.yearln b{order:-1;font:800 15px var(--min,serif);letter-spacing:.12em;color:var(--shu)}.yearln span{white-space:nowrap}@media (prefers-reduced-motion:reduce){.yearln,.yearln:before,.yearln:after{animation:none}}
+.fd-hint{margin-top:10px}.fd-hint small{display:block;color:var(--sub);font:600 11px var(--got);letter-spacing:.06em;margin-bottom:6px}.fd-hint div{display:flex;flex-wrap:wrap;gap:6px}.fd-hint button{border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 12.5px var(--got);cursor:pointer;animation:fhIn .3s cubic-bezier(.2,.8,.3,1) both;transition:transform .15s,opacity .2s}.fd-hint button:active{transform:scale(.94)}.fd-hint button.used{opacity:.45}@keyframes fhIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fd-hint button{animation:none}}
 .seenln{display:flex;align-items:center;gap:10px;margin:6px 4px 14px;color:var(--shu);font:700 12px var(--got);letter-spacing:.06em;animation:seenIn .5s cubic-bezier(.2,.8,.3,1) both}.seenln:before,.seenln:after{content:"";flex:1;height:1px;background:currentColor;opacity:.45;transform-origin:center;animation:seenLn .7s .12s cubic-bezier(.2,.8,.3,1) both}.seenln span{white-space:nowrap}.seenln small{order:3;white-space:nowrap;color:var(--sub);font-weight:600;font-size:11px}.seenln:after{order:2}@keyframes seenIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@keyframes seenLn{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.seenln,.seenln:before,.seenln:after{animation:none}}
 .newpill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;transform:translateX(-50%);border:0;border-radius:999px;padding:9px 18px;background:var(--ai);color:#fff;font:700 13.5px var(--got);letter-spacing:.04em;box-shadow:0 10px 24px -10px rgba(20,30,50,.55);animation:npIn .42s cubic-bezier(.2,.9,.3,1.2) both;cursor:pointer}
 .newpill::before{content:"";display:inline-block;width:7px;height:7px;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateY(1px) rotate(45deg);margin-right:8px}
@@ -723,6 +725,14 @@ async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h
   var seen={},all=[];R.forEach(function(a){a.forEach(function(p){if(!seen[p.id]){seen[p.id]=1;all.push(p)}})});all.sort(function(a,b){return b.id-a.id});
   var fl=$("tgfl");if(!fl)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
   all.slice(0,40).forEach(function(p){fl.appendChild(postEl(p))})}
+/* v307：ことば札の書き出し（年末年始はお正月のことば）と、年をまたぐところの区切り */
+function fdHints(){var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate(),ny=(m===12&&dd>=26)||(m===1&&dd<=7);
+  var L=ny?(m===12?["ことしいちばんの思い出は","ことし、がんばったこと","来年やってみたいこと","よいお年を"]:["あけましておめでとう","ことしの目標は","ことしやってみたいこと","ことしもよろしく"]):["きょうのひとこと","最近うれしかったこと","好きなことば","あしたの楽しみ"];
+  return '<div class="fd-hint"><small>'+(ny?"お正月の書き出し":"書き出し")+'</small><div>'+L.map(function(t,i){return '<button type="button" data-fh="'+esc(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">'+esc(t)+'</button>'}).join("")+'</div></div>'}
+function jstYear(at){var t=Date.parse(at);return isNaN(t)?0:new Date(t+9*36e5).getUTCFullYear()}
+function yearMark(box){box.querySelectorAll(".yearln").forEach(function(x){x.remove()});var prev=0;
+  [].forEach.call(box.children,function(el){if(!el.classList||!el.classList.contains("post")||!el.dataset.y)return;var y=+el.dataset.y;
+    if(prev&&y&&y<prev){var d=document.createElement("div");d.className="yearln";d.innerHTML='<b>'+y+'</b><span>ここから下は、'+y+'年の投稿</span>';el.parentNode.insertBefore(d,el)}if(y)prev=y})}
 /* 「ここまで読んだ」の区切り：前に開いたときのいちばん上の投稿に札を出す（v289） */
 function seenKey(m){return "tg_seen_"+m+"_"+(ME&&ME.id||"")}
 function seenMark(box,m,list){var k=seenKey(m),last=0;try{last=+localStorage.getItem(k)||0}catch(e){}
@@ -737,7 +747,8 @@ async function loadFeed(box,o,append){
   try{var list=await rpc("tg_feed",{p_mode:o.mode,p_user:o.user||null,p_before:o.before||null,p_lim:20});
     if(!append)box.innerHTML="";var mb=box.querySelector(".more");if(mb)mb.remove();
     if(!list.length&&!append){box.innerHTML=emptyFeed(o.mode);return}
-    list.forEach(function(p){box.appendChild(postEl(p))});
+    list.forEach(function(p){var el=postEl(p);var y=jstYear(p.at);if(y)el.dataset.y=y;box.appendChild(el)});
+    try{yearMark(box)}catch(e){}
     if(!append&&!o.user&&(o.mode==="new"||o.mode==="follow"))seenMark(box,o.mode,list);
     if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
   }catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>';err(e)}}
@@ -983,7 +994,8 @@ function compose(card,preset){if(needLogin())return;PICS=[];
       pq.querySelectorAll("[data-ph]").forEach(function(x){x.onclick=function(){hap(6);POLL.h=+x.dataset.ph;pq.querySelectorAll("[data-ph]").forEach(function(y){y.classList.toggle("on",y===x)})}});upd()};
     var drawFD=function(){var ib=ov.querySelector(".bar .ib"),cb=ov.querySelector("#cpFd"),cq2=ov.querySelector("#cpQ");if(cb)cb.classList.toggle("on",!!FD);if(ib)ib.style.display=FD||POLL?"none":"";if(cq2)cq2.style.display=FD?"none":"";var cc=ov.querySelector("#cpC");if(cc)cc.textContent=FD?"":"写真4枚まで";
       if(!FD){fp.hidden=true;fp.innerHTML="";upd();return}fp.hidden=false;
-      fp.innerHTML='<div class="fd-pick" role="group" aria-label="札の種類">'+FUDA.map(function(f){return '<button type="button" class="fd-'+f[0]+'" data-fs="'+f[0]+'" data-n="'+f[1]+'" aria-label="'+f[1]+'" aria-pressed="'+(FD===f[0])+'"></button>'}).join("")+'</div><div class="fd-pv">'+fudaHtml(FD,"x")+'</div>';
+      fp.innerHTML='<div class="fd-pick" role="group" aria-label="札の種類">'+FUDA.map(function(f){return '<button type="button" class="fd-'+f[0]+'" data-fs="'+f[0]+'" data-n="'+f[1]+'" aria-label="'+f[1]+'" aria-pressed="'+(FD===f[0])+'"></button>'}).join("")+'</div><div class="fd-pv">'+fudaHtml(FD,"x")+'</div>'+fdHints();
+      fp.querySelectorAll("[data-fh]").forEach(function(b){b.onclick=function(){hap(5);var t=b.dataset.fh,v=ta.value;if(v.indexOf(t)>=0){ta.focus();return}var nv=(v.trim()?v.replace(/\s+$/,"")+"\n":"")+t;if(nv.length>80){toast("札は80字までです");return}ta.value=nv;b.classList.add("used");upd();ta.focus();try{ta.setSelectionRange(nv.length,nv.length)}catch(e){}}});
       fp.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){hap(6);FD=b.dataset.fs;fp.querySelectorAll("[data-fs]").forEach(function(y){y.setAttribute("aria-pressed",y===b)});var pv=fp.querySelector(".fd-pv");pv.classList.add("sw");setTimeout(function(){pv.innerHTML=fudaHtml(FD,"x");upd();requestAnimationFrame(function(){pv.classList.remove("sw")})},matchMedia("(prefers-reduced-motion: reduce)").matches?0:120)}});upd()};
     var cfd=ov.querySelector("#cpFd");if(cfd)cfd.onclick=function(){if(PICS.length){toast("ことば札には写真はつけられません");return}if(POLL){POLL=null;drawPQ()}hap(6);FD=FD?null:"washi";drawFD();ta.focus()};
     var cq=ov.querySelector("#cpQ");if(cq)cq.onclick=function(){if(PICS.length){toast("アンケートには写真はつけられません");return}hap(6);if(!POLL){POLL={o:["",""],h:24};drawPQ();var f0=pq.querySelector(".pq-o");if(f0)setTimeout(function(){(ta.value.trim()?f0:ta).focus()},60)}};
