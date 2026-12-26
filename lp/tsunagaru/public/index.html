@@ -1031,7 +1031,7 @@ function peApply(d,f){if(!f)return;var a=d.data,n=a.length,i,r,g,b,l;
 /* v302：写真の「わく」。すべてキャンバスの線と形だけで描く（画像ファイルなし） */
 var PE_W=[["なし",""],["雪","snow"],["年賀","nenga"],["和紙","washi"],["フィルム","film"],["藍の線","ai"]];
 function peRnd(seed){var x=seed||1;return function(){x=(x*16807)%2147483647;return (x-1)/2147483646}}
-function peFrame(g,w,h,f){if(!f)return;var s=Math.min(w,h),i,R;g.save();
+function peFrame(g,w,h,f){if(!f)return;var s=Math.min(Math.sqrt(w*h),Math.min(w,h)*1.4),i,R;g.save();
   if(f==="snow"){var gr=g.createLinearGradient(0,0,0,h*.2);gr.addColorStop(0,"rgba(255,255,255,.3)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,w,h*.2);
     g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=Math.max(1,s*.006);var q=s*.035;g.strokeRect(q,q,w-q*2,h-q*2);
     R=peRnd(7);for(i=0;i<34;i++){var x=R()*w,y=i<22?R()*h*.24:R()*h,r=s*(.004+R()*.009);if(i>=22&&x>w*.18&&x<w*.82&&y>h*.2&&y<h*.82)continue;g.fillStyle="rgba(255,255,255,"+(.5+R()*.45).toFixed(2)+")";g.beginPath();g.arc(x,y,r,0,7);g.fill()}

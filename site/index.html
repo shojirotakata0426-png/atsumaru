@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v305',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v306',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2935,7 +2935,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 <link rel="stylesheet" href="biz-home.css?v=284">
 <link rel="stylesheet" href="biz-markets.css?v=284">
 <link rel="stylesheet" href="biz-games.css?v=284">
-<link rel="stylesheet" href="biz-arena.css?v=305">
+<link rel="stylesheet" href="biz-arena.css?v=306">
 <link rel="stylesheet" href="biz-society.css?v=284">
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -3571,7 +3571,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=305-move';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=306';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -11627,11 +11627,11 @@ async function loginBonus(){if(!me)return;acLoad();ttlCheck();try{pushResync();p
 function friendRow(f){const on=isOnline(f.id),u=dmUnread[f.id]||0;return '<button class="fr" data-fid="'+f.id+'"><span class="fr-av'+(on?' on':'')+'">'+avH(f.avatar,'l')+'</span><div class="fr-t"><b>'+esc(f.name)+ttlB(f.id)+'</b><span>'+(f.handle?'<em class="hd mono">@'+esc(f.handle)+'</em>':'')+(on?'<em class="on">オンライン</em>':f.last_seen?'<em class="ago">'+agoTxt(f.last_seen)+'</em>':esc(f.bio||''))+'</span></div>'+(u?'<em class="cnt">'+u+'</em>':'')+'<span class="fr-go">'+ICON.chat+'</span></button>'}
 function renderFriends(){const el=$('frBody');if(!el)return;const inc=FR.filter(f=>f.incoming),acc=FR.filter(f=>f.status==='accepted').sort(frRecent),sent=FR.filter(f=>f.status==='pending'&&!f.incoming);const h=me.handle||'';
   morph(el,'<div class="stg"><div class="idcard"><i class="idc-holo"></i><div class="idc-av">'+avH(me.avatar,'xl')+'</div><div class="idc-r"><small class="mono">ATSUMARU ID</small><b class="mono">@'+esc(h||'未設定')+'</b><span>'+esc(me.name)+'</span></div><button class="icb2" id="idShare" aria-label="IDをシェア">'+ICON.send+'</button></div>'+
-    (typeof onlRailHTML==='function'?onlRailHTML():'')+campBanner()+'<button class="iv-ban" id="ivBan"><span class="iv-ban-sky"><i></i><i></i><i></i></span><span class="iv-ban-t"><b>友だちを招待しよう</b><small>入った友だちとは自動でフレンドに。月間1位は称号</small></span><em>›</em></button>'+'<div class="hdl srch"><span>@</span><input id="idIn" maxlength="16" placeholder="友だちのIDでさがす" autocapitalize="none" autocomplete="off" spellcheck="false"><button type="button" id="idGo">さがす</button></div><div id="frSug">'+frSugHTML()+'</div>'+
+    (typeof onlRailHTML==='function'?onlRailHTML():'')+(typeof nengaBanner==='function'?nengaBanner():'')+campBanner()+'<button class="iv-ban" id="ivBan"><span class="iv-ban-sky"><i></i><i></i><i></i></span><span class="iv-ban-t"><b>友だちを招待しよう</b><small>入った友だちとは自動でフレンドに。月間1位は称号</small></span><em>›</em></button>'+'<div class="hdl srch"><span>@</span><input id="idIn" maxlength="16" placeholder="友だちのIDでさがす" autocapitalize="none" autocomplete="off" spellcheck="false"><button type="button" id="idGo">さがす</button></div><div id="frSug">'+frSugHTML()+'</div>'+
     (inc.length?'<div class="sec-t">フレンド申請がきています <em class="pill-n">'+inc.length+'</em></div><div class="list">'+inc.map(f=>'<div class="frq">'+avH(f.avatar,'l',f.id)+'<div class="fr-t"><b>'+esc(f.name)+ttlB(f.id)+'</b><span>'+(f.handle?'@'+esc(f.handle):esc(f.bio||''))+'</span></div><button class="mini ok" data-acc="'+f.id+'">'+ICON.check+' 承認</button><button class="mini" data-dec="'+f.id+'">'+ICON.x+'</button></div>').join('')+'</div>':'')+
     '<div class="sec-t">フレンド <em class="pill-n">'+acc.length+'</em>'+(acc.filter(f=>isOnline(f.id)).length?' <em class="pill-on">● '+acc.filter(f=>isOnline(f.id)).length+'人オンライン</em>':'')+'</div>'+(acc.length?'<div class="list">'+acc.map(friendRow).join('')+'</div>':!frLoaded?'<div class="mo-load" aria-label="読みこみ中"><i></i><i></i><i></i></div>':'<div class="empty big"><div class="em-art">'+avH('av:12','xl')+avH('av:4','xl')+'</div><b>まだフレンドがいません</b><span>友だちのIDでさがすか、広場やゲームで会った人のアイコンをタップしてみよう</span></div>')+
     (sent.length?'<div class="sec-t">申請中</div><div class="list">'+sent.map(f=>'<div class="frq">'+avH(f.avatar,'l',f.id)+'<div class="fr-t"><b>'+esc(f.name)+ttlB(f.id)+'</b><span>相手の承認を待っています</span></div><span class="wait-dots"><i></i><i></i><i></i></span></div>').join('')+'</div>':'')+'</div>');
-  $('ivBan').onclick=openInvite;frSuggest();$('idShare').onclick=()=>shareText('アツマルでフレンドになろう！\nぼくのID：@'+h+'\n'+appLink());
+  $('ivBan').onclick=openInvite;try{nengaWire()}catch(e){}frSuggest();$('idShare').onclick=()=>shareText('アツマルでフレンドになろう！\nぼくのID：@'+h+'\n'+appLink());
   const go=async()=>{const v=$('idIn').value.trim().toLowerCase().replace(/^@/,'');if(!/^[a-z0-9_]{3,15}$/.test(v)){toast('IDは半角英数字と _ で3〜15文字だよ');return}if(v===h){toast('それは自分のIDだよ');return}
     const{data}=await sb.rpc('find_by_handle',{h:v});if(!data){toast('@'+v+' は見つかりませんでした');$('idIn').parentNode.classList.add('shake');setTimeout(()=>$('idIn').parentNode.classList.remove('shake'),500);return}openProfile(data.id)};
   $('idGo').onclick=go;$('idIn').onkeydown=e=>{if(e.key==='Enter')go()};$('idIn').oninput=(e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_@]/g,'')});
@@ -12415,7 +12415,7 @@ function stampSVG(id){const s=ST_ALL[id];if(!s)return '';const E={
   '<g fill="#2a1d2e">'+E+'</g>'+M+X+'<text x="50" y="96" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="#fff" stroke="#2a1d2e" stroke-width="4" paint-order="stroke">'+esc(s.t)+'</text></svg>'}
 const stCode=id=>'[st:'+id+']';
 function stParse(t){const m=/^\[st:([a-z0-9_]+)\]$/.exec(String(t||'').trim());return m&&ST_ALL[m[1]]?m[1]:null}
-const LP_HOSTS=['akarimonkiri','fusumawari','kasahiraki','kodamabako','hitomezukan','karakuridayori','tsuriai','orrivaeq','hoshidome','machigai','tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic','furudome','yukikoro','lunafelt','shikimusubi-atm','yukutoshi'];
+const LP_HOSTS=['fukuwarai-vu4','akarimonkiri','fusumawari','kasahiraki','kodamabako','hitomezukan','karakuridayori','tsuriai','orrivaeq','hoshidome','machigai','tsunagaru-578','ichiji','kokoiro','asobi-hub','treedeco','koi-e62','zense-7mi','post-cwx','yosegaki-epm','kentei','nonai','hayami','matome-2f7','omikujicho','tsuchihyo-xze','passbomb','mikanhockey','seenostop','yomiai-3wt','dotnenga','yukimichi-c3p','posemosaic','furudome','yukikoro','lunafelt','shikimusubi-atm','yukutoshi'];
 function lpParse(t){const m=String(t||'').match(/^【([^】\n]{1,24})】([^\n]{1,90})\n(https:\/\/([a-z0-9-]+)\.pages\.dev\/[^\s"'<>]{0,160})$/);return m&&LP_HOSTS.includes(m[4])?{site:m[1],res:m[2],url:m[3]}:null}
 function lpCardH(o){return '<a class="lpc" href="'+esc(o.url)+'" target="_blank" rel="noopener"><small>'+esc(o.site)+'</small><b>'+esc(o.res)+'</b><span>自分もやってみる<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></span></a>'}
 function msgBody(t){const id=stParse(t);if(id)return '<span class="stw">'+stampSVG(id)+'</span>';const lp=lpParse(t);return lp?lpCardH(lp):esc(t)}
@@ -14663,6 +14663,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/26 お昼',items:[['','フレンドに年賀状','「なかま」から、フレンドに2027年の年賀状を送れるようになりました。5つのはがき（朱の判・初日の出・梅・藍と金・未）から選んで、ひとこと（60字まで）を書きます。1月1日の0時に相手にとどきます（それまでは何度でも書きなおせます）。年賀状はえらんだフレンドにだけ見えます。1月7日まで送れて、1月15日まで見られます。'],['','地球戦争：サーバー2で軍を送れない不具合を直しました','12/26の11時半ごろから、サーバー2で軍を動かすと「geo_army」というエラーが出ていました。要望箱で教えてもらい、すぐに直しました。'],['','ツナガル：写真のわくを、横長・縦長の写真でも同じ太さに','横長（16:9）の写真では、わくの線や判が細く小さく見えていたので、写真の形にあわせて太さをそろえました。']]},
  {date:'12/26',items:[['','お正月のパズル「はつゆめ影あわせ」','「四季のあそび」に新しいパズル。一富士・二鷹・三茄子の影に、下の形をドラッグで運んで、タップでまわして合わせます。3つの影を早く完成させるほど点が多くなります。1/2〜1/4の「初夢の日」に2つ以上完成させると、このスマホに「初夢のしるし」が残ります（お金やGはもらえません）'],['','対戦の参加額を自由に','ビジネスの星の対戦ロビー（ポーカー・ダイスなど）で、部屋を作るときの参加額を1万円〜1億円のあいだで自由に入れられるようになりました。「1億」のボタンも足しました（要望箱から）'],['','ツナガル：ひとこまにも「ことば札」','文字だけのひとこまを、和紙・藍・朱のふち・雪・夜・抹茶の札にしてのせられます。ひとこまを作る画面の「ことば札」から']]},
  {date:'12/25 お昼',items:[['','ツナガル：「ことば札」','文字だけの短い投稿（80字まで）を、和紙・藍・朱のふち・雪・夜・抹茶の6つの紙の札にして投稿できるようになりました。投稿画面の「ことば札」から。札は2回タップでいいねできます。'],['','ホームに「2027年まで あと◯日」','12/26から大みそかまで、ホームの「きょうのこと」に年越しまでの日数が出ます。1/1〜1/3は新年のあいさつに変わります。'],['','銀河オークション：のこりの数と「出品休止中」','自動入札の欄に、まだ出品していない称号の数を出すようにしました。出品がない日は、ホームに「出品休止中（準備中）」と出ます。'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8つ・アワセロ！のお題2つを足しました。']]},
  {date:'12/25',items:[['','銀河オークションが再開！ 第2弾の称号18種','30個の称号がぜんぶ落札されて、12/22から出品がお休みになっていました。新しく「星雲のオーナー」「天の川の船長」「新年の大富豪」など18個の称号を用意して、きょうから毎日1つずつ出品します（どれも世界に1つだけ。ビジネスの星のホームから）。'],['','地球戦争：国土がなくなった国を、うすく表示','核などで州がひとつもなくなったプレイヤーの国が、外交の画面で「ふつうの国」のように並んでいました。いまは「国土なし」と出て、一覧の下のほうにうすく並びます（要望箱から）。'],['','ツナガル：ひとこまの写真にも「わく」','ひとこまで写真をえらぶと、雪・年賀・和紙・フィルム・藍の線の5つのわくをつけられるようになりました。'],['','相談の返事について','バグ・こまったことの相談の画面に、運営が読む時間（毎日0時ごろと12時ごろ）を書きました。バグの相談から先に返事をします。']]},
@@ -14675,7 +14676,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'305',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'306',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15301,7 +15302,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=305" defer></script>
+<script src="v140.js?v=306" defer></script>
 <link rel="stylesheet" href="ui-account.css?v=301">
 <script src="ui-account.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-community.css?v=301">
@@ -15310,7 +15311,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=303">
-<script src="ui-earth.js?v=305" defer></script>
+<script src="ui-earth.js?v=306" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -15434,6 +15435,119 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   }
   wait();
 }catch(e){}})();
+</script>
+<style>
+/* v306 年賀状 */
+.ng-ban{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(232,190,110,.32);background:linear-gradient(120deg,#2a1414,#3b1d16 55%,#22161f);color:#fff4e3;text-align:left;overflow:hidden;animation:ngIn .5s cubic-bezier(.2,.8,.2,1) both}
+.ng-ban:active{transform:scale(.98)}
+.ng-ban .ng-mini{flex:0 0 auto;width:40px;height:52px;border-radius:5px;background:#f6efe2;box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative;transform:rotate(-6deg)}
+.ng-ban .ng-mini:after{content:'';position:absolute;right:6px;bottom:7px;width:11px;height:11px;border-radius:2px;background:#c8372d}
+.ng-ban .ng-mini:before{content:'';position:absolute;left:9px;top:8px;width:16px;height:16px;border-radius:50%;background:#e0613a}
+.ng-ban b{display:block;font-size:15px}.ng-ban small{display:block;font-size:12px;opacity:.78;margin-top:2px}
+.ng-ban em{margin-left:auto;font-style:normal;opacity:.6;font-size:20px}
+.ng-ban .ng-n{position:absolute;top:8px;right:30px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#c8372d;color:#fff;font:700 12px/20px sans-serif;text-align:center}
+@keyframes ngIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ng-tabs{display:flex;gap:6px;margin:0 0 12px}.ng-tabs button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font-weight:700;font-size:13px}
+.ng-tabs button.on{background:#f6efe2;color:#3a1a12;border-color:#f6efe2}
+.ng-tabs i{font-style:normal;margin-left:4px;padding:0 6px;border-radius:9px;background:#c8372d;color:#fff;font-size:11px}
+/* はがき */
+.ngc{position:relative;width:100%;max-width:300px;aspect-ratio:100/148;margin:0 auto;border-radius:10px;overflow:hidden;color:#2b1a12;background:#f6efe2;box-shadow:0 10px 24px rgba(0,0,0,.35);font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.ngc .ngc-yr{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:13px;letter-spacing:.3em}
+.ngc .ngc-h{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:28px;font-weight:700;letter-spacing:.12em}
+.ngc .ngc-b{position:absolute;left:10%;right:10%;bottom:16%;font-size:15px;line-height:1.7;text-align:center;word-break:break-all;white-space:pre-wrap}
+.ngc .ngc-f{position:absolute;right:9%;bottom:6%;font-size:12px;opacity:.75}
+.ngc .ngc-art{position:absolute;left:0;right:0;top:34%;height:30%}
+.ngc.s0{background:#f6efe2}.ngc.s0 .ngc-h{color:#b8322a}
+.ngc.s0 .ngc-art{background:radial-gradient(circle at 50% 55%,#d94a35 0 22%,transparent 22.5%)}
+.ngc.s0:after{content:'';position:absolute;inset:4%;border:1.5px solid rgba(184,50,42,.55);border-radius:6px;pointer-events:none}
+.ngc.s1{background:linear-gradient(#1c2446 0,#3c3766 34%,#d9895a 62%,#f3d6a4 76%,#f6efe2 76.2%);}
+.ngc.s1 .ngc-yr,.ngc.s1 .ngc-h{color:#fff3df}
+.ngc.s1 .ngc-art{background:linear-gradient(135deg,transparent 49.5%,#2d3a5e 50%) left bottom/50% 46% no-repeat,linear-gradient(225deg,transparent 49.5%,#2d3a5e 50%) right bottom/50% 46% no-repeat,radial-gradient(circle at 50% 62%,#ffd27a 0 15%,transparent 15.5%)}
+.ngc.s2{background:#fbf2f2}.ngc.s2 .ngc-h{color:#a4344f}
+.ngc.s2 .ngc-art{background:radial-gradient(circle,#e98aa2 0 9%,transparent 9.5%) 0 0/34% 46%,radial-gradient(circle,#f4b8c7 0 6%,transparent 6.5%) 17% 23%/34% 46%}
+.ngc.s2:before{content:'';position:absolute;left:12%;right:12%;top:30%;border-top:2px solid #6d4a3a;transform:rotate(-8deg)}
+.ngc.s3{background:#1f2d55;color:#f3ead6}.ngc.s3 .ngc-h{color:#e6c37a}
+.ngc.s3:after{content:'';position:absolute;inset:5%;border:1px solid rgba(230,195,122,.7);outline:1px solid rgba(230,195,122,.35);outline-offset:4px;border-radius:4px;pointer-events:none}
+.ngc.s3 .ngc-art{background:radial-gradient(circle,#e6c37a 0 2.5%,transparent 3%) 0 0/20% 33%}
+.ngc.s4{background:#eef3f6}.ngc.s4 .ngc-h{color:#5a6b78}
+.ngc.s4 .ngc-art{background:radial-gradient(circle at 47% 70%,#fff 0 1.6%,transparent 2%),radial-gradient(circle at 53% 70%,#fff 0 1.6%,transparent 2%),radial-gradient(ellipse 9% 15% at 50% 72%,#3b3b44 0 98%,transparent 100%),radial-gradient(ellipse 7% 3.5% at 40% 64%,#3b3b44 0 98%,transparent 100%),radial-gradient(ellipse 7% 3.5% at 60% 64%,#3b3b44 0 98%,transparent 100%),radial-gradient(ellipse at 50% 56%,#fff 0 24%,transparent 24.5%),radial-gradient(circle at 34% 46%,#fff 0 12%,transparent 12.5%),radial-gradient(circle at 66% 46%,#fff 0 12%,transparent 12.5%),radial-gradient(circle at 50% 36%,#fff 0 13%,transparent 13.5%)}
+.ng-styles{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.ng-styles button{width:44px;height:60px;border-radius:7px;border:2px solid transparent;padding:0;overflow:hidden}
+.ng-styles button.on{border-color:#e6c37a;transform:translateY(-3px)}
+.ng-styles button{transition:transform .2s}
+.ng-styles .ngc{border-radius:5px;box-shadow:none;max-width:none}
+.ng-styles .ngc *{display:none}.ng-styles .ngc .ngc-art{display:block}
+.ng-pick{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:0 -4px}
+.ng-pick button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;padding:6px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;font-size:11px}
+.ng-pick button.on{border-color:#e6c37a;background:rgba(230,195,122,.14)}
+.ng-pick button.done:after{content:'送った';font-size:10px;color:#e6c37a}
+.ng-pick span{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ng-ta{box-sizing:border-box;width:100%;min-height:64px;border-radius:12px;padding:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;font-size:15px;resize:none}
+.ng-cnt{text-align:right;font-size:11px;opacity:.6;margin-top:2px}
+.ng-pv .ngc{animation:ngSwap .3s ease both}@keyframes ngSwap{from{opacity:.4}to{opacity:1}}
+.ng-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ng-list .ngc{font-size:10px}.ng-list .ngc .ngc-h{font-size:17px}.ng-list .ngc .ngc-b{font-size:11px;line-height:1.5}.ng-list .ngc .ngc-yr,.ng-list .ngc .ngc-f{font-size:9px}
+.ng-it{animation:ngIn .42s cubic-bezier(.2,.8,.2,1) both}
+.ng-it small{display:block;text-align:center;font-size:12px;margin-top:6px;opacity:.8}
+.ng-seal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.ng-seal i{width:46px;height:32px;border-radius:4px;background:#f6efe2;position:relative;animation:ngIn .4s both}
+.ng-seal i:after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c8372d}
+.ng-open .ngc{animation:ngFlip .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ngFlip{from{opacity:0;transform:perspective(600px) rotateY(-70deg) translateY(12px)}to{opacity:1;transform:none}}
+.ng-note{font-size:12px;opacity:.7;line-height:1.6;margin:10px 0}
+body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-seal i{animation:none}
+@media (prefers-reduced-motion:reduce){.ng-ban,.ng-it,.ng-open .ngc,.ng-seal i,.ng-pv .ngc{animation:none!important}.ng-styles button{transition:none}}
+</style>
+<script>
+/* ===== v306：フレンドに年賀状（12/26〜1/7に書く、1/1 0時にとどく） ===== */
+(function(){
+  const OPEN=Date.parse('2027-01-01T00:00:00+09:00'),SHOW_FROM=Date.parse('2026-12-26T00:00:00+09:00'),SHOW_TO=Date.parse('2027-01-16T00:00:00+09:00'),WRITE_TO=Date.parse('2027-01-08T00:00:00+09:00');
+  const SN=['朱の判','初日の出','梅','藍と金','未（ひつじ）'];
+  let BOX=null,tabK='write',pick=null,sty=0;
+  const show=()=>{const t=Date.now();return t>=SHOW_FROM&&t<SHOW_TO};
+  const card=(s,body,from,small)=>'<div class="ngc s'+(s|0)+'"><div class="ngc-yr">二〇二七</div><div class="ngc-h">謹賀新年</div><div class="ngc-art"></div><div class="ngc-b">'+esc(body||'')+'</div>'+(from?'<div class="ngc-f">'+esc(from)+' より</div>':'')+'</div>';
+  async function load(){try{const{data}=await sb.rpc('nenga_box');if(data&&data.ok)BOX=data}catch(e){}return BOX}
+  window.nengaBanner=function(){if(!show()||typeof me==='undefined'||!me)return '';const op=Date.now()>=OPEN,un=BOX&&BOX.unread||0,inC=BOX&&BOX.in_count||0;
+    return '<button class="ng-ban" id="ngBan"><span class="ng-mini"></span><span><b>'+(op?(un?'年賀状がとどいています':'年賀状'):'フレンドに年賀状を送ろう')+'</b><small>'+(op?(inC?inC+'枚とどいています。':'')+(Date.now()<WRITE_TO?'1月7日まで送れます':'1月15日まで見られます'):'1月1日0時に、相手にとどきます'+(inC?'（'+inC+'枚とどく予定）':''))+'</small></span>'+(op&&un?'<span class="ng-n">'+un+'</span>':'')+'<em>›</em></button>'};
+  window.nengaWire=function(){const b=$('ngBan');if(b)b.onclick=()=>openNenga();if(!BOX&&show())load().then(()=>{const b2=$('ngBan');if(b2&&BOX){b2.outerHTML=nengaBanner();const b3=$('ngBan');if(b3){b3.style.animation='none';b3.onclick=()=>openNenga()}}})};
+  window.openNenga=async function(k){hap&&hap();openSheet('nenga',{icon:'mail',title:'年賀状',sub:'フレンドだけに送れる、2027年のごあいさつ',color:'rgba(200,55,45,.16)'});const b=$('shBody');b.innerHTML='<div class="mo-load"><i></i><i></i><i></i></div>';
+    if(k)tabK=k;await load();if(!BOX){b.innerHTML='<div class="empty"><b>読みこめませんでした</b><span>少したってからもう一度開いてね</span></div>';return}
+    if(!k&&Date.now()>=OPEN&&BOX.unread)tabK='in';render()};
+  function render(){const b=$('shBody');if(!b||sheetKind!=='nenga')return;const op=Date.now()>=OPEN,canW=Date.now()<WRITE_TO;
+    const tabs='<div class="ng-tabs">'+[['write','書く'],['sent','送った '+(BOX.sent.length||'')],['in','とどいた'+(BOX.unread&&op?'<i>'+BOX.unread+'</i>':'')]].map(([k,l])=>'<button data-ngt="'+k+'" class="'+(tabK===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+    let h='';
+    if(tabK==='write'){const fr=(typeof FR!=='undefined'?FR:[]).filter(f=>f.status==='accepted');const sentTo=new Set(BOX.sent.map(s=>s.to));
+      if(!canW)h='<div class="empty"><b>ことしの年賀状は1月7日まででした</b><span>とどいた年賀状は「とどいた」で見られます</span></div>';
+      else if(!fr.length)h='<div class="empty"><b>まだフレンドがいません</b><span>年賀状はフレンドにだけ送れます。「なかま」からフレンドを増やそう</span></div>';
+      else{if(!pick||!fr.find(f=>f.id===pick))pick=fr[0].id;const cur=BOX.sent.find(s=>s.to===pick);const P=fr.find(f=>f.id===pick);
+        h='<div class="sec-t">だれに送る？</div><div class="ng-pick">'+fr.map(f=>'<button data-ngp="'+f.id+'" class="'+(f.id===pick?'on ':'')+(sentTo.has(f.id)?'done':'')+'">'+avH(f.avatar,'l')+'<span>'+esc(f.name)+'</span></button>').join('')+'</div>'+
+          '<div class="ng-pv" id="ngPv">'+card(cur?cur.style:sty,cur?cur.body:'',me.name)+'</div>'+
+          '<div class="ng-styles">'+SN.map((n,i)=>'<button data-ngs="'+i+'" aria-label="'+n+'" class="'+((cur?cur.style:sty)===i?'on':'')+'">'+card(i,'')+'</button>').join('')+'</div>'+
+          '<textarea class="ng-ta" id="ngTa" maxlength="60" placeholder="'+esc(P.name)+' さんへ、ひとこと（60字まで）">'+esc(cur?cur.body:'')+'</textarea><div class="ng-cnt" id="ngCnt">0 / 60</div>'+
+          '<button class="cta" id="ngGo" style="width:100%;margin-top:8px">'+(cur?(op?'もうとどいています':'書きなおす'):op?'送る（すぐにとどきます）':'送る（1月1日0時にとどきます）')+'</button>'+
+          '<p class="ng-note">年賀状は、えらんだフレンドにだけ見えます。1月1日0時より前なら何度でも書きなおせます。電話番号やメールアドレス、人がいやがる言葉は書けません。</p>';
+        if(cur)sty=cur.style}}
+    else if(tabK==='sent'){h=BOX.sent.length?'<div class="ng-list">'+BOX.sent.map((s,i)=>'<div class="ng-it" style="animation-delay:'+(i*.05)+'s">'+card(s.style,s.body,me.name)+'<small>'+esc(s.name||'')+' さんへ</small></div>').join('')+'</div>':'<div class="empty"><b>まだ送っていません</b><span>「書く」から、フレンドに年賀状を送ろう</span></div>'}
+    else{if(!op){const n=BOX.in_count||0;h='<div class="empty"><b>'+(n?n+'枚の年賀状が、とどく予定です':'まだ年賀状はありません')+'</b><span>1月1日の0時になったら、ここでひらけます</span></div>'+(n?'<div class="ng-seal">'+Array.from({length:Math.min(n,12)},(_,i)=>'<i style="animation-delay:'+(i*.06)+'s"></i>').join('')+'</div>':'')}
+      else h=BOX.inbox.length?'<div class="ng-list ng-open">'+BOX.inbox.map((s,i)=>'<div class="ng-it"><div style="animation-delay:'+(i*.12)+'s" class="ngw">'+card(s.style,s.body,s.name)+'</div><small>'+esc(s.name||'')+' さんから</small></div>').join('')+'</div>':'<div class="empty"><b>まだ年賀状はとどいていません</b><span>フレンドに送ってみよう</span></div>'}
+    b.innerHTML=tabs+'<div>'+h+'</div>';
+    b.querySelectorAll('.ng-open .ngw').forEach(w=>{const c=w.firstChild;if(c)c.style.animationDelay=w.style.animationDelay});
+    b.querySelectorAll('[data-ngt]').forEach(x=>x.onclick=()=>{hap(5);tabK=x.dataset.ngt;render();if(tabK==='in'&&op&&BOX.unread){sb.rpc('nenga_read').then(()=>{BOX.unread=0;try{if(typeof tab!=='undefined'&&tab==='friends')renderFriends()}catch(e){}})}});
+    if(tabK==='in'&&op&&BOX.unread){sb.rpc('nenga_read').then(()=>{BOX.unread=0})}
+    b.querySelectorAll('[data-ngp]').forEach(x=>x.onclick=()=>{hap(5);pick=x.dataset.ngp;const c=BOX.sent.find(s=>s.to===pick);sty=c?c.style:0;render()});
+    const ta=$('ngTa'),pv=$('ngPv'),cnt=$('ngCnt');
+    const upd=()=>{if(!ta)return;cnt.textContent=ta.value.length+' / 60';const bEl=pv.querySelector('.ngc-b');if(bEl)bEl.textContent=ta.value};
+    if(ta){ta.oninput=upd;upd()}
+    b.querySelectorAll('[data-ngs]').forEach(x=>x.onclick=()=>{hap(5);sty=+x.dataset.ngs;b.querySelectorAll('[data-ngs]').forEach(y=>y.classList.toggle('on',y===x));pv.innerHTML=card(sty,ta?ta.value:'',me.name)});
+    const go=$('ngGo');if(go){const cur=BOX.sent.find(s=>s.to===pick);if(cur&&op)go.disabled=true;
+      go.onclick=async()=>{const v=(ta.value||'').trim();if(!v){toast('ひとこと書いてね');return}go.disabled=true;
+        const{data,error}=await sb.rpc('nenga_send',{p_to:pick,p_style:sty,p_body:v});
+        if(error||!data||!data.ok){go.disabled=false;toast((data&&data.msg)||'送れませんでした');return}
+        const f=FR.find(x=>x.id===pick);toast((f?f.name+' さんへ':'')+(data.open?'年賀状を送りました':'年賀状を送りました。1月1日0時にとどきます'));
+        try{pingUser&&data.open&&pingUser(pick)}catch(e){}
+        await load();tabK='sent';render()}}
+  }
+})();
 </script>
 </body>
 </html>
