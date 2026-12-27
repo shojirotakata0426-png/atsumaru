@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル</title>
+<meta name="description" content="上の小皿の色水を、指でなぞった水路で下の器へみちびく。合流すると色がまざり、分かれ道では水が同じ量ずつ分かれる。器の色をぴったりそろえる毎日の三皿（全員同じ）と、6つの庭・36問の水路めぐり。じゆう帳では水路で布を染めて、友だちとつづきを描きあえる。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#2e5ca8">
+<link rel="canonical" href="https://iromizu.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="色水みち">
+<meta property="og:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
+<meta property="og:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。同じ三皿で、友だちと★と水路の本数をくらべっこ。">
+<meta property="og:image" content="https://iromizu.pages.dev/og.png">
+<meta property="og:url" content="https://iromizu.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
+<meta name="twitter:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。">
+<meta name="twitter:image" content="https://iromizu.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fffcf6;--ink:#24303f;--sub:#5b6778;--line:rgba(36,48,63,.12);--ai:#2e5ca8;--ai2:#1f4482;--beni:#d63a42;--kin:#e0a52c;--kin2:#a8781a;--take:#3d8a6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:500;min-height:100vh;-webkit-text-size-adjust:100%;
+ background-image:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(214,58,66,.08),transparent 70%),radial-gradient(ellipse 60% 40% at 100% 0%,rgba(46,92,168,.09),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(242,190,46,.08),transparent 70%);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+input{font:inherit}
+canvas{display:block}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+.fd{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 0 6px}
+.bar .ttl{flex:1;text-align:center;font-family:"Klee One",serif;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* ホーム */
+.hero{text-align:center;padding:8px 0 0}
+.hcv{width:min(78vw,300px);height:min(92vw,350px);margin:0 auto;border-radius:22px;box-shadow:0 10px 26px rgba(40,50,70,.14),0 0 0 6px #fffcf6,0 0 0 7px rgba(46,92,168,.25)}
+.hero h1{margin:18px 0 0;font-family:"Klee One",serif;font-weight:600;font-size:42px;letter-spacing:.1em;color:var(--ink);line-height:1.15}
+.hero h1 small{display:block;font-size:14px;letter-spacing:.3em;color:var(--ai);margin-bottom:4px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;line-height:1.8}
+.cd{display:inline-flex;gap:8px;align-items:baseline;margin-top:10px;padding:5px 14px;border-radius:999px;background:#fff;border:1px solid rgba(46,92,168,.3);color:var(--ai2);font-size:13px;font-weight:700}
+.cd b{font-size:18px;color:var(--beni);font-variant-numeric:tabular-nums}
+.menu{display:grid;gap:10px;margin-top:16px}
+.mb{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:18px;background:var(--card);text-align:left;width:100%;box-shadow:0 3px 0 rgba(40,50,70,.12);border:1px solid var(--line);transition:transform .15s}
+.mb:active{transform:scale(.98)}
+.mb .ic{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;background:#eef1f5;overflow:hidden}
+.mb .ic svg{width:42px;height:42px}
+.mb b{display:block;font-size:17px;font-weight:900}
+.mb span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.mb em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--kin2);white-space:nowrap;text-align:right}
+.mb.main{background:linear-gradient(135deg,#3566b6,#24498c);color:#fff;box-shadow:0 5px 0 #18346a;border:0}
+.mb.main span{color:#d8e4f7}.mb.main .ic{background:rgba(255,255,255,.14)}.mb.main em{color:#ffe08a}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.55;color:var(--sub)}
+.how svg{width:60px;height:60px;display:block;margin:0 auto 4px}
+.how b{display:block;color:var(--ink);font-size:13.5px}
+.vsb{margin-top:16px;padding:14px;border-radius:18px;background:#fff;border:2px solid var(--ai);font-size:14.5px;line-height:1.75;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.vsb canvas{width:96px;height:auto;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.vsb b{color:var(--beni);font-size:16px}
+.vsb .btn{grid-column:1/-1;margin-top:2px}
+h2.sh{font-family:"Klee One",serif;font-weight:600;font-size:20px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(#d63a42,#f2be2e,#2e5ca8)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:15px;font-weight:900;font-size:16px;text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ai);color:#fff;box-shadow:0 4px 0 var(--ai2)}
+.btn.kin{background:var(--kin);color:#2c2108;box-shadow:0 4px 0 var(--kin2)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line)}
+.btn.sm{padding:11px;font-size:14.5px;border-radius:13px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiny{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;font-size:14px}
+.li b{font-weight:900}.li span{color:var(--sub);font-size:12px}.li em{margin-left:auto;font-style:normal;font-weight:900;color:var(--ai)}
+.empty{color:var(--sub);font-size:13px;text-align:center;padding:12px;border:1.5px dashed var(--line);border-radius:13px}
+/* 遊ぶ画面 */
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:2px 0 6px}
+.chip{font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:999px;background:#e8ecf2;color:var(--sub)}
+.chip.lv{background:var(--ai);color:#fff}
+.help{font-size:13px;line-height:1.7;background:#fff;border:1px solid rgba(46,92,168,.25);border-radius:14px;padding:9px 12px;margin:0 0 8px;color:var(--ink)}
+.help b{color:var(--ai)}
+.stt{text-align:center;font-weight:900;font-size:15.5px;min-height:24px;margin:2px 0 6px}
+.stt b{color:var(--ai);font-variant-numeric:tabular-nums;font-size:18px}
+.stt .par{font-size:12.5px;color:var(--sub)}
+.stt .st3{color:var(--kin);letter-spacing:1px}
+.warn{text-align:center;font-size:11.5px;font-weight:700;color:var(--beni);margin:-2px 0 6px;min-height:17px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;visibility:hidden}
+.bwrap{display:flex;justify-content:center}
+.board{border-radius:18px;box-shadow:0 10px 24px rgba(40,50,70,.15),0 0 0 4px #fffcf6,0 0 0 5px rgba(46,92,168,.22);touch-action:none;user-select:none;-webkit-user-select:none}
+.tools{display:flex;gap:6px;margin-top:12px}.tools .tl{flex:1}
+.tl{height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:900;color:var(--sub)}
+.tl svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl.on{background:#24303f;color:#fff;border-color:#24303f}.tl.on svg{stroke:#fff}
+.tl:active{transform:scale(.95)}
+.bws{display:grid;gap:6px;margin-top:12px}
+.bw{display:grid;grid-template-columns:28px 1fr 56px;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;transition:border-color .3s,background .3s}
+.bw.ok{border-color:rgba(200,64,42,.55);background:#fff8f3}
+.bw .no{font-family:"Klee One",serif;font-size:20px;text-align:center;color:var(--ai)}
+.bwm{display:grid;grid-template-columns:1.35fr .65fr;gap:3px 10px;align-items:center}
+.bwm .tgt,.bwm .now{display:flex;align-items:center;gap:5px;font-weight:900;min-width:0}
+.bwm .now{font-weight:700;color:var(--sub)}
+.bwm .dry{color:#98a2b0;font-weight:700}
+.bwm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.rb2{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#edf0f4}
+.rb2 i{display:block;height:100%}
+.bw em{font-style:normal;font-weight:900;font-size:12px;text-align:center;color:var(--beni)}
+.pots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.pot{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:900;color:var(--sub);padding:5px 0;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.pot i{width:20px;height:20px;border-radius:50%;background:var(--pc);box-shadow:inset 0 0 0 1.5px rgba(36,48,63,.25)}
+.fstat{text-align:center;font-size:12.5px;color:var(--sub);margin-top:8px}.fstat b{color:var(--ink)}
+.pbar{display:flex;gap:8px;margin-top:12px}
+.pbar .btn{flex:1}
+/* 結果 */
+.res{margin-top:16px;padding:16px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:center}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars svg{width:38px;height:38px}
+.stars.on svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.stars svg:nth-child(2){animation-delay:.12s}.stars svg:nth-child(3){animation-delay:.24s}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.rn{font-size:46px;font-weight:900;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.rn small{font-size:18px;margin-left:2px}
+.rd{color:var(--sub);font-size:13px;margin:2px 0 0}
+.why{list-style:none;padding:0;margin:10px auto 0;display:grid;gap:4px;max-width:300px;text-align:left;font-size:13px;color:#98a2b0}
+.why li:before{content:"☆ ";color:#c3c9d2}.why li.on{color:var(--ink);font-weight:700}.why li.on:before{content:"★ ";color:var(--kin)}
+.sec{margin-top:18px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:15px;font-weight:900}
+.shb{display:grid;gap:8px}
+.b-x{background:#1f1f1f;color:#fff}.b-line{background:#06c755;color:#fff}
+.b-am{background:#2f4f86;color:#fff}.b-amf{background:#4f7d4c;color:#fff}.b-tg{background:#8a4bb0;color:#fff}
+.nm{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:8px;font-size:16px}
+.atm{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#2f4f86,#243e6c);color:#fff;text-decoration:none;box-shadow:0 4px 0 #1b2f52;text-align:left}
+.atm svg{width:44px;height:44px;flex:none}.atm b{font-size:17px;display:block}.atm span{font-size:12px;opacity:.85;display:block;margin-top:2px;line-height:1.5}.atm em{margin-left:auto;font-style:normal;font-size:26px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cmp div{text-align:center;font-size:12px;color:var(--sub)}
+.cmp canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-bottom:4px}
+.cmp b{display:block;font-size:18px;color:var(--kin)}
+.verdict{text-align:center;font-weight:900;font-size:17px;margin:12px 0 2px;color:var(--ai)}
+.sumg{display:grid;gap:10px;margin-top:12px}
+.sumr{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sumr canvas{width:84px;height:auto;border-radius:9px}
+.sumr b{display:block;font-size:15px}.sumr span{display:block;font-size:12.5px;color:var(--sub)}.sumr span:nth-of-type(1){color:var(--kin);font-size:16px;letter-spacing:1px}
+.tot{text-align:center;margin-top:10px}
+.tot .tn{font-size:52px;font-weight:900;line-height:1.1}.tot .tn small{font-size:22px}
+.vwbig{text-align:center}.vwbig canvas{width:min(100%,330px);height:auto;margin:0 auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.14)}.vwbig p{font-size:14px;color:var(--sub)}.vwbig b{color:var(--ink);font-size:17px}
+/* めぐり */
+.chap{margin-top:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.chap h3{margin:0;font-family:"Klee One",serif;font-weight:600;font-size:19px}
+.chap p{margin:2px 0 10px;font-size:12px;color:var(--sub)}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sb{aspect-ratio:1/1.15;border-radius:12px;background:#eef1f5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;gap:2px;border:1.5px solid transparent}
+.sb small{font-size:9.5px;color:var(--kin2);letter-spacing:-1px}
+.sb.done{background:#fff7e3;border-color:rgba(224,165,44,.55)}
+.sb:disabled{opacity:.4}
+.lvs{display:grid;gap:8px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:#24303f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ft{margin-top:30px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.8;text-align:center}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ft-links a{display:block;padding:11px 8px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:900;color:var(--ink);font-size:14px}
+.ft-links a span{display:block;font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+.ft nav a{color:var(--sub)}
+.scr{animation:fin .3s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-home" class="scr">
+ <div class="hero">
+  <canvas class="hcv" id="heroCv"></canvas>
+  <h1><small>水路をなぞる色まぜパズル</small>色水みち</h1>
+  <p>小皿の色水を、指でなぞった水路で器へ。<br>合わさるとまざり、分かれると半分ずつ。</p>
+  <div class="cd" id="cd"></div>
+ </div>
+ <div id="vsBox"></div>
+ <div class="menu">
+  <button class="mb main" id="goDaily"><span class="ic"><svg viewBox="0 0 44 44"><ellipse cx="22" cy="28" rx="15" ry="6" fill="#fff"/><ellipse cx="22" cy="27" rx="11" ry="3.5" fill="#ea782a"/><path d="M14 8v8l8 8M30 8v8l-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><div><b>きょうの三皿</b><span>毎日3問・全員同じ問題</span></div><em id="dailyEm"></em></button>
+  <button class="mb" id="goStages"><span class="ic"><svg viewBox="0 0 44 44"><path d="M10 8v9l6 6v13M22 8v9l-6 6M34 8v14l-6 6v8" stroke="#2e5ca8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="36" r="3" fill="#7c3c8a"/><circle cx="28" cy="36" r="3" fill="#3a9252"/></svg></span><div><b>水路めぐり</b><span>6つの庭・36問。★3つをめざす</span></div><em id="stgEm"></em></button>
+  <button class="mb" id="goFree"><span class="ic"><svg viewBox="0 0 44 44"><rect x="6" y="26" width="32" height="12" rx="2" fill="#fbf8f2" stroke="#c9d1dc"/><rect x="8" y="26" width="9" height="12" fill="#d63a42" opacity=".7"/><rect x="17" y="26" width="9" height="12" fill="#ea782a" opacity=".7"/><rect x="26" y="26" width="10" height="12" fill="#3a9252" opacity=".7"/><path d="M12 6v8l6 6v6M22 6v14M32 6v8l-6 6v6" stroke="#5b6778" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div><b>じゆう帳</b><span>水路で布を染めて、友だちとつづきを描きあう</span></div><em id="freeEm"></em></button>
+  <button class="mb" id="goPrac"><span class="ic"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="#3d8a6a" stroke-width="2.6"/><path d="M22 14v8l6 4" stroke="#3d8a6a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><div><b>れんしゅう</b><span>毎回ちがう問題。友だちに出題もできる</span></div></button>
+ </div>
+ <h2 class="sh">あそびかた</h2>
+ <div class="how">
+  <div><svg viewBox="0 0 60 60"><ellipse cx="18" cy="10" rx="8" ry="5" fill="#fff" stroke="#9fb3d6"/><ellipse cx="18" cy="10" rx="5.5" ry="3" fill="#d63a42"/><ellipse cx="42" cy="10" rx="8" ry="5" fill="#fff" stroke="#9fb3d6"/><ellipse cx="42" cy="10" rx="5.5" ry="3" fill="#f2be2e"/><path d="M18 16v10l12 12M42 16v10L30 38v12" stroke="#d6dbe3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16v10l12 12" stroke="#d63a42" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 16v10L30 38" stroke="#f2be2e" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 38v12" stroke="#ea782a" stroke-width="3.6" stroke-linecap="round"/></svg><b>1 なぞる</b>点から点へ水路</div>
+  <div><svg viewBox="0 0 60 60"><path d="M30 6v16" stroke="#2e5ca8" stroke-width="4" stroke-linecap="round"/><path d="M30 22L16 36v14M30 22l14 14v14" stroke="#2e5ca8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="22" r="3.5" fill="#2e5ca8"/><text x="10" y="32" font-size="9" font-weight="700" fill="#5b6778">1/2</text><text x="40" y="32" font-size="9" font-weight="700" fill="#5b6778">1/2</text></svg><b>2 分かれる</b>同じ量ずつ</div>
+  <div><svg viewBox="0 0 60 60"><path d="M10 26q20 10 40 0q0 20-20 22q-20-2-20-22z" fill="#fff" stroke="#9fb3d6" stroke-width="1.5"/><ellipse cx="30" cy="27" rx="18" ry="4.5" fill="#3a9252"/><circle cx="30" cy="40" r="5" fill="#fff"/><circle cx="30" cy="40" r="3.6" fill="#3a9252"/><circle cx="30" cy="40" r="7" fill="none" stroke="#c8402a" stroke-width="1.8"/><path d="M30 6v16" stroke="#3a9252" stroke-width="4" stroke-linecap="round"/></svg><b>3 そろえる</b>器の色にぴったり</div>
+ </div>
+ <p class="tiny">★1つ＝器の色がぜんぶそろう　★2つ＝一滴もこぼさない（行き止まりのたまりもなし）　★3つ＝水路の本数が目安いか。ななめの水路は交われません（かけ橋のマスだけ交われる）。水路をタップすると消せます。</p>
+ <h2 class="sh">これまでの結果</h2>
+ <div class="list histL"></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-play" hidden>
+ <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24" id="sndIc"></svg></button></div>
+ <div class="chips" id="plChips"></div>
+ <div class="help" id="plHelp" hidden></div>
+ <div class="stt" id="plStt"></div>
+ <div class="warn" id="plWarn"></div>
+ <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas></div>
+ <div id="plArea">
+  <div class="tools">
+   <button class="tl on" id="tPen"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>なぞる</button>
+   <button class="tl" id="tErase"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M5 15l8-8 5 5-6 6H9z"/></svg>けす</button>
+   <button class="tl" id="tUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>もどす</button>
+   <button class="tl" id="tClear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>ぜんぶ</button>
+   <button class="tl" id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ヒント</button>
+  </div>
+  <div class="bws" id="bowlL"></div>
+  <div id="freeArea" hidden>
+   <div class="pots" id="potL"></div>
+   <div class="fstat" id="freeStat"></div>
+   <div class="pbar"><button class="btn sm ghost" id="tRand">おまかせで描く</button></div>
+  </div>
+  <div class="pbar"><button class="btn pri" id="subBtn" disabled>これで決まり</button></div>
+ </div>
+ <div id="resArea" hidden>
+  <div class="res"><div class="stars on" id="rsStars"></div><div class="rn" id="rsN"></div><p class="rd" id="rsD"></p><ul class="why" id="rsWhy"></ul></div>
+  <div class="pbar" id="rsBtns"></div>
+  <div id="rsCmp"></div>
+  <div id="rsShare"></div>
+ </div>
+</section>
+
+<section id="s-sum" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="sumTtl">きょうの三皿</div><span style="width:40px"></span></div>
+ <div class="tot"><div class="tiny" id="sumSub" style="margin:0"></div><div class="stars on" id="sumN"></div><div class="tn" id="sumT"></div><p class="rd" id="sumD"></p></div>
+ <div class="sumg" id="sumG"></div>
+ <div id="sumCmp"></div>
+ <div id="sumShare"></div>
+ <div class="pbar"><button class="btn ghost" data-home>ホームへ</button></div>
+</section>
+
+<section id="s-stages" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">水路めぐり</div><span style="width:40px"></span></div>
+ <p class="tiny" style="text-align:center;margin:0">それぞれの庭は、1問ずつ順にひらきます　<b id="stgTot"></b></p>
+ <div id="chapL"></div>
+</section>
+
+<section id="s-prac" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">れんしゅう</div><span style="width:40px"></span></div>
+ <p class="tiny" style="text-align:center;margin:0 0 10px">毎回ちがう問題。といたら、同じ問題を友だちに出せます</p>
+ <div class="lvs" id="pracL"></div>
+</section>
+
+<section id="s-view" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">色水みち</div><span style="width:40px"></span></div>
+ <div id="vwBox"></div>
+ <div class="pbar"><button class="btn pri" id="vwTry">同じ問題に挑戦する</button></div>
+ <div class="pbar"><button class="btn ghost" id="vwNew" hidden>自分のを一から描く</button></div>
+ <div class="pbar"><button class="btn ghost" data-home>ホームへ</button></div>
+ <div class="ftbox"></div>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*CORE*/
+/*DRAW*/
+/*UI*/
+</script>
+</body>
+</html>

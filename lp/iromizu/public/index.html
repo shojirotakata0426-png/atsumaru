@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル</title>
+<meta name="description" content="上の小皿の色水を、指でなぞった水路で下の器へみちびく。合流すると色がまざり、分かれ道では水が同じ量ずつ分かれる。器の色をぴったりそろえる毎日の三皿（全員同じ）と、6つの庭・36問の水路めぐり。じゆう帳では水路で布を染めて、友だちとつづきを描きあえる。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#2e5ca8">
+<link rel="canonical" href="https://iromizu.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="色水みち">
+<meta property="og:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
+<meta property="og:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。同じ三皿で、友だちと★と水路の本数をくらべっこ。">
+<meta property="og:image" content="https://iromizu.pages.dev/og.png">
+<meta property="og:url" content="https://iromizu.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
+<meta name="twitter:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。">
+<meta name="twitter:image" content="https://iromizu.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fffcf6;--ink:#24303f;--sub:#5b6778;--line:rgba(36,48,63,.12);--ai:#2e5ca8;--ai2:#1f4482;--beni:#d63a42;--kin:#e0a52c;--kin2:#a8781a;--take:#3d8a6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:500;min-height:100vh;-webkit-text-size-adjust:100%;
+ background-image:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(214,58,66,.08),transparent 70%),radial-gradient(ellipse 60% 40% at 100% 0%,rgba(46,92,168,.09),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(242,190,46,.08),transparent 70%);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+input{font:inherit}
+canvas{display:block}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+.fd{font-family:"Klee One","Hiragino Mincho ProN",serif;font-weight:600}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 0 6px}
+.bar .ttl{flex:1;text-align:center;font-family:"Klee One",serif;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* ホーム */
+.hero{text-align:center;padding:8px 0 0}
+.hcv{width:min(78vw,300px);height:min(92vw,350px);margin:0 auto;border-radius:22px;box-shadow:0 10px 26px rgba(40,50,70,.14),0 0 0 6px #fffcf6,0 0 0 7px rgba(46,92,168,.25)}
+.hero h1{margin:18px 0 0;font-family:"Klee One",serif;font-weight:600;font-size:42px;letter-spacing:.1em;color:var(--ink);line-height:1.15}
+.hero h1 small{display:block;font-size:14px;letter-spacing:.3em;color:var(--ai);margin-bottom:4px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;line-height:1.8}
+.cd{display:inline-flex;gap:8px;align-items:baseline;margin-top:10px;padding:5px 14px;border-radius:999px;background:#fff;border:1px solid rgba(46,92,168,.3);color:var(--ai2);font-size:13px;font-weight:700}
+.cd b{font-size:18px;color:var(--beni);font-variant-numeric:tabular-nums}
+.menu{display:grid;gap:10px;margin-top:16px}
+.mb{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:18px;background:var(--card);text-align:left;width:100%;box-shadow:0 3px 0 rgba(40,50,70,.12);border:1px solid var(--line);transition:transform .15s}
+.mb:active{transform:scale(.98)}
+.mb .ic{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;background:#eef1f5;overflow:hidden}
+.mb .ic svg{width:42px;height:42px}
+.mb b{display:block;font-size:17px;font-weight:900}
+.mb span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.mb em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--kin2);white-space:nowrap;text-align:right}
+.mb.main{background:linear-gradient(135deg,#3566b6,#24498c);color:#fff;box-shadow:0 5px 0 #18346a;border:0}
+.mb.main span{color:#d8e4f7}.mb.main .ic{background:rgba(255,255,255,.14)}.mb.main em{color:#ffe08a}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.55;color:var(--sub)}
+.how svg{width:60px;height:60px;display:block;margin:0 auto 4px}
+.how b{display:block;color:var(--ink);font-size:13.5px}
+.vsb{margin-top:16px;padding:14px;border-radius:18px;background:#fff;border:2px solid var(--ai);font-size:14.5px;line-height:1.75;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.vsb canvas{width:96px;height:auto;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.vsb b{color:var(--beni);font-size:16px}
+.vsb .btn{grid-column:1/-1;margin-top:2px}
+h2.sh{font-family:"Klee One",serif;font-weight:600;font-size:20px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(#d63a42,#f2be2e,#2e5ca8)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:15px;font-weight:900;font-size:16px;text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ai);color:#fff;box-shadow:0 4px 0 var(--ai2)}
+.btn.kin{background:var(--kin);color:#2c2108;box-shadow:0 4px 0 var(--kin2)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line)}
+.btn.sm{padding:11px;font-size:14.5px;border-radius:13px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiny{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;font-size:14px}
+.li b{font-weight:900}.li span{color:var(--sub);font-size:12px}.li em{margin-left:auto;font-style:normal;font-weight:900;color:var(--ai)}
+.empty{color:var(--sub);font-size:13px;text-align:center;padding:12px;border:1.5px dashed var(--line);border-radius:13px}
+/* 遊ぶ画面 */
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:2px 0 6px}
+.chip{font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:999px;background:#e8ecf2;color:var(--sub)}
+.chip.lv{background:var(--ai);color:#fff}
+.help{font-size:13px;line-height:1.7;background:#fff;border:1px solid rgba(46,92,168,.25);border-radius:14px;padding:9px 12px;margin:0 0 8px;color:var(--ink)}
+.help b{color:var(--ai)}
+.stt{text-align:center;font-weight:900;font-size:15.5px;min-height:24px;margin:2px 0 6px}
+.stt b{color:var(--ai);font-variant-numeric:tabular-nums;font-size:18px}
+.stt .par{font-size:12.5px;color:var(--sub)}
+.stt .st3{color:var(--kin);letter-spacing:1px}
+.warn{text-align:center;font-size:11.5px;font-weight:700;color:var(--beni);margin:-2px 0 6px;min-height:17px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;visibility:hidden}
+.bwrap{display:flex;justify-content:center}
+.board{border-radius:18px;box-shadow:0 10px 24px rgba(40,50,70,.15),0 0 0 4px #fffcf6,0 0 0 5px rgba(46,92,168,.22);touch-action:none;user-select:none;-webkit-user-select:none}
+.tools{display:flex;gap:6px;margin-top:12px}.tools .tl{flex:1}
+.tl{height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:900;color:var(--sub)}
+.tl svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl.on{background:#24303f;color:#fff;border-color:#24303f}.tl.on svg{stroke:#fff}
+.tl:active{transform:scale(.95)}
+.bws{display:grid;gap:6px;margin-top:12px}
+.bw{display:grid;grid-template-columns:28px 1fr 56px;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;transition:border-color .3s,background .3s}
+.bw.ok{border-color:rgba(200,64,42,.55);background:#fff8f3}
+.bw .no{font-family:"Klee One",serif;font-size:20px;text-align:center;color:var(--ai)}
+.bwm{display:grid;grid-template-columns:1.35fr .65fr;gap:3px 10px;align-items:center}
+.bwm .tgt,.bwm .now{display:flex;align-items:center;gap:5px;font-weight:900;min-width:0}
+.bwm .now{font-weight:700;color:var(--sub)}
+.bwm .dry{color:#98a2b0;font-weight:700}
+.bwm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.rb2{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#edf0f4}
+.rb2 i{display:block;height:100%}
+.bw em{font-style:normal;font-weight:900;font-size:12px;text-align:center;color:var(--beni)}
+.pots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.pot{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:900;color:var(--sub);padding:5px 0;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.pot i{width:20px;height:20px;border-radius:50%;background:var(--pc);box-shadow:inset 0 0 0 1.5px rgba(36,48,63,.25)}
+.fstat{text-align:center;font-size:12.5px;color:var(--sub);margin-top:8px}.fstat b{color:var(--ink)}
+.pbar{display:flex;gap:8px;margin-top:12px}
+.pbar .btn{flex:1}
+/* 結果 */
+.res{margin-top:16px;padding:16px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:center}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars svg{width:38px;height:38px}
+.stars.on svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.stars svg:nth-child(2){animation-delay:.12s}.stars svg:nth-child(3){animation-delay:.24s}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.rn{font-size:46px;font-weight:900;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.rn small{font-size:18px;margin-left:2px}
+.rd{color:var(--sub);font-size:13px;margin:2px 0 0}
+.why{list-style:none;padding:0;margin:10px auto 0;display:grid;gap:4px;max-width:300px;text-align:left;font-size:13px;color:#98a2b0}
+.why li:before{content:"☆ ";color:#c3c9d2}.why li.on{color:var(--ink);font-weight:700}.why li.on:before{content:"★ ";color:var(--kin)}
+.sec{margin-top:18px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:15px;font-weight:900}
+.shb{display:grid;gap:8px}
+.b-x{background:#1f1f1f;color:#fff}.b-line{background:#06c755;color:#fff}
+.b-am{background:#2f4f86;color:#fff}.b-amf{background:#4f7d4c;color:#fff}.b-tg{background:#8a4bb0;color:#fff}
+.nm{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:8px;font-size:16px}
+.atm{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#2f4f86,#243e6c);color:#fff;text-decoration:none;box-shadow:0 4px 0 #1b2f52;text-align:left}
+.atm svg{width:44px;height:44px;flex:none}.atm b{font-size:17px;display:block}.atm span{font-size:12px;opacity:.85;display:block;margin-top:2px;line-height:1.5}.atm em{margin-left:auto;font-style:normal;font-size:26px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cmp div{text-align:center;font-size:12px;color:var(--sub)}
+.cmp canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-bottom:4px}
+.cmp b{display:block;font-size:18px;color:var(--kin)}
+.verdict{text-align:center;font-weight:900;font-size:17px;margin:12px 0 2px;color:var(--ai)}
+.sumg{display:grid;gap:10px;margin-top:12px}
+.sumr{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sumr canvas{width:84px;height:auto;border-radius:9px}
+.sumr b{display:block;font-size:15px}.sumr span{display:block;font-size:12.5px;color:var(--sub)}.sumr span:nth-of-type(1){color:var(--kin);font-size:16px;letter-spacing:1px}
+.tot{text-align:center;margin-top:10px}
+.tot .tn{font-size:52px;font-weight:900;line-height:1.1}.tot .tn small{font-size:22px}
+.vwbig{text-align:center}.vwbig canvas{width:min(100%,330px);height:auto;margin:0 auto;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.14)}.vwbig p{font-size:14px;color:var(--sub)}.vwbig b{color:var(--ink);font-size:17px}
+/* めぐり */
+.chap{margin-top:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.chap h3{margin:0;font-family:"Klee One",serif;font-weight:600;font-size:19px}
+.chap p{margin:2px 0 10px;font-size:12px;color:var(--sub)}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sb{aspect-ratio:1/1.15;border-radius:12px;background:#eef1f5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;gap:2px;border:1.5px solid transparent}
+.sb small{font-size:9.5px;color:var(--kin2);letter-spacing:-1px}
+.sb.done{background:#fff7e3;border-color:rgba(224,165,44,.55)}
+.sb:disabled{opacity:.4}
+.lvs{display:grid;gap:8px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:#24303f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ft{margin-top:30px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.8;text-align:center}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ft-links a{display:block;padding:11px 8px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:900;color:var(--ink);font-size:14px}
+.ft-links a span{display:block;font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+.ft nav a{color:var(--sub)}
+.scr{animation:fin .3s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-home" class="scr">
+ <div class="hero">
+  <canvas class="hcv" id="heroCv"></canvas>
+  <h1><small>水路をなぞる色まぜパズル</small>色水みち</h1>
+  <p>小皿の色水を、指でなぞった水路で器へ。<br>合わさるとまざり、分かれると半分ずつ。</p>
+  <div class="cd" id="cd"></div>
+ </div>
+ <div id="vsBox"></div>
+ <div class="menu">
+  <button class="mb main" id="goDaily"><span class="ic"><svg viewBox="0 0 44 44"><ellipse cx="22" cy="28" rx="15" ry="6" fill="#fff"/><ellipse cx="22" cy="27" rx="11" ry="3.5" fill="#ea782a"/><path d="M14 8v8l8 8M30 8v8l-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><div><b>きょうの三皿</b><span>毎日3問・全員同じ問題</span></div><em id="dailyEm"></em></button>
+  <button class="mb" id="goStages"><span class="ic"><svg viewBox="0 0 44 44"><path d="M10 8v9l6 6v13M22 8v9l-6 6M34 8v14l-6 6v8" stroke="#2e5ca8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="36" r="3" fill="#7c3c8a"/><circle cx="28" cy="36" r="3" fill="#3a9252"/></svg></span><div><b>水路めぐり</b><span>6つの庭・36問。★3つをめざす</span></div><em id="stgEm"></em></button>
+  <button class="mb" id="goFree"><span class="ic"><svg viewBox="0 0 44 44"><rect x="6" y="26" width="32" height="12" rx="2" fill="#fbf8f2" stroke="#c9d1dc"/><rect x="8" y="26" width="9" height="12" fill="#d63a42" opacity=".7"/><rect x="17" y="26" width="9" height="12" fill="#ea782a" opacity=".7"/><rect x="26" y="26" width="10" height="12" fill="#3a9252" opacity=".7"/><path d="M12 6v8l6 6v6M22 6v14M32 6v8l-6 6v6" stroke="#5b6778" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div><b>じゆう帳</b><span>水路で布を染めて、友だちとつづきを描きあう</span></div><em id="freeEm"></em></button>
+  <button class="mb" id="goPrac"><span class="ic"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="#3d8a6a" stroke-width="2.6"/><path d="M22 14v8l6 4" stroke="#3d8a6a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><div><b>れんしゅう</b><span>毎回ちがう問題。友だちに出題もできる</span></div></button>
+ </div>
+ <h2 class="sh">あそびかた</h2>
+ <div class="how">
+  <div><svg viewBox="0 0 60 60"><ellipse cx="18" cy="10" rx="8" ry="5" fill="#fff" stroke="#9fb3d6"/><ellipse cx="18" cy="10" rx="5.5" ry="3" fill="#d63a42"/><ellipse cx="42" cy="10" rx="8" ry="5" fill="#fff" stroke="#9fb3d6"/><ellipse cx="42" cy="10" rx="5.5" ry="3" fill="#f2be2e"/><path d="M18 16v10l12 12M42 16v10L30 38v12" stroke="#d6dbe3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16v10l12 12" stroke="#d63a42" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 16v10L30 38" stroke="#f2be2e" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 38v12" stroke="#ea782a" stroke-width="3.6" stroke-linecap="round"/></svg><b>1 なぞる</b>点から点へ水路</div>
+  <div><svg viewBox="0 0 60 60"><path d="M30 6v16" stroke="#2e5ca8" stroke-width="4" stroke-linecap="round"/><path d="M30 22L16 36v14M30 22l14 14v14" stroke="#2e5ca8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="22" r="3.5" fill="#2e5ca8"/><text x="10" y="32" font-size="9" font-weight="700" fill="#5b6778">1/2</text><text x="40" y="32" font-size="9" font-weight="700" fill="#5b6778">1/2</text></svg><b>2 分かれる</b>同じ量ずつ</div>
+  <div><svg viewBox="0 0 60 60"><path d="M10 26q20 10 40 0q0 20-20 22q-20-2-20-22z" fill="#fff" stroke="#9fb3d6" stroke-width="1.5"/><ellipse cx="30" cy="27" rx="18" ry="4.5" fill="#3a9252"/><circle cx="30" cy="40" r="5" fill="#fff"/><circle cx="30" cy="40" r="3.6" fill="#3a9252"/><circle cx="30" cy="40" r="7" fill="none" stroke="#c8402a" stroke-width="1.8"/><path d="M30 6v16" stroke="#3a9252" stroke-width="4" stroke-linecap="round"/></svg><b>3 そろえる</b>器の色にぴったり</div>
+ </div>
+ <p class="tiny">★1つ＝器の色がぜんぶそろう　★2つ＝一滴もこぼさない（行き止まりのたまりもなし）　★3つ＝水路の本数が目安いか。ななめの水路は交われません（かけ橋のマスだけ交われる）。水路をタップすると消せます。</p>
+ <h2 class="sh">これまでの結果</h2>
+ <div class="list histL"></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-play" hidden>
+ <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24" id="sndIc"></svg></button></div>
+ <div class="chips" id="plChips"></div>
+ <div class="help" id="plHelp" hidden></div>
+ <div class="stt" id="plStt"></div>
+ <div class="warn" id="plWarn"></div>
+ <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas></div>
+ <div id="plArea">
+  <div class="tools">
+   <button class="tl on" id="tPen"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>なぞる</button>
+   <button class="tl" id="tErase"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M5 15l8-8 5 5-6 6H9z"/></svg>けす</button>
+   <button class="tl" id="tUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>もどす</button>
+   <button class="tl" id="tClear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>ぜんぶ</button>
+   <button class="tl" id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ヒント</button>
+  </div>
+  <div class="bws" id="bowlL"></div>
+  <div id="freeArea" hidden>
+   <div class="pots" id="potL"></div>
+   <div class="fstat" id="freeStat"></div>
+   <div class="pbar"><button class="btn sm ghost" id="tRand">おまかせで描く</button></div>
+  </div>
+  <div class="pbar"><button class="btn pri" id="subBtn" disabled>これで決まり</button></div>
+ </div>
+ <div id="resArea" hidden>
+  <div class="res"><div class="stars on" id="rsStars"></div><div class="rn" id="rsN"></div><p class="rd" id="rsD"></p><ul class="why" id="rsWhy"></ul></div>
+  <div class="pbar" id="rsBtns"></div>
+  <div id="rsCmp"></div>
+  <div id="rsShare"></div>
+ </div>
+</section>
+
+<section id="s-sum" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="sumTtl">きょうの三皿</div><span style="width:40px"></span></div>
+ <div class="tot"><div class="tiny" id="sumSub" style="margin:0"></div><div class="stars on" id="sumN"></div><div class="tn" id="sumT"></div><p class="rd" id="sumD"></p></div>
+ <div class="sumg" id="sumG"></div>
+ <div id="sumCmp"></div>
+ <div id="sumShare"></div>
+ <div class="pbar"><button class="btn ghost" data-home>ホームへ</button></div>
+</section>
+
+<section id="s-stages" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">水路めぐり</div><span style="width:40px"></span></div>
+ <p class="tiny" style="text-align:center;margin:0">それぞれの庭は、1問ずつ順にひらきます　<b id="stgTot"></b></p>
+ <div id="chapL"></div>
+</section>
+
+<section id="s-prac" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">れんしゅう</div><span style="width:40px"></span></div>
+ <p class="tiny" style="text-align:center;margin:0 0 10px">毎回ちがう問題。といたら、同じ問題を友だちに出せます</p>
+ <div class="lvs" id="pracL"></div>
+</section>
+
+<section id="s-view" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">色水みち</div><span style="width:40px"></span></div>
+ <div id="vwBox"></div>
+ <div class="pbar"><button class="btn pri" id="vwTry">同じ問題に挑戦する</button></div>
+ <div class="pbar"><button class="btn ghost" id="vwNew" hidden>自分のを一から描く</button></div>
+ <div class="pbar"><button class="btn ghost" data-home>ホームへ</button></div>
+ <div class="ftbox"></div>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ===== 色水みち：しくみ（画面に関係しない部分。node でも動く） =====
+function hs(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function rng(s){var a=hs(String(s))||1;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function pick(R,a){return a[Math.floor(R()*a.length)]}
+function shuf(R,a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+// ----- 絵の具（0べに 1きはだ 2あい 3しろ） -----
+var PIG=[{n:"べに",c:[214,58,66]},{n:"きはだ",c:[242,190,46]},{n:"あい",c:[46,92,168]},{n:"しろ",c:[236,238,240]}];
+// 赤・黄・青の3つから色をつくる立方体（水彩っぽくやわらげた色）
+var CUBE=[[250,247,240],[214,58,66],[242,190,46],[234,120,42],[46,92,168],[124,60,138],[58,146,82],[118,86,64]];
+function lerp3(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function mixRGB(v){// v=[べに,きはだ,あい,しろ]の量
+ var s=v[0]+v[1]+v[2],w=v[3],tot=s+w;if(tot<=1e-12)return[200,214,224];
+ if(s<=1e-12)return[206,220,230];
+ var m=Math.max(v[0],v[1],v[2]),r=v[0]/m,y=v[1]/m,b=v[2]/m;
+ function C(i){return CUBE[i]}
+ // 立方体の角：0白 1赤 2黄 3赤黄 4青 5赤青 6黄青 7ぜんぶ
+ var c00=lerp3(C(0),C(1),r),c10=lerp3(C(2),C(3),r),c01=lerp3(C(4),C(5),r),c11=lerp3(C(6),C(7),r);
+ var c0=lerp3(c00,c10,y),c1=lerp3(c01,c11,y),c=lerp3(c0,c1,b);
+ var wf=w/tot;if(wf>0)c=lerp3(c,[250,246,244],wf*0.82);
+ return[Math.round(c[0]),Math.round(c[1]),Math.round(c[2])]}
+function rgbS(c,a){return a==null?"rgb("+c[0]+","+c[1]+","+c[2]+")":"rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"}
+function prop(v){var t=v[0]+v[1]+v[2]+v[3];return t>1e-12?[v[0]/t,v[1]/t,v[2]/t,v[3]/t]:[0,0,0,0]}
+function l1(a,b){return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])}
+function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a}
+// 割合を小さい整数の比にする（できなければ null）
+function ratioOf(p){for(var D=1;D<=24;D++){var n=[],ok=true;for(var i=0;i<4;i++){var x=p[i]*D,k=Math.round(x);if(Math.abs(x-k)>0.035){ok=false;break}n.push(k)}if(ok){var g=0;n.forEach(function(k){g=gcd(g,k)});if(!g)return null;return n.map(function(k){return k/g})}}return null}
+function ratioTxt(p){var r=ratioOf(p);if(!r)return null;var a=[];for(var i=0;i<4;i++)if(r[i])a.push(PIG[i].n+r[i]);return a.length===1?PIG[r.indexOf(Math.max.apply(null,r))].n+"だけ":a.join("：")}
+var TOL=0.04;
+// ----- 盤 -----
+// ノード (r,c) の番号 = r*W+c。水路 (r,c)->(r+1,c+d) の番号 = (r*W+c)*3+(d+1)
+function eid(P,r,c,d){return(r*P.W+c)*3+(d+1)}
+function eFrom(P,e){var n=Math.floor(e/3),d=e%3-1;return{r:Math.floor(n/P.W),c:n%P.W,d:d}}
+function eTo(P,e){var f=eFrom(P,e);return{r:f.r+1,c:f.c+f.d}}
+function nE(P){return(P.H-1)*P.W*3}
+function validE(P,e){if(e<0||e>=nE(P))return false;var f=eFrom(P,e),tc=f.c+f.d;if(tc<0||tc>=P.W)return false;if(P.rocks[f.r*P.W+f.c]||P.rocks[(f.r+1)*P.W+tc])return false;return true}
+// ななめが交わる相手（橋のマスなら交わってもよい）
+function crossOf(P,e){var f=eFrom(P,e);if(f.d===1)return eid(P,f.r,f.c+1,-1);if(f.d===-1)return eid(P,f.r,f.c-1,1);return-1}
+function cellOf(P,e){var f=eFrom(P,e);return f.r*P.W+(f.d===1?f.c:f.c-1)}
+function bridgeOk(P,e){return!!P.bridges[cellOf(P,e)]}
+// ----- 流す -----
+function flow(P,E){// E: 水路のセット（オブジェクト {番号:1}）
+ var N=P.W*P.H,amt=new Float64Array(N),mix=[],i;for(i=0;i<N;i++)mix.push([0,0,0,0]);
+ var ef={},emix={},out=[];for(i=0;i<N;i++)out.push([]);
+ for(var k in E){var e=+k;if(!E[k]||!validE(P,e))continue;var f=eFrom(P,e);out[f.r*P.W+f.c].push(e)}
+ P.src.forEach(function(s){amt[s.c]+=1;mix[s.c][s.p]+=1});
+ var spill=0,pool=0,spillN=[],poolN=[],bowlAt={};P.bowls.forEach(function(b,j){bowlAt[(P.H-1)*P.W+b.c]=j});
+ for(var r=0;r<P.H;r++)for(var c=0;c<P.W;c++){var n=r*P.W+c;if(amt[n]<=1e-12)continue;
+  if(r===P.H-1){if(bowlAt[n]==null){spill+=amt[n];spillN.push(n)}continue}
+  var o=out[n];if(!o.length){pool+=amt[n];poolN.push(n);continue}
+  var a=amt[n]/o.length;o.forEach(function(e){var t=eTo(P,e),tn=t.r*P.W+t.c;ef[e]=a;emix[e]=mix[n].map(function(x){return x/o.length});amt[tn]+=a;for(var q=0;q<4;q++)mix[tn][q]+=mix[n][q]/o.length})}
+ var bowls=P.bowls.map(function(b){var n=(P.H-1)*P.W+b.c;return{amt:amt[n],mix:mix[n],p:prop(mix[n])}});
+ return{amt:amt,mix:mix,ef:ef,emix:emix,out:out,spill:spill,pool:pool,spillN:spillN,poolN:poolN,bowls:bowls}}
+function eCount(E){var n=0;for(var k in E)if(E[k])n++;return n}
+function judge(P,E){var F=flow(P,E),ok=P.bowls.map(function(b,j){var x=F.bowls[j];return x.amt>1e-9&&l1(x.p,b.t)<=TOL}),clear=ok.every(function(x){return x}),waste=F.spill+F.pool>1e-9,n=eCount(E);
+ var st=clear?1+(!waste?1:0)+(!waste&&n<=P.par?1:0):0;return{F:F,ok:ok,clear:clear,waste:waste,n:n,stars:st}}
+// ----- 問題をつくる -----
+function genPuzzle(o,seed){var R=rng("iro:"+seed);
+ for(var a=0;a<4;a++){for(var t=0;t<3000;t++){var P=tryGen(o,R);if(P){P.seed=seed;return P}}o=JSON.parse(JSON.stringify(o));if(o.maxE)o.maxE+=6;o.maxSum=(o.maxSum||5)+1}
+ return null}
+function tryGen(o,R){var W=o.W,H=o.H,P={W:W,H:H,rocks:{},bridges:{},src:[],bowls:[],par:0};
+ var cols=shuf(R,range(W)).slice(0,o.ns).sort(function(a,b){return a-b});
+ var pigs=shuf(R,o.pig.slice()).slice(0,o.ns);if(o.white&&pigs.indexOf(3)<0){pigs[Math.floor(R()*pigs.length)]=3}
+ if(o.white&&pigs.filter(function(p){return p<3}).length<2)return null;
+ P.src=cols.map(function(c,i){return{c:c,p:pigs[i]}});
+ var bc=shuf(R,range(W)).slice(0,o.nb).sort(function(a,b){return a-b});
+ P.bowls=bc.map(function(c){return{c:c,t:null}});
+ var nr=o.rocks||0,tries=0;while(nr>0&&tries++<200){var rr=1+Math.floor(R()*(H-2)),cc=Math.floor(R()*W);if(!P.rocks[rr*W+cc]){P.rocks[rr*W+cc]=1;nr--}}
+ var nbg=o.bridges||0;tries=0;while(nbg>0&&tries++<200){var br=Math.floor(R()*(H-1)),bc2=Math.floor(R()*(W-1));if(!P.bridges[br*W+bc2]){P.bridges[br*W+bc2]=1;nbg--}}
+ // とどく場所（下から）
+ var reach=new Uint8Array(W*H);P.bowls.forEach(function(b){reach[(H-1)*W+b.c]=1});
+ for(var r=H-2;r>=0;r--)for(var c=0;c<W;c++){if(P.rocks[r*W+c])continue;for(var d=-1;d<=1;d++){var tc=c+d;if(tc>=0&&tc<W&&!P.rocks[(r+1)*W+tc]&&reach[(r+1)*W+tc]){reach[r*W+c]=1;break}}}
+ if(!P.src.every(function(s){return reach[s.c]}))return null;
+ var E={},wet=new Uint8Array(W*H);P.src.forEach(function(s){wet[s.c]=1});
+ for(r=0;r<H-1;r++){var row=[];for(c=0;c<W;c++)if(wet[r*W+c])row.push(c);row=shuf(R,row);
+  for(var q=0;q<row.length;q++){c=row[q];var cand=[];for(d=-1;d<=1;d++){var e=eid(P,r,c,d);if(!validE(P,e))continue;var tc2=c+d;if(!reach[(r+1)*W+tc2])continue;var x=crossOf(P,e);if(x>=0&&E[x]&&!bridgeOk(P,e))continue;cand.push(e)}
+   if(!cand.length)return null;
+   // 集まりやすさ：すでにぬれている所へ向かう水路を少しえらびやすく
+   cand=shuf(R,cand);if(R()<(o.merge||0.35)){cand.sort(function(a,b){return(wet[(r+1)*W+eTo(P,b).c]?1:0)-(wet[(r+1)*W+eTo(P,a).c]?1:0)})}
+   var k=1,u=R();if(u<o.split)k=2;if(u<o.split*(o.tri||0.12))k=3;k=Math.min(k,cand.length);
+   for(var z=0;z<k;z++){E[cand[z]]=1;wet[eTo(P,cand[z]).r*W+eTo(P,cand[z]).c]=1}}}
+ var F=flow(P,E);if(F.spill+F.pool>1e-9)return null;
+ for(var j=0;j<P.bowls.length;j++){if(F.bowls[j].amt<1e-9)return null;P.bowls[j].t=F.bowls[j].p;var ro=ratioOf(P.bowls[j].t);if(!ro)return null;if(Math.max.apply(null,ro)>(o.maxR||3)||ro.reduce(function(a,b){return a+b},0)>(o.maxSum||5))return null}
+ // 色がにすぎない・つまらない問題をはぶく
+ for(j=0;j<P.bowls.length;j++)for(var j2=j+1;j2<P.bowls.length;j2++)if(l1(P.bowls[j].t,P.bowls[j2].t)<(o.dist||0.3))return null;
+ var mixed=P.bowls.filter(function(b){return b.t.filter(function(x){return x>1e-9}).length>=2}).length;if(mixed<(o.minMix||1))return null;
+ var pure=P.bowls.length-mixed;if(pure>(o.maxPure==null?1:o.maxPure))return null;
+ if(o.uneven&&!P.bowls.some(function(b){var a=b.t.filter(function(x){return x>1e-9});return a.length>=2&&Math.max.apply(null,a)/Math.min.apply(null,a)>1.4}))return null;
+ if(o.white&&!P.bowls.some(function(b){return b.t[3]>1e-9&&b.t[3]<0.999}))return null;
+ if(o.needBridge){var used=false;for(var k2 in E){var e2=+k2,x2=crossOf(P,e2);if(x2>=0&&E[x2]){used=true;break}}if(!used)return null}
+ if(o.needRock){// 岩が道をふさいでいること（岩の真上に水が来る）
+  var hit=false;for(var n in P.rocks){var rr2=Math.floor(n/W),cc2=n%W;for(d=-1;d<=1;d++){var c3=cc2-d;if(c3>=0&&c3<W&&wet[(rr2-1)*W+c3])hit=true}}if(!hit)return null}
+ var ne=eCount(E);if(o.maxE&&ne>o.maxE)return null;if(o.minE&&ne<o.minE)return null;
+ P.par=ne;P.sol=Object.keys(E).map(Number).sort(function(a,b){return a-b});return P}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+// ----- むずかしさ -----
+var LV=[
+ {name:"一の皿",sub:"やさしい",o:{W:5,H:6,ns:2,nb:2,pig:[0,1,2],split:0.25,dist:0.35,minMix:1,maxPure:1,maxR:3,maxSum:4,maxE:16}},
+ {name:"二の皿",sub:"ふつう",o:{W:6,H:7,ns:3,nb:3,pig:[0,1,2],split:0.3,dist:0.3,minMix:2,maxPure:1,rocks:2,uneven:true,maxR:3,maxSum:5,maxE:24}},
+ {name:"三の皿",sub:"むずかしい",o:{W:7,H:8,ns:3,nb:3,pig:[0,1,2,3],split:0.38,dist:0.28,minMix:3,maxPure:0,rocks:3,bridges:2,uneven:true,maxR:4,maxSum:6,maxE:32}}];
+// 水路めぐり：6つの庭×6
+var CH=[
+ {name:"はじめの庭",sub:"上の色水を、下の器へみちびく",o:{W:4,H:5,ns:2,nb:2,pig:[0,1,2],split:0.12,dist:0.4,minMix:0,maxPure:2,maxE:12}},
+ {name:"まぜる庭",sub:"水路が合わさると、色がまざる",o:{W:5,H:6,ns:2,nb:2,pig:[0,1,2],split:0.2,dist:0.35,minMix:1,maxPure:1,merge:0.6}},
+ {name:"わける庭",sub:"分かれ道で、水は同じ量ずつ分かれる",o:{W:5,H:6,ns:3,nb:3,pig:[0,1,2],split:0.4,dist:0.3,minMix:2,maxPure:1,uneven:true,maxE:24}},
+ {name:"岩の庭",sub:"岩のところは通れない",o:{W:6,H:7,ns:3,nb:3,pig:[0,1,2],split:0.32,dist:0.3,minMix:2,maxPure:1,rocks:3,needRock:true,maxE:26}},
+ {name:"しろ水の庭",sub:"しろをまぜると、やさしい色になる",o:{W:6,H:7,ns:3,nb:3,pig:[0,1,2,3],white:true,split:0.35,dist:0.28,minMix:2,maxPure:1,rocks:1,maxE:28,maxSum:6}},
+ {name:"かけ橋の庭",sub:"橋のマスだけ、ななめの水路が交われる",o:{W:7,H:8,ns:4,nb:3,pig:[0,1,2,3],split:0.35,dist:0.28,minMix:3,maxPure:0,rocks:2,bridges:3,needBridge:true,maxE:40,maxR:4,maxSum:6}}];
+var STG=CH.length*6;
+function stageOpt(i){var ch=CH[Math.floor(i/6)],k=i%6,o=JSON.parse(JSON.stringify(ch.o));
+ if(k>=3&&o.H<8){o.H+=1}if(k>=5&&o.W<7)o.W+=1;
+ return o}
+var PZ_CACHE={};
+function stagePz(i){var k="s"+i;if(!PZ_CACHE[k])PZ_CACHE[k]=genPuzzle(stageOpt(i),"stage"+i);return PZ_CACHE[k]}
+function dailyPz(dk,i){var k="d"+dk+i;if(!PZ_CACHE[k])PZ_CACHE[k]=genPuzzle(LV[i].o,"day"+dk+"-"+i);return PZ_CACHE[k]}
+function pracPz(lv,seed){var k="p"+lv+seed;if(!PZ_CACHE[k])PZ_CACHE[k]=genPuzzle(LV[lv].o,"prac"+lv+"-"+seed);return PZ_CACHE[k]}
+// ----- じゆう帳（7×10、下は染め布） -----
+var FREE={W:7,H:10};
+function freeP(srcs){var P={W:FREE.W,H:FREE.H,rocks:{},bridges:{},src:[],bowls:[],par:0,free:true};srcs.forEach(function(p,c){if(p>=0)P.src.push({c:c,p:p})});return P}
+function freeStats(P,F){var bot=[],cols={},m=0,sp=0,j=0;for(var c=0;c<P.W;c++){var n=(P.H-1)*P.W+c;if(F.amt[n]>1e-9){bot.push(c);cols[mixRGB(F.mix[n]).join(",")]=1}}
+ var inc={};for(var e in F.ef){var t=eTo(P,+e),tn=t.r*P.W+t.c;inc[tn]=(inc[tn]||0)+1}for(var n2 in inc)if(inc[n2]>=2)m++;
+ F.out.forEach(function(o,n){if(o.length>=2&&F.amt[n]>1e-9)sp++});
+ for(var k in F.ef)j++;
+ return{colors:Object.keys(cols).length,merge:m,split:sp,wetE:j,cloth:bot.length}}
+// ----- リンクに入れる文字 -----
+var B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function encBits(bits){var s="";for(var i=0;i<bits.length;i+=6){var v=0;for(var j=0;j<6;j++)v=v*2+(bits[i+j]?1:0);s+=B64[v]}return s.replace(/A+$/,"")}
+function decBits(s,n){var b=[];for(var i=0;i<s.length;i++){var v=B64.indexOf(s[i]);if(v<0)return null;for(var j=5;j>=0;j--)b.push((v>>j)&1)}while(b.length<n)b.push(0);return b.slice(0,n)}
+function encE(P,E){var n=nE(P),b=[];for(var i=0;i<n;i++)b.push(E[i]?1:0);return encBits(b)||"A"}
+function decE(P,s){if(!/^[A-Za-z0-9_-]{1,80}$/.test(s))return null;var b=decBits(s,nE(P));if(!b)return null;var E={};for(var i=0;i<b.length;i++)if(b[i]){if(!validE(P,i))return null;E[i]=1}
+ for(var k in E){var x=crossOf(P,+k);if(x>=0&&E[x]&&!bridgeOk(P,+k))return null}return E}
+// じゆう帳：絵の具7つ（0〜4：なし・べに・きはだ・あい・しろ）＋水路
+function encFree(srcs,E){var P=freeP(srcs);return srcs.map(function(p){return p+1}).join("")+encE(P,E)}
+function decFree(s){var m=/^([0-4]{7})([A-Za-z0-9_-]{1,80})$/.exec(s||"");if(!m)return null;var srcs=m[1].split("").map(function(x){return+x-1});if(!srcs.some(function(p){return p>=0}))return null;var P=freeP(srcs),E=decE(P,m[2]);if(!E)return null;return{srcs:srcs,E:E}}
+
+// ===== 色水みち：絵 =====
+var KAN=["一","二","三","四","五","六","七"];
+function lay(P,w){var g=w/(P.W+0.5),ox=(w-(P.W-1)*g)/2,oy=g*1.2,h=oy+(P.H-1)*g+g*(P.free?1.75:1.05);return{g:g,ox:ox,oy:oy,w:w,h:h}}
+function nxy(L,r,c){return{x:L.ox+c*L.g,y:L.oy+r*L.g}}
+var PAPER=null;
+function paperPat(c){if(!PAPER){PAPER=document.createElement("canvas");PAPER.width=PAPER.height=260;var x=PAPER.getContext("2d"),R=rng("paper");x.fillStyle="#f8f4ec";x.fillRect(0,0,260,260);
+  for(var i=0;i<900;i++){x.fillStyle="rgba(150,130,100,"+(R()*0.05)+")";x.fillRect(R()*260,R()*260,1+R()*2,1+R()*2)}
+  x.lineCap="round";for(i=0;i<70;i++){x.strokeStyle="rgba(160,140,110,"+(0.04+R()*0.06)+")";x.lineWidth=0.6+R()*0.8;x.beginPath();var a=R()*260,b=R()*260,an=R()*6.28,l=8+R()*22;x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(an+.5)*l*.5,b+Math.sin(an+.5)*l*.5,a+Math.cos(an)*l,b+Math.sin(an)*l);x.stroke()}}
+ return c.createPattern(PAPER,"repeat")}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawPaper(c,L){c.fillStyle=paperPat(c);c.fillRect(0,0,L.w,L.h);var g=c.createRadialGradient(L.w/2,L.h*.45,L.w*.2,L.w/2,L.h*.5,L.h*.75);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(120,100,70,.10)");c.fillStyle=g;c.fillRect(0,0,L.w,L.h)}
+function drawStatic(c,P,L){var g=L.g,r,cc,p;drawPaper(c,L);
+ // 橋
+ for(var k in P.bridges){var br=Math.floor(k/P.W),bc=k%P.W,a=nxy(L,br,bc);c.save();c.translate(a.x+g/2,a.y+g/2);c.rotate(Math.PI/4);c.fillStyle="#e3cfa6";c.strokeStyle="#a98a58";c.lineWidth=g*.035;rrect(c,-g*.2,-g*.2,g*.4,g*.4,g*.06);c.fill();c.stroke();c.strokeStyle="rgba(150,115,70,.55)";c.lineWidth=g*.02;for(var q=-1;q<=1;q++){c.beginPath();c.moveTo(-g*.2,q*g*.1);c.lineTo(g*.2,q*g*.1);c.stroke()}c.restore()}
+ // 点
+ for(r=0;r<P.H;r++)for(cc=0;cc<P.W;cc++){if(P.rocks[r*P.W+cc])continue;p=nxy(L,r,cc);c.fillStyle="rgba(40,52,70,.2)";c.beginPath();c.arc(p.x,p.y,g*.055,0,7);c.fill()}
+ // 岩
+ for(var n in P.rocks){r=Math.floor(n/P.W);cc=n%P.W;p=nxy(L,r,cc);drawRock(c,p.x,p.y,g*.3,+n)}
+ // 絵の具の小皿
+ P.src.forEach(function(s){p=nxy(L,0,s.c);var y=p.y-g*.62,col=PIG[s.p].c;c.save();c.shadowColor="rgba(60,40,20,.25)";c.shadowBlur=g*.12;c.shadowOffsetY=g*.05;c.fillStyle="#fffdf8";c.beginPath();c.ellipse(p.x,y,g*.33,g*.24,0,0,7);c.fill();c.restore();
+  c.strokeStyle="rgba(46,92,168,.55)";c.lineWidth=g*.03;c.beginPath();c.ellipse(p.x,y,g*.33,g*.24,0,0,7);c.stroke();
+  var gr=c.createRadialGradient(p.x-g*.06,y-g*.05,g*.02,p.x,y,g*.24);gr.addColorStop(0,rgbS(lerp3(col,[255,255,255],.35)));gr.addColorStop(1,rgbS(col));c.fillStyle=gr;c.beginPath();c.ellipse(p.x,y,g*.24,g*.16,0,0,7);c.fill();
+  if(s.p===3){c.strokeStyle="rgba(80,100,120,.4)";c.lineWidth=g*.02;c.beginPath();c.ellipse(p.x,y,g*.24,g*.16,0,0,7);c.stroke()}
+  c.fillStyle="rgba(36,48,63,.75)";c.font="700 "+Math.round(g*.21)+"px "+GO;c.textAlign="center";c.fillText(PIG[s.p].n,p.x,y-g*.32)});
+ // 器（うしろ側）
+ P.bowls.forEach(function(b,j){p=nxy(L,P.H-1,b.c);bowlBack(c,p.x,p.y,g)})}
+function drawRock(c,x,y,s,seed){var R=rng("rock"+seed);c.save();c.shadowColor="rgba(40,30,20,.3)";c.shadowBlur=s*.4;c.shadowOffsetY=s*.15;c.fillStyle="#8d8a84";c.beginPath();for(var i=0;i<9;i++){var a=i/9*6.283,rr=s*(.85+R()*.25);if(i)c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.82);else c.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.82)}c.closePath();c.fill();c.restore();
+ var gr=c.createRadialGradient(x-s*.35,y-s*.35,s*.1,x,y,s*1.1);gr.addColorStop(0,"rgba(255,255,255,.45)");gr.addColorStop(1,"rgba(0,0,0,.12)");c.fillStyle=gr;c.fill()}
+function bowlBack(c,x,y,g){c.fillStyle="rgba(46,92,168,.10)";c.beginPath();c.ellipse(x,y+g*.08,g*.4,g*.13,0,Math.PI,0);c.fill()}
+function bowlFront(c,x,y,g,col,lv,tgt,ok,idx){// lv 0..1
+ var top=y+g*.08,rx=g*.4;
+ // 水
+ if(lv>0.01&&col){c.save();c.beginPath();c.ellipse(x,top,rx*.92,g*.11,0,0,7);c.clip();c.fillStyle=rgbS(col,.95);c.fillRect(x-rx,top-g*.2,rx*2,g*.4);c.fillStyle="rgba(255,255,255,.28)";c.beginPath();c.ellipse(x-rx*.25,top-g*.03,rx*.35,g*.035,0,0,7);c.fill();c.restore()}
+ // 器のからだ
+ c.save();c.shadowColor="rgba(60,40,20,.22)";c.shadowBlur=g*.12;c.shadowOffsetY=g*.06;c.fillStyle="#fffdf8";c.beginPath();c.moveTo(x-rx,top);c.bezierCurveTo(x-rx,top+g*.42,x+rx,top+g*.42,x+rx,top);c.ellipse(x,top,rx,g*.13,0,0,Math.PI);c.closePath();c.fill();c.restore();
+ c.strokeStyle="rgba(46,92,168,.6)";c.lineWidth=g*.03;c.beginPath();c.ellipse(x,top,rx,g*.13,0,0,7);c.stroke();
+ c.strokeStyle="rgba(46,92,168,.35)";c.lineWidth=g*.02;c.beginPath();c.moveTo(x-rx*.8,top+g*.17);c.quadraticCurveTo(x,top+g*.25,x+rx*.8,top+g*.17);c.stroke();
+ // 目標の色（器の前の丸いしるし）
+ if(tgt){c.fillStyle="#fff";c.beginPath();c.arc(x,top+g*.23,g*.11,0,7);c.fill();c.fillStyle=rgbS(tgt);c.beginPath();c.arc(x,top+g*.23,g*.085,0,7);c.fill();
+  if(ok){c.strokeStyle="#c8402a";c.lineWidth=g*.035;c.beginPath();c.arc(x,top+g*.23,g*.15,0,7);c.stroke()}}
+ if(idx!=null){c.fillStyle="rgba(36,48,63,.7)";c.font="700 "+Math.round(g*.2)+"px "+GO;c.textAlign="center";c.fillText(KAN[idx],x,top+g*.58)}}
+// 水と水路。A = アニメの状態（null なら全部流れたあと）
+function drawFlow(c,P,L,E,F,A,t,hl,quiet){var g=L.g,e,f,a,b,k;
+ // 溝
+ c.lineCap="round";
+ for(k in E){if(!E[k])continue;e=+k;f=eFrom(P,e);a=nxy(L,f.r,f.c);b=nxy(L,f.r+1,f.c+f.d);
+  c.strokeStyle="rgba(70,85,105,.16)";c.lineWidth=g*.26;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+  c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=g*.13;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+ // 水
+ var wetN={};P.src.forEach(function(s){wetN[s.c]=1});
+ // 小皿からのしずく
+ P.src.forEach(function(s){var p=nxy(L,0,s.c),col=PIG[s.p].c;c.strokeStyle=rgbS(col,.85);c.lineWidth=g*.09;c.beginPath();c.moveTo(p.x,p.y-g*.45);c.lineTo(p.x,p.y);c.stroke()});
+ for(k in F.ef){e=+k;var st=A?A[e]:null,pr=st?st.p:1;if(pr<=0.001)continue;f=eFrom(P,e);a=nxy(L,f.r,f.c);b=nxy(L,f.r+1,f.c+f.d);var col=st?st.col:mixRGB(F.emix[e]),fl=F.ef[e],w=g*(.11+.09*Math.sqrt(Math.min(fl,2)));
+  var x2=a.x+(b.x-a.x)*pr,y2=a.y+(b.y-a.y)*pr;
+  c.strokeStyle=rgbS(lerp3(col,[30,30,40],.25),.35);c.lineWidth=w*1.35;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(x2,y2);c.stroke();
+  c.strokeStyle=rgbS(col,.92);c.lineWidth=w;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(x2,y2);c.stroke();
+  if(t!=null&&pr>=1){c.save();c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=w*.32;c.setLineDash([g*.05,g*.28]);c.lineDashOffset=-t*g*.9;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.restore()}
+  if(pr>=1)wetN[(f.r+1)*P.W+f.c+f.d]=1}
+ // つなぎ目
+ for(var n in wetN){if(F.amt[n]<=1e-9)continue;var r=Math.floor(n/P.W),cc=n%P.W,p=nxy(L,r,cc),cl=mixRGB(F.mix[n]);c.fillStyle=rgbS(cl,.95);c.beginPath();c.arc(p.x,p.y,g*(.1+.06*Math.sqrt(Math.min(F.amt[n],2))),0,7);c.fill()}
+ // たまり・こぼれ
+ if(!quiet)F.poolN.concat(P.free?[]:F.spillN).forEach(function(n){if(!wetN[n])return;var r=Math.floor(n/P.W),cc=n%P.W,p=nxy(L,r,cc),cl=mixRGB(F.mix[n]),bottom=r===P.H-1,cy=p.y+(bottom?g*.3:0);var gr=c.createRadialGradient(p.x,cy,g*.02,p.x,cy,g*.34);gr.addColorStop(0,rgbS(cl,.7));gr.addColorStop(.7,rgbS(cl,.35));gr.addColorStop(1,rgbS(cl,0));c.fillStyle=gr;c.beginPath();c.ellipse(p.x,cy,g*.36,g*(bottom?.24:.3),0,0,7);c.fill();
+  c.strokeStyle="rgba(200,64,42,.75)";c.lineWidth=g*.03;c.setLineDash([g*.06,g*.06]);c.beginPath();c.arc(p.x,cy,g*.3,0,7);c.stroke();c.setLineDash([])});
+ // 器（まえ）
+ if(!P.free)P.bowls.forEach(function(bw,j){var p=nxy(L,P.H-1,bw.c),x=F.bowls[j],lv=A&&A.bowl?A.bowl[j].lv:(x.amt>1e-9?1:0),col=A&&A.bowl?A.bowl[j].col:(x.amt>1e-9?mixRGB(x.mix):null);bowlFront(c,p.x,p.y,g,col,lv,mixRGB(bw.t.map(function(v){return v})),x.amt>1e-9&&l1(x.p,bw.t)<=TOL&&lv>.9,j)});
+ // 染め布（じゆう帳）
+ if(P.free)drawCloth(c,P,L,F,A);
+ if(hl!=null){f=eFrom(P,hl);a=nxy(L,f.r,f.c);b=nxy(L,f.r+1,f.c+f.d);c.save();c.strokeStyle="rgba(200,64,42,.85)";c.lineWidth=g*.08;c.setLineDash([g*.1,g*.08]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.restore()}}
+function clothCols(P,F){var a=[];for(var c=0;c<P.W;c++){var n=(P.H-1)*P.W+c;a.push(F.amt[n]>1e-9?mixRGB(F.mix[n]):null)}return a}
+function drawCloth(c,P,L,F,A){var g=L.g,y0=L.oy+(P.H-1)*L.g+g*.32,h=g*1.25,x0=L.ox-g*.5,w=P.W*g;
+ c.save();c.shadowColor="rgba(60,40,20,.18)";c.shadowBlur=g*.15;c.shadowOffsetY=g*.05;c.fillStyle="#fbf8f2";c.fillRect(x0,y0,w,h);c.restore();
+ c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();var cols=clothCols(P,F);
+ cols.forEach(function(col,i){if(!col)return;var lv=A&&A.cloth?A.cloth[i]:1;if(lv<=0.01)return;var x=L.ox+i*g;var gr=c.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,rgbS(col,.95*lv));gr.addColorStop(.75,rgbS(col,.7*lv));gr.addColorStop(1,rgbS(col,.25*lv));c.fillStyle=gr;
+  c.beginPath();c.moveTo(x-g*.62,y0);c.bezierCurveTo(x-g*.5,y0+h*.4,x-g*.66,y0+h*.7,x-g*.55,y0+h);c.lineTo(x+g*.55,y0+h);c.bezierCurveTo(x+g*.66,y0+h*.7,x+g*.5,y0+h*.4,x+g*.62,y0);c.closePath();c.fill()});
+ c.globalAlpha=.5;c.fillStyle=paperPat(c);c.globalCompositeOperation="multiply";c.fillRect(x0,y0,w,h);c.restore();
+ c.strokeStyle="rgba(46,92,168,.25)";c.lineWidth=g*.02;c.strokeRect(x0,y0,w,h)}
+// 止まった絵（サムネイル・画像用）
+function staticCv(P,E,w,opt){var L=lay(P,w),cv=mkCv(Math.round(L.w),Math.round(L.h)),c=cv.getContext("2d");drawStatic(c,P,L);var F=flow(P,E||{});drawFlow(c,P,L,E||{},F,null,null,null);return cv}
+
+// ===== 色水みち：画面 =====
+var SITE="https://iromizu.pages.dev/",PROJECT="iromizu",SITE_NAME="色水みち",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
+var GO="'Zen Kaku Gothic New','Hiragino Sans',sans-serif",FD="'Klee One','Hiragino Mincho ProN',serif";
+var DPR=Math.min(3,window.devicePixelRatio||1),RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function $(i){return document.getElementById(i)}
+function atsuUrl(w){return ATSU+"?from="+PROJECT+"_"+w}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
+function copy(t){function ok(){toast("コピーしました")}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("コピーできませんでした")}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function cleanTxt(s,n){return String(s||"").replace(/[\r\n\t<>&"']/g," ").trim().slice(0,n)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function myName(){try{return cleanTxt(localStorage.getItem("lp_nm")||"",10)}catch(e){return""}}
+function setName(n){try{localStorage.setItem("lp_nm",n)}catch(e){}}
+function mkCv(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function jst(){return new Date(Date.now()+9*3600e3)}
+function todayKey(){var d=jst();return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
+function dsLabel(dk){return(+dk.slice(4,6))+"/"+(+dk.slice(6,8))}
+function todayStr(){var d=jst();return d.getUTCFullYear()+"."+(d.getUTCMonth()+1)+"."+d.getUTCDate()}
+function tm(s){s=Math.max(0,Math.round(s));return s>=60?Math.floor(s/60)+"分"+String(s%60).padStart(2,"0")+"秒":s+"秒"}
+var ST=(function(){var d={day:{},st:{},pr:{},works:[],hist:[],snd:1,help:0};try{var s=JSON.parse(localStorage.getItem("irm_v1")||"{}");for(var k in d)if(s[k]!=null)d[k]=s[k]}catch(e){}return d})();
+function save(){try{localStorage.setItem("irm_v1",JSON.stringify(ST))}catch(e){}}
+function addHist(h){ST.hist=ST.hist.filter(function(x){return x.q!==h.q});ST.hist.unshift(h);ST.hist=ST.hist.slice(0,30);save();renderHist()}
+function starSvg(n,max){var o="";for(var i=0;i<(max||3);i++)o+='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="'+(i<n?"#e0a52c":"rgba(36,48,63,.13)")+'"/></svg>';return o}
+function starTxt(n){return"★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+var SCR=["s-home","s-play","s-sum","s-stages","s-prac","s-view"];
+function show(id){$("toast").classList.remove("on");SCR.forEach(function(s){var e=$(s);e.hidden=s!==id;if(s===id){e.classList.remove("scr");void e.offsetWidth;e.classList.add("scr")}});window.scrollTo(0,0);HERO.on=id==="s-home";if(HERO.on)heroLoop();if(id!=="s-play")G=null}
+function goHome(){G=null;renderHome();show("s-home")}
+document.addEventListener("click",function(e){if(e.target.closest("[data-home]"))goHome()});
+// ----- 音（その場でつくる） -----
+var AC=null;
+function snd(kind,i){if(!ST.snd)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
+ if(kind==="tick"){o.type="sine";o.frequency.setValueAtTime(880+(i||0)*40,t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.start(t);o.stop(t+.08)}
+ else if(kind==="drop"){o.type="sine";o.frequency.setValueAtTime(520+(i||0)*90,t);o.frequency.exponentialRampToValueAtTime(1100+(i||0)*120,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.start(t);o.stop(t+.24)}
+ else if(kind==="ok"){[0,1,2].forEach(function(k){var o2=AC.createOscillator(),g2=AC.createGain();o2.connect(g2);g2.connect(AC.destination);o2.type="triangle";o2.frequency.value=[659,784,988][k];g2.gain.setValueAtTime(.0001,t+k*.09);g2.gain.exponentialRampToValueAtTime(.08,t+k*.09+.02);g2.gain.exponentialRampToValueAtTime(.001,t+k*.09+.5);o2.start(t+k*.09);o2.stop(t+k*.09+.55)});o.start(t);o.stop(t+.01)}
+ else{o.type="triangle";o.frequency.setValueAtTime(330,t);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.start(t);o.stop(t+.13)}}catch(e){}}
+function sndIcon(){$("sndIc").innerHTML=ST.snd?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'}
+$("sndBtn").onclick=function(){ST.snd=ST.snd?0:1;save();sndIcon();if(ST.snd)snd("tick")};sndIcon();
+function buzz(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
+// ===== 遊ぶ盤 =====
+var G=null,BC=$("board"),BX=BC.getContext("2d");
+function copyE(E){var o={};for(var k in E)if(E[k])o[k]=1;return o}
+function startBoard(P,opt){G={P:P,E:copyE(opt.E||{}),undo:[],tool:"pen",t0:performance.now(),hint:0,A:{},arr:{},bowlA:P.bowls.map(function(){return{lv:0,col:null}}),clothA:[0,0,0,0,0,0,0],opt:opt,cleared:false,fin:false,lastSt:-1};
+ if(opt.srcs){G.srcs=opt.srcs.slice()}
+ $("plTtl").textContent=opt.ttl;$("plChips").innerHTML=(opt.chips||[]).map(function(x,i){return'<span class="chip'+(i===0?" lv":"")+'">'+esc(x)+'</span>'}).join("");
+ $("resArea").hidden=true;$("plArea").hidden=false;$("bowlL").hidden=!!P.free;$("freeArea").hidden=!P.free;$("hintBtn").hidden=!!P.free||!!opt.noHint;$("subBtn").textContent=P.free?"できた！（送る）":"これで決まり";
+ $("plHelp").innerHTML=opt.help||"";$("plHelp").hidden=!opt.help;
+ $("plWarn").style.display=P.free?"none":"";setTool("pen");show("s-play");G=G;relayout();recalc(true);loop()}
+function relayout(){if(!G)return;var wrap=$("bwrap"),ww=wrap.clientWidth||340,P=G.P,L0=lay(P,100),ratio=L0.h/L0.w,avail=Math.max(320,innerHeight-(P.free?250:270)),w=Math.min(ww,avail/ratio);G.L=lay(P,w);BC.style.width=w+"px";BC.style.height=G.L.h+"px";BC.width=Math.round(w*DPR);BC.height=Math.round(G.L.h*DPR);
+ var sc=mkCv(BC.width,BC.height),c=sc.getContext("2d");c.scale(DPR,DPR);drawStatic(c,P,G.L);G.bg=sc}
+addEventListener("resize",function(){if(G){relayout()}});
+function recalc(first){var P=G.P;G.F=flow(P,G.E);if(!P.free){G.J=judge(P,G.E);updBowls()}else{G.J=null;updFree()}updStatus();
+ if(!P.free&&G.J.clear&&!G.cleared){G.cleared=true;G.clearAt=performance.now()}if(!P.free&&!G.J.clear)G.cleared=false;$("subBtn").disabled=P.free?eCount(G.E)===0||!G.F.spill:!G.J.clear}
+function updStatus(){var P=G.P,n=eCount(G.E);if(P.free){var s=freeStats(P,G.F);$("plWarn").style.display="none";$("plStt").innerHTML="水路 <b>"+n+"</b>本・布に <b>"+s.colors+"</b>色";return}
+ var J=G.J,h="水路 <b>"+n+"</b>本<span class=\"par\">（目安 "+P.par+"本）</span>";if(J.clear)h+='　<span class="st3">'+starTxt(J.stars)+'</span>';$("plStt").innerHTML=h;
+ var w=$("plWarn");if(J.F.spill>1e-9||J.F.pool>1e-9){w.textContent=J.F.spill>1e-9&&J.F.pool>1e-9?"こぼれた水と、行き止まりのたまりがあります":J.F.spill>1e-9?"器の外にこぼれた水があります（★2つはこぼさない）":"行き止まりにたまった水があります（★2つはたまりなし）";w.style.visibility="visible"}else{w.textContent="";w.style.visibility="hidden"}}
+function swatch(col){return'<i class="sw" style="background:'+rgbS(col)+'"></i>'}
+function barHtml(p){var h="";for(var i=0;i<4;i++)if(p[i]>1e-6)h+='<i style="flex:'+p[i].toFixed(4)+';background:'+rgbS(PIG[i].c)+(i===3?";box-shadow:inset 0 0 0 1px rgba(80,100,120,.35)":"")+'"></i>';return'<span class="rb2">'+h+'</span>'}
+function updBowls(){var P=G.P,J=G.J,L=$("bowlL");L.innerHTML=P.bowls.map(function(b,j){var x=J.F.bowls[j],has=x.amt>1e-9,ok=J.ok[j],rt=ratioTxt(b.t),cr=has?ratioTxt(x.p):null;
+ return'<div class="bw'+(ok?" ok":"")+'"><b class="no">'+KAN[j]+'</b><div class="bwm"><div class="tgt">'+swatch(mixRGB(b.t))+'<span>'+esc(rt||"")+'</span></div>'+barHtml(b.t)+'<div class="now">'+(has?swatch(mixRGB(x.mix))+'<span>いま：'+esc(cr||"もう少し")+'</span>':'<span class="dry">まだ水が来ていない</span>')+'</div>'+(has?barHtml(x.p):'<span class="rb2"></span>')+'</div><em>'+(ok?"ぴったり":has&&l1(x.p,b.t)<.2?"おしい":"")+'</em></div>'}).join("")}
+function updFree(){var s=freeStats(G.P,G.F);$("freeStat").innerHTML="分かれ道 <b>"+s.split+"</b>・合流 <b>"+s.merge+"</b>・布の色 <b>"+s.colors+"</b>";
+ $("potL").innerHTML=G.srcs.map(function(p,i){return'<button class="pot" data-pot="'+i+'" style="--pc:'+(p>=0?rgbS(PIG[p].c):"transparent")+'"><i></i><span>'+(p>=0?PIG[p].n:"なし")+'</span></button>'}).join("")}
+$("potL").onclick=function(e){var b=e.target.closest("[data-pot]");if(!b||!G||!G.P.free)return;cyclePot(+b.dataset.pot)};
+function cyclePot(i){G.srcs[i]=G.srcs[i]>=3?-1:G.srcs[i]+1;if(!G.srcs.some(function(p){return p>=0}))G.srcs[i]=0;G.P=freeP(G.srcs);G.A={};relayout();recalc();snd("drop",i)}
+// ----- アニメ -----
+var LOOP=false;
+function loop(){if(LOOP)return;LOOP=true;var last=performance.now();(function f(now){if(!G){LOOP=false;return}var dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw(now/1000);requestAnimationFrame(f)})(last)}
+function step(dt){var P=G.P,F=G.F,A=G.A,arr={},sp=RM?999:1;P.src.forEach(function(s){arr[s.c]=1});
+ var keys=Object.keys(F.ef).map(Number).sort(function(a,b){return a-b});
+ keys.forEach(function(e){var f=eFrom(P,e),from=f.r*P.W+f.c,tgt=mixRGB(F.emix[e]),st=A[e];if(!st)st=A[e]={p:0,col:tgt.slice()};
+  if(arr[from]){var was=st.p;st.p=Math.min(1,st.p+dt*sp/0.15);if(was<1&&st.p>=1){var tn=(f.r+1)*P.W+f.c+f.d;if(!G.arr[tn]&&!RM){G.arr[tn]=1;if(f.r+1===P.H-1)snd("drop",f.c%5)}}}else st.p=Math.max(0,st.p-dt*sp/0.1);
+  st.col=lerp3(st.col,tgt,Math.min(1,dt*sp*7));if(st.p>=1)arr[(f.r+1)*P.W+f.c+f.d]=1});
+ for(var k in A)if(F.ef[k]==null)delete A[k];
+ for(var n in G.arr)if(!arr[n])delete G.arr[n];
+ P.bowls.forEach(function(b,j){var n=(P.H-1)*P.W+b.c,x=F.bowls[j],B=G.bowlA[j],on=arr[n]&&x.amt>1e-9;B.lv+=((on?1:0)-B.lv)*Math.min(1,dt*sp*5);if(on){var t=mixRGB(x.mix);B.col=B.col?lerp3(B.col,t,Math.min(1,dt*sp*6)):t}});
+ if(P.free)for(var c=0;c<P.W;c++){var n2=(P.H-1)*P.W+c;G.clothA[c]+=((arr[n2]?1:0)-G.clothA[c])*Math.min(1,dt*sp*3)}
+ G.arrNow=arr;
+ if(G.cleared&&!G.celeb&&P.bowls.every(function(b,j){return G.bowlA[j].lv>.9})){G.celeb=performance.now();snd("ok");buzz(20);toast(G.J.stars<3?"器の色がそろった！ ★をふやすか「これで決まり」":"★3つ！「これで決まり」で記録しよう")}
+ if(!G.cleared)G.celeb=0}
+function draw(t){var c=BX,P=G.P;c.setTransform(1,0,0,1,0,0);c.drawImage(G.bg,0,0);c.setTransform(DPR,0,0,DPR,0,0);
+ var A={};for(var k in G.A)A[k]=G.A[k];A.bowl=G.bowlA;A.cloth=G.clothA;
+ drawFlow(c,P,G.L,G.E,G.F,A,RM?null:t,G.hl&&performance.now()<G.hlUntil?G.hl:null);
+ if(G.celeb&&!RM){var p=(performance.now()-G.celeb)/900;if(p<1){P.bowls.forEach(function(b){var q=nxy(G.L,P.H-1,b.c);c.strokeStyle="rgba(46,92,168,"+(.5*(1-p))+")";c.lineWidth=2;c.beginPath();c.ellipse(q.x,q.y+G.L.g*.1,G.L.g*(.4+p*.5),G.L.g*(.13+p*.18),0,0,7);c.stroke()})}}
+ if(G.drag&&G.drag.cur!=null){var q2=nxy(G.L,Math.floor(G.drag.cur/P.W),G.drag.cur%P.W);c.strokeStyle=G.tool==="pen"?"rgba(46,92,168,.55)":"rgba(200,64,42,.55)";c.lineWidth=2;c.beginPath();c.arc(q2.x,q2.y,G.L.g*.28,0,7);c.stroke()}}
+// ----- さわる -----
+function pt(e){var r=BC.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function nodeAt(p,rad){var L=G.L,r=Math.round((p.y-L.oy)/L.g),c=Math.round((p.x-L.ox)/L.g);if(r<0||r>=G.P.H||c<0||c>=G.P.W)return null;var q=nxy(L,r,c);if(Math.hypot(q.x-p.x,q.y-p.y)>rad*L.g)return null;return r*G.P.W+c}
+function edgeAt(p){var best=null,bd=G.L.g*.24;for(var k in G.E){var f=eFrom(G.P,+k),a=nxy(G.L,f.r,f.c),b=nxy(G.L,f.r+1,f.c+f.d),dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),0,1),d=Math.hypot(a.x+dx*t-p.x,a.y+dy*t-p.y);if(d<bd&&t>.12&&t<.88){bd=d;best=+k}}return best}
+function potAt(p){if(!G.P.free)return null;var L=G.L;if(Math.abs(p.y-(L.oy-L.g*.62))>L.g*.45)return null;var c=Math.round((p.x-L.ox)/L.g);return c>=0&&c<G.P.W&&Math.abs(L.ox+c*L.g-p.x)<L.g*.45?c:null}
+function applyEdge(a,b){var P=G.P,W=P.W,ra=Math.floor(a/W),ca=a%W,rb=Math.floor(b/W),cb=b%W;if(Math.abs(ra-rb)!==1||Math.abs(ca-cb)>1)return;if(ra>rb){var t=ra;ra=rb;rb=t;t=ca;ca=cb;cb=t}
+ var e=eid(P,ra,ca,cb-ca);if(G.tool==="erase"){if(G.E[e]){delete G.E[e];G.drag.changed=true;snd("tick",-3)}return}
+ if(G.E[e])return;if(!validE(P,e)){if(!G.drag.wr){G.drag.wr=1;toast("岩のところは通れません")}return}
+ var x=crossOf(P,e);if(x>=0&&G.E[x]&&!bridgeOk(P,e)){delete G.E[x];if(!G.drag.wx){G.drag.wx=1;toast("交わる水路はつくれません（橋のマスだけ交われる）")}}
+ G.E[e]=1;G.drag.changed=true;snd("tick",rb)}
+BC.addEventListener("pointerdown",function(e){if(!G||G.fin)return;e.preventDefault();if(!AC&&ST.snd){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(x){}}var p=pt(e);
+ G.drag={id:e.pointerId,p0:p,cur:nodeAt(p,.48),snap:copyE(G.E),changed:false};try{BC.setPointerCapture(e.pointerId)}catch(x){}});
+BC.addEventListener("pointermove",function(e){if(!G||!G.drag||e.pointerId!==G.drag.id)return;e.preventDefault();var p=pt(e),n=nodeAt(p,.4),D=G.drag,W=G.P.W;if(n==null)return;if(D.cur==null){D.cur=n;return}if(n===D.cur)return;
+ var cur=D.cur,guard=0;while(cur!==n&&guard++<20){var r=Math.floor(cur/W),c=cur%W,tr=Math.floor(n/W),tc=n%W;if(r===tr){cur=n;break}var nr=r+(tr>r?1:-1),nc=c+clamp(tc-c,-1,1);applyEdge(cur,nr*W+nc);cur=nr*W+nc}
+ D.cur=cur;if(D.changed)recalc()});
+function endP(e){if(!G||!G.drag||e.pointerId!==G.drag.id)return;var D=G.drag,p=pt(e);G.drag=null;
+ if(D.changed){G.undo.push(D.snap);if(G.undo.length>60)G.undo.shift();recalc();return}
+ if(Math.hypot(p.x-D.p0.x,p.y-D.p0.y)<G.L.g*.3){var pc=potAt(p);if(pc!=null){cyclePot(pc);return}var ed=edgeAt(p);if(ed!=null){G.undo.push(copyE(G.E));delete G.E[ed];snd("tick",-3);recalc()}}}
+BC.addEventListener("pointerup",endP);BC.addEventListener("pointercancel",endP);
+function setTool(t){if(G)G.tool=t;$("tPen").classList.toggle("on",t==="pen");$("tErase").classList.toggle("on",t==="erase")}
+$("tPen").onclick=function(){setTool("pen")};$("tErase").onclick=function(){setTool("erase")};
+$("tUndo").onclick=function(){if(!G||G.fin||!G.undo.length)return;G.E=G.undo.pop();recalc();snd("tick",-2)};
+$("tClear").onclick=function(){if(!G||G.fin||!eCount(G.E))return;G.undo.push(copyE(G.E));G.E={};recalc();snd("tick",-4)};
+$("hintBtn").onclick=function(){if(!G||G.fin||G.P.free)return;var P=G.P,sol=P.sol,need=null;
+ // まちがった水路をひとつ教える → なければ答えの水路をひとつ足す
+ for(var i=0;i<sol.length;i++){if(!G.E[sol[i]]){need=sol[i];break}}
+ if(need==null){var extra=Object.keys(G.E).map(Number).filter(function(e){return sol.indexOf(e)<0});if(extra.length){G.undo.push(copyE(G.E));delete G.E[extra[0]];G.hint++;recalc();toast("よけいな水路をひとつ消しました（+20秒）");return}toast("もうそろっています");return}
+ G.undo.push(copyE(G.E));var x=crossOf(P,need);if(x>=0&&G.E[x]&&!bridgeOk(P,need))delete G.E[x];G.E[need]=1;G.hint++;G.hl=need;G.hlUntil=performance.now()+1800;recalc();toast("水路をひとつ足しました（+20秒）");snd("drop",2)};
+$("plBack").onclick=function(){var o=G&&G.opt;G=null;if(o&&o.back)o.back();else goHome()};
+$("subBtn").onclick=function(){if(!G||G.fin)return;if(G.P.free){finishFree();return}if(!G.J.clear)return;G.fin=true;var sec=(performance.now()-G.t0)/1000+G.hint*20,J=G.J;
+ var res={e:encE(G.P,G.E),s:Math.round(sec),h:G.hint,st:J.stars,n:J.n};G.res=res;$("plArea").hidden=true;$("plWarn").style.visibility="hidden";G.opt.onDone(res)};
+// ----- 結果 -----
+function resShow(P,res,o){var R=$("resArea");R.hidden=false;
+ $("rsStars").innerHTML=starSvg(res.st);$("rsN").innerHTML=res.n+"<small>本</small>";$("rsD").innerHTML="目安 "+P.par+"本 ・ "+tm(res.s)+(res.h?"（ヒント"+res.h+"回 +"+res.h*20+"秒）":"");
+ $("rsWhy").innerHTML=['<li class="on">器の色が、ぜんぶそろう</li>','<li class="'+(res.st>=2?"on":"")+'">一滴もこぼさない・たまりもなし</li>','<li class="'+(res.st>=3?"on":"")+'">水路が目安の'+P.par+'本いか</li>'].join("");
+ resBtns(o.btns||[]);$("rsCmp").innerHTML="";$("rsShare").innerHTML="";setTimeout(function(){R.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})},60)}
+function resBtns(list){var b=$("rsBtns");b.innerHTML="";list.forEach(function(x){var e=document.createElement("button");e.className="btn "+(x[2]||"ghost");e.textContent=x[0];e.onclick=x[1];b.appendChild(e)})}
+function better(a,b){// a が b より良いか
+ if(!b)return true;if(a.st!==b.st)return a.st>b.st;if(a.n!==b.n)return a.n<b.n;return a.s<b.s}
+// ===== きょうの三皿 =====
+function dayRec(dk){return ST.day[dk]||(ST.day[dk]={c:[]})}
+function openDaily(dk){var r=dayRec(dk),i=r.c.length;if(i>=3){showSum(dk);return}var P=dailyPz(dk,i);
+ startBoard(P,{ttl:dsLabel(dk)+" きょうの三皿　"+LV[i].name,chips:[LV[i].name+"（"+LV[i].sub+"）","全員同じ","器"+P.bowls.length+"つ"].concat(Object.keys(P.rocks).length?["岩"]:[]).concat(Object.keys(P.bridges).length?["かけ橋"]:[]).concat(P.src.some(function(s){return s.p===3})?["しろ水"]:[]),help:i===0&&!ST.help?helpTxt():"",
+  onDone:function(res){r.c.push(res);ST.help=1;save();snd("ok");resShow(P,res,{btns:i<2?[["つぎの皿へ（"+LV[i+1].name+"）",function(){openDaily(dk)},"pri"]]:[["三皿の結果を見る",function(){showSum(dk)},"pri"]]});
+   if(i===2)addHist({q:dayQ(dk),t:dsLabel(dk)+" きょうの三皿",d:todayStr(),s:"★"+dayStars(dk)+"/9"})}})}
+function dayStars(dk){return ST.day[dk].c.reduce(function(a,x){return a+x.st},0)}
+function dayQ(dk){var r=ST.day[dk];return"d"+dk+"."+r.c.map(function(x){return x.e+"~"+x.s}).join(".")}
+function sumOf(list){var a={st:0,n:0,s:0};list.forEach(function(x){a.st+=x.st;a.n+=x.n;a.s+=x.s});return a}
+function showSum(dk){var r=ST.day[dk],S=sumOf(r.c),g=$("sumG");$("sumTtl").textContent=dsLabel(dk)+" きょうの三皿";$("sumSub").textContent="全員同じ三皿";$("sumN").innerHTML=starSvg(Math.min(3,Math.floor(S.st/3)));$("sumT").innerHTML='★'+S.st+'<small> / 9</small>';$("sumD").textContent="水路 "+S.n+"本 ・ "+tm(S.s);
+ g.innerHTML="";r.c.forEach(function(x,i){var P=dailyPz(dk,i),E=decE(P,x.e),d=document.createElement("div");d.className="sumr";d.appendChild(staticCv(P,E,150));d.insertAdjacentHTML("beforeend",'<div><b>'+LV[i].name+'</b><span>'+starTxt(x.st)+'</span><span>水路'+x.n+'本（目安'+P.par+'）・'+tm(x.s)+'</span></div>');g.appendChild(d)});
+ var q=dayQ(dk),cmp=$("sumCmp");cmp.innerHTML="";if(FRIEND&&FRIEND.k==="d"&&FRIEND.dk===dk)cmpBlock(cmp,FRIEND,r.c.map(function(x){return x}),function(i){return dailyPz(dk,i)},function(i){return LV[i].name});
+ shareBlock($("sumShare"),{h3:"友だちにも挑戦してもらう",main:"友だちに挑戦してもらう",text:"色水みち "+dsLabel(dk)+" きょうの三皿：★"+S.st+"/9・水路"+S.n+"本・"+tm(S.s)+"。同じ三皿で勝てる？",one:dsLabel(dk)+"のきょうの三皿 ★"+S.st+"/9 水路"+S.n+"本 "+tm(S.s),url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#2e5ca8",note:"リンクには、あなたの水路の引き方も入ります。ひらいた人は同じ三皿に挑戦して、ふたりの水路をならべてくらべられます。",img:function(n){return imgDaily(dk,n)}});
+ show("s-sum")}
+// ===== 水路めぐり =====
+function stOpen(i){return i%6===0||!!ST.st[i-1]}
+function openStages(){var L=$("chapL");L.innerHTML="";var tot=0;CH.forEach(function(ch,c){var d=document.createElement("div");d.className="chap";var h='<h3>'+esc(ch.name)+'</h3><p>'+esc(ch.sub)+'</p><div class="sg">';
+ for(var k=0;k<6;k++){var i=c*6+k,s=ST.st[i];if(s)tot+=s.st;h+='<button class="sb'+(s?" done":"")+'" data-st="'+i+'"'+(stOpen(i)?"":" disabled")+'>'+(k+1)+'<small>'+(s?starTxt(s.st):stOpen(i)?"":"…")+'</small></button>'}
+ d.innerHTML=h+'</div>';L.appendChild(d)});$("stgTot").textContent="★"+tot+" / "+STG*3;
+ L.onclick=function(e){var b=e.target.closest("[data-st]");if(b&&!b.disabled)playStage(+b.dataset.st)};show("s-stages")}
+function playStage(i){var P=stagePz(i),ch=CH[Math.floor(i/6)];
+ startBoard(P,{ttl:ch.name+" "+(i%6+1),chips:[ch.name,"器"+P.bowls.length+"つ","目安"+P.par+"本"],help:i===0?helpTxt():i%6===0?'<b>'+esc(ch.name)+'</b>　'+esc(ch.sub):"",back:openStages,
+  onDone:function(res){var old=ST.st[i];if(better(res,old))ST.st[i]=res;save();snd("ok");var q="s"+i+"."+res.e+"~"+res.s;
+   addHist({q:q,t:"水路めぐり "+ch.name+" "+(i%6+1),d:todayStr(),s:starTxt(res.st)});
+   resShow(P,res,{btns:[i+1<STG?["つぎへ",function(){if(stOpen(i+1))playStage(i+1);else openStages()},"pri"]:["めぐりの一覧へ",openStages,"pri"],["もう一回",function(){playStage(i)}]]});
+   if(FRIEND&&FRIEND.k==="s"&&FRIEND.i===i)cmpBlock($("rsCmp"),FRIEND,[res],function(){return P},function(){return ch.name+" "+(i%6+1)});
+   shareBlock($("rsShare"),{h3:"友だちにも挑戦してもらう",main:"友だちに挑戦してもらう",text:"色水みち「"+ch.name+" "+(i%6+1)+"」を"+starTxt(res.st)+"・水路"+res.n+"本でクリア。もっと少ない本数でできる？",one:"水路めぐり "+ch.name+" "+(i%6+1)+" "+starTxt(res.st)+" 水路"+res.n+"本",url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#2e5ca8",note:"リンクには、あなたの水路の引き方も入ります。",img:function(n){return imgSingle(P,decE(P,res.e),(n?n+"の":"")+"色水みち","水路めぐり「"+ch.name+" "+(i%6+1)+"」",res)}})}})}
+// ===== れんしゅう =====
+function rseed(){return Math.random().toString(36).slice(2,8).replace(/[^a-z0-9]/g,"a")}
+function openPrac(){var L=$("pracL");L.innerHTML=LV.map(function(l,i){var d=["器2つ・まっすぐな色","器3つ・岩あり・まぜる量がだいじ","器3つ・岩・かけ橋・しろ水"][i];return'<button class="mb" data-lv="'+i+'"><span class="ic"><svg viewBox="0 0 44 44">'+[0,1,2].map(function(k){return'<circle cx="'+(12+k*10)+'" cy="22" r="4" fill="'+(k<=i?["#d63a42","#f2be2e","#2e5ca8"][k]:"rgba(36,48,63,.15)")+'"/>'}).join("")+'</svg></span><div><b>'+l.name+'（'+l.sub+'）</b><span>'+d+'</span></div></button>'}).join("");
+ L.onclick=function(e){var b=e.target.closest("[data-lv]");if(b)playPrac(+b.dataset.lv,rseed())};show("s-prac")}
+function playPrac(lv,seed){var P=pracPz(lv,seed);
+ startBoard(P,{ttl:"れんしゅう　"+LV[lv].name,chips:[LV[lv].name+"（"+LV[lv].sub+"）","器"+P.bowls.length+"つ","目安"+P.par+"本"],back:openPrac,
+  onDone:function(res){snd("ok");var q="p"+lv+seed+"."+res.e+"~"+res.s;addHist({q:q,t:"れんしゅう "+LV[lv].name,d:todayStr(),s:starTxt(res.st)});
+   resShow(P,res,{btns:[["つぎの問題",function(){playPrac(lv,rseed())},"pri"],["むずかしさをえらぶ",openPrac]]});
+   if(FRIEND&&FRIEND.k==="p"&&FRIEND.lv===lv&&FRIEND.seed===seed)cmpBlock($("rsCmp"),FRIEND,[res],function(){return P},function(){return"れんしゅう "+LV[lv].name});
+   shareBlock($("rsShare"),{h3:"この問題を友だちに出す",main:"友だちに出題する",text:"色水みちの問題、"+starTxt(res.st)+"・水路"+res.n+"本でといたよ。同じ問題、もっと少ない本数でできる？",one:"色水みち れんしゅう（"+LV[lv].name+"）"+starTxt(res.st)+" 水路"+res.n+"本",url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#2e5ca8",note:"リンクをひらいた人は、同じ問題に挑戦できます。",img:function(n){return imgSingle(P,decE(P,res.e),(n?n+"の":"")+"色水みち","れんしゅう（"+LV[lv].name+"）",res)}})}})}
+// ===== じゆう帳（作って送る） =====
+function openFree(base){var srcs=base?base.srcs.slice():[0,-1,1,-1,2,-1,-1],P=freeP(srcs);
+ startBoard(P,{ttl:base&&base.relay?"つづきを描く（"+(base.gen+1)+"代目）":"じゆう帳",chips:base&&base.relay?["友だちの水路のつづき","布を染めよう"]:["作って送る","布を染めよう"],E:base?base.E:{},srcs:srcs,noHint:true,base:base||null,
+  help:base&&base.relay?"友だちの水路に、好きなだけ足したり消したりして、送りかえそう。上の小皿をタップすると絵の具が変わります。":"上の小皿をタップすると絵の具が変わります（なし・べに・きはだ・あい・しろ）。水路をなぞって、いちばん下の布を染めよう。"})}
+function randFree(){var R=rng("rf"+Math.random()),srcs=[-1,-1,-1,-1,-1,-1,-1],k=2+Math.floor(R()*3),cols=shuf(R,[0,1,2,3,4,5,6]).slice(0,k),pg=shuf(R,[0,1,2]).concat(shuf(R,[3,0,1,2]));cols.forEach(function(c,i){srcs[c]=pg[i]});
+ var P=freeP(srcs),E={},wet={};P.src.forEach(function(s){wet[s.c]=1});for(var r=0;r<P.H-1;r++)for(var c=0;c<P.W;c++){if(!wet[r*P.W+c])continue;var cand=shuf(R,[-1,0,1]).filter(function(d){return c+d>=0&&c+d<P.W}),n=R()<.3?2:1;
+  for(var z=0;z<cand.length&&n>0;z++){var e=eid(P,r,c,cand[z]),x=crossOf(P,e);if(x>=0&&E[x])continue;E[e]=1;wet[(r+1)*P.W+c+cand[z]]=1;n--}}return{srcs:srcs,E:E}}
+$("tRand").onclick=function(){if(!G||!G.P.free)return;var o=randFree();G.undo.push(copyE(G.E));G.srcs=o.srcs;G.P=freeP(o.srcs);G.E=o.E;G.A={};relayout();recalc();snd("drop",3)};
+function finishFree(){var P=G.P,code=encFree(G.srcs,G.E),b=G.opt.base,gen=b&&b.relay?b.gen+1:1,prev=b&&b.relay?b.code:null,q="w"+gen+"."+(prev?prev+".":"")+code,s=freeStats(P,G.F);
+ G.fin=true;$("plArea").hidden=true;snd("ok");
+ ST.works=ST.works.filter(function(w){return w.c!==code});ST.works.unshift({c:code,g:gen,d:todayStr()});ST.works=ST.works.slice(0,30);save();
+ addHist({q:q,t:gen>1?"じゆう帳（"+gen+"代目の合作）":"じゆう帳",d:todayStr(),s:s.colors+"色"});
+ var R=$("resArea");R.hidden=false;$("rsStars").innerHTML="";$("rsN").innerHTML=s.colors+"<small>色の布</small>";$("rsD").innerHTML="水路 "+eCount(G.E)+"本・分かれ道 "+s.split+"・合流 "+s.merge+(gen>1?"・"+gen+"代目":"");$("rsWhy").innerHTML="";
+ var keep={srcs:G.srcs.slice(),E:copyE(G.E),code:code,gen:gen,relay:true};resBtns([["もう一枚つくる",function(){openFree()},"pri"],["このつづきを描く",function(){openFree(keep)}]]);
+ $("rsCmp").innerHTML="";if(FRIEND&&FRIEND.k==="w")cmpFree($("rsCmp"),FRIEND.cur,{srcs:G.srcs.slice(),E:copyE(G.E)});
+ shareBlock($("rsShare"),{h3:"友だちに送る",main:"友だちに送る",text:gen>1?"色水みちで、"+gen+"人目として水路を足したよ（布が"+s.colors+"色）。つづきを描いて送りかえして":"色水みちで、色水の水路を描いて布を染めたよ（"+s.colors+"色）。つづきを描いて送りかえして",one:(gen>1?gen+"代目の合作":"じゆう帳")+"：布が"+s.colors+"色・水路"+eCount(G.E)+"本",url:SITE+"?vs="+q,view:SITE+"?k="+q,col:rgbS(clothCols(P,G.F).filter(Boolean)[0]||[46,92,168]).replace(/rgb\((\d+),(\d+),(\d+)\)/,function(m,a,b2,c){return"#"+[a,b2,c].map(function(x){return(+x).toString(16).padStart(2,"0")}).join("")}),note:"水路と絵の具は、まるごとリンクに入ります（どこにも保存しません）。ひらいた人は、つづきを描いて送りかえせます。",img:function(n){return imgFree(G?G.srcs:decFree(code).srcs,decFree(code).E,n,gen)}});
+ setTimeout(function(){R.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})},60)}
+// ===== 友だちとくらべる =====
+function cmpBlock(box,F,mine,pzOf,lblOf){var sec=document.createElement("div");sec.className="sec";sec.innerHTML='<h3>友だちとくらべると</h3>';var fr=[],me=[];
+ mine.forEach(function(x,i){var P=pzOf(i),fE=F.res[i]&&F.res[i].E;if(!fE)return;var fj=judge(P,fE),fx={st:fj.stars,n:fj.n,s:F.res[i].s},mE=decE(P,x.e);fr.push(fx);me.push(x);
+  var t=document.createElement("div");t.innerHTML='<p class="tiny" style="margin:8px 0 4px;font-weight:900;color:var(--ink)">'+esc(lblOf(i))+'</p>';var g=document.createElement("div");g.className="cmp";
+  [["友だち",fE,fx],["あなた",mE,x]].forEach(function(y){var d=document.createElement("div");d.appendChild(staticCv(P,y[1],260));d.insertAdjacentHTML("beforeend",'<b>'+starTxt(y[2].st)+'</b>'+y[0]+'：'+y[2].n+'本・'+tm(y[2].s));g.appendChild(d)});t.appendChild(g);sec.appendChild(t)});
+ var A=sumOf(me),B=sumOf(fr),win=better(A,B),same=A.st===B.st&&A.n===B.n&&A.s===B.s;
+ var v=same?"まったくの引き分け！":win?"あなたの勝ち！":"友だちの勝ち。",why=A.st!==B.st?"★の数で "+A.st+" 対 "+B.st:A.n!==B.n?"★は同じ。水路の本数で "+A.n+" 対 "+B.n:"★も本数も同じ。タイムで "+tm(A.s)+" 対 "+tm(B.s);
+ sec.insertAdjacentHTML("beforeend",'<div class="verdict">'+v+'</div><p class="tiny" style="text-align:center;margin-top:2px">'+why+(win?"。この結果を送りかえそう":"。もう一回やれば、きっと勝てる")+'</p>');box.appendChild(sec)}
+function cmpFree(box,a,b){var sec=document.createElement("div");sec.className="sec";sec.innerHTML='<h3>友だちとくらべると</h3>';var g=document.createElement("div");g.className="cmp";var st=[];
+ [["友だち",a],["あなた",b]].forEach(function(y){var P=freeP(y[1].srcs),F=flow(P,y[1].E),s=freeStats(P,F);st.push(s);var d=document.createElement("div");d.appendChild(staticCv(P,y[1].E,260));d.insertAdjacentHTML("beforeend",'<b>'+s.colors+'色</b>'+y[0]+'：水路'+eCount(y[1].E)+'本');g.appendChild(d)});sec.appendChild(g);
+ var both={};[a,b].forEach(function(y){var P=freeP(y.srcs);clothCols(P,flow(P,y.E)).forEach(function(c){if(c)both[c.join(",")]=1})});var n=Object.keys(both).length;
+ sec.insertAdjacentHTML("beforeend",'<div class="verdict">ふたりの布をあわせると '+n+'色</div><p class="tiny" style="text-align:center;margin-top:2px">'+(st[1].colors>st[0].colors?"あなたの布のほうが色が多い":st[1].colors<st[0].colors?"友だちの布のほうが色が多い":"色の数は同じ")+'。分かれ道は '+st[0].split+' と '+st[1].split+'</p>');box.appendChild(sec)}
+// ===== シェアのかたまり =====
+var SBN=0;
+function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>'+
+ '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn pri" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
+ '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
+ '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+
+ '<div class="sec"><h3>これまでの結果</h3><div class="list histL"></div></div>';
+ $(p+"x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(R.text+" #色水みち")+"&url="+encodeURIComponent(R.url);
+ $(p+"l").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(R.url)+"&text="+encodeURIComponent(R.text);
+ var qs="t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(cleanTxt(R.one,90))+"&u="+encodeURIComponent(R.url)+"&c="+encodeURIComponent(R.col);
+ $(p+"ap").href=ATSU+"?lpshare=1&"+qs;$(p+"af").href=ATSU+"?lpshare=1&"+qs+"&to=friends";$(p+"at").href=TGR+"?share=1&"+qs;
+ $(p+"nat").onclick=function(){if(navigator.share)navigator.share({title:SITE_NAME,text:R.text,url:R.url}).catch(function(){});else copy(R.text+" "+R.url)};
+ $(p+"cp").onclick=function(){copy(R.url)};$(p+"vw").onclick=function(){copy(R.view)};
+ $(p+"img").onclick=function(){var n=cleanTxt($(p+"nm").value,10);$(p+"nm").value=n;setName(n);var go=function(){var cv=R.img(n);cv.toBlob(function(b){if(!b)return;var f=new File([b],"iromizu.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:SITE_NAME,text:R.text}).catch(function(){dl(b)});else dl(b)},"image/png")};if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 40px 'Klee One'"),document.fonts.load("900 30px 'Zen Kaku Gothic New'")]).then(go,go);else go()};
+ renderHist()}
+var ATM_SVG='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg>';
+function dl(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="iromizu.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("画像を保存しました")}
+function renderHist(){document.querySelectorAll(".histL").forEach(function(L){if(!ST.hist.length){L.innerHTML='<div class="empty">まだありません。遊ぶとここに残ります</div>';return}
+ L.innerHTML=ST.hist.map(function(h){return'<button class="li" data-q="'+esc(h.q)+'"><div><b>'+esc(h.t)+'</b><br><span>'+esc(h.d)+'</span></div><em>'+esc(h.s)+'</em></button>'}).join("")})}
+document.addEventListener("click",function(e){var b=e.target.closest(".li[data-q]");if(!b)return;var F=parseQ(b.dataset.q);if(F)openView(F,true)});
+// ===== 名前入りの画像 =====
+function fitText(c,t,x,y,mw,fs,ff,wt){var s=fs;c.font=(wt||"600")+" "+s+"px "+ff;while(c.measureText(t).width>mw&&s>20){s-=2;c.font=(wt||"600")+" "+s+"px "+ff}c.fillText(t,x,y)}
+function imgBase(title,sub){var W=1080,H=1500,cv=mkCv(W,H),c=cv.getContext("2d");drawPaper(c,{w:W,h:H});
+ // 上のにじみ
+ [[180,90,[214,58,66]],[540,60,[242,190,46]],[900,95,[46,92,168]]].forEach(function(b){var g=c.createRadialGradient(b[0],b[1],10,b[0],b[1],260);g.addColorStop(0,rgbS(b[2],.22));g.addColorStop(1,rgbS(b[2],0));c.fillStyle=g;c.fillRect(0,0,W,360)});
+ c.strokeStyle="rgba(46,92,168,.55)";c.lineWidth=4;c.strokeRect(34,34,W-68,H-68);c.strokeStyle="rgba(46,92,168,.25)";c.lineWidth=2;c.strokeRect(48,48,W-96,H-96);
+ c.textAlign="center";c.fillStyle="#24303f";fitText(c,title,W/2,150,W-180,74,FD);c.fillStyle="#5b6778";c.font="700 30px "+GO;c.fillText(sub,W/2,205);return{cv:cv,c:c,W:W,H:H}}
+function imgFoot(o,no){var c=o.c,W=o.W,H=o.H;c.textAlign="left";c.fillStyle="#5b6778";c.font="700 26px "+GO;c.fillText("No."+no,90,H-150);c.textAlign="right";c.fillText(todayStr(),W-90,H-150);
+ c.textAlign="center";c.fillStyle="#2e5ca8";c.font="900 34px "+GO;c.fillText("#色水みち",W/2,H-100);c.fillStyle="#5b6778";c.font="700 24px "+GO;c.fillText("iromizu.pages.dev　／　アツマルの仲間のサイト",W/2,H-62)}
+function shadowDraw(c,cv,x,y,w,h){c.save();c.shadowColor="rgba(60,40,20,.22)";c.shadowBlur=20;c.shadowOffsetY=6;c.fillStyle="#fff";c.fillRect(x,y,w,h);c.restore();c.drawImage(cv,x,y,w,h)}
+function imgDaily(dk,n){var o=imgBase((n?n+"の":"")+"色水みち",dsLabel(dk)+"　きょうの三皿（全員同じ問題）"),c=o.c,W=o.W,r=ST.day[dk],S=sumOf(r.c);
+ var bw=300,gap=(W-180-bw*3)/2;r.c.forEach(function(x,i){var P=dailyPz(dk,i),E=decE(P,x.e),cv=staticCv(P,E,bw*2),h=cv.height/2,xx=90+i*(bw+gap),y=260+(560-h)/2;shadowDraw(c,cv,xx,y,bw,h);
+  c.textAlign="center";c.fillStyle="#24303f";c.font="700 34px "+FD;c.fillText(LV[i].name,xx+bw/2,860);c.fillStyle="#e0a52c";c.font="700 44px "+GO;c.fillText(starTxt(x.st),xx+bw/2,920);c.fillStyle="#5b6778";c.font="700 26px "+GO;c.fillText("水路"+x.n+"本（目安"+P.par+"）",xx+bw/2,966);c.fillText(tm(x.s),xx+bw/2,1004)});
+ c.textAlign="center";c.fillStyle="#24303f";c.font="900 110px "+GO;c.fillText("★"+S.st,W/2-40,1160);c.font="900 50px "+GO;c.fillText("/ 9",W/2+130,1160);c.fillStyle="#5b6778";c.font="700 34px "+GO;c.fillText("水路 "+S.n+"本 ・ "+tm(S.s),W/2,1230);
+ imgFoot(o,dk.slice(2));return o.cv}
+function imgSingle(P,E,title,sub,res){var o=imgBase(title,sub),c=o.c,W=o.W,cv=staticCv(P,E,1100),w=Math.min(620,cv.width/2*0.9),h=cv.height/cv.width*w;if(h>820){h=820;w=cv.width/cv.height*h}shadowDraw(c,cv,(W-w)/2,250,w,h);
+ c.textAlign="center";c.fillStyle="#e0a52c";c.font="700 70px "+GO;c.fillText(starTxt(res.st),W/2,1165);c.fillStyle="#24303f";c.font="900 44px "+GO;c.fillText("水路 "+res.n+"本（目安"+P.par+"本）・"+tm(res.s),W/2,1240);
+ imgFoot(o,String(hs(encE(P,E))%100000).padStart(5,"0"));return o.cv}
+function imgFree(srcs,E,n,gen){var P=freeP(srcs),F=flow(P,E),s=freeStats(P,F),o=imgBase((n?n+"の":"")+"染め布",gen>1?gen+"人でつないだ色水みち":"色水みち　じゆう帳"),c=o.c,W=o.W,cv=staticCv(P,E,1100),h=860,w=cv.width/cv.height*h;shadowDraw(c,cv,(W-w)/2,250,w,h);
+ c.textAlign="center";c.fillStyle="#24303f";c.font="900 56px "+GO;c.fillText(s.colors+"色の布",W/2,1200);c.fillStyle="#5b6778";c.font="700 32px "+GO;c.fillText("水路 "+eCount(E)+"本 ・ 分かれ道 "+s.split+" ・ 合流 "+s.merge,W/2,1256);
+ imgFoot(o,String(hs(encFree(srcs,E))%100000).padStart(5,"0"));return o.cv}
+// ===== 見るだけ =====
+function openView(F,mine){var b=$("vwBox");b.innerHTML='<p class="tiny" style="text-align:center;margin:0 0 6px">'+(mine?"あなたの記録":"友だちが送ってくれた色水みち")+'</p>';
+ if(F.k==="w"){var P=freeP(F.cur.srcs),s=freeStats(P,flow(P,F.cur.E)),d=document.createElement("div");d.className="vwbig";d.appendChild(staticCv(P,F.cur.E,560));d.insertAdjacentHTML("beforeend",'<p><b>'+s.colors+'色の布</b>　水路'+eCount(F.cur.E)+'本'+(F.gen>1?"・"+F.gen+"代目の合作":"")+'</p>');b.appendChild(d);
+  $("vwTry").textContent="つづきを描いて送りかえす";$("vwTry").onclick=function(){if(!mine)FRIEND=F;openFree({srcs:F.cur.srcs,E:F.cur.E,code:F.code,gen:F.gen,relay:true})};$("vwNew").hidden=false;$("vwNew").onclick=function(){if(!mine)FRIEND=F;openFree()};show("s-view");return}
+ $("vwNew").hidden=true;ctxList(F).forEach(function(o){var d=document.createElement("div");d.className="sumr";d.style.marginTop="10px";var j=judge(o.P,o.E);d.appendChild(staticCv(o.P,o.E,150));d.insertAdjacentHTML("beforeend",'<div><b>'+esc(o.lbl)+'</b><span>'+starTxt(j.stars)+'</span><span>水路'+j.n+'本（目安'+o.P.par+'）・'+tm(o.s)+'</span></div>');b.appendChild(d)});
+ $("vwTry").textContent="同じ問題に挑戦する";$("vwTry").onclick=function(){if(!mine)FRIEND=F;tryF(F)};show("s-view")}
+function ctxList(F){if(F.k==="d")return F.res.map(function(x,i){return{P:dailyPz(F.dk,i),E:x.E,s:x.s,lbl:dsLabel(F.dk)+" "+LV[i].name}});if(F.k==="s"){var P=stagePz(F.i),ch=CH[Math.floor(F.i/6)];return[{P:P,E:F.res[0].E,s:F.res[0].s,lbl:"水路めぐり "+ch.name+" "+(F.i%6+1)}]}var p=pracPz(F.lv,F.seed);return[{P:p,E:F.res[0].E,s:F.res[0].s,lbl:"れんしゅう（"+LV[F.lv].name+"）"}]}
+function tryF(F){if(F.k==="d"){var r=ST.day[F.dk];if(r&&r.c.length>=3)showSum(F.dk);else openDaily(F.dk)}else if(F.k==="s")playStage(F.i);else playPrac(F.lv,F.seed)}
+// ===== リンクの読みとり =====
+var FRIEND=null;
+function parseRes(P,s){var m=/^([A-Za-z0-9_-]{1,80})~(\d{1,5})$/.exec(s||"");if(!m)return null;var E=decE(P,m[1]);if(!E)return null;var j=judge(P,E);if(!j.clear)return null;return{E:E,s:+m[2]}}
+function parseQ(v){if(!v||v.length>500)return null;var m,a,i;
+ if((m=/^d(20[2-3]\d[01]\d[0-3]\d)\.(.+)$/.exec(v))){a=m[2].split(".");if(a.length<1||a.length>3)return null;var res=[];for(i=0;i<a.length;i++){var r=parseRes(dailyPz(m[1],i),a[i]);if(!r)return null;res.push(r)}return{k:"d",dk:m[1],res:res}}
+ if((m=/^s(\d{1,2})\.(.+)$/.exec(v))&&+m[1]<STG){var r2=parseRes(stagePz(+m[1]),m[2]);return r2?{k:"s",i:+m[1],res:[r2]}:null}
+ if((m=/^p([012])([a-z0-9]{3,10})\.(.+)$/.exec(v))){var r3=parseRes(pracPz(+m[1],m[2]),m[3]);return r3?{k:"p",lv:+m[1],seed:m[2],res:[r3]}:null}
+ if((m=/^w(\d{1,2})\.(?:([0-4]{7}[A-Za-z0-9_-]+)\.)?([0-4]{7}[A-Za-z0-9_-]+)$/.exec(v))){var cur=decFree(m[3]);if(!cur)return null;var prev=m[2]?decFree(m[2]):null;return{k:"w",gen:+m[1],cur:cur,prev:prev,code:m[3]}}
+ return null}
+function vsHome(){var b=$("vsBox");b.innerHTML="";if(!FRIEND)return;var F=FRIEND,d=document.createElement("div");d.className="vsb";
+ if(F.k==="w"){var P=freeP(F.cur.srcs),s=freeStats(P,flow(P,F.cur.E));d.appendChild(staticCv(P,F.cur.E,200));d.insertAdjacentHTML("beforeend",'<div>友だちから色水の水路がとどきました。布は <b>'+s.colors+'色</b>'+(F.gen>1?"（"+F.gen+"代目の合作）":"")+'。つづきを描いて送りかえす？</div><button class="btn pri" id="vsGo">見て、つづきを描く</button>');b.appendChild(d);$("vsGo").onclick=function(){openView(F,false)};return}
+ var L=ctxList(F),S=sumOf(L.map(function(o){var j=judge(o.P,o.E);return{st:j.stars,n:j.n,s:o.s}}));d.appendChild(staticCv(L[0].P,L[0].E,200));
+ d.insertAdjacentHTML("beforeend",'<div>友だちの記録（'+esc(F.k==="d"?dsLabel(F.dk)+"のきょうの三皿":L[0].lbl)+'）は <b>★'+S.st+'・水路'+S.n+'本</b>。'+(F.k==="d"?"同じ三皿で、勝てる？":"同じ問題で、勝てる？")+'</div><button class="btn pri" id="vsGo">同じ問題に挑戦する</button>');b.appendChild(d);$("vsGo").onclick=function(){tryF(F)}}
+// ===== ホーム =====
+function helpTxt(){return'上の<b>小皿</b>から下の<b>器</b>へ、点から点へ指でなぞって水路をつくろう。合流すると色がまざり、分かれ道では水が同じ量ずつ分かれます。水路をタップすると消せます。'}
+function renderHome(){var dk=todayKey(),r=ST.day[dk],n=r?r.c.length:0;$("dailyEm").textContent=n>=3?"★"+dayStars(dk)+"/9":n+"/3";
+ var c=0,s3=0;for(var i=0;i<STG;i++)if(ST.st[i]){c++;s3+=ST.st[i].st}$("stgEm").textContent=c?"★"+s3+"/"+STG*3:"";$("freeEm").textContent=ST.works.length?ST.works.length+"枚":"";
+ var d=jst(),m=d.getUTCMonth(),dd=d.getUTCDate();$("cd").innerHTML=m===0&&dd<=3?"あけましておめでとう　<b>"+d.getUTCFullYear()+"</b>":m===11&&dd>=25?"年越しまで あと <b>"+(32-dd)+"</b> 日":"きょうの三皿は <b>"+dsLabel(dk)+"</b>";
+ vsHome();renderHist()}
+$("goDaily").onclick=function(){openDaily(todayKey())};$("goStages").onclick=openStages;$("goPrac").onclick=openPrac;$("goFree").onclick=function(){openFree()};
+// ----- ホームの絵（水路がのびて色がまざる） -----
+var HERO={on:true,run:false,i:0,t0:0,P:null};
+function heroLoop(){if(HERO.run)return;HERO.run=true;var cv=$("heroCv");(function f(now){if(!HERO.on){HERO.run=false;return}var r=cv.getBoundingClientRect(),w=Math.round(r.width*DPR),h=Math.round(r.height*DPR);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;HERO.bg=null}
+ var T=7000;if(!HERO.P||now-HERO.t0>T){HERO.P=genPuzzle(LV[1].o,"hero"+(HERO.i++));HERO.t0=now;HERO.bg=null}var P=HERO.P,L0=lay(P,100),L=lay(P,Math.min(r.width,r.height/(L0.h/L0.w)));var ox=(r.width-L.w)/2;
+ if(!HERO.bg){HERO.bg=mkCv(w,h);var bc=HERO.bg.getContext("2d");bc.scale(DPR,DPR);drawPaper(bc,{w:r.width,h:r.height});bc.translate(ox,(r.height-L.h)/2);drawStatic(bc,P,L)}
+ var p=RM?1:Math.min(1,(now-HERO.t0)/4200),k=Math.round(P.sol.length*p),E={};P.sol.slice(0,k).forEach(function(e){E[e]=1});
+ var c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(HERO.bg,0,0);c.setTransform(DPR,0,0,DPR,ox*DPR,(r.height-L.h)/2*DPR);drawFlow(c,P,L,E,flow(P,E),null,RM?null:now/1000,null,true);
+ var out=RM?0:clamp((now-HERO.t0-(T-400))/400,0,1);if(out>0){c.setTransform(1,0,0,1,0,0);c.fillStyle="rgba(248,244,236,"+out+")";c.fillRect(0,0,w,h)}
+ if(RM){HERO.run=false;return}requestAnimationFrame(f)})(performance.now())}
+// ----- フッター -----
+document.querySelectorAll("[data-atm]").forEach(function(a){a.href=atsuUrl(a.dataset.atm)});
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>色水みち は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+(function(){var q=new URLSearchParams(location.search),k=parseQ(q.get("k")),v=parseQ(q.get("vs"));
+ if(v)FRIEND=v;renderHome();if(k){openView(k,false);return}show("s-home")})();
+
+</script>
+</body>
+</html>
