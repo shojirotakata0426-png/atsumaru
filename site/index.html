@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v307',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v308',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -2935,7 +2935,7 @@ body.in-earth #sheet[data-k=feedback]{z-index:15;height:min(88dvh,740px);max-hei
 <link rel="stylesheet" href="biz-home.css?v=284">
 <link rel="stylesheet" href="biz-markets.css?v=284">
 <link rel="stylesheet" href="biz-games.css?v=284">
-<link rel="stylesheet" href="biz-arena.css?v=307">
+<link rel="stylesheet" href="biz-arena.css?v=308">
 <link rel="stylesheet" href="biz-society.css?v=284">
 </head>
 <body><noscript><h1>アツマル｜友だちと集まって遊ぶ無料ゲームアプリ</h1><p>アツマルは、スマホのブラウザですぐ遊べる無料のゲームアプリです。ポーカー、バトロワ、1対1バトル、軍略、パチンコ、競馬、株と会社経営、ワードウルフ、早押しクイズ、お絵かきクイズなどを、友だちや全国のプレイヤーとリアルタイムで遊べます。</p><p><a href="about.html">アツマルでできること・遊べるゲーム一覧</a></p></noscript>
@@ -3571,7 +3571,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=307';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=308';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -8656,8 +8656,8 @@ function renderToday(){
   /* v304：年越しまでのカウントダウン（12/26〜12/31）と、新年のあいさつ（1/1〜1/3） */
   {const d=jstDay(),ny=Date.parse('2027-01-01T00:00:00+09:00'),ms=ny-Date.now();
     if(d>='2026-12-26'&&d<='2026-12-31'&&ms>0){const dd=Math.ceil((Date.parse('2027-01-01')-Date.parse(d))/864e5),hh=Math.ceil(ms/36e5);
-      items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年まで',b:d==='2026-12-31'?(hh<=1?'もうすぐ年が明けます':'大みそか。あと'+hh+'時間'):'あと'+dd+'日。ことしの遊びおさめはなにで？',g:'冬休み',go:()=>openWinter()})}
-    else if(d>='2027-01-01'&&d<='2027-01-03')items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年',b:'あけましておめでとう。ことしもアツマルでいっしょに遊ぼう',g:'冬休み',go:()=>openWinter()})}
+      items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年まで',b:d==='2026-12-31'?(hh<=1?'もうすぐ年が明けます。あと'+Math.max(1,Math.ceil(ms/6e4))+'分':'大みそか。あと'+hh+'時間'):'あと'+dd+'日。ことしの遊びおさめはなにで？',g:'冬休み',go:()=>openWinter()})}
+    else if(d>='2027-01-01'&&d<='2027-01-03')items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年',b:'あけましておめでとう。ことしもアツマルでいっしょに遊ぼう',g:'初日の出',go:()=>{if(window.amNewYear)window.amNewYear();else openWinter()}})}
   /* v305：初夢の日（1/2〜1/4）は「はつゆめ影あわせ」へ */
   {const d=jstDay();if(d>='2027-01-02'&&d<='2027-01-04')items.push({k:'ht',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M4 40L18 18h12l14 22z" fill="#3d5a8a"/><path d="M18 18h12v6H18z" fill="#eef3fb"/><circle cx="37" cy="11" r="5" fill="none" stroke="#ffd36a" stroke-width="2"/></svg>',s:'初夢の日（1/2〜1/4）',b:'はつゆめ影あわせで、一富士・二鷹・三茄子をそろえよう',g:'あそぶ',go:()=>openShiki()})}
   /* v307：七草の日（1/5〜1/7）は「七草つみ」へ */
@@ -8742,7 +8742,8 @@ const QUIZ=[
 ['かまぼこの主な原料は？','魚のすり身','もち米','小麦粉','じゃがいも'],['5人制のバスケットボールで、スリーポイントラインの外から決めたシュートは何点？','3点','1点','2点','4点'],['漢字の「雨」の下に「田」を書くと？','雷','雪','雲','電'],['英語で「耳」を表す単語は？','ear','eye','nose','mouth'],['フィンランドの首都は？','ヘルシンキ','オスロ','コペンハーゲン','ストックホルム'],['「縁の下の力持ち」とはどんな人？','目立たないところで人を支える人','力の強さを自慢する人','いつも先頭に立つ人','一人で何でも決める人'],['空気の圧力（気圧）を測る道具は？','気圧計','湿度計','雨量計','風速計'],['水に入れたストローが曲がって見えるのは、光の何のせい？','屈折','干渉','散乱','発光'],['フーコーの振り子は、主に何を確かめる装置？','地球の自転','地球の公転','月の公転','太陽の自転'],['楽譜の「D.C.（ダ・カーポ）」はどんな意味？','曲の最初にもどる','すぐに曲を終える','だんだん強く演奏する','だんだん遅く演奏する'],
 ['一般的なクリームパンの中に入っているのは？','カスタードクリーム','梅干し','納豆','わさび'],['野球で、バットを大きく振らずにボールに軽く当てる打ち方は？','バント','スライディング','盗塁','けん制'],['英語で「森」を表す単語は？','forest','river','island','desert'],['100円玉3枚と50円玉2枚を合わせると何円？','400円','350円','450円','500円'],['オーストリアの首都は？','ウィーン','プラハ','ワルシャワ','ブダペスト'],['「四面楚歌（しめんそか）」とはどんな意味？','まわりに味方がいない','協力して成功する','四方から風が吹く','楽しく歌う'],['こんにゃくの主な原料は？','こんにゃくいも','さつまいも','とうもろこし','さとうきび'],['山びこが聞こえる主な理由は？','音の反射','光の屈折','空気の凝結','水の蒸発'],['静電容量の単位は？','ファラド','ヘンリー','クーロン','テスラ'],['海王星のいちばん大きな衛星は？','トリトン','タイタン','ガニメデ','イオ'],
 ['英語で「窓」を表す単語は？','window','door','floor','roof'],['九九の7×8の答えは？','56','48','54','63'],['「口」の右に「鳥」を書くと、どの漢字？','鳴','唱','呼','聞'],['マカロニは、どんな食べものの仲間？','パスタ','和菓子','漬物','果物'],['卓球のダブルスで、同じペアの2人はラリー中にどう打つ？','交互に打つ','同時に打つ','好きな順で打つ','片方だけが打つ'],['メレンゲを作るとき、あわ立てる卵の部分は？','卵白','卵黄','卵の殻','殻の内側の膜'],['「石の上にも三年」は何の大切さを表す？','がまん強く続けること','急いで終わらせること','人のまねをすること','約束を忘れること'],['空気を冷やしていき、湿度が100％になる温度を何という？','露点','沸点','融点','発火点'],['スロベニアの首都は？','リュブリャナ','ザグレブ','ブカレスト','ソフィア'],['日本の標高の基準になる平均海面は、原則としてどこの海面？','東京湾','大阪湾','伊勢湾','駿河湾'],['レーズンは何の果物をかわかしたもの？','ぶどう','りんご','みかん','もも'],['分数の横線より下に書かれている数を何という？','分母','分子','商','余り'],['英語で「はしご」を表す単語は？','ladder','ladle','pillow','curtain'],['野球でホームベースの後ろにかまえ、投手の球を受ける選手は？','キャッチャー','ファースト','ショート','センター'],['気象庁の用語で、ひょうとあられを分ける氷のつぶの大きさ（直径）は？','5mm','1mm','15mm','50mm'],['「二兎を追う者は一兎をも得ず」とはどんな意味？','二つを同時にねらうと両方のがす','二人で力を合わせるとよい','努力すれば必ず成功する','早起きすると得をする'],['太平洋と大西洋を結ぶ、中米の運河は？','パナマ運河','スエズ運河','キール運河','コリントス運河'],['一般的な伊達巻（だてまき）は、卵に何をまぜて作る？','魚のすり身','もち米','のり','小豆'],['ネパールの首都は？','カトマンズ','ティンプー','ダッカ','イスラマバード'],['角度の大きさを表す、国際単位系（SI）の単位は？','ラジアン','ステラジアン','ルーメン','ヘルツ'],['英語で「手首」を表す単語は？','wrist','elbow','ankle','shoulder'],['切り干し大根は、細く切った大根をどうして作る？','かわかす','すりつぶす','油であげる','炭火で焼く'],['「糸へん」に「冬」を組み合わせると、どの漢字？','終','結','続','緑'],['3時間半は何分？','210分','180分','230分','350分'],['ハンドボールで、反則で明らかな得点チャンスをじゃまされたときに与えられるスローは？','7mスロー','3mスロー','5mスロー','10mスロー'],['巻きずしなどに使うかんぴょうは、何の実をほしたもの？','ユウガオ','カボチャ','ゴーヤ','キュウリ'],['「漁夫の利」とはどんな意味？','ほかの人の争いのすきに、別の人が得をすること','協力して同じ得をすること','一度の失敗から学ぶこと','何ごとにも準備が大切なこと'],['ペルーとボリビアにまたがる湖は？','チチカカ湖','バイカル湖','ビクトリア湖','スペリオル湖'],['水の中の物には、おしのけた水の重さと同じ大きさの浮力がはたらく。この原理は？','アルキメデスの原理','パスカルの原理','フックの法則','オームの法則'],['過酸化水素を水と酸素に分解するのを助ける酵素は？','カタラーゼ','アミラーゼ','リパーゼ','ペプシン'],
-['英語で「ひざ」を表す単語は？','knee','wrist','chin','toe'],['白玉粉（しらたまこ）の原料になる米は？','もち米','うるち米','小麦','大麦'],['ふつうのバイオリンの弦は何本？','4本','3本','5本','6本'],['0.25を分数で表すと？','4分の1','2分の1','5分の1','3分の1'],['フィギュアスケートの基本の6種類のジャンプで、ただ1つ前向きにふみ切るのは？','アクセル','ルッツ','サルコウ','トウループ'],['地震のゆれで、はじめの小さなゆれ（初期微動）を起こす波は？','P波','S波','津波','電波'],['「のれんに腕おし」とはどんな意味？','手ごたえがないこと','力を合わせて成功すること','何度も練習すること','相手を思いやること'],['赤い正方形のまん中に白い十字の国旗の国は？','スイス','オーストリア','スウェーデン','ベルギー'],['オーストラリアの南東とニュージーランドのあいだの海は？','タスマン海','バルト海','アラビア海','ベーリング海'],['動物の細胞の中で、取りこんだものを分解酵素で分解する小器官は？','リソソーム','リボソーム','中心体','ゴルジ体']
+['英語で「ひざ」を表す単語は？','knee','wrist','chin','toe'],['白玉粉（しらたまこ）の原料になる米は？','もち米','うるち米','小麦','大麦'],['ふつうのバイオリンの弦は何本？','4本','3本','5本','6本'],['0.25を分数で表すと？','4分の1','2分の1','5分の1','3分の1'],['フィギュアスケートの基本の6種類のジャンプで、ただ1つ前向きにふみ切るのは？','アクセル','ルッツ','サルコウ','トウループ'],['地震のゆれで、はじめの小さなゆれ（初期微動）を起こす波は？','P波','S波','津波','電波'],['「のれんに腕おし」とはどんな意味？','手ごたえがないこと','力を合わせて成功すること','何度も練習すること','相手を思いやること'],['赤い正方形のまん中に白い十字の国旗の国は？','スイス','オーストリア','スウェーデン','ベルギー'],['オーストラリアの南東とニュージーランドのあいだの海は？','タスマン海','バルト海','アラビア海','ベーリング海'],['動物の細胞の中で、取りこんだものを分解酵素で分解する小器官は？','リソソーム','リボソーム','中心体','ゴルジ体'],
+['漢字の「石へん」に「少」を組み合わせると？','砂','岩','砕','研'],['小倉あん（おぐらあん）に主に使う豆は？','小豆（あずき）','大豆','そら豆','ひよこ豆'],['ローマ数字の「X」が表す数は？','10','5','50','100'],['陸上の三段跳びで、ホップの次に行うのは？','ステップ','ジャンプ','ターン','ダッシュ'],['春の七草の「すずな」は何の野菜？','カブ','ニンジン','ゴボウ','ハクサイ'],['デンマークの首都は？','コペンハーゲン','オスロ','ストックホルム','ヘルシンキ'],['「青天の霹靂（せいてんのへきれき）」とはどんな意味？','思いがけない大事件が突然起きること','努力が少しずつ実ること','物事が予定どおり進むこと','みんなで力を合わせること'],['ドーバー海峡があるのはどの2か国の間？','イギリスとフランス','スペインとモロッコ','デンマークとスウェーデン','イタリアとギリシャ'],['固体が液体を経ずに直接気体になる変化は？','昇華（しょうか）','融解（ゆうかい）','凝固（ぎょうこ）','凝縮（ぎょうしゅく）'],
 ];
 const BOTS=[['ルナ','av:3'],['ソラ','av:2'],['ミケ','av:16'],['ポチ','av:13']];
 let mm=null,Q=null;
@@ -8954,7 +8955,7 @@ async function shareText(txt){mis('share');try{if(navigator.share){await navigat
   try{await navigator.clipboard.writeText(txt);toast('コピーしたよ。友だちに送ってみて');campShareBonus()}catch(e){toast('コピーできなかった…')}}
 
 /* ================= ミヤブレ！ ================= */
-const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア'],['フルート','クラリネット'],['お好み焼き','チヂミ'],['しおり','ブックカバー'],['目玉焼き','スクランブルエッグ'],['虫眼鏡','顕微鏡'],['カヌー','手こぎボート'],['バウムクーヘン','ロールケーキ'],['レインコート','ウインドブレーカー'],['シーソー','ブランコ'],['将棋','チェス'],['たい焼き','今川焼き'],['踏切','信号機'],['コロッケ','メンチカツ'],['エスカレーター','エレベーター'],['マドレーヌ','フィナンシェ'],['肉じゃが','筑前煮'],['切手','記念硬貨'],['ハーモニカ','リコーダー'],['路面電車','モノレール'],['洗濯ばさみ','クリップ'],['茶わん蒸し','卵豆腐'],['雨合羽','ポンチョ'],['電気ケトル','炊飯器'],['餃子','小籠包'],['カヌレ','マカロン'],['テント','寝袋'],['ランタン','ろうそく'],['カーテン','ブラインド'],['わらび餅','くず餅'],['コーンスープ','ミネストローネ'],['スノーボード','サーフボード'],['ジャム','ピーナッツバター'],['木綿豆腐','絹ごし豆腐'],['風呂敷','エコバッグ'],['雪かき','雪下ろし'],['シュークリーム','エクレア'],['ふすま','しょうじ'],['横断歩道','歩道橋'],['マフィン','カップケーキ'],['手帳','日記帳'],['目覚まし時計','キッチンタイマー'],['マグカップ','ティーカップ'],['レモネード','ゆず茶'],['写生','ぬりえ'],['缶詰','びん詰め'],['バス停','駅のホーム'],['ミルクティー','ほうじ茶ラテ'],['レインブーツ','スノーブーツ'],['ピザトースト','ホットサンド'],['あくび','くしゃみ'],['ガムテープ','セロハンテープ'],['リップクリーム','ハンドクリーム'],['チョコレートケーキ','モンブラン']];
+const PAIRS=[['カレー','シチュー'],['たこ焼き','お好み焼き'],['ラーメン','うどん'],['すし','さしみ'],['アイス','かき氷'],['コーラ','サイダー'],['ケーキ','プリン'],['りんご','なし'],['みかん','オレンジ'],['いちご','さくらんぼ'],['牛乳','ヨーグルト'],['犬','ねこ'],['ライオン','トラ'],['カエル','ヘビ'],['ペンギン','あひる'],['うさぎ','ハムスター'],['サッカー','フットサル'],['野球','ソフトボール'],['バスケ','ハンドボール'],['水泳','ダイビング'],['スキー','スノボ'],['マラソン','ジョギング'],['えんぴつ','シャーペン'],['ノート','ルーズリーフ'],['電車','バス'],['自転車','バイク'],['ひこうき','ヘリコプター'],['スマホ','タブレット'],['ギター','ベース'],['ピアノ','オルガン'],['山','丘'],['海','湖'],['雨','雪'],['太陽','月'],['桜','梅'],['夏祭り','花火大会'],['温泉','銭湯'],['遊園地','水族館'],['マンガ','アニメ'],['ゲーム','カラオケ'],['コンビニ','スーパー'],['先生','コーチ'],['サンタ','トナカイ'],['忍者','侍'],['ドラゴン','恐竜'],['夏休み','冬休み'],['遠足','修学旅行'],['運動会','体育祭'],['コーヒー','紅茶'],['映画館','美術館'],['焼き肉','しゃぶしゃぶ'],['ハンバーガー','ホットドッグ'],['リュック','トートバッグ'],['こたつ','電気毛布'],['トランプ','UNO'],['自動販売機','券売機'],['スケートボード','キックボード'],['望遠鏡','双眼鏡'],['マフラー','ネックウォーマー'],['絵の具','クレヨン'],['オムライス','チャーハン'],['封筒','はがき'],['オルゴール','風鈴'],['グラタン','ドリア'],['フルート','クラリネット'],['お好み焼き','チヂミ'],['しおり','ブックカバー'],['目玉焼き','スクランブルエッグ'],['虫眼鏡','顕微鏡'],['カヌー','手こぎボート'],['バウムクーヘン','ロールケーキ'],['レインコート','ウインドブレーカー'],['シーソー','ブランコ'],['将棋','チェス'],['たい焼き','今川焼き'],['踏切','信号機'],['コロッケ','メンチカツ'],['エスカレーター','エレベーター'],['マドレーヌ','フィナンシェ'],['肉じゃが','筑前煮'],['切手','記念硬貨'],['ハーモニカ','リコーダー'],['路面電車','モノレール'],['洗濯ばさみ','クリップ'],['茶わん蒸し','卵豆腐'],['雨合羽','ポンチョ'],['電気ケトル','炊飯器'],['餃子','小籠包'],['カヌレ','マカロン'],['テント','寝袋'],['ランタン','ろうそく'],['カーテン','ブラインド'],['わらび餅','くず餅'],['コーンスープ','ミネストローネ'],['スノーボード','サーフボード'],['ジャム','ピーナッツバター'],['木綿豆腐','絹ごし豆腐'],['風呂敷','エコバッグ'],['雪かき','雪下ろし'],['シュークリーム','エクレア'],['ふすま','しょうじ'],['横断歩道','歩道橋'],['マフィン','カップケーキ'],['手帳','日記帳'],['目覚まし時計','キッチンタイマー'],['マグカップ','ティーカップ'],['レモネード','ゆず茶'],['写生','ぬりえ'],['缶詰','びん詰め'],['バス停','駅のホーム'],['ミルクティー','ほうじ茶ラテ'],['レインブーツ','スノーブーツ'],['ピザトースト','ホットサンド'],['あくび','くしゃみ'],['ガムテープ','セロハンテープ'],['リップクリーム','ハンドクリーム'],['チョコレートケーキ','モンブラン'],['フライパン','ホットプレート'],['手品','腹話術'],['絵本','マンガ']];
 let M=null;
 function openMysSheet(){openSheet('mystery',{icon:'🐺',title:'ミヤブレ！',sub:'ワードウルフ・少数派をさがせ（3〜8人）',color:'rgba(180,140,255,.15)'});
   $('shBody').innerHTML='<div class="card" style="margin-top:0"><h5>あそびかた</h5><ol class="rules"><li>自分のお題を隠して、ヒントを <b>2周</b> 出す</li><li>お題が違う人に印をつけ、話し合って <b>投票</b></li><li>ウルフは追放されても、多数派のお題を当てれば <b>逆転</b></li></ol><details class="mysRules"><summary>配役と決選投票</summary>自分が多数派かウルフかは最初は秘密。お題そのものは言わないでね。6人からはウルフが2人。5人からはお題を知らない「白」もウルフ側に入れられます。<br>全員が準備OKを押すか時間が来たら投票。同票なら候補以外の人で決選投票。それでも決まらなければウルフ側の勝ち。ポイントは同じ部屋で引き継げます。</details></div>'+
@@ -11934,7 +11935,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
   try{const{count}=await sb.from('sync_answers').select('day',{count:'exact',head:true}).eq('user_id',me.id);countUp($('msSync'),count||0,'日')}catch(e){}}
 
 /* ================= アテロ！（お絵かきクイズ） ================= */
-const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ','すいとう','やどかり','そろばん','つるはし','まつぼっくり','すべりだい','ちょうちん','あんこう','ハンガー','きゅうす','さんりんしゃ','とりかご','せんぬき','かかし','ラッパ','いちりんしゃ','そり','トースター','こま','バケツ','きゅうきゅうしゃ','たつまき','ピザカッター','パラシュート','はブラシ','とんぼ','せんすいかん','フライがえし','ちょうしんき','くじゃく','いとでんわ','すずり','かめのこうら','じしゃく','いかり','おたま','パイナップル','ふみだい','すいしゃ','つりざお','けいりょうカップ','えんとつ','ひょうたん','くまで','かんづめ','みずでっぽう','かいちゅうでんとう','ハンモック','でんたく','しょうかせん','とびばこ','ゆたんぽ','マラカス','ぶんどき','さいほうばこ','すなば','ほうき','トング','あんぜんピン','つくし','もっきん','こけし','ておしぐるま','ちりとり','ヘルメット','ピンセット','しゃもじ','トラクター','ひしゃく','ひなにんぎょう','ひょうしぎ','むしかご','メガホン','うきわ','たいこ','ふでばこ','うちわ','ベンチ','ビーだま','けんだま','あわだてき','おりづる','やしのき','きんぎょばち','ホイッスル','ハンドベル','はんこ','くつべら','とりい','いとまき','フラフープ','ロッカー','かみひこうき','けいとだま','つめきり','かいがら','こいのぼり','レコード','アイロン','せんす','たけうま','おたまじゃくし','トイレットペーパー','ビーチパラソル','えだまめ','あめんぼ','ちゃこし','くぎぬき','はたき','かんきり','みみあて','なわとび','ペンチ','たわし','そうじき','くつひも','じょうご','すりばち','おろしがね','ほういじしん','まきじゃく','かまど','まないた','ゆきうさぎ','まめでんきゅう','てんびん','かさたて','タンバリン','リボン','スピーカー','ベルト','クリスマスリース','えんぴつけずり','リモコン','スーツケース','ひきだし','はかり','さんきゃく','でんきスタンド','くつした'];
+const DQ_WORDS=['りんご','バナナ','ねこ','いぬ','くるま','でんしゃ','ひこうき','ふね','いえ','はな','たいよう','つき','ほし','くも','あめ','ゆき','やま','うみ','さかな','とり','ぞう','きりん','パンダ','ペンギン','うさぎ','かめ','へび','かに','たこ','くじら','ケーキ','アイス','ピザ','おにぎり','すし','ラーメン','カレー','ハンバーガー','めがね','ぼうし','くつ','かさ','とけい','スマホ','テレビ','ギター','ピアノ','サッカー','やきゅう','じてんしゃ','ロケット','ロボット','おばけ','ゆきだるま','にじ','かみなり','はさみ','えんぴつ','ほん','いす','ベッド','かぎ','でんきゅう','ハート','おうかん','たまご','にわとり','ぶた','うし','うま','さる','ライオン','かぼちゃ','きのこ','ドーナツ','プリン','はなび','かえる','ちょうちょ','てがみ','カメレオン','めざましどけい','かんらんしゃ','たこやき','ランドセル','しんごうき','消防車','サボテン','けん玉','砂時計','トランポリン','しゃぼんだま','タツノオトシゴ','せんぷうき','ゆうびんポスト','カスタネット','どせい','ふうしゃ','アイスクリーム','やかん','カメラ','とうだい','てぶくろ','ハープ','ヘリコプター','じょうろ','メトロノーム','アコーディオン','もぐら','ホチキス','どぐう','たけとんぼ','フラミンゴ','すいとう','やどかり','そろばん','つるはし','まつぼっくり','すべりだい','ちょうちん','あんこう','ハンガー','きゅうす','さんりんしゃ','とりかご','せんぬき','かかし','ラッパ','いちりんしゃ','そり','トースター','こま','バケツ','きゅうきゅうしゃ','たつまき','ピザカッター','パラシュート','はブラシ','とんぼ','せんすいかん','フライがえし','ちょうしんき','くじゃく','いとでんわ','すずり','かめのこうら','じしゃく','いかり','おたま','パイナップル','ふみだい','すいしゃ','つりざお','けいりょうカップ','えんとつ','ひょうたん','くまで','かんづめ','みずでっぽう','かいちゅうでんとう','ハンモック','でんたく','しょうかせん','とびばこ','ゆたんぽ','マラカス','ぶんどき','さいほうばこ','すなば','ほうき','トング','あんぜんピン','つくし','もっきん','こけし','ておしぐるま','ちりとり','ヘルメット','ピンセット','しゃもじ','トラクター','ひしゃく','ひなにんぎょう','ひょうしぎ','むしかご','メガホン','うきわ','たいこ','ふでばこ','うちわ','ベンチ','ビーだま','けんだま','あわだてき','おりづる','やしのき','きんぎょばち','ホイッスル','ハンドベル','はんこ','くつべら','とりい','いとまき','フラフープ','ロッカー','かみひこうき','けいとだま','つめきり','かいがら','こいのぼり','レコード','アイロン','せんす','たけうま','おたまじゃくし','トイレットペーパー','ビーチパラソル','えだまめ','あめんぼ','ちゃこし','くぎぬき','はたき','かんきり','みみあて','なわとび','ペンチ','たわし','そうじき','くつひも','じょうご','すりばち','おろしがね','ほういじしん','まきじゃく','かまど','まないた','ゆきうさぎ','まめでんきゅう','てんびん','かさたて','タンバリン','リボン','スピーカー','ベルト','クリスマスリース','えんぴつけずり','リモコン','スーツケース','ひきだし','はかり','さんきゃく','でんきスタンド','くつした','ふうせん','レジ','ドアノブ','しゃしんたて','くるまいす','スプーン','シャンプーボトル','なべつかみ'];
 const DQ_DRAW=75000,DQ_PICK=12000;
 // 書き方が異なる同じお題を二重に並べない。読みで出すのでヒントの枠数も一致する。
 const DQ_READINGS={
@@ -13353,7 +13354,7 @@ function nnLoad(S){const R=NN_ROUND[S.k],W=S.W,H=S.H,top=S.hTop,bot=96,cs=Math.f
  const bx=Math.round((W-cs*R.c)/2),by=top+Math.max(0,Math.round(((H-top-bot-10)-cs*R.r)/2)),n=R.c*R.r,dec=[];for(let i=0;i<n-7;i++)dec.push(10+(i%4));
  const kinds=osShuf([0,1,2,3,4,5,6].concat(dec));S.R=R;S.cs=cs;S.bx=bx;S.by=by;
  S.cells=kinds.map((k,i)=>({k,cx:bx+(i%R.c+.5)*cs,cy:by+(Math.floor(i/R.c)+.5)*cs,gone:false,bad:0,rot:(Math.random()-.5)*.5}));
- S.next=0;S.rt=0;S.miss=0;S.fly=[];S.win=0;S.slide=.45;S.msg=null}
+ S.next=0;S.rt=0;S.miss=0;S.fly=[];S.win=0;S.slide=.45;S.msg=R.show?null:{t:'三番かごは名前だけ。絵はかくれるよ',l:2.8}}
 const ARC_NANA={name:'七草つみ',sub:'お正月のパズル ・ 春の七草を、歌の順につもう',icon:'star',col:'rgba(120,190,120,.16)',kick:'NANAKUSA',
  hint:'「せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ」の順にタップ',
  rules:['畑の中から、春の七草を <b>歌の順</b>（せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ）にタップしてつむ','上に <b>つぎにつむ草</b> が出る。一番かご・二番かごは絵つき、<b>三番かごは名前だけ</b>','順番ちがいや、七草でない草をつむと <b>2秒</b> ふえる。早いほど点が多く、1回もまちがえないと <b>ていねいボーナス</b>','<b>1/5〜1/7は七草の日</b>。3つのかごをそろえると、このスマホに「七草のしるし」が残る（お金やGはもらえません）'],
@@ -14744,6 +14745,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/27 お昼',items:[['','年が明けたら、初日の出','1月1日〜3日にアツマルを開くと、1回だけ「あけましておめでとう」の初日の出が出ます（タップでとじられます）。そのあとも、ホームの「2027年」の札から何度でも見られます。大みそかの最後の1時間は、ホームの札が「あと◯分」に変わります。'],['','ツナガル：ことば札を画像に','ことば札の投稿の「…」から「札を画像にする」で、札を1枚の画像にして保存したり送ったりできます。名前を入れるかはえらべます（はじめは入れません）。'],['','年賀状の「配達待ち」','送った年賀状に「配達待ち」「とどいています」の印をつけました。1月1日からあとに送った分はすぐにとどくことも書きました。'],['','七草つみ・問題','七草つみの三番かごに入るとき「名前だけ」とお知らせが出ます。ハヤオセ！9問・ミヤブレ！3組・アテロ！8つを足しました。']]},
  {date:'12/27',items:[['','お正月のパズル「七草つみ」','「四季のあそび」に新しいパズル。畑の中から、春の七草（せり・なずな・ごぎょう・はこべら・ほとけのざ・すずな・すずしろ）を歌の順にタップしてつみます。一番かご・二番かごは「つぎにつむ草」の絵が出て、三番かごは名前だけ。まちがえると2秒ふえます。1/5〜1/7の「七草の日」に3つのかごをそろえると、このスマホに「七草のしるし」が残ります（お金やGはもらえません）。'],['','ツナガル：お正月の書き出しと、年の区切り','ツナガルの「ことば札」に、年末年始の書き出し（「ことしいちばんの思い出は」「あけましておめでとう」など）を押して入れられるようにしました。ホームで2027年の投稿と2026年の投稿のあいだに、年の区切りが出ます。']]},
  {date:'12/26 お昼',items:[['','フレンドに年賀状','「なかま」から、フレンドに2027年の年賀状を送れるようになりました。5つのはがき（朱の判・初日の出・梅・藍と金・未）から選んで、ひとこと（60字まで）を書きます。1月1日の0時に相手にとどきます（それまでは何度でも書きなおせます）。年賀状はえらんだフレンドにだけ見えます。1月7日まで送れて、1月15日まで見られます。'],['','地球戦争：サーバー2で軍を送れない不具合を直しました','12/26の11時半ごろから、サーバー2で軍を動かすと「geo_army」というエラーが出ていました。要望箱で教えてもらい、すぐに直しました。'],['','ツナガル：写真のわくを、横長・縦長の写真でも同じ太さに','横長（16:9）の写真では、わくの線や判が細く小さく見えていたので、写真の形にあわせて太さをそろえました。']]},
  {date:'12/26',items:[['','お正月のパズル「はつゆめ影あわせ」','「四季のあそび」に新しいパズル。一富士・二鷹・三茄子の影に、下の形をドラッグで運んで、タップでまわして合わせます。3つの影を早く完成させるほど点が多くなります。1/2〜1/4の「初夢の日」に2つ以上完成させると、このスマホに「初夢のしるし」が残ります（お金やGはもらえません）'],['','対戦の参加額を自由に','ビジネスの星の対戦ロビー（ポーカー・ダイスなど）で、部屋を作るときの参加額を1万円〜1億円のあいだで自由に入れられるようになりました。「1億」のボタンも足しました（要望箱から）'],['','ツナガル：ひとこまにも「ことば札」','文字だけのひとこまを、和紙・藍・朱のふち・雪・夜・抹茶の札にしてのせられます。ひとこまを作る画面の「ことば札」から']]},
@@ -14758,7 +14760,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'307',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'308',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15387,7 +15389,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script src="v140.js?v=307" defer></script>
+<script src="v140.js?v=308" defer></script>
 <link rel="stylesheet" href="ui-account.css?v=301">
 <script src="ui-account.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-community.css?v=301">
@@ -15396,7 +15398,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=303">
-<script src="ui-earth.js?v=307" defer></script>
+<script src="ui-earth.js?v=308" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -15580,6 +15582,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 .ng-open .ngc{animation:ngFlip .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ngFlip{from{opacity:0;transform:perspective(600px) rotateY(-70deg) translateY(12px)}to{opacity:1;transform:none}}
 .ng-note{font-size:12px;opacity:.7;line-height:1.6;margin:10px 0}
+.ng-st{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}.ng-st.wait{background:rgba(255,255,255,.12)}.ng-st.ok{background:rgba(200,60,50,.22);color:#ffd9d2}
 body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-seal i{animation:none}
 @media (prefers-reduced-motion:reduce){.ng-ban,.ng-it,.ng-open .ngc,.ng-seal i,.ng-pv .ngc{animation:none!important}.ng-styles button{transition:none}}
 </style>
@@ -15610,9 +15613,9 @@ body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-sea
           '<div class="ng-styles">'+SN.map((n,i)=>'<button data-ngs="'+i+'" aria-label="'+n+'" class="'+((cur?cur.style:sty)===i?'on':'')+'">'+card(i,'')+'</button>').join('')+'</div>'+
           '<textarea class="ng-ta" id="ngTa" maxlength="60" placeholder="'+esc(P.name)+' さんへ、ひとこと（60字まで）">'+esc(cur?cur.body:'')+'</textarea><div class="ng-cnt" id="ngCnt">0 / 60</div>'+
           '<button class="cta" id="ngGo" style="width:100%;margin-top:8px">'+(cur?(op?'もうとどいています':'書きなおす'):op?'送る（すぐにとどきます）':'送る（1月1日0時にとどきます）')+'</button>'+
-          '<p class="ng-note">年賀状は、えらんだフレンドにだけ見えます。1月1日0時より前なら何度でも書きなおせます。電話番号やメールアドレス、人がいやがる言葉は書けません。</p>';
+          '<p class="ng-note">年賀状は、えらんだフレンドにだけ見えます。1月1日0時より前なら何度でも書きなおせます（1月1日からあとに送ると、すぐにとどきます。送れるのは1月7日まで、見られるのは1月15日まで）。電話番号やメールアドレス、人がいやがる言葉は書けません。</p>';
         if(cur)sty=cur.style}}
-    else if(tabK==='sent'){h=BOX.sent.length?'<div class="ng-list">'+BOX.sent.map((s,i)=>'<div class="ng-it" style="animation-delay:'+(i*.05)+'s">'+card(s.style,s.body,me.name)+'<small>'+esc(s.name||'')+' さんへ</small></div>').join('')+'</div>':'<div class="empty"><b>まだ送っていません</b><span>「書く」から、フレンドに年賀状を送ろう</span></div>'}
+    else if(tabK==='sent'){h=BOX.sent.length?'<div class="ng-list">'+BOX.sent.map((s,i)=>'<div class="ng-it" style="animation-delay:'+(i*.05)+'s">'+card(s.style,s.body,me.name)+'<small>'+esc(s.name||'')+' さんへ　<em class="ng-st '+(op?'ok':'wait')+'">'+(op?'とどいています':'配達待ち（1月1日0時にとどきます）')+'</em></small></div>').join('')+'</div><p class="ng-note">送れるのは1月7日まで。とどいた年賀状は1月15日まで見られます。</p>':'<div class="empty"><b>まだ送っていません</b><span>「書く」から、フレンドに年賀状を送ろう</span></div>'}
     else{if(!op){const n=BOX.in_count||0;h='<div class="empty"><b>'+(n?n+'枚の年賀状が、とどく予定です':'まだ年賀状はありません')+'</b><span>1月1日の0時になったら、ここでひらけます</span></div>'+(n?'<div class="ng-seal">'+Array.from({length:Math.min(n,12)},(_,i)=>'<i style="animation-delay:'+(i*.06)+'s"></i>').join('')+'</div>':'')}
       else h=BOX.inbox.length?'<div class="ng-list ng-open">'+BOX.inbox.map((s,i)=>'<div class="ng-it"><div style="animation-delay:'+(i*.12)+'s" class="ngw">'+card(s.style,s.body,s.name)+'</div><small>'+esc(s.name||'')+' さんから</small></div>').join('')+'</div>':'<div class="empty"><b>まだ年賀状はとどいていません</b><span>フレンドに送ってみよう</span></div>'}
     b.innerHTML=tabs+'<div>'+h+'</div>';
@@ -15632,6 +15635,49 @@ body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-sea
         try{pingUser&&data.open&&pingUser(pick)}catch(e){}
         await load();tabK='sent';render()}}
   }
+})();
+</script>
+<script>
+/* v308：年が明けたとき、1回だけ「あけましておめでとう」の初日の出（1/1〜1/3・このスマホで1回）。ホームの札から何度でも見られる */
+(function(){
+  const NY=Date.parse('2027-01-01T00:00:00+09:00'),END=Date.parse('2027-01-04T00:00:00+09:00'),KEY='am_ny2027';
+  const css=document.createElement('style');css.textContent=`
+#nyOv{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#0b1430 0%,#1d2b52 55%,#3a3550 100%);opacity:0;transition:opacity .5s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#nyOv.on{opacity:1}#nyOv.out{opacity:0;transition:opacity .6s ease}
+#nyOv .ny-sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,170,110,0) 40%,rgba(255,170,110,.32) 78%,rgba(255,206,150,.5) 100%);opacity:0;transition:opacity 1.6s ease .5s}
+#nyOv.on .ny-sky{opacity:1}
+#nyOv .ny-sun{position:absolute;left:50%;bottom:22%;width:128px;height:128px;margin-left:-64px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff3cf 0,#ffd27a 45%,#ff9a52 100%);transform:translateY(120px);transition:transform 1.5s cubic-bezier(.2,.7,.2,1) .35s}
+#nyOv.on .ny-sun{transform:translateY(0)}
+#nyOv .ny-hill{position:absolute;left:-10%;right:-10%;bottom:0;height:24%;background:#141a2e;border-radius:50% 50% 0 0/38% 38% 0 0}
+#nyOv .ny-hill.b{height:20%;left:-30%;right:30%;background:#1b2238;border-radius:50% 50% 0 0/45% 45% 0 0}
+#nyOv .ny-t{position:relative;z-index:2;text-align:center;color:#fff6e6;margin-top:-26vh;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+#nyOv .ny-y{display:block;font-size:15px;letter-spacing:.5em;color:#ffd9a0;opacity:0;transform:translateY(8px);transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}
+#nyOv .ny-m{display:block;font-size:clamp(26px,8vw,40px);font-weight:700;letter-spacing:.12em;margin-top:10px}
+#nyOv .ny-m i{font-style:normal;display:inline-block;opacity:0;transform:translateY(12px)}
+#nyOv.on .ny-y{opacity:1;transform:none}
+#nyOv.on .ny-m i{animation:nyCh .55s cubic-bezier(.2,.7,.2,1) forwards}
+#nyOv .ny-s{display:block;font-size:13px;margin-top:14px;color:#f2e6d0;opacity:0;transition:opacity .6s ease 2.6s;font-family:"Zen Kaku Gothic New",sans-serif}
+#nyOv.on .ny-s{opacity:.85}
+#nyOv .ny-line{display:block;height:1px;width:0;margin:14px auto 0;background:linear-gradient(90deg,transparent,#ffd9a0,transparent);transition:width .8s ease 2.2s}
+#nyOv.on .ny-line{width:180px}
+#nyOv .ny-x{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11.5px;color:rgba(255,246,230,.55);font-family:"Zen Kaku Gothic New",sans-serif;opacity:0;transition:opacity .5s ease 3s}
+#nyOv.on .ny-x{opacity:1}
+@keyframes nyCh{to{opacity:1;transform:none}}
+#nyOv.still *{transition:none!important;animation:none!important}#nyOv.still .ny-m i{opacity:1;transform:none}`;
+  document.head.appendChild(css);
+  function still(){try{return (typeof arcadeStill==='function'&&arcadeStill())||(typeof settings!=='undefined'&&settings.quality==='low')}catch(e){return false}}
+  window.amNewYear=function(){if(document.getElementById('nyOv'))return;const st=still();
+    const msg='あけましておめでとう';const ov=document.createElement('div');ov.id='nyOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','あけましておめでとう');if(st)ov.classList.add('still');
+    ov.innerHTML='<div class="ny-sky"></div><div class="ny-sun"></div><div class="ny-hill b"></div><div class="ny-hill"></div><div class="ny-t"><span class="ny-y">2027</span><span class="ny-m">'+Array.from(msg).map((ch,i)=>'<i style="animation-delay:'+(0.9+i*0.07).toFixed(2)+'s">'+ch+'</i>').join('')+'</span><span class="ny-line"></span><span class="ny-s">ことしも、アツマルでいっしょに遊ぼう</span></div><div class="ny-x">タップでとじる</div>';
+    document.body.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
+    try{typeof hap==='function'&&hap([10,40,10])}catch(e){}
+    let done=false;const close=()=>{if(done)return;done=true;ov.classList.add('out');setTimeout(()=>ov.remove(),st?0:620)};
+    ov.onclick=close;setTimeout(close,8000)};
+  function check(){const t=Date.now();if(t<NY||t>=END||document.hidden)return;
+    try{if(localStorage.getItem(KEY))return}catch(e){}
+    if(typeof tab!=='undefined'&&tab!=='home')return;if(typeof sheetKind!=='undefined'&&sheetKind)return;if(typeof view!=='undefined'&&view!=='galaxy')return;if(typeof AR!=='undefined'&&AR&&AR.run&&!AR.over)return;
+    try{localStorage.setItem(KEY,'1')}catch(e){}window.amNewYear()}
+  setTimeout(check,2600);setInterval(check,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,800)});
 })();
 </script>
 </body>
