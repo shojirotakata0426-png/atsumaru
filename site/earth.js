@@ -2302,6 +2302,7 @@ async function fetchPI(id){
   const token=Symbol(),scope=generation,owner=ownerOf(id);
   provinceRequest.set(id,token);
   const r=await rpc('geo_pinfo',{p_id:id},true);
+  if(r&&r.ok!==false&&String(owner).startsWith('u:')&&owner!==myKey()&&(EA.wid||1)===1){try{r.cg=await rpc('geo_cap_guard',{p_id:id},true)}catch(e){}}
   if(provinceRequest.get(id)!==token)return;
   provinceRequest.delete(id);
   if(!r||r.ok===false||scope!==generation||owner!==ownerOf(id))return;
@@ -2338,8 +2339,13 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
     h+='<div class="ea-sec">'+ico('crown',14)+esc2(N.title||'元首')+' '+esc2(N.leader||'')+(N.prot?' <span class="ea-chip">保護期間</span>':'')+'</div>'+(N.motto?'<p style="font-size:12px;opacity:.8;margin:0 0 6px">「'+esc2(N.motto)+'」</p>':'');if(alive()&&k.startsWith('u:'))h+='<div class="ea-row"><button class="ea-b" data-chat="'+k+'">'+ico('chat',15)+'メッセージを送る</button></div>';
     if(alive()){if(war)h+='<div class="ea-row"><button class="ea-b warn big" id="eaSend">'+ico('sword')+'軍を送って攻める</button><button class="ea-b" data-d="peace">講和を提案</button></div>';
       else h+='<div class="ea-row">'+(r.ally?'':'<button class="ea-b" data-d="ally">同盟を提案</button>')+(r.trade?'':'<button class="ea-b" data-d="trade">貿易を提案</button>')+(r.nap?'':'<button class="ea-b" data-d="nap">不可侵を提案</button>')+'</div>'+((r.ally||r.nap||r.trade)?'<div class="ea-row">'+(r.ally?'<button class="ea-b warn" data-d="cancel_ally">同盟を解消</button>':'')+(r.nap?'<button class="ea-b warn" data-d="cancel_nap">不可侵を破棄</button>':'')+(r.trade?'<button class="ea-b" data-d="cancel_trade">貿易協定をやめる</button>':'')+'</div>':'')+'<div class="ea-row"><button class="ea-b" data-d="aid">'+ico('coin',15)+'援助</button><button class="ea-b warn" data-d="war">宣戦布告</button></div><div class="ea-row"><button class="ea-b" data-rg="gift">'+ico('gift',15)+'資源を贈る</button><button class="ea-b ok" data-rg="resoffer">'+ico('coin',15)+'資源を売る（貿易）</button></div>'+(myAllyBq&&myAllyBq.bq?'<div class="ea-row"><button class="ea-b ok" id="eaAllyHelp">'+ico('hand')+'工事を手伝う（'+myAllyBq.bq+'件）</button></div>':'')}}
+  if(k.startsWith('u:')&&pi&&pi.cg&&pi.cg.cap)h+=capGuardH(pi.cg);
   h+=armiesHere(id,pi,true);
   panel('prov:'+id,h);bindProv(id)}
+/* v309：首都の不在保護を見えるように */
+function capGuardH(g){const hr=g.hours|0,left=hr>48?'あと約'+Math.round(hr/24)+'日':'あと約'+Math.max(1,hr)+'時間';
+  const [cls,t,s]=g.online?['open','この国の首都','持ち主が遊んでいる間は、攻めて占領できます。']:g.open?['open','首都を占領できます','7日間地球戦争を遊んでいない国です。攻めて首都を占領できます。']:['wait','首都は不在保護中（'+left+'）','持ち主が7日間地球戦争を遊ばないと、首都も占領できるようになります。'];
+  return '<div class="ea-capg '+cls+'"><span class="ea-ui">'+ico(cls==='open'?'sword':'clock',15)+'</span><div><b>'+t+'</b><small>'+s+'</small></div></div>'}
 function armiesHere(id,pi,mini){const L=(EA.world&&EA.world.armies||[]).filter(a=>a.prov===id);if(!L.length&&!EA.world?.sight?.includes(id))return '<p class="ea-note">視界外で他国の軍は未確認です。通常は隣の州まで、航空団を含む偵察部隊は2州先まで見えます。</p>';
   if(!L.length)return mini?'':'<p style="font-size:12.5px;opacity:.7">この州に軍はいません。「生産」で作りましょう。</p>';
   const mk0=myKey();L.sort((x,y)=>(y.k===mk0)-(x.k===mk0));

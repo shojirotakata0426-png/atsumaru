@@ -273,6 +273,15 @@ a{color:inherit}
 .strip a span.nm{display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--min);font-weight:700}
 .strip .on-dot{position:relative;display:inline-block}
 .strip .on-dot::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#4f9a6a;border:2px solid var(--bg)}
+.hgoal{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(196,61,45,.26);background:linear-gradient(100deg,rgba(196,61,45,.07),rgba(196,61,45,0) 70%);animation:up .45s .08s ease both}
+.hgoal .gk{flex:none;width:46px;text-align:center;line-height:1}
+.hgoal .gk b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:15px;letter-spacing:.02em;color:#c43d2d}
+.hgoal .gk i{display:block;height:1px;margin:5px 6px;background:#c43d2d;transform-origin:center;animation:hgLine .7s .3s ease both}
+.hgoal .gk small{font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.7}
+.hgoal .t{flex:1;min-width:0}.hgoal .t b{display:block;font-size:14px}.hgoal .t small{display:block;font-size:11px;opacity:.65;line-height:1.45;margin-top:2px}
+.hgoal .r{display:flex;flex-direction:column;gap:6px}
+@keyframes hgLine{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hgoal,.hgoal .gk i{animation:none}}
 .hsync{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(43,111,214,.28);background:linear-gradient(100deg,rgba(43,111,214,.08),rgba(43,111,214,.02));color:var(--ink);text-decoration:none;animation:up .45s .08s ease both;transition:transform .16s ease}
 .hsync:active{transform:scale(.98)}
 .hsync .k{flex:none;font-size:10px;line-height:1.35;font-weight:800;letter-spacing:.08em;color:#2b6fd6;border-left:2px solid #2b6fd6;padding-left:8px}
@@ -704,9 +713,10 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hgoal"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
+  goalCard();
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";if(HMODE==="tags"&&!(ME&&tagList().length))HMODE="new";
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE)});
@@ -737,6 +747,11 @@ async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h
   var fl=$("tgfl");if(!fl)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
   all.slice(0,40).forEach(function(p){fl.appendChild(postEl(p))})}
 /* v307：ことば札の書き出し（年末年始はお正月のことば）と、年をまたぐところの区切り */
+/* 12/28〜1/7：ことしのめあて（ことば札で書いて #ことしのめあて に並べる） */
+function goalCard(){var box=$("hgoal");if(!box)return;var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate();if(!((m===12&&dd>=28)||(m===1&&dd<=7)))return;var ny=m===1,head=ny?"ことしは、":"2027年は、";
+  box.innerHTML='<div class="hgoal"><div class="gk"><b>2027</b><i></i><small>めあて</small></div><div class="t"><b>'+(ny?"ことしのめあて":"2027年のめあて")+'</b><small>ことば札に書いて、みんなのめあてと並べよう（1/7まで）</small></div><div class="r"><button class="btn sm" id="hgW">書く</button><button class="btn sub sm" id="hgV">みんなの</button></div></div>';
+  $("hgW").onclick=function(){if(needLogin())return;hap(6);compose(null,head+"\n#ことしのめあて");setTimeout(function(){var b=document.getElementById("cpFd"),ta=document.getElementById("cpT");if(b&&!b.classList.contains("on"))b.click();if(ta){try{ta.focus();ta.setSelectionRange(head.length,head.length)}catch(e){}}},420)};
+  $("hgV").onclick=function(){location.hash="#/search/"+encodeURIComponent("ことしのめあて")}}
 function fdHints(){var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate(),ny=(m===12&&dd>=26)||(m===1&&dd<=7);
   var L=ny?(m===12?["ことしいちばんの思い出は","ことし、がんばったこと","来年やってみたいこと","よいお年を"]:["あけましておめでとう","ことしの目標は","ことしやってみたいこと","ことしもよろしく"]):["きょうのひとこと","最近うれしかったこと","好きなことば","あしたの楽しみ"];
   return '<div class="fd-hint"><small>'+(ny?"お正月の書き出し":"書き出し")+'</small><div>'+L.map(function(t,i){return '<button type="button" data-fh="'+esc(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">'+esc(t)+'</button>'}).join("")+'</div></div>'}
