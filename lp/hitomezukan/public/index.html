@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ひとめ図鑑 ｜ ひとめで覚えて見分ける、ふしぎな生きものの記憶の腕だめし</title>
-<meta name="description" content="ふしぎな生きものを数秒だけ見て、めくったあとに「どこにいた？」「つのが2本はどれ？」「1ぴきだけ変わったのは？」に答える記憶の腕だめし。毎日10問の標本箱は全員同じ問題。展示室30部屋・どこまで観察・1台のスマホでふたりで勝負。64種の図鑑あつめも。無料・登録不要。">
+<title>ひとめ図鑑｜生きものを覚えて当てる無料の記憶ゲーム</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="「どこにいた？」「どこが変わった？」数秒だけ見た生きものを思い出して答える記憶ゲーム。毎日10問に挑戦して64種の図鑑を集めよう。スマホ1台で2人対戦も。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#efe6d2">
 <link rel="canonical" href="https://hitomezukan.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ひとめ図鑑">
-<meta property="og:title" content="ひとめ図鑑 ｜ 見られるのは、ほんの数秒。">
-<meta property="og:description" content="ふしぎな生きものをひとめで覚えて、めくったあとに見分ける記憶の腕だめし。毎日10問の標本箱は全員同じ。あなたは何問わかる？">
+<meta property="og:title" content="ひとめ図鑑｜生きものを覚えて当てる無料の記憶ゲーム">
+<meta property="og:description" content="「どこにいた？」「どこが変わった？」数秒だけ見た生きものを思い出して答える記憶ゲーム。毎日10問に挑戦して64種の図鑑を集めよう。スマホ1台で2人対戦も。登録不要。">
 <meta property="og:image" content="https://hitomezukan.pages.dev/og.png">
 <meta property="og:url" content="https://hitomezukan.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ひとめ図鑑 ｜ 見られるのは、ほんの数秒。">
-<meta name="twitter:description" content="ふしぎな生きものをひとめで覚えて見分ける記憶の腕だめし。毎日10問・全員同じ。何問わかる？">
+<meta name="twitter:title" content="ひとめ図鑑｜生きものを覚えて当てる無料の記憶ゲーム">
+<meta name="twitter:description" content="「どこにいた？」「どこが変わった？」数秒だけ見た生きものを思い出して答える記憶ゲーム。毎日10問に挑戦して64種の図鑑を集めよう。スマホ1台で2人対戦も。登録不要。">
 <meta name="twitter:image" content="https://hitomezukan.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +126,7 @@ a{color:inherit}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(47,138,91,.35)}}
 .cd .tag{position:absolute;right:4px;top:4px;z-index:4;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:999px;background:var(--ok);color:#fff;opacity:0}
 .cd.ok .tag,.cd.ng .tag{opacity:1}
+.cd:not(.ok):not(.ng) .tag:not(:empty){opacity:1;background:var(--sub);color:white}
 .cd.ng .tag{background:var(--red)}
 .cd.pop{animation:pop .3s}
 @keyframes pop{40%{transform:scale(1.06)}}
@@ -239,6 +241,10 @@ a{color:inherit}
 .scr{animation:fi .3s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
+.look-back{display:flex;justify-content:center;gap:24px;margin-top:8px;font-size:13px;font-weight:700;text-align:center}
+.look-back svg{display:block;width:74px;height:74px}
 </style>
 </head>
 <body>
@@ -276,7 +282,7 @@ a{color:inherit}
   <div class="hud"><div><small id="hRl">問題</small><b id="hR">1/10</b></div><div><small>点数</small><b id="hS">0</b></div><div class="lv"><small id="hCl">正解</small><b id="hC">0</b></div></div>
   <div class="tbar"><i id="tbar"></i></div>
   <div class="grid" id="grid"></div>
-  <div class="qbox" id="qbox"></div>
+  <div class="qbox" id="qbox" aria-live="polite"></div>
 </section>
 
 <!-- ===== 結果 ===== -->
@@ -285,7 +291,7 @@ a{color:inherit}
   <div class="card rtop" id="rsCard"></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div class="cmp" id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
   <div class="sec" id="nextSec"></div>
-  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>見分ける勝負のあとは、友だちとオンラインで遊べるミニゲームへ。登録不要。</span></div><em>›</em></a>
   <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
     <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
     <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
@@ -310,7 +316,7 @@ a{color:inherit}
   <div class="bar"><button class="ib" data-home aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button><div class="ttl">友だちの観察のきろく</div><span style="width:40px"></span></div>
   <div class="card rtop" id="vwCard"></div>
   <div style="margin-top:16px;display:grid;gap:10px" id="vwBtns"></div>
-  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>見分ける勝負のあとは、友だちとオンラインで遊べるミニゲームへ。登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -350,7 +356,7 @@ a{color:inherit}
   <div class="ftbox"></div>
 </section>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="cover" id="cover" hidden><div class="in" id="coverIn"></div></div>
 <div class="coach" id="coach" hidden><div class="in" id="coachIn"></div></div>
 
@@ -567,8 +573,8 @@ function nextRound(){clearTimers();var RD=curRound();if(!RD)return finish();G.rd
  renderRound()}
 function showCover(h,p,go){$("coverIn").innerHTML='<div style="width:100px;height:100px;margin:0 auto">'+svgOf({f:[1,0,3,1,2,1],c:2},{noShadow:true})+'</div><h4>'+esc(h)+'</h4><p>'+p+'</p><button class="btn pri" id="covGo">見はじめる</button>';$("cover").hidden=false;$("covGo").addEventListener("click",function(){$("cover").hidden=true;go()})}
 function cols(n){return n<=3?3:n==4?2:n<=6?3:n<=8?4:3}
-function renderRound(){var RD=G.rd,n=RD.sp.length,c=cols(n),gr=$("grid"),W=Math.min(gr.parentNode.clientWidth||360,452),gap=8,cw=Math.min(n<=4?140:120,(W-gap*(c-1))/c);
- gr.style.gridTemplateColumns="repeat("+c+","+cw+"px)";gr.style.justifyContent="center";
+function renderRound(){var RD=G.rd,n=RD.sp.length,c=cols(n),gr=$("grid");
+ gr.style.gridTemplateColumns="repeat("+c+",minmax(0,"+(n<=4?140:120)+"px))";gr.style.justifyContent="center";
  var h="";for(var s=0;s<n;s++){var sp=RD.sp[G.order[s]];h+='<button class="cd" data-s="'+s+'"><div class="in"><div class="fr">'+svgOf(sp)+'</div><div class="bk"><span>'+(s+1)+'</span></div></div><div class="mk"></div><div class="tag"></div></button>'}
  gr.innerHTML=h;gr.querySelectorAll(".cd").forEach(function(b){b.addEventListener("click",function(){onCard(+b.getAttribute("data-s"))})});
  G.phase="look";G.t0=Date.now();G.T=RD.T*1000;
@@ -600,21 +606,26 @@ function mark(el,cls,t){el.classList.add(cls,"pop");el.querySelector(".tag").tex
 function askWhat(){var q=G.rd.q;G.phase="what";$("qbox").innerHTML='<div class="qcard"><div class="lb">正解！ おまけの問題</div><h4>どこが変わった？</h4><p>当たると +50点</p><div class="chs">'+q.ch.map(function(d){return'<button data-d="'+d+'">'+F[d].n+'</button>'}).join("")+'</div></div>';
  $("qbox").querySelectorAll("[data-d]").forEach(function(x){x.addEventListener("click",function(){if(G.phase!="what")return;var d=+x.getAttribute("data-d"),ok=d==q.d;x.classList.add(ok?"ok":"ng");if(!ok)$("qbox").querySelector('[data-d="'+q.d+'"]').classList.add("ok");endRound(true,{bonus:ok?50:0,what:true})})})}
 function explain(ok){var q=G.rd.q,sp=G.rd.sp;
- if(q.t=="A")return ok?"ばっちり。場所をおぼえていた。":"光っているところにいました。";
- if(q.t=="B")return ok?"ぜんぶ見つけた。":"光っているのが、あてはまる生きものでした。";
+ if(q.t=="A")return ok?"ばっちり。場所をおぼえていた。":"正解は "+(slotOf(q.a)+1)+"番のカードでした。";
+ if(q.t=="B")return ok?"ぜんぶ見つけた。":"正解は "+q.a.map(function(i){return slotOf(i)+1}).sort(function(a,b){return a-b}).join("・")+"番のカードでした。";
  if(q.t=="C")return(ok?"そのとおり。":"")+COND[q.c[0][0]][q.c[0][1]]+"は "+q.a+"ひきでした。";
  if(q.t=="D")return(ok?"見ぬいた。":"光っている生きものが変わっていました。")+F[q.d].n+"が「"+F[q.d].v[q.ov]+"」から「"+F[q.d].v[q.nv]+"」に。";
  if(q.t=="E")return(ok?"見やぶった。":"")+"いなかった生きものは、ほんものの"+F[q.d].n+"を「"+F[q.d].v[sp[q.b].f[q.d]]+"」から変えたにせものでした。";return""}
 function endRound(ok,ex){if(G.phase=="done")return;G.phase="done";clearTimers();var RD=G.rd,q=RD.q,pts=0,early=0;
  if(ok){early=Math.round(50*(G.remain||0)/G.T);pts=100+early+(ex.bonus||0)}
  /* ぜんぶ表に */
- later(function(){document.querySelectorAll(".cd").forEach(function(b){b.classList.remove("flip")});if(q.t=="C"&&q.m)q.m.forEach(function(j){cardEl(slotOf(j)).classList.add("ans")});if(q.t=="E"){cardEl(slotOf(q.b)).classList.add("ans")}},RM?0:280);
+ later(function(){document.querySelectorAll(".cd").forEach(function(b){b.classList.remove("flip");if(!b.querySelector(".tag").textContent)b.querySelector(".tag").textContent=(+b.dataset.s+1)+"番"});if(q.t=="C"&&q.m)q.m.forEach(function(j){cardEl(slotOf(j)).classList.add("ans")});if(q.t=="E"){cardEl(slotOf(q.b)).classList.add("ans")}},RM?0:280);
  var D=G.duo,newz=0;
  if(ok){var Z=zk(),gd=lsGet("hz_gold",0),subj=subjects(q,RD),hadG=false;subj.forEach(function(s){var k=spIdx(s.f);if(!Z[k]){Z[k]=1;newz++}if(s.g){gd++;hadG=true}});lsSet("hz_zk",Z);if(hadG)lsSet("hz_gold",gd)}
  if(D){D.sc[D.turn]+=pts;D.co[D.turn]+=ok?1:0;D.bits[D.turn]+=ok?"1":"0"}else{G.sc+=pts;if(ok)G.co++;else G.miss++;G.bits+=ok?"1":"0";G.newz+=newz;if(G.k<6)G.firstSp.push(RD.sp[q.t=="A"?q.a:0])}
  hud();var last=isLast();
  var label=D?(D.turn==0?D.names[1]+"の番へ":(G.k+1<D.n?"次の問題へ":"結果を見る")):(last?"結果を見る":"次の問題へ");
  $("qbox").innerHTML='<div class="qcard"><div class="rres"><div class="bg" style="background:'+(ok?"var(--ok)":"var(--red)")+'">'+(ok?ICON_OK:ICON_NG)+'</div><div><b>'+(ok?"せいかい":"ざんねん")+'</b><span>'+esc(explain(ok))+'</span></div><div class="pt">'+(ok?"+"+pts:"0")+'</div></div>'+(ok&&early?'<p style="font-size:12px;color:var(--sub);margin:8px 0 0">早おぼえのおまけ +'+early+(ex.bonus?"・どこが変わったか +50":"")+'</p>':ex.what&&!ex.bonus?'<p style="font-size:12px;color:var(--sub);margin:8px 0 0">変わったのは「'+F[q.d].n+'」でした</p>':'')+(newz?'<div class="newz">図鑑に '+newz+'種 新しく登録</div>':'')+'<div class="nextb"><button class="btn pri sm" id="nxGo">'+label+'</button></div></div>';
+ if(q.t=="D"&&G.chg){
+  var pair=document.createElement("div");pair.className="look-back";
+  pair.innerHTML="<div>"+svgOf(RD.sp[q.a],{noShadow:true})+"最初</div><div>"+svgOf(G.chg,{noShadow:true})+"変化後</div>";
+  $("qbox").querySelector(".nextb").before(pair)
+ }
  $("nxGo").addEventListener("click",advance)}
 function subjects(q,RD){var sp=RD.sp;if(q.t=="A"||q.t=="D")return[sp[q.a]];if(q.t=="B")return q.a.map(function(i){return sp[i]});if(q.t=="C")return(q.m||[]).map(function(i){return sp[i]});if(q.t=="E")return q.o.filter(function(o){return o.p}).map(function(o){return o.s});return[]}
 function isLast(){var D=G.duo;if(D)return D.turn==1&&G.k+1>=D.n;if(G.info.type=="e")return G.miss>=3||G.k+1>=99;return G.k+1>=G.info.total}

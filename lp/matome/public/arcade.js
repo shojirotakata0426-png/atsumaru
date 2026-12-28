@@ -50,14 +50,18 @@ const cards=[...document.querySelectorAll('#list .site')]
 const make='monkiri tsunagaru kodama karakuri machigai furudome posemosaic dotnenga post tree yose'.split(' ')
 const quiz='kokoiro omikuji ichiji kentei koi santa mado atama'.split(' ')
 const short={
- post:'質問を入れて返事をひらく',furudome:'雪の町をガラスに閉じ込めて',shikimusubi:'四季をひと筆でつなぐ48問',lunafelt:'カードを読む3Dポーカー',orrivaeq:'夕焼けの海岸を駆け抜ける',hoshidome:'星が隠れたら、勘でストップ',posemosaic:'ポーズをつないで一枚の絵に',karakuri:'動くしかけで手紙をつくる',tsuriai:'ぴたりと釣り合う場所を探す',machigai:'絵の中にちがいを仕込む',yukikoro:'雪玉を育てて陣取り勝負',yukimichi:'ひと筆で町じゅうに配達',passbomb:'答えたら次の人にパス！',mikanhockey:'湯のみでみかんを打ち合う',seenostop:'目標ぴったりで時計を止める',yomiai:'1が5に勝つ、5枚の心理戦',dotnenga:'ひと粒ずつ描く年賀状',santa:'今年は何の賞がもらえる？',omikuji:'筒をふって運だめし',ichiji:'今年の自分を漢字で表すと？',kokoiro:'100色から見つける心の色',kentei:'自分が主役のクイズを作る',koi:'恋のタイプとふたりの相性',atama:'名前でのぞく頭の中',mado:'生まれ変わったら何になる？',yose:'ひとことを集めて贈ろう',hayami:'光った瞬間にタップ！',tree:'思いを込めてツリーを飾る'
+ scrapbeast:'ゴミを食べてロボが進化',
+ post:'質問を入れて返事をひらく',furudome:'雪の町をガラスに閉じ込めて',shikimusubi:'四季の遊びとひと筆48問',lunafelt:'カードを読む3Dポーカー',orrivaeq:'夕焼けの海岸を駆け抜ける',hoshidome:'星が隠れたら、勘でストップ',posemosaic:'ポーズをつないで一枚の絵に',karakuri:'動くしかけで手紙をつくる',tsuriai:'ぴたりと釣り合う場所を探す',machigai:'絵の中にちがいを仕込む',yukikoro:'雪玉を育てて陣取り勝負',yukimichi:'ひと筆で町じゅうに配達',passbomb:'答えたら次の人にパス！',mikanhockey:'湯のみでみかんを打ち合う',seenostop:'目標ぴったりで時計を止める',yomiai:'1が5に勝つ、5枚の心理戦',dotnenga:'ひと粒ずつ描く年賀状',santa:'今年は何の賞がもらえる？',omikuji:'筒をふって運だめし',ichiji:'今年の自分を漢字で表すと？',kokoiro:'100色から見つける心の色',kentei:'自分が主役のクイズを作る',koi:'恋のタイプとふたりの相性',atama:'名前でのぞく頭の中',mado:'生まれ変わったら何になる？',yose:'ひとことを集めて贈ろう',hayami:'光った瞬間にタップ！',tree:'思いを込めてツリーを飾る'
 }
 const trial=document.querySelector('.mast details')
 Object.assign(short,{watashibune:'流れを変えて荷物を運ぶ',iromizu:'水路で色水をまぜるパズル',fukuwarai:'目かくしで顔をつくる',monkiri:'折って切ると光る紋の年賀状',fusumawari:'屋敷を分ける間取りパズル',kasahiraki:'骨をのばして和傘をひらく',tsunagaru:'写真や診断をシェア',kodama:'光の玉で鈴を鳴らそう',hitomezukan:'ふしぎな生きものを覚える',yukutoshi:'電飾をつないで窓をともす'})
 const input=document.getElementById('lookup'),reset=document.getElementById('show-all')
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,k=>String.fromCharCode(k.charCodeAt(0)-96))
 const keywords=new Map()
-let selected=0
+const needs=[new Set('hoshidome mikanhockey passbomb lunafelt watashibune yukikoro yomiai hitomezukan fukuwarai kasahiraki'.split(' ')),new Set('orrivaeq mikanhockey seenostop lunafelt yomiai'.split(' ')),new Set('shikimusubi watashibune iromizu yukimichi kasahiraki yukutoshi fusumawari'.split(' '))]
+const options=Array.from(document.querySelectorAll('#occasion button'))
+let selected=0,need=-1
+options.forEach((b,j)=>b.onclick=()=>{need=need===j?-1:j;select(selected)})
 const filters=[...document.querySelectorAll('#library [aria-pressed]')]
 const storage={get(k){try{return sessionStorage.getItem('arcade.'+k)}catch{}},set(k,v){try{sessionStorage.setItem('arcade.'+k,v)}catch{}}}
 for(const a of cards){
@@ -65,7 +69,7 @@ for(const a of cards){
  a.dataset.cat=make.includes(key)?2:quiz.includes(key)?3:1
  keywords.set(a,fold([key,a.querySelector('.tx').textContent,short[key]].join(' ')))
  if(short[key]){a.title=a.querySelector('p').textContent;a.querySelector('p').textContent=short[key]}
- if(trial){a.href='/'+key+'/';a.removeAttribute('title')}
+ if(trial&&['atama','hayami','kentei','koi','mado','post','tree','yose'].includes(key)){a.href='/'+key+'/';a.removeAttribute('title')}
 }
 document.querySelectorAll('[data-key]').forEach(a=>{a.href=document.getElementById(a.dataset.key).href})
 function select(i){
@@ -74,16 +78,18 @@ function select(i){
  filters.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  let n=0
  for(const a of cards){
-  a.hidden=(i!==0&&i!==+a.dataset.cat)||!terms.every(word=>keywords.get(a).includes(word))
+  a.hidden=(need>=0&&!needs[need].has(a.id))||(i!==0&&i!==+a.dataset.cat)||!terms.every(word=>keywords.get(a).includes(word))
   if(!a.hidden)n++
  }
  document.getElementById('siteCount').textContent=n+'作品'
- reset.hidden=n>0
+ options.forEach((b,j)=>b.setAttribute('aria-pressed',need===j))
+ document.getElementById('noWorks').hidden=n>0
+ reset.hidden=n>0&&need<0&&!input.value&&!i
  document.getElementById('roll').disabled=!n
  storage.set('cat',i)
 }
 input.oninput=()=>select(selected)
-reset.onclick=()=>{input.value='';select(0);input.focus()}
+reset.onclick=()=>{input.value='';need=-1;select(0);input.focus()}
 filters.forEach((b,i)=>b.onclick=()=>select(i))
 const hash=location.hash.slice(1)
 let cat=hash?Number(storage.get('cat'))||0:0

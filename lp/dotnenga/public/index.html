@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ドット年賀状 ｜ 24×24のドット絵で、2027年の年賀状をURLで届けよう</title>
-<meta name="description" content="指でドットを打って描く、未年（2027年）のドット絵年賀状。和の16色・下絵14種・はがきのデザイン8種・あいさつ19種。できた年賀状はURLで友だちへ。届いた人は封筒をひらいて、返事の年賀状を書けます。">
+<title>ドット絵で作る2027年の年賀状｜ドット年賀状</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="スマホで24×24マスに絵を描き、未年の年賀状を無料で作れます。16色のペンと下絵を使い、あいさつを添えてリンクで送信。届いた人は封筒を開いて返事を書けます。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#2b2724">
 <link rel="canonical" href="https://dotnenga.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ドット年賀状">
-<meta property="og:title" content="ドット年賀状 ｜ ドット絵で描いて、URLで届ける2027年の年賀状">
-<meta property="og:description" content="24×24のマスに指でドットを打って、未年の年賀状を作ろう。リンクで送ると、封筒がひらいてドットが1つずつ現れます。返事も書けます。">
+<meta property="og:title" content="ドット絵で作る2027年の年賀状｜ドット年賀状">
+<meta property="og:description" content="スマホで24×24マスに絵を描き、未年の年賀状を無料で作れます。16色のペンと下絵を使い、あいさつを添えてリンクで送信。届いた人は封筒を開いて返事を書けます。">
 <meta property="og:image" content="https://dotnenga.pages.dev/og.png">
 <meta property="og:url" content="https://dotnenga.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ドット年賀状 ｜ ドット絵で描いて、URLで届ける年賀状">
-<meta name="twitter:description" content="24×24のマスに指でドットを打って、2027年・未年の年賀状を作ろう。返事も書けます。">
+<meta name="twitter:title" content="ドット絵で作る2027年の年賀状｜ドット年賀状">
+<meta name="twitter:description" content="スマホで24×24マスに絵を描き、未年の年賀状を無料で作れます。16色のペンと下絵を使い、あいさつを添えてリンクで送信。届いた人は封筒を開いて返事を書けます。">
 <meta name="twitter:image" content="https://dotnenga.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,7 +175,7 @@ a{color:inherit}
 
 /* カード表示 */
 .cardbox{display:flex;justify-content:center;margin-top:16px}
-.cardbox canvas{width:min(340px,86vw);display:block;border:2px solid var(--sumi);box-shadow:6px 6px 0 var(--sumi)}
+.cardbox canvas{max-width:100%;height:auto!important;width:min(340px,86vw);display:block;border:2px solid var(--sumi);box-shadow:6px 6px 0 var(--sumi)}
 .arrive{position:relative;margin-top:18px;padding:14px 16px;background:var(--sumi);color:var(--paper2);font-size:15px;line-height:1.7;font-weight:700}
 .arrive b{color:var(--kin2)}
 .arrive:after{content:"";position:absolute;left:40px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--sumi)}
@@ -278,6 +279,10 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
 @keyframes unwrapSample{0%,12%{transform:translateY(0)}100%{transform:translateY(101%)}}
 @media(prefers-reduced-motion:reduce){.samplePocket{display:none}}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#toolHint{margin:8px 0 0;color:var(--sumi);font-size:13px;text-align:center;line-height:1.55;text-wrap:pretty}
+</style>
 </head>
 <body>
 <header class="bar"><div class="in">
@@ -336,13 +341,14 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
   <div id="p-draw" class="pane">
     <div class="boardwrap"><div class="boardbox"><canvas id="board" aria-label="ドット絵のキャンバス 24×24"></canvas></div></div>
     <div id="ulBar" class="ulbar" hidden><span id="ulName">下絵</span><button id="ulToggle">かくす</button><button id="ulUse">そのまま使う</button><button id="ulDel">はずす</button></div>
+    <p id="toolHint" role="status"></p>
     <div class="tools" id="tools1">
       <button class="tb on" data-tool="pen"><svg viewBox="0 0 12 12" class="pxi" data-ic="pen"></svg>ペン</button>
       <button class="tb" data-tool="eraser"><svg viewBox="0 0 12 12" class="pxi" data-ic="eraser"></svg>けしゴム</button>
       <button class="tb" data-tool="fill"><svg viewBox="0 0 12 12" class="pxi" data-ic="fill"></svg>ぬる</button>
       <button class="tb" data-tool="pick"><svg viewBox="0 0 12 12" class="pxi" data-ic="pick"></svg>スポイト</button>
-      <button class="tb tog" id="symBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="sym"></svg>左右対称</button>
-      <button class="tb tog" id="sizeBtn"><svg viewBox="0 0 12 12" class="pxi" data-ic="size"></svg>太ペン</button>
+      <button class="tb tog" id="symBtn" aria-pressed="false"><svg viewBox="0 0 12 12" class="pxi" data-ic="sym"></svg>左右対称</button>
+      <button class="tb tog" id="sizeBtn" aria-pressed="false"><svg viewBox="0 0 12 12" class="pxi" data-ic="size"></svg>太ペン</button>
     </div>
     <div class="tools">
       <button class="tb" id="undoBtn" disabled><svg viewBox="0 0 12 12" class="pxi" data-ic="undo"></svg>もどす</button>
@@ -411,7 +417,7 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
   <button class="lnk" id="replayBtn">もう一度ひらく</button>
   <button class="btn" id="viewMake" style="width:100%;margin-top:8px">自分も年賀状を作る</button>
   <button class="lnk" id="viewEdit" hidden>この年賀状をもとに作りなおす</button>
-  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。年賀状の返事が来たら、そのままいっしょに遊ぼう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
+  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。あいさつの次は、絵を描いて何の絵か当ててもらおう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
 </section>
 
 <!-- 送る -->
@@ -452,7 +458,7 @@ body{background-image:var(--stock,none),radial-gradient(#75531929 1px,transparen
   </div>
   <button class="btn" id="inviteBtn" style="width:100%;margin-top:14px">友だちにもやってもらう</button>
   <button class="lnk hsOpen" id="hsSent">これまでの年賀状</button>
-  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。年賀状を送った相手と、お正月にいっしょに遊ぼう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
+  <div class="cta"><p><b>アツマル</b>は、友だちとオンラインで遊べるミニゲーム集。年賀状を送ったら、その友だちとお絵かき当てっこで遊ぼう。</p><a class="btn" href="https://atsumaru-7sn.pages.dev/?from=dotnenga">アツマルで遊ぶ</a></div>
 </section>
 
 </main>
@@ -902,10 +908,12 @@ PAL.forEach(function(p,k){ if(!k) return; var b=document.createElement("button")
 paletteBox.addEventListener("click",function(e){ var b=e.target.closest(".sw"); if(!b) return; setColor(+b.getAttribute("data-c")); if(tool==="eraser"||tool==="pick") setTool("pen"); tone(PENTA[color%8],.07,"square",.02); });
 function setColor(c){ color=c; paletteBox.querySelectorAll(".sw").forEach(function(b){ b.classList.toggle("on",+b.getAttribute("data-c")===c); }); $("curName").textContent=PALN[c]; }
 var prevTool="pen";
-function setTool(t){ if(t==="pick"&&tool!=="pick") prevTool=tool; tool=t; document.querySelectorAll("#tools1 [data-tool]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-tool")===t); }); }
+function setTool(t){ if(t==="pick"&&tool!=="pick") prevTool=tool; tool=t;
+  $("toolHint").textContent={pen:"指でなぞって絵を描こう。下絵も使えます。",eraser:"なぞったところを消します。色を選ぶとペンに戻ります。",fill:"同じ色でつながったところを、一度にぬります。",pick:"絵を押すとその色に、空のマスならけしゴムに。"}[t];
+  document.querySelectorAll("#tools1 [data-tool]").forEach(function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-tool")===t); b.classList.toggle("on",b.getAttribute("data-tool")===t); }); }
 document.querySelectorAll("#tools1 [data-tool]").forEach(function(b){ b.addEventListener("click",function(){ setTool(b.getAttribute("data-tool")); }); });
-$("symBtn").addEventListener("click",function(){ sym=!sym; this.classList.toggle("on",sym); drawBoard(); toast(sym?"左右対称：オン（左右に同時に打てます）":"左右対称：オフ"); });
-$("sizeBtn").addEventListener("click",function(){ big=!big; this.classList.toggle("on",big); toast(big?"太ペン：2×2マス":"ふつうのペン：1マス"); });
+$("symBtn").addEventListener("click",function(){ sym=!sym; this.classList.toggle("on",sym); this.setAttribute("aria-pressed",sym); drawBoard(); toast(sym?"左右対称：オン（左右に同時に打てます）":"左右対称：オフ"); });
+$("sizeBtn").addEventListener("click",function(){ big=!big; this.classList.toggle("on",big); this.setAttribute("aria-pressed",big); toast(big?"太ペン：2×2マス":"ふつうのペン：1マス"); });
 
 function snap(){ return new Uint8Array(S.px); }
 function pushUndo(before){ undoS.push(before); if(undoS.length>100) undoS.shift(); redoS=[]; updUndo(); changed(); }
@@ -1016,8 +1024,13 @@ function renderPv(){
   if(tab==="design"){ thCvs.forEach(function(c,k){ var w=c.parentNode.clientWidth||80, W=setupCv(c,Math.max(40,w-4)); c.style.width="100%"; c.style.height="auto"; var dd=Object.assign({},d,{theme:k}); drawCard(c.getContext("2d"),W,dd); }); }
 }
 var draftT=0;
+function hasDraft(d){ return d&&(d._n>0||d.msg||d.to); }
+function canReplaceDraft(){ return !hasDraft(loadDraft())||confirm("書きかけの年賀状があります。上書きしてもいいですか？"); }
+function flushDraft(){ if(draftT){ clearTimeout(draftT); saveDraft(); } }
+window.addEventListener("pagehide",flushDraft);
+document.addEventListener("visibilitychange",function(){ if(document.hidden) flushDraft(); });
 function changed(){ if(pvRaf) cancelAnimationFrame(pvRaf); pvRaf=requestAnimationFrame(function(){ pvRaf=0; renderPv(); }); clearTimeout(draftT); draftT=setTimeout(saveDraft,400); }
-function saveDraft(){ try{ localStorage.setItem("dotnenga_draft",JSON.stringify({c:encodeCard(cardData()),t:Date.now(),r:S.reply?GOTCODE:""})); }catch(e){} }
+function saveDraft(){ draftT=0; try{ localStorage.setItem("dotnenga_draft",JSON.stringify({c:encodeCard(cardData()),t:Date.now(),r:S.reply?GOTCODE:""})); }catch(e){} }
 function loadDraft(){ try{ var j=JSON.parse(localStorage.getItem("dotnenga_draft")||"null"); if(j&&j.c){ var d=decodeCard(j.c); if(d){ var n=0; for(var i=0;i<GN;i++) if(d.px[i]) n++; d._n=n; d._r=j.r||""; return d; } } }catch(e){} return null; }
 
 /* 編集をはじめる */
@@ -1032,9 +1045,9 @@ function startEdit(d,opts){
   undoS=[]; redoS=[]; updUndo(); setUnder(null); setTool("pen"); syncForm();
   show("s-edit"); setTab("draw"); changed();
 }
-$("startNew").addEventListener("click",function(){ ac(); var dr=loadDraft(); if(dr&&dr._n>0&&!confirm("かきかけの年賀状があります。消して新しく始めますか？\n（キャンセルで、つづきから）")){ resumeDraft(dr); return; } GOT=GOT&&VSD?GOT:null; startEdit(null); });
-function resumeDraft(dr){ if(dr._r){ var g=decodeCard(dr._r); if(g){ GOT=g; GOTCODE=dr._r; } } startEdit(dr); }
-function draftUI(){ var dr=loadDraft(), s=$("draftSlot"); if(!dr||dr._n===0){ s.innerHTML=""; return; } s.innerHTML='<div class="draftbar"><span>かきかけの年賀状（'+dr._n+'ドット）</span><button type="button" id="resume">つづきから</button></div>'; $("resume").addEventListener("click",function(){ ac(); resumeDraft(loadDraft()); }); }
+$("startNew").addEventListener("click",function(){ ac(); var dr=loadDraft(); if(hasDraft(dr)&&!confirm("かきかけの年賀状があります。消して新しく始めますか？\n（キャンセルで、つづきから）")){ resumeDraft(dr); return; } GOT=GOT&&VSD?GOT:null; startEdit(null); });
+function resumeDraft(dr){ if(!dr){draftUI();toast("下書きが見つかりません。新しい年賀状を作ってね。");return;} if(dr._r){ var g=decodeCard(dr._r); if(g){ GOT=g; GOTCODE=dr._r; } } startEdit(dr); }
+function draftUI(){ var dr=loadDraft(), s=$("draftSlot"); if(!hasDraft(dr)){ s.innerHTML=""; return; } s.innerHTML='<div class="draftbar"><span>かきかけの年賀状（'+dr._n+'ドット）</span><button type="button" id="resume">つづきから</button></div>'; $("resume").addEventListener("click",function(){ ac(); resumeDraft(loadDraft()); }); }
 
 /* 送る */
 $("sendBtn").addEventListener("click",function(){
@@ -1042,7 +1055,7 @@ $("sendBtn").addEventListener("click",function(){
   if(n<3){ setTab("draw"); toast("絵を描いてから送ろう（下絵を使ってもOK）"); return; }
   if(!S.from&&tab!=="text"&&!sendBtnWarned){ sendBtnWarned=true; setTab("text"); toast("差出人のあだ名を入れると、だれからか伝わります（空でも送れます）"); setTimeout(function(){ $("fromIn").focus(); },300); return; }
   var d=cardData(), code=encodeCard(d); CUR=decodeCard(code); CURCODE=code;
-  hsAdd("made",code,CUR); try{ localStorage.removeItem("dotnenga_draft"); }catch(e){}
+  clearTimeout(draftT); draftT=0; hsAdd("made",code,CUR); try{ localStorage.removeItem("dotnenga_draft"); }catch(e){}
   openSent(); chime();
 });
 var sendBtnWarned=false;
@@ -1070,8 +1083,8 @@ $("copyBtn").addEventListener("click",function(){ copy(vsUrl(CURCODE),"リンク
 $("shareBtn").addEventListener("click",function(){ var u=vsUrl(CURCODE), t=(CUR.from?CUR.from+"から":"")+"年賀状が届いています。タップしてひらいてね"; if(navigator.share) navigator.share({title:"ドット年賀状",text:t,url:u}).catch(function(){}); else copy(t+" "+u); });
 $("viewOnly").addEventListener("click",function(){ copy(kUrl(CURCODE),"見るだけのリンクをコピーしました"); });
 $("inviteBtn").addEventListener("click",function(){ var t="24×24のドット絵で年賀状を作れるよ。あなたも1枚作って送ってみない？"; if(navigator.share) navigator.share({title:"ドット年賀状",text:t,url:SITE}).catch(function(){}); else copy(t+" "+SITE); });
-$("againBtn").addEventListener("click",function(){ GOT=null; GOTCODE=""; startEdit(null); });
-$("fixBtn").addEventListener("click",function(){ startEdit(CUR); });
+$("againBtn").addEventListener("click",function(){ if(!canReplaceDraft()) return; GOT=null; GOTCODE=""; startEdit(null); });
+$("fixBtn").addEventListener("click",function(){ if(canReplaceDraft()) startEdit(CUR); });
 
 /* ふたりの年賀状 */
 function colorsOf(px){ var cnt={}; for(var i=0;i<GN;i++) if(px[i]) cnt[px[i]]=(cnt[px[i]]||0)+1; return cnt; }
@@ -1153,10 +1166,10 @@ function openView(d,code,mine){
   if(!mine) hsAdd("got",code,d);
   try{ var _n=localStorage.getItem("lp_nm"); if(_n&&!$("nm").value) $("nm").value=_n; }catch(e){}
 }
-$("replyBtn").addEventListener("click",function(){ ac(); startEdit(null,{reply:true}); });
+$("replyBtn").addEventListener("click",function(){ if(!canReplaceDraft()) return; ac(); startEdit(null,{reply:true}); });
 $("replayBtn").addEventListener("click",function(){ if(MINEVIEW){ openView(CUR,CURCODE,true); } else openEnvelope(); });
-$("viewMake").addEventListener("click",function(){ ac(); var keep=GOT; startEdit(null); GOT=keep; });
-$("viewEdit").addEventListener("click",function(){ startEdit(CUR); });
+$("viewMake").addEventListener("click",function(){ if(!canReplaceDraft()) return; ac(); var keep=GOT; startEdit(null); GOT=keep; });
+$("viewEdit").addEventListener("click",function(){ if(canReplaceDraft()) startEdit(CUR); });
 $("viewSave").addEventListener("click",function(){ saveImage(MINEVIEW?CUR:GOT,MINEVIEW?CURCODE:GOTCODE,MINEVIEW?"made":"got"); });
 
 /* ---------- 名前入りの画像 ---------- */

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>つりあい探偵 ｜ 重さのつりあう一点をさがす、四季の腕だめし</title>
-<meta name="description" content="板・切り紙・落ち葉の板・雪のモビール。重さがぴたりとつりあう一点をさがして、指いっぽんで支える腕だめし。毎日5つの「きょうの事件」と、四季の事件簿40問。ずれを0.1mmまで測って友だちとくらべよう。無料・登録不要。">
+<title>つりあい探偵｜重心を探して支えるバランスゲーム</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="板や切り紙が傾かない支点はどこ？ 指で印を置いて、重心とのずれを0.1mm単位で確かめよう。毎日5問と四季の事件簿40問を遊べる無料のブラウザゲーム。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#17212b">
 <link rel="canonical" href="https://tsuriai.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="つりあい探偵">
-<meta property="og:title" content="つりあい探偵 ｜ ぴたりとつりあう一点をさがせ">
-<meta property="og:description" content="重さのつりあう一点をさがして、指いっぽんで支える腕だめし。毎日5つの事件と四季の事件簿40問。ずれは何mm？ 友だちとくらべよう。">
+<meta property="og:title" content="つりあい探偵｜重心を探して支えるバランスゲーム">
+<meta property="og:description" content="板や切り紙が傾かない支点はどこ？ 指で印を置いて、重心とのずれを0.1mm単位で確かめよう。毎日5問と四季の事件簿40問を遊べる無料のブラウザゲーム。登録不要。">
 <meta property="og:image" content="https://tsuriai.pages.dev/og.png">
 <meta property="og:url" content="https://tsuriai.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="つりあい探偵 ｜ ぴたりとつりあう一点をさがせ">
-<meta name="twitter:description" content="重さのつりあう一点をさがす腕だめし。ずれは何mm？ 友だちとくらべよう。">
+<meta name="twitter:title" content="つりあい探偵｜重心を探して支えるバランスゲーム">
+<meta name="twitter:description" content="板や切り紙が傾かない支点はどこ？ 指で印を置いて、重心とのずれを0.1mm単位で確かめよう。毎日5問と四季の事件簿40問を遊べる無料のブラウザゲーム。登録不要。">
 <meta name="twitter:image" content="https://tsuriai.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,6 +228,8 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
  @keyframes seek{0%,80%,100%{transform:none}18%{transform:translate(21px,-10px) rotate(-11deg)}45%{transform:translate(-24px,-8px) rotate(9deg)}63%{transform:translateY(-4px)}}
 }
 [data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -263,7 +266,7 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
   <div class="sec"><h3>れんしゅう</h3><div class="pr4" id="prList"></div><p class="tiny">毎回ちがう問題が出ます。記録はのこりません。</p></div>
   <div class="sec"><h3>あそびかた</h3><div class="card how" id="howBox"></div></div>
   <div class="sec"><h3>これまでの結果</h3><div class="list" id="histHome"></div></div>
-  <a class="atm" data-atm="home" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="home" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>事件を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -271,7 +274,8 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
 <section id="s-play" class="scr" hidden>
   <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><div class="stp" id="plStep"></div></div>
   <div class="pinfo"><b id="plName"></b><span id="plTip"></span></div>
-  <div class="stage" id="stageBox"><canvas id="cv"></canvas><canvas class="lp" id="lp" width="240" height="240"></canvas><div class="rd" id="rd" hidden></div></div>
+  <div class="stage" id="stageBox"><canvas id="cv"></canvas><canvas class="lp" id="lp" width="240" height="240"></canvas><div class="rd" id="rd" role="status" hidden></div></div>
+  <div id="fineBox" style="margin:8px 0;text-align:center"><button class="btn sm" style="min-height:44px;background:var(--bg2);color:var(--card);border:1px solid #697380" id="fineStep" aria-pressed="false">矢印の移動幅　0.5 mm</button></div>
   <div class="ctl" id="ctl">
     <div class="nd" id="nd">
       <button data-n="l" aria-label="左へ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -290,7 +294,7 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
   <div class="card rtop" id="rsCard"></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div class="cmp" id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
   <div class="sec" id="nextSec"></div>
-  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>事件を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
     <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
     <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
@@ -315,7 +319,7 @@ body{background-color:#172c30;background-image:linear-gradient(#f9e8b609 1px,tra
   <div class="bar"><button class="ib" data-home aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button><div class="ttl" id="vwTtl">事件簿</div><span style="width:40px"></span></div>
   <div class="card rtop" id="vwCard"></div>
   <div style="margin-top:16px;display:grid;gap:10px" id="vwBtns"></div>
-  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>事件を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -704,12 +708,18 @@ function loadProb(){
   var nd=$("nd");nd.classList.toggle("four",P.t=="plate"||P.t=="tile");nd.querySelectorAll("[data-n=u],[data-n=d]").forEach(function(b){b.hidden=!(P.t=="plate"||P.t=="tile")});
   $("goBtn").textContent=P.t=="mobile"?"つるす":"のせる";
   fitCanvas();updUI();draw()}
+var fine=false;
+$("fineStep").addEventListener("click",function(){
+ fine=!fine;this.setAttribute("aria-pressed",fine);
+ this.textContent="矢印の移動幅　"+(fine?"0.1":"0.5")+" mm";
+ toast(fine?"0.1 mmずつ微調整できます":"0.5 mmずつ動かせます")
+});
 function ready(){var P=PS.P;if(P.t=="bar")return PS.pin!=null;if(P.t=="mobile")return PS.pts.every(function(x){return x!=null});return PS.pin!=null&&onMat(P,PS.pin[0],PS.pin[1],0)}
-function updUI(){var P=PS.P;$("goBtn").disabled=!ready()||PS.phase!="set";
+function updUI(){var P=PS.P;$("fineBox").hidden=PS.phase!=="set";$("goBtn").disabled=!ready()||PS.phase!="set";
   $("nd").querySelectorAll("button").forEach(function(b){b.disabled=PS.phase!="set"||(P.t=="mobile"?PS.act<0:PS.pin==null)});
   var rd=$("rd");
   if(PS.phase=="set"&&P.t=="bar"&&PS.pin!=null&&P.ticks){rd.hidden=false;rd.textContent="支点 目もり "+(PS.pin/10).toFixed(2)}
-  else if(PS.phase=="set"&&(P.t=="plate"||P.t=="tile")&&PS.pin!=null&&!onMat(P,PS.pin[0],PS.pin[1],0)){rd.hidden=false;rd.textContent="そこは板の外です"}
+  else if(PS.phase=="set"&&(P.t=="plate"||P.t=="tile")&&PS.pin!=null&&!onMat(P,PS.pin[0],PS.pin[1],0)){rd.hidden=false;rd.textContent="板の上に印を戻そう"}
   else rd.hidden=true;
   if(P.t=="mobile")$("plTip").innerHTML=tipText()}
 var drag=false;
@@ -728,7 +738,7 @@ cv.addEventListener("pointerdown",function(e){if(!PS||PS.phase!="set")return;e.p
 cv.addEventListener("pointermove",function(e){if(drag&&PS&&PS.phase=="set"){e.preventDefault();onPt(e,false)}});
 function up(){if(!drag)return;drag=false;loupe(false);if(PS)draw()}
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-$("nd").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(!PS||PS.phase!="set")return;var n=b.getAttribute("data-n"),P=PS.P,s=n=="l"||n=="u"?-.5:.5;
+$("nd").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(!PS||PS.phase!="set")return;var n=b.getAttribute("data-n"),P=PS.P,s=(n=="l"||n=="u"?-1:1)*(fine?.1:.5);
   if(P.t=="bar"){PS.pin=clamp(Math.round((PS.pin+s)*10)/10,0,120);PS.st.p=PS.pin}
   else if(P.t=="mobile"){if(PS.act<0)return;var r=P.rods[PS.act];PS.pts[PS.act]=clamp(Math.round((PS.pts[PS.act]+s)*10)/10,0,r.L)}
   else{if(n=="l"||n=="r")PS.pin[0]=Math.round((PS.pin[0]+s)*10)/10;else PS.pin[1]=Math.round((PS.pin[1]+s)*10)/10}

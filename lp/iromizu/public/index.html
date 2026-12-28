@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル</title>
-<meta name="description" content="上の小皿の色水を、指でなぞった水路で下の器へみちびく。合流すると色がまざり、分かれ道では水が同じ量ずつ分かれる。器の色をぴったりそろえる毎日の三皿（全員同じ）と、6つの庭・36問の水路めぐり。じゆう帳では水路で布を染めて、友だちとつづきを描きあえる。">
+<title>色水みち｜水路を描いて色を混ぜる無料パズル</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="指で水路を描き、色水を分けたり混ぜたりして器の見本と同じ色にしよう。毎日3問と水路めぐり36問。じゆう帳では布を染めて、友だちと続きを描けます。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#2e5ca8">
 <link rel="canonical" href="https://iromizu.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="色水みち">
-<meta property="og:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
-<meta property="og:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。同じ三皿で、友だちと★と水路の本数をくらべっこ。">
+<meta property="og:title" content="色水みち｜水路を描いて色を混ぜる無料パズル">
+<meta property="og:description" content="指で水路を描き、色水を分けたり混ぜたりして器の見本と同じ色にしよう。毎日3問と水路めぐり36問。じゆう帳では布を染めて、友だちと続きを描けます。登録不要。">
 <meta property="og:image" content="https://iromizu.pages.dev/og.png">
 <meta property="og:url" content="https://iromizu.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="色水みち ｜ 水路をなぞって色水をまぜる、毎日の色まぜパズル">
-<meta name="twitter:description" content="合流すると色がまざる、分かれ道では半分ずつ。器の色をぴったりそろえよう。">
+<meta name="twitter:title" content="色水みち｜水路を描いて色を混ぜる無料パズル">
+<meta name="twitter:description" content="指で水路を描き、色水を分けたり混ぜたりして器の見本と同じ色にしよう。毎日3問と水路めぐり36問。じゆう帳では布を染めて、友だちと続きを描けます。登録不要。">
 <meta name="twitter:image" content="https://iromizu.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,6 +170,8 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linea
 .scr{animation:fin .3s ease}
 @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -205,7 +208,7 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linea
  <div class="chips" id="plChips"></div>
  <div class="help" id="plHelp" hidden></div>
  <div class="stt" id="plStt"></div>
- <div class="warn" id="plWarn"></div>
+ <div class="warn" id="plWarn" role="status"></div>
  <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas></div>
  <div id="plArea">
   <div class="tools">
@@ -262,7 +265,7 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linea
 </section>
 
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 // ===== 色水みち：しくみ（画面に関係しない部分。node でも動く） =====
 function hs(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
@@ -527,7 +530,10 @@ function startBoard(P,opt){G={P:P,E:copyE(opt.E||{}),undo:[],tool:"pen",t0:perfo
 function relayout(){if(!G)return;var wrap=$("bwrap"),ww=wrap.clientWidth||340,P=G.P,L0=lay(P,100),ratio=L0.h/L0.w,avail=Math.max(320,innerHeight-(P.free?250:270)),w=Math.min(ww,avail/ratio);G.L=lay(P,w);BC.style.width=w+"px";BC.style.height=G.L.h+"px";BC.width=Math.round(w*DPR);BC.height=Math.round(G.L.h*DPR);
  var sc=mkCv(BC.width,BC.height),c=sc.getContext("2d");c.scale(DPR,DPR);drawStatic(c,P,G.L);G.bg=sc}
 addEventListener("resize",function(){if(G){relayout()}});
-function recalc(first){var P=G.P;G.F=flow(P,G.E);if(!P.free){G.J=judge(P,G.E);updBowls()}else{G.J=null;updFree()}updStatus();
+function recalc(first){
+ $("tUndo").disabled=!G.undo.length||!!G.drag;
+ $("tClear").disabled=!eCount(G.E)||!!G.drag;
+ var P=G.P;G.F=flow(P,G.E);if(!P.free){G.J=judge(P,G.E);updBowls()}else{G.J=null;updFree()}updStatus();
  if(!P.free&&G.J.clear&&!G.cleared){G.cleared=true;G.clearAt=performance.now()}if(!P.free&&!G.J.clear)G.cleared=false;$("subBtn").disabled=P.free?eCount(G.E)===0||!G.F.spill:!G.J.clear}
 function updStatus(){var P=G.P,n=eCount(G.E);if(P.free){var s=freeStats(P,G.F);$("plWarn").style.display="none";$("plStt").innerHTML="水路 <b>"+n+"</b>本・布に <b>"+s.colors+"</b>色";return}
  var J=G.J,h="水路 <b>"+n+"</b>本<span class=\"par\">（目安 "+P.par+"本）</span>";if(J.clear)h+='　<span class="st3">'+starTxt(J.stars)+'</span>';$("plStt").innerHTML=h;
@@ -539,7 +545,13 @@ function updBowls(){var P=G.P,J=G.J,L=$("bowlL");L.innerHTML=P.bowls.map(functio
 function updFree(){var s=freeStats(G.P,G.F);$("freeStat").innerHTML="分かれ道 <b>"+s.split+"</b>・合流 <b>"+s.merge+"</b>・布の色 <b>"+s.colors+"</b>";
  $("potL").innerHTML=G.srcs.map(function(p,i){return'<button class="pot" data-pot="'+i+'" style="--pc:'+(p>=0?rgbS(PIG[p].c):"transparent")+'"><i></i><span>'+(p>=0?PIG[p].n:"なし")+'</span></button>'}).join("")}
 $("potL").onclick=function(e){var b=e.target.closest("[data-pot]");if(!b||!G||!G.P.free)return;cyclePot(+b.dataset.pot)};
-function cyclePot(i){G.srcs[i]=G.srcs[i]>=3?-1:G.srcs[i]+1;if(!G.srcs.some(function(p){return p>=0}))G.srcs[i]=0;G.P=freeP(G.srcs);G.A={};relayout();recalc();snd("drop",i)}
+function cyclePot(i){
+ if(G.fin||G.drag)return;
+ var old=G.srcs.slice();
+ G.srcs[i]=G.srcs[i]>=3?-1:G.srcs[i]+1;if(!G.srcs.some(function(p){return p>=0}))G.srcs[i]=0;
+ if(old[i]===G.srcs[i]){toast("色水は1皿以上残そう");return}
+ G.undo.push({pots:old});if(G.undo.length>60)G.undo.shift();
+ G.P=freeP(G.srcs);G.A={};relayout();recalc();snd("drop",i)}
 // ----- アニメ -----
 var LOOP=false;
 function loop(){if(LOOP)return;LOOP=true;var last=performance.now();(function f(now){if(!G){LOOP=false;return}var dt=Math.min(.05,(now-last)/1000);last=now;step(dt);draw(now/1000);requestAnimationFrame(f)})(last)}
@@ -570,7 +582,7 @@ function applyEdge(a,b){var P=G.P,W=P.W,ra=Math.floor(a/W),ca=a%W,rb=Math.floor(
  if(G.E[e])return;if(!validE(P,e)){if(!G.drag.wr){G.drag.wr=1;toast("岩のところは通れません")}return}
  var x=crossOf(P,e);if(x>=0&&G.E[x]&&!bridgeOk(P,e)){delete G.E[x];if(!G.drag.wx){G.drag.wx=1;toast("交わる水路はつくれません（橋のマスだけ交われる）")}}
  G.E[e]=1;G.drag.changed=true;snd("tick",rb)}
-BC.addEventListener("pointerdown",function(e){if(!G||G.fin)return;e.preventDefault();if(!AC&&ST.snd){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(x){}}var p=pt(e);
+BC.addEventListener("pointerdown",function(e){if(!G||G.fin||G.drag)return;e.preventDefault();if(!AC&&ST.snd){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(x){}}var p=pt(e);
  G.drag={id:e.pointerId,p0:p,cur:nodeAt(p,.48),snap:copyE(G.E),changed:false};try{BC.setPointerCapture(e.pointerId)}catch(x){}});
 BC.addEventListener("pointermove",function(e){if(!G||!G.drag||e.pointerId!==G.drag.id)return;e.preventDefault();var p=pt(e),n=nodeAt(p,.4),D=G.drag,W=G.P.W;if(n==null)return;if(D.cur==null){D.cur=n;return}if(n===D.cur)return;
  var cur=D.cur,guard=0;while(cur!==n&&guard++<20){var r=Math.floor(cur/W),c=cur%W,tr=Math.floor(n/W),tc=n%W;if(r===tr){cur=n;break}var nr=r+(tr>r?1:-1),nc=c+clamp(tc-c,-1,1);applyEdge(cur,nr*W+nc);cur=nr*W+nc}
@@ -578,10 +590,15 @@ BC.addEventListener("pointermove",function(e){if(!G||!G.drag||e.pointerId!==G.dr
 function endP(e){if(!G||!G.drag||e.pointerId!==G.drag.id)return;var D=G.drag,p=pt(e);G.drag=null;
  if(D.changed){G.undo.push(D.snap);if(G.undo.length>60)G.undo.shift();recalc();return}
  if(Math.hypot(p.x-D.p0.x,p.y-D.p0.y)<G.L.g*.3){var pc=potAt(p);if(pc!=null){cyclePot(pc);return}var ed=edgeAt(p);if(ed!=null){G.undo.push(copyE(G.E));delete G.E[ed];snd("tick",-3);recalc()}}}
-BC.addEventListener("pointerup",endP);BC.addEventListener("pointercancel",endP);
-function setTool(t){if(G)G.tool=t;$("tPen").classList.toggle("on",t==="pen");$("tErase").classList.toggle("on",t==="erase")}
+BC.addEventListener("pointerup",endP);BC.addEventListener("pointercancel",function(e){
+ if(!G||!G.drag||e.pointerId!==G.drag.id)return;
+ G.E=G.drag.snap;G.drag=null;recalc()
+});
+function setTool(t){if(G)G.tool=t;$("tPen").setAttribute("aria-pressed",t==="pen");$("tErase").setAttribute("aria-pressed",t==="erase");$("tPen").classList.toggle("on",t==="pen");$("tErase").classList.toggle("on",t==="erase")}
 $("tPen").onclick=function(){setTool("pen")};$("tErase").onclick=function(){setTool("erase")};
-$("tUndo").onclick=function(){if(!G||G.fin||!G.undo.length)return;G.E=G.undo.pop();recalc();snd("tick",-2)};
+$("tUndo").onclick=function(){if(!G||G.fin||!G.undo.length)return;var snap=G.undo.pop();
+ if(snap.pots){if(snap.edges)G.E=snap.edges;G.srcs=snap.pots;G.P=freeP(G.srcs);G.A={};relayout()}else G.E=snap;
+ recalc();snd("tick",-2)};
 $("tClear").onclick=function(){if(!G||G.fin||!eCount(G.E))return;G.undo.push(copyE(G.E));G.E={};recalc();snd("tick",-4)};
 $("hintBtn").onclick=function(){if(!G||G.fin||G.P.free)return;var P=G.P,sol=P.sol,need=null;
  // まちがった水路をひとつ教える → なければ答えの水路をひとつ足す
@@ -643,7 +660,7 @@ function openFree(base){var srcs=base?base.srcs.slice():[0,-1,1,-1,2,-1,-1],P=fr
 function randFree(){var R=rng("rf"+Math.random()),srcs=[-1,-1,-1,-1,-1,-1,-1],k=2+Math.floor(R()*3),cols=shuf(R,[0,1,2,3,4,5,6]).slice(0,k),pg=shuf(R,[0,1,2]).concat(shuf(R,[3,0,1,2]));cols.forEach(function(c,i){srcs[c]=pg[i]});
  var P=freeP(srcs),E={},wet={};P.src.forEach(function(s){wet[s.c]=1});for(var r=0;r<P.H-1;r++)for(var c=0;c<P.W;c++){if(!wet[r*P.W+c])continue;var cand=shuf(R,[-1,0,1]).filter(function(d){return c+d>=0&&c+d<P.W}),n=R()<.3?2:1;
   for(var z=0;z<cand.length&&n>0;z++){var e=eid(P,r,c,cand[z]),x=crossOf(P,e);if(x>=0&&E[x])continue;E[e]=1;wet[(r+1)*P.W+c+cand[z]]=1;n--}}return{srcs:srcs,E:E}}
-$("tRand").onclick=function(){if(!G||!G.P.free)return;var o=randFree();G.undo.push(copyE(G.E));G.srcs=o.srcs;G.P=freeP(o.srcs);G.E=o.E;G.A={};relayout();recalc();snd("drop",3)};
+$("tRand").onclick=function(){if(!G||!G.P.free||G.fin||G.drag)return;var o=randFree();G.undo.push({pots:G.srcs.slice(),edges:copyE(G.E)});if(G.undo.length>60)G.undo.shift();G.srcs=o.srcs;G.P=freeP(o.srcs);G.E=o.E;G.A={};relayout();recalc();snd("drop",3)};
 function finishFree(){var P=G.P,code=encFree(G.srcs,G.E),b=G.opt.base,gen=b&&b.relay?b.gen+1:1,prev=b&&b.relay?b.code:null,q="w"+gen+"."+(prev?prev+".":"")+code,s=freeStats(P,G.F);
  G.fin=true;$("plArea").hidden=true;snd("ok");
  ST.works=ST.works.filter(function(w){return w.c!==code});ST.works.unshift({c:code,g:gen,d:todayStr()});ST.works=ST.works.slice(0,30);save();
@@ -668,7 +685,7 @@ function cmpFree(box,a,b){var sec=document.createElement("div");sec.className="s
 // ===== シェアのかたまり =====
 var SBN=0;
 function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
- box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>'+
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>色をそろえたら、今度は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>'+
  '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn pri" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
  '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
  '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+
@@ -746,7 +763,7 @@ function heroLoop(){if(HERO.run)return;HERO.run=true;var cv=$("heroCv");(functio
  if(RM){HERO.run=false;return}requestAnimationFrame(f)})(performance.now())}
 // ----- フッター -----
 document.querySelectorAll("[data-atm]").forEach(function(a){a.href=atsuUrl(a.dataset.atm)});
-document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>色水みち は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>色をそろえたら、今度は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>色水みち は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
 (function(){var q=new URLSearchParams(location.search),k=parseQ(q.get("k")),v=parseQ(q.get("vs"));
  if(v)FRIEND=v;renderHome();if(k){openView(k,false);return}show("s-home")})();
 

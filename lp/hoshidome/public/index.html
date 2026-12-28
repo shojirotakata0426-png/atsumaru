@@ -1,4 +1,7 @@
-<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/favicon.svg"><meta name="description" content="見えなくなった星をぴったり止めよう。スマホ1台で1〜3人、全3回戦。"><meta property="og:title" content="星止め｜アツマルのあそびば"><meta property="og:description" content="見えなくなった星をぴったり止めよう。スマホ1台で1〜3人、全3回戦。"><meta property="og:image" content="https://hoshidome.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>星止め | アツマル</title>
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="/favicon.svg"><meta name="description" content="星が消えたら、同じ速さで進む姿を想像してタップ。逆回転や2周目にも挑戦。スマホ1台で3回戦の合計点を競おう。"><meta property="og:title" content="星止め｜消えた星を止める無料タイミングゲーム・1〜3人"><meta property="og:description" content="星が消えたら、同じ速さで進む姿を想像してタップ。逆回転や2周目にも挑戦。スマホ1台で3回戦の合計点を競おう。"><meta property="og:image" content="https://hoshidome.pages.dev/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>星止め｜消えた星を止める無料タイミングゲーム・1〜3人</title>
+<meta property="og:url" content="https://hoshidome.pages.dev/">
+<link rel="canonical" href="https://hoshidome.pages.dev/">
+<meta name="referrer" content="no-referrer">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#66ffe0;--gold:#ffda6f;--muted:#aec3ec}
@@ -135,7 +138,7 @@ body[data-state=home] #field{cursor:pointer}
 <button id="go"></button>
 <small id="foot"></small>
 </div></section>
-<aside id="publicArt" class="shareArt" hidden><strong>アツマルのみんなに見せる</strong><div><a target="_blank" rel="noopener noreferrer">広場に投稿</a><a target="_blank" rel="noopener noreferrer">フレンドに送る</a><a target="_blank" rel="noopener noreferrer">ツナガルに投稿</a></div></aside><div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで友だちと遊ぶ</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
+<aside id="publicArt" class="shareArt" hidden><strong>アツマルのみんなに見せる</strong><div><a target="_blank" rel="noopener noreferrer">広場に投稿</a><a target="_blank" rel="noopener noreferrer">フレンドに送る</a><a target="_blank" rel="noopener noreferrer">ツナガルに投稿</a></div></aside><div id="links"><a href="https://atsumaru-7sn.pages.dev/?from=hoshidome_result" target="_blank" rel="noopener">アツマルで早押しクイズに挑戦</a><footer>星止め はアツマルの仲間のサイトです。<br>無料・登録不要 ／ 運営：アツマル運営<br><a style="color:#b3e4ff" href="https://atsumaru-7sn.pages.dev/?from=hoshidome_contact" target="_blank" rel="noopener">お問い合わせはアツマルの要望箱へ</a></footer></div></main>
 <script src="./asobi.js?v=play2" defer></script>
 <script>
 'use strict'
@@ -433,7 +436,7 @@ function home(){
 }
 function begin(){
  if(n===1)window.Asobi?.start('star',{mode})
- r=k=0;scores=Array.from({length:n},()=>[])
+ timing=[];r=k=0;scores=Array.from({length:n},()=>[])
  const gates=[-tau/4,tau/4,Math.PI]
  rounds=[3100,2600,2150].map((period,i)=>({
   gate:mode===1?gates.splice(Math.floor(Math.random()*gates.length),1)[0]:0,
@@ -455,13 +458,14 @@ function run(){
  ui('P'+(k+1)+' の番',['時計回り。星が消えても同じ速さ！','反時計回り。星が消えても同じ速さ！','時計回り。<strong>２周目</strong>を狙って！'][mode]+'<br><b>ゲートの中心</b>に来たらタップ！','止める',roundLabel())
 }
 function position(now){return rounds[r].from+(now-start)*tau/rounds[r].period}
+let timing=[]
 function stop(diff){
  if(state!=='run')return
  window.Asobi?.pause?.(true)
  state='result';last=performance.now();delay=Math.min(Math.PI,diff)
  expired=delay>=Math.PI
  points=Math.max(0,100-Math.round(Math.abs(delay)*49))
- scores[k].push(points)
+ scores[k].push(points);if(n===1)timing.push(expired?2:Math.abs(delay)<=.15?0:Math.sign(delay))
  let hit=Math.abs(delay)<=.15,ms=Math.round(Math.abs(delay)*rounds[r].period/tau)
  chime(hit?[523,659,784,1047,1319]:points>=60?[659,880]:[330,247],.28)
  let desc=expired?'時間切れ！<br>次はもう少し早めに。':mode===2&&delay<=-tau+.15?'まだ１周目！<br><strong>２周目</strong>の通過を狙おう。':(hit?'<b>ぴったり！</b>':points>=80?'おしい！':'ゲートまであと一歩！')+'<br>'+(ms===0?'ど真ん中！':('<strong>'+ms+' ミリ秒</strong> '+(delay<0?'早かった！':'遅かった！')))
@@ -474,6 +478,11 @@ function finish(){
  saved=put('best.'+mode,Math.max(m,old))
  chime([523,659,784,1047,784,1047],.32)
  ui(n===1?'あなたの記録':w.length>1?'引き分け！':w[0]+' 優勝！',(n===1?'':w.join('・')+'　')+'<strong>'+m+' / 300 点</strong><br>'+(saved?(fresh?'<b>端末ベスト更新！</b>':'端末ベスト　'+old+' 点'):'この端末では記録を保存できません'),'もう一度',modes[mode]+'　・　最終結果')
+ if(n===1){
+  const tips=timing.filter(t=>t<0).length>=2?'早めが多いよ。次はひと呼吸待とう。':timing.filter(t=>t>0).length>=2?'通り過ぎがち。次は少し早めに。':timing.every(t=>!t)?'全回ぴったり！ 別のモードも試そう。':'次は消える直前の速さを覚えよう。'
+  $('foot').textContent=tips
+  go.textContent='同じモードで再挑戦'
+ }
  publicLinks('星止め',modes[mode]+'で'+(n===1?'':n+'人対戦、最高')+m+'点 / 300点！','https://hoshidome.pages.dev/','#195576')
  if(n===1){
   const slot=document.createElement('div')

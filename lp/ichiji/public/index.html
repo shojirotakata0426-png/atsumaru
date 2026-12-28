@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ことしの一字 ｜ 10の質問で、あなたの一年を一文字に</title>
-<meta name="description" content="10の質問に答えると、あなたの今年をあらわす漢字一文字が見つかる年末のお遊び診断。結果は友だちとシェアして見せ合おう。">
+<title>今年の漢字診断｜10問で一年を振り返る「ことしの一字」</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="思い出をたどる10問に答えると、今年のあなたを表す漢字が一文字に。読み方と意味を見て、友だちと今年の一字をくらべられる無料の年末診断です。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#f4efe4">
 <link rel="canonical" href="https://ichiji.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ことしの一字">
-<meta property="og:title" content="ことしの一字 ｜ あなたの一年を一文字に">
-<meta property="og:description" content="10の質問で、今年のあなたをあらわす漢字一文字を診断。年末に友だちと見せ合おう。">
+<meta property="og:title" content="今年の漢字診断｜10問で一年を振り返る「ことしの一字」">
+<meta property="og:description" content="思い出をたどる10問に答えると、今年のあなたを表す漢字が一文字に。読み方と意味を見て、友だちと今年の一字をくらべられる無料の年末診断です。">
 <meta property="og:image" content="https://ichiji.pages.dev/og.png">
 <meta property="og:url" content="https://ichiji.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ことしの一字 ｜ あなたの一年を一文字に">
-<meta name="twitter:description" content="10の質問で、今年のあなたをあらわす漢字一文字を診断。">
+<meta name="twitter:title" content="今年の漢字診断｜10問で一年を振り返る「ことしの一字」">
+<meta name="twitter:description" content="思い出をたどる10問に答えると、今年のあなたを表す漢字が一文字に。読み方と意味を見て、友だちと今年の一字をくらべられる無料の年末診断です。">
 <meta name="twitter:image" content="https://ichiji.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,6 +226,14 @@ body,.sheet{
 <style>
 [data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
 </style>
+<style>
+:where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
+
+.sampleRead{position:sticky;top:0;z-index:3;background:var(--paper,var(--bg));padding:12px 4px;margin-bottom:8px;text-align:center;line-height:1.7;font-size:14px}
+.sampleRead p{margin:0}.sampleRead button{margin:0;min-height:44px;text-decoration:underline}
+#copyHex[hidden]{display:none}.qtext:focus{outline:none}.back{min-height:44px}
+@media(max-height:520px){.sampleRead{position:static}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -320,8 +329,8 @@ body,.sheet{
 
   <div class="cta">
     <small>診断のあとは</small>
-    <h3>友だちとそのまま、アツマルで。</h3>
-    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録してすぐ遊べます。</p>
+    <h3>今年の一字、絵で伝わる？</h3>
+    <p>一字を見せ合ったら、アツマルのお絵かき当てっこへ。次は絵をヒントに、お題を当てよう。</p>
     <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=ichiji">アツマルで遊ぶ</a>
   </div>
 
@@ -329,7 +338,7 @@ body,.sheet{
 
   <div class="all">
     <h4>ぜんぶで六十一の字</h4>
-    <div class="grid" id="grid"></div>
+    <div class="sampleRead"><p id="sampleInfo" role="status"></p></div><div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -341,7 +350,7 @@ body,.sheet{
   <p>ことしの一字 ／ 年末を楽しむためのお遊び診断です。<br>入力した答えはどこにも送信されません。</p>
 </footer>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -449,9 +458,13 @@ function renderQ(){
   h += '</div>';
   if (cur>0) h += '<button class="back" id="prev">ひとつ前にもどる</button>';
   $("qarea").innerHTML = h;
-  var bs = $("qarea").querySelectorAll(".opt");
+  var question=$("qarea").querySelector(".qtext");
+  question.tabIndex=-1;
+  question.focus({preventScroll:true});
+  if(question.getBoundingClientRect().top<0) question.scrollIntoView({block:"center"});
+  var bs=$("qarea").querySelectorAll(".opt");
   for (var j=0;j<bs.length;j++) bs[j].addEventListener("click", onPick);
-  if (cur>0) $("prev").addEventListener("click", function(){cur--; ans.pop(); renderQ();});
+  if (cur>0) $("prev").addEventListener("click", function(){if(busy)return; cur--; ans.pop(); renderQ();});
 }
 var busy = false;
 function onPick(e){
@@ -641,7 +654,7 @@ function openResult(id, mine){
   else cm.innerHTML="";
   var g = "";
   ORDER.forEach(function(k){ g += '<button data-k="'+k+'" class="'+(k===id?"me":"")+'" aria-label="'+K[k].t+'">'+K[k].k+'</button>'; });
-  $("grid").innerHTML = g;
+  $("grid").innerHTML = g; $("sampleInfo").textContent="字を選ぶと、読み方と意味がわかります";
   $("again").textContent = mine ? "もう一度診断する" : "自分もやってみる";
   var sec=$("result"); sec.classList.remove("on"); void sec.offsetWidth;
   show("result");
@@ -654,7 +667,7 @@ function copy(text){
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){toast("コピーしました")},function(){fallback(text)});
   else fallback(text);
 }
-function fallback(text){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");toast("コピーしました")}catch(e){} document.body.removeChild(ta); }
+function fallback(text){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{if(!document.execCommand("copy"))throw Error();toast("コピーしました")}catch(e){window.prompt("長押しでコピーしてね",text)} document.body.removeChild(ta); }
 
 
 var HSK="hs_ichiji";
@@ -746,7 +759,7 @@ $("save").addEventListener("click", function(){
 $("grid").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
   var k = b.getAttribute("data-k"), r = K[k];
-  toast(r.k+"（"+r.r+"）… "+r.t);
+  $("sampleInfo").textContent=r.k+"（"+r.r+"）"+r.t+"。"+r.b;
 });
 
 if (VS){ var st=$("start"); if(st) st.insertAdjacentHTML("beforebegin",'<div class="vsb">友だちの一字は「<b>'+K[VS].k+'</b>」。あなたの一字は？</div>'); }

@@ -57,10 +57,10 @@ const base=()=>location.origin+location.pathname;
 function link(params){const u=new URLSearchParams(params||{}).toString();return base()+(u?'?'+u:'')}
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let _tt;function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function hap(n){try{navigator.vibrate&&navigator.vibrate(n||10)}catch(e){}}
+function hap(n){if(quietUI()||navigator.userActivation?.hasBeenActive===false)return;try{navigator.vibrate&&navigator.vibrate(n||10)}catch(e){}}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'})}
 function atsumaruURL(src){const p=['from='+encodeURIComponent(src)];if(ATSUMARU_INV)p.push('inv='+encodeURIComponent(ATSUMARU_INV));return ATSUMARU_URL+(ATSUMARU_URL.includes('?')?'&':'?')+p.join('&')}
-function atsumaruCard(src,head,sub){return '<a class="atm" href="'+esc(atsumaruURL(src))+'" target="_blank" rel="noopener"><img class="atm-img" src="'+esc(ATSUMARU_URL.split('?')[0].replace(/\/?$/,'/'))+'atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" loading="lazy" width="1200" height="630"><small>ATSUMARU</small><b>'+esc(head||'友だちとリアルタイムで遊ぶなら')+'</b><span>'+esc(sub||'ワードウルフ・早押しクイズ・ポーカー・競馬・会社経営・バトル。友だちとすぐ遊べる無料のパーティーゲーム。登録10秒')+'</span><em>アツマルで遊ぶ（無料） →</em></a>'}
+function atsumaruCard(src,head,sub){return '<a class="atm" href="'+esc(atsumaruURL(src))+'" target="_blank" rel="noopener"><img class="atm-img" onerror="this.hidden=true;this.style.display=&quot;none&quot;" src="'+esc(ATSUMARU_URL.split('?')[0].replace(/\/?$/,'/'))+'atsumaru-party-game.jpg" alt="アツマル 友だちとすぐ遊べる無料パーティーゲーム" loading="lazy" width="1200" height="630"><small>ATSUMARU</small><b>'+esc(head||'友だちとリアルタイムで遊ぶなら')+'</b><span>'+esc(sub||'ワードウルフ・早押しクイズ・ポーカー・競馬・会社経営・バトル。友だちとすぐ遊べる無料のパーティーゲーム。登録10秒')+'</span><em>アツマルで遊ぶ（無料） →</em></a>'}
 function siteKey(){return (window.SITE&&SITE.key)||''}
 function siteName(){return (window.SITE&&SITE.name)||document.title}
 function footer(){const others=SITE_LIST.filter(x=>x[0]!==siteKey());
@@ -95,7 +95,7 @@ function openLegal(k){if(k==='terms')lgSheet('利用規約',lgDoc(LG_TERMS()));e
 function openContact(kind,body){const{ov,close}=lgSheet('お問い合わせ','<p class="lg-n">不具合、削除の依頼、通報などはこちらから。内容は運営者だけが読みます。</p><label class="lbl">種類</label><select class="inp" id="ctK"><option>削除の依頼・通報</option><option>不具合の報告</option><option>ご意見・ご要望</option><option>その他</option></select><label class="lbl">内容</label><textarea class="inp" id="ctB" maxlength="1000" placeholder="削除してほしい場合は、ページのURLや内容をできるだけ具体的に書いてください"></textarea><label class="lbl">返信先（任意：メールアドレスなど）</label><input class="inp" id="ctR" maxlength="100" placeholder="返信が必要な場合だけ"><div style="margin-top:16px"><button class="btn" id="ctS">送信する</button></div>'+(CONTACT_EMAIL?'<p class="lg-n" style="margin-top:14px">メールでも受け付けています：<a href="mailto:'+esc(CONTACT_EMAIL)+'">'+esc(CONTACT_EMAIL)+'</a></p>':''));
   if(kind)ov.querySelector('#ctK').value=kind;if(body)ov.querySelector('#ctB').value=body;
   ov.querySelector('#ctS').onclick=async()=>{const b=ov.querySelector('#ctB').value.trim();if(b.length<5){toast('内容を書いてね');return}const btn=ov.querySelector('#ctS');btn.disabled=true;btn.textContent='送信中…';
-    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.href,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
+    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.origin+location.pathname,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lg]');if(b){e.preventDefault();hap();openLegal(b.dataset.lg)}});
 /* ---- チュートリアル（steps: [{ic,t,d}]） ---- */
 function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_'+(key||siteKey());if(!force&&ls.get(k,0))return;ls.set(k,1);let i=0;
@@ -107,9 +107,28 @@ function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_
 addEventListener('offline',()=>toast('通信が切れています'));addEventListener('online',()=>toast('通信がもどりました'));
 const IC={line:'<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke-width="2.6"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',more:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'};
 /* シェアシート：text と url、画像を作る関数（任意） */
+/* シェア先を選ぶまでは、URLを外に送らない */
+const quietUI=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function friendsLinks(summary, url) {
+  const color=getComputedStyle(document.body).getPropertyValue('--acc').trim();
+  const query='&t='+encodeURIComponent(siteName().slice(0,24))+
+    '&r='+encodeURIComponent(summary.slice(0,90))+
+    '&u='+encodeURIComponent(url)+'&c='+encodeURIComponent(color);
+  const main='https://atsumaru-7sn.pages.dev/?lpshare=1'+query;
+  const actions=[
+    ['広場に投稿',main,'M3 10l16-6v16L3 14zM6 16l2 5h3l-1-5M22 9v6'],
+    ['フレンドに送る',main+'&to=friends','M3 10l18-7-7 18-3-8zM11 13L21 3'],
+    ['ツナガルに投稿','https://tsunagaru-578.pages.dev/?share=1'+query,'M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-6 5v-5H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M8 9h8M8 12h5']
+  ];
+  return '<section class="am-links"><h3>アツマルのみんなに見せる</h3><div>'+
+    actions.map(([title,href,d])=>'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+title+'</a>').join('')+
+    '</div><p>広場とツナガルの投稿はみんなに見えるよ。名前やリンクを確認してね。</p></section>';
+}
 function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,sub,text,url,image,hub}=o;const ov=document.createElement('div');ov.className='sh-ov';
   ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">'+esc(title||'シェアする')+'</p><p class="sh-s">'+esc(sub||'リンクを送ると、友だちもすぐ参加できるよ')+'</p><div class="sh-grid"><button class="ln" data-k="line"><i>'+IC.line+'</i>LINE</button><button class="xx" data-k="x"><i>'+IC.x+'</i>X</button>'+(image?'<button data-k="img"><i>'+IC.img+'</i>画像</button>':'')+(hub?'<button class="hb" data-k="hub"><i>'+IC.hub+'</i>ひろば</button>':'')+'<button data-k="more"><i>'+IC.more+'</i>そのほか</button></div><div class="sh-url"><span>'+esc(url.replace(/^https?:\/\//,''))+'</span><button data-k="copy">コピー</button></div></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
+  ov.querySelector('.sh-box').insertAdjacentHTML('beforeend',friendsLinks(svkClean(text),url)+'<button class="sh-close" type="button" aria-label="とじる">×</button>');
+  ov.querySelector('.sh-close').onclick=close;
   ov.onclick=e=>{if(e.target===ov)close()};const full=text+'\n'+url;
   ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;hap();
     if(k==='line')openURL('https://line.me/R/share?text='+encodeURIComponent(full));
@@ -118,7 +137,7 @@ function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,
     else if(k==='copy'){try{await navigator.clipboard.writeText(url);toast('リンクをコピーしたよ')}catch(e){toast(url)}}
     else if(k==='more'){try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(full);toast('コピーしたよ')}catch(e){}}
     else if(k==='img'){toast('画像をつくっています…');try{const blob=await image();await shareBlob(blob,full)}catch(e){console.error(e);toast('画像をつくれませんでした')}}})}
-function openURL(u){const w=window.open(u,'_blank','noopener');if(!w)location.href=u}
+function openURL(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()}
 async function shareBlob(blob,text,name){return imgSheet(blob,name,text)}
 /* 画像の保存シート：ダウンロード／共有／長押し */
 function imgSheet(blob,name,text){name=name||((window.SITE&&SITE.key)||'image')+'-'+new Date().toISOString().slice(0,10)+'.png';
@@ -139,9 +158,9 @@ function wrapText(g,t,x,y,max,lh,maxLines){const out=[];let line='';for(const ch
 const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
 function hostLabel(){return (location.host||'')+location.pathname.replace(/index\.html$/,'')}
 /* 紙吹雪 */
-function confetti(n,cols){const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);cols=cols||['#ff5a5f','#ffcf5a','#4ecdc4','#7c6cff','#ff8fb5'];
-  const P=Array.from({length:n||80},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));let t=0;
-  (function f(){t++;g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*2)),p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});if(t<160)requestAnimationFrame(f);else c.remove()})()}
+function confetti(n,cols){if(quietUI())return;const c=document.createElement('canvas');c.className='cf';document.body.appendChild(c);const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);cols=cols||['#ff5a5f','#ffcf5a','#4ecdc4','#7c6cff','#ff8fb5'];
+  const P=Array.from({length:n||80},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));const start=performance.now();
+  (function f(){const t=(performance.now()-start)/800;g.globalAlpha=Math.min(1,Math.max(0,(1-t)*4));g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*2)),p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()});if(t<1&&!quietUI())requestAnimationFrame(f);else c.remove()})()}
 function rel(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return 'いま';if(s<3600)return Math.floor(s/60)+'分前';if(s<86400)return Math.floor(s/3600)+'時間前';if(s<86400*30)return Math.floor(s/86400)+'日前';const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()}
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){let s=seed>>>0||1;return()=>{s=Math.imul(s^s>>>15,s|1);s^=s+Math.imul(s^s>>>7,s|61);return((s^s>>>14)>>>0)/4294967296}}
@@ -156,7 +175,7 @@ function svkAttach(id){const b=$(id);if(!b||!b.onclick||b.dataset.svk)return;b.d
   const H2=[{t:line,u:u,d:Date.now()}].concat(H.filter(x=>x.u!==u)).slice(0,30);ls.set(svkKey(),H2);
   let cnt=ls.get(svkKey()+'_n',0);if(isNew){cnt++;ls.set(svkKey()+'_n',cnt)}
   const box=document.createElement('div');box.className='svk';
-  box.innerHTML='<p class="svk-t">結果を保存する</p><label class="svk-l" for="svkN">名前を入れると、画像に入るよ（入れなくてもOK）</label><input class="inp svk-in" id="svkN" maxlength="10" autocomplete="off" placeholder="例：あだ名でもOK"><small class="svk-s">名前は画像に入るだけで、どこにも送信されません</small><button class="btn svk-go">'+IC.img+'名前入りの画像で保存</button><button class="btn sub svk-h">これまでの結果（'+H2.length+'）</button><a class="btn sub svk-tg" target="_blank" rel="noopener" href="https://tsunagaru-578.pages.dev/?share=1&t='+encodeURIComponent(siteName().slice(0,24))+'&r='+encodeURIComponent(line.slice(0,90))+'&u='+encodeURIComponent(u)+'">ツナガル（SNS）に投稿する</a>';
+  box.innerHTML='<p class="svk-t">結果を保存する</p><label class="svk-l" for="svkN">名前を入れると、画像に入るよ（入れなくてもOK）</label><input class="inp svk-in" id="svkN" maxlength="10" autocomplete="off" placeholder="例：あだ名でもOK"><small class="svk-s">名前は画像に入るだけで、どこにも送信されません</small><button class="btn svk-go">'+IC.img+'名前入りの画像で保存</button><button class="btn sub svk-h">これまでの結果（'+H2.length+'）</button>'+friendsLinks(line,u);
   try{box.querySelector('#svkN').value=localStorage.getItem('lp_nm')||''}catch(e){}
   const host=b.parentElement&&b.parentElement!==document.body?b.parentElement:b;host.insertAdjacentElement('afterend',box);
   box.querySelector('.svk-go').onclick=async()=>{hap();let nm=box.querySelector('#svkN').value.replace(/[\r\n]/g,'').trim().slice(0,10);try{localStorage.setItem('lp_nm',nm)}catch(e){}
@@ -188,11 +207,11 @@ function atsumaruNudge(src){const k='nudge_'+new Date().toISOString().slice(0,10
 /* ---- みんなのひろばに投稿 ---- */
 IC.hub='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.className='sh-ov';
-  ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">🌏 みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
+  ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
     '<label class="lbl">タイトル</label><input class="inp" id="hbT" maxlength="40" value="'+esc(h.title||'')+'">'+
-    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="16" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
+    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="10" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
     '<label class="lbl">ひとこと（なくてもOK）</label><input class="inp" id="hbM" maxlength="60" placeholder="例：全問正解できたらすごい！">'+
-    '<p class="hb-warn">⚠️ 本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
+    '<p class="hb-warn">本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
     '<button class="btn" id="hbGo">投稿する</button><button class="btn sub" id="hbX" style="margin-top:8px">やめる</button></div>';
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),350)};
   ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('#hbX').onclick=close;
@@ -200,7 +219,7 @@ function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.
     const b=ov.querySelector('#hbGo');b.disabled=true;b.textContent='投稿しています…';
     try{await ensureAuth();ls.set('hub_nick',n);const{data,error}=await sb.rpc('hub_post',{p_site:h.site||siteKey(),p_code:h.code,p_title:t,p_nick:n,p_note:m});if(error)throw error;
       if(!data||!data.ok){toast((data&&data.msg)||'投稿できませんでした');b.disabled=false;b.textContent='投稿する';return}
-      amTrack('hub_post');close();setTimeout(()=>{const d=document.createElement('div');d.className='sh-ov';d.innerHTML='<div class="sh-box center"><div class="sh-grip"></div><p class="sh-t">🎉 ひろばに投稿したよ！</p><p class="sh-s">いいねがつくと、上のほうに出やすくなるよ</p><a class="btn" href="'+esc(PLATFORM_URL)+'">ひろばを見に行く</a><button class="btn sub" style="margin-top:8px">とじる</button></div>';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const c2=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),350)};d.querySelector('button').onclick=c2;d.onclick=e=>{if(e.target===d)c2()}},380)}
+      amTrack('hub_post');close();setTimeout(()=>{const d=document.createElement('div');d.className='sh-ov';d.innerHTML='<div class="sh-box center"><div class="sh-grip"></div><p class="sh-t">ひろばに投稿したよ！</p><p class="sh-s">いいねがつくと、上のほうに出やすくなるよ</p><a class="btn" href="'+esc(PLATFORM_URL)+'">ひろばを見に行く</a><button class="btn sub" style="margin-top:8px">とじる</button></div>';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const c2=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),350)};d.querySelector('button').onclick=c2;d.onclick=e=>{if(e.target===d)c2()}},380)}
     catch(e){console.error(e);toast(friendlyErr(e));b.disabled=false;b.textContent='投稿する'}}}
-function hubBtn(h,label){return '<button class="btn hub-btn" data-hub=\''+esc(JSON.stringify(h))+'\'>🌏 '+(label||'みんなのひろばに投稿する')+'</button>'}
+function hubBtn(h,label){return '<button class="btn hub-btn" data-hub=\''+esc(JSON.stringify(h))+'\'>'+(label||'みんなのひろばに投稿する')+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hub]');if(!b)return;try{hubPostSheet(JSON.parse(b.dataset.hub))}catch(err){}});

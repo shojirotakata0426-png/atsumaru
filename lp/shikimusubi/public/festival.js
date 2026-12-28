@@ -15,7 +15,7 @@ function hasSeal(i){return (saved[keys[i]]||0)>=goals[i]}
 function stampSummary(){
  const total=keys.filter((k,i)=>hasSeal(i)).length;
  $('seals').innerHTML=icons.map((art,i)=>'<span class="'+(hasSeal(i)?'earned':'waiting')+'" aria-label="'+jp[i]+(hasSeal(i)?'の印を獲得':'の印は未獲得')+'">'+art+'</span>').join('');
- $('earned').textContent=total===4?'四季の印、すべてそろいました！':hasSeal(index)?'四季の印　'+total+' / 4':goals[index]+'点で'+jp[index]+'の印を獲得';
+ $('earned').textContent=total===4?'四季の印、すべてそろいました！':hasSeal(index)?'四季の印　'+total+' / 4':score>=goals[index]?'今回の目標に到達':jp[index]+'の印まであと'+fmt(goals[index]-Math.max(score,saved[keys[index]]||0))+'点';
 }
 const storeKey='shiki-festival-1';
 let saved={};
@@ -155,7 +155,7 @@ function select(n,announce=true,enter=false){
  document.body.style.setProperty('--wide','url('+(index<2?'winds':'frost')+'.webp)');
  document.body.style.setProperty('--side',index%2?'right':'left');
  [...$('scene').children].forEach((el,i)=>el.classList.toggle('active',index===i));
- [...$('seasons').children].forEach((el,i)=>{el.setAttribute('aria-pressed',i===index);el.classList.toggle('earned',hasSeal(i))});
+ [...$('seasons').children].forEach((el,i)=>{el.setAttribute('aria-pressed',i===index);el.classList.toggle('earned',hasSeal(i));el.setAttribute('aria-label',jp[i]+'の'+entries[i][0]+'、'+(hasSeal(i)?'印を獲得済み':goals[i]+'点で印を獲得'))});
  $('name').textContent=entries[index][0];
  const record=saved[key]!=null?'最高 '+fmt(saved[key])+'点':'';
  $('record').textContent=record+(record?'　':'')+(hasSeal(index)?jp[index]+'の印 獲得済み':goals[index]+'点で'+jp[index]+'の印');
@@ -280,13 +280,16 @@ function finish(n,summary){
  if(!(visited&(1<<index))&&!(visited&(1<<next))){
   route={to:next,elapsed:0};
   $('flow').hidden=false;
-  $('destination').textContent='まもなく'+jp[next]+'の遊びへ';
+  $('destination').textContent='まもなく'+jp[next]+'へ ・ タップで今すぐ進む';
   $('flow').style.setProperty('--progress',0);
   schedule();
  }else saved.tour=visited|(1<<index);
  save();
  if(newBest)jingle(true);else tone(64,.52);
 }
+$('flow').onclick=()=>{
+ if(mode==='result'&&route){if(reduce){saved.tour=(saved.tour||0)|(1<<index);select(route.to,true,true)}else enterPassage()}
+};
 $('continue').onclick=()=>mode==='pause'?resume():ready();
 $('other').onclick=()=>{if(mode==='pause')ready()};
 $('return').onclick=()=>select(index);

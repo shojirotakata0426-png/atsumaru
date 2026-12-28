@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>めかくし福笑い ｜ 目かくしで顔をつくる、お正月の腕だめし</title>
-<meta name="description" content="お面の顔を数秒おぼえて、目かくしのまま、目・はな・くちを指で置く。お正月のあそび「福笑い」の腕だめし。毎日3つのお面（全員同じ）と、6つの間・30面の福笑いめぐり、1台のスマホでふたり対戦。友だちと顔をならべてくらべよう。">
+<title>スマホで福笑い｜ひとり練習・ふたり対戦ができる「めかくし福笑い」</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="顔を覚えて、目かくしのまま目や口を置くお正月の福笑いゲーム。毎日変わる3つのお面、全30面の福笑いめぐり、スマホ1台でのふたり対戦を無料で楽しめます。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#c8402a">
 <link rel="canonical" href="https://fukuwarai-vu4.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="めかくし福笑い">
-<meta property="og:title" content="めかくし福笑い ｜ 目かくしで顔をつくる、お正月の腕だめし">
-<meta property="og:description" content="お面の顔をおぼえて、目かくしのままパーツを置く。そっくりにできる？ それとも大わらい？ 友だちと顔をならべてくらべよう。">
+<meta property="og:title" content="スマホで福笑い｜ひとり練習・ふたり対戦ができる「めかくし福笑い」">
+<meta property="og:description" content="顔を覚えて、目かくしのまま目や口を置くお正月の福笑いゲーム。毎日変わる3つのお面、全30面の福笑いめぐり、スマホ1台でのふたり対戦を無料で楽しめます。">
 <meta property="og:image" content="https://fukuwarai-vu4.pages.dev/og.png">
 <meta property="og:url" content="https://fukuwarai-vu4.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="めかくし福笑い ｜ 目かくしで顔をつくる、お正月の腕だめし">
-<meta name="twitter:description" content="お面の顔をおぼえて、目かくしのままパーツを置く。そっくりにできる？">
+<meta name="twitter:title" content="スマホで福笑い｜ひとり練習・ふたり対戦ができる「めかくし福笑い」">
+<meta name="twitter:description" content="顔を覚えて、目かくしのまま目や口を置くお正月の福笑いゲーム。毎日変わる3つのお面、全30面の福笑いめぐり、スマホ1台でのふたり対戦を無料で楽しめます。">
 <meta name="twitter:image" content="https://fukuwarai-vu4.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,6 +175,10 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:var(-
 @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hanko{opacity:1}}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.dish .hint{font-size:12px;color:var(--sub)}
+</style>
 </head>
 <body>
 <canvas id="drag"></canvas>
@@ -209,11 +214,11 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:var(-
 <section id="s-play" hidden>
  <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24" id="sndIc"></svg></button></div>
  <div class="chips" id="plChips"></div>
- <div class="stt" id="plStt"></div>
+ <div class="stt" id="plStt" aria-live="polite"></div>
  <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas><div class="cloth" id="cloth"></div><div class="memo" id="memo"><i id="memoI"></i></div></div>
- <div id="memArea"><div class="pbar"><button class="btn pri" id="memGo">おぼえた！</button></div><p class="tiny" style="text-align:center">時間になると、めかくしになります</p></div>
+ <div id="memArea"><div class="pbar"><button class="btn pri" id="memGo">おぼえた！</button></div><p class="tiny" style="text-align:center">めかくしのあと、お面をタップするか、下から顔のパーツを運んでね。</p></div>
  <div id="plArea" hidden>
-  <div class="tray"><button class="rb" id="rotL" aria-label="左にまわす"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><div class="dish" id="dish"><canvas id="dishCv"></canvas><div class="hint" id="dishHint">つまんで、お面の上へ</div><div class="lbl" id="dishLbl"></div></div><button class="rb" id="rotR" aria-label="右にまわす"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg></button></div>
+  <div class="tray"><button class="rb" id="rotL" aria-label="左にまわす"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><div class="dish" id="dish"><canvas id="dishCv"></canvas><div class="hint" id="dishHint">お面をタップして置く</div><div class="lbl" id="dishLbl" role="status"></div></div><button class="rb" id="rotR" aria-label="右にまわす"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg></button></div>
   <div class="pbar"><button class="btn sm ghost" id="undoBtn">ひとつもどす</button></div>
  </div>
  <div id="resArea" hidden>
@@ -276,7 +281,7 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:var(-
  <div class="tg" id="frTg"><button id="frMine" class="on">ふたりの顔</button><button id="frGhost">お手本を重ねる</button></div>
  <div class="pbar"><button class="btn pri" id="frAgain">もう一回（新しいお面）</button></div>
  <div class="pbar"><button class="btn ghost" data-home>ホームへ</button></div>
- <a class="atm" data-atm="futari"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+ <a class="atm" data-atm="futari"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>顔を作ったら、今度は友だちとオンラインでお絵かき当てっこ。</span></div><em>›</em></a>
 </section>
 
 <section id="s-view" hidden>
@@ -605,7 +610,7 @@ function updPlace(){var n=G.queue.length,ci=cur();
  $("plStt").innerHTML=n?"めかくし中　のこり <b>"+n+"</b>":"";
  $("undoBtn").disabled=!G.stack.length;
  var tl=ci!=null&&G.cfg.tilt[ci]!==0;$("rotL").disabled=$("rotR").disabled=!tl;
- $("dishHint").textContent=tl?"まわしてから置こう":(G.cfg.rot?"お面はまわっています":"つまんで、お面の上へ");
+ $("dishHint").textContent=tl?"まわして、お面をタップ":(G.cfg.rot?"回ったお面をタップ":"お面をタップして置く");
  $("dishLbl").textContent=ci!=null?ROLE[G.cfg.parts[ci].r]||"":"";
  render();renderDish()}
 function bScale(){return BC.getBoundingClientRect().width/1000}
@@ -618,8 +623,12 @@ function toFace(sx,sy){var r=BC.getBoundingClientRect();if(sx<r.left||sx>r.right
 function toScreen(fx,fy){var r=BC.getBoundingClientRect(),a=G.rot*DEG,x=fx-500,y=fy-500;return{x:r.left+(500+x*Math.cos(a)-y*Math.sin(a))/1000*r.width,y:r.top+(500+x*Math.sin(a)+y*Math.cos(a))/1000*r.height}}
 function startDrag(e,pi,from){e.preventDefault();if(!AC&&ST.snd)snd("tick");fitDrag();D={pi:pi,from:from,id:e.pointerId,off:e.pointerType==="mouse"?0:Math.min(78,innerHeight*.09),x:e.clientX,y:e.clientY};try{e.target.setPointerCapture(e.pointerId)}catch(x){}renderDish();drawDrag()}
 $("dish").addEventListener("pointerdown",function(e){if(!G||G.phase!=="place"||D)return;var ci=cur();if(ci==null)return;startDrag(e,ci,"tray")});
-BC.addEventListener("pointerdown",function(e){if(!G||G.phase!=="place"||G.cfg.hide||D)return;var best=null,bd=1e9;G.stack.forEach(function(i){var q=G.pl[i],s=toScreen(q.x,q.y),d=Math.hypot(s.x-e.clientX,s.y-e.clientY);if(d<Math.max(28,partRad(G.cfg.parts[i])*bScale())&&d<bd){bd=d;best=i}});
- if(best==null)return;G.pl[best]=null;G.stack.splice(G.stack.indexOf(best),1);startDrag(e,best,"board");D.off=0;render()});
+BC.addEventListener("pointerdown",function(e){if(!G||G.phase!=="place"||D||!e.isPrimary||e.button!==0)return;var best=null,bd=1e9;if(!G.cfg.hide)G.stack.forEach(function(i){var q=G.pl[i],s=toScreen(q.x,q.y),d=Math.hypot(s.x-e.clientX,s.y-e.clientY);if(d<Math.max(28,partRad(G.cfg.parts[i])*bScale())&&d<bd){bd=d;best=i}});
+ if(best==null){
+  var pi=cur();if(pi==null)return;
+  startDrag(e,pi,"tray");D.off=0;drawDrag();return
+ }
+ G.pl[best]=null;G.stack.splice(G.stack.indexOf(best),1);startDrag(e,best,"board");D.off=0;render()});
 window.addEventListener("pointermove",function(e){if(!D||e.pointerId!==D.id)return;e.preventDefault();D.x=e.clientX;D.y=e.clientY;drawDrag()},{passive:false});
 function endDrag(e,cancel){if(!D||e.pointerId!==D.id)return;if(!cancel&&e.clientX!=null){D.x=e.clientX;D.y=e.clientY}var d=D,f=cancel?null:toFace(d.x,d.y-d.off);D=null;drawDrag();
  if(f){var q=quant({x:f.x,y:f.y,a:G.ang[d.pi]});G.pl[d.pi]=q;var qi=G.queue.indexOf(d.pi);if(qi>=0)G.queue.splice(qi,1);G.stack.push(d.pi);snd("pon",G.stack.length);buzz(8);
@@ -704,7 +713,7 @@ function cmpBlock(box,L){var me=0,fr=0,h='<div class="sec"><h3>友だちとく�
 // ===== シェアのかたまり =====
 var SBN=0;
 function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
- box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>'+
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>顔を作ったら、今度は友だちとオンラインでお絵かき当てっこ。</span></div><em>›</em></a>'+
  '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn pri" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
  '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
  '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+

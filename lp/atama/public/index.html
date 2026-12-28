@@ -6,10 +6,11 @@
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nonai.pages.dev/">
-<title>アタマノナカ — 名前でわかる、頭の中の地図</title>
-<meta name="description" content="名前を入れると、その人の頭の中をのぞける地図ができる。友だちとくらべたり、今日のアタマを見たりできる無料の診断。">
-<meta property="og:title" content="アタマノナカ">
-<meta property="og:description" content="いま、何でいっぱい？　名前でのぞいてみよう。">
+<title>名前で頭の中を診断｜ふたりの相性もわかるアタマノナカ</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ニックネームを入れると、頭の中の考えごとを漢字と割合で見られる無料の名前診断。ふたりの共通点をくらべたり、日替わりの結果も楽しめます。">
+<meta property="og:title" content="名前で頭の中を診断｜ふたりの相性もわかるアタマノナカ">
+<meta property="og:description" content="ニックネームを入れると、頭の中の考えごとを漢字と割合で見られる無料の名前診断。ふたりの共通点をくらべたり、日替わりの結果も楽しめます。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://nonai.pages.dev/og.png"><meta property="og:url" content="https://nonai.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161616'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='900'%3E頭%3C/text%3E%3C/svg%3E">
@@ -325,16 +326,25 @@ body{background-color:#fff8e8;background-image:radial-gradient(#ce9b5328 .8px,tr
  .specimen img{animation:changeScene .32s ease-out}
  @keyframes changeScene{from{opacity:0;translate:0 6px}}
 }
-</style></head>
+</style><style>
+:where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
+input.inp,textarea.inp{font-size:max(16px,1em)}
+#eraseHist{background:transparent;border:0;color:var(--ink,var(--sumi));font-size:14px;text-underline-offset:4px}
+.nickNote,#eraseHist{font-size:13px;color:var(--sub);text-align:center;line-height:1.6;margin:10px auto 0}
+#eraseHist:not([hidden]){display:block;text-decoration:underline;min-height:44px}
+.hist button{height:auto;min-height:42px;overflow-wrap:anywhere}.two b{overflow-wrap:anywhere}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i style="font-family:var(--min);font-size:16px">夢</i>アタマノナカ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
   <section class="view on" id="vMain">
     <div class="hero stg"><button type="button" class="specimen" title="猫をタップすると考えごとが変わるよ" aria-label="猫をタップして考えごとを変える"><img id="mugi" width="888" height="592" style="height:auto" fetchpriority="high" src="./mugi.webp" alt="本の上で夢を見る猫"><img id="pairCats" width="840" height="560" src="./pair.webp" alt="絵本を読む2匹の猫"><img id="windowCat" width="840" height="560" src="./day.webp" alt="朝の窓辺で小鳥と遊ぶ猫"><i>眠</i><i>夢</i><i>恋</i><i>食</i></button><h1>アタマ<span>ノ</span>ナカ</h1><p>いま、何でいっぱい？　名前でのぞいてみよう。</p></div>
     <div class="mode" id="mode"><button data-m="one" class="on">ひとり</button><button data-m="two">くらべる</button><button data-m="day">今日のアタマ</button></div>
-    <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="16" placeholder="ニックネーム" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
-    <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="16" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="16" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
-    <div class="hist" id="hist"></div>
+    <div id="form1"><div class="inbox"><input class="inp" id="nm" maxlength="10" aria-label="ニックネーム" placeholder="ニックネーム" autocomplete="off"><button class="btn" id="go">のぞく</button></div></div>
+    <div id="form2" hidden><div class="inbox"><input class="inp" id="nmA" maxlength="10" aria-label="ひとりめのニックネーム" placeholder="ひとりめ"></div><div class="inbox" style="margin-top:8px"><input class="inp" id="nmB" maxlength="10" aria-label="ふたりめのニックネーム" placeholder="ふたりめ"><button class="btn" id="go2">くらべる</button></div></div>
+    <p class="nickNote">ニックネームで遊んでね。結果のリンクにも入ります。</p>
+    <div class="hist" id="hist"></div><button id="eraseHist" hidden>この端末の名前の履歴を消す</button>
     <div id="out"></div>
     <div id="atm"></div><div id="ft"></div>
   </section>
@@ -438,7 +448,7 @@ function openLegal(k){if(k==='terms')lgSheet('利用規約',lgDoc(LG_TERMS()));e
 function openContact(kind,body){const{ov,close}=lgSheet('お問い合わせ','<p class="lg-n">不具合、削除の依頼、通報などはこちらから。内容は運営者だけが読みます。</p><label class="lbl">種類</label><select class="inp" id="ctK"><option>削除の依頼・通報</option><option>不具合の報告</option><option>ご意見・ご要望</option><option>その他</option></select><label class="lbl">内容</label><textarea class="inp" id="ctB" maxlength="1000" placeholder="削除してほしい場合は、ページのURLや内容をできるだけ具体的に書いてください"></textarea><label class="lbl">返信先（任意：メールアドレスなど）</label><input class="inp" id="ctR" maxlength="100" placeholder="返信が必要な場合だけ"><div style="margin-top:16px"><button class="btn" id="ctS">送信する</button></div>'+(CONTACT_EMAIL?'<p class="lg-n" style="margin-top:14px">メールでも受け付けています：<a href="mailto:'+esc(CONTACT_EMAIL)+'">'+esc(CONTACT_EMAIL)+'</a></p>':''));
   if(kind)ov.querySelector('#ctK').value=kind;if(body)ov.querySelector('#ctB').value=body;
   ov.querySelector('#ctS').onclick=async()=>{const b=ov.querySelector('#ctB').value.trim();if(b.length<5){toast('内容を書いてね');return}const btn=ov.querySelector('#ctS');btn.disabled=true;btn.textContent='送信中…';
-    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.href,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
+    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.origin+location.pathname,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lg]');if(b){e.preventDefault();hap();openLegal(b.dataset.lg)}});
 /* ---- チュートリアル（steps: [{ic,t,d}]） ---- */
 function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_'+(key||siteKey());if(!force&&ls.get(k,0))return;ls.set(k,1);let i=0;
@@ -480,7 +490,7 @@ function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,
     else if(k==='copy'){try{await navigator.clipboard.writeText(url);toast('リンクをコピーしたよ')}catch(e){toast(url)}}
     else if(k==='more'){try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(full);toast('コピーしたよ')}catch(e){}}
     else if(k==='img'){toast('画像をつくっています…');try{const blob=await image();await shareBlob(blob,full)}catch(e){console.error(e);toast('画像をつくれませんでした')}}})}
-function openURL(u){const w=window.open(u,'_blank','noopener');if(!w)location.href=u}
+function openURL(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()}
 async function shareBlob(blob,text,name){return imgSheet(blob,name,text)}
 /* 画像の保存シート：ダウンロード／共有／長押し */
 function imgSheet(blob,name,text){name=name||((window.SITE&&SITE.key)||'image')+'-'+new Date().toISOString().slice(0,10)+'.png';
@@ -552,7 +562,7 @@ IC.hub='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h1
 function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.className='sh-ov';
   ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
     '<label class="lbl">タイトル</label><input class="inp" id="hbT" maxlength="40" value="'+esc(h.title||'')+'">'+
-    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="16" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
+    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="10" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
     '<label class="lbl">ひとこと（なくてもOK）</label><input class="inp" id="hbM" maxlength="60" placeholder="例：全問正解できたらすごい！">'+
     '<p class="hb-warn">本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
     '<button class="btn" id="hbGo">投稿する</button><button class="btn sub" id="hbX" style="margin-top:8px">やめる</button></div>';
@@ -700,11 +710,22 @@ function renderMap(canvas,name,day,px,second=false){const S=px||900;canvas.width
 function pctRound(list){const raw=list.map(x=>x.p*100),fl=raw.map(Math.floor);let rem=100-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([_,i])=>{if(rem>0){fl[i]++;rem--}});return fl}
 async function fonts(){try{await Promise.allSettled([mugi.decode(),sora.decode(),windowCat.decode()])}catch{}try{await Promise.all([document.fonts.load('800 80px "Shippori Mincho B1"','頭愛恋'),document.fonts.load('900 80px "Zen Maru Gothic"','H')])}catch(e){}}
 function addHist(n){let h=ls.get('atama_hist',[]);h=[n,...h.filter(x=>x!==n)].slice(0,8);ls.set('atama_hist',h);drawHist()}
-function drawHist(){const h=ls.get('atama_hist',[]);$('hist').innerHTML=h.map(n=>'<button>'+esc(n)+'</button>').join('');$('hist').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(MODE==='two'){if(!$('nmA').value)$('nmA').value=b.textContent;else $('nmB').value=b.textContent}else{$('nm').value=b.textContent;one()}})}
+let historyVersion=0;
+$('eraseHist').onclick=()=>{
+  historyVersion++;
+  ls.set('atama_hist',[]);
+  history.replaceState(null,'',location.pathname);
+  $('nm').value=$('nmA').value=$('nmB').value='';
+  $('out').replaceChildren();
+  drawHist();
+  toast($('eraseHist').hidden?'名前の履歴を消したよ':'履歴を消せませんでした。ブラウザの保存設定を確認してね');
+};
+function drawHist(){const h=ls.get('atama_hist',[]);$('eraseHist').hidden=!h.length;$('hist').innerHTML=h.map(n=>'<button>'+esc(n)+'</button>').join('');$('hist').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(MODE==='two'){if(!$('nmA').value)$('nmA').value=b.textContent;else $('nmB').value=b.textContent}else{$('nm').value=b.textContent;one()}})}
 const LAYN=['表面（みんなに見せてる顔）','まんなか（ふだんの気持ち）','いちばん奥（心の底の本音）'];
 function legend(list,pc){const idx=list.map((x,i)=>i);return [2,1,0].map(L=>{const its=idx.filter(i=>list[i].L===L);if(!its.length)return '';return '<div class="lay lay'+L+'"><p>'+LAYN[L]+'</p>'+its.map(i=>{const x=list[i],kk=kinfo(x.ch);return '<div class="leg-i"><span class="k" style="background:'+BRAINC+';color:'+kcol(x.ch)+'">'+esc(x.ch)+'</span><div class="t"><b>'+esc(kk[1])+'</b><span>'+esc(kk[2])+'</span><div class="bar"><i style="width:'+pc[i]+'%"></i></div></div><span class="p">'+pc[i]+'%</span></div>'}).join('')+'</div>'}).join('')}
 /* ---- ひとり ---- */
-async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れてね');$('nm').focus();return}const day=MODE==='day';hap(15);addHist(n);await fonts();
+async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れてね');$('nm').focus();return}const day=MODE==='day';hap(15);addHist(n);
+  const version=historyVersion;await fonts();if(version!==historyVersion)return;
   $('out').innerHTML='<div class="stage scanning" id="stg"><canvas id="cv"></canvas><div class="scan"></div></div><div class="who"><small>'+(day?'TODAY\'S ATAMA':'ATAMA NO NAKA')+'</small><b>'+esc(n)+(day?' の今日のアタマ':' のアタマノナカ')+'</b></div><div id="legBox"></div>';
   const c=$('cv');const st=$('stg');c.width=c.height=900;const startImage=day&&windowCat.naturalWidth?windowCat:mugi;if(startImage.naturalWidth)c.getContext("2d").drawImage(startImage,day?118:99,441,664,443);
   history.replaceState(null,'','?n='+encodeURIComponent(n)+(day?'&d=1':''));
@@ -716,8 +737,10 @@ async function one(){const n=$('nm').value.trim();if(!n){toast('名前を入れ�
       '<p class="note2">'+(day?'今日のアタマは毎日かわるよ。また明日のぞいてみてね':'同じ名前なら、いつでも同じ結果になるよ。たまにレアな脳が出ることも')+'</p>';
     setTimeout(()=>svkAttach('sh'),0);$('sh').onclick=()=>shareSheet({title:'シェアする',sub:'友だちの名前でもためしてみよう',text:(R?'【レア】'+n+'は「'+R[0]+'」でした':n+(day?'の今日のアタマ':'のアタマノナカ')+'は「'+list[0].ch+'」が'+pc[0]+'%'+(deep?'、心の奥は「'+deep.ch+'」':'')+'でした')+'\nあなたの頭の中ものぞいてみて',url:link({n,...(day?{d:1}:{})}),image:()=>shareImg(n,day,list,pc)})},quietUI()?0:135)}
 /* ---- ふたり ---- */
-async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりの名前を入れてね');return}hap(15);addHist(a);addHist(b);await fonts();
+async function two(){const a=$('nmA').value.trim(),b=$('nmB').value.trim();if(!a||!b){toast('ふたりのニックネームを入れてね');$(!a?'nmA':'nmB').focus();return}hap(15);addHist(a);addHist(b);
+  const version=historyVersion;await fonts();if(version!==historyVersion)return;
   $('out').innerHTML='<div class="two" style="margin-top:14px"><div class="card"><canvas id="cA"></canvas><b>'+esc(a)+'</b></div><div class="card"><canvas id="cB"></canvas><b>'+esc(b)+'</b></div></div><div id="cmpBox"><div class="spin"></div></div>';
+  history.replaceState(null,'','?a='+encodeURIComponent(a)+'&b='+encodeURIComponent(b));
   const left=$('cA');setTimeout(()=>{if(!left.isConnected)return;const la=renderMap($('cA'),a,false,600),lb=renderMap($('cB'),b,false,600,true);const ma={},mb={};la.forEach(x=>ma[x.ch]=x.p);lb.forEach(x=>mb[x.ch]=x.p);
     let ov=0;Object.keys(ma).forEach(k=>{if(mb[k])ov+=Math.min(ma[k],mb[k])});const shared=Object.keys(ma).filter(k=>mb[k]);
     const pct=Math.max(12,Math.min(99,Math.round(ov*100*1.6+20+(hash([a,b].sort().join('|'))%12))));const msg=pct>=80?['頭の中がそっくり','言わなくても通じ合える、まるで双子みたいなふたり']:pct>=60?['かなり気が合う','考えていることが重なる場面が多いふたり']:pct>=40?['いいバランス','ちがうところが、おたがいの刺激になるふたり']:['正反対で面白い','頭の中はまったくちがう。だからこそ、話すと発見がいっぱい'];
@@ -736,11 +759,13 @@ async function shareImg2(a,b,pct,msg){await fonts();const[c,g]=cv(1080,1500);g.f
   g.fillStyle='#77736a';g.font='800 34px "Shippori Mincho B1",serif';g.textAlign='left';g.fillText('アタマノナカ',60,1320);g.textAlign='right';g.font='500 24px ui-monospace,monospace';g.fillText(hostLabel(),1020,1320);return toBlob(c)}
 /* ---- 初期化 ---- */
 function setMode(m){MODE=m;sceneFor(m);document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('form1').hidden=m==='two';$('form2').hidden=m!=='two';$('go').textContent=m==='day'?'今日を見る':'のぞく';$('out').innerHTML=''}
-document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{hap();setMode(b.dataset.m)});
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{hap();if(b.dataset.m==='two'&&!$('nmA').value)$('nmA').value=$('nm').value;setMode(b.dataset.m);history.replaceState(null,'',location.pathname)});
 $('go').onclick=one;$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)one()});$('go2').onclick=two;
-$('atm').innerHTML=atsumaruCard('atama','頭の中をのぞいたら、つぎは遊ぼう');$('ft').innerHTML=footer();drawHist();
+$('nmA').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('nmB').focus()};
+$('nmB').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)two()};
+$('atm').innerHTML=atsumaruCard('atama_home','友だちの考えごと、読めるかな？','次はワードウルフ。会話をヒントに、ひとりだけ違う言葉を持っている人を探そう。');$('ft').innerHTML=footer();drawHist();
 
-(function(){const n=qp('n'),a=qp('a'),b=qp('b');if(a&&b){setMode('two');$('nmA').value=a.slice(0,16);$('nmB').value=b.slice(0,16);two()}else if(n){if(qp('d'))setMode('day');$('nm').value=n.slice(0,16);one()}})();
+(function(){const n=qp('n'),a=qp('a'),b=qp('b');if(a&&b){setMode('two');$('nmA').value=a.slice(0,10);$('nmB').value=b.slice(0,10);two()}else if(n){if(qp('d'))setMode('day');$('nm').value=n.slice(0,10);one()}})();
 </script>
 <script>
 (()=>{

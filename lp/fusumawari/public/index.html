@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル</title>
-<meta name="description" content="札の数だけ畳をかこんで、屋敷をふすまでひと間ずつ分けるパズル。毎日の3軒（全員同じ）、屋敷めぐり36軒、れんしゅうつき。出題工房で自分の屋敷を作ると、答えが1つになるかを自動でしらべて、リンクで友だちに出題できる。">
+<title>ふすま割り｜札の数だけ畳を囲む無料の間取りパズル</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="畳を指でなぞり、札が1枚ずつ入る長方形に屋敷を分けよう。毎日3軒と屋敷めぐり36軒に挑戦。自分で作った間取りもリンクで友だちに出題できます。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#efe6d4">
 <link rel="canonical" href="https://fusumawari.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ふすま割り">
-<meta property="og:title" content="ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル">
-<meta property="og:description" content="札の数だけ畳をかこんで、屋敷をひと間ずつ分けよう。自分で作った屋敷をリンクで友だちに出題できる。何秒で解ける？">
+<meta property="og:title" content="ふすま割り｜札の数だけ畳を囲む無料の間取りパズル">
+<meta property="og:description" content="畳を指でなぞり、札が1枚ずつ入る長方形に屋敷を分けよう。毎日3軒と屋敷めぐり36軒に挑戦。自分で作った間取りもリンクで友だちに出題できます。登録不要。">
 <meta property="og:image" content="https://fusumawari.pages.dev/og.png">
 <meta property="og:url" content="https://fusumawari.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ふすま割り ｜ 札の数だけ畳をかこむ、屋敷の間取りパズル">
-<meta name="twitter:description" content="札の数だけ畳をかこんで、屋敷をひと間ずつ分けよう。友だちに出題もできる。何秒で解ける？">
+<meta name="twitter:title" content="ふすま割り｜札の数だけ畳を囲む無料の間取りパズル">
+<meta name="twitter:description" content="畳を指でなぞり、札が1枚ずつ入る長方形に屋敷を分けよう。毎日3軒と屋敷めぐり36軒に挑戦。自分で作った間取りもリンクで友だちに出題できます。登録不要。">
 <meta name="twitter:image" content="https://fusumawari.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,6 +183,8 @@ input{font:inherit}
 @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 .hintr{animation:pulse 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -204,7 +207,7 @@ input{font:inherit}
       <button class="mb" id="goHow" style="padding:12px"><div><b style="font-size:15px">あそびかた</b><span>ルールは3つ</span></div></button>
     </div>
   </div>
-  <a class="atm" data-atm="home" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="home" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>屋敷を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec" id="madeSec" hidden><h3>作った問題</h3><div class="list" id="madeHome"></div></div>
   <div class="sec"><h3>これまでの結果</h3><div class="list" id="histHome"></div></div>
   <div class="ftbox"></div>
@@ -300,7 +303,7 @@ input{font:inherit}
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
   <div id="rsMine">
   <div class="sec" id="nextSec"></div>
-  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>屋敷を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
     <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
     <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
@@ -321,13 +324,13 @@ input{font:inherit}
   </div>
   <div id="rsView" hidden>
     <div style="margin-top:16px;display:grid;gap:10px"><button class="btn pri" id="vwTry">同じ屋敷に挑戦する</button><button class="btn ghost" data-home>ホームへ</button></div>
-    <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+    <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>屋敷を解いたら、次は友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   </div>
   <div class="ftbox"></div>
 </section>
 
 </div>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 <script>
 "use strict";
 var SITE="https://fusumawari.pages.dev/",PROJECT="fusumawari",SITE_NAME="ふすま割り",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
@@ -518,8 +521,13 @@ function newGame(P,o){G={P:P,rooms:[],hist:[],moves:0,t0:0,el:0,hints:0,mode:o.m
 function elapsed(){return G.t0?(G.el+(G.done?0:(Date.now()-G.t0)/1000)):G.el}
 function overlaps(a,b){return!(a.x1<b.x0||b.x1<a.x0||a.y1<b.y0||b.y1<a.y0)}
 function hasGarden(P,r){for(var y=r.y0;y<=r.y1;y++)for(var x=r.x0;x<=r.x1;x++)if(P.g[y*P.w+x])return true;return false}
-function putRoom(r){if(!G||G.done)return;if(hasGarden(G.P,r)){toast("坪庭はかこめません");return}if(!G.t0)G.t0=Date.now();
- G.hist.push(G.rooms.slice());G.rooms=G.rooms.filter(function(q){return!overlaps(q,r)});G.rooms.push(r);G.moves++;G.hint=null;var ok=roomCheck(G.P,r).ok;sPut(ok);after()}
+function putRoom(r){if(!G||G.done)return;if(hasGarden(G.P,r)){draw();toast("坪庭をよけて、畳だけを囲もう");return}if(!G.t0)G.t0=Date.now();
+ G.hist.push(G.rooms.slice());G.rooms=G.rooms.filter(function(q){return!overlaps(q,r)});G.rooms.push(r);G.moves++;G.hint=null;var chk=roomCheck(G.P,r);sPut(chk.ok);after();
+ if(!chk.ok){
+   var msg=chk.why?chk.why+"。札は1部屋に1枚":chk.c.hid?"この札は2畳からです":chk.a+"畳です。札に合わせて"+chk.c.n+"畳にしよう";
+   if(chk.c&&chk.c.sq&&chk.why)msg="ます席は、たてと横が同じ長さの部屋にしよう";
+   toast(msg+"。タップで消せます")
+ }}
 function delRoom(idx){if(!G||G.done)return;G.hist.push(G.rooms.slice());G.rooms.splice(idx,1);G.hint=null;sDel();after()}
 function undo(){if(!G||G.done||!G.hist.length)return;G.rooms=G.hist.pop();G.hint=null;sDel();after()}
 function reset(){if(!G||G.done||!G.rooms.length)return;G.hist.push(G.rooms.slice());G.rooms=[];G.hint=null;after()}
@@ -542,7 +550,7 @@ function layoutInfo(){var P=G.P,m=G.mode,title=m==="daily"?"きょうの"+["小�
  var nmT=m==="quiz"||m==="try"?(G.quiz&&G.quiz.t?G.quiz.t:"出題の屋敷"):P.name||"屋敷";
  $("plInfo").innerHTML='<div class="nmb">「'+esc(nmT)+'」<small>'+P.w+'×'+P.h+'・'+P.clues.length+'部屋'+featTxt(P)+'</small></div><div class="cnt"><div>部屋<b>'+G.rooms.filter(function(r){return roomCheck(P,r).ok}).length+'<u>/'+P.clues.length+'</u></b></div><div>タイム<b>'+fmtT(elapsed())+'<u>目安'+fmtT(parOf())+'</u></b></div></div>'}
 function layoutPlay(){var P=G.P,lg=[];
- lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({n:4},20,20,40)+'</svg>この数だけ畳をかこむ</span>');
+ lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({n:4},20,20,40)+'</svg>札の数だけ畳をなぞって囲む</span>');
  if(P.clues.some(function(c){return c.hid}))lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({hid:1},20,20,40)+'</svg>何畳でもいい（2畳から）</span>');
  if(P.clues.some(function(c){return c.sq}))lg.push('<span><svg viewBox="0 0 40 40">'+tagSVG({n:4,sq:1},20,20,40)+'</svg>正方形の部屋</span>');
  if(P.g.some(Boolean))lg.push('<span><svg viewBox="0 0 40 40">'+gardenSVG(0,0,40,5)+'</svg>坪庭：かこめない</span>');
@@ -559,7 +567,7 @@ function bindBoard(wrapId,svgId,fltId,h){var wr=$(wrapId),d=null;
  function up(e){if(!d||e.pointerId!==d.id)return;var dd=d;d=null;$(fltId).classList.remove("on");var r={x0:Math.min(dd.a.x,dd.b.x),y0:Math.min(dd.a.y,dd.b.y),x1:Math.max(dd.a.x,dd.b.x),y1:Math.max(dd.a.y,dd.b.y)};if(dd.moved)h.end(r);else h.tap(dd.a)}
  wr.addEventListener("pointerup",up);wr.addEventListener("pointercancel",function(e){if(d&&e.pointerId===d.id){d=null;$(fltId).classList.remove("on");h.cancel&&h.cancel()}})}
 bindBoard("bw","board","flt",{P:function(){return G&&G.P},on:function(){return G&&!G.done},
- drag:function(r){var a=(r.x1-r.x0+1)*(r.y1-r.y0+1),chk=roomCheck(G.P,r);G.prev={room:r,ok:chk.ok};draw();return(r.x1-r.x0+1)+"×"+(r.y1-r.y0+1)+"＝"+a+"畳"},
+ drag:function(r){var a=(r.x1-r.x0+1)*(r.y1-r.y0+1),chk=roomCheck(G.P,r);G.prev={room:r,ok:chk.ok};draw();return(r.x1-r.x0+1)+"×"+(r.y1-r.y0+1)+"＝"+a+"畳"+(chk.ok?" ぴったり":"")},
  end:function(r){G.prev=null;putRoom(r)},cancel:function(){G.prev=null;draw()},
  tap:function(c){var idx=-1;G.rooms.forEach(function(q,i){if(c.x>=q.x0&&c.x<=q.x1&&c.y>=q.y0&&c.y<=q.y1)idx=i});if(idx>=0)delRoom(idx);else putRoom({x0:c.x,y0:c.y,x1:c.x,y1:c.y})}});
 $("bUndo").addEventListener("click",undo);$("bHint").addEventListener("click",hint);$("bReset").addEventListener("click",reset);

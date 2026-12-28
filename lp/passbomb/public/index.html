@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>パスボム ｜ 1台のスマホを回す、お題パスの爆弾ゲーム</title>
-<meta name="description" content="お題に合う言葉を言えたら、となりの人へスマホをパス。導火線の残りは見えない。爆発したとき持っていた人が1点。3〜8人で遊べる、その場のパーティーゲーム。">
+<title>スマホ1台で3〜8人の爆弾ゲーム｜パスボム</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="お題に答えたら、スマホをとなりの人へ。いつ爆発するかはわからない。爆発したときに持っていた人に1点がつく、3〜8人で遊べるパーティーゲームです。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#172031">
 <link rel="canonical" href="https://passbomb.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="パスボム">
-<meta property="og:title" content="パスボム ｜ 言えたらパス、爆発したらアウト">
-<meta property="og:description" content="1台のスマホを3〜8人で回す、お題パスの爆弾ゲーム。ラウンドごとに変わるルールカードと、500通り以上のお題。">
+<meta property="og:title" content="スマホ1台で3〜8人の爆弾ゲーム｜パスボム">
+<meta property="og:description" content="お題に答えたら、スマホをとなりの人へ。いつ爆発するかはわからない。爆発したときに持っていた人に1点がつく、3〜8人で遊べるパーティーゲームです。">
 <meta property="og:image" content="https://passbomb.pages.dev/og.png">
 <meta property="og:url" content="https://passbomb.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="パスボム ｜ 言えたらパス、爆発したらアウト">
-<meta name="twitter:description" content="1台のスマホを3〜8人で回す、お題パスの爆弾ゲーム。">
+<meta name="twitter:title" content="スマホ1台で3〜8人の爆弾ゲーム｜パスボム">
+<meta name="twitter:description" content="お題に答えたら、スマホをとなりの人へ。いつ爆発するかはわからない。爆発したときに持っていた人に1点がつく、3〜8人で遊べるパーティーゲームです。">
 <meta name="twitter:image" content="https://passbomb.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +308,10 @@ body.playing .mute{display:none}
 #heroCv{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-height:740px){#heroCv{width:194px;height:171px}.lead{margin-top:4px}}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input.mnm.same{border-color:#a6560a}#nameHint{margin:8px 0;color:#763008;font-size:14px;font-weight:700}#nameHint:empty{display:none}
+</style>
 </head>
 <body>
 <button class="mute" id="mute" type="button" aria-label="音のオン・オフ"></button>
@@ -346,11 +351,12 @@ body.playing .mute{display:none}
   <div class="lbl">
     <h2>プレイヤー <span id="memCount" class="small"></span></h2>
     <ul class="mlist" id="memList"></ul>
+    <p id="nameHint" role="status"></p>
     <div class="mtools">
       <button class="btn sm paper" id="addMem" type="button">＋ 追加</button>
       <button class="btn sm paper" id="shuf" type="button">シャッフル</button>
     </div>
-    <p class="small" style="margin:8px 0 0">コマをタップすると色が変わります。</p>
+    <p class="small" style="margin:8px 0 0">空の名前には色が入ります。7人まではコマを押すと色を変えられます。</p>
   </div>
   <div class="lbl mus">
     <h2>ルール</h2>
@@ -422,7 +428,7 @@ body.playing .mute{display:none}
     <div class="nmrow"><input id="nm" maxlength="10" placeholder="グループ名やあだ名" autocomplete="off"></div>
     <button class="btn sm" id="mkImg" type="button" style="margin-top:10px">名前入りの画像を作る</button>
   </div>
-  <a class="goAt" href="https://atsumaru-7sn.pages.dev/?from=passbomb"><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。離れていても集まれる。</span></a>
+  <a class="goAt" href="https://atsumaru-7sn.pages.dev/?from=passbomb"><b>アツマルで遊ぶ</b><span>集まって遊んだあとは、家からも友だちとオンラインで早押しクイズ。</span></a>
   <button class="ghost" id="hsBtn2" type="button">これまでの結果</button>
   <button class="ghost" id="toTop" type="button">トップへ</button>
 </section>
@@ -731,18 +737,35 @@ var ICO={
   rm:'<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="#b8321d" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
 function saveMem(){ lsSet("passbomb_members",MEM); }
+function playerLabels(){
+  var names=MEM.map(pname);
+  return names.map(function(n,i){
+    if(names.indexOf(n)===names.lastIndexOf(n))return n;
+    var label=n+"・"+(i+1);
+    return names.indexOf(label)<0?label:(i+1)+"番 "+n;
+  });
+}
+function checkNames(){
+  var labels=playerLabels(),dup=[];
+  MEM.forEach(function(m,i){
+    var input=$("memList").querySelector('input[data-i="'+i+'"]');
+    input.classList.toggle("same",labels[i]!==pname(m));
+    if(labels[i]!==pname(m))dup.push(i+1);
+  });
+  $("nameHint").textContent=dup.length?dup.join("・")+"番は同じ名前なので、ゲーム中は名前に席の番号がつきます。":"";
+}
 function renderMem(){
   $("memList").innerHTML=MEM.map(function(m,i){
-    return '<li class="mrow"><span class="mno">'+(i+1)+'</span><button class="tokb" type="button" data-a="col" data-i="'+i+'" aria-label="コマの色を変える">'+tok(m.ci,"tok")+'</button>'+
+    return '<li class="mrow"><span class="mno">'+(i+1)+'</span><button class="tokb" type="button" data-a="col" data-i="'+i+'" aria-label="'+(i+1)+'番の色を変える"'+(MEM.length>=8?" disabled":"")+' >'+tok(m.ci,"tok")+'</button>'+
       '<input class="mnm" data-i="'+i+'" maxlength="8" placeholder="'+COL[m.ci].n+'（あだ名）" value="'+esc(m.nm)+'" autocomplete="off" enterkeyhint="done" aria-label="'+(i+1)+'番目の人の名前">'+
       '<button class="ib" type="button" data-a="up" data-i="'+i+'" aria-label="上へ"'+(i===0?" disabled":"")+'>'+ICO.up+'</button>'+
       '<button class="ib" type="button" data-a="dn" data-i="'+i+'" aria-label="下へ"'+(i===MEM.length-1?" disabled":"")+'>'+ICO.dn+'</button>'+
       '<button class="ib" type="button" data-a="rm" data-i="'+i+'" aria-label="外す"'+(MEM.length<=3?" disabled":"")+'>'+ICO.rm+'</button></li>';
   }).join("");
   $("memCount").textContent="（"+MEM.length+"人）";
-  $("addMem").disabled=MEM.length>=8;
+  $("addMem").disabled=MEM.length>=8;checkNames();
 }
-$("memList").addEventListener("input",function(e){ var t=e.target; if(!t.classList.contains("mnm")) return; MEM[+t.getAttribute("data-i")].nm=t.value.slice(0,8); saveMem(); });
+$("memList").addEventListener("input",function(e){ var t=e.target; if(!t.classList.contains("mnm")) return; MEM[+t.getAttribute("data-i")].nm=t.value.slice(0,8); saveMem();checkNames(); });
 $("memList").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return; var i=+b.getAttribute("data-i"), a=b.getAttribute("data-a");
   if(a==="col"){ var used=MEM.map(function(m){return m.ci}), c=MEM[i].ci; for(var k=1;k<=8;k++){ var n=(c+k)%8; if(used.indexOf(n)<0||n===c){ MEM[i].ci=n; break; } } Snd.init(); Snd.card(); }
@@ -788,7 +811,7 @@ $("copyPlayed").addEventListener("click",function(){
 /* ===== ゲーム ===== */
 var G=null, P=null, MINHOLD=1.0;
 function newGame(){
-  var pl=MEM.map(function(m){ return {nm:pname(m),ci:m.ci}; });
+  var labels=playerLabels(); var pl=MEM.map(function(m,i){ return {nm:labels[i],ci:m.ci}; });
   G={pl:pl,R:CFG.R,len:CFG.len,types:CFG.types.slice(),round:0,miss:pl.map(function(){return 0}),
      st:pl.map(function(){return {hold:0,holds:0,max:0,passes:0,passSum:0,close:99}}),log:[],queue:[],lastType:null,lastLoser:0,passes:0};
 }

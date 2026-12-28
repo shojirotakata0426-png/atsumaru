@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>からくり便り ｜ ひっぱる・まわす・めくる、しかけのカードを友だちに</title>
-<meta name="description" content="ひきて・まわる窓・めくり扉・ゆらゆら・とびだし。5種類のしかけを台紙にならべて、「終わったら次が動く」連動までつくれる、うごくカードの工房。リンクで送ると、友だちが指でしかけを動かして開けていく。無料・登録不要。">
+<title>動くしかけカードを作って送る｜からくり便り</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="引っぱる、まわす、めくる。5種類のしかけを組み合わせ、ひとつずつ動くカードを無料で作れます。見本をアレンジして、友だちが指で遊べるカードをリンクで送ろう。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#2b3a55">
 <link rel="canonical" href="https://karakuridayori.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="からくり便り">
-<meta property="og:title" content="からくり便り ｜ しかけのカードを作って送ろう">
-<meta property="og:description" content="ひっぱる・まわす・めくる。しかけが次のしかけを動かす、からくりカードを作ってリンクで送る。ぜんぶ動かせる？">
+<meta property="og:title" content="動くしかけカードを作って送る｜からくり便り">
+<meta property="og:description" content="引っぱる、まわす、めくる。5種類のしかけを組み合わせ、ひとつずつ動くカードを無料で作れます。見本をアレンジして、友だちが指で遊べるカードをリンクで送ろう。">
 <meta property="og:image" content="https://karakuridayori.pages.dev/og.png">
 <meta property="og:url" content="https://karakuridayori.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="からくり便り ｜ しかけのカードを作って送ろう">
-<meta name="twitter:description" content="ひっぱる・まわす・めくる。しかけが次のしかけを動かすカードを、友だちに。">
+<meta name="twitter:title" content="動くしかけカードを作って送る｜からくり便り">
+<meta name="twitter:description" content="引っぱる、まわす、めくる。5種類のしかけを組み合わせ、ひとつずつ動くカードを無料で作れます。見本をアレンジして、友だちが指で遊べるカードをリンクで送ろう。">
 <meta name="twitter:image" content="https://karakuridayori.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,6 +233,10 @@ body{background-image:var(--washi,none);background-size:144px 144px;background-p
 @media(prefers-reduced-motion:reduce){.demo .tip{animation:none}}
 
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#undoMech{margin-top:10px}#undoMech:disabled{opacity:.65}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -258,7 +263,7 @@ body{background-image:var(--washi,none);background-size:144px 144px;background-p
       <div class="st"><svg viewBox="0 0 58 58"><rect x="10" y="17" width="38" height="25" rx="3" fill="#fbf6ea" stroke="#2b3a55" stroke-width="2"/><path d="M10 19l19 13 19-13" fill="none" stroke="#2b3a55" stroke-width="2"/><circle cx="29" cy="32" r="4" fill="#d4553a"/></svg><p><b>3. リンクで送る</b><br>友だちは指でしかけを動かして、ぜんぶ見つけられるか挑戦。返事のカードを作ると、ふたりのカードをくらべられる。</p></div>
     </div>
   </div>
-  <div class="atsu"><b>アツマルで遊ぶ</b><p>アツマルは、友だちとオンラインで遊べるミニゲーム集。登録なしで、すぐ遊べます。</p><a class="btn" id="atsuHome" href="#">アツマルをひらく</a></div>
+  <div class="atsu"><b>アツマルで遊ぶ</b><p>しかけを見つけたら、次は友だちとオンラインで早押しクイズに挑戦。</p><a class="btn" id="atsuHome" href="#">アツマルをひらく</a></div>
   <div class="ftbox"></div>
 </section>
 
@@ -284,6 +289,7 @@ body{background-image:var(--washi,none);background-size:144px 144px;background-p
     <div class="addrow" id="addRow"></div>
     <div class="chips" id="mechChips"></div>
     <div id="mechPanel"></div>
+    <button id="undoMech" class="btn sm" disabled>しかけの変更をもどす</button>
   </div>
   <div id="tabBg" hidden><div class="bggrid" id="bgGrid"></div><div class="bgname" id="bgName"></div></div>
   <div id="tabMsg" hidden>
@@ -323,7 +329,7 @@ body{background-image:var(--washi,none);background-size:144px 144px;background-p
   </div>
   <div class="sec"><div class="row2"><button class="btn sm" id="rsRemix">このカードを改造</button><button class="btn sm" id="rsNew">もう1枚つくる</button></div></div>
   <div class="sec"><h3>これまでのカード</h3><div class="hist" id="histRes"></div></div>
-  <div class="atsu"><b>アツマルで遊ぶ</b><p>からくりの次は、友だちとオンラインで対戦。アツマルは登録なしで遊べるミニゲーム集です。</p><a class="btn" id="atsuRes" href="#">アツマルをひらく</a></div>
+  <div class="atsu"><b>アツマルで遊ぶ</b><p>カードを送った友だちと、次はオンラインでお絵かき当てっこ。</p><a class="btn" id="atsuRes" href="#">アツマルをひらく</a></div>
   <div class="ftbox"></div>
 </section>
 
@@ -920,12 +926,26 @@ function onTilt(e){if(B&&e.gamma!=null)B.setTilt(clamp(e.gamma/45,-1,1))}
 
 /* ---- 作る ---- */
 var EDO={};
-function openEdit(card,opt){killBoard();ED=card;EDO=opt||{};show("edit");$("edTtl").textContent=EDO.remix?"カードを改造":EDO.odai?"お題でつくる":"カードを作る";
+var undoMechs=[],lastMechs;
+$("undoMech").onclick=function(){
+  if(!undoMechs.length)return;
+  ED.m=JSON.parse(lastMechs=undoMechs.pop());
+  B.sel=-1; renderAdd(); changed();
+  $("edHint").textContent="ひとつ前のしかけにもどしました。";
+  this.disabled=!undoMechs.length;
+};
+function openEdit(card,opt){killBoard();ED=card;undoMechs=[];lastMechs=JSON.stringify(card.m);$("undoMech").disabled=true;EDO=opt||{};show("edit");$("edTtl").textContent=EDO.remix?"カードを改造":EDO.odai?"お題でつくる":"カードを作る";
   try{$("fromIn").value=card.f||localStorage.getItem("lp_nm")||""}catch(e){$("fromIn").value=card.f||""}$("msgIn").value=card.t||"";ED.f=$("fromIn").value.replace(/[\r\n]/g," ").trim().slice(0,10);
   B=new Board($("edCv"),ED,"edit",function(t,v){if(t=="select"){renderChips();renderPanel()}if(t=="dragend")saveDraft()});
   setTab("mech");renderAdd();renderChips();renderPanel();renderBg();renderCheck();requestAnimationFrame(function(){if(B)B.resize()})}
 function backToEdit(){if(!ED)return goHome();var sel=-1;killBoard();show("edit");B=new Board($("edCv"),ED,"edit",function(t){if(t=="select"){renderChips();renderPanel()}if(t=="dragend")saveDraft()});B.sel=sel;renderChips();renderPanel();renderCheck();requestAnimationFrame(function(){if(B)B.resize()})}
-function saveDraft(){if(ED){lsSet("kr_draft",{c:ser(ED),o:EDO.odai?EDO.odai.k:0});renderCheck()}}
+function saveDraft(){if(ED){
+  var snapshot=JSON.stringify(ED.m);
+  if(lastMechs!==snapshot){
+    undoMechs.push(lastMechs);if(undoMechs.length>40)undoMechs.shift();
+    lastMechs=snapshot;$("undoMech").disabled=false;
+  }
+  lsSet("kr_draft",{c:ser(ED),o:EDO.odai?EDO.odai.k:0});renderCheck()}}
 function setTab(t){document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});$("tabMech").hidden=t!="mech";$("tabBg").hidden=t!="bg";$("tabMsg").hidden=t!="msg"}
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-t"))})});
 var TICON={s:'<svg viewBox="0 0 34 34"><path d="M6 22h22" stroke="#7a6f5d" stroke-width="4" stroke-linecap="round" opacity=".45"/><circle cx="11" cy="22" r="6" fill="#d4553a"/><path d="M20 14l5 4-5 4" fill="none" stroke="#2b3a55" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -941,7 +961,7 @@ function itemBtn(id,onpick,allowMsg){var b=document.createElement("button");b.cl
 function seg(opts,val,on){var d=document.createElement("div");d.className="seg";opts.forEach(function(o,i){var b=document.createElement("button");b.textContent=o;if(i==val)b.className="on";b.addEventListener("click",function(){on(i)});d.appendChild(b)});return d}
 function prow(label,content){var r=document.createElement("div");r.className="prow";var l=document.createElement("span");l.className="l";l.textContent=label;var v=document.createElement("div");v.className="v";(Array.isArray(content)?content:[content]).forEach(function(x){v.appendChild(x)});r.appendChild(l);r.appendChild(v);return r}
 function changed(){fixLinks(ED);B.S=initState(ED);B.draw();renderChips();renderPanel();saveDraft()}
-function renderPanel(){var box=$("mechPanel");box.innerHTML="";var i=B?B.sel:-1,m=ED.m[i];if(!m)return;var p=document.createElement("div");p.className="panel";
+function renderPanel(){var box=$("mechPanel");box.innerHTML="";var i=B?B.sel:-1,m=ED.m[i];if(!m){$("edHint").textContent=ED.m.length?"しかけを選ぶと、位置や動き方を変えられます。":"下の5つから、最初のしかけを選んでね。";return;}var p=document.createElement("div");p.className="panel";
   var h=document.createElement("div");h.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px";h.innerHTML='<b style="font-size:14px">'+(i+1)+". "+TYPES[m.t].n+'<span style="font-size:12px;color:var(--sub);font-weight:700;margin-left:6px">'+TYPES[m.t].d+'</span></b>';var del=document.createElement("button");del.className="del";del.textContent="けす";
   del.addEventListener("click",function(){ED.m.forEach(function(q){if(q.n==i)q.n=-1;else if(q.n>i)q.n--});ED.m.splice(i,1);B.sel=-1;renderAdd();changed()});h.appendChild(del);p.appendChild(h);
   if(m.t=="w"){var arr=m.it.map(function(id,j){return itemBtn(id,function(v){m.it[j]=v;changed()})});if(m.it.length<4){var a=document.createElement("button");a.className="mbtn add";a.textContent="+";a.addEventListener("click",function(){m.it.push(100+(m.it.length*3)%WORDS.length);changed()});arr.push(a)}
@@ -952,7 +972,7 @@ function renderPanel(){var box=$("mechPanel");box.innerHTML="";var i=B?B.sel:-1,
   if(m.t=="s")p.appendChild(prow("動きかた",seg(["まっすぐ","くるっと","ぴょんぴょん"],m.r,function(v){m.r=v;changed()})));
   if(m.t=="p"){var rg=document.createElement("input");rg.type="range";rg.min=30;rg.max=150;rg.value=m.l;rg.addEventListener("input",function(){m.l=+rg.value;m.y=clamp(m.y,6,390-m.l);B.draw()});rg.addEventListener("change",function(){saveDraft()});p.appendChild(prow("糸の長さ",rg))}
   // つなぐ
-  var sel=document.createElement("select"),o0=document.createElement("option");o0.value=-1;o0.textContent="つながない";sel.appendChild(o0);
+  var sel=document.createElement("select"),o0=document.createElement("option");sel.setAttribute("aria-label","動き終わったら");o0.value=-1;o0.textContent="つながない";sel.appendChild(o0);
   ED.m.forEach(function(q,j){if(j==i)return;var j0=j,cyc=false,seen=0;while(j0>=0&&seen++<20){if(j0==i){cyc=true;break}j0=ED.m[j0].n}var inc=incoming(ED,j);if(cyc||inc>=0&&inc!=i)return;var o=document.createElement("option");o.value=j;o.textContent=(j+1)+". "+TYPES[q.t].n+"が動く";if(m.n==j)o.selected=true;sel.appendChild(o)});
   sel.addEventListener("change",function(){m.n=+sel.value;changed()});p.appendChild(prow("動き終わったら",sel));
   var inc2=incoming(ED,i),lab=document.createElement("label");lab.className="chk";var ck=document.createElement("input");ck.type="checkbox";ck.checked=!!m.h;ck.disabled=inc2<0;lab.appendChild(ck);lab.appendChild(document.createTextNode(inc2<0?"かくす（ほかのしかけからつながると使える）":"つながるまでかくす（"+(inc2+1)+"が終わると出てくる）"));ck.addEventListener("change",function(){m.h=ck.checked?1:0;changed()});p.appendChild(prow("かくし",lab));

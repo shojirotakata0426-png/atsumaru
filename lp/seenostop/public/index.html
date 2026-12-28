@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>せーのストップ ｜ ぴったり◯.◯◯秒で止めろ。友だちとオンライン対戦</title>
-<meta name="description" content="全員の画面で同時にタイマーが動く。目標の秒数ぴったりでストップを押した人の勝ち。数字が消える、進みがゆらぐ、2回押しなど毎ラウンドルールが変わる全8ラウンド。2〜8人のオンライン対戦と、ひとり練習モード。">
+<title>ぴったり何秒？ ストップウォッチ対戦ゲーム｜せーのストップ</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="目標の秒数でタイマーを止めよう。数字が消える、速さが変わる、2回押すなど全8ラウンド。ひとりで練習するか、友だちと2〜8人でオンライン対戦できます。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#17181c">
 <link rel="canonical" href="https://seenostop.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="せーのストップ">
-<meta property="og:title" content="せーのストップ ｜ ぴったり◯.◯◯秒で止めろ">
-<meta property="og:description" content="全員の画面で同時にタイマーが動く。目標ぴったりで止めた人の勝ち。ルールが毎回変わる全8ラウンド、2〜8人でオンライン対戦。">
+<meta property="og:title" content="ぴったり何秒？ ストップウォッチ対戦ゲーム｜せーのストップ">
+<meta property="og:description" content="目標の秒数でタイマーを止めよう。数字が消える、速さが変わる、2回押すなど全8ラウンド。ひとりで練習するか、友だちと2〜8人でオンライン対戦できます。">
 <meta property="og:image" content="https://seenostop.pages.dev/og.png">
 <meta property="og:url" content="https://seenostop.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="せーのストップ ｜ ぴったり◯.◯◯秒で止めろ">
-<meta name="twitter:description" content="目標ぴったりで止めた人の勝ち。ルールが毎回変わる全8ラウンド、2〜8人でオンライン対戦。">
+<meta name="twitter:title" content="ぴったり何秒？ ストップウォッチ対戦ゲーム｜せーのストップ">
+<meta name="twitter:description" content="目標の秒数でタイマーを止めよう。数字が消える、速さが変わる、2回押すなど全8ラウンド。ひとりで練習するか、友だちと2〜8人でオンライン対戦できます。">
 <meta name="twitter:image" content="https://seenostop.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -338,6 +339,10 @@ footer nav a.go{background:var(--ink);color:#fff}
 .demo #quickHelp{font-weight:800;letter-spacing:.04em;font-size:11px;color:#fff3c8}
 .hero .lead{font-size:14px;line-height:1.75}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.rv-miss{line-height:1.65;font-variant-numeric:tabular-nums;text-wrap:balance}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -432,7 +437,7 @@ footer nav a.go{background:var(--ink);color:#fff}
   <div class="cue" id="cue" aria-live="polite"></div>
   <div class="stopw"><button class="stop" id="stop" aria-label="ストップ">ストップ<small>タップ ／ スペースキー</small></button></div>
   <div class="reveal" id="reveal" hidden>
-    <div class="rv-head"><b id="rvTitle"></b><span id="rvSub"></span></div>
+    <div class="rv-head"><b id="rvTitle" role="status"></b><span id="rvSub"></span></div>
     <div class="scale" id="scale"></div>
     <p class="rv-miss" id="rvMiss"></p>
     <p class="rv-tip" id="rvTip" hidden></p>
@@ -517,7 +522,7 @@ footer nav a.go{background:var(--ink);color:#fff}
   <div class="cta">
     <small>ATSUMARU</small>
     <h3>みんなで集まるなら、アツマル</h3>
-    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録なしですぐ遊べます。</p>
+    <p>タイミングを競った仲間と、今度は早押しクイズで勝負。アツマルならオンラインで集まれます。</p>
     <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=seenostop">アツマルで遊ぶ</a>
   </div>
   <button class="textbtn" id="fLeave">部屋を出る</button>
@@ -1153,7 +1158,7 @@ function press(ev){
 $("stop").addEventListener("pointerdown",function(e){ e.preventDefault(); press(e); });
 $("stop").addEventListener("keydown",function(e){ if(e.key===" "||e.key==="Enter") e.preventDefault(); });
 document.addEventListener("keydown",function(e){
-  if(curScreen!=="game" || e.repeat) return; var tg=e.target&&e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA") return;
+  if(curScreen!=="game" || e.repeat || !Play || Play.done || Play.spec) return; var tg=e.target&&e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA"||(tg==="BUTTON"&&e.target!==$("stop"))) return;
   if(e.code==="Space" || e.key===" " || e.key==="Enter"){ e.preventDefault(); press(e); }
 });
 function finish(diff,val){
@@ -1311,9 +1316,12 @@ function showRevealSolo(r){
   var sc=scaleSVG(pins,{instant:Play.o.trial,band:VS?VS.avg:0,extra:VS?[VS.avg]:[]});
   $("scale").innerHTML=sc.svg; playDrops(sc.order);
   $("rvTitle").className="g"; $("rvTitle").textContent=gradeOf(d); $("rvSub").textContent=d===null?"":sgn3(d)+"秒";
-  $("rvMiss").textContent = r>0 ? "灰色の点は、これまでのラウンドのあなた" : "";
+  var timed=Solo.res.filter(function(n){return n!==null});
+  var early=timed.filter(function(n){return n<0}).length;
+  var late=timed.filter(function(n){return n>0}).length;
+  $("rvMiss").textContent = r>0 ? "灰色の点はこれまでの記録。早め "+early+"回、遅め "+late+"回、ぴったり "+(timed.length-early-late)+"回、時間切れ "+(r+1-timed.length)+"回" : "";
   var tip=$("rvTip"); tip.hidden=false;
-  if(d===null) tip.textContent="時間内に押せませんでした。次はがんばろう。";
+  if(d===null) tip.textContent="時間切れです。合図のあと、赤いボタンかスペースキーで止めよう。";
   else if(Math.abs(d)<10) tip.textContent="ずれ0.01秒未満。対戦ならボーナス+3点です。";
   else tip.textContent=sec3(d)+"秒"+(d<0?"はやかった":"おそかった")+"。"+({n:"数字を見ていても、指が動くまでに少しかかります。",b:"消えたあとは、心の中で数え続けるのがコツ。",y:"速さの矢印が多いときは、早めに構えよう。",h:"発表されたら、0.1秒の位をよく見て。",c:"消えた瞬間の残りを、頭の中で数えて。",w:"1回目と2回目、同じ指で押すと安定します。",r:"光が消えても、体でリズムを刻み続けて。",f:"見えた数字から、次に見えるまでを想像して。"})[it.k];
   $("rList").innerHTML=""; $("rvNext").hidden=true;
