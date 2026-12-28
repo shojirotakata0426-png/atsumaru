@@ -2,13 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://koi-e62.pages.dev/">
-<title>恋のしるべ — 16タイプ恋愛診断｜キャラと相性、心の奥まで</title>
-<meta name="description" content="20の質問で、あなたの恋のスタイルを16タイプで診断。ひと・動物・オリジナルの48キャラと、心の奥まで深掘り。相性もわかる無料の恋愛診断。">
-<meta property="og:title" content="恋のしるべ｜16タイプ恋愛診断">
+<title>恋愛タイプ診断｜全16タイプ・48キャラで相性診断【無料】恋のしるべ</title>
+<meta name="description" content="20問・約2分の無料恋愛タイプ診断。全16タイプ・48キャラから恋のスタイルや心の奥の本音をチェック。リンクを送ると友だちや好きな人との相性がわかり、ふたりの相性カードも作れます。">
+<meta property="og:title" content="恋のしるべ｜16タイプ恋愛診断とふたりの相性カード">
 <meta property="og:description" content="あなたの恋はどのキャラ？ 16タイプ恋愛診断とふたりの相性。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://koi-e62.pages.dev/og.png"><meta property="og:url" content="https://koi-e62.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fff0f3">
@@ -17,7 +18,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff3f5;--card:#fff;--ink:#3a2433;--sub:#8c7484;--line:#f6dfe6;--line2:#eecbd6;--acc:#ff6f91;--acc-d:#d94a6e;--on-acc:#fff;--soft:#fff0f4;--ring:rgba(255,111,145,.16);--disp:'Zen Maru Gothic';--font:'Zen Kaku Gothic New';--min:'Shippori Mincho'}
-/*KIT_CSS*/
+/*KIT_CSS*//* 操作と共有 */
+.hd .hd-help,.nudge .nudge-x{min-width:42px;min-height:42px}
+.btn,.mode,.am-links a,.hd-help{touch-action:manipulation}
+.btn::after,.atm em::after{display:none}
+.btn:not(.sub):not(.hub-btn):not(.pink){border-radius:var(--button-r,15px);background-image:none;box-shadow:inset 0 1px 0 #ffffff50,0 3px var(--acc-d),0 9px 16px -10px var(--acc-d);text-shadow:none}
+.btn:not(.sub):not(.hub-btn):active{transform:translateY(2px);box-shadow:0 1px var(--acc-d)}
+.btn.sub{border-radius:var(--button-r,15px)}
+.inp{border-radius:var(--button-r,15px)}
+.btn.hub-btn,.ft-plat,.sh-grid .hb i{background:#ad3b38}
+.ft-plat{box-shadow:none}
+.hb-warn{color:var(--ink)}
+.atm,.nudge{background:#152538}
+.atm .atm-img{color:transparent}
+.sh-box{position:relative;max-height:93vh;max-height:93dvh;overflow-y:auto;overscroll-behavior:contain}
+.sh-box:has(.am-links) .sh-t{padding-right:48px}
+.sh-close{position:absolute;top:7px;right:12px;width:42px;height:42px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:21px}
+.am-links{margin-top:18px;border-top:1px solid var(--line2);padding-top:14px;letter-spacing:normal}
+.am-links h3{font-size:14px;margin:0 0 10px;text-align:left;color:var(--ink)}
+.am-links>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.am-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;gap:6px;text-decoration:none;font-size:clamp(10px,2.9vw,12px);font-weight:700;line-height:1.5;border-radius:12px;color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+.am-links svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-links a:active{transform:translateY(2px)}
+.am-links p{font-size:12px;margin:9px 0 0;line-height:1.6;text-align:left;color:var(--sub)}
+.tut-ic svg.guide-symbol{width:78px;height:78px;padding:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:38%}
+.tut-box{max-height:93vh;max-height:93dvh;overflow:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cf,.fly,.snow,.scanline{display:none!important}
+}
+
 body{background:radial-gradient(100% 50% at 0% 0%,#ffe1ea,transparent 60%),radial-gradient(90% 50% at 100% 30%,#ffeedd,transparent 60%),radial-gradient(90% 60% at 50% 100%,#efe6ff,transparent 60%),var(--bg);background-attachment:fixed}
 .hero{text-align:center;padding:10px 0 0}
 .hero .ttl{font-family:var(--min);font-weight:800;font-size:44px;letter-spacing:.08em;margin:14px 0 2px;background:linear-gradient(90deg,#ff6f91,#ff9671,#c86fff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -129,12 +159,132 @@ body{background:radial-gradient(100% 50% at 0% 0%,#ffe1ea,transparent 60%),radia
 .res-c .chimg{filter:drop-shadow(0 6px 0 rgba(255,255,255,.35))}
 .sexs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.sexs button{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:14px;color:var(--ink);font-family:inherit}.sexs button.on{background:linear-gradient(135deg,#ff8fb0,#c88bff);color:#fff;border-color:transparent;box-shadow:0 6px 16px -6px rgba(220,80,160,.6)}
 .seen{background:linear-gradient(150deg,#fff4f8,#f6f0ff)}
+
+:root{--bg:#fdf2ed;--ink:#522d32;--sub:#795158;--acc:#ae3554;--acc-d:#822944;--line:#ebcfc8;--button-r:28px}
+body{background:var(--bg)}
+.hero{padding:0}
+.hero .ttl,.cp .pct{color:#a82a47;background:none;font-family:var(--min),serif}
+.hero .ttl{margin:4px auto;font-size:clamp(32px,10vw,46px);line-height:1.3}
+.hero p{margin-top:7px}
+.orb{margin:0 auto}
+.orb .garden{width:min(310px,89vw);height:100%;position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(1px 3px 0 #85442715)}
+.orb .hc,.calc .hc{animation:arrive .6s ease-out backwards}
+@keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.sexs button{border-radius:40px}
+.sexs button.on{color:#fff;background:#ae3554;border-color:#ae3554}
+.feat{gap:0}
+.feat div{background:none;border:0;border-radius:0;padding:2px 0}
+.feat div+div{border-left:1px solid #dea7aa}
+.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.types .tc{width:min(17vw,64px);height:min(17vw,64px)}
+.types button,.match button{min-width:0;overflow-wrap:anywhere}
+.types button{border-radius:36px 36px 12px 12px;background:#fffdf8}
+.match{grid-template-columns:repeat(3,minmax(0,1fr))}
+.match .mc{padding:0}
+.cp{background:#fffdf9}
+.cp .two{position:relative;isolation:isolate}
+.cp .two>div{min-width:0;width:36%;overflow-wrap:anywhere}
+.cp .two .thread{position:absolute;top:36px;width:46%;height:2px;background:#d95862;z-index:-1}
+.cp .two.drawn .thread{animation:connectPair .58s ease-out backwards}
+.cp .two.drawn svg{animation:arrive .35s .22s backwards}
+@keyframes connectPair{from{transform:scaleX(0)}}
+.koi-note{font-size:12px;color:var(--sub);margin:0 0 8px}
+.pv-h i{font-size:14px;color:#ad3550;font-family:serif}
+.secret{background:#542738!important;box-shadow:none!important}
+.res::after{content:none}
+.res{background:#fffdf8!important;color:var(--ink);box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 6px var(--edge,#eec5cb)}
+.res .gtabs{background:#f4e9e6}
+.res .gtabs button{color:#754950}
+.res .gtabs button.on{background:#ad3554;color:white}
+.res .chn{color:#853247;background:#fce6e1}
+.res h2{text-shadow:none}
+.res-c::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--petal);opacity:.25;z-index:-1}
+
+</style>
+<style>
+.hd .hd-help{width:auto;padding:0 14px;font-size:13px;min-height:40px;border-radius:22px}
+
+body{background:radial-gradient(ellipse 70% 340px at 50% 230px,#fffdf8,#fff2eb 80%,transparent),#fdf2ed}
+.hero .orb{width:min(302px,88vw);cursor:pointer;touch-action:manipulation}
+#heroCh{inset:20px 0 auto;width:156px;height:156px;margin:auto;transform-origin:center 80%}
+.garden .spray{transform-origin:125px 184px}
+.garden .valentine{opacity:.75;transform-box:fill-box;transform-origin:center}
+.res h2{font-size:clamp(23px,6.9vw,31px);letter-spacing:.015em;line-height:1.45;text-wrap:balance}
+#vQ .scale button:active i{transform:scale(.82)}
+@media(prefers-reduced-motion:no-preference){
+ #heroCh{animation:arrive .5s ease-out backwards,beat 2.6s .65s ease-in-out infinite}
+ #heroCh>*{animation:hello .44s cubic-bezier(.14,.6,.3,1.32) backwards}
+ .garden .spray{animation:sway 3.6s infinite ease-in-out alternate}
+ .garden .spray.east{animation-delay:-1.9s}
+ .garden circle:first-of-type{animation:embroidery 12s linear infinite}
+ .garden .valentine{animation:valentine 4.3s infinite ease-out both}
+ .garden .valentine:last-child{animation-delay:-2.3s}
+ .res-c>*{animation:hello .55s .28s cubic-bezier(.14,.75,.38,1.3) backwards}
+ .res h2{animation:arrive .44s .58s backwards}
+ .scale button.on i{animation:answerHeart .28s ease-out}
+ @keyframes answerHeart{45%{transform:scale(1.26)}}
+ @keyframes hello{from{opacity:.1;transform:translateY(20px) rotate(-8deg) scale(.77)}}
+ @keyframes embroidery{to{stroke-dashoffset:-70}}
+ @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+ @keyframes valentine{0%{opacity:0;transform:scale(.3)}20%{opacity:.95}80%,100%{opacity:0;transform:translate(-12px,-40px) rotate(-18deg) scale(1.06)}}
+}
+
+</style>
+<style>
+[data-still],[data-still] *{animation-play-state:paused!important;transition:none!important}
+</style>
+<style>
+.k-help{margin:25px 2px 0;font-size:14px;line-height:1.8}
+.k-help h2{font-family:var(--min);font-size:19px;margin-bottom:8px}
+.k-help summary{padding:12px 0;cursor:pointer;font-weight:700}
+.k-help details{border-top:1px solid var(--line)}
+.k-help p{margin:0 0 14px;color:var(--sub)}
+.k-cta.atm{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#542738;padding:15px 16px;border-radius:15px;box-shadow:none;margin:18px 0 20px}
+.k-cta.atm::before,.k-cta.atm::after{content:none}
+.k-cta.atm small{font:700 12px var(--disp,sans-serif);color:#ffcab3;letter-spacing:.08em}
+.k-cta.atm b{font:700 clamp(14px,3.9vw,17px)/1.6 var(--min),serif;color:#fff8ef;letter-spacing:0;text-wrap:balance}
+.k-cta svg{flex:none;width:26px;fill:none;stroke:#ffccb6;stroke-width:1.6}
+.k-check{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;min-height:44px;cursor:pointer;color:var(--sub)}
+.k-check input{width:18px;height:18px;accent-color:var(--acc)}
+.k-check input:focus-visible{outline:2px solid var(--acc)}
+.k-facts{margin:15px auto 5px;text-align:left;border-top:1px solid var(--line);padding-top:6px}
+.k-facts dt{color:var(--acc);font-size:12px;font-weight:800;margin:7px 0 2px}
+.k-facts dd{font-size:14px;line-height:1.65;margin:0}
+.k-pair{margin-top:15px}
+.k-pair .btn.sm{font-size:13px;min-height:46px}
+.k-link{border:0;background:none;color:var(--acc);font-size:14px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:block;margin:10px auto}
+.k-resume{margin-top:12px;padding:10px 0;border-block:1px solid var(--line)}
+.k-resume .k-link{margin:3px auto 0;font-size:12px}
+.vs b,.sec,.res small{overflow-wrap:anywhere}
+#vHome.short .hero .orb{height:124px}
+#vHome.short #heroCh{width:103px;height:103px;top:10px}
+#vHome.short .hero p{display:none}
+#vHome.short .hero .ttl{font-size:28px}
+#vHome.short .hero .ttl span{font-size:12px}
+#vHome.short .vs{margin-block:8px}
+#vHome.short .lbl{margin-top:9px}
+#vHome .hero .ttl span{font-size:14px;line-height:1.9;display:block;letter-spacing:.13em}
+.vs b{overflow-wrap:anywhere;text-wrap:balance}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="#fff"/></svg></i>恋のしるべ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">?</button></header>
-  <section class="view" id="vHome"></section>
+  <header class="hd"><a class="brand" href="./" style="font-family:var(--min)"><i><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="#fff"/></svg></i>恋のしるべ</a><span class="sp"></span><button class="hd-help" data-lg="howto" aria-label="使い方">遊び方</button></header>
+  <section class="view on" id="vHome">
+    <div class="hero" id="kIntro">
+      <h1 class="ttl"><span>無料の恋愛タイプ診断</span>恋のしるべ</h1>
+      <p>20問でわかる、あなたの恋のスタイル。<br>16タイプ・48キャラで、ふたりの相性も。</p>
+    </div>
+    <section class="k-help" id="kHelp">
+      <h2>どんな結果が出るの？</h2>
+      <p>例えば「きらめく流れ星」は、ときめきを追いかける自由な旅人。好きな人の前で出るクセや、気持ちの伝え方まで読み解くよ。</p>
+      <h2>よくある質問</h2>
+      <details><summary>無料で遊べる？ 何分かかる？</summary><p>登録不要で無料。20問に答えて約2分。途中で閉じても、同じブラウザに回答が残っていれば続きから再開できるよ。</p></details>
+      <details><summary>ふたりの相性を調べるには？</summary><p>結果からリンクを送って、相手にも診断してもらおう。受け取った人の画面に、ふたりの似ているところや違うところが出るよ。結果はお遊びとして楽しんでね。</p></details>
+      <details><summary>名前を出さずにシェアできる？</summary><p>最初は名前を含めない設定だよ。リンクにはあなたのタイプが入るよ。画像に名前を載せたいときは、相手に確認してね。</p></details>
+    </section>
+    <noscript>診断を始めるにはJavaScriptを有効にしてね。</noscript>
+  </section>
   <section class="view" id="vQ"></section>
   <section class="view" id="vRes"></section>
 </div>
@@ -173,9 +323,9 @@ let EMN=0;function emblem(code,size){const t=TY[code];const id='g'+code+'_'+(++E
 /*INC:koi_extra.js*/
 /*INC:koi_chars.js*/
 window.SITE={key:'koi',name:'恋のしるべ',
-  terms:['・診断結果は楽しむためのもので、心理学的な正確さを保証するものではありません。','・相性診断のリンクには、あなたのニックネームと恋愛タイプが含まれます。'],
-  privacy:['・ニックネームと診断結果は、あなたの端末の中だけに保存されます（サーバーには送りません）'],
-  tutorial:[{ic:'💗',t:'20の質問に答える',d:'直感で「あてはまる〜あてはまらない」をえらぶだけ。\n約2分で終わるよ'},{ic:'🦁',t:'16タイプとキャラがわかる',d:'あなたの恋のタイプを、ひと・動物・オリジナルの\n3つのキャラで教えてくれるよ'},{ic:'🔗',t:'シェアすると相性診断',d:'結果のリンクから友だちや好きな人が診断すると、\nふたりの相性がわかるよ'}]};
+  terms:['・診断結果は楽しむためのもので、心理学的な正確さを保証するものではありません。','・相性診断のリンクには恋愛タイプが入り、名前を付ける設定を選ぶとニックネームも入ります。'],
+  privacy:['・途中の回答と診断結果はこのブラウザに保存します。シェアする前にリンクや画像に含まれる名前を確認してください。'],
+  tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z"/></svg>',t:'20の質問に答える',d:'直感で「あてはまる〜あてはまらない」をえらぶだけ。\n約2分で終わるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19c5 0 4-5-1-8-2-2-4-2-6 0-5 3-6 8-1 8zM3 9v1m5-6v2m8-2v2m5 3v1"/></svg>',t:'16タイプとキャラがわかる',d:'あなたの恋のタイプを、ひと・動物・オリジナルの\n3つのキャラで教えてくれるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l3-3a5.7 5.7 0 0 1 8 8l-3 3M15 17l-3 3a5.7 5.7 0 0 1-8-8l3-3M8 16l8-8"/></svg>',t:'シェアすると相性診断',d:'結果のリンクから友だちや好きな人が診断すると、\nふたりの相性がわかるよ'}]};
 const GN=[['h','ひと'],['a','動物'],['o','オリジナル']];
 let G=ls.get('koi_g2','h');if(!['a','h','o'].includes(G))G='h';let SEX=ls.get('koi_sex','');
 const chInfo=(k,g)=>{g=g||G;if(g==='h'&&(SEX==='m'||SEX==='f')){const x=HSEX[k];return SEX==='m'?[x[0],x[1]]:[x[2],x[3]]}return TY[k].ch[g]};
@@ -183,63 +333,155 @@ const chName=(k,g)=>chInfo(k,g)[0];
 function gTabs(id){return '<div class="gtabs" id="'+id+'">'+GN.map(x=>'<button data-g="'+x[0]+'" class="'+(G===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'}
 function bindG(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{hap();G=b.dataset.g;ls.set('koi_g2',G);fn()})}
 /* ---- ホーム ---- */
-function home(){show('vHome');const vt=qp('t'),vn=qp('n');const from=vt&&TY[vt]?{t:vt,n:(vn||'').slice(0,12)}:null;if(from)ls.set('koi_from',from);
-  $('vHome').innerHTML='<div class="stg"><div class="hero"><div class="orb"><span class="r"><span class="s"></span></span><span class="r r2"></span><div class="h hc" id="heroCh">'+charSVG('PTCR',G)+'</div></div>'+
-    '<div class="sub">KOI NO SHIRUBE</div><div class="ttl">恋のしるべ</div><p>20の質問で、恋のスタイルを16タイプに。<br>キャラと、心の奥まで深掘りします。</p></div>'+
+
+// 画面にある見本だけを再生する。見本では入力や判定に触れない。
+let endArtwork;
+function playArtwork(art,period,update){
+ if(endArtwork)endArtwork();
+ if(!art)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const control=new AbortController(),opts={signal:control.signal};
+ let visible=!('IntersectionObserver' in window),timer=0,observer,manual=false;
+ const covered=()=>document.querySelector('.tut-ov,.lg-ov,.sh-ov');
+ function sync(){
+  clearTimeout(timer);
+  const paused=!visible||document.hidden||motion.matches||document.activeElement.matches('input,textarea,select,[contenteditable=true]')||!!covered();
+  art.toggleAttribute('data-still',paused);
+  if(!paused&&update&&!manual){
+   timer=setTimeout(()=>{
+    if(art.isConnected&&visible&&!document.hidden&&!motion.matches&&!covered())update();
+    sync();
+   },period);
+  }
+ }
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+   sync();
+  },{threshold:[0,.2]});
+  observer.observe(art);
+ }
+ function leaveDemo(){manual=true;clearTimeout(timer)}
+ art.addEventListener('pointerdown',leaveDemo,opts);
+ art.addEventListener('keydown',leaveDemo,opts);
+ document.addEventListener('visibilitychange',sync,opts);
+ document.addEventListener('focusin',sync,opts);
+ document.addEventListener('focusout',sync,opts);
+ if(motion.addEventListener)motion.addEventListener('change',sync,opts);
+ let overlayWatch=new MutationObserver(sync);
+ overlayWatch.observe(document.body,{childList:true});
+ endArtwork=()=>{clearTimeout(timer);observer?.disconnect();control.abort();overlayWatch.disconnect()};
+ sync();
+ return leaveDemo;
+}
+const intro=$('kIntro').innerHTML,help=$('kHelp').outerHTML;
+const nickname=value=>Array.from(String(value||'').trim()).slice(0,10).join('');
+const fragment=new URLSearchParams(location.hash.slice(1));
+const partnerCode=fragment.get('t')||qp('t');
+const invite=Object.prototype.hasOwnProperty.call(TY,partnerCode)?{t:partnerCode,n:nickname(fragment.get('n')||qp('n'))}:null;
+function syncCard(src){
+  return '<a class="atm k-cta" href="'+esc(atsumaruURL(src))+'" target="_blank" rel="noopener noreferrer"><div><small>アツマルで「アワセロ！」を遊ぶ</small><b>'+(src==='koi_result'&&invite?'相性はわかった。じゃあ、答えも合う？':'今日のお題、みんなと答えは合う？')+'</b></div><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M2 14h22m-9-9 9 9-9 9"/></svg></a>';
+}
+const DRAFT='koi_draft_v1';
+let playerName='';
+function home(){show('vHome');const from=invite;
+  const d=ls.get(DRAFT,null);
+  const resume=d&&Array.isArray(d.answers)&&d.answers.length<=QS.length&&d.answers.every(s=>Number.isInteger(s)&&Math.abs(s)<=2)&&Number.isInteger(d.index)&&d.index>=0&&d.index<=d.answers.length&&d.index<QS.length&&d.answers.length;
+
+  $('vHome').innerHTML='<div class="stg"><div class="hero"><div class="orb" role="button" tabindex="0" aria-label="キャラクターを変えてみる"><svg class="garden" viewBox="0 0 300 200" aria-hidden="true"><defs><g id="petal"><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(0)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(72)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(144)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(216)" fill="currentColor"/><path d="M0 0C-22-8-11-27 0-20C10-27 22-8 0 0" transform="rotate(288)" fill="currentColor"/><circle r="5" fill="#e6ad5b"/></g><g id="sprig"><path d="M152 186Q58 180 64 65Q66 48 77 35" stroke-width="2" stroke="#73a18a" fill="none"/><path d="M77 137Q47 134 31 112Q63 109 77 137M98 166Q84 170 62 153Q87 148 98 166M76 134Q66 108 88 99Q94 119 76 134M62 94Q44 92 43 66Q63 73 62 94M72 46Q66 31 87 18Q89 37 72 46" fill="#8cb69a"/><use href="#petal" transform="translate(106 166) scale(.79)" color="#eb7a89"/><use href="#petal" transform="translate(57 98) scale(.65)" color="#fff"/><use href="#petal" transform="translate(68 61) scale(.95)" color="#feacb4"/><use href="#petal" transform="translate(98 26) scale(.49)" color="#fff"/><path fill="#bc8544" d="M30 82l2 8 5 2-5 2-2 8-2-8-5-2 5-2zM132 12l2 5 4 1-4 1-2 6-2-6-4-1 4-1Z"/></g></defs><circle fill="#fffaf2" stroke="#e6bf87" stroke-dasharray="3 4" cx="150" cy="98" r="86"/><g class="spray"><use href="#sprig"/></g><g transform="translate(300 -4) scale(-1 1)"><g class="spray east"><use href="#sprig"/></g></g><g fill="#dd5a72"><path class="valentine" d="M34 134Q17 121 24 116Q29 112 34 119Q39 112 44 116Q51 121 34 134Z"/><path class="valentine" d="M225 71Q208 58 215 53Q220 49 225 56Q230 49 235 53Q242 58 225 71Z"/></g></svg><div class="h hc" id="heroCh">'+charSVG('PTCR',G)+'</div></div>'+
+    intro+'</div>'+
     (from?'<div class="card vs"><div class="vs-c">'+charSVG(from.t,G)+'</div><div><b>'+esc(from.n||'友だち')+' さんは「'+esc(TY[from.t][1])+'」</b><span>あなたも診断すると、ふたりの相性がわかるよ</span></div></div>':'')+
-    '<label class="lbl">あなたは？</label><div class="sexs" id="sexs">'+[['f','👧 女子'],['m','👦 男子'],['x','ひみつ']].map(x=>'<button data-s="'+x[0]+'" class="'+(SEX===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><p class="muted" style="font-size:11px;margin:6px 2px 0">えらぶと、キャラと結果があなたに合わせて変わるよ</p>'+
-    '<label class="lbl">あなたのニックネーム</label><input class="inp" id="kName" maxlength="12" placeholder="例：ゆう" value="'+esc(ls.get('koi_name',''))+'"><div style="margin-top:14px"><button class="btn" id="kGo">診断をはじめる</button></div>'+
+    (resume?'<div class="k-resume"><button class="btn" id="kResume">続きから答える（'+(d.index+1)+'問目）</button><button class="k-link" id="kClear">途中の回答を消す</button></div>':'')+
+    '<label class="lbl">あなたは？</label><div class="sexs" id="sexs">'+[['f','女子'],['m','男子'],['x','ひみつ']].map(x=>'<button data-s="'+x[0]+'" class="'+(SEX===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><p class="muted" style="font-size:11px;margin:6px 2px 0">えらぶと、キャラと結果があなたに合わせて変わるよ</p>'+
+    '<label class="lbl" for="kName">ニックネーム（本名は使わないでね）</label><input class="inp" autocomplete="off" id="kName" maxlength="10" placeholder="例：ゆう" value="'+esc(nickname(ls.get('koi_name','')))+'"><div style="margin-top:14px"><button class="btn" id="kGo">'+(resume?'最初からやり直す':'診断をはじめる')+'</button></div>'+
     '<div class="feat"><div><b>20</b>問・約2分</div><div><b>16</b>タイプ</div><div><b>48</b>キャラ</div></div>'+
     (ls.get('koi_res',null)?'<div style="margin-top:12px"><button class="btn sub sm" id="kLast">前回の結果を見る</button></div>':'')+
-    '<div class="sec">16のタイプ</div>'+gTabs('hg')+'<div class="types" id="tyList"></div>'+atsumaruCard('koi_home')+footer()+'</div>';
-  const list=()=>{$('tyList').innerHTML=Object.keys(TY).map(k=>'<button data-k="'+k+'"><div class="tc">'+charSVG(k,G)+'</div><b>'+esc(chName(k))+'</b><span>'+esc(TY[k][1])+'</span></button>').join('');$('tyList').querySelectorAll('button').forEach(b=>b.onclick=()=>preview(b.dataset.k));$('heroCh').innerHTML=charSVG('PTCR',G)};
-  document.querySelectorAll('#sexs button').forEach(b=>b.onclick=()=>{hap();SEX=b.dataset.s;ls.set('koi_sex',SEX);document.querySelectorAll('#sexs button').forEach(x=>x.classList.toggle('on',x===b));list()});
-  list();bindG('hg',()=>{document.querySelectorAll('#hg button').forEach(b=>b.classList.toggle('on',b.dataset.g===G));list()});
-  $('kGo').onclick=()=>{const n=$('kName').value.trim();if(!n){toast('ニックネームを入れてね');return}ls.set('koi_name',n);A=[];qi=0;hap(15);ask()};
+    '<div class="sec">16のタイプ</div>'+gTabs('hg')+'<div class="types" id="tyList"></div>'+syncCard('koi_home')+help+footer()+'</div>';
+  $('vHome').classList.toggle('short',!!(from||resume));
+  let featured='PTCR';
+  const orb=$('vHome').querySelector('.orb');
+  function refresh(){ $('heroCh').innerHTML=charSVG(featured,G) }
+  function nextPortrait(){
+    const keys=Object.keys(TY);
+    featured=keys[(keys.indexOf(featured)+1)%keys.length];
+    refresh();
+  }
+  const pinPortrait=playArtwork(orb,2800,nextPortrait);
+  orb.onclick=()=>{pinPortrait();nextPortrait();hap(8)};
+  orb.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();orb.click()}};
+  const list=()=>{$('tyList').innerHTML=Object.keys(TY).map(k=>'<button data-k="'+k+'"><div class="tc">'+charSVG(k,G).replace('<img ','<img loading="lazy" decoding="async" ')+'</div><b>'+esc(chName(k))+'</b><span>'+esc(TY[k][1])+'</span></button>').join('');$('tyList').querySelectorAll('button').forEach(b=>b.onclick=()=>preview(b.dataset.k));refresh()};
+  document.querySelectorAll('#sexs button').forEach(b=>b.onclick=()=>{pinPortrait();hap();SEX=b.dataset.s;ls.set('koi_sex',SEX);document.querySelectorAll('#sexs button').forEach(x=>x.classList.toggle('on',x===b));list()});
+  list();bindG('hg',()=>{pinPortrait();document.querySelectorAll('#hg button').forEach(b=>b.classList.toggle('on',b.dataset.g===G));list()});
+  if(resume){
+    $('kResume').onclick=()=>{playerName=nickname($('kName').value)||'あなた';A=d.answers.slice();qi=d.index;ask()};
+    $('kClear').onclick=()=>{ls.set(DRAFT,null);home()};
+  }
+  $('kGo').onclick=()=>{const n=nickname($('kName').value);if(!n){toast('ニックネームを入れてね');return}playerName=n;ls.set('koi_name',n);ls.set(DRAFT,null);A=[];qi=0;hap(15);ask()};
   const l=$('kLast');if(l)l.onclick=()=>{const r=ls.get('koi_res');result(r.code,r.sc,r.name)}}
-function preview(k){const t=TY[k];lgSheet(t[1],'<div class="pv"><div class="pv-c" style="background:linear-gradient(150deg,'+t[5]+','+t[6]+')">'+charSVG(k,G)+'</div><b>'+esc(chName(k))+'</b><p>'+esc(t[2])+'</p><p class="muted">あなたのタイプは、診断でわかるよ</p></div>')}
+function preview(k){const t=TY[k];lgSheet(t[1],'<div class="pv"><div class="pv-c" style="background:linear-gradient(150deg,'+t[5]+','+t[6]+')">'+charSVG(k,G).replace('<img ','<img loading="lazy" decoding="async" ')+'</div><b>'+esc(chName(k))+'</b><p>'+esc(t[2])+'</p><p class="muted">あなたのタイプは、診断でわかるよ</p></div>')}
 /* ---- 質問 ---- */
 let A=[],qi=0;
-function ask(){show('vQ');const q=QS[qi];const v=$('vQ');
-  v.innerHTML='<div class="prog"><button class="pq-back" id="kBack"'+(qi?'':' disabled')+'><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar"><i style="width:'+(qi/QS.length*100)+'%"></i></div><b>'+(qi+1)+' / '+QS.length+'</b></div><div class="card qcard" key="'+qi+'"><small>Q'+(qi+1)+'</small><h3>'+esc(q[2])+'</h3></div>'+
-    '<div class="scale">'+[2,1,0,-1,-2].map(s=>'<button data-s="'+s+'" class="'+(A[qi]===s?'on':'')+'" aria-label="'+s+'"><i></i></button>').join('')+'</div><div class="scale-l"><span>あてはまる</span><span>あてはまらない</span></div>'+
+function saveDraft(i){if(A.length&&i<QS.length)ls.set(DRAFT,{answers:A,index:i})}
+function ask(){amTrack('diagnosis_start');saveDraft(qi);show('vQ');const q=QS[qi];const v=$('vQ');
+  v.innerHTML='<div class="prog"><button class="pq-back" id="kBack" aria-label="前の質問に戻る"'+(qi?'':' disabled')+'><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar"><i style="width:'+(qi/QS.length*100)+'%"></i></div><b>'+(qi+1)+' / '+QS.length+'</b></div><div class="card qcard" key="'+qi+'"><small>Q'+(qi+1)+'</small><h3>'+esc(q[2])+'</h3></div>'+
+    '<div class="scale">'+[2,1,0,-1,-2].map(s=>'<button data-s="'+s+'" class="'+(A[qi]===s?'on':'')+'" aria-label="'+['あてはまる','ややあてはまる','どちらでもない','あまりあてはまらない','あてはまらない'][2-s]+'"><i></i></button>').join('')+'</div><div class="scale-l"><span>あてはまる</span><span>あてはまらない</span></div>'+
     '<p class="center muted" style="font-size:11.5px;margin-top:26px">深く考えず、直感でえらんでね</p>';
   requestAnimationFrame(()=>{const b=v.querySelector('.bar i');if(b)b.style.width=((qi+1)/QS.length*100)+'%'});
-  v.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{if(v.dataset.lock)return;v.dataset.lock=1;b.classList.add('on');hap(12);A[qi]=+b.dataset.s;setTimeout(()=>{delete v.dataset.lock;qi++;if(qi<QS.length)ask();else calc()},280)});
-  $('kBack').onclick=()=>{if(qi>0){qi--;ask()}}}
-function calc(){const sc=[0,0,0,0];QS.forEach((q,i)=>{sc[q[0]]+=q[1]*(A[i]||0)});const code=sc.map((s,i)=>s>=0?AX[i][0]:AX[i][1]).join('');const name=ls.get('koi_name','');ls.set('koi_res',{code,sc,name});
-  show('vQ');$('vQ').innerHTML='<div class="calc"><div class="hc spinc">'+charSVG(code,G)+'</div><p>あなたの恋を分析しています…</p></div>';setTimeout(()=>result(code,sc,name,true),1500)}
-function compat(a,b,n1,n2){let same=0;for(let i=0;i<4;i++)if(a[i]===b[i])same++;const comp=(a[0]!==b[0]?1:0)+(a[1]!==b[1]?.5:0);let base=[52,60,72,80,76][same]+comp*8;base+=hash([n1,n2].sort().join('|')+a+b)%9-4;return Math.max(38,Math.min(99,Math.round(base)))}
+  v.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{if(v.dataset.lock)return;v.dataset.lock=1;b.classList.add('on');hap(12);A[qi]=+b.dataset.s;saveDraft(qi+1);setTimeout(()=>{delete v.dataset.lock;qi++;if(qi<QS.length)ask();else calc()},280)});
+  $('kBack').onclick=()=>{if(!v.dataset.lock&&qi>0){qi--;ask()}}}
+function calc(){const sc=[0,0,0,0];QS.forEach((q,i)=>{sc[q[0]]+=q[1]*(A[i]||0)});const code=sc.map((s,i)=>s>=0?AX[i][0]:AX[i][1]).join('');const name=playerName||'あなた';ls.set('koi_res',{code,sc,name});ls.set(DRAFT,null);
+  show('vQ');$('vQ').innerHTML='<div class="calc"><div class="hc spinc">'+charSVG(code,G)+'</div><p>あなたの恋を分析しています…</p></div>';setTimeout(()=>result(code,sc,name,true),quietUI()?0:650)}
+function compat(a,b){let same=0;for(let i=0;i<4;i++)if(a[i]===b[i])same++;const comp=(a[0]!==b[0]?1:0)+(a[1]!==b[1]?.5:0);let base=[52,60,72,80,76][same]+comp*8;base+=hash([a,b].sort().join('|'))%9-4;return Math.max(38,Math.min(99,Math.round(base)))}
 function bestMatch(c){return (c[0]==='P'?'W':'P')+c[1]+c[2]+(c[3])}
 function goodMatch(c){return c[0]+(c[1]==='T'?'A':'T')+c[2]+(c[3]==='R'?'S':'R')}
 function hardMatch(c){return (c[0]==='P'?'W':'P')+(c[1]==='T'?'A':'T')+(c[2]==='C'?'F':'C')+c[3]}
 const stars=n=>'<span class="stars">'+'★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i></span>';
 /* ---- 結果 ---- */
-function result(code,sc,name,fresh){show('vRes');const t=TY[code];const from=ls.get('koi_from',null);const v=$('vRes');
+function result(code,sc,name,fresh){if(fresh)amTrack('diagnosis_complete');show('vRes');const t=TY[code];const from=invite;const v=$('vRes');
   const axHTML=AX.map((a,i)=>{const s=sc[i],left=s>=0,pct=Math.round(50+Math.abs(s)/AXN*50);return '<div class="ax"><div class="ax-l"><span class="'+(left?'on':'')+'">'+a[2]+'</span><b>'+pct+'%</b><span class="'+(!left?'on':'')+'">'+a[3]+'</span></div><div class="ax-b"><i style="'+(left?'right:50%':'left:50%')+';width:'+Math.max(4,Math.abs(s)/AXN*50)+'%"></i></div></div>'}).join('');
   const pr=params(sc);const br=BREAK[code[3]+code[2]];
-  let cpHTML='';if(from){const pct=compat(code,from.t,name,from.n);const c=from.t===code?[0,'おなじタイプのふたり','考え方がそっくりで、言わなくても通じ合える関係。たまにはちがう景色も見に行こう。']:CP.find(x=>pct>=x[0]);
-    cpHTML='<div class="sec">'+esc(from.n||'友だち')+' さんとの相性</div><div class="card cp"><div class="two"><div><div class="cpc">'+charSVG(code,G)+'</div><b>'+esc(name||'あなた')+'</b></div><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="#ff6f91"/></svg><div><div class="cpc">'+charSVG(from.t,G)+'</div><b>'+esc(from.n||'友だち')+'</b></div></div><div class="pct">'+pct+'<span>%</span></div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>'}
+  function pairHTML(){if(!from)return '';const pct=compat(code,from.t);const c=from.t===code?[0,'おなじタイプのふたり','考え方がそっくりで、言わなくても通じ合える関係。たまにはちがう景色も見に行こう。']:CP.find(x=>pct>=x[0]);
+    return '<div class="sec">'+esc(from.n||'友だち')+' さんとの相性</div><p class="koi-note">相性診断はお遊びだよ</p><div class="card cp"><div class="two"><span class="thread"></span><div><div class="cpc">'+charSVG(code,G)+'</div><b>'+esc(name||'あなた')+'</b></div><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="#ff6f91"/></svg><div><div class="cpc">'+charSVG(from.t,G)+'</div><b>'+esc(from.n||'友だち')+'</b></div></div><div class="pct">'+pct+'<span>%</span></div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><dl class="k-facts">'+pairFacts(code,from.t).map(([label,body])=>'<dt>'+label+'</dt><dd>'+body+'</dd>').join('')+'</dl><div class="k-pair"><button class="btn sub sm" id="pairImage">ふたりの相性カードを保存・シェア</button><label class="k-check"><input type="checkbox" id="pairNames">画像に名前を入れる</label></div></div>'}
   const bm=bestMatch(code),gm=goodMatch(code),hm=hardMatch(code);
-  const draw=()=>{v.innerHTML='<div class="stg"><div class="card res" style="background:linear-gradient(150deg,'+t[5]+','+t[6]+')"><small>'+esc(name||'あなた')+' の恋のタイプは</small>'+gTabs('rg')+'<div class="res-c">'+charSVG(code,G)+'</div><div class="chn">'+esc(chInfo(code)[0])+'</div><h2>'+esc(t[1])+'</h2><div class="code">'+code+'</div><div class="catch">「'+esc(t.line)+'」</div></div>'+
-    '<div style="margin-top:16px;display:grid;gap:10px"><button class="btn" id="rShare">結果をシェアして相性を見る</button></div>'+cpHTML+
+  const draw=()=>{v.innerHTML='<div class="stg"><div class="card res" style="--petal:'+t[5]+';--edge:'+t[6]+'"><small>'+esc(name||'あなた')+' の恋のタイプは</small>'+gTabs('rg')+'<div class="res-c">'+charSVG(code,G)+'</div><div class="chn">'+esc(chInfo(code)[0])+'</div><h2>'+esc(t[1])+'</h2><div class="code">'+code+'</div><div class="catch">「'+esc(t.line)+'」</div></div>'+
+    pairHTML()+'<div style="margin-top:16px"><button class="btn" id="rShare">'+(from?'自分の診断をシェア':'結果をシェアして相性を見る')+'</button><label class="k-check"><input type="checkbox" id="shareName">リンクとシェア画像に自分の名前を入れる</label></div>'+syncCard('koi_result')+
     '<div class="card txt" style="margin-top:16px"><h4>'+esc(chInfo(code)[0])+'</h4><p>'+esc(chInfo(code)[1])+'。</p><h4>どんな恋をする？</h4><p>'+esc(t[2])+'</p></div>'+
     '<div class="sec">恋のバランス</div><div class="card axes">'+axHTML+'</div>'+
     '<div class="sec">恋愛パラメータ</div><div class="card prm">'+pr.map(p=>'<div class="pr"><span>'+p[0]+'</span><div class="pr-b"><i style="width:'+p[1]+'%;background:linear-gradient(90deg,'+t[5]+','+t[6]+')"></i></div><b>'+p[1]+'</b></div>').join('')+'</div>'+
     '<div class="sec">深掘り分析</div><div class="card txt deep"><h4>♡ 恋のはじまり方</h4><p>'+START[code[0]+code[3]]+'</p><h4>♡ 付き合ったら</h4><p>'+DATE[code[2]+code[1]]+'</p><h4>♡ ケンカしたとき</h4><p>'+FIGHT[code[1]+code[0]]+'</p><h4>♡ 別れたあと</h4><p>'+br[0]+'</p><p class="drag">引きずり度 '+stars(br[1])+'</p></div>'+
-    '<div class="card txt secret"><h4>🔒 心の奥にある本音</h4><p>'+esc(t.deep)+'</p></div>'+
-    ((SEX==='m'||SEX==='f')?'<div class="card txt seen" style="margin-top:12px"><h4>'+(SEX==='m'?'👀 女子から見たあなた':'👀 男子から見たあなた')+'</h4><p>'+SEEN[SEX][code[0]+code[1]]+'</p><h4>✨ あなたのモテポイント</h4><p>'+MOTE[SEX]+'</p></div>':'')+
+    '<div class="card txt secret"><h4>心の奥にある本音</h4><p>'+esc(t.deep)+'</p></div>'+
+    ((SEX==='m'||SEX==='f')?'<div class="card txt seen" style="margin-top:12px"><h4>'+(SEX==='m'?'女子から見たあなた':'男子から見たあなた')+'</h4><p>'+SEEN[SEX][code[0]+code[1]]+'</p><h4>あなたのモテポイント</h4><p>'+MOTE[SEX]+'</p></div>':'')+
     '<div class="sec">もっとプライベートな話 <small>タップでひらく</small></div><div class="priv">'+[
-      ['💓','好きな人の前だけで出るクセ',HABIT[code[0]+code[1]]],['📱','LINEでバレる本音',LINE_[code[1]+code[2]]],['🔥','やきもちの出し方',JEALOUS[code[2]+code[3]]],
-      ['🌙','恋人にだけ見せる顔',FACE[code[0]+code[2]]],['💌','告白するなら',CONFESS[code[0]+code[3]]],['💣','恋の地雷',MINE[code[1]+code[3]]],
-      ['⚠️','恋がこわれる危険信号',DANGER[code[0]+code[3]]],['🗝️','いちばん言われたいひとこと','<span class="want">'+esc(WANT[code])+'</span>相手にこのことばを言われたら、たぶん一瞬で落ちます。']
-    ].map((x,i)=>'<button class="pv-i" data-i="'+i+'"><div class="pv-h"><i>'+x[0]+'</i><b>'+x[1]+'</b><em>🔒</em></div><div class="pv-b">'+(x[2].indexOf('<span')===0?x[2]:esc(x[2]))+'</div></button>').join('')+'</div>'+
+      ['','好きな人の前だけで出るクセ',HABIT[code[0]+code[1]]],['','LINEでバレる本音',LINE_[code[1]+code[2]]],['','やきもちの出し方',JEALOUS[code[2]+code[3]]],
+      ['','恋人にだけ見せる顔',FACE[code[0]+code[2]]],['','告白するなら',CONFESS[code[0]+code[3]]],['','恋の地雷',MINE[code[1]+code[3]]],
+      ['','恋がこわれる危険信号',DANGER[code[0]+code[3]]],['','いちばん言われたいひとこと','<span class="want">'+esc(WANT[code])+'</span>相手にこのことばを言われたら、たぶん一瞬で落ちます。']
+    ].map((x,i)=>'<button class="pv-i" data-i="'+i+'"><div class="pv-h"><i>'+('0'+(i+1)).slice(-2)+'</i><b>'+x[1]+'</b><em>＋</em></div><div class="pv-b">'+(x[2].indexOf('<span')===0?x[2]:esc(x[2]))+'</div></button>').join('')+'</div>'+
     '<div class="card txt" style="margin-top:12px"><h4>あなたの魅力</h4><p>'+esc(t[3])+'</p><h4>もっとうまくいくコツ</h4><p>'+esc(t[4])+'</p></div>'+
-    '<div class="sec">相性</div><div class="match">'+[[bm,'最高の相性'],[gm,'いい相性'],[hm,'すれちがい注意']].map(m=>'<button class="card" data-k="'+m[0]+'"><small>'+m[1]+'</small><div class="mc">'+charSVG(m[0],G)+'</div><b>'+esc(chName(m[0]))+'</b><span>'+esc(TY[m[0]][1])+'</span></button>').join('')+'</div>'+
-    '<div style="margin-top:18px;display:grid;gap:10px"><button class="btn sub" id="rAgain">もう一度診断する</button></div>'+atsumaruCard('koi_result','診断のあとは、友だちと遊ぼう')+footer()+'</div>';
-    bindG('rg',draw);v.querySelectorAll('.pv-i').forEach(b=>b.onclick=()=>{hap(8);b.classList.toggle('open');const e=b.querySelector('em');if(e)e.textContent=b.classList.contains('open')?'🔓':'🔒'});v.querySelectorAll('.match button').forEach(b=>b.onclick=()=>preview(b.dataset.k));
-    setTimeout(()=>svkAttach('rShare'),0);$('rShare').onclick=()=>shareSheet({title:'結果をシェア',sub:'このリンクから友だちが診断すると、ふたりの相性がわかるよ',text:'わたしの恋愛タイプは「'+t[1]+'」（'+chName(code)+'）でした💗\nわたしとの相性、診断してみて👇',url:link({t:code,n:name}),image:()=>img(code,name,sc)});
-    $('rAgain').onclick=()=>{A=[];qi=0;ask()}};
+    '<div class="sec">相性 <small>相性診断はお遊びだよ</small></div><div class="match">'+[[bm,'最高の相性'],[gm,'いい相性'],[hm,'すれちがい注意']].map(m=>'<button class="card" data-k="'+m[0]+'"><small>'+m[1]+'</small><div class="mc">'+charSVG(m[0],G)+'</div><b>'+esc(chName(m[0]))+'</b><span>'+esc(TY[m[0]][1])+'</span></button>').join('')+'</div>'+
+    '<div style="margin-top:18px;display:grid;gap:10px"><button class="btn sub" id="rAgain">もう一度診断する</button></div>'+'<div id="diagnosisSave"></div>'+footer()+'</div>';
+    const pair=v.querySelector('.cp .two');
+    if(pair&&!quietUI()&&'IntersectionObserver' in window){
+      const watch=new IntersectionObserver(([item])=>{
+        if(item.isIntersecting){pair.classList.add('drawn');watch.disconnect()}
+      });
+      watch.observe(pair);
+    }
+    bindG('rg',draw);v.querySelectorAll('.pv-i').forEach(b=>b.onclick=()=>{hap(8);b.classList.toggle('open');const e=b.querySelector('em');if(e)e.textContent=b.classList.contains('open')?'−':'＋'});v.querySelectorAll('.match button').forEach(b=>b.onclick=()=>preview(b.dataset.k));
+    $('rShare').onclick=()=>{
+      const named=!window.SVK_CAP&&$('shareName').checked;
+      const who=named?nickname(name):'';
+      shareSheet({title:'結果をシェア',sub:(named?'名前入りのリンクです。':'名前なしのリンクです。')+'友だちが診断すると、ふたりの相性がわかるよ',text:'わたしの恋愛タイプは「'+t[1]+'」（'+chName(code)+'）でした\nわたしとの相性、診断してみて',url:link({t:code})+(named?'#'+new URLSearchParams({n:nickname(who)}):''),image:()=>img(code,who,sc)});
+    };
+    svkAttach('rShare');
+    if(from)$('pairImage').onclick=async e=>{
+      const b=e.currentTarget;b.disabled=true;
+      try{
+        const names=$('pairNames').checked?[nickname(name)||'あなた',from.n||'友だち']:null;
+        const blob=await pairImage(code,from.t,names,G);
+        await imgSheet(blob,'koi-pair.png','恋のしるべ｜ふたりの相性カード\n'+base());
+      }catch(err){toast('画像をつくれませんでした。もう一度試してね')}finally{b.disabled=false}
+    };
+    $('rAgain').onclick=()=>{playerName=name;ls.set(DRAFT,null);A=[];qi=0;ask()}};
   draw();if(fresh){confetti(70,['#ff6f91','#ffc94d','#c86fff','#ff9671','#fff']);hap([15,40,15])}}
 /* ---- 画像 ---- */
 function svgImg(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
@@ -249,14 +491,86 @@ async function img(code,name,sc){try{await document.fonts.load('800 40px "Shippo
   g.save();g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=60;g.shadowOffsetY=20;g.fillStyle='rgba(255,255,255,.96)';rrect(g,80,110,920,1080,50);g.fill();g.restore();
   g.textAlign='center';g.fillStyle='#8c7484';g.font='700 34px "Zen Kaku Gothic New",sans-serif';fitText(g,(name||'あなた')+' の恋のタイプは',540,200,800);
   const cg=g.createLinearGradient(340,220,740,620);cg.addColorStop(0,t[5]);cg.addColorStop(1,t[6]);g.fillStyle=cg;g.globalAlpha=.18;g.beginPath();g.arc(540,420,190,0,7);g.fill();g.globalAlpha=1;
-  try{const u=charURL(code,G);const im=u?await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}):await svgImg(charSVG0(code,G));const sc=Math.min(360/im.width,360/im.height);g.drawImage(im,540-im.width*sc/2,600-im.height*sc,im.width*sc,im.height*sc)}catch(e){}
+  try{const im=await koiPortrait(code,G);const sc=Math.min(360/im.width,360/im.height);g.drawImage(im,540-im.width*sc/2,600-im.height*sc,im.width*sc,im.height*sc)}catch(e){}
   g.fillStyle=t[5];g.font='900 40px "Zen Maru Gothic"';fitText(g,chName(code),540,660,800);
   g.fillStyle='#3a2433';g.font='800 80px "Shippori Mincho",serif';fitText(g,t[1],540,760,820);g.fillStyle='#8c7484';g.font='500 32px ui-monospace,monospace';g.fillText(code.split('').join(' '),540,812);
   const pr=params(sc);pr.forEach((p,i)=>{const col=i%2,row=Math.floor(i/2),x=150+col*400,y=880+row*76;g.textAlign='left';g.fillStyle='#3a2433';g.font='700 28px "Zen Kaku Gothic New",sans-serif';g.fillText(p[0],x,y);g.textAlign='right';g.fillStyle=t[5];g.font='900 30px "Zen Maru Gothic"';g.fillText(p[1],x+340,y);g.fillStyle='#f6dfe6';rrect(g,x,y+14,340,14,7);g.fill();g.fillStyle=cg2(g,t,x);rrect(g,x,y+14,340*p[1]/100,14,7);g.fill()});
   g.textAlign='center';g.fillStyle='#8c7484';g.font='700 30px "Zen Kaku Gothic New",sans-serif';fitText(g,'「'+t.line+'」',540,1140,820);
   g.fillStyle='#fff';g.font='800 46px "Shippori Mincho",serif';g.fillText('恋のしるべ',540,1262);g.fillStyle='rgba(255,255,255,.9)';g.font='500 26px ui-monospace,monospace';fitText(g,hostLabel(),540,1310,900);return toBlob(c)}
 function cg2(g,t,x){const z=g.createLinearGradient(x,0,x+340,0);z.addColorStop(0,t[5]);z.addColorStop(1,t[6]);return z}
-function route(){home();setTimeout(()=>tutorial(SITE.tutorial),600)}
+/* シェア前のプレビューを端末内のキャンバスで作る。 */
+function pairFacts(a,b){
+  const same=[],diff=[];
+  const together={P:'気になる人にはふたりとも自分から話しかける。',W:'ふたりとも、まずは相手の様子を見たい。',T:'ふたりとも、気持ちは言葉で伝えたい。',A:'ふたりとも、さりげない行動で気持ちを表す。',C:'ふたりとも、一緒に過ごす時間を大事にする。',F:'ふたりとも、自分だけの時間も大切にする。',R:'ふたりとも、恋にはドキドキがほしい。',S:'ふたりとも、ほっとできる関係に惹かれる。'};
+  const apart=['自分から誘う派と、誘われるのを待つ派。','言葉で伝える派と、行動で見せる派。','一緒に過ごしたい派と、自分の時間もほしい派。','ドキドキ重視の人と、安心感重視の人。'];
+  for(const i of [1,2,3,0])if(a[i]===b[i])same.push(together[a[i]]);else diff.push(apart[i]);
+  return [['似ているところ',same[0]||'4つの軸は全部逆。共通点を探すのも楽しみ。'],['違うところ',diff[0]||'4つの軸が全部一緒！ 好きなものも同じかな？']];
+}
+async function koiPortrait(code,genre){
+  const url=charURL(code,genre);
+  if(url)try{return await new Promise((ok,fail)=>{
+    const pic=new Image(),timer=setTimeout(fail,3500);
+    pic.onerror=()=>{clearTimeout(timer);fail()};
+    pic.onload=()=>{clearTimeout(timer);ok(pic)};
+    pic.src=url;
+  })}catch(e){}
+  return svgImg(charSVG0(code,genre).replace('<svg ','<svg width="420" height="420" '));
+}
+async function pairImage(a,b,names,genre){
+  const pictures=await Promise.all([koiPortrait(a,genre),koiPortrait(b,genre)]);
+  const [canvas,g]=cv(1080,1920),ink='#532738',red='#a72b48',cream='#fff9ef';
+  const score=compat(a,b),head=a===b?'おなじタイプのふたり':CP.find(x=>score>=x[0])[1];
+  const serif='Georgia,"Shippori Mincho","Noto Serif CJK JP",serif',sans='"Zen Maru Gothic","Noto Sans CJK JP",sans-serif';
+  g.textAlign='center';
+  function type(txt,x,y,size,width,col=ink,font=serif){
+    g.font='700 '+size+'px '+font;g.fillStyle=col;fitText(g,txt,x,y,width)
+  }
+  function flower(x,y,r,petals,center){
+    g.save();g.translate(x,y);g.fillStyle=petals;
+    for(let j=0;j<5;j++){g.beginPath();g.ellipse(0,-.56*r,.36*r,.54*r,0,0,Math.PI*2);g.fill();g.rotate(Math.PI*2/5)}
+    g.fillStyle=center;g.beginPath();g.arc(0,0,r*.23,0,Math.PI*2);g.fill();g.restore()
+  }
+  function stitch(d,col,width){
+    g.strokeStyle=col;g.lineWidth=width;g.stroke(new Path2D(d));
+  }
+  g.fillStyle=cream;g.fillRect(0,0,1080,1920);
+  for(const x of [38,53]){g.strokeStyle='#cb907c';g.lineWidth=x===38?3:1.5;rrect(g,x,x,1080-2*x,1920-2*x,55);g.stroke()}
+  for(const x of [53,1027])for(const y of [53,1867])flower(x,y,27,'#bc4353','#ffe49b');
+  type('K O I    N O    S H I R U B E',540,150,30,800,red);
+  type('ふたりの相性',540,264,86,890);
+  for(let i=0;i<2;i++){
+    const t=TY[i?b:a],x=i?760:320;
+    g.save();g.translate(x,0);
+    const arch=new Path2D('M-190 752V543A190 190 0 0 1 190 543V752Z');
+    g.fillStyle=t[5];g.globalAlpha=.17;g.fill(arch);g.globalAlpha=1;
+    g.strokeStyle=t[5];g.lineWidth=4;g.stroke(arch);
+    const im=pictures[i],k=Math.min(356/im.width,359/im.height);
+    g.drawImage(im,-im.width*k/2,744-im.height*k,im.width*k,im.height*k);
+    flower(0,353,25,t[5],cream);
+    type(names?names[i]:chName(i?b:a,genre),0,818,37,396,red,sans);
+    type(t[1],0,885,42,400);
+    g.restore()
+  }
+  stitch('M56 706C82 772 148 763 179 733S232 741 198 764C244 781 428 794 540 731C652 794 836 781 882 764C848 741 870 703 901 733S998 772 1024 706',red,5);
+  g.fillStyle=red;g.fill(new Path2D('M540 743C505 713 462 685 488 657Q513 637 540 673Q567 637 592 657C618 685 575 713 540 743Z'));
+  type(String(score),508,1104,204,400,red);
+  type('%',678,1098,76,126,red);
+  for(const x of [210,870]){flower(x,1042,43,'#f5bdaf','#aa4256');flower(x+(x<540?61:-61),1005,19,'#d66a74','#ffda93')}
+  type(head,540,1205,56,894);
+  pairFacts(a,b).forEach(([key,body],i)=>{
+    const y=1300+i*168;
+    stitch('M133 '+y+'h814','#e2b8a5',2);
+    type(key,540,y+57,32,770,red,sans);
+    type(body,540,y+122,39,850,ink,sans);
+  });
+  stitch('M133 1636h814','#e2b8a5',2);
+  flower(540,1636,19,'#cf5c69','#ffd691');
+  type('恋のしるべ',540,1732,48,720,red);
+  type(hostLabel(),540,1790,30,850,ink,sans);
+  return toBlob(canvas)
+}
+
+function route(){home();}
 route();
 </script>
 </body>
