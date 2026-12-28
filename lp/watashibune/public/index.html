@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび</title>
+<meta name="description" content="雪の川で、かじ板とさおで流れの向きを変えて、舟に荷物をのせて自分の岸へ。1台のスマホで向かい合って遊ぶふたりの対戦と、CPU 3段階、毎日3問の「きょうの三渡し」、30問の渡し場めぐり。友だちと点や手数をくらべっこ。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#1f5d74">
+<link rel="canonical" href="https://watashibune.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="わたし舟">
+<meta property="og:title" content="わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび">
+<meta property="og:description" content="流れの向きを変えて、舟に荷物をのせて自分の岸へ。1台のスマホで向かい合って勝負、CPU、毎日の三渡し。同じ川で友だちと勝負しよう。">
+<meta property="og:image" content="https://watashibune.pages.dev/og.png">
+<meta property="og:url" content="https://watashibune.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび">
+<meta name="twitter:description" content="流れの向きを変えて、舟に荷物をのせて自分の岸へ。同じ川で友だちと勝負しよう。">
+<meta name="twitter:image" content="https://watashibune.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f2;--card:#fbfdfc;--ink:#1d2f38;--sub:#587078;--line:rgba(29,47,56,.13);--kawa:#1f5d74;--kawa2:#163f50;--shu:#d4572e;--shu2:#9e3a1b;--take:#2f8a68;--take2:#1f6049;--kin:#e2a83a;--kin2:#a6771c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;min-height:100vh;-webkit-text-size-adjust:100%;
+ background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(31,93,116,.12),transparent 70%),radial-gradient(ellipse 60% 30% at 0% 100%,rgba(212,87,46,.07),transparent 70%),radial-gradient(ellipse 60% 30% at 100% 100%,rgba(47,138,104,.08),transparent 70%);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+input{font:inherit}
+canvas{display:block}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+.fd{font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 0 6px}
+.bar .ttl{flex:1;text-align:center;font-family:"Kaisei Decol",serif;font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* ホーム */
+.hero{text-align:center;padding:8px 0 0}
+.hcv{width:min(80vw,300px);height:min(104vw,390px);margin:0 auto;border-radius:22px;box-shadow:0 12px 28px rgba(22,63,80,.22),0 0 0 6px #fbfdfc,0 0 0 7px rgba(31,93,116,.25)}
+.hero h1{margin:18px 0 0;font-family:"Kaisei Decol",serif;font-weight:700;font-size:44px;letter-spacing:.12em;color:var(--kawa2);line-height:1.15}
+.hero h1 small{display:block;font-size:13.5px;letter-spacing:.28em;color:var(--shu);margin-bottom:4px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:14px;line-height:1.8}
+.cd{display:inline-flex;gap:8px;align-items:baseline;margin-top:10px;padding:5px 14px;border-radius:999px;background:#fff;border:1px solid rgba(31,93,116,.3);color:var(--kawa2);font-size:13px;font-weight:700}
+.cd b{font-size:18px;color:var(--shu);font-variant-numeric:tabular-nums}
+.menu{display:grid;gap:10px;margin-top:16px}
+.mb{display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:18px;background:var(--card);text-align:left;width:100%;box-shadow:0 3px 0 rgba(22,63,80,.13);border:1px solid var(--line);transition:transform .15s}
+.mb:active{transform:scale(.98)}
+.mb .ic{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;background:#e6eff0;overflow:hidden}
+.mb .ic svg{width:44px;height:44px}
+.mb b{display:block;font-size:17px;font-weight:900}
+.mb span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+.mb em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--kin2);white-space:nowrap;text-align:right}
+.mb.main{background:linear-gradient(135deg,#236a83,#163f50);color:#fff;box-shadow:0 5px 0 #0f2d39;border:0}
+.mb.main span{color:#cfe4ea}.mb.main .ic{background:rgba(255,255,255,.13)}.mb.main em{color:#ffd98a}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.55;color:var(--sub)}
+.how svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.how b{display:block;color:var(--ink);font-size:13.5px}
+.rules{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.8;color:var(--ink)}
+.rules ul{margin:0;padding-left:1.2em}.rules li{margin:2px 0}.rules b{color:var(--kawa)}
+.vsb{margin-top:16px;padding:14px;border-radius:18px;background:#fff;border:2px solid var(--shu);font-size:14.5px;line-height:1.75}
+.vsb b{color:var(--shu);font-size:16px}
+.vsb .btn{margin-top:10px}
+h2.sh{font-family:"Kaisei Decol",serif;font-weight:700;font-size:20px;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--shu),var(--kawa),var(--take))}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:15px;font-weight:900;font-size:16px;text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--kawa);color:#fff;box-shadow:0 4px 0 var(--kawa2)}
+.btn.shu{background:var(--shu);color:#fff;box-shadow:0 4px 0 var(--shu2)}
+.btn.kin{background:var(--kin);color:#2c2108;box-shadow:0 4px 0 var(--kin2)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line)}
+.btn.sm{padding:11px;font-size:14.5px;border-radius:13px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tiny{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;font-size:14px}
+.li b{font-weight:900}.li span{color:var(--sub);font-size:12px}.li em{margin-left:auto;font-style:normal;font-weight:900;color:var(--kawa);white-space:nowrap}
+.empty{color:var(--sub);font-size:13px;text-align:center;padding:12px;border:1.5px dashed var(--line);border-radius:13px}
+.opt{display:flex;gap:6px;flex-wrap:wrap}
+.opt button{flex:1;min-width:0;padding:11px 6px;border-radius:13px;background:var(--card);border:1.5px solid var(--line);font-weight:900;font-size:14px;line-height:1.3}
+.opt button small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.opt button.on{background:var(--kawa2);color:#fff;border-color:var(--kawa2)}.opt button.on small{color:#cfe4ea}
+.box{margin-top:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.box h3{margin:0 0 8px;font-size:15px;font-weight:900}
+/* 遊ぶ画面 */
+.pnl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);margin:6px 0;min-height:58px;transition:border-color .25s,background .25s,opacity .25s}
+.pnl.on{border-color:var(--pc);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 18%,transparent)}
+.pnl.off{opacity:.62}
+.pnl.flip{transform:rotate(180deg)}
+.pnl .bt{width:34px;height:34px;flex:none}
+.pnl .who{flex:1;min-width:0}
+.pnl .who b{display:block;font-size:14.5px;font-weight:900;color:var(--pc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnl .who span{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pts{display:flex;gap:3px;margin-top:3px}
+.pts i{width:11px;height:11px;border-radius:3px;background:rgba(29,47,56,.1);transform:rotate(45deg) scale(.8)}
+.pts i.f{background:var(--pc);animation:pp .4s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pp{0%{transform:rotate(45deg) scale(0)}100%{transform:rotate(45deg) scale(.8)}}
+.pnl .sc{font-size:26px;font-weight:900;color:var(--pc);font-variant-numeric:tabular-nums;min-width:28px;text-align:center}
+.go{flex:none;padding:11px 16px;border-radius:14px;background:var(--pc);color:#fff;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .15s,opacity .2s}
+.go:disabled{opacity:.3;box-shadow:none}
+.go:active{transform:scale(.95)}
+.mid{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);font-weight:700;margin:2px 4px}
+.mid b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bwrap{display:flex;justify-content:center;position:relative}
+.board{border-radius:16px;box-shadow:0 10px 24px rgba(22,63,80,.22),0 0 0 4px #fbfdfc,0 0 0 5px rgba(31,93,116,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.msg{text-align:center;font-size:13px;font-weight:700;color:var(--kawa2);min-height:40px;line-height:1.5;margin:6px 0 0;display:block}
+.msg.flip{transform:rotate(180deg)}
+.tools{display:flex;gap:6px;margin-top:8px}.tools .tl{flex:1}
+.tl{height:50px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:900;color:var(--sub)}
+.tl svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl:active{transform:scale(.95)}
+.tl:disabled{opacity:.35}
+/* 結果 */
+.res{margin-top:14px;padding:16px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:center}
+.res .big{font-family:"Kaisei Decol",serif;font-size:30px;font-weight:700;margin:2px 0}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars svg{width:38px;height:38px}
+.stars.on svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}.stars svg:nth-child(2){animation-delay:.12s}.stars svg:nth-child(3){animation-delay:.24s}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.rn{font-size:46px;font-weight:900;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.rn small{font-size:18px;margin:0 4px}
+.rn .a{color:var(--shu)}.rn .b{color:var(--take)}
+.rd{color:var(--sub);font-size:13px;margin:4px 0 0;line-height:1.7}
+.why{list-style:none;padding:0;margin:10px auto 0;display:grid;gap:4px;max-width:300px;text-align:left;font-size:13px;color:#98a6ac}
+.why li:before{content:"☆ ";color:#c3ccd0}.why li.on{color:var(--ink);font-weight:700}.why li.on:before{content:"★ ";color:var(--kin)}
+.sec{margin-top:18px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:15px;font-weight:900}
+.shb{display:grid;gap:8px}
+.b-x{background:#1f1f1f;color:#fff}.b-line{background:#06c755;color:#fff}
+.b-am{background:#2f4f86;color:#fff}.b-amf{background:#4f7d4c;color:#fff}.b-tg{background:#8a4bb0;color:#fff}
+.nm{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:8px;font-size:16px}
+.atm{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#2f4f86,#243e6c);color:#fff;text-decoration:none;box-shadow:0 4px 0 #1b2f52;text-align:left}
+.atm svg{width:44px;height:44px;flex:none}.atm b{font-size:17px;display:block}.atm span{font-size:12px;opacity:.85;display:block;margin-top:2px;line-height:1.5}.atm em{margin-left:auto;font-style:normal;font-size:26px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.cmp div{text-align:center;font-size:12.5px;color:var(--sub);background:#f3f7f7;border-radius:14px;padding:10px 6px}
+.cmp b{display:block;font-size:22px;color:var(--ink);margin:2px 0}
+.verdict{text-align:center;font-weight:900;font-size:17px;margin:12px 0 2px;color:var(--kawa)}
+.sumg{display:grid;gap:10px;margin-top:12px}
+.sumr{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sumr canvas{width:84px;height:auto;border-radius:9px}
+.sumr b{display:block;font-size:15px}.sumr span{display:block;font-size:12.5px;color:var(--sub)}.sumr span:nth-of-type(1){color:var(--kin);font-size:16px;letter-spacing:1px}
+.tot{text-align:center;margin-top:10px}
+.tot .tn{font-size:52px;font-weight:900;line-height:1.1}.tot .tn small{font-size:22px}
+.chap{margin-top:14px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.chap h3{margin:0;font-family:"Kaisei Decol",serif;font-weight:700;font-size:19px}
+.chap p{margin:2px 0 10px;font-size:12px;color:var(--sub)}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sb{aspect-ratio:1/1.15;border-radius:12px;background:#e6eff0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;gap:2px;border:1.5px solid transparent}
+.sb small{font-size:9.5px;color:var(--kin2);letter-spacing:-1px}
+.sb.done{background:#fff6e3;border-color:rgba(226,168,58,.55)}
+.sb:disabled{opacity:.4}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ft{margin-top:30px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.8;text-align:center}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ft-links a{display:block;padding:11px 8px;border-radius:13px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:900;color:var(--ink);font-size:14px}
+.ft-links a span{display:block;font-size:11px;color:var(--sub);font-weight:700;margin-top:2px}
+.ft nav a{color:var(--sub)}
+.scr{animation:fin .3s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-home" class="scr">
+ <div class="hero">
+  <canvas class="hcv" id="heroCv"></canvas>
+  <h1><small>かじ板をまわす ふたりの川あそび</small>わたし舟</h1>
+  <p>流れの向きを変えて、舟に荷物をのせて<br>自分の岸へ。先に5つ運んだほうの勝ち。</p>
+  <div class="cd" id="cd"></div>
+ </div>
+ <div id="vsBox"></div>
+ <div class="menu">
+  <button class="mb main" id="goDuo"><span class="ic"><svg viewBox="0 0 44 44"><path d="M8 13h28" stroke="#9fd1c1" stroke-width="3" stroke-linecap="round"/><path d="M8 31h28" stroke="#f2a585" stroke-width="3" stroke-linecap="round"/><path d="M14 20q8-5 16 0l-3 4H17z" fill="#2f8a68" stroke="#fff" stroke-width="1.5" transform="rotate(180 22 21)"/><path d="M14 26q8 5 16 0l-3-4H17z" fill="#d4572e" stroke="#fff" stroke-width="1.5"/></svg></span><div><b>ふたりで勝負</b><span>1台のスマホを机において、向かい合って</span></div><em id="duoEm"></em></button>
+  <button class="mb" id="goCpu"><span class="ic"><svg viewBox="0 0 44 44"><rect x="9" y="9" width="26" height="22" rx="6" fill="#2f8a68"/><circle cx="17" cy="20" r="3" fill="#fff"/><circle cx="27" cy="20" r="3" fill="#fff"/><path d="M14 36h16" stroke="#2f8a68" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>CPUと勝負</b><span>きょうの川（全員同じ）でも、べつの川でも</span></div><em id="cpuEm"></em></button>
+  <button class="mb" id="goDaily"><span class="ic"><svg viewBox="0 0 44 44"><circle cx="22" cy="17" r="8" fill="#e2a83a"/><path d="M6 30q8-5 16 0t16 0" stroke="#1f5d74" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 37q8-5 16 0t16 0" stroke="#7fb3c4" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><div><b>きょうの三渡し</b><span>ひとりで解く。毎日3問・全員同じ問題</span></div><em id="dailyEm"></em></button>
+  <button class="mb" id="goStages"><span class="ic"><svg viewBox="0 0 44 44"><circle cx="11" cy="31" r="4" fill="#d4572e"/><circle cx="22" cy="22" r="4" fill="#e2a83a"/><circle cx="33" cy="13" r="4" fill="#1f5d74"/><path d="M11 31L22 22 33 13" stroke="#587078" stroke-width="2" stroke-dasharray="2 3"/></svg></span><div><b>渡し場めぐり</b><span>5つの川・30問。★3つをめざす</span></div><em id="stgEm"></em></button>
+ </div>
+ <h2 class="sh">あそびかた</h2>
+ <div class="how">
+  <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#c08a55" stroke="#8a5a2e" stroke-width="3"/><circle cx="32" cy="32" r="14" fill="none" stroke="#e8c79c" stroke-width="1.5"/><path d="M32 20v20M25 27l7-7 7 7" stroke="#fff8ea" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 18a24 24 0 0 1 2 22" stroke="#d4572e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 38l4 3 3-4" stroke="#d4572e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>1 まわす</b>舟のいるマスか、となりのかじ板</div>
+  <div><svg viewBox="0 0 64 64"><rect x="4" y="18" width="56" height="28" rx="6" fill="#2b7590"/><path d="M12 32h40" stroke="#bfe3ee" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/><path d="M46 26l7 6-7 6" stroke="#bfe3ee" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 27q8-4 16 0v10q-8 4-16 0z" fill="#d4572e" stroke="#fff" stroke-width="1.5"/></svg><b>2 ながれる</b>舟は流れにのって進む</div>
+  <div><svg viewBox="0 0 64 64"><rect x="6" y="40" width="52" height="16" rx="4" fill="#f4f1ea" stroke="#c9c2b2"/><path d="M10 48h44" stroke="#d4572e" stroke-width="3"/><circle cx="24" cy="22" r="9" fill="#f08a2c"/><path d="M24 13q3-5 7-4" stroke="#3f8a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M40 16l0 18M34 28l6 6 6-6" stroke="#1f5d74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>3 とどける</b>荷物をのせて自分の岸へ</div>
+ </div>
+ <div class="rules"><ul>
+  <li>1手で1回だけ、<b>舟のいるマスの流れ</b>か、舟のまわり8マスの<b>かじ板</b>を、右か左に90°まわす。まわすと、舟は流れにのって、岩・川のはし・もう1そうの舟・同じところに来るまで進む</li>
+  <li>荷物の上を通ると舟にのる。<b>自分の岸</b>（手前は下、向こうは上）につくと、のせた荷物が点になる。相手の岸に流されると、のせた荷物は川に落ちる</li>
+  <li>荷物をひろうと、べつの場所に次の荷物が出る。先に<b>5つ</b>運んだほうの勝ち（後手にも同じ回数打たせる）。40手で終わり</li>
+  <li>相手がさっきまわしたかじ板は、すぐにはまわせない。<b>しお</b>のマスは、1手ごとに流れが反対になる</li>
+ </ul></div>
+ <h2 class="sh">これまでの結果</h2>
+ <div class="list histL"></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-setup" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="suTtl"></div><span style="width:40px"></span></div>
+ <div class="box" id="suCpuBox"><h3>CPUの強さ</h3><div class="opt" id="suLv"></div></div>
+ <div class="box"><h3>川</h3><div class="opt" id="suRiver"></div><p class="tiny" id="suRiverTx"></p></div>
+ <div class="box" id="suFaceBox"><h3>すわりかた</h3><div class="opt" id="suFace"><button data-f="1">向かい合わせ<small>机において上と下から</small></button><button data-f="0">ならんで<small>上の人の文字も正しい向き</small></button></div></div>
+ <div class="pbar" style="margin-top:14px"><button class="btn shu" id="suGo">はじめる</button></div>
+ <p class="tiny" style="text-align:center">あなたは手前（下・朱色の舟）。朱色の舟は上から出て、下の岸へ荷物を運びます</p>
+</section>
+
+<section id="s-play" hidden>
+ <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24" id="sndIc"></svg></button></div>
+ <div class="pnl" id="pn1" style="--pc:var(--take)"></div>
+ <div class="msg flip" id="msg1" hidden></div>
+ <div class="mid" id="midInfo"></div>
+ <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas></div>
+ <div class="msg" id="msg0"></div>
+ <div class="pnl" id="pn0" style="--pc:var(--shu)"></div>
+ <div class="tools" id="plTools">
+  <button class="tl" id="tUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>もどす</button>
+  <button class="tl" id="tReset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>はじめから</button>
+  <button class="tl" id="tHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ヒント</button>
+  <button class="tl" id="tRule"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>きまり</button>
+ </div>
+ <div id="resArea" hidden>
+  <div class="res"><div class="stars on" id="rsStars"></div><div class="big" id="rsBig"></div><div class="rn" id="rsN"></div><p class="rd" id="rsD"></p><ul class="why" id="rsWhy"></ul></div>
+  <div class="pbar" id="rsBtns" style="display:grid;gap:8px;margin-top:12px"></div>
+  <div id="rsCmp"></div>
+  <div id="rsShare"></div>
+ </div>
+</section>
+
+<section id="s-sum" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="sumTtl">きょうの三渡し</div><span style="width:40px"></span></div>
+ <div class="tot"><div class="tiny" id="sumSub" style="margin:0"></div><div class="stars on" id="sumN"></div><div class="tn" id="sumT"></div><p class="rd" id="sumD"></p></div>
+ <div class="sumg" id="sumG"></div>
+ <div id="sumCmp"></div>
+ <div id="sumShare"></div>
+ <div class="pbar" style="margin-top:12px"><button class="btn ghost" data-home>ホームへ</button></div>
+</section>
+
+<section id="s-stages" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">渡し場めぐり</div><span style="width:40px"></span></div>
+ <p class="tiny" style="text-align:center;margin:0">それぞれの川は、1問ずつ順にひらきます　<b id="stgTot"></b></p>
+ <div id="chapL"></div>
+</section>
+
+<section id="s-view" hidden>
+ <div class="bar"><button class="ib" data-home aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">わたし舟</div><span style="width:40px"></span></div>
+ <div id="vwBox"></div>
+ <div class="pbar" style="margin-top:12px"><button class="btn shu" id="vwTry">同じ川に挑戦する</button></div>
+ <div class="pbar" style="margin-top:8px"><button class="btn ghost" data-home>ホームへ</button></div>
+ <div class="ftbox"></div>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ===== わたし舟：しくみ（画面に関係しない部分。node でも動く） =====
+function hs(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function rng(s){var a=hs(String(s))||1;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function pick(R,a){return a[Math.floor(R()*a.length)]}
+function shuf(R,a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function pc(m){var n=0;while(m){n+=m&1;m>>>=1}return n}
+// 向き：0=上 1=右 2=下 3=左
+var DR=[-1,0,1,0],DC=[0,1,0,-1];
+// マス：0=川 1=かじ板（となりからでも、さおでまわせる） 2=岩 3=しお（1手ごとに向きが反対になる）
+var T_W=0,T_K=1,T_R=2,T_T=3;
+// 舟のいるマスの流れは、さおでまわせる。かじ板は、舟のまわり（8マス）からまわせる。
+// P={W,H,t:[],d:[],pk:[マス],st:[手前の舟の出発,向こうの舟の出発]}
+// S={d:[全マスの向き],ph,b:[舟,舟],on:荷物ビット,cr:[積み荷,積み荷],sc:[点,点],turn,last:相手が最後にまわしたマス,n,docks,lost,del}
+var REACH=1,GOAL=5,MAXT=40,FIRSTRULE=0;
+function initS(P){return{d:P.d.slice(),ph:0,b:[P.st[0],P.st[1]],pk:P.pk.slice(),nx:0,cr:[0,0],sc:[0,0],turn:0,last:-1,n:0,docks:0,lost:0,del:0}}
+function cloneS(S){return{d:S.d.slice(),ph:S.ph,b:S.b.slice(),pk:S.pk.slice(),nx:S.nx,cr:S.cr.slice(),sc:S.sc.slice(),turn:S.turn,last:S.last,n:S.n,docks:S.docks,lost:S.lost,del:S.del}}
+function dirAt(P,S,i){return P.t[i]===T_T&&S.ph?(S.d[i]+2)%4:S.d[i]}
+function flow(P,S,p){var W=P.W,H=P.H,b=S.b[p],ob=S.b[1-p],path=[b],seen={},got=[],end="stop",why="rock";seen[b]=1;
+ for(var g=0;g<80;g++){var d=dirAt(P,S,b),r=Math.floor(b/W)+DR[d],c=b%W+DC[d];
+  if(r<0){end="top";break}if(r>=H){end="bot";break}
+  if(c<0||c>=W){why="edge";break}
+  var n=r*W+c;if(P.t[n]===T_R){why="rock";break}if(n===ob){why="boat";break}
+  if(seen[n]){why="loop";break}
+  seen[n]=1;b=n;path.push(b);if(S.pk.indexOf(n)>=0)got.push(n)}
+ return{path:path,end:end,got:got,why:why}}
+function near(P,a,c){return Math.abs(Math.floor(a/P.W)-Math.floor(c/P.W))<=REACH&&Math.abs(a%P.W-c%P.W)<=REACH}
+// まわせるマス
+function turnable(P,S,p,solo){var b=S.b[p],a=[];if(b<0)return a;if(!solo&&S.n===0&&FIRSTRULE)return[b];
+ for(var i=0;i<P.W*P.H;i++){if(i===b){a.push(i);continue}if(P.t[i]===T_K&&near(P,b,i)&&i!==S.last)a.push(i)}return a}
+function legal(P,S,p,solo){var a=[];turnable(P,S,p,solo).forEach(function(c){a.push({c:c,r:1});a.push({c:c,r:-1})});return a}
+// 手を打つ：res.dock 1=自分の岸 0=相手の岸（流された） -1=川の中
+// 荷物：拾うと、決まった順番の場所に次の荷物が出る（ふたりの勝負だけ）
+function spawn(P,S){if(!P.seq)return null;for(var g=0;g<P.seq.length;g++){var c=P.seq[S.nx%P.seq.length];S.nx++;if(S.pk.indexOf(c)<0&&S.b[0]!==c&&S.b[1]!==c){S.pk.push(c);return c}}return null}
+function play(P,S,m,solo){var p=solo?0:S.turn;S.d[m.c]=(S.d[m.c]+m.r+4)%4;var F=flow(P,S,p),res={F:F,p:p,dock:-1,pts:0,m:m,spawn:[]};
+ F.got.forEach(function(c){S.pk.splice(S.pk.indexOf(c),1);S.cr[p]++});S.last=solo?-1:m.c;
+ if(F.end==="stop")S.b[p]=F.path[F.path.length-1];
+ else{var home=p===0?"bot":"top";res.cargo=S.cr[p];
+  if(F.end===home){res.dock=1;res.pts=S.cr[p];S.sc[p]+=res.pts;S.del+=S.cr[p];S.docks++}else{res.dock=0;S.lost+=S.cr[p]?1:0;if(solo)S.lost=1}
+  S.cr[p]=0;S.b[p]=P.st[p];if(!solo&&S.b[1-p]===P.st[p]){res.wait=1;S.b[p]=-1}}
+ if(!solo&&S.b[1-p]===-1&&S.b[p]!==P.st[1-p])S.b[1-p]=P.st[1-p];
+ F.got.forEach(function(){var c=spawn(P,S);if(c!=null)res.spawn.push(c)});
+ S.ph^=1;S.n++;if(!solo)S.turn^=1;return res}
+// ---------- ひとりの問題：荷物をぜんぶ手前の岸へ ----------
+function initP(P){var S=initS(P);S.b=[P.st[0],-99];return S}
+function skey(P,S){return S.b[0]+"|"+S.ph+"|"+S.pk.join(",")+"|"+S.cr[0]+"|"+S.d.join("")}
+function solve(P,S0,maxD,cap){cap=cap||200000;if(S0.lost)return null;var q=[cloneS(S0)],par=[{p:-1,m:null}],seen=new Set([skey(P,S0)]),qi=0,lv=[0];
+ while(qi<q.length){var S=q[qi],dep=lv[qi];if(dep>=maxD){qi++;continue}
+  var ms=legal(P,S,0,true);for(var i=0;i<ms.length;i++){var T=cloneS(S),r=play(P,T,ms[i],true);if(r.dock===0)continue;
+   if(r.dock===1&&T.pk.length===0&&T.cr[0]===0){var path=[ms[i]],x=qi;while(par[x].p>=0){path.unshift(par[x].m);x=par[x].p}return{n:dep+1,moves:path,states:q.length}}
+   var k=skey(P,T);if(seen.has(k))continue;seen.add(k);q.push(T);par.push({p:qi,m:ms[i]});lv.push(dep+1);if(q.length>cap)return{n:-1,cap:1}}
+  qi++}
+ return null}
+function genPuzzle(o,seed){var R=rng("wb:"+seed);for(var t=0;t<(o.tries||300);t++){var P=tryPuzzle(o,R);if(P)return P}
+ var o2=Object.assign({},o,{par:[1,o.par[1]+3],needK:0});for(t=0;t<200;t++){P=tryPuzzle(o2,R);if(P)return P}
+ var o3={W:4,H:4,k:[1,1],rock:[0,1],pk:[0,0],par:[1,12]};for(t=0;t<500;t++){P=tryPuzzle(o3,R);if(P)return P}return null}
+function tryPuzzle(o,R){var W=o.W,H=o.H,N=W*H,P={W:W,H:H,t:[],d:[],pk:[],st:[0,-99]};
+ for(var i=0;i<N;i++){P.t.push(T_W);P.d.push(0)}
+ var sc=Math.floor(R()*W);P.st[0]=sc;
+ var cells=shuf(R,range(N).filter(function(i){return i!==sc}));
+ function rn(a){return a?a[0]+Math.floor(R()*(a[1]-a[0]+1)):0}
+ var nk=rn(o.k),nr=rn(o.rock),nt=rn(o.tide),np=rn(o.pk),ci=0;
+ for(var a=0;a<nk;a++)P.t[cells[ci++]]=T_K;
+ for(a=0;a<nr;a++)P.t[cells[ci++]]=T_R;
+ for(a=0;a<nt;a++)P.t[cells[ci++]]=T_T;
+ var wat=cells.slice(ci).filter(function(i){return P.t[i]!==T_R&&Math.floor(i/W)>0});if(wat.length<np)return null;
+ P.pk=shuf(R,wat).slice(0,np);
+ var dn=o.dn==null?.24:o.dn,up=o.up==null?.1:o.up,base=[];for(var r0=0;r0<H;r0++)base.push(R()<.5?1:3);
+ for(i=0;i<N;i++){var x=R(),r1=Math.floor(i/W);P.d[i]=x<dn?2:x<dn+up?0:x<dn+up+.1?(base[r1]+2)%4:base[r1];if(P.t[i]===T_K)P.d[i]=Math.floor(R()*4);if(P.t[i]===T_T)P.d[i]=R()<.5?0:2}
+ var S=initP(P),F0=flow(P,S,0);if(F0.end!=="stop")return null;
+ var sol=solve(P,S,o.par[1],o.cap||60000);if(!sol||sol.n<o.par[0])return null;
+ // かじ板を使わずに解ける問題は、かじ板の意味がないのではぶく
+ if(o.needK){var useK=sol.moves.filter(function(m){return P.t[m.c]===T_K}).length;if(useK<o.needK)return null}
+ P.par=sol.n;P.sol=sol.moves;return P}
+// ---------- ふたりの勝負（舟は2そう。自分の舟を自分の岸へ） ----------
+function mirI(P,i){var r=Math.floor(i/P.W),c=i%P.W;return(P.H-1-r)*P.W+(P.W-1-c)}
+function genDuel(seed,opt){opt=Object.assign({dn:.22,up:.22,k:.36,rock:.05,tide:0,kmin:7,kmax:16,pairs:2},opt||{});var R=rng("wd:"+seed);for(var t=0;t<400;t++){var P=tryDuel(R,opt);if(P)return P}opt.nocheck=1;return tryDuel(R,opt)}
+function tryDuel(R,opt){var W=5,H=7,N=W*H,P={W:W,H:H,t:[],d:[],pk:[],duel:1,st:[2,32]};
+ for(var i=0;i<N;i++){P.t.push(T_W);P.d.push(0)}
+ var half=[];for(i=0;i<N;i++){var r=Math.floor(i/W),c=i%W;if(r<3||(r===3&&c<2))half.push(i)}
+ var kr=opt.k,rr=opt.rock,tr=opt.tide,base=[R()<.5?1:3,R()<.5?1:3,R()<.5?1:3,R()<.5?1:3];
+ half.forEach(function(i){var x=R(),t=x<kr?T_K:x<kr+rr?T_R:x<kr+rr+tr?T_T:T_W,y=R(),r=Math.floor(i/W);
+  var d=y<opt.dn?2:y<opt.dn+opt.up?0:y<opt.dn+opt.up+.1?(base[r]+2)%4:base[r];if(t===T_K)d=Math.floor(R()*4);if(t===T_T)d=R()<.5?0:2;
+  P.t[i]=t;P.d[i]=d;var m=mirI(P,i);P.t[m]=t;P.d[m]=(d+2)%4});
+ P.t[17]=T_K;P.d[17]=R()<.5?1:3;
+ [2,32].forEach(function(i){if(P.t[i]===T_R)P.t[i]=T_W});
+ var wat=half.filter(function(i){return P.t[i]!==T_R&&i!==2&&Math.floor(i/W)>=1});if(wat.length<2)return null;
+ var a=shuf(R,wat),np=opt.pairs||1;P.pk=[];for(var q0=0;q0<np;q0++){P.pk.push(a[q0]);P.pk.push(mirI(P,a[q0]))}P.seq=[];for(var q=np;q<a.length&&P.seq.length<24;q++){P.seq.push(a[q]);P.seq.push(mirI(P,a[q]))}if(P.seq.length<8)return null;
+ var nk=P.t.filter(function(t){return t===T_K}).length;if(nk<opt.kmin||nk>opt.kmax)return null;
+ var S=initS(P),ms=legal(P,S,0);for(var j=0;j<ms.length;j++){var T=cloneS(S);if(play(P,T,ms[j]).dock===1)return null}
+ if(!opt.nocheck){var tests=[[2,2,2,4],[1,1,25,3],[3,3,2,3],[4,4,1,3]];for(var z=0;z<tests.length;z++){var T2=tests[z],g=selfPlay(P,T2[0],T2[1],R,T2[2]);if(g.sc[0]+g.sc[1]<T2[3]||g.n<14||Math.abs(g.sc[0]-g.sc[1])>3)return null}P.test=g}
+ return P}
+function prog(P,S,p){if(S.b[p]<0)return 0;var r=Math.floor(S.b[p]/P.W);return p===0?r/(P.H-1):(P.H-1-r)/(P.H-1)}
+function pkNear(P,S,p){var b=S.b[p];if(b<0||!S.pk.length)return 0;var best=99;S.pk.forEach(function(c){var d=Math.abs(Math.floor(c/P.W)-Math.floor(b/P.W))+Math.abs(c%P.W-b%P.W);if(d<best)best=d});return 1/(1+best)}
+function evalS(P,S,me){var op=1-me,v=(S.sc[me]-S.sc[op])*100+(S.cr[me]-S.cr[op])*40;v+=S.cr[me]*prog(P,S,me)*30-S.cr[op]*prog(P,S,op)*30;v+=(S.cr[me]?0:pkNear(P,S,me)*12)-(S.cr[op]?0:pkNear(P,S,op)*12);return v}
+function over(S){return S.n>=MAXT||((S.sc[0]>=GOAL||S.sc[1]>=GOAL)&&S.n%2===0&&winner(S)>=0)}// 先手が先にゴールしても、後手にも同じ回数打たせる
+function search(P,S,depth,me,alpha,beta){if(depth===0||over(S))return evalS(P,S,me)+(over(S)?(S.sc[me]-S.sc[1-me])*1000:0);
+ var ms=legal(P,S,S.turn),best=-1e9;if(!ms.length){var T0=cloneS(S);passTurn(T0);return -search(P,T0,depth-1,1-me,-beta,-alpha)}
+ for(var i=0;i<ms.length;i++){var T=cloneS(S);play(P,T,ms[i]);var v=-search(P,T,depth-1,1-me,-beta,-alpha);if(v>best)best=v;if(best>alpha)alpha=best;if(alpha>=beta)break}return best}
+function cpuMove(P,S,depth,R,noise){var me=S.turn,ms=shuf(R,legal(P,S,me)),best=-1e9,cand=[];
+ for(var i=0;i<ms.length;i++){var T=cloneS(S);play(P,T,ms[i]);var v=-search(P,T,depth-1,1-me,-1e9,1e9)+(noise?R()*noise:0);if(v>best+1e-6){best=v;cand=[ms[i]]}else if(Math.abs(v-best)<1e-6)cand.push(ms[i])}
+ return cand[0]||null}
+// 勝ち：点 → 同点なら運んだ荷物の数。0=手前 1=向こう -1=引き分け
+function winner(S){if(S.sc[0]!==S.sc[1])return S.sc[0]>S.sc[1]?0:1;return-1}
+function passTurn(S){S.turn^=1;S.n++;S.ph^=1}
+function selfPlay(P,d0,d1,R,noise){var S=initS(P),log=[],docks=0;while(!over(S)){var m=cpuMove(P,S,S.turn?d1:d0,R,noise);if(!m){passTurn(S);log.push(null);continue}var r=play(P,S,m);log.push(m);if(r.dock===1)docks++}return{sc:S.sc,docks:docks,n:S.n,log:log,lost:S.lost}}
+
+// ===== ここから画面 =====
+var SITE="https://watashibune.pages.dev/",PROJECT="watashibune",SITE_NAME="わたし舟",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
+var GO="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif",FD="'Kaisei Decol','Hiragino Mincho ProN',serif";
+var DPR=Math.min(3,window.devicePixelRatio||1),RM=false;try{RM=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+var COL=[{c:"#d4572e",d:"#9e3a1b",l:"#f6c2ac",n:"手前",nm:"朱の舟"},{c:"#2f8a68",d:"#1f6049",l:"#bfe6d6",n:"向こう",nm:"若竹の舟"}];
+function $(i){return document.getElementById(i)}
+function atsuUrl(w){return ATSU+"?from="+PROJECT+"_"+w}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
+function copy(t){function ok(){toast("コピーしました")}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("コピーできませんでした")}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function cleanTxt(s,n){return String(s||"").replace(/[\r\n\t<>&"']/g," ").trim().slice(0,n)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function myName(){try{return cleanTxt(localStorage.getItem("lp_nm")||"",10)}catch(e){return""}}
+function setName(n){try{localStorage.setItem("lp_nm",n)}catch(e){}}
+function mkCv(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function jst(){return new Date(Date.now()+9*3600e3)}
+function todayKey(){var d=jst();return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
+function dsLabel(dk){return(+dk.slice(4,6))+"/"+(+dk.slice(6,8))}
+function todayStr(){var d=jst();return d.getUTCFullYear()+"."+(d.getUTCMonth()+1)+"."+d.getUTCDate()}
+function tm(s){s=Math.max(0,Math.round(s));return s>=60?Math.floor(s/60)+"分"+String(s%60).padStart(2,"0")+"秒":s+"秒"}
+var ST=(function(){var d={day:{},st:{},cpu:{},duo:0,hist:[],snd:1,face:1,help:0,lv:1};try{var s=JSON.parse(localStorage.getItem("wtb_v1")||"{}");for(var k in d)if(s[k]!=null)d[k]=s[k]}catch(e){}return d})();
+function save(){try{localStorage.setItem("wtb_v1",JSON.stringify(ST))}catch(e){}}
+function addHist(h){ST.hist=ST.hist.filter(function(x){return x.q!==h.q});ST.hist.unshift(h);ST.hist=ST.hist.slice(0,30);save();renderHist()}
+function starSvg(n,max){var o="";for(var i=0;i<(max||3);i++)o+='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="'+(i<n?"#e2a83a":"rgba(29,47,56,.13)")+'"/></svg>';return o}
+function starTxt(n){return"★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+// ----- 問題と川 -----
+var LV=[{name:"あさの渡し",sub:"やさしい",o:{W:4,H:5,k:[2,3],rock:[1,2],pk:[1,1],par:[3,4],needK:1}},
+ {name:"ひるの渡し",sub:"ふつう",o:{W:5,H:6,k:[3,5],rock:[2,3],pk:[1,2],par:[5,7],needK:2}},
+ {name:"ゆうの渡し",sub:"むずかしい",o:{W:5,H:7,k:[4,6],rock:[2,4],pk:[2,3],tide:[0,1],par:[7,10],needK:2}}];
+var CH=[{name:"はじまりの川",sub:"舟のいるマスをまわして、流れにのる",o:{W:4,H:4,k:[0,1],rock:[1,2],pk:[0,1],par:[2,3]}},
+ {name:"かじ板の川",sub:"となりのかじ板で、行き先を変える",o:{W:4,H:5,k:[2,4],rock:[1,2],pk:[1,1],par:[3,5],needK:1}},
+ {name:"荷物の川",sub:"荷物をぜんぶ、手前の岸へ",o:{W:5,H:6,k:[3,4],rock:[1,3],pk:[2,3],par:[4,7],needK:1}},
+ {name:"しおの川",sub:"しおのマスは、1手ごとに流れが反対になる",o:{W:5,H:6,k:[2,4],rock:[1,3],pk:[1,2],tide:[2,3],par:[5,8],needK:1}},
+ {name:"大川",sub:"広い川で、むだなく運ぶ",o:{W:5,H:7,k:[4,6],rock:[2,4],pk:[2,3],tide:[0,2],par:[7,11],needK:2}}];
+var STG=CH.length*6,PZC={},RVC={};
+function stagePz(i){var k="s"+i;if(!PZC[k])PZC[k]=genPuzzle(CH[Math.floor(i/6)].o,"stage"+i);return PZC[k]}
+function dailyPz(dk,i){var k="d"+dk+i;if(!PZC[k])PZC[k]=genPuzzle(LV[i].o,"day"+dk+"-"+i);return PZC[k]}
+function riverP(code){if(!RVC[code])RVC[code]=genDuel("river:"+code,{tide:hs(code)%3===0?.05:0});return RVC[code]}
+var CPUL=[{name:"さざなみ",sub:"やさしい",d:1,n:30},{name:"かわせ",sub:"ふつう",d:2,n:4},{name:"おおなみ",sub:"つよい",d:4,n:1}];
+function rseed(){var s="",a="abcdefghijkmnpqrstuvwxyz23456789";for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+function riverName(code){return code[0]==="d"?dsLabel(code.slice(1))+" きょうの川":"川 "+code.slice(1).toUpperCase()}
+// ----- 手のしるし（リンク用） -----
+var B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function encM(ms){return ms.map(function(m){return B64[m.c]+(m.r>0?"R":"L")}).join("")}
+function decPz(P,s){// リンクの手順を、はじめから打ちなおして確かめる
+ if(!/^([A-Za-z0-9_-][RL]){1,60}$/.test(s||""))return null;var S=initP(P),ms=[];
+ for(var i=0;i<s.length;i+=2){var c=B64.indexOf(s[i]),m={c:c,r:s[i+1]==="R"?1:-1};if(!legal(P,S,0,true).some(function(x){return x.c===m.c&&x.r===m.r}))return null;var r=play(P,S,m,true);ms.push(m);
+  if(r.dock===0)return null;if(r.dock===1&&!S.pk.length&&!S.cr[0])return i+2===s.length?{moves:ms,n:ms.length}:null}return null}
+// ----- 音（その場でつくる） -----
+var AC=null;
+function tone(f,t0,dur,type,vol,f2){var o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.08,t0+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.start(t0);o.stop(t0+dur+.02)}
+function snd(k,i){if(!ST.snd)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+ if(k==="turn")tone(620,t,.06,"triangle",.05,700);
+ else if(k==="sel")tone(880,t,.05,"sine",.035);
+ else if(k==="step")tone(300+(i||0)*18,t,.07,"sine",.025,240+(i||0)*18);
+ else if(k==="pick"){tone(740,t,.09,"triangle",.07,1100);tone(1100,t+.06,.12,"sine",.05)}
+ else if(k==="dock"){[523,659,784].forEach(function(f,j){tone(f,t+j*.08,.4,"triangle",.07)})}
+ else if(k==="lost")tone(260,t,.35,"sine",.07,140);
+ else if(k==="win"){[523,659,784,1047].forEach(function(f,j){tone(f,t+j*.1,.55,"triangle",.07)})}
+ else tone(400,t,.1,"triangle",.05)}catch(e){}}
+function sndIcon(){$("sndIc").innerHTML=ST.snd?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'}
+$("sndBtn").onclick=function(){ST.snd=ST.snd?0:1;save();sndIcon();if(ST.snd)snd("sel")};sndIcon();
+function buzz(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
+// ===== 絵 =====
+function lay(P,w){var g=w/P.W,bk=Math.round(g*.62);return{g:g,bk:bk,w:w,h:Math.round(P.H*g+bk*2)}}
+function cxy(P,L,i){return{x:(i%P.W+.5)*L.g,y:L.bk+(Math.floor(i/P.W)+.5)*L.g}}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+var ANG=[-Math.PI/2,0,Math.PI/2,Math.PI];
+function drawBank(c,P,L,top,owner){var y=top?0:L.h-L.bk,h=L.bk,w=L.w,R=rng("bank"+top+P.W);
+ var g=c.createLinearGradient(0,y,0,y+h);if(top){g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e3ecef")}else{g.addColorStop(0,"#e3ecef");g.addColorStop(1,"#ffffff")}c.fillStyle=g;c.fillRect(0,y,w,h);
+ // 雪のふち
+ c.fillStyle="rgba(170,200,212,.55)";c.beginPath();var ey=top?y+h:y;c.moveTo(0,ey);for(var x=0;x<=w;x+=w/24)c.lineTo(x,ey+(top?1:-1)*(2+R()*3));c.lineTo(w,ey);c.closePath();c.fill();
+ // 足あと・雪のつぶ
+ c.fillStyle="rgba(150,180,195,.25)";for(var k=0;k<14;k++){c.beginPath();c.arc(R()*w,y+h*(.2+R()*.6),.8+R()*1.4,0,7);c.fill()}
+ if(owner==null){c.fillStyle="rgba(90,110,120,.35)";c.font="700 "+Math.round(h*.3)+"px "+GO;c.textAlign="center";c.textBaseline="middle";c.fillText(top?"向こう岸（流されると失敗）":"",w/2,y+h/2);return}
+ var C=COL[owner];
+ // 桟橋
+ var pw=L.g*.9,px=w/2-pw/2,py=top?y:y+h*.18;c.fillStyle="#b98552";rrect(c,px,py,pw,h*.82,3);c.fill();c.strokeStyle="rgba(90,55,25,.45)";c.lineWidth=1;for(var j=1;j<5;j++){c.beginPath();c.moveTo(px+pw*j/5,py);c.lineTo(px+pw*j/5,py+h*.82);c.stroke()}
+ c.fillStyle=C.c;c.fillRect(px,top?py+h*.82-3:py,pw,3)}
+function drawLanterns(c,P,L,top,owner,lit,max,t){var y=top?L.bk*.42:L.h-L.bk*.42,C=COL[owner],n=max,sp=Math.min(L.g*.48,(L.w*.36)/n),xs=[];
+ for(var i=0;i<n;i++){var side=i%2?1:-1,k=Math.floor(i/2)+1;xs.push(L.w/2+side*(L.g*.45+k*sp-sp*.4))}
+ xs.sort(function(a,b){return top?b-a:a-b});
+ xs.forEach(function(x,i){var on=i<lit,r=Math.max(3,L.g*.11);if(on){var gl=c.createRadialGradient(x,y,0,x,y,r*3.2);gl.addColorStop(0,"rgba(255,214,140,.75)");gl.addColorStop(1,"rgba(255,214,140,0)");c.fillStyle=gl;c.beginPath();c.arc(x,y,r*3.2,0,7);c.fill()}
+  c.fillStyle=on?"#ffd27a":"rgba(255,255,255,.9)";c.strokeStyle=on?C.c:"rgba(90,110,120,.45)";c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,r*.85,r,0,0,7);c.fill();c.stroke();c.fillStyle=on?C.d:"rgba(90,110,120,.5)";c.fillRect(x-r*.5,y-r-1.6,r,1.8);c.fillRect(x-r*.5,y+r-.2,r,1.8)})}
+function drawRock(c,x,y,s,seed){var R=rng("rock"+seed);c.save();c.fillStyle="rgba(10,40,55,.35)";c.beginPath();c.ellipse(x+s*.06,y+s*.16,s*.9,s*.62,0,0,7);c.fill();
+ var pts=[];for(var i=0;i<9;i++){var a=i/9*6.283,rr=s*(.78+R()*.22);pts.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr*.78])}
+ c.fillStyle="#7d8a8f";c.beginPath();pts.forEach(function(p,i){if(i)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])});c.closePath();c.fill();
+ c.fillStyle="#f7fafb";c.beginPath();c.moveTo(pts[5][0],pts[5][1]);for(var j=5;j<=8;j++)c.lineTo(pts[j][0],pts[j][1]-s*.08);c.lineTo(pts[0][0],pts[0][1]-s*.25);c.quadraticCurveTo(x,y-s*.15,pts[4][0],pts[4][1]-s*.1);c.closePath();c.fill();
+ c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=1;c.beginPath();c.arc(x-s*.2,y+s*.1,s*.25,2.4,3.6);c.stroke();c.restore()}
+function drawStatic(c,P,L,mode){var g=L.g;
+ var wg=c.createLinearGradient(0,L.bk,0,L.h-L.bk);wg.addColorStop(0,"#2b7893");wg.addColorStop(.5,"#236a83");wg.addColorStop(1,"#1d5c72");c.fillStyle=wg;c.fillRect(0,L.bk,L.w,L.h-L.bk*2);
+ var R=rng("water"+P.W+P.H);for(var i=0;i<P.W*P.H;i++){var q=cxy(P,L,i);c.fillStyle="rgba(255,255,255,"+(R()*.04).toFixed(3)+")";c.fillRect(q.x-g/2,q.y-g/2,g,g)}
+ c.strokeStyle="rgba(255,255,255,.07)";c.lineWidth=1;for(var x=1;x<P.W;x++){c.beginPath();c.moveTo(x*g,L.bk);c.lineTo(x*g,L.h-L.bk);c.stroke()}for(var y=1;y<P.H;y++){c.beginPath();c.moveTo(0,L.bk+y*g);c.lineTo(L.w,L.bk+y*g);c.stroke()}
+ for(i=0;i<P.W*P.H;i++)if(P.t[i]===T_T){q=cxy(P,L,i);c.fillStyle="rgba(150,215,230,.22)";c.fillRect(q.x-g/2+1,q.y-g/2+1,g-2,g-2);c.strokeStyle="rgba(255,230,160,.45)";c.setLineDash([3,3]);c.strokeRect(q.x-g/2+3,q.y-g/2+3,g-6,g-6);c.setLineDash([])}
+ drawBank(c,P,L,true,mode==="duel"?1:null);drawBank(c,P,L,false,0);
+ c.fillStyle="rgba(10,40,55,.25)";c.fillRect(0,L.bk,L.w,3);c.fillRect(0,L.h-L.bk-3,L.w,3);
+ for(i=0;i<P.W*P.H;i++)if(P.t[i]===T_R){q=cxy(P,L,i);drawRock(c,q.x,q.y,g*.36,i+P.W*7)}}
+function chev(c,x,y,a,s,al){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=al;c.beginPath();c.moveTo(-s*.5,-s*.55);c.lineTo(s*.15,0);c.lineTo(-s*.5,s*.55);c.stroke();c.restore()}
+function drawFlowCell(c,q,g,d,t,tide){var a=ANG[d],off=t==null?.35:(t*.55)%1;c.strokeStyle=tide?"#ffe6a6":"rgba(222,245,252,.85)";c.lineWidth=Math.max(1.6,g*.045);c.lineCap="round";c.lineJoin="round";
+ for(var k=0;k<2;k++){var u=((k*.5+off)%1)-.5,al=Math.sin((u+.5)*Math.PI);chev(c,q.x+Math.cos(a)*u*g*.72,q.y+Math.sin(a)*u*g*.72,a,g*.2,al*.8)}}
+function drawKaji(c,q,g,ang,hi,dim){var r=g*.36;c.save();c.translate(q.x,q.y);
+ c.fillStyle="rgba(10,40,55,.35)";c.beginPath();c.arc(1.5,3,r,0,7);c.fill();
+ var gr=c.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);gr.addColorStop(0,"#dcae78");gr.addColorStop(1,"#a8723e");c.fillStyle=gr;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+ c.strokeStyle="#6e4520";c.lineWidth=Math.max(1.5,g*.04);c.stroke();c.strokeStyle="rgba(255,235,200,.45)";c.lineWidth=1;c.beginPath();c.arc(0,0,r*.72,0,7);c.stroke();
+ c.fillStyle="#6e4520";for(var k=0;k<4;k++){var aa=k*Math.PI/2+Math.PI/4;c.beginPath();c.arc(Math.cos(aa)*r*.86,Math.sin(aa)*r*.86,g*.025,0,7);c.fill()}
+ c.rotate(ang);c.strokeStyle=hi?"#fff":"#fff3d8";c.fillStyle=c.strokeStyle;c.lineWidth=Math.max(2.4,g*.075);c.lineCap="round";c.lineJoin="round";
+ c.beginPath();c.moveTo(-r*.5,0);c.lineTo(r*.32,0);c.stroke();c.beginPath();c.moveTo(r*.62,0);c.lineTo(r*.12,-r*.36);c.lineTo(r*.12,r*.36);c.closePath();c.fill();
+ if(dim){c.fillStyle="rgba(30,40,45,.35)";c.beginPath();c.arc(0,0,r,0,7);c.fill()}c.restore()}
+var PKT=4;
+function drawPk(c,x,y,s,kind,al){c.save();c.globalAlpha=al==null?1:al;c.translate(x,y);c.fillStyle="rgba(10,40,55,.3)";c.beginPath();c.ellipse(0,s*.62,s*.7,s*.22,0,0,7);c.fill();
+ if(kind===0){c.fillStyle="#f08a2c";c.beginPath();c.arc(0,0,s*.6,0,7);c.fill();c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.arc(-s*.2,-s*.2,s*.18,0,7);c.fill();c.fillStyle="#3f8a4f";c.beginPath();c.ellipse(s*.22,-s*.6,s*.26,s*.12,-.5,0,7);c.fill()}
+ else if(kind===1){c.fillStyle="#fffaf0";c.strokeStyle="#c9bfae";c.lineWidth=1;c.beginPath();c.ellipse(0,s*.22,s*.68,s*.34,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(0,-s*.18,s*.5,s*.28,0,0,7);c.fill();c.stroke();c.fillStyle="#f08a2c";c.beginPath();c.arc(0,-s*.5,s*.2,0,7);c.fill()}
+ else if(kind===2){c.fillStyle="#fffdf7";c.strokeStyle="#cdbfa8";c.lineWidth=1;c.save();c.rotate(-.12);c.fillRect(-s*.6,-s*.45,s*1.2,s*.9);c.strokeRect(-s*.6,-s*.45,s*1.2,s*.9);c.fillStyle="#d4572e";c.fillRect(-s*.6,-s*.06,s*1.2,s*.12);c.fillRect(-s*.06,-s*.45,s*.12,s*.9);c.restore()}
+ else{c.fillStyle="#b9824d";rrect(c,-s*.5,-s*.55,s,s*1.1,s*.3);c.fill();c.fillStyle="#7a4e26";c.fillRect(-s*.52,-s*.3,s*1.04,s*.12);c.fillRect(-s*.52,s*.2,s*1.04,s*.12);c.fillStyle="#d4572e";c.beginPath();c.arc(0,-s*.02,s*.16,0,7);c.fill()}
+ c.restore()}
+function pkKind(i){return hs("pk"+i)%PKT}
+function drawBoat(c,x,y,a,g,p,cargo,al,pulse){var C=COL[p],L0=g*.4,W0=g*.2;c.save();c.globalAlpha=al==null?1:al;c.translate(x,y);c.rotate(a+Math.PI/2);
+ if(pulse){c.strokeStyle=C.l;c.lineWidth=2;c.globalAlpha=(al==null?1:al)*(.35+.35*Math.sin(pulse*5));c.beginPath();c.ellipse(0,0,W0*1.9,L0*1.25,0,0,7);c.stroke();c.globalAlpha=al==null?1:al}
+ c.fillStyle="rgba(10,40,55,.35)";c.beginPath();c.ellipse(2,3,W0*1.05,L0*1.02,0,0,7);c.fill();
+ // 波のあと
+ c.strokeStyle="rgba(230,248,255,.5)";c.lineWidth=1.2;c.beginPath();c.moveTo(-W0*1.1,L0*.9);c.quadraticCurveTo(0,L0*1.35,W0*1.1,L0*.9);c.stroke();
+ c.fillStyle="#8d5a32";c.beginPath();c.moveTo(0,-L0);c.bezierCurveTo(W0*1.15,-L0*.55,W0*1.05,L0*.65,W0*.7,L0*.95);c.lineTo(-W0*.7,L0*.95);c.bezierCurveTo(-W0*1.05,L0*.65,-W0*1.15,-L0*.55,0,-L0);c.closePath();c.fill();
+ c.strokeStyle=C.c;c.lineWidth=Math.max(2,g*.05);c.stroke();
+ c.fillStyle="#c79a68";c.beginPath();c.moveTo(0,-L0*.72);c.bezierCurveTo(W0*.8,-L0*.4,W0*.72,L0*.55,W0*.48,L0*.76);c.lineTo(-W0*.48,L0*.76);c.bezierCurveTo(-W0*.72,L0*.55,-W0*.8,-L0*.4,0,-L0*.72);c.closePath();c.fill();
+ c.strokeStyle="rgba(90,55,25,.5)";c.lineWidth=1;c.beginPath();c.moveTo(-W0*.6,L0*.1);c.lineTo(W0*.6,L0*.1);c.stroke();
+ for(var k=0;k<Math.min(cargo,4);k++){c.fillStyle=["#f08a2c","#fffaf0","#d4572e","#b9824d"][k%4];c.beginPath();c.arc((k%2?1:-1)*W0*.3,-L0*.25+Math.floor(k/2)*L0*.42,W0*.26,0,7);c.fill()}
+ c.fillStyle=C.c;c.beginPath();c.arc(0,L0*.55,W0*.2,0,7);c.fill();
+ c.restore();if(cargo>4){c.save();c.fillStyle="#fff";c.font="900 "+Math.round(g*.2)+"px "+GO;c.textAlign="center";c.fillText("×"+cargo,x,y-g*.38);c.restore()}}
+// ----- 見えている状態（アニメ用） -----
+function mkView(P,S,mode){var L0=null;return{P:P,S:S,vs:cloneS(S),mode:mode,seq:[],cur:null,fx:[],sel:null,prev:null,turnable:[],L:L0,bg:null,human:true}}
+function viewDir(V,i){var P=V.P,vs=V.vs;if(V.cur&&V.cur.k==="turn"&&V.cur.c===i)return null;return P.t[i]===T_T&&vs.ph?(vs.d[i]+2)%4:vs.d[i]}
+function drawView(c,V,L,now){var P=V.P,vs=V.vs,g=L.g,t=RM?null:now/1000,cur=V.cur,p0;
+ c.drawImage(V.bg,0,0,L.w,L.h);
+ if(V.mode==="duel"){drawLanterns(c,P,L,false,0,Math.min(GOAL,vs.sc[0]),GOAL,t);drawLanterns(c,P,L,true,1,Math.min(GOAL,vs.sc[1]),GOAL,t)}
+ else drawLanterns(c,P,L,false,0,vs.del,Math.max(1,P.pk.length),t);
+ var selDir=V.sel&&V.prevDir!=null?V.prevDir:null;
+ for(var i=0;i<P.W*P.H;i++){if(P.t[i]===T_R)continue;var q=cxy(P,L,i),d=viewDir(V,i),isSel=V.sel&&V.sel.c===i;
+  if(P.t[i]===T_K){var ang;if(d==null){var k=(now-cur.t0)/cur.dur,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ang=ANG[cur.from]+(cur.delta*Math.PI/2)*clamp(e,0,1)}else ang=isSel?ANG[selDir]:ANG[d];drawKaji(c,q,g,ang,isSel)}
+  else{var dd=d;if(d==null){var k2=(now-cur.t0)/cur.dur;dd=k2<.5?cur.from:(cur.from+cur.delta+4)%4}if(isSel)dd=selDir;drawFlowCell(c,q,g,dd,t,P.t[i]===T_T)}}
+ // まわせるマス
+ if(V.turnable.length&&!cur){var pl=.55+.35*Math.sin((t||0)*4);V.turnable.forEach(function(i){var q=cxy(P,L,i),sel=V.sel&&V.sel.c===i;c.save();c.strokeStyle=sel?"#ffd36b":"rgba(255,211,107,"+pl.toFixed(2)+")";c.lineWidth=sel?3:2;if(!sel)c.setLineDash([4,4]);rrect(c,q.x-g*.46,q.y-g*.46,g*.92,g*.92,g*.16);c.stroke();c.restore()})}
+ // 荷物
+ vs.pk.forEach(function(i){var q=cxy(P,L,i),bob=t==null?0:Math.sin(t*2+i)*g*.025,fx=V.fx.filter(function(f){return f.k==="spawn"&&f.c===i})[0],al=1,sc=1;if(fx){var u=clamp((now-fx.t0)/450,0,1);al=u;sc=.4+.6*u}drawPk(c,q.x+g*.2,q.y-g*.2+bob,g*.17*sc,pkKind(i),al)});
+ // 予想の道すじ
+ if(V.prev&&!cur){var pr=V.prev,C=COL[V.sel.p];c.save();c.strokeStyle=C.l;c.lineWidth=Math.max(2.5,g*.07);c.setLineDash([g*.08,g*.11]);c.lineCap="round";c.beginPath();pr.path.forEach(function(i,j){var q=cxy(P,L,i);if(j)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y)});
+  var lq=cxy(P,L,pr.path[pr.path.length-1]),ex=null;if(pr.end!=="stop"){ex={x:lq.x,y:pr.end==="top"?L.bk*.5:L.h-L.bk*.5};c.lineTo(ex.x,ex.y)}c.stroke();c.setLineDash([]);
+  var ep=ex||lq;c.fillStyle=pr.good?"#ffd36b":pr.bad?"#ff8a7a":C.l;c.beginPath();c.arc(ep.x,ep.y,g*.1,0,7);c.fill();
+  pr.got.forEach(function(i){var q=cxy(P,L,i);c.strokeStyle="#ffd36b";c.lineWidth=2;c.beginPath();c.arc(q.x+g*.2,q.y-g*.2,g*.17,0,7);c.stroke()});
+  if(pr.end!=="stop"){c.font="900 "+Math.round(g*.24)+"px "+GO;c.textAlign="center";c.textBaseline="middle";var tx=pr.win?"クリア！":pr.good?(pr.solo?(pr.pts?"+"+pr.pts+"（まだ残っている）":"荷物がまだ残っている"):pr.pts?"+"+pr.pts:"岸へもどる"):pr.bad?"流される":"";if(tx){var ty=pr.end==="top"?L.bk*.5:L.h-L.bk*.5,tw=c.measureText(tx).width+16;c.fillStyle=pr.bad?"#c8402a":"#1d2f38";rrect(c,ep.x+g*.2,ty-g*.18,tw,g*.36,g*.18);c.fill();c.fillStyle="#fff";c.fillText(tx,ep.x+g*.2+tw/2,ty+1)}}
+  c.restore()}
+ // 舟
+ for(var p=0;p<2;p++){var b=vs.b[p];if(b<0)continue;if(V.mode!=="duel"&&p===1)continue;var pos=null,a;
+  if(cur&&cur.k==="flow"&&cur.p===p){var path=cur.path,u=(now-cur.t0)/cur.per,j=Math.min(path.length-1,Math.floor(u)),f=clamp(u-j,0,1),A=cxy(P,L,path[j]),B=j+1<path.length?cxy(P,L,path[j+1]):null;
+   if(B){var ee=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;pos={x:A.x+(B.x-A.x)*ee,y:A.y+(B.y-A.y)*ee};a=Math.atan2(B.y-A.y,B.x-A.x)}else{pos=A;a=cur.lastA!=null?cur.lastA:ANG[viewDir(V,path[j])||0]}cur.lastA=a}
+  else if(cur&&cur.k==="dock"&&cur.p===p){var u2=clamp((now-cur.t0)/cur.dur,0,1),A2=cur.from;pos={x:A2.x,y:A2.y+(cur.toY-A2.y)*u2};a=cur.toY<A2.y?-Math.PI/2:Math.PI/2;drawBoat(c,pos.x,pos.y,a,g,p,cur.cargo,1-u2*.9);continue}
+  else{pos=cxy(P,L,b);var d0=viewDir(V,b);if(d0==null&&cur)d0=cur.from;a=ANG[d0==null?2:d0];if(V.boatA&&V.boatA[p]!=null&&!(V.sel&&V.sel.c===b))a=V.boatA[p]}
+  var tp=V.mode==="duel"&&!cur&&vs.turn===p&&V.turnable.length?(t||0):0;
+  drawBoat(c,pos.x,pos.y,a,g,p,vs.cr[p],1,tp)}
+ // こうか
+ V.fx=V.fx.filter(function(f){return now-f.t0<(f.dur||900)});
+ V.fx.forEach(function(f){var u=(now-f.t0)/(f.dur||900);if(f.k==="pop"){c.save();c.globalAlpha=1-u;c.fillStyle=f.col||"#fff";c.font="900 "+Math.round(g*.32)+"px "+GO;c.textAlign="center";c.fillText(f.tx,f.x,f.y-u*g*.6);c.restore()}
+  else if(f.k==="ring"){c.save();c.globalAlpha=(1-u)*.8;c.strokeStyle=f.col||"#ffd36b";c.lineWidth=3;c.beginPath();c.arc(f.x,f.y,g*(.2+u*.6),0,7);c.stroke();c.restore()}
+  else if(f.k==="splash"){c.save();c.globalAlpha=(1-u);c.fillStyle="rgba(230,248,255,.9)";for(var s=0;s<8;s++){var aa=s/8*6.283;c.beginPath();c.arc(f.x+Math.cos(aa)*g*u*.5,f.y+Math.sin(aa)*g*u*.35,g*.04,0,7);c.fill()}c.restore()}})}
+// アニメの進行
+function runSeq(V,steps,done){V.seq=steps.slice();V.done=done;nextStep(V,performance.now())}
+function nextStep(V,now){var s=V.seq.shift();V.cur=s||null;if(!s){var d=V.done;V.done=null;if(d)d();return}s.t0=now;if(s.start)s.start(now)}
+function tickView(V,now){var cur=V.cur;if(!cur)return;
+ if(cur.k==="flow"){var u=(now-cur.t0)/cur.per,j=Math.floor(u);while(cur.passed<Math.min(j,cur.path.length-1)){cur.passed++;var cell=cur.path[cur.passed];if(cur.onCell)cur.onCell(cell,cur.passed)}if(u>=cur.path.length-1+.15){if(cur.end)cur.end(now);nextStep(V,now)}return}
+ if(now-cur.t0>=cur.dur){if(cur.end)cur.end(now);nextStep(V,now)}}
+// 1手ぶんのアニメを組む（S は打ったあとの状態、res は play の結果）
+function animMove(V,before,m,res,after,cb){var P=V.P,L=V.L,p=res.p,F=res.F,steps=[],fast=RM;
+ V.vs=cloneS(before);V.sel=null;V.prev=null;V.turnable=[];
+ var oldD=before.d[m.c];
+ steps.push({k:"turn",c:m.c,from:P.t[m.c]===T_T&&before.ph?(oldD+2)%4:oldD,delta:m.r,dur:fast?1:200,start:function(){snd("turn")},end:function(){V.vs.d[m.c]=(oldD+m.r+4)%4}});
+ if(F.path.length>1)steps.push({k:"flow",p:p,path:F.path,per:fast?1:Math.max(70,150-F.path.length*4),passed:0,
+  onCell:function(cell,j){snd("step",j);var ix=V.vs.pk.indexOf(cell);if(ix>=0){V.vs.pk.splice(ix,1);V.vs.cr[p]++;var q=cxy(P,L,cell);V.fx.push({k:"ring",x:q.x+L.g*.2,y:q.y-L.g*.2,t0:performance.now(),dur:600});snd("pick");buzz(8)}},
+  end:function(){if(res.F.end==="stop")V.vs.b[p]=F.path[F.path.length-1]}});
+ if(F.end!=="stop"){var lq=cxy(P,L,F.path[F.path.length-1]);steps.push({k:"dock",p:p,from:lq,toY:F.end==="top"?L.bk*.35:L.h-L.bk*.35,cargo:res.cargo||0,dur:fast?1:420,start:function(){},end:function(now){var good=res.dock===1;
+  V.fx.push({k:good?"pop":"splash",x:lq.x,y:F.end==="top"?L.bk*.6:L.h-L.bk*.6,tx:good?(res.pts?"+"+res.pts:"もどった"):"",col:good?"#ffd36b":"#fff",t0:now,dur:1100});
+  if(good&&res.pts){snd("dock");buzz([20,40,20])}else if(!good){snd("lost");buzz(30)}}})}
+ steps.push({k:"wait",dur:fast?1:120,end:function(now){V.vs=cloneS(after);(res.spawn||[]).forEach(function(c){V.fx.push({k:"spawn",c:c,t0:now,dur:500})});if(F.path.length<=1&&F.end==="stop"){var q=cxy(P,L,F.path[0]);V.fx.push({k:"ring",x:q.x,y:q.y,t0:now,dur:500,col:"rgba(255,255,255,.8)"})}}});
+ runSeq(V,steps,cb)}
+// ===== 遊ぶ画面 =====
+var G=null,BC=$("board"),BX=BC.getContext("2d");
+var SCR=["s-home","s-setup","s-play","s-sum","s-stages","s-view"];
+function show(id){$("toast").classList.remove("on");SCR.forEach(function(s){var e=$(s);e.hidden=s!==id;if(s===id){e.classList.remove("scr");void e.offsetWidth;e.classList.add("scr")}});window.scrollTo(0,0);HERO.on=id==="s-home";if(HERO.on)heroLoop();if(id!=="s-play")G=null}
+function goHome(){G=null;renderHome();show("s-home")}
+document.addEventListener("click",function(e){if(e.target.closest("[data-home]"))goHome()});
+function relayout(){if(!G)return;var V=G.V,P=G.P,ww=$("bwrap").clientWidth||340,L0=lay(P,100),ratio=L0.h/L0.w,used=G.mode==="duel"?305:280,avail=Math.max(300,innerHeight-used),w=Math.floor(Math.min(ww,440,avail/ratio));
+ V.L=lay(P,w);BC.style.width=w+"px";BC.style.height=V.L.h+"px";BC.width=Math.round(w*DPR);BC.height=Math.round(V.L.h*DPR);
+ V.bg=mkCv(BC.width,BC.height);var c=V.bg.getContext("2d");c.scale(DPR,DPR);drawStatic(c,P,V.L,G.mode)}
+addEventListener("resize",function(){if(G)relayout()});
+var LOOP=false;
+function loop(){if(LOOP)return;LOOP=true;(function f(now){if(!G){LOOP=false;return}tickView(G.V,now);BX.setTransform(DPR,0,0,DPR,0,0);drawView(BX,G.V,G.V.L,now);if(G.mode==="puz"&&!G.fin)updTime();requestAnimationFrame(f)})(performance.now())}
+function pnlHtml(p,o){var C=COL[p];return'<svg class="bt" viewBox="0 0 34 34"><path d="M17 4c6 4 7 14 5 24H12C10 18 11 8 17 4z" fill="#8d5a32" stroke="'+C.c+'" stroke-width="2.4"/><circle cx="17" cy="23" r="2.6" fill="'+C.c+'"/></svg><div class="who"><b id="pw'+p+'">'+esc(o.name)+'</b><span id="ps'+p+'"></span>'+(o.pts?'<div class="pts" id="pp'+p+'"></div>':'')+'</div>'+(o.sc?'<div class="sc" id="pc'+p+'">0</div>':'')+(o.btn?'<button class="go" id="go'+p+'" disabled>こぐ</button>':'')}
+function startGame(opt){var P=opt.P,S=opt.mode==="puz"?initP(P):initS(P);
+ G={mode:opt.mode,P:P,S:S,opt:opt,ai:opt.ai||[0,0],undo:[],moves:[],trace:[],t0:performance.now(),hint:0,fin:false,lost:false,busy:false,undoN:0};
+ G.V=mkView(P,S,opt.mode==="duel"?"duel":"puz");
+ $("plTtl").textContent=opt.ttl;$("resArea").hidden=true;$("plTools").hidden=false;
+ var duel=opt.mode==="duel",face=duel&&opt.face&&!G.ai[1];
+ $("pn1").hidden=!duel;$("msg1").hidden=!face;$("pn1").classList.toggle("flip",!!face);
+ if(duel){$("pn0").innerHTML=pnlHtml(0,{name:opt.names[0],pts:1,sc:1,btn:!G.ai[0]});$("pn1").innerHTML=pnlHtml(1,{name:opt.names[1],pts:1,sc:1,btn:!G.ai[1]})}
+ else $("pn0").innerHTML=pnlHtml(0,{name:"手数 0",btn:1});
+ [0,1].forEach(function(p){var b=$("go"+p);if(b)b.onclick=function(){if(G&&!G.busy&&G.V.sel&&G.V.sel.p===p)commit(G.V.sel)}});
+ $("tHint").hidden=duel;$("tReset").hidden=duel;$("tUndo").hidden=duel&&!!G.ai[1]&&!opt.allowUndo;
+ show("s-play");relayout();loop();updUI();
+ if(duel){G.busy=true;setTimeout(function(){if(G&&G.S===S){G.busy=false;nextTurn()}},RM?10:400)}else{G.V.turnable=turnable(P,S,0,true);updUI();setHelp()}}
+function curP(){return G.mode==="duel"?G.S.turn:0}
+function setMsg(t,p){var a=$("msg0"),b=$("msg1"),face=G.mode==="duel"&&G.opt.face&&!G.ai[1];if(!face){a.innerHTML=t;return}if(p===1){b.innerHTML=t;a.innerHTML=""}else{a.innerHTML=t;b.innerHTML=""}}
+function updUI(){if(!G)return;var S=G.S,P=G.P,V=G.V;
+ if(G.mode==="duel"){[0,1].forEach(function(p){var on=!G.fin&&S.turn===p;$("pn"+p).classList.toggle("on",on);$("pn"+p).classList.toggle("off",!on&&!G.fin);$("pc"+p).textContent=V.vs.sc[p];
+   var d="";for(var i=0;i<GOAL;i++)d+='<i class="'+(i<V.vs.sc[p]?"f":"")+'"></i>';$("pp"+p).innerHTML=d;
+   var cr=V.vs.cr[p];$("ps"+p).textContent=V.vs.b[p]<0?"出発の場所があくのを待っています":cr?"荷物を"+cr+"つ のせている":on&&!G.busy?(G.ai[p]?"考えています…":"あなたの番"):"";
+   var gb=$("go"+p);if(gb)gb.disabled=!(on&&!G.busy&&V.sel&&V.sel.p===p)});
+  var left=MAXT-S.n;$("midInfo").innerHTML='<span>'+esc(G.opt.river)+'</span><span>のこり <b>'+Math.max(0,left)+'</b> 手</span>'}
+ else{$("pw0").textContent="手数 "+G.moves.length+"　目安 "+P.par;$("ps0").textContent=P.pk.length?"荷物 "+(P.pk.length-S.pk.length-S.cr[0])+"/"+P.pk.length+" 運んだ"+(S.cr[0]?"・"+S.cr[0]+"つ のせている":""):"荷物なし。手前の岸につけばクリア";
+  var gb0=$("go0");gb0.disabled=!(!G.busy&&V.sel&&!G.fin&&!G.lost);$("pn0").classList.add("on");$("midInfo").innerHTML='<span>'+esc(G.opt.sub||"")+'</span><span id="tmr"></span>';
+  $("tUndo").disabled=!G.undo.length||G.busy;$("tHint").disabled=G.busy||G.lost||G.fin}
+}
+function updTime(){var e=$("tmr");if(e)e.textContent=tm((performance.now()-G.t0)/1000+G.hint*20)}
+// ----- さわる -----
+function cellAt(e){var r=BC.getBoundingClientRect(),L=G.V.L,x=e.clientX-r.left,y=e.clientY-r.top-L.bk;if(y<0||y>=G.P.H*L.g||x<0||x>=L.w)return-1;return Math.floor(y/L.g)*G.P.W+Math.floor(x/L.g)}
+BC.addEventListener("pointerdown",function(e){if(!G||G.fin||G.busy)return;e.preventDefault();if(!AC&&ST.snd){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(x){}}
+ var p=curP();if(G.ai[p])return;if(G.lost){toast("「もどす」で1手もどろう");return}var c=cellAt(e);if(c<0)return;var V=G.V;
+ if(V.turnable.indexOf(c)<0){if(G.P.t[c]===T_K)toast(G.S.last===c&&G.mode==="duel"?"相手がさっきまわしたかじ板は、すぐにはまわせません":"かじ板は、舟のまわり8マスにあるときだけまわせます");return}
+ if(V.sel&&V.sel.c===c){if(V.sel.r===1)V.sel={c:c,r:-1,p:p};else{V.sel=null;V.prev=null;snd("sel");updUI();setHelp();return}}else V.sel={c:c,r:1,p:p};
+ preview();snd("sel");updUI();setHelp()});
+function preview(){var V=G.V,T=cloneS(G.S),m=V.sel,solo=G.mode!=="duel",p=m.p,od=T.d[m.c];var r=play(G.P,T,{c:m.c,r:m.r},solo);V.prevDir=G.P.t[m.c]===T_T&&G.S.ph?(od+m.r+6)%4:(od+m.r+4)%4;
+ V.prev={path:r.F.path,end:r.F.end,got:r.F.got,good:r.dock===1,bad:r.dock===0,pts:r.pts,lose:r.dock===0&&r.cargo,solo:solo,win:solo&&r.dock===1&&!T.pk.length&&!T.cr[0]}}
+function setHelp(){var V=G.V,p=curP();if(G.fin)return;
+ if(G.mode==="duel"&&G.ai[p]){setMsg(COL[p].n+"（CPU）が考えています…",p);return}
+ if(!V.sel){var tx=G.mode==="duel"?"<span>"+esc(G.opt.names[p])+"の番。光っているマスをタップ</span>":"光っているマスをタップすると、舟の進み方が見えます";setMsg(tx,p);return}
+ var pr=V.prev,a=(V.sel.r>0?"右まわし":"左まわし")+"。もう一度タップで"+(V.sel.r>0?"左まわし":"やめる");
+ var b=pr.win?"とどけてクリア！":pr.good?(pr.pts?"荷物"+pr.pts+"つが岸にとどく！":G.mode==="duel"?"からのまま岸にもどる":"岸にもどる（荷物がまだ残っている）"):pr.bad?(pr.lose?"相手の岸に流されて、荷物が落ちる":"向こうの岸に流される"):pr.got.length?"荷物をひろう":pr.path.length<=1?"舟は動かない":"";
+ setMsg(a+(b?"<br><b>"+b+"</b>":"")+"　→「こぐ」",p)}
+// ----- 手を打つ -----
+function commit(m){if(!G||G.busy||G.fin)return;var P=G.P,before=cloneS(G.S),solo=G.mode!=="duel",mv={c:m.c,r:m.r};
+ G.undo.push({S:before,moves:G.moves.slice(),trace:G.trace.slice()});var res=play(P,G.S,mv,solo);G.moves.push(mv);G.trace.push(res.F.path.slice());G.busy=true;G.V.sel=null;G.V.prev=null;updUI();setMsg("",res.p);
+ animMove(G.V,before,mv,res,G.S,function(){if(!G)return;G.busy=false;afterMove(res)})}
+function afterMove(res){var S=G.S,P=G.P;
+ if(G.mode==="duel"){updUI();if(over(S)){endDuel();return}nextTurn();return}
+ if(res.dock===0){G.lost=true;G.V.turnable=[];setMsg("<b>向こう岸に流されてしまった</b><br>「もどす」で1手もどろう",0);updUI();return}
+ if(res.dock===1&&!S.pk.length&&!S.cr[0]){finishPz();return}
+ if(res.dock===1)toast("荷物を岸に運んだ。舟は出発のところにもどります");
+ G.V.turnable=turnable(P,S,0,true);updUI();setHelp()}
+function nextTurn(){if(!G||G.fin)return;var S=G.S,P=G.P,p=S.turn,V=G.V;
+ if(over(S)){endDuel();return}
+ var ms=legal(P,S,p);if(!ms.length){passTurn(S);V.vs=cloneS(S);toast(COL[p].n+"の舟は、出発の場所があくまで待ちます");updUI();setTimeout(nextTurn,700);return}
+ V.turnable=G.ai[p]?[]:turnable(P,S,p);V.sel=null;V.prev=null;updUI();setHelp();
+ if(G.ai[p]){G.busy=true;updUI();var lv=CPUL[G.ai[p]-1];setTimeout(function(){if(!G)return;var m=cpuMove(P,S,lv.d,G.cpuR,lv.n);if(!m){G.busy=false;passTurn(S);nextTurn();return}
+  G.busy=true;V.sel={c:m.c,r:m.r,p:p};preview();V.turnable=[m.c];updUI();setTimeout(function(){if(!G||G.V!==V)return;V.turnable=[];G.busy=false;commit(m)},RM?10:560)},RM?10:420)}}
+$("tUndo").onclick=function(){if(!G||G.busy||!G.undo.length)return;var u=G.undo.pop();
+ if(G.mode==="duel"&&G.ai[1]){while(u&&u.S.turn!==0&&G.undo.length)u=G.undo.pop()}
+ G.S=u.S;G.moves=u.moves;G.trace=u.trace;G.lost=false;G.undoN++;G.V.vs=cloneS(G.S);G.V.sel=null;G.V.prev=null;G.V.cur=null;G.V.seq=[];snd("sel");
+ if(G.mode==="duel"){nextTurn()}else{G.V.turnable=turnable(G.P,G.S,0,true);updUI();setHelp()}};
+$("tReset").onclick=function(){if(!G||G.busy||G.mode==="duel")return;if(!G.undo.length)return;var u=G.undo[0];G.undo=[];G.S=u.S;G.moves=[];G.trace=[];G.lost=false;G.V.vs=cloneS(G.S);G.V.sel=null;G.V.prev=null;G.V.turnable=turnable(G.P,G.S,0,true);snd("sel");updUI();setHelp()};
+$("tHint").onclick=function(){if(!G||G.busy||G.mode==="duel"||G.fin)return;if(G.lost){toast("「もどす」で1手もどってから使おう");return}
+ var sol=solve(G.P,G.S,18,200000);if(!sol||sol.n<0){toast("この場所からは解けません。「はじめから」でやりなおそう");return}var m=sol.moves[0];G.hint++;G.V.sel={c:m.c,r:m.r,p:0};preview();snd("sel");updUI();setHelp();toast("ヒント：この手がいちばんの近道（+20秒・★は2つまで）")};
+$("tRule").onclick=function(){var box=$("ruleBox");if(box){box.remove();return}box=document.createElement("div");box.id="ruleBox";box.className="rules";box.innerHTML=document.querySelector("#s-home .rules").innerHTML;$("plTools").after(box);box.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})};
+$("plBack").onclick=function(){var o=G&&G.opt;G=null;if(o&&o.back)o.back();else goHome()};
+// ===== ひとりの問題の結果 =====
+function finishPz(){var P=G.P,sec=Math.round((performance.now()-G.t0)/1000+G.hint*20),n=G.moves.length,st=n<=P.par?3:n<=P.par+2?2:1;if(G.hint)st=Math.min(st,2);
+ G.fin=true;G.V.turnable=[];var res={e:encM(G.moves),n:n,s:sec,st:st,h:G.hint,trace:G.trace.slice()};snd("win");buzz([20,50,20]);$("plTools").hidden=true;setMsg("",0);updUI();G.opt.onDone(res)}
+function resPz(P,res,o){var R=$("resArea");R.hidden=false;$("rsStars").innerHTML=starSvg(res.st);$("rsBig").textContent="とどいた！";$("rsN").innerHTML=res.n+"<small>手</small>";
+ $("rsD").innerHTML="目安 "+P.par+"手 ・ "+tm(res.s)+(res.h?"（ヒント"+res.h+"回 +"+res.h*20+"秒）":"");
+ $("rsWhy").innerHTML=['<li class="on">荷物をぜんぶ手前の岸へ</li>','<li class="'+(res.st>=2?"on":"")+'">目安＋2手いか（'+(P.par+2)+'手）</li>','<li class="'+(res.st>=3?"on":"")+'">目安の'+P.par+'手いか・ヒントなし</li>'].join("");
+ resBtns(o.btns||[]);$("rsCmp").innerHTML="";$("rsShare").innerHTML="";setTimeout(function(){R.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})},80)}
+function resBtns(list){var b=$("rsBtns");b.innerHTML="";list.forEach(function(x){var e=document.createElement("button");e.className="btn "+(x[2]||"ghost");e.textContent=x[0];e.onclick=x[1];b.appendChild(e)})}
+function betterPz(a,b){if(!b)return true;if(a.st!==b.st)return a.st>b.st;if(a.n!==b.n)return a.n<b.n;return a.s<b.s}
+// ===== きょうの三渡し =====
+function dayRec(dk){return ST.day[dk]||(ST.day[dk]={c:[]})}
+function openDaily(dk){var r=dayRec(dk),i=r.c.length;if(i>=3){showSum(dk);return}var P=dailyPz(dk,i);
+ startGame({mode:"puz",P:P,ttl:dsLabel(dk)+" "+LV[i].name,sub:LV[i].name+"（"+LV[i].sub+"）・全員同じ",
+  onDone:function(res){r.c.push({e:res.e,n:res.n,s:res.s,st:res.st});ST.help=1;save();
+   resPz(P,res,{btns:i<2?[["つぎの渡しへ（"+LV[i+1].name+"）",function(){openDaily(dk)},"shu"]]:[["三渡しの結果を見る",function(){showSum(dk)},"shu"]]});
+   if(i===2)addHist({q:dayQ(dk),t:dsLabel(dk)+" きょうの三渡し",d:todayStr(),s:"★"+dayStars(dk)+"/9"})}});
+ if(i===0&&!ST.help)setTimeout(function(){toast("光っているマスをタップすると、舟の進み方が見えます")},500)}
+function dayStars(dk){return ST.day[dk].c.reduce(function(a,x){return a+x.st},0)}
+function dayQ(dk){return"d"+dk+"."+ST.day[dk].c.map(function(x){return x.e+"~"+x.s}).join(".")}
+function sumOf(l){var a={st:0,n:0,s:0};l.forEach(function(x){a.st+=x.st;a.n+=x.n;a.s+=x.s});return a}
+function thumb(P,tr,w){var L=lay(P,w),cv=mkCv(Math.round(L.w),Math.round(L.h)),c=cv.getContext("2d");drawStatic(c,P,L,"puz");var S=initP(P),V=mkView(P,S,"puz");V.L=L;V.bg=mkCv(1,1);
+ // 舟の通った道
+ for(var i=0;i<P.W*P.H;i++){if(P.t[i]===T_R)continue;var q=cxy(P,L,i);if(P.t[i]===T_K)drawKaji(c,q,L.g,ANG[S.d[i]]);else drawFlowCell(c,q,L.g,S.d[i],null,P.t[i]===T_T)}
+ P.pk.forEach(function(i){var q=cxy(P,L,i);drawPk(c,q.x+L.g*.2,q.y-L.g*.2,L.g*.17,pkKind(i))});
+ if(tr&&tr.length){c.save();c.strokeStyle="rgba(255,211,107,.95)";c.lineWidth=Math.max(2,L.g*.08);c.lineCap="round";c.lineJoin="round";tr.forEach(function(path){if(path.length<2)return;c.beginPath();path.forEach(function(i,j){var q=cxy(P,L,i);if(j)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y)});c.stroke()});c.restore()}
+ var b=cxy(P,L,P.st[0]);drawBoat(c,b.x,b.y,Math.PI/2,L.g,0,0,1);return cv}
+function traceOf(P,e){var d=decPz(P,e);if(!d)return[];var S=initP(P),t=[];d.moves.forEach(function(m){t.push(play(P,S,m,true).F.path)});return t}
+function showSum(dk){var r=ST.day[dk],S=sumOf(r.c),g=$("sumG");$("sumTtl").textContent=dsLabel(dk)+" きょうの三渡し";$("sumSub").textContent="全員同じ三渡し";$("sumN").innerHTML=starSvg(Math.min(3,Math.floor(S.st/3)));$("sumT").innerHTML="★"+S.st+"<small> / 9</small>";$("sumD").textContent="手数 "+S.n+" ・ "+tm(S.s);
+ g.innerHTML="";r.c.forEach(function(x,i){var P=dailyPz(dk,i),d=document.createElement("div");d.className="sumr";d.appendChild(thumb(P,traceOf(P,x.e),150));d.insertAdjacentHTML("beforeend",'<div><b>'+LV[i].name+'</b><span>'+starTxt(x.st)+'</span><span>'+x.n+'手（目安'+P.par+'）・'+tm(x.s)+'</span></div>');g.appendChild(d)});
+ var q=dayQ(dk),cmp=$("sumCmp");cmp.innerHTML="";if(FRIEND&&FRIEND.k==="d"&&FRIEND.dk===dk)cmpPz(cmp,FRIEND.res,r.c,function(i){return LV[i].name});
+ shareBlock($("sumShare"),{h3:"友だちにも挑戦してもらう",main:"友だちに挑戦してもらう",text:"わたし舟 "+dsLabel(dk)+" きょうの三渡し：★"+S.st+"/9・"+S.n+"手・"+tm(S.s)+"。同じ三問で勝てる？",one:dsLabel(dk)+"のきょうの三渡し ★"+S.st+"/9 "+S.n+"手 "+tm(S.s),url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#1f5d74",note:"リンクには、あなたの手順も入ります。ひらいた人は同じ三問に挑戦して、手数とタイムをくらべられます。",img:function(n){return imgDaily(dk,n)}});
+ show("s-sum")}
+function cmpPz(box,fr,me,lbl){var sec=document.createElement("div");sec.className="sec";sec.innerHTML="<h3>友だちとくらべると</h3>";var A=[],B=[];
+ me.forEach(function(x,i){var f=fr[i];if(!f)return;A.push(x);B.push(f);sec.insertAdjacentHTML("beforeend",'<p class="tiny" style="margin:8px 0 4px;font-weight:900;color:var(--ink)">'+esc(lbl(i))+'</p><div class="cmp"><div>友だち<b>'+f.n+'手</b>'+starTxt(f.st)+'・'+tm(f.s)+'</div><div>あなた<b>'+x.n+'手</b>'+starTxt(x.st)+'・'+tm(x.s)+'</div></div>')});
+ var a=sumOf(A),b=sumOf(B),win=betterPz(a,b),same=a.st===b.st&&a.n===b.n&&a.s===b.s,why=a.st!==b.st?"★の数で "+a.st+" 対 "+b.st:a.n!==b.n?"★は同じ。手数で "+a.n+" 対 "+b.n:"★も手数も同じ。タイムで "+tm(a.s)+" 対 "+tm(b.s);
+ sec.insertAdjacentHTML("beforeend",'<div class="verdict">'+(same?"まったくの引き分け！":win?"あなたの勝ち！":"友だちの勝ち。")+'</div><p class="tiny" style="text-align:center;margin-top:2px">'+why+(win?"。この結果を送りかえそう":"。もう一回やれば、きっと勝てる")+'</p>');box.appendChild(sec)}
+// ===== 渡し場めぐり =====
+function stOpen(i){return i%6===0||!!ST.st[i-1]}
+function openStages(){var L=$("chapL");L.innerHTML="";var tot=0;CH.forEach(function(ch,c){var d=document.createElement("div");d.className="chap";var h='<h3>'+esc(ch.name)+'</h3><p>'+esc(ch.sub)+'</p><div class="sg">';
+ for(var k=0;k<6;k++){var i=c*6+k,s=ST.st[i];if(s)tot+=s.st;h+='<button class="sb'+(s?" done":"")+'" data-st="'+i+'"'+(stOpen(i)?"":" disabled")+'>'+(k+1)+'<small>'+(s?starTxt(s.st):stOpen(i)?"":"…")+'</small></button>'}
+ d.innerHTML=h+'</div>';L.appendChild(d)});$("stgTot").textContent="★"+tot+" / "+STG*3;
+ L.onclick=function(e){var b=e.target.closest("[data-st]");if(b&&!b.disabled)playStage(+b.dataset.st)};show("s-stages")}
+function playStage(i){var P=stagePz(i),ch=CH[Math.floor(i/6)];
+ startGame({mode:"puz",P:P,ttl:ch.name+" "+(i%6+1),sub:ch.sub,back:openStages,
+  onDone:function(res){var old=ST.st[i],me={e:res.e,n:res.n,s:res.s,st:res.st};if(betterPz(me,old))ST.st[i]=me;save();var q="s"+i+"."+res.e+"~"+res.s;
+   addHist({q:q,t:"渡し場めぐり "+ch.name+" "+(i%6+1),d:todayStr(),s:starTxt(res.st)});
+   resPz(P,res,{btns:[i+1<STG?["つぎへ",function(){if(stOpen(i+1))playStage(i+1);else openStages()},"shu"]:["めぐりの一覧へ",openStages,"shu"],["もう一回",function(){playStage(i)}]]});
+   if(FRIEND&&FRIEND.k==="s"&&FRIEND.i===i)cmpPz($("rsCmp"),FRIEND.res,[me],function(){return ch.name+" "+(i%6+1)});
+   shareBlock($("rsShare"),{h3:"友だちにも挑戦してもらう",main:"友だちに挑戦してもらう",text:"わたし舟「"+ch.name+" "+(i%6+1)+"」を"+starTxt(res.st)+"・"+res.n+"手で運んだ。もっと少ない手数でできる？",one:"渡し場めぐり "+ch.name+" "+(i%6+1)+" "+starTxt(res.st)+" "+res.n+"手",url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#1f5d74",note:"リンクには、あなたの手順も入ります。",img:function(n){return imgSingle(P,res,(n?n+"の":"")+"わたし舟","渡し場めぐり「"+ch.name+" "+(i%6+1)+"」")}})}})}
+// ===== ふたり・CPUの勝負 =====
+var SU={};
+function openSetup(kind,pre){SU={kind:kind,lv:pre&&pre.lv!=null?pre.lv:ST.lv,river:pre&&pre.river||"d"+todayKey(),face:ST.face};
+ $("suTtl").textContent=kind==="cpu"?"CPUと勝負":"ふたりで勝負";$("suCpuBox").hidden=kind!=="cpu";$("suFaceBox").hidden=kind==="cpu";
+ $("suLv").innerHTML=CPUL.map(function(l,i){return'<button data-lv="'+i+'">'+l.name+'<small>'+l.sub+'</small></button>'}).join("");
+ renderSetup();show("s-setup")}
+function renderSetup(){document.querySelectorAll("#suLv button").forEach(function(b){b.classList.toggle("on",+b.dataset.lv===SU.lv)});
+ var td="d"+todayKey(),rs=[[td,"きょうの川","全員同じ"],["new","べつの川","毎回ちがう"]];if(SU.river!==td&&SU.river!=="new")rs.splice(1,0,[SU.river,"友だちの川",riverName(SU.river)]);
+ $("suRiver").innerHTML=rs.map(function(x){return'<button data-rv="'+x[0]+'" class="'+(SU.river===x[0]?"on":"")+'">'+x[1]+'<small>'+esc(x[2])+'</small></button>'}).join("");
+ $("suRiverTx").textContent=SU.river===td?"きょうの川は、毎日0時に変わります。同じ川なら、友だちと点をくらべられます":SU.river==="new"?"はじめるたびに、新しい川ができます":"リンクでとどいた川です";
+ document.querySelectorAll("#suFace button").forEach(function(b){b.classList.toggle("on",+b.dataset.f===SU.face)})}
+$("suLv").onclick=function(e){var b=e.target.closest("[data-lv]");if(b){SU.lv=+b.dataset.lv;snd("sel");renderSetup()}};
+$("suRiver").onclick=function(e){var b=e.target.closest("[data-rv]");if(b){SU.river=b.dataset.rv;snd("sel");renderSetup()}};
+$("suFace").onclick=function(e){var b=e.target.closest("[data-f]");if(b){SU.face=+b.dataset.f;snd("sel");renderSetup()}};
+$("suGo").onclick=function(){var code=SU.river==="new"?"r"+rseed():SU.river;if(SU.kind==="cpu"){ST.lv=SU.lv;save();playCpu(SU.lv,code)}else{ST.face=SU.face;save();playDuo(code)}};
+function playCpu(lv,code){var P=riverP(code),L=CPUL[lv];
+ startGame({mode:"duel",P:P,ai:[0,lv+1],ttl:"CPU「"+L.name+"」と勝負",river:riverName(code),names:["あなた（朱の舟）","CPU "+L.name+"（若竹の舟）"],code:code,lv:lv,allowUndo:1,back:function(){openSetup("cpu",{lv:lv,river:code})}});G.cpuR=rng("cpu"+code+lv+Math.random())}
+function playDuo(code){var P=riverP(code);startGame({mode:"duel",P:P,ai:[0,0],face:ST.face,ttl:"ふたりで勝負",river:riverName(code),names:["手前（朱の舟）","向こう（若竹の舟）"],code:code,back:function(){openSetup("duo",{river:code})}})}
+function endDuel(){var S=G.S,w=winner(S),o=G.opt,cpu=!!G.ai[1];G.fin=true;G.V.turnable=[];G.V.sel=null;G.V.prev=null;updUI();$("plTools").hidden=true;setMsg("",0);
+ var R=$("resArea");R.hidden=false;$("rsStars").innerHTML="";
+ var big=cpu?(w===0?"あなたの勝ち！":w===1?"CPUの勝ち":"引き分け"):(w===0?"手前（朱）の勝ち！":w===1?"向こう（若竹）の勝ち！":"引き分け");$("rsBig").textContent=big;
+ $("rsN").innerHTML='<span class="a">'+S.sc[0]+'</span><small>対</small><span class="b">'+S.sc[1]+'</span>';
+ $("rsD").innerHTML=esc(o.river)+"・"+S.n+"手"+(cpu&&G.undoN?"・もどす "+G.undoN+"回":"")+(S.n>=MAXT&&Math.max(S.sc[0],S.sc[1])<GOAL?"（40手で終わり）":"");$("rsWhy").innerHTML="";
+ snd(w===0||!cpu?"win":"lost");
+ var code=o.code,q,dres={sc:S.sc.slice(),n:S.n,w:w,code:code,lv:o.lv,cpu:cpu,S:cloneS(S)};
+ if(cpu){var lv=o.lv,rec=ST.cpu[lv]||(ST.cpu[lv]={w:0,l:0,d:0});if(w===0)rec.w++;else if(w===1)rec.l++;else rec.d++;save();q="c"+lv+code+"."+S.sc[0]+"-"+S.sc[1]+"."+G.undoN;
+  addHist({q:q,t:"CPU "+CPUL[lv].name+"と（"+riverName(code)+"）",d:todayStr(),s:S.sc[0]+"対"+S.sc[1]+(w===0?" 勝ち":w===1?" 負け":" 引き分け")});
+  resBtns([["もう一回（同じ川）",function(){playCpu(lv,code)},"shu"],[lv<2?"もっと強いCPUと（"+CPUL[lv+1].name+"）":"べつの川で",function(){if(lv<2)playCpu(lv+1,code);else playCpu(lv,"r"+rseed())}],["ふたりで遊ぶ（同じ川）",function(){playDuo(code)}]]);
+  $("rsCmp").innerHTML="";if(FRIEND&&FRIEND.k==="c"&&FRIEND.code===code&&FRIEND.lv===lv)cmpCpu($("rsCmp"),FRIEND,{a:S.sc[0],b:S.sc[1],u:G.undoN});
+  var vt=w===0?"勝った":w===1?"負けた":"引き分け";
+  shareBlock($("rsShare"),{h3:"友だちに同じ川で挑戦してもらう",main:"友だちに挑戦してもらう",text:"わたし舟で、CPU「"+CPUL[lv].name+"」に "+S.sc[0]+"対"+S.sc[1]+" で"+vt+"。同じ川で、もっと点差をつけられる？",one:"CPU「"+CPUL[lv].name+"」と "+S.sc[0]+"対"+S.sc[1]+"（"+vt+"）"+riverName(code),url:SITE+"?vs="+q,view:SITE+"?k="+q,col:w===0?"#d4572e":"#2f8a68",note:"リンクをひらいた人は、同じ川で同じCPUと勝負して、点をくらべられます。",img:(function(D){return function(n){return imgDuel(n,true,D)}})(dres)})}
+ else{ST.duo++;save();q="f"+code+"."+S.sc[0]+"-"+S.sc[1];addHist({q:q,t:"ふたりで（"+riverName(code)+"）",d:todayStr(),s:S.sc[0]+"対"+S.sc[1]});
+  resBtns([["もう一回（席を交代して）",function(){playDuo(code)},"shu"],["べつの川で",function(){playDuo("r"+rseed())}]]);$("rsCmp").innerHTML="";
+  shareBlock($("rsShare"),{h3:"この川を友だちにも",main:"この川を送る",text:"わたし舟で、ふたりで勝負して "+S.sc[0]+"対"+S.sc[1]+"！ 同じ川で遊んでみて",one:"ふたりで勝負 "+S.sc[0]+"対"+S.sc[1]+"（"+riverName(code)+"）",url:SITE+"?vs="+q,view:SITE+"?k="+q,col:"#1f5d74",note:"リンクをひらいた人は、同じ川でふたりで遊んだり、CPUと勝負したりできます。",img:(function(D){return function(n){return imgDuel(n,false,D)}})(dres)})}
+ setTimeout(function(){R.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})},300)}
+function cmpCpu(box,F,me){var sec=document.createElement("div");sec.className="sec";var df=me.a-me.b,fd=F.a-F.b;
+ sec.innerHTML='<h3>友だちとくらべると</h3><div class="cmp"><div>友だち<b>'+F.a+'対'+F.b+'</b>'+(fd>0?"勝ち":fd<0?"負け":"引き分け")+'</div><div>あなた<b>'+me.a+'対'+me.b+'</b>'+(df>0?"勝ち":df<0?"負け":"引き分け")+'</div></div><div class="verdict">'+(df>fd?"あなたの勝ち！":df<fd?"友だちの勝ち。":df===fd&&me.a!==F.a?(me.a>F.a?"点差は同じ。運んだ数であなたの勝ち！":"点差は同じ。運んだ数で友だちの勝ち。"):"まったくの引き分け！")+'</div><p class="tiny" style="text-align:center;margin-top:2px">CPUとの点差で '+(df>0?"+":"")+df+' 対 '+(fd>0?"+":"")+fd+'</p>';box.appendChild(sec)}
+// ===== シェア =====
+var SBN=0,ATM_SVG='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg>';
+function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>'+
+ '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn shu" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
+ '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
+ '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+
+ '<div class="sec"><h3>これまでの結果</h3><div class="list histL"></div></div>';
+ $(p+"x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(R.text+" #わたし舟")+"&url="+encodeURIComponent(R.url);
+ $(p+"l").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(R.url)+"&text="+encodeURIComponent(R.text);
+ var qs="t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(cleanTxt(R.one,90))+"&u="+encodeURIComponent(R.url)+"&c="+encodeURIComponent(R.col);
+ $(p+"ap").href=ATSU+"?lpshare=1&"+qs;$(p+"af").href=ATSU+"?lpshare=1&"+qs+"&to=friends";$(p+"at").href=TGR+"?share=1&"+qs;
+ $(p+"nat").onclick=function(){if(navigator.share)navigator.share({title:SITE_NAME,text:R.text,url:R.url}).catch(function(){});else copy(R.text+" "+R.url)};
+ $(p+"cp").onclick=function(){copy(R.url)};$(p+"vw").onclick=function(){copy(R.view)};
+ $(p+"img").onclick=function(){var n=cleanTxt($(p+"nm").value,10);$(p+"nm").value=n;setName(n);var go=function(){var cv=R.img(n);cv.toBlob(function(b){if(!b)return;var f=new File([b],"watashibune.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:SITE_NAME,text:R.text}).catch(function(){dl(b)});else dl(b)},"image/png")};if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px 'Kaisei Decol'"),document.fonts.load("900 30px 'Zen Maru Gothic'")]).then(go,go);else go()};
+ renderHist()}
+function dl(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="watashibune.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("画像を保存しました")}
+function renderHist(){document.querySelectorAll(".histL").forEach(function(L){if(!ST.hist.length){L.innerHTML='<div class="empty">まだありません。遊ぶとここに残ります</div>';return}
+ L.innerHTML=ST.hist.map(function(h){return'<button class="li" data-q="'+esc(h.q)+'"><div><b>'+esc(h.t)+'</b><br><span>'+esc(h.d)+'</span></div><em>'+esc(h.s)+'</em></button>'}).join("")})}
+document.addEventListener("click",function(e){var b=e.target.closest(".li[data-q]");if(!b)return;var F=parseQ(b.dataset.q);if(F)openView(F,true)});
+// ===== 名前入りの画像 =====
+function fitText(c,t,x,y,mw,fs,ff,wt){var s=fs;c.font=(wt||"700")+" "+s+"px "+ff;while(c.measureText(t).width>mw&&s>20){s-=2;c.font=(wt||"700")+" "+s+"px "+ff}c.fillText(t,x,y)}
+function imgBase(title,sub){var W=1080,H=1500,cv=mkCv(W,H),c=cv.getContext("2d");
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#f4f8f8");g.addColorStop(1,"#e4eeef");c.fillStyle=g;c.fillRect(0,0,W,H);
+ var R=rng("snow");c.fillStyle="rgba(31,93,116,.08)";for(var i=0;i<70;i++){c.beginPath();c.arc(R()*W,R()*H,2+R()*5,0,7);c.fill()}
+ c.strokeStyle="rgba(31,93,116,.55)";c.lineWidth=4;c.strokeRect(34,34,W-68,H-68);c.strokeStyle="rgba(212,87,46,.4)";c.lineWidth=2;c.strokeRect(48,48,W-96,H-96);
+ c.textAlign="center";c.fillStyle="#163f50";fitText(c,title,W/2,150,W-180,76,FD);c.fillStyle="#587078";c.font="700 30px "+GO;c.fillText(sub,W/2,205);return{cv:cv,c:c,W:W,H:H}}
+function imgFoot(o,no){var c=o.c,W=o.W,H=o.H;c.textAlign="left";c.fillStyle="#587078";c.font="700 26px "+GO;c.fillText("No."+no,90,H-150);c.textAlign="right";c.fillText(todayStr(),W-90,H-150);
+ c.textAlign="center";c.fillStyle="#1f5d74";c.font="900 34px "+GO;c.fillText("#わたし舟",W/2,H-100);c.fillStyle="#587078";c.font="700 24px "+GO;c.fillText("watashibune.pages.dev　／　アツマルの仲間のサイト",W/2,H-62)}
+function shadowDraw(c,cv,x,y,w,h){c.save();c.shadowColor="rgba(22,63,80,.28)";c.shadowBlur=22;c.shadowOffsetY=8;c.fillStyle="#fff";c.fillRect(x,y,w,h);c.restore();c.drawImage(cv,x,y,w,h)}
+function boardCv(P,S,mode,w,tr){var L=lay(P,w),cv=mkCv(Math.round(L.w),Math.round(L.h)),c=cv.getContext("2d"),V=mkView(P,S,mode);V.L=L;V.bg=mkCv(Math.round(L.w),Math.round(L.h));drawStatic(V.bg.getContext("2d"),P,L,mode);V.turnable=[];
+ drawView(c,V,L,0);if(tr&&tr.length){c.save();c.strokeStyle="rgba(255,211,107,.9)";c.lineWidth=Math.max(2,L.g*.06);c.lineCap="round";c.lineJoin="round";tr.forEach(function(path){if(path.length<2)return;c.beginPath();path.forEach(function(i,j){var q=cxy(P,L,i);if(j)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y)});c.stroke()});c.restore()}return cv}
+function imgDuel(n,cpu,D){var P=riverP(D.code),o=imgBase((n?n+"の":"")+"わたし舟",cpu?"CPU「"+CPUL[D.lv].name+"」と勝負　"+riverName(D.code):"ふたりで勝負　"+riverName(D.code)),c=o.c,W=o.W;
+ var cv=boardCv(P,D.S,"duel",900),h=760,w=cv.width/cv.height*h;shadowDraw(c,cv,(W-w)/2,250,w,h);
+ c.textAlign="center";c.fillStyle="#d4572e";c.font="900 150px "+GO;c.fillText(D.sc[0],W/2-150,1180);c.fillStyle="#2f8a68";c.fillText(D.sc[1],W/2+150,1180);c.fillStyle="#587078";c.font="900 50px "+GO;c.fillText("対",W/2,1160);
+ c.font="700 28px "+GO;c.fillStyle="#d4572e";c.fillText(cpu?"あなた（朱の舟）":"手前（朱の舟）",W/2-150,1225);c.fillStyle="#2f8a68";c.fillText(cpu?"CPU "+CPUL[D.lv].name:"向こう（若竹の舟）",W/2+150,1225);
+ c.fillStyle="#163f50";c.font="700 46px "+FD;c.fillText(cpu?(D.w===0?"勝ち！":D.w===1?"負け…つぎは勝つ":"引き分け"):(D.w===0?"手前の勝ち！":D.w===1?"向こうの勝ち！":"引き分け"),W/2,1300);
+ imgFoot(o,String(hs(D.code+D.sc.join("-"))%100000).padStart(5,"0"));return o.cv}
+function imgDaily(dk,n){var o=imgBase((n?n+"の":"")+"わたし舟",dsLabel(dk)+"　きょうの三渡し（全員同じ問題）"),c=o.c,W=o.W,r=ST.day[dk],S=sumOf(r.c),bw=290,gap=(W-180-bw*3)/2;
+ r.c.forEach(function(x,i){var P=dailyPz(dk,i),cv=boardCv(P,initP(P),"puz",bw*2,traceOf(P,x.e)),h=cv.height/2,xx=90+i*(bw+gap),y=260+(580-h)/2;shadowDraw(c,cv,xx,y,bw,h);
+  c.textAlign="center";c.fillStyle="#163f50";c.font="700 34px "+FD;c.fillText(LV[i].name,xx+bw/2,890);c.fillStyle="#e2a83a";c.font="700 44px "+GO;c.fillText(starTxt(x.st),xx+bw/2,950);c.fillStyle="#587078";c.font="700 26px "+GO;c.fillText(x.n+"手（目安"+P.par+"）",xx+bw/2,996);c.fillText(tm(x.s),xx+bw/2,1034)});
+ c.textAlign="center";c.fillStyle="#163f50";c.font="900 110px "+GO;c.fillText("★"+S.st,W/2-40,1180);c.font="900 50px "+GO;c.fillText("/ 9",W/2+130,1180);c.fillStyle="#587078";c.font="700 34px "+GO;c.fillText("手数 "+S.n+" ・ "+tm(S.s),W/2,1250);
+ imgFoot(o,dk.slice(2));return o.cv}
+function imgSingle(P,res,title,sub){var o=imgBase(title,sub),c=o.c,W=o.W,cv=boardCv(P,initP(P),"puz",900,res.trace),h=Math.min(820,cv.height/cv.width*620),w=cv.width/cv.height*h;shadowDraw(c,cv,(W-w)/2,250,w,h);
+ c.textAlign="center";c.fillStyle="#e2a83a";c.font="700 70px "+GO;c.fillText(starTxt(res.st),W/2,1170);c.fillStyle="#163f50";c.font="900 44px "+GO;c.fillText(res.n+"手（目安"+P.par+"手）・"+tm(res.s),W/2,1245);
+ imgFoot(o,String(hs(res.e)%100000).padStart(5,"0"));return o.cv}
+// ===== 見るだけ・リンク =====
+function openView(F,mine){var b=$("vwBox");b.innerHTML='<p class="tiny" style="text-align:center;margin:0 0 6px">'+(mine?"あなたの記録":"友だちが送ってくれた わたし舟")+'</p>';
+ if(F.k==="c"||F.k==="f"){var P=riverP(F.code),d=document.createElement("div");d.className="res";var cvv=boardCv(P,initS(P),"duel",520);cvv.style.cssText="width:min(100%,260px);height:auto;margin:0 auto 10px;border-radius:12px";d.appendChild(cvv);
+  d.insertAdjacentHTML("beforeend",'<div class="big">'+esc(riverName(F.code))+'</div><div class="rn"><span class="a">'+F.a+'</span><small>対</small><span class="b">'+F.b+'</span></div><p class="rd">'+(F.k==="c"?"CPU「"+CPUL[F.lv].name+"」との勝負":"ふたりで勝負")+'</p>');b.appendChild(d);
+  $("vwTry").textContent=F.k==="c"?"同じ川で、同じCPUと勝負する":"同じ川で遊ぶ";$("vwTry").onclick=function(){if(!mine)FRIEND=F;tryF(F)};show("s-view");return}
+ ctxList(F).forEach(function(o){var d=document.createElement("div");d.className="sumr";d.style.marginTop="10px";d.appendChild(thumb(o.P,traceOf(o.P,o.e),150));d.insertAdjacentHTML("beforeend",'<div><b>'+esc(o.lbl)+'</b><span>'+starTxt(o.st)+'</span><span>'+o.n+'手（目安'+o.P.par+'）・'+tm(o.s)+'</span></div>');b.appendChild(d)});
+ $("vwTry").textContent="同じ問題に挑戦する";$("vwTry").onclick=function(){if(!mine)FRIEND=F;tryF(F)};show("s-view")}
+function ctxList(F){if(F.k==="d")return F.res.map(function(x,i){return Object.assign({P:dailyPz(F.dk,i),lbl:dsLabel(F.dk)+" "+LV[i].name},x)});var P=stagePz(F.i),ch=CH[Math.floor(F.i/6)];return[Object.assign({P:P,lbl:"渡し場めぐり "+ch.name+" "+(F.i%6+1)},F.res[0])]}
+function tryF(F){if(F.k==="d"){var r=ST.day[F.dk];if(r&&r.c.length>=3)showSum(F.dk);else openDaily(F.dk)}else if(F.k==="s")playStage(F.i);else if(F.k==="c")playCpu(F.lv,F.code);else playDuo(F.code)}
+var FRIEND=null;
+function parseRes(P,s){var m=/^([A-Za-z0-9_-]{2,120})~(\d{1,5})$/.exec(s||"");if(!m)return null;var d=decPz(P,m[1]);if(!d)return null;var st=d.n<=P.par?3:d.n<=P.par+2?2:1;return{e:m[1],n:d.n,s:+m[2],st:st}}
+function okCode(c){return/^(d20[2-3]\d[01]\d[0-3]\d|r[a-z0-9]{4,8})$/.test(c)}
+function parseQ(v){if(!v||v.length>600)return null;var m,a,i;
+ if((m=/^d(20[2-3]\d[01]\d[0-3]\d)\.(.+)$/.exec(v))){a=m[2].split(".");if(a.length<1||a.length>3)return null;var res=[];for(i=0;i<a.length;i++){var r=parseRes(dailyPz(m[1],i),a[i]);if(!r)return null;res.push(r)}return{k:"d",dk:m[1],res:res}}
+ if((m=/^s(\d{1,2})\.(.+)$/.exec(v))&&+m[1]<STG){var r2=parseRes(stagePz(+m[1]),m[2]);return r2?{k:"s",i:+m[1],res:[r2]}:null}
+ if((m=/^c([012])([a-z0-9]+)\.(\d{1,2})-(\d{1,2})(?:\.(\d{1,3}))?$/.exec(v))&&okCode(m[2]))return{k:"c",lv:+m[1],code:m[2],a:+m[3],b:+m[4],u:+(m[5]||0)};
+ if((m=/^f([a-z0-9]+)\.(\d{1,2})-(\d{1,2})$/.exec(v))&&okCode(m[1]))return{k:"f",code:m[1],a:+m[2],b:+m[3]};
+ return null}
+function vsHome(){var b=$("vsBox");b.innerHTML="";if(!FRIEND)return;var F=FRIEND,d=document.createElement("div");d.className="vsb";var tx="";
+ if(F.k==="c")tx='友だちは「'+esc(riverName(F.code))+'」で、CPU「'+CPUL[F.lv].name+'」に <b>'+F.a+'対'+F.b+'</b>。同じ川で、もっと点差をつけられる？';
+ else if(F.k==="f")tx='友だちがふたりで遊んだ川「'+esc(riverName(F.code))+'」がとどきました（<b>'+F.a+'対'+F.b+'</b>）。同じ川で遊んでみよう';
+ else{var L=ctxList(F),S=sumOf(L);tx='友だちの記録（'+esc(F.k==="d"?dsLabel(F.dk)+"のきょうの三渡し":L[0].lbl)+'）は <b>★'+S.st+'・'+S.n+'手</b>。同じ問題で、勝てる？'}
+ d.innerHTML='<div>'+tx+'</div><button class="btn shu" id="vsGo">'+(F.k==="f"?"同じ川で遊ぶ":"挑戦する")+'</button>';b.appendChild(d);$("vsGo").onclick=function(){if(F.k==="f"){openSetup("duo",{river:F.code});return}tryF(F)}}
+// ===== ホーム =====
+function renderHome(){var dk=todayKey(),r=ST.day[dk],n=r?r.c.length:0;$("dailyEm").textContent=n>=3?"★"+dayStars(dk)+"/9":n+"/3";
+ var c=0,s3=0;for(var i=0;i<STG;i++)if(ST.st[i]){c++;s3+=ST.st[i].st}$("stgEm").textContent=c?"★"+s3+"/"+STG*3:"";
+ var w=0;for(var k in ST.cpu)w+=ST.cpu[k].w;$("cpuEm").textContent=w?w+"勝":"";$("duoEm").textContent=ST.duo?ST.duo+"回":"";
+ var d=jst(),m=d.getUTCMonth(),dd=d.getUTCDate();$("cd").innerHTML=m===0&&dd<=7?"あけましておめでとう　<b>"+d.getUTCFullYear()+"</b>":m===11&&dd>=20?"年越しまで あと <b>"+(32-dd)+"</b> 日":"きょうの川は <b>"+dsLabel(dk)+"</b>";
+ vsHome();renderHist()}
+$("goDuo").onclick=function(){openSetup("duo")};$("goCpu").onclick=function(){openSetup("cpu")};$("goDaily").onclick=function(){openDaily(todayKey())};$("goStages").onclick=openStages;
+// ----- ホームの絵（CPUどうしが遊んでいる） -----
+var HERO={on:true,run:false,V:null,i:0,next:0};
+function heroLoop(){if(HERO.run)return;HERO.run=true;var cv=$("heroCv");(function f(now){if(!HERO.on){HERO.run=false;return}
+ var r=cv.getBoundingClientRect(),w=Math.round(r.width*DPR),h=Math.round(r.height*DPR);if(w<10){HERO.run=false;return}if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;HERO.V=null}
+ if(!HERO.V||over(HERO.V.S)&&!HERO.V.cur&&now>HERO.next){var P=riverP("rhero"+(HERO.i++%7)),S=initS(P),V=mkView(P,S,"duel"),L0=lay(P,100),Lw=Math.min(r.width,r.height/(L0.h/L0.w));V.L=lay(P,Lw);V.ox=(r.width-V.L.w)/2;V.oy=(r.height-V.L.h)/2;
+  V.bg=mkCv(Math.round(V.L.w*DPR),Math.round(V.L.h*DPR));var bc=V.bg.getContext("2d");bc.scale(DPR,DPR);drawStatic(bc,P,V.L,"duel");V.R=rng("hero"+HERO.i);HERO.V=V;HERO.next=now+700}
+ var V2=HERO.V;tickView(V2,now);
+ if(!V2.cur&&!over(V2.S)&&now>HERO.next){var m=cpuMove(V2.P,V2.S,2,V2.R,6);if(!m){passTurn(V2.S);V2.vs=cloneS(V2.S)}else{var b4=cloneS(V2.S),res=play(V2.P,V2.S,m);animMove(V2,b4,m,res,V2.S,function(){HERO.next=performance.now()+(over(V2.S)?2600:650)})}}
+ var c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.fillStyle="#e9f0f1";c.fillRect(0,0,w,h);c.setTransform(DPR,0,0,DPR,V2.ox*DPR,V2.oy*DPR);drawView(c,V2,V2.L,now);
+ if(RM){HERO.run=false;return}requestAnimationFrame(f)})(performance.now())}
+// ----- フッター -----
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>わたし舟 は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>CPUはコンピューターです。記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+(function(){var q=new URLSearchParams(location.search),k=parseQ(q.get("k")),v=parseQ(q.get("vs"));
+ if(v)FRIEND=v;renderHome();var dk=todayKey();setTimeout(function(){try{riverP("d"+dk);dailyPz(dk,0);setTimeout(function(){dailyPz(dk,1);setTimeout(function(){dailyPz(dk,2)},300)},300)}catch(e){}},1800);if(k){openView(k,false);return}show("s-home")})();
+
+</script>
+</body>
+</html>
