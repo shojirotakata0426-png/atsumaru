@@ -94,7 +94,16 @@ const CHIMG={a:{PTCR:15,PTCS:7,PTFR:4,PTFS:10,PACR:2,PACS:13,PAFR:14,PAFS:8,WTCR
   o:{PTCR:4,PTCS:9,PTFR:14,PTFS:10,PACR:7,PACS:16,PAFR:2,PAFS:11,WTCR:8,WTCS:15,WTFR:12,WTFS:13,WACR:3,WACS:6,WAFR:5,WAFS:1}};
 function charURL(code,genre){const sx=typeof SEX!=='undefined'?SEX:'x';if(genre==='h'&&(sx==='m'||sx==='f')){const i=SEXORD.indexOf(code);if(i>=0)return 'assets/'+sx+'/'+sx+(i+1)+'.png?v=1'}const n=CHIMG[genre]&&CHIMG[genre][code];return n?'assets/'+genre+'/'+genre+n+'.png?v=1':null}
 const SEXORD=['PTCR','PTCS','PTFR','PTFS','PACR','PACS','PAFR','PAFS','WTCR','WTCS','WTFR','WTFS','WACR','WACS','WAFR','WAFS'];
-function charSVG(code,genre){const u=charURL(code,genre);if(u)return '<img class="chimg" src="'+u+'" alt="" draggable="false">';return charSVG0(code,genre)}
+function charSVG(code,genre){
+  const u=charURL(code,genre);
+  return u?'<img class="chimg" src="'+u+'" data-char="'+code+'" data-genre="'+genre+'" alt="" draggable="false">':charSVG0(code,genre)
+}
+document.addEventListener('error',event=>{
+  const el=event.target;
+  if(!el.matches?.('img.chimg[data-char]'))return;
+  const {char,genre}=el.dataset;
+  if(SEXORD.includes(char)&&['h','o','a'].includes(genre))el.outerHTML=charSVG0(char,genre).replace('<svg ','<svg class="chimg" ');
+},true);
 function charSVG0(code,genre){const t=TY[code],ch=t.ch[genre];const id='cg'+(++CHN);
   const defs='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t[5]+'"/><stop offset="1" stop-color="'+t[6]+'"/></linearGradient></defs>';
   let body='';if(genre==='a')body=ANIMAL[ch[2]]();else if(genre==='h')body=human(ch[2]);else body=orig(ch[2],t[5],t[6],id);

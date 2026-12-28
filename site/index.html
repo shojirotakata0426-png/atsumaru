@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v311',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v312',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3144,6 +3144,26 @@ let AC=null;function blip(f=660,d=.08,v=.05,type='sine'){if(!settings.sound)retu
 const sfx={tap:()=>{blip(720,.06);if(window.hap)hap(6)},open:()=>{blip(520,.12,.04);setTimeout(()=>blip(780,.14,.04),70)},msg:()=>blip(980,.07,.03,'triangle'),win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.18,.05),i*90))};
 
 /* ================= 3D ================= */
+// 診断からは通常のパスポートとワープを経て、ゲームの説明だけを開く。
+const lpSource=(()=>{
+ const q=new URLSearchParams(location.search),src=q.get('from');
+ if(['biz','keiba','bvs','asobi','es','room','dq','quiz','inv','earlyEarth','xf','lpshare','lplink','tglink'].some(k=>q.has(k)))return '';
+ return ['mado_home','mado_result','mado_group','koi_home','koi_result'].includes(src)?src:'';
+})();
+const lpGame=lpSource?(lpSource.startsWith('mado_')?'mystery':'sync'):'';
+const lpTitle=lpGame==='mystery'?'ミヤブレ！':'アワセロ！';
+// 診断サイトからの訪問だけを掲載位置別に集計。URL・ユーザーID・回答は記録しない。
+if(lpGame){
+  const counted=new Set();
+  const [source,placement]=lpSource.split('_');
+  window.lpCount=event=>{
+    if(!['arrival','game_start'].includes(event)||counted.has(event))return;
+    counted.add(event);
+    sb.rpc('am_track',{p_site:source,p_name:event+'_'+placement}).then(()=>{},()=>{});
+  };
+}
+if(lpGame)try{window.lpCount?.('arrival')}catch(e){}
+let lpFlat=false;
 // The business and race links share the lightweight sky and normal login flow.
 const businessLanding=(()=>{
  const q=new URLSearchParams(location.search);
@@ -3158,7 +3178,7 @@ function turfSky(canvas){
  const g=canvas.getContext('2d');
  if(!g)return null;
  const heading=document.querySelector('#warpDock .wd-meta b');
- if(heading)heading.textContent=businessLanding?'ビジネスの星':'ビジネスの星・競馬';
+ if(heading&&!lpGame)heading.textContent=businessLanding?'ビジネスの星':'ビジネスの星・競馬';
  let density=1;
  function setSize(w,h){
   canvas.width=Math.ceil(w*density);canvas.height=Math.ceil(h*density);
@@ -3186,6 +3206,11 @@ const renderer=(()=>{
   catch(first){
     try{return new THREE.WebGLRenderer({canvas,antialias:false})}
     catch(error){
+      if(lpGame){
+        // 3Dの初期化途中で失敗した場合にも2D用の新しいキャンバスが使える。
+        const flat=canvas.cloneNode(false),sky=turfSky(flat);
+        if(sky){canvas.replaceWith(flat);lpFlat=true;flat.style.pointerEvents='none';return sky}
+      }
       if(turfLanding||businessLanding){const sky=turfSky(canvas);if(sky)return sky}
       const splash=$('splash');
       splash.style.cssText='display:block;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#20304b,transparent 65%),#0b101c';
@@ -7781,7 +7806,7 @@ function warpSound(){if(!settings.sound)return;try{AC=AC||new(window.AudioContex
   [880,1320,1760].forEach((fr,i)=>{const q=AC.createOscillator(),qg=AC.createGain(),st=t+1.72+i*.05;q.type='sine';q.frequency.value=fr;qg.gain.setValueAtTime(.0001,st);qg.gain.exponentialRampToValueAtTime(.03*V/(i+1),st+.02);qg.gain.exponentialRampToValueAtTime(.0001,st+.9);q.connect(qg).connect(AC.destination);q.start(st);q.stop(st+1)})}catch(e){}}
 let navT=0;function navGuard(){return Date.now()-navT<800}
 let warpAt=0;function warpTo(dest,cb){if(!me){toast('ログインを確認しています…');return}if(view==='warp'&&Date.now()-warpAt<4500)return;navT=Date.now();amTrack('warp_'+dest);{const d=$('dlg');if(d)d.classList.remove('on')}document.querySelectorAll('.img-ov'+(dest!=='world'?',#wModal':'')).forEach(e=>e.remove());if(view==='world')worldExit();if(view==='biz')bizExit();if(view==='earth'&&window.earthExit)earthExit();warpDest=dest;warpCb=cb||null;warpK=(view==='galaxy'&&preS>.4)?.18:0;preT=0;preS=0;preHum(false);camera.fov=50;camera.updateProjectionMatrix();$('preW').style.opacity=0;$('bg').style.transform='';view='warp';
-  if(settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(lpFlat||settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches){
     if(sheet.classList.contains('on'))closeSheet(true);
     if(WB.g)WB.g.visible=false;
     enterView(dest);return
@@ -7949,6 +7974,7 @@ function loop(){requestAnimationFrame(loop);const rdt=clock.getDelta(),dt=Math.m
   if(view==='biz'){bizStep(dt);return}
   if(view==='earth'){if(window.earthStep)earthStep(dt);return}
   if(view==='warp'){warpStep(dt);return}
+  if(lpFlat&&(view==='galaxy'||view==='system'))return;
   // 一覧は不透明。開いている間は星系の描画とラベルの計算を休む。
   if(view==='system'&&tab!=='home'&&document.querySelector('.page.on'))return;
   const k=1-Math.exp(-dt*2.2);
@@ -7983,6 +8009,7 @@ function loop(){requestAnimationFrame(loop);const rdt=clock.getDelta(),dt=Math.m
   }else{Object.values(labels).forEach(l=>l.style.opacity=0);meLabel.style.opacity=0}
   renderer.render(scene,camera)}
 const sheet=$('sheet');
+if(lpFlat)document.querySelectorAll('#hud > .lbl,#hint').forEach(el=>el.style.display='none');
 loop();
 
 /* ================= シート ================= */
@@ -8042,7 +8069,7 @@ function planetMenu(id){
         tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
         pub.hidden=!!i;privateCard.hidden=!i;
       }
-      tabs.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
+      tabs.forEach((b,i)=>b.onclick=()=>choose(i));choose(id==='mystery'&&lpSource==='mado_group'?1:0);
       planetRoomCount();
     }
   })
@@ -8136,6 +8163,7 @@ function obGo(st,instant){const prev=obStep;obStep=Math.max(0,Math.min(2,st));co
 function showOnb(edit){editMode=!!edit;
   const nameBox=$('onbName');nameBox.maxLength=Math.max(10,me?.name?.length||0);nameBox.placeholder=nameBox.maxLength+'文字まで';$('onbErr').textContent='';pendingPhoto=null;pendingURL=null;$('photoLbl').textContent='写真をアイコンにする';if(me){$('onbName').value=me.name;$('onbBio').value=me.bio||'';selEmoji=me.avatar;$('onbHandle').value=me.handle||''}hdlCheck();
   $('onbLead').innerHTML=edit==='id'?'<b>新しく「ID」を決められるようになったよ！</b>フレンドはこのIDでさがせます。':edit?'':'ようこそ、アツマル星系へ。3つ決めたら、きみだけのパスポートができるよ。';
+  if(!edit&&lpGame)$('onbLead').textContent=lpTitle+'を遊ぶために、パスポートを作ろう';
   $('onb').classList.toggle('edit',editMode);$('onb').classList.remove('out');$('pp').classList.remove('issued');$('pp').querySelectorAll('.hk-press,.pp-stamp').forEach(x=>x.remove());
   $('ppNo').textContent='No.'+String(me&&me.created_at?new Date(me.created_at).getTime()%1000000:Math.floor(Math.random()*1e6)).padStart(6,'0');
   const d=me&&me.created_at?new Date(me.created_at):new Date();$('ppDate').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
@@ -8318,10 +8346,20 @@ function stackInvite(q){
 function stackWarpLabel(text){
   const el=$('galBack');el.querySelector('.wd-lbl').textContent=text;el.setAttribute('aria-label',text)
 }
-if(businessLanding)stackWarpLabel('ビジネスの星へワープ');
+if(lpGame){
+  document.querySelector('#warpDock .wd-meta b').textContent=lpTitle;
+  stackWarpLabel(lpGame==='mystery'?'遊び方と部屋を見る':'今日のお題を見る');
+}
+else if(businessLanding)stackWarpLabel('ビジネスの星へワープ');
 else if(turfLanding)stackWarpLabel(turfLanding==='stable'?'マイ厩舎へワープ':'競馬場へワープ');
 else if(stackInvite(new URLSearchParams(location.search)))stackWarpLabel('ツミアゲ！へワープ');
 function afterArrive(){const q=new URLSearchParams(location.search);
+  if(lpGame&&me){
+    document.querySelector('#warpDock .wd-meta b').textContent='アツマル星系';
+    stackWarpLabel('タップでワープ');
+    try{const u=new URL(location.href);u.searchParams.delete('from');history.replaceState(history.state,'',u)}catch(e){}
+    focusOn(lpGame);return
+  }
   if(businessLanding&&q.get('biz')==='home'){
     const u=new URL(location.href);u.searchParams.delete('biz');history.replaceState(history.state,'',u);
     stackWarpLabel('スライドしてワープ');
@@ -8464,6 +8502,7 @@ function renderSyncAsk(t,s,seq){
       btn.textContent='再送';busy=guess.disabled=btn.disabled=input.disabled=false;return;
     }finally{clearTimeout(timer)}
     if(fresh){
+      if(lpGame==='sync')try{window.lpCount?.('game_start')}catch(e){}
       try{if(choice>=0)localStorage.setItem(syncGuessKey(t.day),String(choice));localStorage.removeItem(syncGuessKey(new Date(Date.parse(t.day)-864e5).toISOString().slice(0,10)))}catch(e){}
       try{mis('sync');sfHit('sync')}catch(e){}
     }
@@ -9070,6 +9109,7 @@ function mysMsg(p){if(!M||!p)return;const g=M.g;
   if(p.t==='set'){if(p.from===M.host&&M.phase==='lobby'){if(p.talk)M.talk=p.talk;if(p.genre)M.genre=p.genre;if(p.theme!=null)M.theme=String(p.theme).slice(0,20);if(p.white!=null)M.white=p.white;if(M.phase==='lobby')mysRender()}}
   else if(p.t==='start'){if(p.host!==p.from||p.from!==M.host||M.phase!=='lobby'||!p.players.some(x=>x.id===me.id))return;
     M.starting=0;M.g={marks:new Set(),covered:false,host:p.host,players:p.players,words:p.words,myWord:p.words[me.id],white:p.white,genre:p.genre,order:p.order,hints:[{},{}],end:0};M.phase='intro';M.chat=[];
+    if(lpGame==='mystery')try{window.lpCount?.('game_start')}catch(e){}
     stageGuard=()=>{if(M&&M.phase!=='lobby'&&M.phase!=='result'){dialog('ゲームをぬける？','とちゅうでぬけると、みんなのゲームが止まるかも',[{label:'ぬける',danger:true,fn:()=>{stageGuard=null;stageClose()}}]);return false}return true};
     const room=M;warpThen(()=>{if(M===room)mysRender()})}
   else if(p.t==='hintturn'){if(!g)return;M.phase='hint';g.hr=p.r;g.waitingHint=false;g.turn=p.pid;g.end=performance.now()+p.dur;mysRender();if(p.pid===me.id){sfx.open();hap(30)}}
@@ -14862,7 +14902,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'311',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'312',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
