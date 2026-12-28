@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v312',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v313',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -12403,7 +12403,7 @@ async function openChat(){openSheet('plaza',{icon:'💬',title:'広場',sub:'い
     const ids=new Set(chatMsgs.map(x=>x.id));chatMsgs=(data||[]).reverse().filter(x=>!ids.has(x.id)).concat(chatMsgs);chatLoaded=true}
   if(sheetKind!=='plaza')return;
   const list=$('chatList');list.innerHTML=chatMsgs.length?'':'<div class="sys">まだ誰も話していない。最初のひとことをどうぞ</div>';
-  chatMsgs.forEach(m=>appendMsg(m,false));body.scrollTop=body.scrollHeight}
+  chatMsgs.forEach(m=>appendMsg(m,false));plazaNY();body.scrollTop=body.scrollHeight}
 function appendMsg(m,anim){if(blocked.has(m.user_id))return;const list=$('chatList');if(!list)return;const sys=list.querySelector('.sys');if(sys)sys.remove();
   const self=me&&m.user_id===me.id;const d=document.createElement('div');d.className='msg'+(self?' self':'');if(!anim)d.style.animation='none';
   const t=new Date(m.created_at);const dk=t.getFullYear()+'-'+t.getMonth()+'-'+t.getDate();if(list.dataset.dk!==dk){list.dataset.dk=dk;const sp=document.createElement('div');sp.className='ch-day';sp.innerHTML='<span>'+chDay(t)+'</span>';if(!anim)sp.style.animation='none';list.appendChild(sp)}
@@ -12412,6 +12412,23 @@ function appendMsg(m,anim){if(blocked.has(m.user_id))return;const list=$('chatLi
   if(!self)d.querySelector('button').onclick=()=>msgMenu(m);
   list.appendChild(d);const body=$('shBody');if(near||self)body.scrollTop=body.scrollHeight;else if(anim)chNew(1)}
 function chDay(t){const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),x=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();if(x===d0)return 'きょう';if(x===d0-864e5)return 'きのう';return (t.getMonth()+1)+'月'+t.getDate()+'日（'+'日月火水木金土'[t.getDay()]+'）'}
+/* 広場：年の区切りの札（12/29〜1/3）。年が変わる瞬間に広場を開いていると、札が2027年に切りかわる */
+const NY_AT=Date.UTC(2026,11,31,15);let nyT=0;
+function nyPhase(t){const j=new Date(t+9*36e5),y=j.getUTCFullYear(),mo=j.getUTCMonth()+1,d=j.getUTCDate();if(y===2026&&mo===12&&d>=29)return 'old';if(y===2027&&mo===1&&d<=3)return 'new';return ''}
+function nyLeft(){const ms=NY_AT-Date.now();if(ms<=0)return '0:00';const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60,p=n=>String(n).padStart(2,'0');
+  if(ms>=864e5){const j=new Date(Date.now()+9*36e5);return 'あと'+(31-j.getUTCDate())+'日'}return ms<36e5?'あと '+p(m)+':'+p(c):'あと '+h+':'+p(m)+':'+p(c)}
+function plazaNY(){clearInterval(nyT);const o=$('nyBar');if(o)o.remove();const ph=nyPhase(Date.now()),body=$('shBody');if(!ph||sheetKind!=='plaza'||!body)return;
+  const b=document.createElement('div');b.id='nyBar';body.insertBefore(b,body.firstChild);nyDraw(b,ph,false);
+  nyT=setInterval(()=>{if(sheetKind!=='plaza'||!b.isConnected){clearInterval(nyT);return}const p2=nyPhase(Date.now());if(p2!==b.dataset.ph){if(!p2){b.remove();clearInterval(nyT);return}nyDraw(b,p2,true);return}if(p2==='old'){const c=b.querySelector('.ny-cd');if(c)c.textContent=nyLeft()}},1000)}
+function nyDraw(b,ph,turn){b.dataset.ph=ph;b.className='ny-bar '+ph+(turn?' ny-turn':'');
+  const chips=(ph==='old'?['ことしもありがとう','よいお年を']:['あけましておめでとう','ことしもよろしく']).map((t,i)=>'<button type="button" style="--i:'+i+'" data-ny="'+t+'">'+t+'</button>').join('');
+  b.innerHTML=ph==='old'?'<div class="ny-h"><small>2027年まで</small><b class="ny-cd">'+nyLeft()+'</b></div><div class="ny-ch">'+chips+'</div>':
+    '<div class="ny-h"><b class="ny-t"><span class="ny-y">'+[...'2027'].map((c,i)=>'<i style="--i:'+i+'">'+c+'</i>').join('')+'</span>あけましておめでとう</b><small>1月3日まで</small></div><i class="ny-ln"></i><div class="ny-ch">'+chips+'</div>';
+  if(turn)hap(12);b.querySelectorAll('[data-ny]').forEach(x=>x.onclick=()=>nySend(x))}
+let nyLast=0;async function nySend(x){if(!me){toast('ログインすると話せます');return}if(Date.now()-nyLast<20000){toast('ちょっと待ってから送ってね');return}nyLast=Date.now();hap(8);
+  x.disabled=true;x.classList.add('sent');const {data:row,error}=await sb.from('chat_messages').insert({room:'plaza',body:x.dataset.ny}).select().single();
+  setTimeout(()=>{x.disabled=false;x.classList.remove('sent')},20000);
+  if(error){nyLast=0;x.disabled=false;x.classList.remove('sent');toast(String(error.message).includes('slow')?'ちょっと待ってから送ってね':'送れなかった…');return}chatSent(row);sfx.tap();bump('chat');mis('chat')}
 /* 広場：上を読んでいる間に届いた新しいメッセージのお知らせ */
 function chNew(k){const sh=$('sheet'),body=$('shBody');if(!sh||!body)return;let b=$('chNew');
   if(!b){b=document.createElement('button');b.id='chNew';b.type='button';b.dataset.n='0';b.innerHTML='新しいメッセージ <b>0</b>件<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';sh.appendChild(b);
@@ -14884,6 +14901,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/29',items:[['','広場に「年の区切り」の札','12/29〜1/3、広場を開くと上に小さな札が出ます。大みそかまでは「2027年まで あと◯日」（12/31は時・分・秒）、年が明けると「2027 あけましておめでとう」に変わります。広場を開いたまま0時をむかえると、その場で札が切りかわります。札のボタンから「ことしもありがとう」「よいお年を」「あけましておめでとう」をワンタップで送れます。'],['','ツナガル：ひろめる','ツナガルの投稿の下の矢印のボタンから「ひろめる」で、ことばを足さずにその投稿を自分のフォロワーにも見せられます。もう一度押すと取り消せます。ひとこと添えたいときは、これまでどおり「引用」です。']]},
  {date:'12/28 夜',items:[['','ビジネスの星の引き継ぎ額','ホームの「総資産」をタップすると、次のシーズンに残る金額の目安が見られます。2027年1月1日は貯金が全額残ります。2月1日からは株・FXの精算後の現金と貯金を合わせて10万円まで残り、超えた分が100分の1になります。']]},
  {date:'12/28 お昼',items:[['','お正月のパズル「おもちわけ」','「四季のあそび」に新しいパズル。鏡開きのおもちのかけらに書いてある重さを見て、3つのお皿が同じ重さになるように分けます。おもちをタップしてから、お皿をタップするとのせられます（お皿のおもちをタップするともどせます）。3皿そろえるほど点が多く、一度も重さをこえずに分けると「ていねい」ボーナス。1/10〜1/11の鏡開きの日に2皿以上そろえると、このスマホに「鏡開きのしるし」が残ります（お金やGはもらえません）。'],['','ビジネスの星：社長をゆずる','社長は、入社して1日たった社員に社長をゆずれるようになりました。「社員」の「管理」から。ゆずった人は役員になります。交代は3日に1回までです（要望箱から）。'],['','地球戦争：不在保護の残りが1時間を切ったら「分」で','首都の不在保護が1時間を切ると「あと約◯分」と出ます。持ち主がもどってくると時間がのびることも書きました。'],['','ツナガル：札でならべる','ツナガルのタグのページで、ことば札が多いときは「札でならべる」にできます。#ことしのめあて は、はじめから札が糸につるされて並びます。札の画像がうまく作れないときは「もう一度つくる」が出ます。'],['','問題','ハヤオセ！10問・ミヤブレ！3組・アテロ！7つ・アワセロ！2つを足しました。']]},
  {date:'12/28',items:[['','地球戦争：首都の「不在保護」が見えるように','ほかのプレイヤーの首都をタップすると、いま占領できるか・不在保護があと何日（何時間）かが出ます。地球戦争を7日間遊んでいない国の首都は、ほかのプレイヤーが占領できます（持ち主が遊んでいる間も占領できます）。要望箱の声から。'],['','ツナガル：ことしのめあて','12/28〜1/7、ツナガルのホームに「2027年のめあて」の札が出ます。ことば札に書いて、みんなのめあてと並べられます。'],['','ちいさな直し','地球戦争の自動の処理が、ほかの処理とぶつかって30分ほど止まることがあったのを直しました。アワセロ！のお題を2つ追加。']]},
@@ -14902,7 +14920,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'312',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'313',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15092,6 +15110,17 @@ body.no-motion .fitd-ch,body.no-motion .fitd-chu{animation:none}
 body.no-motion .fitd-card,body.no-motion .bz-big.bz-tick{animation:none}
 @media (prefers-reduced-motion:reduce){.fitd-card,.bz-big.bz-tick{animation:none}}
 /* v243 広場の日付の区切り・新着のお知らせ／あそぶの登場 */
+.ny-bar{position:sticky;top:0;z-index:3;margin:0 0 10px;padding:9px 12px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(30,25,52,.97),rgba(22,19,40,.95));border:1px solid rgba(232,184,102,.24);box-shadow:0 6px 16px rgba(0,0,0,.22);animation:nyIn .34s cubic-bezier(.2,.8,.2,1) both}
+.ny-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.ny-h small{font-size:10.5px;letter-spacing:.12em;color:rgba(255,214,140,.72);font-weight:700;white-space:nowrap}
+.ny-cd{font-variant-numeric:tabular-nums;font-size:14px;color:#ffe3ad;font-weight:800;letter-spacing:.02em}.ny-t{font-size:13.5px;color:#fff1d6;font-weight:800}
+.ny-y{display:inline-flex;margin-right:8px;color:#ffd58a;font-size:15px;letter-spacing:.04em}.ny-y i{font-style:normal;display:inline-block}
+.ny-bar.ny-turn{animation:none}.ny-bar.ny-turn .ny-y i{animation:nyRise .5s calc(var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}.ny-bar.ny-turn .ny-t{animation:nyIn .5s .3s both}
+.ny-ln{display:block;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,#e8b866,transparent);animation:nyLn .7s .3s ease both}
+.ny-ch{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ny-ch button{font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,214,140,.34);background:rgba(255,214,140,.07);color:#ffe9c4;transition:transform .14s,opacity .2s;animation:nyIn .3s calc(var(--i)*.05s + .12s) both}
+.ny-ch button:active{transform:scale(.94)}.ny-ch button.sent{opacity:.45}
+@keyframes nyIn{from{opacity:0;transform:translateY(-6px)}}@keyframes nyRise{from{opacity:0;transform:translateY(12px)}}@keyframes nyLn{from{transform:scaleX(0)}}
+body.no-motion .ny-bar,body.no-motion .ny-bar *,body.lowfx .ny-bar,body.lowfx .ny-bar *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ny-bar,.ny-bar *{animation:none!important}}
 .ch-day{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 -2px;font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:.1em;animation:chdIn .4s ease both}
 .ch-day::before,.ch-day::after{content:'';flex:1;height:1px;background:var(--line)}
 .ch-day span{padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
