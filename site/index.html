@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v310',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v311',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3881,11 +3881,33 @@ function bnHistory(){
     return '<div class="bz-tx"><span>'+esc(x.memo||x.kind||'取引')+(Number.isFinite(time)?'<small>'+fmt.format(time)+'</small>':'')+'</span><b class="'+(x.amount>=0?'up':'dn')+'">'+(x.amount>0?'+':'')+yen(x.amount)+'</b></div>'
   }).join('')||'<p class="bz-note">'+(rows.length?'該当する取引はありません':'取引すると、ここに記録が残ります。')+'</p>'
 }
+// The period ID is the season being closed (202701 settles on Feb 1 JST).
+function bnCarryShared(s){
+  if(s?.id && /^\d{6}$/.test(s.id) && Date.parse(s.ends)>Date.now())return s.id>='202701';
+  return Date.now()>=Date.UTC(2026,11,31,15)
+}
+function bnCarryRule(s){
+  return bnCarryShared(s)?'株・FXを精算し、現金と貯金の合計10万円までを引き継ぎます。超えた分だけ100分の1になります。':
+    '1月1日は株・FXを精算し、現金は100分の1、貯金は全額残ります。2月1日からは現金と貯金の合計10万円までを保護し、超えた分だけ100分の1になります。'
+}
+function bnCarryValue(total,bank,shared){
+  return shared?Math.min(total,100000)+Math.floor(Math.max(0,total-100000)/100):
+    bank+Math.floor(Math.max(0,total-bank)/100)
+}
+function bnCarryPreview(m,r){
+  const s=BZ.season,valid=s&&Date.parse(s.ends)>Date.now(),shared=bnCarryShared(s);
+  const label=valid?(Number(s.month)%12+1)+'月1日':'次回';
+  const ready=r?.ok&&Number.isFinite(+r.bal)&&Number.isFinite(+m.net)&&+m.net>=+r.bal&&(!s||valid);
+  const amount=ready?yen(bnCarryValue(+m.net,+r.bal,shared))+'円':'更新して確認';
+  return '<div class="bz-tx" style="margin-top:12px;color:var(--bn-mint)"><span>'+label+'の引き継ぎ目安</span><b>'+amount+'</b></div>'+
+    '<p class="bz-note">'+bnCarryRule(s)+' 表示額は現在の評価額による概算です。</p>'
+}
 function bnPortfolio(){
   const m=BZ.me,r=BZ.bank;
   const row=(k,n)=>'<div class="bz-tx"><span>'+k+'</span><b>'+(n==null?'確認中':yen(n))+'</b></div>';
   bzModal('<h4>総資産の内訳</h4><div class="bn-totals">'+row('総資産',m.net)+row('現金',m.cash)+row('株・FX',r?Math.max(0,m.net-m.cash-r.bal):null)+row('貯金',r?.bal)+'</div>'+
-    '<p class="bz-note">株・FXは今の評価額です。不動産や馬、会社の資金は総資産に含まれません。月末は株とFXを自動で精算し、現金が100分の1になります。貯金は残ります。</p>'+
+    '<p class="bz-note">株・FXは今の評価額です。不動産や馬、会社の資金は総資産に含まれません。</p>'+
+    bnCarryPreview(m,r)+
     '<div class="bz-btns"><button class="ghost" data-bn="stock">株を見る</button><button class="ghost" data-bn="fx">FXを見る</button></div><button class="cta bn-wide" onclick="bzClose()">とじる</button>');
   $('bzMbox').querySelectorAll('[data-bn]').forEach(x=>x.onclick=()=>{bzClose();bizTab(x.dataset.bn)})
 }
@@ -3918,7 +3940,7 @@ function bnBank(){
   const cap=r.cap??10000000;
   bzModal(`<h4>貯金箱</h4><div class="bn-bank-info"><strong>${yen(r.bal)}</strong> / ${yen(cap)}</div>
    <div class="bz-bar"><i style="width:${Math.min(100,r.bal/cap*100)}%"></i></div>
-   <p class="bz-note">利子は1日 ${r.rate}%。これまでの利子は +${yen(r.earned)}。翌日から最大7日分がまとめてつきます。貯金は資産税の対象外です。</p>
+   <p class="bz-note">利子は1日 ${r.rate}%。これまでの利子は +${yen(r.earned)}。翌日から最大7日分がまとめてつきます。貯金は資産税の対象外です。</p><p class="bz-note">${bnCarryRule(BZ.season)}</p>
    <div class="bn-filter"><button data-bk="in">入れる</button><button data-bk="out">出す</button></div>
    <div class="bn-amount"><input id="bzBkAmt" aria-label="金額" inputmode="numeric" autocomplete="off" placeholder="金額を入力"><button id="bnMax">上限まで</button></div>
    <div class="bn-preview" id="bnPreview" aria-live="polite"></div>
@@ -5033,7 +5055,7 @@ function bzEvtDraw(){const el=$('bzEvt');if(!el||!BZ.entry||BZ.tab!=='home')retu
   if($('bnStanding')&&S?.my_rank)$('bnStanding').textContent=S.month+'月シーズン　現在 '+S.my_rank+'位';
   const boom=S?.boom??phBoom();h+=hsCardHTML()+ppCardHTML();
   if(S){const left=new Date(S.ends).getTime()-Date.now();
-    h+='<details class="bn-more" id="bnSeason"><summary>'+S.month+'月シーズン <small>あと <em data-ev-end="'+new Date(S.ends).getTime()+'">'+evLeft(left)+'</em></small></summary><p>月末の総資産トップ10には限定称号とG。1位は「'+S.month+'月の銀河王」と100Gです。</p><p>株とFXは自動で精算。現金・会社の資金・貸し借りなどは100分の1になります。貯金、称号、会社、馬、不動産は残ります。</p>'+(S.last?.top?.length?'<p>前回の優勝　'+esc(S.last.top[0].name)+'</p>':'')+'</details>'}
+    h+='<details class="bn-more" id="bnSeason"><summary>'+S.month+'月シーズン <small>あと <em data-ev-end="'+new Date(S.ends).getTime()+'">'+evLeft(left)+'</em></small></summary><p>月末の総資産トップ10には限定称号とG。1位は「'+S.month+'月の銀河王」と100Gです。</p><p>' + bnCarryRule(S) + '</p><p>会社の資金や貸し借りなどは100分の1。称号・会社・馬・不動産は残ります。ホームの「総資産」で引き継ぎ額の目安を確認できます。</p>'+(S.last?.top?.length?'<p>前回の優勝　'+esc(S.last.top[0].name)+'</p>':'')+'</details>'}
 
   if(auLots(A).length){for(const L of auLots(A)){const left=new Date(L.ends).getTime()-Date.now();h+='<button class="bz-card ev-au" data-ev-au="'+L.id+'"><div class="ev-au-h"><b>銀河オークション</b><span>'+(L.open?'あと <em data-ev-end="'+new Date(L.ends).getTime()+'">'+evLeft(left)+'</em>':'本日終了')+'</span></div><div class="ev-au-it">'+auBadge(L.item,true)+'<small>'+(auS2(L.item)?'第2弾 ・ ':'')+(L.item==='au31'?'伝説 ・ ':'')+'世界に1つだけの称号</small></div><div class="ev-au-b"><span>'+(L.top?'いまの最高額':'開始価格')+'</span><b>'+yen(L.top||L.min)+'</b>'+(L.top_name?'<small>'+(L.mine?'あなたがトップ':esc(L.top_name)+' がトップ')+'</small>':'<small>まだ入札なし。一番乗りしよう</small>')+'</div></button>'}}else if(A&&!BZ.evtError)h+='<div class="bz-card ev-au ev-au-off"><div class="ev-au-h"><b>銀河オークション</b><span>出品休止中</span></div><p class="bz-note">いまは出品している称号がありません。新しい称号を用意しています。止まっているのではなく、準備中です。</p></div>';
   h+='<button class="bn-day" id="evBoom"><b>パチンコ</b><span>'+(boom?'今日は爆発デー':'今日は通常日')+'</span>›</button>';
@@ -11671,7 +11693,7 @@ function openNotifs(F='all'){hap();openSheet('notif',{icon:'bell',title:'お知�
   const updBtn='<button class="upd-btn" onclick="openUpdates()">📢 アップデートのお知らせ（'+UPD.date+'）</button><a class="upd-btn req-row" href="request.html">💡 要望箱：こうしてほしい！を送る</a><a class="upd-btn req-row" href="request.html#qa">しくみQ&amp;A：よくある質問をさがす</a><button class="upd-btn req-row" onclick="window.amBug&&amBug()">🛠 バグ・こまったことの相談</button>';
   if(!NT.length){b.innerHTML=updBtn+'<div class="empty big"><div class="em-bell">'+ICON.bell+'</div><b>お知らせはまだありません</b><span>フレンド申請や部屋への招待が、ここにリアルタイムで届きます</span></div>';return}
   const meta={invite_joined:['heart','#ff8fb5','招待で参加'],invite_chain:['star','#9bd0ff','芋づるボーナス'],friend_request:['users','#ff7a45','フレンド申請'],friend_accepted:['heart','#6fe0a8','フレンド成立'],invite:['door','#ffcf5a','招待'],biz_gift:['heart','#ffd23a','プレゼント'],biz_cheer:['heart','#ff8fb5','応援'],biz_loan:['info','#ffd23a','借金の申しこみ'],biz_loan_ok:['heart','#6fe0a8','お金を借りた'],biz_loan_no:['info','#aaa','申しこみ'],biz_repaid:['star','#6fe0a8','返済'],biz_duel:['star','#ff7a45','投資バトル'],biz_duel_ok:['star','#ff7a45','投資バトル'],meet:['star','#8cc8ff','待ち合わせ'],meet_join:['users','#8cc8ff','待ち合わせ']};
-  const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='tg'){const p=n.payload||{};return '<a class="nt nt-ops'+(n.read?'':' new')+'" href="'+esc(/^https:\/\/tsunagaru-578\.pages\.dev\//.test(p.url||'')?p.url:'https://tsunagaru-578.pages.dev/')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="nt-tile"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#e0664f" stroke-width="3.6"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#7fa7d8" stroke-width="3.6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#e0664f" stroke-width="3.6"/></svg></span><div class="nt-t"><small class="nt-cat c-ops">ツナガル</small><div class="nt-h">'+esc(p.title||'')+'</div>'+(p.body?'<div class="nt-b">'+esc(p.body)+'</div>':'')+'<time>'+ago(n.created_at)+'</time></div></a>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">'+(ntSeries(n)||'運営')+'</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b">'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
+  const row=n=>{if(n.kind==='am_gift'){const p=n.payload||{};return '<div class="nt'+(n.read?'':' new')+'"'+(p.kind!=='flat'?' data-gw="'+p.id+'" style="cursor:pointer"':'')+'><span class="nt-av"><span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px">🎁</span></span><div class="nt-t"><small style="color:#ffcf5a">運営から</small><div><b>'+esc(p.title||'')+'</b><br>'+(p.kind==='entry'?'エントリー抽選がはじまったよ':p.kind==='lottery'?'お金の抽選会があったよ':'お金が配られたよ')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}if(n.kind==='tg'){const p=n.payload||{};return '<a class="nt nt-ops'+(n.read?'':' new')+'" href="'+esc(/^https:\/\/tsunagaru-578\.pages\.dev\//.test(p.url||'')?p.url:'https://tsunagaru-578.pages.dev/')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="nt-tile"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#e0664f" stroke-width="3.6"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#7fa7d8" stroke-width="3.6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#2a2440" stroke-width="6"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#e0664f" stroke-width="3.6"/></svg></span><div class="nt-t"><small class="nt-cat c-ops">ツナガル</small><div class="nt-h">'+esc(p.title||'')+'</div>'+(p.body?'<div class="nt-b">'+esc(p.body)+'</div>':'')+'<time>'+ago(n.created_at)+'</time></div></a>'}if(n.kind==='am_news'){const p=n.payload||{};const tt=String(p.title||''),mm=tt.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u),em=mm?mm[1]:'📢',t2=mm?tt.slice(mm[0].length):tt;return '<div class="nt nt-ops'+(n.read?'':' new')+'"'+(p.poll?' data-poll="1" style="cursor:pointer"':p.go==='invite'?' data-go="invite" style="cursor:pointer"':'')+'><span class="nt-tile">'+em+'</span><div class="nt-t"><small class="nt-cat c-ops">'+(ntSeries(n)||'運営')+'</small><div class="nt-h">'+esc(t2)+'</div><div class="nt-b"'+(/^biz_season_(jan|feb)_2027$/.test(p.campaign)?' style="display:block;white-space:pre-line;overflow:visible;overflow-wrap:anywhere"':'')+'>'+esc(p.body||'')+'</div><time>'+ago(n.created_at)+'</time></div></div>'}const a=actors[n.actor]||{name:'だれか',avatar:''},m=meta[n.kind]||['info','#aaa',''];const txt=n.kind==='invite_joined'?'があなたの招待で参加しました！フレンドになったよ':n.kind==='invite_chain'?'が参加しました（'+esc((n.payload&&n.payload.via)||'')+' さんの招待）。芋づるボーナス！':n.kind==='friend_request'?'からフレンド申請がきました':n.kind==='friend_accepted'?'とフレンドになりました':n.kind==='invite'?(n.payload.call?'が<b>'+gameName(n.payload.game)+'</b>で集合をかけています！':'から<b>'+gameName(n.payload.game)+'</b>に招待されました'):n.kind==='meet'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせをつくりました（'+meetWhen(n.payload.at)+'）':n.kind==='meet_join'?'が<b>'+gameName(n.payload.game)+'</b>の待ち合わせに参加します':n.kind==='brawl_invite'?'から<b>ブロウル</b>に招待されました（ルーム '+esc((n.payload&&n.payload.code)||'')+'）・タップで参加':(n.kind.indexOf('biz_')===0?esc((n.payload&&n.payload.text)||''):'');
     return '<div class="nt'+(n.read?'':' new')+'"'+(n.kind==='brawl_invite'&&n.payload?' data-bwj="'+esc(n.payload.code||'')+'" style="cursor:pointer"':'')+'><span class="nt-av">'+avH(a.avatar,'l',n.actor)+'<i style="background:'+m[1]+'">'+ICON[m[0]]+'</i></span><div class="nt-t"><small class="nt-cat" style="color:'+m[1]+';border-color:'+m[1]+'55;background:'+m[1]+'1a">'+m[2]+'</small><div><b>'+esc(a.name)+'</b> さん'+txt+'</div><time>'+ago(n.created_at)+(n.kind==='invite'?' · 部屋 '+esc(n.payload.code):'')+'</time></div>'+(n.kind==='invite'?'<button class="mini ok" data-join="'+n.id+'">参加</button>':n.kind==='friend_request'?'<button class="mini ok" data-see="'+n.actor+'">見る</button>':n.kind.indexOf('meet')===0?'<button class="mini ok" data-meets="1">見る</button>':'')+'</div>'};
   const cat=n=>['競馬','朝刊・夕刊'].includes(ntSeries(n))?'biz':/^am_/.test(n.kind)?'ops':/^biz_/.test(n.kind)?'biz':'fr';const L=NT.filter(n=>F==='all'||cat(n)===F);
   const dk=t=>{const d=new Date(t),n0=new Date();const a0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()).getTime(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();return x>=a0?'今日':x>=a0-864e5?'昨日':(d.getMonth()+1)+'月'+d.getDate()+'日'};
@@ -12777,7 +12799,7 @@ function ntDest(n){const p=n.payload||{},k=n.kind,t=String(p.title||'')+' '+Stri
   if(k==='biz_duel'||k==='biz_duel_ok')return['biz','friends','duel'];
   if(['biz_loan','biz_loan_ok','biz_loan_no','biz_repaid'].includes(k))return['biz','friends','loan'];
   if(k.indexOf('biz_')===0)return['biz','friends'];
-  if(k==='am_news'){if(p.poll)return['poll'];if(/おわび|お詫び/.test(t))return null;
+  if(k==='am_news'){if(/^biz_season_(jan|feb)_2027$/.test(p.campaign))return['biz','home'];if(p.poll)return['poll'];if(/おわび|お詫び/.test(t))return null;
     if(/アンケートのお願い/.test(t))return['survey'];
     if(/🏇|競馬|着！|レース/.test(t))return['race'];
     if(/ランキング|会社対抗/.test(t))return['week'];
@@ -14822,6 +14844,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+ {date:'12/28 夜',items:[['','ビジネスの星の引き継ぎ額','ホームの「総資産」をタップすると、次のシーズンに残る金額の目安が見られます。2027年1月1日は貯金が全額残ります。2月1日からは株・FXの精算後の現金と貯金を合わせて10万円まで残り、超えた分が100分の1になります。']]},
  {date:'12/28 お昼',items:[['','お正月のパズル「おもちわけ」','「四季のあそび」に新しいパズル。鏡開きのおもちのかけらに書いてある重さを見て、3つのお皿が同じ重さになるように分けます。おもちをタップしてから、お皿をタップするとのせられます（お皿のおもちをタップするともどせます）。3皿そろえるほど点が多く、一度も重さをこえずに分けると「ていねい」ボーナス。1/10〜1/11の鏡開きの日に2皿以上そろえると、このスマホに「鏡開きのしるし」が残ります（お金やGはもらえません）。'],['','ビジネスの星：社長をゆずる','社長は、入社して1日たった社員に社長をゆずれるようになりました。「社員」の「管理」から。ゆずった人は役員になります。交代は3日に1回までです（要望箱から）。'],['','地球戦争：不在保護の残りが1時間を切ったら「分」で','首都の不在保護が1時間を切ると「あと約◯分」と出ます。持ち主がもどってくると時間がのびることも書きました。'],['','ツナガル：札でならべる','ツナガルのタグのページで、ことば札が多いときは「札でならべる」にできます。#ことしのめあて は、はじめから札が糸につるされて並びます。札の画像がうまく作れないときは「もう一度つくる」が出ます。'],['','問題','ハヤオセ！10問・ミヤブレ！3組・アテロ！7つ・アワセロ！2つを足しました。']]},
  {date:'12/28',items:[['','地球戦争：首都の「不在保護」が見えるように','ほかのプレイヤーの首都をタップすると、いま占領できるか・不在保護があと何日（何時間）かが出ます。地球戦争を7日間遊んでいない国の首都は、ほかのプレイヤーが占領できます（持ち主が遊んでいる間も占領できます）。要望箱の声から。'],['','ツナガル：ことしのめあて','12/28〜1/7、ツナガルのホームに「2027年のめあて」の札が出ます。ことば札に書いて、みんなのめあてと並べられます。'],['','ちいさな直し','地球戦争の自動の処理が、ほかの処理とぶつかって30分ほど止まることがあったのを直しました。アワセロ！のお題を2つ追加。']]},
  {date:'12/27 お昼',items:[['','年が明けたら、初日の出','1月1日〜3日にアツマルを開くと、1回だけ「あけましておめでとう」の初日の出が出ます（タップでとじられます）。そのあとも、ホームの「2027年」の札から何度でも見られます。大みそかの最後の1時間は、ホームの札が「あと◯分」に変わります。'],['','ツナガル：ことば札を画像に','ことば札の投稿の「…」から「札を画像にする」で、札を1枚の画像にして保存したり送ったりできます。名前を入れるかはえらべます（はじめは入れません）。'],['','年賀状の「配達待ち」','送った年賀状に「配達待ち」「とどいています」の印をつけました。1月1日からあとに送った分はすぐにとどくことも書きました。'],['','七草つみ・問題','七草つみの三番かごに入るとき「名前だけ」とお知らせが出ます。ハヤオセ！9問・ミヤブレ！3組・アテロ！8つを足しました。']]},
@@ -14839,7 +14862,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'310',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'311',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
