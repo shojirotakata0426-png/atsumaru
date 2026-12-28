@@ -91,7 +91,7 @@
   menu.setAttribute('aria-haspopup','dialog')
   const more=node('dialog','more9',body)
   more.setAttribute('aria-labelledby','more9title')
-  more.innerHTML='<div class="top9"><h2 id="more9title">メニュー</h2><button aria-label="閉じる">'+svg('close')+'</button></div><div id="pitLinks9"></div><h3>走り方</h3><dl><dt>スタート</dt><dd id="homeLaunch9"></dd><dt>追い越し</dt><dd>前の車の真後ろに入ると加速。抜く直前に横へ。</dd><dt>ドリフト</dt><dd>曲がりながら DRIFT を長押し。離して1.15秒、接触せずに走ると得点と加速を獲得。</dd></dl>'
+  more.innerHTML='<div class="top9"><h2 id="more9title">メニュー</h2><button aria-label="閉じる">'+svg('close')+'</button></div><div id="pitLinks9"></div><h3>走り方</h3><dl><dt id="modeTip9" data-selected></dt><dd id="target9"></dd><dt>スタート</dt><dd id="homeLaunch9"></dd><dt>追い越し</dt><dd>前の車の真後ろに入ると加速。抜く直前に横へ。</dd><dt>ドリフト</dt><dd>曲がりながら DRIFT を長押し。離して1.15秒、接触せずに走ると得点と加速を獲得。</dd></dl>'
   const links=$('pitLinks9')
   const wireLinks=()=>{
     // The existing account script uses #settings as a direct insertion marker.
@@ -103,6 +103,10 @@
   function openMenu(){
     wireLinks()
     $('homeLaunch9').textContent=body.classList.contains('mobile')?'GO のあと、AUTO か左右の矢印をタップ。手動加速のときは GAS を長押し。停止したらもう一度加速。':'↑ / W で加速、← → / A D で左右に移動。↓ / S でブレーキ、スペースでドリフト。'
+    const raceMode=modeBar.querySelector('.chosen')?.id||'solo'
+    const [title,tip]=raceMode==='race'?['CPUレース','まずは前の1台を目標に。カーブの手前で減速し、直線で追い越そう。']:raceMode==='trial'?['ドリフト','最初は長いカーブで短く滑らせよう。壁に触れる前に車をまっすぐに。']:['タイムアタック','1周目はコースを覚えよう。次は区間ごとのタイム差で縮められる場所を探そう。']
+    $('modeTip9').textContent=title
+    $('target9').textContent=tip
     more.showModal()
     more.scrollTop=0
   }

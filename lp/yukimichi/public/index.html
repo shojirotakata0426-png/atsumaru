@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ゆきみち郵便 ｜ 雪の夜の町を、一筆書きで配達する毎日パズル</title>
-<meta name="description" content="雪の積もった町の道を、ぜんぶ一度ずつ通って配達する一筆書きパズル。毎日ちがう町が3つ届きます。坂道・橋・手紙の順番。タイムを友だちとくらべよう。無料・登録不要。">
+<title>ゆきみち郵便｜雪の町を配達する無料の一筆書きパズル</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="雪道を指でなぞり、すべての道を1回ずつ通って配達しよう。坂道の向きや手紙の順番にも注目。毎日3つの町に挑戦して、友だちとタイムを比べられます。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#0e1830">
 <link rel="canonical" href="https://yukimichi-c3p.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゆきみち郵便">
-<meta property="og:title" content="ゆきみち郵便 ｜ 雪の町を一筆書きで配達">
-<meta property="og:description" content="道をぜんぶ一度ずつ。毎日ちがう町が3つ届く、冬の一筆書きパズル。友だちとタイムをくらべよう。">
+<meta property="og:title" content="ゆきみち郵便｜雪の町を配達する無料の一筆書きパズル">
+<meta property="og:description" content="雪道を指でなぞり、すべての道を1回ずつ通って配達しよう。坂道の向きや手紙の順番にも注目。毎日3つの町に挑戦して、友だちとタイムを比べられます。登録不要。">
 <meta property="og:image" content="https://yukimichi-c3p.pages.dev/og.png">
 <meta property="og:url" content="https://yukimichi-c3p.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ゆきみち郵便 ｜ 雪の町を一筆書きで配達">
-<meta name="twitter:description" content="道をぜんぶ一度ずつ。毎日ちがう町が3つ届く、冬の一筆書きパズル。">
+<meta name="twitter:title" content="ゆきみち郵便｜雪の町を配達する無料の一筆書きパズル">
+<meta name="twitter:description" content="雪道を指でなぞり、すべての道を1回ずつ通って配達しよう。坂道の向きや手紙の順番にも注目。毎日3つの町に挑戦して、友だちとタイムを比べられます。登録不要。">
 <meta name="twitter:image" content="https://yukimichi-c3p.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,6 +260,8 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
 .hero-tx h1{font-size:clamp(27px,8.4vw,36px)}
 .hero-tx p{font-size:clamp(11px,3.33vw,14px)}
 
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -318,7 +321,7 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
   </div>
   <div class="prog"><span id="progTx">0 / 0 本</span><div class="bar"><i id="progBar"></i></div><span id="litTx"></span></div>
   <div class="board" id="board"><canvas id="cv"></canvas><div class="clear" id="clearBox" hidden></div></div>
-  <div class="msg" id="msg">好きな家から出発。道をなぞって進もう。</div>
+  <div class="msg" id="msg" role="status">好きな家から出発。道をなぞって進もう。</div>
   <div class="ctrls">
     <button id="undoBtn"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>もどる</button>
     <button id="resetBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>最初から</button>
@@ -332,7 +335,7 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
   <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">配達記録</div><span style="width:38px"></span></div>
   <div class="res-card" id="resCard"></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div id="cmpBox"></div></div>
-  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>配達が終わったら、友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec" id="shSec">
     <h3>アツマルのみんなに見せる</h3>
     <div class="shbtns">
@@ -366,7 +369,7 @@ summary{font-weight:900;font-size:13.5px;cursor:pointer}
   <div class="top-bar"><button class="ic-btn" data-home aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="brand">配達記録</div><span style="width:38px"></span></div>
   <div class="res-card" id="viewCard"></div>
   <button class="big-btn lamp" id="viewGo">この日の町に配達してみる</button>
-  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>配達が終わったら、友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -903,10 +906,25 @@ function startBin(d,i){ var m=getDay(d)[i]; var rec=binDone(d,i);
   startGame(m,{kind:"day",day:d,bin:i,label:"No."+(d+1)+"　"+BIN[i].name,sub:rec?"配達ずみ（いまの記録はそのまま）":(d===TODAY?"きょうの便":"No."+(d+1)+" の便"),practice:rec}); }
 function startStage(i){ var m=stageMap(i); startGame(m,{kind:"stage",idx:i,label:"町めぐり "+(i+1)+" / "+NSTAGE,sub:AREAS[Math.floor(i/20)].name+"・"+stageTip(i)}); }
 function stageTip(i){ var m=stageMap(i); var f=[]; if(m.edges.some(function(e){return e.dir})) f.push("すべり坂"); if(m.edges.some(function(e){return e.br})) f.push("橋"); if(m.edges.some(function(e){return e.let})) f.push("手紙"); return "道 "+m.edges.length+"本"+(f.length?"・"+f.join("・"):""); }
+function resumeRoute(pg){
+  var m=G.m;
+  if(!Array.isArray(pg.route)||!pg.route.length||pg.route.length>=m.edges.length||
+     !Number.isInteger(pg.start)||!m.nodes[pg.start])return;
+  var cur=pg.start,st={used:G.used.slice(),next:1},from=G.from.slice();
+  for(var i=0;i<pg.route.length;i++){
+    var k=pg.route[i];
+    if(!Number.isInteger(k)||!m.edges[k]||canGo(m,st,k,cur))return;
+    st.used[k]=true;from[k]=cur;if(m.edges[k].let)st.next++;
+    cur=otherEnd(m.edges[k],cur);
+  }
+  G.path=pg.route.slice();G.start=pg.start;G.cur=cur;
+  G.next=st.next;G.used=st.used;G.from=from;
+  G.stuck=!movesFrom(m,G,cur).length;recomputeLit();
+}
 function startGame(m,meta){
   G={m:m,meta:meta,used:m.edges.map(function(){return false}),from:m.edges.map(function(){return -1}),path:[],start:-1,cur:-1,next:1,
      t0:0,pen:0,u:0,h:0,done:false,anim:null,lit:{},hl:null,hlT:0,stuck:false,drag:false,shake:0};
-  if(meta.kind==="day"&&!meta.practice){ var pg=DB.prog[meta.day+":"+meta.bin]; if(pg){ G.t0=pg.t0; G.pen=pg.pen||0; G.u=pg.u||0; G.h=pg.h||0; } }
+  if(meta.kind==="day"&&!meta.practice){ var pg=DB.prog[meta.day+":"+meta.bin]; if(pg){ G.t0=pg.t0; G.pen=pg.pen||0; G.u=pg.u||0; G.h=pg.h||0;resumeRoute(pg); } }
   $("plTtl").textContent=meta.label; $("plSub").textContent=meta.sub; $("clearBox").hidden=true;
   var lg=[]; lg.push('<span><svg viewBox="0 0 26 14"><path d="M6 3h14v8H6z" fill="#c76f45"/><rect x="9" y="5" width="3" height="3" fill="#ffd96b"/><rect x="14" y="5" width="3" height="3" fill="#ffd96b"/></svg>道を全部通ると明かり</span>');
   if(m.edges.some(function(e){return e.dir})) lg.push('<span><svg viewBox="0 0 26 14"><line x1="2" y1="7" x2="24" y2="7" stroke="#dcecf9" stroke-width="7" stroke-linecap="round"/><path d="M9 4l3 3-3 3M15 4l3 3-3 3" fill="none" stroke="#3f8fd0" stroke-width="1.6"/></svg>すべり坂は矢印の向きだけ</span>');
@@ -915,7 +933,8 @@ function startGame(m,meta){
   $("legend").innerHTML=lg.join("");
   G.tut=meta.kind==="stage"&&meta.idx<3; G.lastAct=performance.now(); G.guide=null;
   show("s-play"); layout(); updHud();
-  setMsg(G.tut?"① まず、どれか家をタッチして出発しよう。どの家からでもOK。":(G.t0?"タイマーは動いたままです。好きな家から出発し直そう。":"好きな家をさわって出発。道をなぞって進もう。"));
+  if(G.path.length)setMsg(G.stuck?"行き止まりから再開。「もどる」で1本引き返そう。":"配達の続きです。残り "+(m.edges.length-G.path.length)+" 本。タイマーは動いたままです。");
+  else setMsg(G.tut?"① まず、どれか家をタッチして出発しよう。どの家からでもOK。":(G.t0?"タイマーは動いたままです。好きな家から出発し直そう。":"好きな家をさわって出発。道をなぞって進もう。"));
   var seen=lsGet("yukimichi_gm",{}), nw=gmOf(m).filter(function(k){ return !seen[k]; }); nw.forEach(function(k){ seen[k]=1; }); lsSet("yukimichi_gm",seen); if(nw.length) introQueue(nw);
   loop();
 }
@@ -967,7 +986,7 @@ function updHud(){ var m=G.m, n=G.path.length, N=m.edges.length, L=0; for(var k 
   $("undoBtn").disabled=!n||G.done; $("resetBtn").disabled=(!n&&G.cur<0)||G.done; $("hintBtn").disabled=G.done;
   $("undoBtn").classList.toggle("pulse",G.stuck); }
 function recomputeLit(){ var m=G.m, now=performance.now(), nl={}; m.nodes.forEach(function(nd,i){ if(m.adj[i].every(function(ei){ return G.used[ei]; })) nl[i]=G.lit[i]||now; }); var newly=[]; for(var k in nl) if(!G.lit[k]) newly.push(+k); G.lit=nl; return newly; }
-function saveProg(){ if(G.meta.kind!=="day"||G.meta.practice) return; DB.prog[G.meta.day+":"+G.meta.bin]={t0:G.t0,pen:G.pen,u:G.u,h:G.h}; save(); }
+function saveProg(){ if(G.meta.kind!=="day"||G.meta.practice||G.done) return; DB.prog[G.meta.day+":"+G.meta.bin]={t0:G.t0,pen:G.pen,u:G.u,h:G.h,start:G.start,route:G.path.slice()}; save(); }
 function act(){ G.lastAct=performance.now(); G.guide=null; }
 function chooseStart(i){ G.start=i; G.cur=i; G.hl=null; act(); tone(660,.08,"sine",.04); setMsg(G.tut?"② となりの家まで、道を指でなぞろう（となりの家をタップでもOK）。":"ここから出発。となりの家まで道をなぞろう。"); updHud(); }
 /* 練習の町：しばらく止まっていると指がお手本を見せる */
@@ -1006,7 +1025,7 @@ function tryMove(to,quiet){
   else { G.stuck=false; if(e.let) setMsg("手紙「"+["","①","②","③"][e.let]+"」を届けた！","good"); else if(newly.length) setMsg("明かりがついた（"+Object.keys(G.lit).length+"/"+m.nodes.length+"）"); }
   saveProg(); updHud(); return true;
 }
-function undo(){ if(!G.path.length||G.done) return; var ei=G.path.pop(), e=G.m.edges[ei]; G.cur=G.from[ei]; G.used[ei]=false; G.from[ei]=-1; if(e.let) G.next--; G.u++; G.stuck=false; G.anim=null; act(); recomputeLit(); tone(392,.07,"sine",.04); setMsg("1本もどりました（もどる "+G.u+"回）"); saveProg(); updHud(); }
+function undo(){ if(!G.path.length||G.done) return; var ei=G.path.pop(), e=G.m.edges[ei]; G.cur=G.from[ei]; G.used[ei]=false; G.from[ei]=-1; if(e.let) G.next--; G.u++; G.stuck=false; G.anim=null; G.hl=null; act(); recomputeLit(); tone(392,.07,"sine",.04); setMsg("1本もどりました（もどる "+G.u+"回）"); saveProg(); updHud(); }
 function resetMap(){ if(G.done) return; if(G.path.length) G.u++; G.used=G.m.edges.map(function(){return false}); G.from=G.m.edges.map(function(){return -1}); G.path=[]; G.cur=-1; G.start=-1; G.next=1; G.lit={}; G.stuck=false; G.anim=null; G.hl=null; act(); setMsg("最初から。好きな家をさわって出発しよう。"+(G.t0?"（タイマーは動いたまま）":"")); saveProg(); updHud(); }
 function hint(){
   if(G.done) return; var m=G.m; G.h++; G.pen+=PEN; if(!G.t0) G.t0=Date.now(); saveProg();

@@ -6,10 +6,11 @@
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hayami.pages.dev/">
-<title>はんのうラボ — 反射神経テストで友だちと対決｜反射神経年齢もわかる</title>
-<meta name="description" content="反射神経テスト、日替わりのお題、友だちとの対決、隠しモード。称号と反射神経年齢がわかる、無料の反応速度テスト。">
-<meta property="og:title" content="はんのうラボ｜反射神経バトル">
-<meta property="og:description" content="わたしの反射神経年齢は…？ 挑戦状を受けて立て！">
+<title>反射神経テスト｜5回の平均タイムで友だちと対決・はんのうラボ</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="緑になったらタップ。5回の反応速度をミリ秒で計測できる無料ゲーム。日替わりのお題や、友だちに同じ条件で挑んでもらえる挑戦状も。">
+<meta property="og:title" content="反射神経テスト｜5回の平均タイムで友だちと対決・はんのうラボ">
+<meta property="og:description" content="緑になったらタップ。5回の反応速度をミリ秒で計測できる無料ゲーム。日替わりのお題や、友だちに同じ条件で挑んでもらえる挑戦状も。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://hayami.pages.dev/og.png"><meta property="og:url" content="https://hayami.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1020'/%3E%3Cpath d='M36 6L14 36h14l-4 22 24-32H34z' fill='%2339ff9c'/%3E%3C/svg%3E">
@@ -17,7 +18,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1020;--card:#161a33;--ink:#eef1ff;--sub:#9aa1c7;--line:#262b52;--line2:#333a6b;--acc:#39ff9c;--acc-d:#16b866;--on-acc:#062014;--soft:#1e2346;--ring:rgba(57,255,156,.2);--field:#1a1f3d;--pink:#ff4f9a;--yel:#ffd84a;--blu:#4fb6ff;--disp:'Zen Maru Gothic';--font:'Zen Kaku Gothic New';--dela:'Dela Gothic One'}
-/*KIT_CSS*/
+/*KIT_CSS*//* 操作と共有 */
+.hd .hd-help,.nudge .nudge-x{min-width:42px;min-height:42px}
+.btn,.mode,.am-links a,.hd-help{touch-action:manipulation}
+.btn::after,.atm em::after{display:none}
+.btn:not(.sub):not(.hub-btn):not(.pink){border-radius:var(--button-r,15px);background-image:none;box-shadow:inset 0 1px 0 #ffffff50,0 3px var(--acc-d),0 9px 16px -10px var(--acc-d);text-shadow:none}
+.btn:not(.sub):not(.hub-btn):active{transform:translateY(2px);box-shadow:0 1px var(--acc-d)}
+.btn.sub{border-radius:var(--button-r,15px)}
+.inp{border-radius:var(--button-r,15px)}
+.btn.hub-btn,.ft-plat,.sh-grid .hb i{background:#ad3b38}
+.ft-plat{box-shadow:none}
+.hb-warn{color:var(--ink)}
+.atm,.nudge{background:#152538}
+.atm .atm-img{color:transparent}
+.sh-box{position:relative;max-height:93vh;max-height:93dvh;overflow-y:auto;overscroll-behavior:contain}
+.sh-box:has(.am-links) .sh-t{padding-right:48px}
+.sh-close{position:absolute;top:7px;right:12px;width:42px;height:42px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:21px}
+.am-links{margin-top:18px;border-top:1px solid var(--line2);padding-top:14px;letter-spacing:normal}
+.am-links h3{font-size:14px;margin:0 0 10px;text-align:left;color:var(--ink)}
+.am-links>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.am-links a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;gap:6px;text-decoration:none;font-size:clamp(10px,2.9vw,12px);font-weight:700;line-height:1.5;border-radius:12px;color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+.am-links svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-links a:active{transform:translateY(2px)}
+.am-links p{font-size:12px;margin:9px 0 0;line-height:1.6;text-align:left;color:var(--sub)}
+.tut-ic svg.guide-symbol{width:78px;height:78px;padding:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:38%}
+.tut-box{max-height:93vh;max-height:93dvh;overflow:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cf,.fly,.snow,.scanline{display:none!important}
+}
+
 body{background:radial-gradient(90% 50% at 50% -10%,#1d2a5a,transparent 60%),var(--bg)}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(57,255,156,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,156,.04) 1px,transparent 1px);background-size:28px 28px}
 .hd-help{width:34px;height:34px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:900;color:var(--sub)}
@@ -88,6 +118,58 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background-im
 .btn.pink{background:var(--pink);color:#fff;box-shadow:0 5px 0 #b02a66,0 14px 28px -14px var(--pink)}
 .btn.sub{background:var(--card);color:var(--ink);box-shadow:0 4px 0 #090b18,0 0 0 1.5px var(--line2) inset}
 .atm{box-shadow:0 0 0 1.5px var(--line)}
+
+:root{--bg:#0a151c;--card:#122831;--soft:#1a343c;--line:#25424c;--line2:#376274;--ink:#edfafa;--sub:#adc8d1;--field:#0e202a;--button-r:8px;--acc:#58efbd;--acc-d:#239476}
+body{background:var(--bg)}
+body::before{background-size:24px 24px;opacity:.55}
+.hero{padding:0}
+.scope{display:block;width:100%;margin:auto;max-width:350px}
+.trace{stroke-dasharray:340;animation:measure .75s ease-out}
+@keyframes measure{from{stroke-dashoffset:340}}
+.hero h1{font-size:clamp(30px,9vw,39px);line-height:1.2;background:none;color:var(--ink)}
+.me{background:var(--card);border-block:1px solid var(--line2);gap:0}
+.me div{border:none;border-radius:0;background:none}
+.me b,.ms{font-variant-numeric:tabular-nums}
+.me span{font-size:11px}
+.mode.daily,.mode.vs,.mode.hid,.res{background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.mode.daily em{background:#ffde68;color:#2a2414}
+.mode.daily .ic{color:#ffde68}
+.mode.vs .ic{color:#ff82b7}
+.mode .ic{color:#71ceff}
+.mode.lock{opacity:.86}
+.mode:active{transform:translateY(2px)}
+.mode .ic,.mode .ic svg{border-radius:10px}
+.big{height:62px}
+.lab-art,.guide-symbol{width:1em;height:1em;vertical-align:middle}
+.lab-art{filter:drop-shadow(0 .035em 0 #ffffff82)}
+.sample{font-size:14px;padding:5px 8px;margin-right:10px;border:1px solid;border-radius:6px;vertical-align:middle}
+.bars .b i{transform-origin:left;animation:readMeter .52s ease-out both}
+@keyframes readMeter{from{transform:scaleX(0)}}
+.tgt{background:radial-gradient(circle,#ecffed 0 18%,#00865c 19% 29%,#5dffc1 30% 45%,#164a45 46% 54%,#fff 55% 61%,#39ff9c 62%);box-shadow:0 0 0 2px #00120d,0 0 0 4px #6becbd;animation-duration:.2s}
+.p-info,.p-dark{background:var(--bg)}
+.p-go .st,.p-wait .st{line-height:1}
+@media(prefers-reduced-motion:reduce){.p-foul{background:var(--bg);color:#ffbfa9}}
+
+
+.scope .trace{stroke:#419278;animation:none}.scope .sweep{stroke:#b3ffe8;stroke-width:3.4}
+.scope .meter,.scope .spark{transform-origin:166px 54px}
+@media(prefers-reduced-motion:no-preference){
+ .scope .spark{animation:energize 2.65s infinite}
+ .scope .sweep{stroke-dasharray:66 430;animation:scanTrace 2.65s linear infinite}
+ .scope .meter{animation:dialTurn 15s linear infinite}
+ @keyframes scanTrace{0%{stroke-dashoffset:76}87%,100%{stroke-dashoffset:-415}}
+ @keyframes dialTurn{to{transform:rotate(1turn)}}
+ @keyframes energize{0%,26%,50%,100%{transform:none}34%{transform:scale(1.13) rotate(4deg)}42%{transform:scale(.97) rotate(-1deg)}}
+}
+.scope .sweep{filter:drop-shadow(0 0 3px #50f5bf)}
+.hero p{max-width:24em;margin:8px auto 0;text-wrap:balance}
+
+[data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
+</style>
+<style>
+:where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
+input.inp,textarea.inp{font-size:max(16px,1em)}
+.readout{font-size:13px;text-align:center;line-height:1.8;margin-top:14px;font-variant-numeric:tabular-nums}.play #pX{min-height:44px}
 </style>
 </head>
 <body>
@@ -103,41 +185,70 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background-im
 window.SITE={key:'hayami',name:'はんのうラボ',
   terms:['・記録は端末や通信の状態で変わります。不正な記録はランキングから削除することがあります。','・反射神経年齢などの結果は遊びであり、医学的な判定ではありません。','・光の点滅が苦手な方は、無理に遊ばないでください。'],
   privacy:['・ニックネームと記録（ランキング・挑戦状のため）','・連続記録やバッジは、あなたの端末の中に保存します'],
-  tutorial:[{ic:'⚡',t:'緑になったらタップ！',d:'画面が赤から緑に変わった瞬間にタップ。\n5回の平均で、称号と反射神経年齢が決まるよ'},{ic:'📅',t:'毎日かわる「今日のお題」',d:'「赤だけタップ」「ネコだけタップ」など、\nルールが毎日かわるよ。今日のランキングも'},{ic:'⚔️',t:'友だちに挑戦状',d:'記録を挑戦状にして送ろう。\n同じタイミングで勝負できるよ'},{ic:'🔓',t:'隠しモードとバッジ',d:'条件をクリアすると、隠しモードが出現。\nバッジも集めよう'}]};
-const TITLES=[[170,'光速の神','👑'],[195,'ひかりの速さ','⚡'],[215,'チーター級','🐆'],[235,'はやぶさ','🦅'],[260,'反射神経エリート','🥇'],[290,'なかなかやるね','😎'],[330,'ふつうの人','🙂'],[380,'のんびり屋','🐢'],[99999,'ナマケモノ','🦥']];
+  tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg>',t:'緑になったらタップ！',d:'画面が赤から緑に変わった瞬間にタップ。\n5回の平均で、称号と反射神経年齢が決まるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg>',t:'毎日かわる「今日のお題」',d:'「赤だけタップ」「ネコだけタップ」など、\nルールが毎日かわるよ。今日のランキングも'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 1 13 17m-7-3 5-5M21 3l-5 1-2 3M3 21l6-8m1 5-5-5"/></svg>',t:'友だちに挑戦状',d:'記録を挑戦状にして送ろう。\n同じタイミングで勝負できるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0M12 14v3"/></svg>',t:'隠しモードとバッジ',d:'条件をクリアすると、隠しモードが出現。\nバッジも集めよう'}]};
+const TITLES=[[170,'光速の神','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2c0 5 1 7 5 7M18 5h4c0 5-1 7-5 7M12 15v6m-5 0h10"/></svg>'],[195,'ひかりの速さ','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg>'],[215,'チーター級','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19c5 0 4-5-1-8-2-2-4-2-6 0-5 3-6 8-1 8zM3 9v1m5-6v2m8-2v2m5 3v1"/></svg>'],[235,'はやぶさ','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg>'],[260,'反射神経エリート','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>'],[290,'なかなかやるね','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>'],[330,'ふつうの人','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z"/></svg>'],[380,'のんびり屋','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19c5 0 4-5-1-8-2-2-4-2-6 0-5 3-6 8-1 8zM3 9v1m5-6v2m8-2v2m5 3v1"/></svg>'],[99999,'ナマケモノ','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19c5 0 4-5-1-8-2-2-4-2-6 0-5 3-6 8-1 8zM3 9v1m5-6v2m8-2v2m5 3v1"/></svg>']];
 const titleOf=ms=>TITLES.find(t=>ms<t[0]);
 const ageOf=ms=>Math.round(Math.max(8,Math.min(80,10+(ms-160)*.34)));
+/* お題を同じ大きさ・同じ筆の絵で表示。日替わりの順番と判定には関与しない。 */
+const labPictures={
+  cat:'<path fill="#ffbd57" d="M10 31L8 6l18 11h12L56 6l-2 25C67 70-3 70 10 31Z"/><path fill="none" stroke="#b76328" d="M26 18l2 7m10-7-2 7M4 40l10 2M4 47l10-1m36-4 10-2m-10 6 10 1"/>',
+  dog:'<path fill="#fff2da" d="M11 41V25Q11 8 32 8T53 25v16c0 23-42 23-42 0Z"/><path fill="#ab6839" d="M17 11Q2 12 3 40q7 9 13-3zM47 11q15 1 14 29-7 9-13-3z"/><ellipse fill="#ca844a" stroke="none" cx="24" cy="31" rx="7" ry="8"/>',
+  rabbit:'<path fill="#ffe5ee" d="M13 38Q12 28 19 24C-2-4 27-5 28 22h8C37-5 66-4 45 24q7 4 6 14c0 26-38 26-38 0Z"/><path stroke="#fa89a5" d="M18 9l5 11M46 9l-5 11"/>',
+  bear:'<g fill="#b47852"><circle cx="13" cy="16" r="10"/><circle cx="51" cy="16" r="10"/><ellipse cx="32" cy="34" rx="26" ry="24"/></g><ellipse cx="32" cy="43" rx="11" ry="9" fill="#ffe6c8" stroke="none"/>',
+  sushi:'<rect x="9" y="24" width="46" height="28" rx="11" fill="#fff"/><path d="M3 36Q3 12 31 12T61 36Q48 27 32 29T3 36" fill="#ff675e"/><path d="M14 26l12-10m1 8 10-8m2 9 9-6" stroke="#ffddba"/>',
+  rice:'<path d="M24 12Q32 1 40 12l19 31q5 13-8 13H13Q0 56 5 43Z" fill="#fffffb"/><path fill="#32594a" d="M22 34h20v22H22z"/>',
+  pizza:'<path fill="#ffcb53" d="M5 17Q32-2 59 17L32 59Z"/><path fill="none" stroke="#c97d35" stroke-width="6" d="M7 17q25-18 50 0"/><g fill="#d63e33" stroke="none"><circle cx="25" cy="23" r="6"/><circle cx="41" cy="20" r="5"/><circle cx="34" cy="38" r="6"/></g>',
+  burger:'<rect fill="#efb453" x="6" y="16" width="52" height="40" rx="12"/><rect fill="#814431" x="5" y="33" width="54" height="12" rx="6"/><path fill="#7ad359" d="M4 23h56q2 16-12 10-5 11-17 0-8 5-15 0-10 4-12-10Z"/><path fill="#ffb34b" d="M6 25Q8 7 32 7t26 18Z"/><path stroke="#fff5c3" d="M20 17h2m6-4h2m8 4h2"/>',
+  '★':'<path fill="#ffcf42" d="M32 3l9 18 20 3-15 14 4 20-18-10-18 10 4-20L3 24l20-3Z"/>',
+  '●':'<circle fill="#ffcf42" cx="32" cy="32" r="27"/>',
+  '▲':'<path fill="#ffcf42" d="M32 5L4 56h56Z"/>',
+  '■':'<rect x="7" y="7" width="50" height="50" fill="#ffcf42"/>'
+};
+function labIcon(key){
+  const colors={red:'#ff4945',green:'#35de83',blue:'#388aff',yellow:'#ffd343',orange:'#ff9416',violet:'#ae78ff'};
+  let art=labPictures[key];
+  if(/^(cat|dog|rabbit|bear)$/.test(key)) art+='<g fill="#1e2528"><circle cx="23" cy="33" r="1.6"/><circle cx="41" cy="33" r="1.6"/><path d="M30 39h4l-2 2Z"/><path fill="none" stroke-width="1.5" d="M27 43q3 4 5-2 2 6 5 2"/></g>';
+  else if(key.startsWith('heart'))art='<path fill="'+(colors[key.slice(5)]||colors.red)+'" d="M32 57L9 34C-8 13 20-3 32 17 44-3 72 13 55 34Z"/>'+(key==='heartbreak'?'<path fill="none" stroke-width="5" d="M32 14l-6 15 13 4-8 19"/>':'');
+  else if(colors[key])art='<circle cx="32" cy="32" r="28" fill="'+colors[key]+'"/><path d="M17 20q3-6 12-7" stroke="#fff" opacity=".65" fill="none" stroke-width="5"/>';
+  if(!art)return esc(key);
+  return '<svg class="lab-art" viewBox="0 0 64 64" stroke="#152026" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>';
+}
 const RULES=[
- {k:'red',name:'赤だけタップ',desc:'赤い丸が出たときだけタップ。ほかの色はがまん！',t:['🔴'],d:['🔵','🟢','🟡']},
- {k:'cat',name:'ネコだけタップ',desc:'ネコが出たらタップ。イヌやウサギはスルー',t:['🐱'],d:['🐶','🐰','🐻']},
+ {k:'red',name:'赤だけタップ',desc:'赤い丸が出たときだけタップ。ほかの色はがまん！',t:['red'],d:['blue','green','yellow']},
+ {k:'cat',name:'ネコだけタップ',desc:'ネコが出たらタップ。イヌやウサギはスルー',t:['cat'],d:['dog','rabbit','bear']},
  {k:'seven',name:'7だけタップ',desc:'数字の7が出たときだけタップ',t:['7'],d:['1','2','4','9']},
  {k:'star',name:'星だけタップ',desc:'★が出たらタップ。●▲■はがまん',t:['★'],d:['●','▲','■']},
- {k:'heart',name:'ハートだけタップ',desc:'❤️はタップ、💔はひっかけ！',t:['❤️'],d:['💔','🧡','💜']},
- {k:'not',name:'青以外をタップ',desc:'青い丸のときだけタップしない、逆ルール',t:['🔴','🟢','🟡'],d:['🔵']},
- {k:'sushi',name:'お寿司だけタップ',desc:'🍣が出たらタップ。ほかの食べものはスルー',t:['🍣'],d:['🍙','🍕','🍔']}];
+ {k:'heart',name:'ハートだけタップ',desc:'赤いハートだけタップ。割れたハートはがまん！',t:['heartred'],d:['heartbreak','heartorange','heartviolet']},
+ {k:'not',name:'青以外をタップ',desc:'青い丸のときだけタップしない、逆ルール',t:['red','green','yellow'],d:['blue']},
+ {k:'sushi',name:'お寿司だけタップ',desc:'お寿司が出たらタップ。ほかの食べものはスルー',t:['sushi'],d:['rice','pizza','burger']}];
 const today=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)};
 const ruleToday=()=>RULES[hash(today())%RULES.length];
-const BADGES=[['first','🎯','はじめての挑戦'],['u250','🚀','250ms切り'],['u200','⚡','200ms切り'],['clean','🧘','おてつき0'],['streak3','🔥','3日連続'],['daily','📅','今日のお題'],['win','⚔️','対決で勝利'],['hidden','🔓','隠しモード']];
+const BADGES=[['first','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>','はじめての挑戦'],['u250','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.5L22 9l-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/></svg>','250ms切り'],['u200','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg>','200ms切り'],['clean','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z"/></svg>','おてつき0'],['streak3','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2c0 5 1 7 5 7M18 5h4c0 5-1 7-5 7M12 15v6m-5 0h10"/></svg>','3日連続'],['daily','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg>','今日のお題'],['win','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 1 13 17m-7-3 5-5M21 3l-5 1-2 3M3 21l6-8m1 5-5-5"/></svg>','対決で勝利'],['hidden','<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0M12 14v3"/></svg>','隠しモード']];
 let ME_={};function stat(){ME_=ls.get('rx_me',{best:0,plays:0,streak:0,last:'',badges:[]});return ME_}
 function save(){ls.set('rx_me',ME_)}
-function badge(k){if(!ME_.badges.includes(k)){ME_.badges.push(k);save();const b=BADGES.find(x=>x[0]===k);setTimeout(()=>toast('バッジ獲得！ '+b[1]+' '+b[2]),900)}}
+function badge(k){if(!ME_.badges.includes(k)){ME_.badges.push(k);save();const b=BADGES.find(x=>x[0]===k);setTimeout(()=>toast('バッジ獲得！ '+b[2]),900)}}
 function tick(){const t=today();if(ME_.last===t)return;const y=new Date(Date.now()+9*3600e3-864e5).toISOString().slice(0,10);ME_.streak=ME_.last===y?ME_.streak+1:1;ME_.last=t;save();if(ME_.streak>=3)badge('streak3')}
 const hiddenOpen=()=>ME_.plays>=3||(ME_.best&&ME_.best<260);
 const myName=()=>ls.get('rx_name','');
 /* ---- ホーム ---- */
 async function home(){show('vHome');stat();const r=ruleToday();const tt=ME_.best?titleOf(ME_.best):null;
-  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="bolt" viewBox="0 0 64 64"><path d="M36 4L12 36h15l-4 24 27-34H35z" fill="#39ff9c"/></svg><h1>はんのうラボ</h1><p>反射神経を、はかって、きそって、自慢しよう。</p></div>'+
-    '<div class="me"><div><b>'+(ME_.best||'—')+'</b><span>ベスト(ms)</span></div><div><b>'+(ME_.best?ageOf(ME_.best)+'歳':'—')+'</b><span>反射神経年齢</span></div><div class="fire"><b>🔥'+(ME_.streak||0)+'</b><span>連続日数</span></div><div><b>'+ME_.badges.length+'/8</b><span>バッジ</span></div></div>'+
+  $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="scope" viewBox="0 0 332 110" aria-hidden="true"><g stroke="#488381" stroke-width="1" fill="none"><path d="M5 53H327M166 0v107" stroke-dasharray="2 6"/><circle class="meter" cx="166" cy="54" r="46" stroke-dasharray="1 4" stroke-width="5"/><path d="M4 22v-9h9m306 0h9v9M4 86v9h9m306 0h9v-9"/></g><path class="trace" id="impulse" d="M14 54h42l7-6 8 18 10-32 9 20h45l8-5 10 9m37-4h44l8-9 10 23 9-38 8 24h49" stroke="#58e7be" fill="none" stroke-width="2.4" stroke-linejoin="round"/><use class="sweep" href="#impulse" stroke-linecap="round"/><g class="spark"><path d="M172 18l-30 40h19l-5 31 35-45h-22Z" fill="#56ffc4"/><path d="M172 18l-3 26-8 14h-19z" fill="#cafee8"/></g></svg><h1>はんのうラボ</h1><p>緑に変わったら、すぐタップ。<br>何ミリ秒で反応できる？</p></div>'+
+    '<div class="me"><div><b>'+(ME_.best||'—')+'</b><span>ベスト(ms)</span></div><div><b>'+(ME_.best?ageOf(ME_.best)+'歳':'—')+'</b><span>反射神経年齢</span></div><div class="fire"><b>'+(ME_.streak||0)+'</b><span>連続日数</span></div><div><b>'+ME_.badges.length+'/8</b><span>バッジ</span></div></div>'+
     (tt?'<div class="ttlbar"><i>'+tt[2]+'</i><div><b>'+tt[1]+'</b><span>いまの称号。もっと速くなると変わるよ</span></div></div>':'')+
-    '<label class="lbl">ニックネーム（ランキング用）</label><input class="inp" id="nm" maxlength="12" placeholder="例：ゆう" value="'+esc(myName())+'">'+
-    '<button class="btn big" id="goC">⚡ 反応テスト（5回）</button>'+
-    '<button class="mode daily" id="goD"><div class="ic">📅</div><div><b>今日のお題：'+esc(r.name)+'</b><span>'+esc(r.desc)+'</span></div><em>毎日かわる</em></button>'+
-    '<button class="mode vs" id="goV"><div class="ic">⚔️</div><div><b>友だちに挑戦状</b><span>'+(ME_.best?'テストの記録で挑戦状をつくって、友だちと勝負':'まず反応テストを1回やろう')+'</span></div></button>'+
-    '<button class="mode hid'+(hiddenOpen()?'':' lock')+'" id="goH"><div class="ic">'+(hiddenOpen()?'🎯':'🔒')+'</div><div><b>'+(hiddenOpen()?'隠しモード：スナイパー':'隠しモード')+'</b><span>'+(hiddenOpen()?'あらわれる的を、すばやく撃ちぬけ':'テストを3回やるか、260ms切りで出現')+'</span></div></button>'+
+    '<label class="lbl" for="nm">ニックネーム（ランキング用）</label><input class="inp" id="nm" maxlength="10" placeholder="例：ゆう" value="'+esc(myName())+'">'+
+    '<button class="btn big" id="goC">反応テスト（5回）</button>'+
+    '<button class="mode daily" id="goD"><div class="ic"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></div><div><b>今日のお題：'+esc(r.name)+'</b><span>'+esc(r.desc)+'</span></div><em>毎日かわる</em></button>'+
+    '<button class="mode vs" id="goV"><div class="ic"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 1 13 17m-7-3 5-5M21 3l-5 1-2 3M3 21l6-8m1 5-5-5"/></svg></div><div><b>友だちに挑戦状</b><span>'+(ME_.best?'テストの記録で挑戦状をつくって、友だちと勝負':'まず反応テストを1回やろう')+'</span></div></button>'+
+    '<button class="mode hid'+(hiddenOpen()?'':' lock')+'" id="goH"><div class="ic">'+(hiddenOpen()?'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>':'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></svg>')+'</div><div><b>'+(hiddenOpen()?'隠しモード：スナイパー':'隠しモード')+'</b><span>'+(hiddenOpen()?'あらわれる的を、すばやく撃ちぬけ':'テストを3回やるか、260ms切りで出現')+'</span></div></button>'+
     '<div class="sec">ランキング <small id="stx"></small></div><div class="tabs" id="rkT"><button data-t="all" class="on">全国</button><button data-t="day">今日のお題</button></div><div class="card" id="rk"><div class="spin"></div></div>'+
     '<div class="sec">バッジ</div><div class="bdg">'+BADGES.map(b=>'<div class="'+(ME_.badges.includes(b[0])?'on':'off')+'"><i>'+b[1]+'</i>'+b[2]+'</div>').join('')+'</div>'+
-    atsumaruCard('hayami_home','反射神経をきたえたら、早押しクイズへ')+footer()+'</div>';
+    atsumaruCard('hayami_home','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
   const nm=()=>{const n=$('nm').value.trim();if(!n){toast('ニックネームを入れてね');$('nm').focus();return null}ls.set('rx_name',n);return n};
+  if(!sb){
+    $('goV').hidden=true;
+    $('nm').previousElementSibling.textContent='ニックネーム（この端末のみ）';
+    $('goC').insertAdjacentHTML('beforebegin','<p role="status">通信できないため、ランキングと対戦はお休みです。反応テストはこのまま遊べます。</p>');
+  }
   $('goC').onclick=()=>{if(nm())classic()};$('goD').onclick=()=>{if(nm())daily()};
   $('goV').onclick=()=>{if(!nm())return;if(!ME_.best){toast('まず反応テストを1回やろう');classic();return}makeCh(ME_.best)};
   $('goH').onclick=()=>{if(!hiddenOpen()){toast('テストを3回やるか、260ms切りで出現するよ');return}if(nm())sniper()};
@@ -148,85 +259,95 @@ async function home(){show('vHome');stat();const r=ruleToday();const tt=ME_.best
 function stage(){const p=document.createElement('div');p.className='play p-info';p.innerHTML='<div class="top"><span id="pT"></span><button id="pX">やめる</button></div><div id="pB"></div>';document.body.appendChild(p);return p}
 const now=()=>performance.now();
 /* 反応テスト（seedがあれば同じ待ち時間） */
+function tapControl(p,press){
+  p.tabIndex=-1;p.focus({preventScroll:true});
+  p.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)press(e)},{passive:false});
+  p.addEventListener('keydown',e=>{
+    if(e.key==='Escape')p.querySelector('#pX').click();
+    if(e.key!==' '||e.target.closest('#pX'))return;
+    e.preventDefault();if(!e.repeat)press(e);
+  });
+}
 function classic(seed,onDone){const N=5;const r=seed?rng(seed):Math.random;const waits=Array.from({length:N},()=>1300+r()*2700);const p=stage(),B=()=>p.querySelector('#pB');let i=0,state='intro',t0=0,tm=null;const res=[];let fouls=0;const done=new Array(N).fill(0);
   const set=(cls,html)=>{p.className='play '+cls;B().innerHTML=html;p.querySelector('#pT').textContent=(seed?'挑戦状':'反応テスト')+'  '+Math.min(i+1,N)+'/'+N};
   const dots=()=>'<div class="dots">'+Array.from({length:N},(_,k)=>'<i class="'+(k<i?'d':'')+'"></i>').join('')+'</div>';
-  const ready=()=>{state='wait';set('p-wait','<div class="st">✋</div><h2>まだ…</h2><p>緑になったらタップ！</p>'+dots());tm=setTimeout(()=>{state='go';t0=now();set('p-go','<div class="st">⚡</div><h2>タップ！</h2>'+dots())},waits[i])};
-  set('p-info','<div class="st">⚡</div><h2>反応テスト</h2><p>画面が<b style="color:#39ff9c">緑</b>になった瞬間にタップ！<br>全'+N+'回。画面のどこをタップしてもOK</p><p style="margin-top:28px;opacity:.7">タップしてスタート</p>');
+  const ready=()=>{state='wait';set('p-wait','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l-3-4q-2-4 2-2l2 2V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8c0 10-11 10-13 1"/></svg></div><h2>まだ…</h2><p>緑になったらタップ！</p>'+dots());tm=setTimeout(()=>{state='go';t0=now();set('p-go','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg></div><h2>タップ！</h2>'+dots())},waits[i])};
+  set('p-info','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg></div><h2>反応テスト</h2><p>画面が<b style="color:#39ff9c">緑</b>になったらタップ！<br>パソコンはスペースキーでもOK<br>全'+N+'回。画面のどこをタップしてもOK</p><p style="margin-top:28px;opacity:.7">タップしてスタート</p>');
   const close=()=>{clearTimeout(tm);p.remove()};p.querySelector('#pX').onclick=e=>{e.stopPropagation();close()};
-  p.addEventListener('pointerdown',e=>{if(e.target.closest('#pX'))return;e.preventDefault();
+  tapControl(p,e=>{if(e.target.closest('#pX'))return;e.preventDefault();
     if(state==='intro'){hap(10);ready();return}
-    if(state==='wait'){clearTimeout(tm);fouls++;hap([30,30,30]);state='foul';set('p-foul','<div class="st">😵</div><h2>おてつき！</h2><p>緑になるまで待ってね。タップしてやり直し</p>'+dots());return}
+    if(state==='wait'){clearTimeout(tm);fouls++;hap([30,30,30]);state='foul';set('p-foul','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></div><h2>おてつき！</h2><p>緑になるまで待ってね。タップしてやり直し</p>'+dots());return}
     if(state==='foul'){ready();return}
     if(state==='go'){const ms=Math.round(now()-t0);res.push(ms);hap(15);i++;state='shown';
-      if(i>=N){set('p-info','<h2 style="font-size:64px">'+ms+'<span style="font-size:22px">ms</span></h2><p>計測完了！</p>');setTimeout(()=>{close();const avg=Math.round(res.reduce((a,b)=>a+b,0)/N);(onDone||finishClassic)(avg,res,fouls)},900);return}
+      if(i>=N){set('p-info','<h2 style="font-size:64px">'+ms+'<span style="font-size:22px">ms</span></h2><p>計測完了！</p>');setTimeout(()=>{if(!p.isConnected)return;close();const avg=Math.round(res.reduce((a,b)=>a+b,0)/N);(onDone||finishClassic)(avg,res,fouls)},900);return}
       set('p-info','<h2 style="font-size:64px">'+ms+'<span style="font-size:22px">ms</span></h2><p>'+(ms<200?'はやい！':ms<260?'いいね！':ms<330?'その調子':'もっといける！')+'</p>'+dots()+'<p style="opacity:.6;margin-top:22px">タップで次へ</p>');return}
-    if(state==='shown'){ready()}},{passive:false})}
+    if(state==='shown'){ready()}})}
 /* 今日のお題（go/no-go） */
 function daily(){const R=ruleToday(),r=rng(hash(today()+R.k));const seq=[];for(let k=0;k<6;k++)seq.push({t:1,s:R.t[Math.floor(r()*R.t.length)]});for(let k=0;k<4;k++)seq.push({t:0,s:R.d[Math.floor(r()*R.d.length)]});for(let k=seq.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[seq[k],seq[j]]=[seq[j],seq[k]]}const waits=seq.map(()=>700+r()*1300);
   const p=stage(),B=()=>p.querySelector('#pB');let i=-1,state='intro',t0=0,tm=null;const hits=[];let miss=0,false_=0;
   const set=(cls,html)=>{p.className='play '+cls;B().innerHTML=html;p.querySelector('#pT').textContent='今日のお題  '+Math.max(0,Math.min(i+1,10))+'/10'};
-  set('p-info','<div class="st">📅</div><h2>'+esc(R.name)+'</h2><p>'+esc(R.desc)+'</p><p style="margin-top:14px;font-size:34px">⭕ '+R.t.join(' ')+'　❌ '+R.d.join(' ')+'</p><p style="margin-top:24px;opacity:.7">タップしてスタート</p>');
+  set('p-info','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></div><h2>'+esc(R.name)+'</h2><p>'+esc(R.desc)+'</p><p style="margin-top:14px;font-size:34px"><span class="sample">タップ</span>'+R.t.map(labIcon).join(' ')+'<br><span class="sample">がまん</span>'+R.d.map(labIcon).join(' ')+'</p><p style="margin-top:24px;opacity:.7">タップしてスタート</p>');
   const close=()=>{clearTimeout(tm);p.remove()};p.querySelector('#pX').onclick=e=>{e.stopPropagation();close()};
-  const next=()=>{i++;if(i>=seq.length){state='end';const avg=hits.length?Math.round(hits.reduce((a,b)=>a+b,0)/hits.length):999;const score=Math.min(3000,avg+miss*250+false_*300);set('p-info','<h2>おわり！</h2><p>スコア '+score+'</p>');setTimeout(()=>{close();finishDaily(score,avg,miss,false_,R)},800);return}
-    state='blank';set('p-dark','<p style="opacity:.5">…</p>');tm=setTimeout(()=>{state='show';t0=now();const s=seq[i];set('p-dark','<div class="st" style="font-size:150px">'+esc(s.s)+'</div>');tm=setTimeout(()=>{if(state!=='show')return;if(s.t){miss++;flash('p-foul','おそい！')}else flash('p-go','がまんできた！')},s.t?1000:900)},waits[i])};
+  const next=()=>{i++;if(i>=seq.length){state='end';const avg=hits.length?Math.round(hits.reduce((a,b)=>a+b,0)/hits.length):999;const score=Math.min(3000,avg+miss*250+false_*300);set('p-info','<h2>おわり！</h2><p>スコア '+score+'</p>');setTimeout(()=>{if(!p.isConnected)return;close();finishDaily(score,avg,miss,false_,R)},800);return}
+    state='blank';set('p-dark','<p style="opacity:.5">…</p>');tm=setTimeout(()=>{state='show';t0=now();const s=seq[i];set('p-dark','<div class="st" style="font-size:150px">'+labIcon(s.s)+'</div>');tm=setTimeout(()=>{if(state!=='show')return;if(s.t){miss++;flash('p-foul','おそい！')}else flash('p-go','がまんできた！')},s.t?1000:900)},waits[i])};
   const flash=(cls,txt)=>{state='flash';set(cls,'<h2>'+txt+'</h2>');tm=setTimeout(next,450)};
-  p.addEventListener('pointerdown',e=>{if(e.target.closest('#pX'))return;e.preventDefault();if(state==='intro'){hap(10);next();return}
+  tapControl(p,e=>{if(e.target.closest('#pX'))return;e.preventDefault();if(state==='intro'){hap(10);next();return}
     if(state==='blank'){clearTimeout(tm);false_++;hap([30,30,30]);flash('p-foul','フライング！');return}
-    if(state==='show'){clearTimeout(tm);const s=seq[i];if(s.t){const ms=Math.round(now()-t0);hits.push(ms);hap(12);flash('p-go',ms+'ms')}else{false_++;hap([30,30,30]);flash('p-foul','ひっかかった！')}}},{passive:false})}
+    if(state==='show'){clearTimeout(tm);const s=seq[i];if(s.t){const ms=Math.round(now()-t0);hits.push(ms);hap(12);flash('p-go',ms+'ms')}else{false_++;hap([30,30,30]);flash('p-foul','ひっかかった！')}}})}
 /* 隠しモード：スナイパー */
 function sniper(){const N=10;const p=stage(),B=()=>p.querySelector('#pB');let i=0,state='intro',t0=0,start=0,misses=0;const times=[];
   const set=(cls,html)=>{p.className='play '+cls;B().innerHTML=html;p.querySelector('#pT').textContent='スナイパー  '+Math.min(i+1,N)+'/'+N};
-  set('p-info','<div class="st">🎯</div><h2>スナイパー</h2><p>画面のどこかに出る的を、すばやくタップ！<br>的はだんだん小さくなるよ</p><p style="margin-top:24px;opacity:.7">タップしてスタート</p>');
+  set('p-info','<div class="st"><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></div><h2>スナイパー</h2><p>画面のどこかに出る的を、すばやくタップ！<br>的はだんだん小さくなるよ</p><p style="margin-top:24px;opacity:.7">タップしてスタート</p>');
   const close=()=>p.remove();p.querySelector('#pX').onclick=e=>{e.stopPropagation();close()};
   const spawn=()=>{state='aim';const sz=Math.max(34,92-i*6);const x=10+Math.random()*80,y=18+Math.random()*68;set('p-dark','');const t=document.createElement('div');t.className='tgt';t.style.cssText='left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px';B().appendChild(t);t0=now();
-    t.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(state!=='aim')return;times.push(Math.round(now()-t0));hap(10);i++;if(i>=N){state='end';const total=Math.round(now()-start);set('p-info','<h2>'+(total/1000).toFixed(2)+'秒</h2><p>命中！</p>');setTimeout(()=>{close();finishSniper(total,times,misses)},900);return}spawn()},{passive:false})};
+    t.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(state!=='aim')return;times.push(Math.round(now()-t0));hap(10);i++;if(i>=N){state='end';const total=Math.round(now()-start);set('p-info','<h2>'+(total/1000).toFixed(2)+'秒</h2><p>命中！</p>');setTimeout(()=>{if(!p.isConnected)return;close();finishSniper(total,times,misses)},900);return}spawn()},{passive:false})};
   p.addEventListener('pointerdown',e=>{if(e.target.closest('#pX'))return;e.preventDefault();if(state==='intro'){start=now();spawn();return}if(state==='aim'){misses++;hap([20,20])}},{passive:false})}
 /* ---- 結果 ---- */
 async function finishClassic(avg,res,fouls){stat();const prev=ME_.best;ME_.plays++;const isNew=!prev||avg<prev;if(isNew)ME_.best=avg;tick();save();badge('first');if(avg<250)badge('u250');if(avg<200)badge('u200');if(!fouls)badge('clean');if(hiddenOpen())badge('hidden');
   const T=titleOf(avg),age=ageOf(avg);const v=$('vRes');show('vRes');
-  v.innerHTML='<div class="stg"><div class="res">'+(isNew&&prev?'<span class="new">自己ベスト!</span>':'')+'<small>'+esc(myName())+' の反応速度</small><div class="ms">'+avg+'<span>ms</span></div><div class="tt"><i>'+T[2]+'</i>'+esc(T[1])+'</div></div>'+
+  v.innerHTML='<div class="stg"><div class="res">'+(isNew&&prev?'<span class="new">自己ベスト!</span>':'')+'<small>'+esc(myName())+' の平均（5回）</small><div class="ms">'+avg+'<span>ms</span></div><div class="tt"><i>'+T[2]+'</i>'+esc(T[1])+'</div></div>'+
     '<div class="kpi"><div><b>'+age+'歳</b><span>反射神経年齢</span></div><div><b id="kRank">—</b><span>全国順位</span></div><div><b id="kPct">—</b><span>上位</span></div></div>'+
-    '<div class="card bars" style="margin-top:12px">'+res.map((m,k)=>'<div class="b"><span>'+(k+1)+'回目</span><div><i style="width:'+Math.max(6,Math.min(100,(600-m)/4.4))+'%"></i></div><b>'+m+'ms</b></div>').join('')+(fouls?'<div class="b f"><span>おてつき</span><div><i style="width:'+Math.min(100,fouls*20)+'%"></i></div><b>'+fouls+'回</b></div>':'')+'</div>'+
-    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn pink" id="rCh">⚔️ この記録で友だちに挑戦状</button><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+
-    atsumaruCard('hayami_result','反射神経をいかすなら、早押しクイズ')+footer()+'</div>';
+    '<p class="readout">最速 '+Math.min(...res)+'ms ／ おてつき '+fouls+'回<br>1000msで1秒。反射神経年齢は遊びの目安です。</p>'+
+    '<div class="card bars"  style="margin-top:12px">'+res.map((m,k)=>'<div class="b"><span>'+(k+1)+'回目</span><div><i style="width:'+Math.max(6,Math.min(100,(600-m)/4.4))+'%"></i></div><b>'+m+'ms</b></div>').join('')+(fouls?'<div class="b f"><span>おてつき</span><div><i style="width:'+Math.min(100,fouls*20)+'%"></i></div><b>'+fouls+'回</b></div>':'')+'</div>'+
+    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn pink" id="rCh">この記録で友だちに挑戦状</button><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+
+    atsumaruCard('hayami_result','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
   if(isNew||avg<260){confetti(70,['#39ff9c','#4fb6ff','#ff4f9a','#ffd84a'])}hap([15,40,15]);
   $('rCh').onclick=()=>makeCh(avg);$('rAg').onclick=()=>classic();$('rHm').onclick=()=>{history.replaceState(null,'','./');home()};
-  let rank=null,total=null;setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',sub:'友だちも反射神経をはかってみよう',text:'反応速度 '+avg+'ms【'+T[2]+T[1]+'】反射神経年齢は'+age+'歳でした⚡\nあなたは何ms？👇',url:link({}),image:()=>shot({big:avg+'ms',title:T[2]+' '+T[1],sub:'反射神経年齢 '+age+'歳'+(rank?' ・ 全国'+rank+'位':''),mode:'反応テスト'})});
+  let rank=null,total=null;setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',sub:'友だちも反射神経をはかってみよう',text:'反応速度 '+avg+'ms【'+T[1]+'】反射神経年齢は'+age+'歳でした\nあなたは何ms？',url:link({}),image:()=>shot({big:avg+'ms',title:T[1],sub:'反射神経年齢 '+age+'歳'+(rank?' ・ 全国'+rank+'位':''),mode:'反応テスト'})});
   try{await ensureAuth();const{data}=await sb.rpc('rx_submit',{p_name:myName()||'ななし',p_ms:avg});if(data&&data.ok){rank=data.rank;total=data.total;$('kRank').textContent=data.rank+'位';$('kPct').textContent=Math.max(1,Math.round(data.rank/data.total*100))+'%'}}catch(e){}}
 async function finishDaily(score,avg,miss,fal,R){stat();tick();badge('daily');save();const v=$('vRes');show('vRes');
-  v.innerHTML='<div class="stg"><div class="res"><small>今日のお題「'+esc(R.name)+'」</small><div class="ms">'+score+'<span>pt</span></div><div class="tt"><i>📅</i>'+(score<350?'お題マスター':score<500?'なかなかの集中力':'もう一回いける！')+'</div></div>'+
+  v.innerHTML='<div class="stg"><div class="res"><small>今日のお題「'+esc(R.name)+'」</small><div class="ms">'+score+'<span>pt</span></div><div class="tt"><i><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></i>'+(score<350?'お題マスター':score<500?'なかなかの集中力':'もう一回いける！')+'</div></div>'+
     '<div class="kpi"><div><b>'+(avg<999?avg+'ms':'—')+'</b><span>平均反応</span></div><div><b>'+miss+'</b><span>見のがし</span></div><div><b>'+fal+'</b><span>ひっかかり</span></div></div>'+
     '<p class="muted center" style="font-size:12px;margin-top:10px">スコア＝平均反応＋見のがし×250＋ひっかかり×300（小さいほど上位）</p><div class="kpi" style="grid-template-columns:1fr"><div><b id="kRank">—</b><span>今日の順位</span></div></div>'+
-    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_daily')+footer()+'</div>';
+    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_daily','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
   hap([15,40,15]);if(score<400)confetti(60);$('rAg').onclick=()=>daily();$('rHm').onclick=()=>home();
-  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'今日のお題「'+R.name+'」で '+score+'pt でした📅\n明日にはお題が変わるよ。挑戦してみて👇',url:link({}),image:()=>shot({big:score+'pt',title:'今日のお題「'+R.name+'」',sub:today(),mode:'今日のお題'})});
+  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'今日のお題「'+R.name+'」で '+score+'pt でした\n明日にはお題が変わるよ。挑戦してみて',url:link({}),image:()=>shot({big:score+'pt',title:'今日のお題「'+R.name+'」',sub:today(),mode:'今日のお題'})});
   try{await ensureAuth();const{data}=await sb.rpc('rx_daily_submit',{p_name:myName()||'ななし',p_ms:score});if(data&&data.ok)$('kRank').textContent=data.rank+'位 / '+data.total+'人'}catch(e){}}
 function finishSniper(total,times,misses){stat();badge('hidden');const best=ls.get('rx_snipe',0);const isNew=!best||total<best;if(isNew)ls.set('rx_snipe',total);const v=$('vRes');show('vRes');const sec=(total/1000).toFixed(2);
-  v.innerHTML='<div class="stg"><div class="res">'+(isNew&&best?'<span class="new">自己ベスト!</span>':'')+'<small>隠しモード：スナイパー</small><div class="ms">'+sec+'<span>秒</span></div><div class="tt"><i>🎯</i>'+(total<6000?'伝説のスナイパー':total<8000?'凄腕ガンマン':total<10000?'見習いハンター':'練習あるのみ')+'</div></div>'+
+  v.innerHTML='<div class="stg"><div class="res">'+(isNew&&best?'<span class="new">自己ベスト!</span>':'')+'<small>隠しモード：スナイパー</small><div class="ms">'+sec+'<span>秒</span></div><div class="tt"><i><svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></i>'+(total<6000?'伝説のスナイパー':total<8000?'凄腕ガンマン':total<10000?'見習いハンター':'練習あるのみ')+'</div></div>'+
     '<div class="kpi"><div><b>'+Math.round(times.reduce((a,b)=>a+b,0)/times.length)+'ms</b><span>1発あたり</span></div><div><b>'+misses+'</b><span>はずれ</span></div><div><b>'+((ls.get('rx_snipe',total))/1000).toFixed(2)+'</b><span>ベスト(秒)</span></div></div>'+
-    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_sniper')+footer()+'</div>';
+    '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn" id="rSh">結果をシェア</button><button class="btn sub" id="rAg">もう一度</button><button class="btn sub" id="rHm">ラボにもどる</button></div>'+atsumaruCard('hayami_sniper','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
   hap([15,40,15]);$('rAg').onclick=()=>sniper();$('rHm').onclick=()=>home();
-  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'隠しモード「スナイパー」で '+sec+'秒🎯\n隠しモード、出せるかな？👇',url:link({}),image:()=>shot({big:sec+'秒',title:'🎯 隠しモード：スナイパー',sub:'10発を撃ちぬいたタイム',mode:'隠しモード'})})}
+  setTimeout(()=>svkAttach('rSh'),0);$('rSh').onclick=()=>shareSheet({title:'結果をシェア',text:'隠しモード「スナイパー」で '+sec+'秒\n隠しモード、出せるかな？',url:link({}),image:()=>shot({big:sec+'秒',title:'隠しモード：スナイパー',sub:'10発を撃ちぬいたタイム',mode:'隠しモード'})})}
 /* ---- 挑戦状 ---- */
 async function makeCh(ms){try{await ensureAuth();const seed=1+Math.floor(Math.random()*2e9);const{data:code,error}=await sb.rpc('rx_ch_create',{p_name:myName()||'ななし',p_ms:ms,p_seed:seed});if(error)throw error;
-  shareSheet({title:'挑戦状を送る',sub:'友だちは、あなたと同じタイミングで勝負します',text:'【挑戦状】反応速度 '+ms+'ms。わたしに勝てる？⚔️👇',url:link({c:code}),image:()=>shot({big:ms+'ms',title:'⚔️ 挑戦状',sub:esc(myName())+' に勝てる？',mode:'挑戦状'})})}catch(e){toast(friendlyErr(e))}}
+  shareSheet({title:'挑戦状を送る',sub:'友だちは、あなたと同じタイミングで勝負します',text:'【挑戦状】反応速度 '+ms+'ms。わたしに勝てる？',url:link({c:code}),image:()=>shot({big:ms+'ms',title:'挑戦状',sub:esc(myName())+' に勝てる？',mode:'挑戦状'})})}catch(e){toast(friendlyErr(e))}}
 async function chPage(code){show('vCh');const v=$('vCh');v.innerHTML='<div class="spin"></div>';let d=null;try{await ensureAuth();const r=await sb.rpc('rx_ch_get',{p_code:code});if(r.error)throw r.error;d=r.data}catch(e){v.innerHTML='<div class="err-box">'+esc(friendlyErr(e))+'</div>';return}
   if(!d){v.innerHTML='<div class="err-box">挑戦状が見つかりませんでした<br><br><a class="btn sm" href="./">ラボへ</a></div>';return}const plays=Array.isArray(d.plays)?d.plays:[];const wins=plays.filter(x=>x.ms<d.ms).length;
   v.innerHTML='<div class="stg"><div class="ch-in"><small>CHALLENGE</small><h2>'+esc(d.name)+' さんからの挑戦状</h2><div class="ms">'+d.ms+'<span>ms</span></div><p>同じタイミングで5回勝負。平均で勝てたらあなたの勝ち！<br>'+plays.length+'人が挑戦 ・ '+wins+'人が勝利</p></div>'+
-    (d.mine?'<p class="muted center" style="font-size:13px;margin-top:14px">あなたの挑戦状です。友だちに送ろう</p><div style="margin-top:10px"><button class="btn pink" id="cSh">挑戦状を送る</button></div>':'<label class="lbl">あなたのニックネーム</label><input class="inp" id="cNm" maxlength="12" placeholder="例：たろう" value="'+esc(myName())+'"><div style="margin-top:14px"><button class="btn pink big" id="cGo">⚔️ 受けて立つ</button></div>')+
+    (d.mine?'<p class="muted center" style="font-size:13px;margin-top:14px">あなたの挑戦状です。友だちに送ろう</p><div style="margin-top:10px"><button class="btn pink" id="cSh">挑戦状を送る</button></div>':'<label class="lbl">あなたのニックネーム</label><input class="inp" id="cNm" maxlength="12" placeholder="例：たろう" value="'+esc(myName())+'"><div style="margin-top:14px"><button class="btn pink big" id="cGo">受けて立つ</button></div>')+
     '<div class="sec">この挑戦状のランキング</div><div class="card">'+[{name:d.name+'（出題者）',ms:d.ms,host:1}].concat(plays).sort((a,b)=>a.ms-b.ms).map((x,i)=>'<div class="rk-i'+(x.me?' me':'')+'"><span class="n">'+(i+1)+'</span><b>'+esc(x.name)+'</b><span>'+x.ms+'<small>ms</small></span></div>').join('')+'</div>'+
-    '<div style="margin-top:14px"><a class="btn sub" href="./">ラボのトップへ</a></div>'+atsumaruCard('hayami_ch')+footer()+'</div>';
-  if(d.mine){$('cSh').onclick=()=>shareSheet({title:'挑戦状を送る',text:'【挑戦状】反応速度 '+d.ms+'ms。わたしに勝てる？⚔️👇',url:link({c:code})});return}
+    '<div style="margin-top:14px"><a class="btn sub" href="./">ラボのトップへ</a></div>'+atsumaruCard('hayami_ch','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
+  if(d.mine){$('cSh').onclick=()=>shareSheet({title:'挑戦状を送る',text:'【挑戦状】反応速度 '+d.ms+'ms。わたしに勝てる？',url:link({c:code})});return}
   $('cGo').onclick=()=>{const n=$('cNm').value.trim();if(!n){toast('ニックネームを入れてね');return}ls.set('rx_name',n);classic(d.seed,async(avg,res,fouls)=>{stat();ME_.plays++;if(!ME_.best||avg<ME_.best)ME_.best=avg;tick();save();badge('first');let r=null;try{const x=await sb.rpc('rx_ch_play',{p_code:code,p_name:n,p_ms:avg});r=x.data}catch(e){}
     const win=avg<d.ms,draw=avg===d.ms;if(win)badge('win');show('vCh');
-    v.innerHTML='<div class="stg"><div class="vsbox"><div class="row"><div><b>'+avg+'</b><span>'+esc(n)+'</span></div><span class="vs">VS</span><div><b>'+d.ms+'</b><span>'+esc(d.name)+'</span></div></div><h3>'+(win?'🎉 勝利！':draw?'引き分け':'😭 敗北…')+'</h3><p>'+(win?esc(d.name)+' さんより '+(d.ms-avg)+'ms 速かった！':draw?'まったく同じ記録！':'あと '+(avg-d.ms)+'ms…！')+'</p></div>'+
+    v.innerHTML='<div class="stg"><div class="vsbox"><div class="row"><div><b>'+avg+'</b><span>'+esc(n)+'</span></div><span class="vs">VS</span><div><b>'+d.ms+'</b><span>'+esc(d.name)+'</span></div></div><h3>'+(win?'勝利！':draw?'引き分け':'敗北…')+'</h3><p>'+(win?esc(d.name)+' さんより '+(d.ms-avg)+'ms 速かった！':draw?'まったく同じ記録！':'あと '+(avg-d.ms)+'ms…！')+'</p></div>'+
       '<div class="kpi"><div><b>'+titleOf(avg)[2]+'</b><span>'+esc(titleOf(avg)[1])+'</span></div><div><b>'+ageOf(avg)+'歳</b><span>反射神経年齢</span></div><div><b>'+(fouls||0)+'</b><span>おてつき</span></div></div>'+
       '<div style="display:grid;gap:10px;margin-top:16px"><button class="btn pink" id="vBack">'+(win?'じぶんの挑戦状を送りかえす':'リベンジの挑戦状をつくる')+'</button><button class="btn" id="vSh">結果をシェア</button><button class="btn sub" id="vRe">もう一度挑戦</button></div>'+
-      '<div class="sec">この挑戦状のランキング</div><div class="card">'+(r&&Array.isArray(r.plays)?[{name:d.name+'（出題者）',ms:d.ms}].concat(r.plays).sort((a,b)=>a.ms-b.ms).map((x,i)=>'<div class="rk-i'+(x.me?' me':'')+'"><span class="n">'+(i+1)+'</span><b>'+esc(x.name)+'</b><span>'+x.ms+'<small>ms</small></span></div>').join(''):'')+'</div>'+atsumaruCard('hayami_vs')+footer()+'</div>';
+      '<div class="sec">この挑戦状のランキング</div><div class="card">'+(r&&Array.isArray(r.plays)?[{name:d.name+'（出題者）',ms:d.ms}].concat(r.plays).sort((a,b)=>a.ms-b.ms).map((x,i)=>'<div class="rk-i'+(x.me?' me':'')+'"><span class="n">'+(i+1)+'</span><b>'+esc(x.name)+'</b><span>'+x.ms+'<small>ms</small></span></div>').join(''):'')+'</div>'+atsumaruCard('hayami_vs','反応の速さを早押しで試そう','アツマルの早押しクイズで友だちと対戦。答えがわかったら、だれよりも早く押そう。')+footer()+'</div>';
     if(win)confetti(110,['#39ff9c','#ff4f9a','#ffd84a','#4fb6ff']);hap([20,40,20]);
     $('vBack').onclick=()=>makeCh(avg);$('vRe').onclick=()=>chPage(code);
-    setTimeout(()=>svkAttach('vSh'),0);$('vSh').onclick=()=>shareSheet({title:'結果をシェア',text:(win?d.name+'さんの挑戦状に勝利！':d.name+'さんの挑戦状に敗北…')+'（'+avg+'ms vs '+d.ms+'ms）⚔️\nあなたも挑戦してみて👇',url:link({c:code}),image:()=>shot({big:avg+' vs '+d.ms,title:win?'🎉 挑戦状に勝利！':'😭 挑戦状に敗北…',sub:esc(n)+' vs '+esc(d.name),mode:'対決'})})})}}
+    setTimeout(()=>svkAttach('vSh'),0);$('vSh').onclick=()=>shareSheet({title:'結果をシェア',text:(win?d.name+'さんの挑戦状に勝利！':d.name+'さんの挑戦状に敗北…')+'（'+avg+'ms vs '+d.ms+'ms）\nあなたも挑戦してみて',url:link({c:code}),image:()=>shot({big:avg+' vs '+d.ms,title:win?'挑戦状に勝利！':'挑戦状に敗北…',sub:esc(n)+' vs '+esc(d.name),mode:'対決'})})})}}
 /* ---- シェア画像 ---- */
 async function shot({big,title,sub,mode}){try{await document.fonts.load('400 80px "Dela Gothic One"');await document.fonts.load('900 40px "Zen Maru Gothic"')}catch(e){}const[c,g]=cv(1080,1350);
   const bg=g.createRadialGradient(540,300,0,540,500,1100);bg.addColorStop(0,'#1d2a5a');bg.addColorStop(1,'#0d1020');g.fillStyle=bg;g.fillRect(0,0,1080,1350);
@@ -238,8 +359,31 @@ async function shot({big,title,sub,mode}){try{await document.fonts.load('400 80p
   g.fillStyle='#eef1ff';g.font='700 42px "Zen Kaku Gothic New",sans-serif';fitText(g,sub,540,950,900);
   g.fillStyle='#ff4f9a';g.font='400 40px "Dela Gothic One","Zen Maru Gothic"';g.fillText('あなたは何ms？',540,1100);
   g.font='400 46px "Dela Gothic One","Zen Maru Gothic"';const lg=g.createLinearGradient(380,0,700,0);lg.addColorStop(0,'#39ff9c');lg.addColorStop(1,'#4fb6ff');g.fillStyle=lg;g.fillText('はんのうラボ',540,1230);g.fillStyle='#9aa1c7';g.font='500 26px ui-monospace,monospace';fitText(g,hostLabel(),540,1290,900);return toBlob(c)}
-function route(){const c=qp('c');if(c)chPage(c);else{home();setTimeout(()=>tutorial(SITE.tutorial),600)}}
-addEventListener('popstate',route);if(!sb)document.body.innerHTML='<div class="err-box">読みこみに失敗しました</div>';else route();
+function route(){const c=qp('c');if(c)chPage(c);else{home();}}
+addEventListener('popstate',route);route();
 </script>
-</body>
+<script>
+(function(){
+  var target=null, onscreen=true;
+  function refresh(){
+    if(!target)return;
+    var editing=document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]");
+    target.toggleAttribute("data-resting",document.hidden||!onscreen||editing);
+  }
+  var ob=window.IntersectionObserver&&new IntersectionObserver(function(ev){
+    onscreen=ev[ev.length-1].isIntersecting;refresh();
+  });
+  function attach(){
+    var found=document.querySelector(".scope");
+    if(found===target)return;
+    if(ob)ob.disconnect();target=found;
+    if(ob&&target)ob.observe(target);refresh();
+  }
+  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("focusin",refresh);
+  document.addEventListener("focusout",function(){requestAnimationFrame(refresh)});
+  attach();
+  new MutationObserver(attach).observe(document.getElementById("vHome"),{childList:true});
+})();
+</script></body>
 </html>

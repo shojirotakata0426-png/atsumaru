@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ヨミアイ ｜ 1〜5の札で、友だちと読み合い勝負</title>
-<meta name="description" content="1〜5の札を同時に出して、大きいほうが勝ち。でも1だけは5に勝つ。部屋コードで友だちとオンライン対戦、CPU戦、同じスマホでふたり対戦ができる読み合いゲーム。">
+<title>1が5に勝つカードゲーム｜ヨミアイ・ふたり対戦とCPU戦</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="1〜5の札を同時に出して5回勝負。大きい数が勝ち、ただし1は5に勝つ。部屋コードで友だちとオンライン対戦、スマホ1台でふたり対戦、ひとりでCPU戦ができます。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#0d0e11">
 <link rel="canonical" href="https://yomiai-3wt.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ヨミアイ">
-<meta property="og:title" content="ヨミアイ ｜ 1〜5の札で、友だちと読み合い勝負">
-<meta property="og:description" content="同時に札を出して、大きいほうが勝ち。でも1だけは5に勝つ。友だちとオンラインで対戦しよう。">
+<meta property="og:title" content="1が5に勝つカードゲーム｜ヨミアイ・ふたり対戦とCPU戦">
+<meta property="og:description" content="1〜5の札を同時に出して5回勝負。大きい数が勝ち、ただし1は5に勝つ。部屋コードで友だちとオンライン対戦、スマホ1台でふたり対戦、ひとりでCPU戦ができます。">
 <meta property="og:image" content="https://yomiai-3wt.pages.dev/og.png">
 <meta property="og:url" content="https://yomiai-3wt.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ヨミアイ ｜ 1〜5の札で読み合い勝負">
-<meta name="twitter:description" content="同時に札を出して、大きいほうが勝ち。でも1だけは5に勝つ。">
+<meta name="twitter:title" content="1が5に勝つカードゲーム｜ヨミアイ・ふたり対戦とCPU戦">
+<meta name="twitter:description" content="1〜5の札を同時に出して5回勝負。大きい数が勝ち、ただし1は5に勝つ。部屋コードで友だちとオンライン対戦、スマホ1台でふたり対戦、ひとりでCPU戦ができます。">
 <meta name="twitter:image" content="https://yomiai-3wt.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,6 +288,10 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
 }
 [data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hint{line-height:1.5;font-size:14px;text-wrap:balance}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -350,7 +355,7 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
   <div class="side me"><div><div class="who"><i></i><span id="meName">あなた</span></div></div><div class="pts" id="mePts">0<small>点</small></div></div>
   <div class="hand" id="hand"></div>
   <button class="btn b-me go" id="goBtn">この札で勝負</button>
-  <p class="hint" id="hint">札をえらんでください</p>
+  <p class="hint" id="hint" role="status">札をえらんでください</p>
 </section>
 
 <section id="result" class="screen">
@@ -395,7 +400,7 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
   <div class="cta">
     <small>ATSUMARU</small>
     <h3>読み合いの次は、アツマルで</h3>
-    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録してすぐ遊べます。</p>
+    <p>次はその相手と、アツマルでお絵かき当てっこ。離れた場所からでもオンラインで遊べます。</p>
     <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=yomiai">アツマルで遊ぶ</a>
   </div>
   <button class="btn b-line" id="toTop" style="margin-top:16px">トップにもどる</button>
@@ -403,7 +408,7 @@ h1{font-size:clamp(38px,12vw,50px);margin-top:19px;color:#ffebc3;letter-spacing:
 
 <footer>
   <nav>
-    <a class="go2" href="https://atsumaru-7sn.pages.dev/?from=yomiai">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
+    <a class="go2" href="https://atsumaru-7sn.pages.dev/?from=yomiai">アツマルで友だちと遊ぶ</a>
     <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
   </nav>
   <p>ヨミアイ ／ 友だちと遊ぶための読み合いゲームです。<br>オンライン対戦では出した札だけを送ります。記録はこの端末の中にだけ残ります。</p>
@@ -524,10 +529,17 @@ function renderAll(){
 function curHand(){ return (G.mode==="p" && G.turn===1) ? G.op : G.my; }
 function renderHand(){
   var hand=curHand(), h="";
-  for(var v=1;v<=5;v++){ var used=hand.indexOf(v)<0; h+='<button class="card hc v'+v+(used?" used":"")+(G.sel===v?" sel":"")+'" data-v="'+v+'" aria-label="'+v+'の札">'+cardHTML(v)+'</button>'; }
+  for(var v=1;v<=5;v++){ var used=hand.indexOf(v)<0; h+='<button class="card hc v'+v+(used?" used":"")+(G.sel===v?" sel":"")+'" data-v="'+v+'" aria-label="'+v+'の札" aria-pressed="'+(G.sel===v)+'"'+(used||busy?' disabled':'')+'>'+cardHTML(v)+'</button>'; }
   $("hand").innerHTML=h;
+  $("goBtn").disabled=G.sel===null||busy;
   $("goBtn").classList.toggle("ready", G.sel!==null && !busy);
+  $("goBtn").textContent=G.sel===null?"この札で勝負":G.sel+"の札で勝負";
   if(!busy) $("hint").textContent = G.sel? G.sel+" を出す？ もう一度タップか、下のボタンで決定" : (G.mode==="p" ? (G.turn===0?"プレイヤー1":"プレイヤー2")+"、札をえらんでください" : "札をえらんでください");
+  if(!busy&&G.sel!==null){
+    var left=G.mode==="p"&&G.turn===1?G.my:G.op;
+    var wins=left.filter(function(v){return beats(G.sel,v)});
+    $("hint").textContent=wins.length? "相手の残り札のうち、"+wins.join("・")+"に勝てます。":"この札で勝てる相手の札は残っていません。";
+  }
   // 自分の陣営の色
   document.querySelector(".side.me .who i").style.background = (G.mode==="p"&&G.turn===1)?"var(--op)":"var(--me)";
 }
@@ -535,7 +547,7 @@ $("hand").addEventListener("click",function(e){
   var b=e.target.closest(".hc"); if(!b||busy) return; var v=+b.getAttribute("data-v");
   if(curHand().indexOf(v)<0) return;
   if(G.sel===v){ confirmPick(); return; }
-  G.sel=v; renderHand();
+  G.sel=v; renderHand(); if(e.detail===0)$("hand").querySelector('[data-v="'+v+'"]').focus();
 });
 $("goBtn").addEventListener("click",function(){ if(G.sel!==null && !busy) confirmPick(); });
 

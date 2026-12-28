@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>サンタの通知表 ｜ 今年のあなたに、サンタから賞をひとつ</title>
-<meta name="description" content="10の質問に答えると、サンタが今年のあなたを通知表で採点。48の賞からひとつと、ひとこと、プレゼントのヒントが届きます。友だちと通知表を見せ合おう。">
+<title>クリスマス診断｜10問で今年の賞がわかる「サンタの通知表」</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="今年の自分を振り返る10問のお遊び診断。サンタが48種類の賞からひとつを選び、ひとこととプレゼントのヒントを届けます。友だちと通知表を見せ合おう。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#1f4436">
 <link rel="canonical" href="https://tsuchihyo-xze.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="サンタの通知表">
-<meta property="og:title" content="サンタの通知表 ｜ 今年のあなたに、賞をひとつ">
-<meta property="og:description" content="10の質問で、サンタが今年のあなたを採点。48の賞からひとつ。友だちと見せ合おう。">
+<meta property="og:title" content="クリスマス診断｜10問で今年の賞がわかる「サンタの通知表」">
+<meta property="og:description" content="今年の自分を振り返る10問のお遊び診断。サンタが48種類の賞からひとつを選び、ひとこととプレゼントのヒントを届けます。友だちと通知表を見せ合おう。">
 <meta property="og:image" content="https://tsuchihyo-xze.pages.dev/og.png">
 <meta property="og:url" content="https://tsuchihyo-xze.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="サンタの通知表 ｜ 今年のあなたに、賞をひとつ">
-<meta name="twitter:description" content="10の質問で、サンタが今年のあなたを採点。友だちと見せ合おう。">
+<meta name="twitter:title" content="クリスマス診断｜10問で今年の賞がわかる「サンタの通知表」">
+<meta name="twitter:description" content="今年の自分を振り返る10問のお遊び診断。サンタが48種類の賞からひとつを選び、ひとこととプレゼントのヒントを届けます。友だちと通知表を見せ合おう。">
 <meta name="twitter:image" content="https://tsuchihyo-xze.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,6 +272,10 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
  33%{transform:perspective(1850px) rotateY(-5deg)}
 }
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#resumeQuiz{margin-top:12px}#qcount{font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -309,13 +314,14 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
   </div>
   <p class="lead">今年いちばんがんばったのは、どんなところ？<br><b>10の質問</b>に答えると、サンタが通知表をつけて<br>あなたに<b>賞をひとつ</b>くれます。</p>
   <div id="vsSlot"></div>
-  <button class="btn btn-red" id="start">通知表をもらう</button>
+  <button class="btn btn-red" id="start">10問に答えて通知表をもらう</button>
+  <button class="btn btn-ghost" id="resumeQuiz" hidden></button>
   <p class="note">全部で48の賞。1分くらいで終わります。<br>お遊びの診断です。答えはどこにも送信されません。</p>
 </section>
 
 <section id="quiz" class="screen">
   <div class="qhead"><span id="qcount">1 / 10</span><div class="bar"><i id="bar"></i></div></div>
-  <div class="sheet" id="qarea"></div>
+  <div class="sheet" id="qarea" aria-live="polite"></div>
 </section>
 
 <section id="grade" class="screen">
@@ -395,7 +401,7 @@ footer nav a.go{background:var(--gold);color:#2b2214;border-color:var(--gold)}
   <div class="cta">
     <small>ATSUMARU</small>
     <h3>冬休みは、アツマルで集まろう</h3>
-    <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。早押しクイズやお絵かき当てっこを、登録してすぐ遊べます。</p>
+    <p>お互いの賞を見せ合ったら、次はアツマルの早押しクイズへ。離れた友だちともオンラインで遊べます。</p>
     <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=tsuchihyo">アツマルで遊ぶ</a>
   </div>
 
@@ -525,19 +531,27 @@ $("yrLine").textContent=kanNum(Y)+"年"; $("ryr").textContent=kanNum(Y)+"年";
 
 /* 質問 */
 var ans=[], cur=0;
+var quizKey="santa_progress_v1";
+function rememberQuiz(){
+  try{
+    if(cur>0&&cur<Q.length) sessionStorage.setItem(quizKey,JSON.stringify({vs:VS,a:ans.slice(0,cur)}));
+    else sessionStorage.removeItem(quizKey);
+  }catch(e){}
+}
 function renderQ(){
+  rememberQuiz();
   var q=Q[cur], h='<p class="qno">第'+(cur+1)+'問</p><p class="qt">'+esc(q[0])+'</p>';
   q[1].forEach(function(o,i){ h+='<button class="opt'+(ans[cur]===i?' sel':'')+'" data-i="'+i+'"><span class="ck">'+"あいうえ"[i]+'</span>'+esc(o[0])+'</button>'; });
   if(cur>0) h+='<button class="back" id="prev">ひとつ前にもどる</button>';
   $("qarea").innerHTML=h; $("qcount").textContent=(cur+1)+" / "+Q.length; $("bar").style.width=(cur/Q.length*100)+"%";
-  var p=$("prev"); if(p) p.onclick=function(){ cur--; renderQ(); };
+  var p=$("prev"); if(p) p.onclick=function(){ if($("qarea").dataset.lock)return; cur--; renderQ(); };
 }
 $("qarea").addEventListener("click",function(e){
   var b=e.target.closest(".opt"); if(!b || $("qarea").dataset.lock) return;
   ans[cur]=+b.getAttribute("data-i"); b.classList.add("sel"); $("qarea").dataset.lock="1";
   setTimeout(function(){ delete $("qarea").dataset.lock; cur++;
     if(cur<Q.length) renderQ();
-    else { $("bar").style.width="100%"; show("grade"); var id=judge(ans); LAST=ans.slice(); setTimeout(function(){ openResult(id,true); }, reduce?0:800); }
+    else { rememberQuiz(); $("bar").style.width="100%"; show("grade"); var id=judge(ans); LAST=ans.slice(); setTimeout(function(){ openResult(id,true); }, reduce?0:800); }
   }, reduce?0:200);
 });
 
@@ -774,7 +788,18 @@ function drawImage(){
   return cv;
 }
 
+try{
+  var savedQuiz=JSON.parse(sessionStorage.getItem(quizKey));
+  if(savedQuiz&&savedQuiz.vs===VS&&Array.isArray(savedQuiz.a)&&savedQuiz.a.length>0&&savedQuiz.a.length<Q.length&&
+     savedQuiz.a.every(function(v,i){return Number.isInteger(v)&&!!Q[i][1][v]})){
+    $("resumeQuiz").hidden=false;
+    $("resumeQuiz").textContent="第"+(savedQuiz.a.length+1)+"問からつづける";
+    $("start").textContent="最初から答える";
+    $("resumeQuiz").onclick=function(){ans=savedQuiz.a.slice();cur=ans.length;show("quiz");renderQ()};
+  }
+}catch(e){}
 $("start").addEventListener("click",function(){
+  $("resumeQuiz").disabled=true;
   this.disabled=true;
   document.querySelector(".cover").classList.add("open");
   setTimeout(function(){ ans=[]; cur=0; show("quiz"); renderQ(); },reduce?0:410);

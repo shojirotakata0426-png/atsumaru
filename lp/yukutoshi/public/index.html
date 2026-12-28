@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ゆく年の窓 ｜ 電飾のひもをつないで、窓にあかりを灯す毎日のパズル</title>
-<meta name="description" content="屋根の電源から、窓から窓へ電飾のひもをつないで、ビルじゅうの窓にあかりを灯すパズル。12月20日から大みそかまで毎日1棟ずつビルが届き、12棟そろうと年越しの町が完成。ビルめぐり36棟・毎日のビルも。タイムと手数を友だちとくらべよう。無料・登録不要。">
+<title>ゆく年の窓｜窓を回して電飾をつなぐ無料パズル</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="窓をタップで回し、ドラッグで入れ替えて、屋根の電源からすべての窓に明かりを灯そう。毎日のビルとビルめぐり36棟、12月20日から大みそかまでの年越しの町も。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#121a33">
 <link rel="canonical" href="https://yukutoshi.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゆく年の窓">
-<meta property="og:title" content="ゆく年の窓 ｜ 大みそかまでに、町じゅうの窓を灯そう">
-<meta property="og:description" content="窓をまわして、入れかえて、電飾のひもをつなぐ毎日のパズル。12/20〜12/31、毎日1棟ずつ届くビルを灯して年越しの町を完成させよう。何手で灯せる？">
+<meta property="og:title" content="ゆく年の窓｜窓を回して電飾をつなぐ無料パズル">
+<meta property="og:description" content="窓をタップで回し、ドラッグで入れ替えて、屋根の電源からすべての窓に明かりを灯そう。毎日のビルとビルめぐり36棟、12月20日から大みそかまでの年越しの町も。登録不要。">
 <meta property="og:image" content="https://yukutoshi.pages.dev/og.png">
 <meta property="og:url" content="https://yukutoshi.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ゆく年の窓 ｜ 大みそかまでに、町じゅうの窓を灯そう">
-<meta name="twitter:description" content="電飾のひもをつないで窓にあかりを灯す毎日のパズル。何手で灯せる？ 友だちとくらべよう。">
+<meta name="twitter:title" content="ゆく年の窓｜窓を回して電飾をつなぐ無料パズル">
+<meta name="twitter:description" content="窓をタップで回し、ドラッグで入れ替えて、屋根の電源からすべての窓に明かりを灯そう。毎日のビルとビルめぐり36棟、12月20日から大みそかまでの年越しの町も。登録不要。">
 <meta name="twitter:image" content="https://yukutoshi.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,6 +184,11 @@ a{color:inherit}
 .scr{animation:fi .3s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
+#swapTap{display:block;margin:8px auto 0;min-height:44px;border:1px solid var(--sub);border-radius:10px;font-size:14px;padding:5px 14px;color:inherit;background:var(--bg2)}
+#swapTap[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
+.tl.picked{outline:3px solid var(--gold);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -219,7 +225,8 @@ a{color:inherit}
   <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><span style="width:40px"></span></div>
   <div class="hud"><div><small>タイム</small><b id="hT">0.0</b></div><div><small>手数</small><b id="hM">0</b></div><div><small>灯った窓</small><b id="hL">0/0</b></div></div>
   <div class="stage" id="stage"></div>
-  <div class="gstat" id="gstat"></div>
+  <button id="swapTap" aria-pressed="false">2回のタップで入れかえる</button>
+  <div class="gstat" id="gstat" role="status"></div>
   <div class="tools">
     <button id="tUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>もどす</button>
     <button id="tHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>ヒント</button>
@@ -234,7 +241,7 @@ a{color:inherit}
   <div class="card rtop" id="rsCard"></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div class="cmp" id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
   <div class="sec" id="nextSec"></div>
-  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" data-atm="result" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>窓を灯したら、友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
     <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
     <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
@@ -259,7 +266,7 @@ a{color:inherit}
   <div class="bar"><button class="ib" data-home aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button><div class="ttl" id="vwTtl">友だちのビル</div><span style="width:40px"></span></div>
   <div class="card rtop" id="vwCard"></div>
   <div style="margin-top:16px;display:grid;gap:10px" id="vwBtns"></div>
-  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" data-atm="view" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>窓を灯したら、友だちとオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -530,8 +537,17 @@ function stopTimer(){clearInterval(TIMER);TIMER=null}
 function elapsed(){if(!G)return 0;return(G.t0?(G.done?G.el:Date.now()-G.t0):0)+G.hintAdd}
 function updHud(){if(!G)return;$("hT").textContent=(elapsed()/1000).toFixed(1);$("hM").textContent=G.moves;var ev=G.ev;$("hL").textContent=(ev?ev.ln:0)+"/"+G.P.N}
 function startClock(){if(!G.t0){G.t0=Date.now();TIMER=setInterval(updHud,100)}}
-var LY={};function layout(){var P=G.P,st=$("stage"),Wd=Math.min(st.parentNode.clientWidth||360,452),gap=4,padX=10,padTop=10,roofH=34;
-  var S=Math.floor(Math.min((Wd-padX*2-gap*(P.W-1)-20)/P.W,84,(window.innerHeight-300)/P.H));S=Math.max(S,44);
+function swapMode(on,p){
+  if(!G)return;
+  if(G.els)G.els.forEach(function(e){e.d.classList.remove("picked")});
+  G.swap=on;G.pick=p;
+  if(p!=null)G.els[G.g.at[p]].d.classList.add("picked");
+  $("swapTap").setAttribute("aria-pressed",on);
+  $("swapTap").textContent=!on?"2回のタップで入れかえる":p==null?"1枚目を選ぶ（ここで中止）":"2枚目を選ぶ（ここで中止）"
+}
+$("swapTap").onclick=function(){if(G&&!G.done)swapMode(!G.swap,null)};
+var LY={};function layout(){swapMode(false,null);var P=G.P,st=$("stage"),Wd=Math.min(st.parentNode.clientWidth||360,452),gap=4,padX=10,padTop=10,roofH=34;
+  var S=Math.floor(Math.min((Wd-padX*2-gap*(P.W-1)-20)/P.W,84,(window.innerHeight-300)/P.H));S=Math.max(S,Math.min(44,Math.floor((Wd-padX*2-gap*(P.W-1)-16)/P.W)));
   var bw=S*P.W+gap*(P.W-1)+padX*2,bh=S*P.H+gap*(P.H-1)+padTop*2;
   LY={S:S,gap:gap,ox:(Wd-bw)/2+padX,oy:roofH+padTop,bw:bw,bh:bh};
   st.style.width=Wd+"px";st.style.height=(roofH+bh+14)+"px";var pal=PALS[P.info.pal];
@@ -545,7 +561,10 @@ var LY={};function layout(){var P=G.P,st=$("stage"),Wd=Math.min(st.parentNode.cl
   placeAll()}
 function posXY(p){return[LY.ox+(p%G.P.W)*(LY.S+LY.gap),LY.oy+Math.floor(p/G.P.W)*(LY.S+LY.gap)]}
 function placeAll(){var at=G.g.at;for(var p=0;p<G.P.N;p++){var t=at[p],xy=posXY(p),E=G.els[t];E.d.style.transform="translate("+xy[0]+"px,"+xy[1]+"px)";E.b.style.transform="rotate("+G.deg[t]+"deg)"}}
-function refresh(force){var P=G.P,ev=evalState(P,G.g);G.ev=ev;var pal=PALS[P.info.pal];
+function refresh(force){
+  if(G.swap)swapMode(false,null);
+  $("tUndo").disabled=$("tReset").disabled=!G.hist.length;
+  var P=G.P,ev=evalState(P,G.g);G.ev=ev;var pal=PALS[P.info.pal];
   for(var p=0;p<P.N;p++){var t=G.g.at[p],E=G.els[t],lit=ev.lit[p]>=0,r=G.g.rot[t];
     /* 元の向きの mis */var mb=[0,1,2,3].map(function(j){return ev.mis[p][(j+r)&3]});var k=(lit?1:0)+"|"+mb.join(",");
     if(force||E.lit!==lit){var c=E.a.getContext("2d");c.setTransform(E.dpr,0,0,E.dpr,0,0);c.clearRect(0,0,LY.S,LY.S);drawInterior(c,LY.S,t,P,lit,pal)}
@@ -567,6 +586,13 @@ function afterMove(){if(G.ev.win&&!G.done)win()}
       var q=tileAt(e.clientX,e.clientY);if(q>=0){var k2=G.P.kind[G.g.at[q]];if(q==drag.p||k2=="pin"||k2=="nm")q=-1}
       if(q!==drag.tgt){if(drag.tgt>=0)G.els[G.g.at[drag.tgt]].d.classList.remove("tgt");drag.tgt=q;if(q>=0)G.els[G.g.at[q]].d.classList.add("tgt")}}});
   function end(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;var t=G.g.at[d.p];
+    if(!d.on&&G.swap){
+      var kind=G.P.kind[t];
+      if(kind==="pin"||kind==="nm"){toast("この窓は動かせません。別の窓を選ぼう");return}
+      if(G.pick==null){swapMode(true,d.p);return}
+      if(G.pick===d.p){swapMode(true,null);return}
+      startClock();doMove({k:"sw",a:G.pick,b:d.p},true);afterMove();return
+    }
     if(!d.on){var k=G.P.kind[t];if(k=="pin"||k=="nr"){shake(t);toast(k=="pin"?"くぎの窓は動かせません":"格子の窓は、まわせません（入れかえはOK）");return}startClock();doMove({k:"rot",p:d.p,dir:1},true);afterMove();return}
     G.els[t].d.classList.remove("drag");if(d.tgt>=0){G.els[G.g.at[d.tgt]].d.classList.remove("tgt");startClock();doMove({k:"sw",a:d.p,b:d.tgt},true);afterMove()}else placeAll()}
   st.addEventListener("pointerup",end);st.addEventListener("pointercancel",function(e){if(drag&&drag.on){var t=G.g.at[drag.p];G.els[t].d.classList.remove("drag");if(drag.tgt>=0)G.els[G.g.at[drag.tgt]].d.classList.remove("tgt");placeAll()}drag=null})})();
@@ -664,7 +690,7 @@ function openFreeRes(res,s){toast("灯った！ "+fT(res.t)+"・"+res.m+"手 "+s
 $("goStages").addEventListener("click",openStages);$("goFree").addEventListener("click",openFree);
 
 /* ---------- はじめての説明 ---------- */
-function coachFor(P){var seen=lsGet("yk_seen",{}),msg=null;
+function coachFor(P){if(!G||G.P!==P||G.done||$("s-play").hidden)return;var seen=lsGet("yk_seen",{}),msg=null;
   if(!seen.base){msg={k:"base",t:"屋根の電源から、あかりをつなごう",p:"窓を<b>タップ</b>するとまわり、<b>ドラッグ</b>で入れかわります。となりの窓と同じ色のひもがつながると、電源から順にあかりがつきます。ひもが外にはみ出さず、ぜんぶの窓が灯ったら完成。",svg:'<svg viewBox="0 0 300 140"><rect x="138" y="6" width="24" height="14" rx="3" fill="#2a2f45" stroke="#ffcf5a" stroke-width="2"/><path d="M150 20v14" stroke="#ffcf5a" stroke-width="3"/><rect x="80" y="34" width="140" height="96" rx="5" fill="#8a3b34"/><rect x="90" y="40" width="56" height="40" rx="4" fill="#ffc66a"/><rect x="154" y="40" width="56" height="40" rx="4" fill="#ffc66a"/><rect x="90" y="86" width="56" height="40" rx="4" fill="#1d2a52"/><rect x="154" y="86" width="56" height="40" rx="4" fill="#ffc66a"/><path d="M150 34V60H182V106M182 60v0M118 60H150" stroke="#ffcf5a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M118 106V86" stroke="#7a6a45" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="106" r="6" fill="#3a3a48" stroke="#6a6a7a" stroke-width="2"/><path d="M60 110a22 22 0 0 0 30 10" stroke="#f7efe0" stroke-width="2.5" fill="none"/><path d="M84 124l7-3-3-7" stroke="#f7efe0" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>'}}
   else if(P.kind.indexOf("nr")>=0&&!seen.nr)msg={k:"nr",t:"格子の窓",p:"格子のついた窓は<b>まわせません</b>。向きはそのままで、ぴったりの場所へ入れかえよう。",svg:'<svg viewBox="0 0 300 120"><rect x="110" y="10" width="80" height="80" rx="6" fill="#f1d9b5"/><rect x="116" y="16" width="68" height="68" rx="4" fill="#1d2a52"/><path d="M139 16v68M161 16v68M116 39h68M116 61h68" stroke="rgba(60,40,30,.6)" stroke-width="2"/><path d="M150 50V16M150 50h34" stroke="#7fd3ff" stroke-width="5" stroke-linecap="round"/><text x="150" y="112" text-anchor="middle" font-size="14" fill="#f7efe0">まわせない・入れかえOK</text></svg>'};
   else if(P.kind.indexOf("nm")>=0&&!seen.nm)msg={k:"nm",t:"はめごろしの窓",p:"わくの太い窓は<b>動かせません</b>。場所はそのままで、タップでまわして向きを合わせよう。",svg:'<svg viewBox="0 0 300 120"><rect x="110" y="10" width="80" height="80" rx="6" fill="#f1d9b5"/><rect x="114" y="14" width="72" height="72" rx="5" fill="none" stroke="rgba(60,40,30,.45)" stroke-width="2"/><rect x="120" y="20" width="60" height="60" rx="4" fill="#1d2a52"/><path d="M150 50V20M150 50H120" stroke="#ff8fb4" stroke-width="5" stroke-linecap="round"/><text x="150" y="112" text-anchor="middle" font-size="14" fill="#f7efe0">動かせない・まわすのOK</text></svg>'};

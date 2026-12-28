@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://zense-7mi.pages.dev/">
 <title>前世診断｜名前と誕生日で前世・来世の動物がわかる【無料】ウマレカワリ</title>
 <meta name="description" content="あなたの前世は忍者？お姫様？名前と誕生日だけで、前世の職業や来世の動物を無料診断。友だちとリンクを送り合えば、ふたりの前世の関係もわかります。登録不要。">
-<meta property="og:title" content="無料の前世診断｜ウマレカワリ"><meta name="referrer" content="no-referrer">
-<meta property="og:description" content="ふたりの前世は幼なじみ？ 32の職業と16の動物、クラスの前世相関図も楽しめるよ。">
+<meta property="og:title" content="前世診断｜名前と誕生日で前世・来世の動物がわかる【無料】ウマレカワリ"><meta name="referrer" content="no-referrer">
+<meta property="og:description" content="あなたの前世は忍者？お姫様？名前と誕生日だけで、前世の職業や来世の動物を無料診断。友だちとリンクを送り合えば、ふたりの前世の関係もわかります。登録不要。">
 <meta property="og:type" content="website"><meta property="og:image" content="https://zense-7mi.pages.dev/og.png"><meta property="og:url" content="https://zense-7mi.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1430">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1430'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23e9c46a' stroke-width='4'/%3E%3Cpath d='M32 16a16 16 0 0 1 0 32a8 8 0 0 1 0-16a8 8 0 0 0 0-16z' fill='%23e9c46a'/%3E%3C/svg%3E">
@@ -248,6 +248,9 @@ body{background:var(--bg)}
 .feat>div{border-radius:0;background:none;border:0}
 .feat>div+div{border-left:1px solid var(--line2)}
 
+.remember{display:flex;align-items:center;min-height:44px;gap:9px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.remember input{width:19px;height:19px;accent-color:#215565}
+#mNote{font-size:13px;line-height:1.6;margin:0 0 10px}
 </style>
 <style>
 .hd .hd-help{width:auto;padding:0 14px;font-size:13px;min-height:40px;border-radius:22px}
@@ -715,7 +718,7 @@ function charSVG0(code,genre){const t=TY[code],ch=t.ch[genre];const id='cg'+(++C
 
 window.SITE={key:'mado',name:'ウマレカワリ',
   terms:['・診断結果は名前と誕生日から決まる遊びで、実際の前世や運命を示すものではありません。','・相関図の招待リンクは仲間だけに送ってください。前世の関係はお遊びです。'],
-  privacy:['・診断の名前と誕生日は端末内で計算・保存します。新しく発行する結果リンクには診断の識別番号・職業・動物が含まれ、名前と誕生日は含まれません。名前入り画像を送る場合は相手に名前が見えます。画像に本名は入れないでください。','・相関図の作成・参加時はランダムな参加IDと職業・動物の番号をサーバーに登録します。招待リンクを知る人が職業・動物と参加順を作成から7日間閲覧できます。'],
+  privacy:['・診断は端末内で計算し、希望した場合だけ名前と誕生日を次回の入力用に保存します。新しく発行する結果リンクには診断の識別番号・職業・動物が含まれ、名前と誕生日は含まれません。名前入り画像を送る場合は相手に名前が見えます。画像に本名は入れないでください。','・相関図の作成・参加時はランダムな参加IDと職業・動物の番号をサーバーに登録します。招待リンクを知る人が職業・動物と参加順を作成から7日間閲覧できます。'],
   tutorial:[{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17A10 10 0 0 1 7 3 10 10 0 1 0 19 17zM16 2v8M12 6h8"/></svg>',t:'名前と誕生日を入れる',d:'あなたの魂の記録から、\n前世をよみとります'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l2-6L17 3l4 4L9 19zM14 6l4 4M4 15l5 5M13 21h8"/></svg>',t:'前世と、生まれ変わったら',d:'前世の時代と職業、\nそして来世でなる動物がわかるよ'},{ic:'<svg class="guide-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l3-3a5.7 5.7 0 0 1 8 8l-3 3M15 17l-3 3a5.7 5.7 0 0 1-8-8l3-3M8 16l8-8"/></svg>',t:'友だちと前世の関係も',d:'結果をシェアして友だちが診断すると、\nふたりが前世でどんな関係だったかわかるよ'}]};
 /* 時代と職業：[時代, [ [職業, どんな人生, 前世からのクセ, やり残したこと] ] ] */
 const ERAS=[
@@ -952,13 +955,16 @@ function home(){
   $('vHome').innerHTML='<div class="stg"><div class="hero"><svg class="portal" viewBox="0 0 326 218" fill="none" role="button" tabindex="0" aria-label="窓の景色を切り替える" aria-pressed="false"> <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#103656"/><stop offset=".5" stop-color="#41899b"/><stop offset=".8" stop-color="#f5c792"/><stop offset="1" stop-color="#ed9560"/></linearGradient><clipPath id="arches"><path d="M87 204V91a76 76 0 1 1 152 0v113Z"/></clipPath></defs> <g stroke="#cfad70" stroke-width="1"><path d="M27 205h272M61 212h204M77 204V91a86 86 0 0 1 172 0v113M82 204V91a81 81 0 0 1 162 0v113M73 95h13m154 0h13M73 101h13m154 0h13"/> <path d="M13 132h36V85H20m260-46h24v36h17M40 24v24h30" stroke-dasharray="1 4"/> <path fill="#ffe2a1" d="M49 70l2 13 9 2-9 2-2 13-2-13-9-2 9-2zM280 123l2 12 8 2-8 2-2 12-2-12-8-2 8-2z"/> <circle cx="42" cy="143" r="2"/><circle cx="300" cy="86" r="2"/><circle cx="282" cy="49" r="3"/></g> <g clip-path="url(#arches)"> <path d="M79 0h166v206H79z" fill="url(#dusk)"/> <path class="aurora" d="M80 0h168v153H80Z" fill="#e88966" opacity="0"/><g fill="#fff5bd" class="constellation"><circle cx="127" cy="56" r="1.4"/><circle cx="136" cy="41" r=".8"/><circle cx="110" cy="72" r=".8"/><circle cx="151" cy="31" r="1.25"/><circle cx="102" cy="97" r="1.5"/><circle cx="205" cy="42" r="1.5"/><path class="meteor" d="M195 27l-18 9 24-10Z"/></g><g class="hills"><g class="moonGlow"><circle cx="185" cy="67" r="24" fill="#fff1ba"/><circle cx="185" cy="67" r="32" stroke="#fff1ba" opacity=".35"/> </g><path class="mist" d="M87 119h33l10-4h21M177 105h37l10-4h23M120 68h27l5-3h9" stroke="#fff9db" stroke-opacity=".7"/> <path d="M85 144l32-27 22 13 47-41 56 53v30H85Z" fill="#548391"/><path d="M161 111l25-22 22 21-15-6-6 2-4-4z" fill="#fff2d8"/> <path d="M85 151l20-5 40-12 41 10 57-24v42H85Z" fill="#295365"/> <path d="M84 153h159v51H84z" fill="#255775"/><path class="lake" d="M110 161h98m-77 5h39m9 0h12m-60 7h58m-23 6h53m-79 7h30m4 4h18" stroke="#e9c388" stroke-width="1.6"/> <path d="M78 128q51 17 68 48t103-7v41H78" fill="#0c2d39"/><path d="M78 200l43-15 30 10 33-3 68-8v26H78Z" fill="#081923"/> <g fill="#092735"><path d="M100 96l-11 38h5l-9 15h31l-11-15h5zM220 125l-9 28h4l-6 19h26l-8-19h3zM231 110l-9 28h5l-8 18h26l-8-18h3z"/></g> <path class="swallows" d="M144 100q5-1 8 3 3-6 8-5m-27-8q3-1 6 2 2-4 6-4" stroke="#163447" stroke-width="1.6"/></g> <path class="shutter l" d="M84 0h80v207H84Z" fill="#18313b" stroke="#efcc82"/> <path class="shutter r" d="M163 0h80v207h-80Z" fill="#18313b" stroke="#efcc82"/> </g><path d="M87 204V91a76 76 0 1 1 152 0v113Z" stroke="#ffe5b1" stroke-width="2"/></svg>'+
     '<div class="en">UMAREKAWARI</div><h1>ウマレカワリ<span>名前と誕生日で無料の前世診断</span></h1><p>前世の仕事と、来世の動物は？<br>友だちとシェアして、ふたりの縁を見よう。</p></div>'+
     roomHome()+(from?'<div class="from"><div class="an">'+ani(from.a)+'</div><div><b>'+esc(from.n)+(from.n==='友だち'?'':' さん')+'の前世は「'+esc(from.j||'？')+'」</b><span>あなたも診断すると、ふたりの前世の関係がわかるよ</span></div></div>':'')+
-    '<label class="lbl" for="mN">あなたの名前（ニックネーム）</label><input class="inp" id="mN" maxlength="10" placeholder="例：ゆう" value="'+esc((me.n||'').slice(0,10))+'">'+
+    '<label class="lbl" for="mN">ニックネーム（本名は使わないでね）</label><input class="inp" id="mN" autocomplete="off" maxlength="10" placeholder="例：ゆう" value="'+esc((me.n||'').slice(0,10))+'">'+
     '<label class="lbl">誕生日</label><div class="bd"><select class="inp" id="mM" aria-label="誕生月">'+mo+'</select><select class="inp" id="mD" aria-label="誕生日の日">'+da+'</select></div>'+
-    '<div style="margin-top:16px"><button class="btn" id="mGo">前世をのぞく</button></div>'+
+    '<label class="remember"><input id="mSave" type="checkbox" '+(me.n?'checked':'')+'>次回のためにこの端末に入力を保存</label>'+
+    '<p id="mNote" role="status"></p><div style="margin-top:8px"><button class="btn" id="mGo">前世をのぞく</button></div>'+
     '<div class="feat"><div><b>'+jobs.length+'</b>種の前世</div><div><b>16</b>種の来世</div><div><b>16</b>の前世の関係</div></div>'+
     '<div class="center">'+roomReturn()+'</div>'+wolfLink('mado_home')+guide+footer()+'</div>';
   fixDay();
-  $('mM').onchange=fixDay;
+  const note=()=>{$('mNote').textContent=$('mSave').checked?'名前と誕生日を記憶します。':me.n?'診断すると、前回の入力も消えます。':'入力内容は次回に残りません。'};
+  note();$('mSave').onchange=note;
+  $('mM').onchange=()=>{const day=$('mD').value;fixDay();note();if(day!==$('mD').value)$('mNote').textContent=$('mM').value+'月は'+$('mD').value+'日までです。日付を確認してね。'};
   if($('roomSee'))$('roomSee').onclick=e=>readRoom(e.currentTarget,invite.room,null,null);
   if($('roomReturn'))$('roomReturn').onclick=e=>readRoom(e.currentTarget,lastRoom(),null,null);
   const portal=$('vHome').querySelector('.portal');
@@ -966,7 +972,7 @@ function home(){
   const pinSky=playArtwork(portal,3200,changeSky);
   portal.onclick=()=>{pinSky();changeSky();hap(8)};
   portal.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();portal.click()}};
-  $('mGo').onclick=()=>{const n=$('mN').value.trim().slice(0,10);if(!n){toast('名前を入れてね');return}const m=+$('mM').value,d=+$('mD').value;if(!m||!d||d>daysFor(m)){toast('正しい誕生日を選んでね');return}ls.set('mado_me',{n,m,d});hap(15);run(n,m,d)}}
+  $('mGo').onclick=()=>{const n=$('mN').value.trim().slice(0,10);if(!n){toast('名前を入れてね');return}const m=+$('mM').value,d=+$('mD').value;if(!m||!d||d>daysFor(m)){toast('正しい誕生日を選んでね');return}if($('mSave').checked){ls.set('mado_me',{n,m,d})}else{try{localStorage.removeItem('mado_me')}catch{}}hap(15);run(n,m,d)}}
 /* ---- 儀式 ---- */
 function run(n,m,d){amTrack('diagnosis_start');if(quietUI()){history.replaceState(null,'','./');result(n,m,d,true);return}show('vRun');$('vRun').innerHTML='<div class="ritual"><div class="opening">'+document.querySelector('.portal').outerHTML.replace('data-still=""','').replace('aria-pressed="true"','').replace('aria-pressed="false"','').replace('role="button"','aria-hidden="true"').replace('tabindex="0"','').replaceAll('dusk','duskRun').replaceAll('arches','archesRun')+'</div><p id="rTxt">魂の記録をさかのぼっています…</p></div>';const T=['魂の記録をさかのぼっています…','時代がみえてきました…','前世のあなたは…'];let i=0;const iv=setInterval(()=>{i++;if(i<T.length)$('rTxt').textContent=T[i];else{clearInterval(iv);history.replaceState(null,'','./');result(n,m,d,true)}},560)}
 /* ---- 結果 ---- */

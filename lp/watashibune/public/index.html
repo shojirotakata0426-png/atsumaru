@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび</title>
-<meta name="description" content="雪の川で、かじ板とさおで流れの向きを変えて、舟に荷物をのせて自分の岸へ。1台のスマホで向かい合って遊ぶふたりの対戦と、CPU 3段階、毎日3問の「きょうの三渡し」、30問の渡し場めぐり。友だちと点や手数をくらべっこ。">
+<title>わたし舟｜川の流れを変える無料パズルと2人対戦</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="かじ板を回して舟の進む道を変え、荷物を自分の岸に届けよう。毎日3問と渡し場めぐり30問のほか、スマホ1台での2人対戦や3段階のCPU戦も。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#1f5d74">
 <link rel="canonical" href="https://watashibune.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="わたし舟">
-<meta property="og:title" content="わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび">
-<meta property="og:description" content="流れの向きを変えて、舟に荷物をのせて自分の岸へ。1台のスマホで向かい合って勝負、CPU、毎日の三渡し。同じ川で友だちと勝負しよう。">
+<meta property="og:title" content="わたし舟｜川の流れを変える無料パズルと2人対戦">
+<meta property="og:description" content="かじ板を回して舟の進む道を変え、荷物を自分の岸に届けよう。毎日3問と渡し場めぐり30問のほか、スマホ1台での2人対戦や3段階のCPU戦も。登録不要。">
 <meta property="og:image" content="https://watashibune.pages.dev/og.png">
 <meta property="og:url" content="https://watashibune.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="わたし舟 ｜ かじ板をまわして荷物を運ぶ、ふたりの川あそび">
-<meta name="twitter:description" content="流れの向きを変えて、舟に荷物をのせて自分の岸へ。同じ川で友だちと勝負しよう。">
+<meta name="twitter:title" content="わたし舟｜川の流れを変える無料パズルと2人対戦">
+<meta name="twitter:description" content="かじ板を回して舟の進む道を変え、荷物を自分の岸に届けよう。毎日3問と渡し場めぐり30問のほか、スマホ1台での2人対戦や3段階のCPU戦も。登録不要。">
 <meta name="twitter:image" content="https://watashibune.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +168,8 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linea
 .scr{animation:fin .3s ease}
 @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -215,10 +218,10 @@ h2.sh:before{content:"";width:6px;height:20px;border-radius:3px;background:linea
 <section id="s-play" hidden>
  <div class="bar"><button class="ib" id="plBack" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="plTtl"></div><button class="ib" id="sndBtn" aria-label="音"><svg viewBox="0 0 24 24" id="sndIc"></svg></button></div>
  <div class="pnl" id="pn1" style="--pc:var(--take)"></div>
- <div class="msg flip" id="msg1" hidden></div>
+ <div class="msg flip" id="msg1" role="status" hidden></div>
  <div class="mid" id="midInfo"></div>
  <div class="bwrap" id="bwrap"><canvas class="board" id="board"></canvas></div>
- <div class="msg" id="msg0"></div>
+ <div class="msg" id="msg0" role="status"></div>
  <div class="pnl" id="pn0" style="--pc:var(--shu)"></div>
  <div class="tools" id="plTools">
   <button class="tl" id="tUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>もどす</button>
@@ -577,6 +580,8 @@ function startGame(opt){var P=opt.P,S=opt.mode==="puz"?initP(P):initS(P);
 function curP(){return G.mode==="duel"?G.S.turn:0}
 function setMsg(t,p){var a=$("msg0"),b=$("msg1"),face=G.mode==="duel"&&G.opt.face&&!G.ai[1];if(!face){a.innerHTML=t;return}if(p===1){b.innerHTML=t;a.innerHTML=""}else{a.innerHTML=t;b.innerHTML=""}}
 function updUI(){if(!G)return;var S=G.S,P=G.P,V=G.V;
+ $("tUndo").disabled=!G.undo.length||G.busy||G.fin;
+ $("tReset").disabled=!G.undo.length||G.busy||G.fin;
  if(G.mode==="duel"){[0,1].forEach(function(p){var on=!G.fin&&S.turn===p;$("pn"+p).classList.toggle("on",on);$("pn"+p).classList.toggle("off",!on&&!G.fin);$("pc"+p).textContent=V.vs.sc[p];
    var d="";for(var i=0;i<GOAL;i++)d+='<i class="'+(i<V.vs.sc[p]?"f":"")+'"></i>';$("pp"+p).innerHTML=d;
    var cr=V.vs.cr[p];$("ps"+p).textContent=V.vs.b[p]<0?"出発の場所があくのを待っています":cr?"荷物を"+cr+"つ のせている":on&&!G.busy?(G.ai[p]?"考えています…":"あなたの番"):"";
@@ -601,7 +606,9 @@ function setHelp(){var V=G.V,p=curP();if(G.fin)return;
  if(!V.sel){var tx=G.mode==="duel"?"<span>"+esc(G.opt.names[p])+"の番。光っているマスをタップ</span>":"光っているマスをタップすると、舟の進み方が見えます";setMsg(tx,p);return}
  var pr=V.prev,a=(V.sel.r>0?"右まわし":"左まわし")+"。もう一度タップで"+(V.sel.r>0?"左まわし":"やめる");
  var b=pr.win?"とどけてクリア！":pr.good?(pr.pts?"荷物"+pr.pts+"つが岸にとどく！":G.mode==="duel"?"からのまま岸にもどる":"岸にもどる（荷物がまだ残っている）"):pr.bad?(pr.lose?"相手の岸に流されて、荷物が落ちる":"向こうの岸に流される"):pr.got.length?"荷物をひろう":pr.path.length<=1?"舟は動かない":"";
- setMsg(a+(b?"<br><b>"+b+"</b>":"")+"　→「こぐ」",p)}
+ if(pr.bad&&pr.solo)b="向こう岸に流されます。逆向きも試そう";
+ else if(!b&&pr.end==="stop")b=(pr.path.length-1)+"マス進んで止まる";
+ setMsg(a+(b?"<br><b>"+b+"</b>":"")+(pr.bad&&pr.solo?"":"　→「こぐ」"),p)}
 // ----- 手を打つ -----
 function commit(m){if(!G||G.busy||G.fin)return;var P=G.P,before=cloneS(G.S),solo=G.mode!=="duel",mv={c:m.c,r:m.r};
  G.undo.push({S:before,moves:G.moves.slice(),trace:G.trace.slice()});var res=play(P,G.S,mv,solo);G.moves.push(mv);G.trace.push(res.F.path.slice());G.busy=true;G.V.sel=null;G.V.prev=null;updUI();setMsg("",res.p);
@@ -614,17 +621,17 @@ function afterMove(res){var S=G.S,P=G.P;
  G.V.turnable=turnable(P,S,0,true);updUI();setHelp()}
 function nextTurn(){if(!G||G.fin)return;var S=G.S,P=G.P,p=S.turn,V=G.V;
  if(over(S)){endDuel();return}
- var ms=legal(P,S,p);if(!ms.length){passTurn(S);V.vs=cloneS(S);toast(COL[p].n+"の舟は、出発の場所があくまで待ちます");updUI();setTimeout(nextTurn,700);return}
+ var ms=legal(P,S,p);if(!ms.length){passTurn(S);V.vs=cloneS(S);toast(COL[p].n+"の舟は、出発の場所があくまで待ちます");updUI();setTimeout(function(){if(G&&G.V===V&&G.S===S)nextTurn()},700);return}
  V.turnable=G.ai[p]?[]:turnable(P,S,p);V.sel=null;V.prev=null;updUI();setHelp();
- if(G.ai[p]){G.busy=true;updUI();var lv=CPUL[G.ai[p]-1];setTimeout(function(){if(!G)return;var m=cpuMove(P,S,lv.d,G.cpuR,lv.n);if(!m){G.busy=false;passTurn(S);nextTurn();return}
+ if(G.ai[p]){G.busy=true;updUI();var lv=CPUL[G.ai[p]-1];setTimeout(function(){if(!G||G.V!==V)return;var m=cpuMove(P,S,lv.d,G.cpuR,lv.n);if(!m){G.busy=false;passTurn(S);nextTurn();return}
   G.busy=true;V.sel={c:m.c,r:m.r,p:p};preview();V.turnable=[m.c];updUI();setTimeout(function(){if(!G||G.V!==V)return;V.turnable=[];G.busy=false;commit(m)},RM?10:560)},RM?10:420)}}
-$("tUndo").onclick=function(){if(!G||G.busy||!G.undo.length)return;var u=G.undo.pop();
+$("tUndo").onclick=function(){if(!G||G.busy||G.fin||!G.undo.length)return;var u=G.undo.pop();
  if(G.mode==="duel"&&G.ai[1]){while(u&&u.S.turn!==0&&G.undo.length)u=G.undo.pop()}
  G.S=u.S;G.moves=u.moves;G.trace=u.trace;G.lost=false;G.undoN++;G.V.vs=cloneS(G.S);G.V.sel=null;G.V.prev=null;G.V.cur=null;G.V.seq=[];snd("sel");
  if(G.mode==="duel"){nextTurn()}else{G.V.turnable=turnable(G.P,G.S,0,true);updUI();setHelp()}};
-$("tReset").onclick=function(){if(!G||G.busy||G.mode==="duel")return;if(!G.undo.length)return;var u=G.undo[0];G.undo=[];G.S=u.S;G.moves=[];G.trace=[];G.lost=false;G.V.vs=cloneS(G.S);G.V.sel=null;G.V.prev=null;G.V.turnable=turnable(G.P,G.S,0,true);snd("sel");updUI();setHelp()};
+$("tReset").onclick=function(){if(!G||G.busy||G.fin||G.mode==="duel")return;if(!G.undo.length)return;var u=G.undo[0];G.undo=[];G.S=u.S;G.moves=[];G.trace=[];G.lost=false;G.V.vs=cloneS(G.S);G.V.sel=null;G.V.prev=null;G.V.turnable=turnable(G.P,G.S,0,true);snd("sel");updUI();setHelp()};
 $("tHint").onclick=function(){if(!G||G.busy||G.mode==="duel"||G.fin)return;if(G.lost){toast("「もどす」で1手もどってから使おう");return}
- var sol=solve(G.P,G.S,18,200000);if(!sol||sol.n<0){toast("この場所からは解けません。「はじめから」でやりなおそう");return}var m=sol.moves[0];G.hint++;G.V.sel={c:m.c,r:m.r,p:0};preview();snd("sel");updUI();setHelp();toast("ヒント：この手がいちばんの近道（+20秒・★は2つまで）")};
+ var sol=solve(G.P,G.S,18,200000);if(!sol||sol.n<0){toast("近道が見つかりません。「もどす」で前の手を試そう");return}var m=sol.moves[0];G.hint++;G.V.sel={c:m.c,r:m.r,p:0};preview();snd("sel");updUI();setHelp();toast("ヒント：この手がいちばんの近道（+20秒・★は2つまで）")};
 $("tRule").onclick=function(){var box=$("ruleBox");if(box){box.remove();return}box=document.createElement("div");box.id="ruleBox";box.className="rules";box.innerHTML=document.querySelector("#s-home .rules").innerHTML;$("plTools").after(box);box.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})};
 $("plBack").onclick=function(){var o=G&&G.opt;G=null;if(o&&o.back)o.back();else goHome()};
 // ===== ひとりの問題の結果 =====
@@ -716,7 +723,7 @@ function cmpCpu(box,F,me){var sec=document.createElement("div");sec.className="s
 // ===== シェア =====
 var SBN=0,ATM_SVG='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg>';
 function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
- box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>'+
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>別々のスマホでも一緒に遊べるオンラインのミニゲーム集。無料・登録不要。</span></div><em>›</em></a>'+
  '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn shu" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
  '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
  '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+
@@ -800,7 +807,7 @@ function heroLoop(){if(HERO.run)return;HERO.run=true;var cv=$("heroCv");(functio
  var c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.fillStyle="#e9f0f1";c.fillRect(0,0,w,h);c.setTransform(DPR,0,0,DPR,V2.ox*DPR,V2.oy*DPR);drawView(c,V2,V2.L,now);
  if(RM){HERO.run=false;return}requestAnimationFrame(f)})(performance.now())}
 // ----- フッター -----
-document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>わたし舟 は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>CPUはコンピューターです。記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>別々のスマホでも一緒に遊べるオンラインのミニゲーム集。無料・登録不要。</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>わたし舟 は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>CPUはコンピューターです。記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
 (function(){var q=new URLSearchParams(location.search),k=parseQ(q.get("k")),v=parseQ(q.get("vs"));
  if(v)FRIEND=v;renderHome();var dk=todayKey();setTimeout(function(){try{riverP("d"+dk);dailyPz(dk,0);setTimeout(function(){dailyPz(dk,1);setTimeout(function(){dailyPz(dk,2)},300)},300)}catch(e){}},1800);if(k){openView(k,false);return}show("s-home")})();
 

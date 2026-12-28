@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ふるふるドーム ｜ 小さな雪の町をつくって、ふって、送るスノードーム</title>
-<meta name="description" content="ガラスの中に小さな雪の町をつくるスノードーム。ドラッグやスマホをふると雪が舞い、屋根や木にほんとうに積もります。年越しまで毎日ひとつパーツが届く。できたドームはリンクで友だちに送れます。無料・登録不要。">
+<title>スノードームを作って送る｜ふるふるドーム</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="家や木を並べて小さな雪の町を作ろう。指でなぞると雪が舞い、屋根や木に積もるスノードームです。空や台座を選んで、完成した町をリンクで友だちに送れます。無料・登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#0f2229">
 <link rel="canonical" href="https://furudome.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ふるふるドーム">
-<meta property="og:title" content="ふるふるドーム ｜ 雪の町をつくって、ふって、送る">
-<meta property="og:description" content="ガラスの中に小さな町。ふると雪が舞って、屋根に積もる。年越しまで毎日パーツが届くスノードーム。">
+<meta property="og:title" content="スノードームを作って送る｜ふるふるドーム">
+<meta property="og:description" content="家や木を並べて小さな雪の町を作ろう。指でなぞると雪が舞い、屋根や木に積もるスノードームです。空や台座を選んで、完成した町をリンクで友だちに送れます。無料・登録不要。">
 <meta property="og:image" content="https://furudome.pages.dev/og.png">
 <meta property="og:url" content="https://furudome.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ふるふるドーム ｜ 雪の町をつくって、ふって、送る">
-<meta name="twitter:description" content="ガラスの中に小さな町。ふると雪が舞って、屋根に積もる。">
+<meta name="twitter:title" content="スノードームを作って送る｜ふるふるドーム">
+<meta name="twitter:description" content="家や木を並べて小さな雪の町を作ろう。指でなぞると雪が舞い、屋根や木に積もるスノードームです。空や台座を選んで、完成した町をリンクで友だちに送れます。無料・登録不要。">
 <meta name="twitter:image" content="https://furudome.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,6 +187,10 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
 @media(max-height:520px){.gbox{max-height:94vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.gstage.open canvas{transform:none}}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.selbar{flex-wrap:wrap}.selbar button{min-height:42px}.selbar .nm{font-size:13px;color:#d1e4e4}#undoBar[hidden]{display:none}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -218,7 +223,7 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
       <div><b>送る。</b>リンクにはドームの中身がまるごと入ります。友だちもふれるし、作って送りかえせます。</div>
     </div>
   </div>
-  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪の町を見せた友だちと、今度はオンラインでミニゲームを選ぼう。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -229,6 +234,7 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
     <div class="cv-wrap" style="width:78%"><canvas id="edCv"></canvas></div>
   </div>
   <div class="selbar" id="selBar"><span class="nm" id="selHint">パーツをタップで置く・ドラッグで動かす</span></div>
+  <div class="selbar" id="undoBar" hidden><button id="restorePart">消したパーツをもどす</button></div>
   <div class="tabs" id="tabs"><button data-t="parts" class="on">パーツ</button><button data-t="sky">空と水</button><button data-t="snow">雪</button><button data-t="base">台座</button></div>
   <div id="tp-parts"><div class="pal" id="pal"></div><div class="cnt-note" id="pcount"></div></div>
   <div id="tp-sky" hidden><div class="lbl2">空</div><div class="opts" id="opSky"></div><div class="lbl2">水の色</div><div class="opts" id="opWater"></div></div>
@@ -245,7 +251,7 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
   <div class="row-btns"><button class="pri" id="dnShake">ふる</button><button id="dnSensor">センサーでふる</button><button id="dnEdit">なおす</button></div>
   <div class="meta" id="dnMeta"></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="cmp"><div><div class="cv-wrap"><canvas id="cmpA"></canvas></div><div class="who">あなた</div></div><div><div class="cv-wrap"><canvas id="cmpB"></canvas></div><div class="who">友だち</div></div></div><div class="cmp-say" id="cmpSay"></div></div>
-  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪の町を見せた友だちと、今度はオンラインでミニゲームを選ぼう。</span></div><em>›</em></a>
   <div class="sec">
     <h3>アツマルのみんなに見せる</h3>
     <div class="shbtns">
@@ -282,7 +288,7 @@ h1{font-family:"Yusei Magic","Hiragino Mincho ProN","Noto Serif CJK JP",serif;fo
   <div class="row-btns"><button class="pri" id="vwShake">ふる</button><button id="vwSensor">センサーでふる</button></div>
   <div class="meta" id="vwMeta"></div>
   <button class="big-btn" id="vwGo" style="margin-top:16px">わたしもドームを作る</button>
-  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪の町を見せた友だちと、今度はオンラインでミニゲームを選ぼう。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -785,7 +791,16 @@ setInterval(tickCd,1000);
 /* ===== つくる ===== */
 var cur=null, edG=new Globe($("edCv"),{edit:true,onSel:function(){ renderSel(); },onChange:function(){ saveDraft(); }});
 function newScene(){ return {sky:0,water:0,snow:0,base:0,n:"",parts:[{id:0,x:-.2,d:.3,s:4,f:false},{id:5,x:.4,d:.2,s:3,f:false},{id:9,x:.1,d:.8,s:3,f:false}]}; }
-function startEdit(sc){ cur=sc; edG.sel=-1; show("s-edit"); requestAnimationFrame(function(){ edG.setScene(cur); }); renderPal(); renderOpts(); renderSel(); $("plateIn").value=cur.n||""; setTab("parts"); saveDraft(); }
+var removedPart=null;
+$("restorePart").onclick=function(){
+  if(!removedPart)return;
+  if(cur.parts.length>=MAXP){toast("パーツは"+MAXP+"個までです");return;}
+  edG.sel=Math.min(removedPart.i,cur.parts.length);
+  cur.parts.splice(edG.sel,0,removedPart.p);
+  removedPart=null; $("undoBar").hidden=true;
+  edG.setScene(cur,true);renderSel();renderPal();saveDraft();
+};
+function startEdit(sc){ removedPart=null;$("undoBar").hidden=true;cur=sc; edG.sel=-1; show("s-edit"); requestAnimationFrame(function(){ edG.setScene(cur); }); renderPal(); renderOpts(); renderSel(); $("plateIn").value=cur.n||""; setTab("parts"); saveDraft(); }
 function saveDraft(){ if(cur) lsSet("furudome_draft",{c:encode(cur),n:cur.n||""}); }
 function addPart(id){ if(!partUsable(id)) return; if(cur.parts.length>=MAXP){ toast("パーツは"+MAXP+"個までです"); return; }
   var best=null,bs=-1; for(var k=0;k<24;k++){ var cx=(Math.random()-.5)*1.5, cd=.15+Math.random()*.75, m=9; cur.parts.forEach(function(q){ m=Math.min(m,Math.hypot(q.x-cx,(q.d-cd)*.5)); }); if(m>bs){ bs=m; best=[cx,cd]; } } var p={id:id,x:best[0],d:best[1],s:3,f:Math.random()<.3}; clampPart(p); cur.parts.push(p); edG.sel=cur.parts.length-1; edG.setScene(cur,true); edG.lift(.15,.4); renderSel(); renderPal(); saveDraft(); }
@@ -803,7 +818,7 @@ function renderSel(){ var b=$("selBar"), i=edG.sel; if(i<0||!cur.parts[i]){ b.in
   b.querySelectorAll("button").forEach(function(btn){ btn.addEventListener("click",function(){ var a=btn.getAttribute("data-a"), p=cur.parts[edG.sel]; if(!p) return;
     if(a==="sm") p.s=Math.max(0,p.s-1); else if(a==="lg") p.s=Math.min(8,p.s+1); else if(a==="fl") p.f=!p.f;
     else if(a==="cp"){ if(cur.parts.length>=MAXP){ toast("パーツは"+MAXP+"個までです"); return; } var q={id:p.id,x:p.x+.18,d:Math.min(1,p.d+.1),s:p.s,f:!p.f}; clampPart(q); cur.parts.push(q); edG.sel=cur.parts.length-1; }
-    else if(a==="rm"){ cur.parts.splice(edG.sel,1); edG.sel=-1; }
+    else if(a==="rm"){ removedPart={p:p,i:edG.sel};$("restorePart").textContent="消した「"+PARTS[p.id].n+"」をもどす";$("undoBar").hidden=false;cur.parts.splice(edG.sel,1); edG.sel=-1; }
     if(p) clampPart(p); edG.setScene(cur,true); renderSel(); renderPal(); saveDraft(); }); }); }
 function opt(el,list,key,sw){ el.innerHTML=list.map(function(o,i){ return '<button class="op'+(cur[key]===i?' on':'')+'" data-i="'+i+'"><i style="background:'+sw(o,i)+'"></i>'+o.n+'</button>'; }).join("");
   el.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ var v=+b.getAttribute("data-i"); var chg=cur[key]!==v; cur[key]=v; edG.setScene(cur,key!=="snow"); if(key==="snow"&&chg){ edG.lift(1,.5); } renderOpts(); saveDraft(); }); }); }
@@ -813,7 +828,7 @@ function setTab(t){ document.querySelectorAll("#tabs button").forEach(function(b
 document.querySelectorAll("#tabs button").forEach(function(b){ b.addEventListener("click",function(){ setTab(b.getAttribute("data-t")); }); });
 $("plateIn").addEventListener("input",function(){ cur.n=cleanName($("plateIn").value); edG.need=true; saveDraft(); });
 $("edShake").addEventListener("click",function(){ edG.shake(); });
-$("newBtn").addEventListener("click",function(){ startEdit(newScene()); });
+$("newBtn").addEventListener("click",function(){ if(!$("contBtn").hidden&&!confirm("新しいドームを作ると、つくりかけの町は消えます。新しく作りますか？"))return; startEdit(newScene()); });
 $("contBtn").addEventListener("click",function(){ var dr=lsGet("furudome_draft",null), sc=dr&&decode(dr.c); if(!sc) return; sc.n=cleanName(dr.n); startEdit(sc); });
 $("vsGo").addEventListener("click",function(){ startEdit(newScene()); });
 $("doneBtn").addEventListener("click",function(){ if(!cur.parts.length){ toast("パーツをひとつ以上置いてね"); return; } addHist(cur); showDone(cur); });

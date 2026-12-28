@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ゆきころ ｜ 雪玉をころがして大きくする、ふたりの読み合い勝負</title>
-<meta name="description" content="雪原で雪玉をころがして、通った雪を集めて大きくするふたり用ボードゲーム。8回ずつころがして、大きいほうの勝ち。リンクを送りあって交互に打てる。同じスマホでふたり、CPU3段階、きょうの雪原、雪原めぐり24面。無料・登録不要。">
+<title>雪玉を大きくするボードゲーム｜ゆきころ・ふたり対戦とCPU戦</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="雪玉を8回ずつ転がし、雪を多く集めたほうが勝ち。スマホ1台でふたり、リンクを送り合う交代対戦、3段階のCPU戦ができます。きょうの雪原と雪原めぐり全24面にも挑戦。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#e6eff6">
 <link rel="canonical" href="https://yukikoro.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ゆきころ">
-<meta property="og:title" content="ゆきころ ｜ 雪玉をころがす、ふたりの勝負">
-<meta property="og:description" content="ころがした道の雪をぜんぶ集めて、大きくなったほうの勝ち。リンクを送りあって、友だちと交互に打てる雪の読み合い。">
+<meta property="og:title" content="雪玉を大きくするボードゲーム｜ゆきころ・ふたり対戦とCPU戦">
+<meta property="og:description" content="雪玉を8回ずつ転がし、雪を多く集めたほうが勝ち。スマホ1台でふたり、リンクを送り合う交代対戦、3段階のCPU戦ができます。きょうの雪原と雪原めぐり全24面にも挑戦。">
 <meta property="og:image" content="https://yukikoro.pages.dev/og.png">
 <meta property="og:url" content="https://yukikoro.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ゆきころ ｜ 雪玉をころがす、ふたりの勝負">
-<meta name="twitter:description" content="ころがした道の雪を集めて、大きくなったほうの勝ち。リンクで交互に打てる。">
+<meta name="twitter:title" content="雪玉を大きくするボードゲーム｜ゆきころ・ふたり対戦とCPU戦">
+<meta name="twitter:description" content="雪玉を8回ずつ転がし、雪を多く集めたほうが勝ち。スマホ1台でふたり、リンクを送り合う交代対戦、3段階のCPU戦ができます。きょうの雪原と雪原めぐり全24面にも挑戦。">
 <meta name="twitter:image" content="https://yukikoro.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,6 +235,11 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
 
 [data-resting],[data-resting] *,[data-resting] :after,[data-resting]:after{animation-play-state:paused!important}
 </style>
+<style>
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.msg{line-height:1.45;text-wrap:pretty;word-break:auto-phrase}
+@media(max-width:380px){.hud{gap:4px}.pl{min-width:0;padding:7px 5px;gap:4px}.pl .ball{width:24px;height:24px}.pl .nm{max-width:66px}.pl .pips i{width:5px;height:5px}}.pad button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -282,7 +288,7 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
     <div class="legend" id="legend"></div>
   </div>
   <div class="sec" id="homeHistSec" hidden><h3>これまでの結果</h3><div class="hist" id="histHome"></div></div>
-  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪原で遊んだ友だちと、次はオンラインで早押しクイズに挑戦。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -312,7 +318,7 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
   </div>
   <div class="field-name" id="fieldName"></div>
   <div class="board" id="boardWrap"><canvas id="bCv"></canvas><div class="ban" id="ban"><b id="banT">勝負あり！</b><span id="banS"></span></div></div>
-  <div class="msg" id="gMsg"></div>
+  <div class="msg" id="gMsg" role="status"></div>
   <div class="pad" id="pad">
     <button class="u" data-d="0" aria-label="上へ"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
     <button class="l" data-d="3" aria-label="左へ"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -333,7 +339,7 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
   <div class="rp-ctl"><button id="rReplay">ふりかえる（リプレイ）</button></div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div class="cmp" id="cmpBox"></div><div class="cmp-say" id="cmpSay"></div></div></div>
   <div id="rNext"></div>
-  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪原で遊んだ友だちと、次はオンラインで早押しクイズに挑戦。</span></div><em>›</em></a>
   <div class="sec">
     <h3>アツマルのみんなに見せる</h3>
     <div class="shbtns">
@@ -373,7 +379,7 @@ body{background:linear-gradient(#a8d5e8 0,#fce5cb 95px,#deeff8 172px,#f2f7f9 570
   <div class="board" id="vWrap"><canvas id="vCv"></canvas></div>
   <div class="rp-ctl"><button id="vPrev">ひとつ前</button><button id="vPlay">再生</button><button id="vNext">ひとつ先</button></div>
   <button class="big-btn red" id="vGo">わたしも同じ雪原で勝負する</button>
-  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>雪原で遊んだ友だちと、次はオンラインで早押しクイズに挑戦。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 </div>
@@ -762,12 +768,12 @@ function nextTurn(){ updHud(); renderPad();
   if(!L.length){ setMsg((G.mode==="local"?CNAME[w]+"は":"")+"うごける方向がない…パスになります"); pendingCpu=setTimeout(function(){ doMove(-1,0); },1300); return; }
   if(G.one){setMsg(CNAME[w]+"の番。今、一番雪を集められるのは？");return}
   var who=G.mode==="local"?CNAME[w]+"の番：":"あなたの番：";
-  setMsg(who+(G.moves.length<2?"雪玉をドラッグしてころがそう":"どっちにころがす？")); renderTools(); }
+  setMsg(who+(G.moves.length<2?"指でなぞるか、同じ矢印を2回押そう":"どっちにころがす？")); renderTools(); }
 function endBanner(){ var s=G.st.s; $("banT").textContent=s[0]===s[1]?"引き分け！":"勝負あり！";
   $("banS").innerHTML='<i style="color:var(--red)">'+s[0]+'</i><small>対</small><i style="color:var(--blue)">'+s[1]+'</i>';
   var b=$("ban"); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); finishGame(); }
 function renderPad(){ var on=isHumanTurn()&&!SC.anim, L=on?legal(G.st,toMove(G.st)):[];
-  document.querySelectorAll("#pad button").forEach(function(b){ var sd=+b.getAttribute("data-d"), d=B.rot?(sd+2)%4:sd; b.disabled=L.indexOf(d)<0; b.classList.toggle("sel",on&&!!preview&&preview.d===d); }); }
+  document.querySelectorAll("#pad button").forEach(function(b){ var sd=+b.getAttribute("data-d"), d=B.rot?(sd+2)%4:sd; b.disabled=L.indexOf(d)<0; b.setAttribute("aria-pressed",on&&!!preview&&preview.d===d);b.classList.toggle("sel",on&&!!preview&&preview.d===d); }); }
 function renderTools(){ var h=""; if(G.mode==="relay"){ var myTurn=!over(G.st)&&toMove(G.st)===G.side;
     if(G.moves.length===0&&G.side===0) h+='<button id="tGive">先手をゆずって送る</button>';
     if(!myTurn&&!over(G.st)) h+='<button id="tSend">リンクをもう一度送る</button>'; }
@@ -834,10 +840,23 @@ function startLoop(){ if(!raf) raf=requestAnimationFrame(loop); }
 (function(){ var cv=$("bCv"), st0=null;
   function dirFrom(dx,dy){ var sd=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0); return B.rot?(sd+2)%4:sd; }
   function setPrev(d){ if(d==null){ preview=null; renderPad(); return; } var w=toMove(G.st), p=path(G.st,w,d); if(!p.length){ preview=null; renderPad(); return; } var g=0; p.forEach(function(o){ g+=o.g; }); preview={d:d,path:p,gain:g}; renderPad(); }
-  cv.addEventListener("pointerdown",function(e){ if(!G||!isHumanTurn()||SC.anim) return; st0={x:e.clientX,y:e.clientY,id:e.pointerId}; try{ cv.setPointerCapture(e.pointerId); }catch(er){} preview=null; });
+  cv.addEventListener("pointerdown",function(e){ if(st0||!G||!isHumanTurn()||SC.anim) return; st0={x:e.clientX,y:e.clientY,id:e.pointerId}; try{ cv.setPointerCapture(e.pointerId); }catch(er){} preview=null; });
   cv.addEventListener("pointermove",function(e){ if(!st0||e.pointerId!==st0.id) return; var dx=e.clientX-st0.x, dy=e.clientY-st0.y; if(Math.hypot(dx,dy)<16){ if(preview) setPrev(null); return; } var d=dirFrom(dx,dy); if(!preview||preview.d!==d){ setPrev(d); if(!preview) setMsg("そっちには進めない"); else setMsg("はなすと、ころがる（"+"+"+preview.gain+"）"); } });
-  function end(e){ if(!st0) return; var was=st0; st0=null; if(preview){ var d=preview.d; doMove(d,0); } else { var dx=e.clientX-was.x, dy=e.clientY-was.y; if(Math.hypot(dx,dy)<16&&isHumanTurn()) setMsg("雪玉から、ころがしたい方へ指をすべらせてね"); else if(isHumanTurn()) nextTurn(); } }
-  cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",function(){ st0=null; preview=null; renderPad(); });
+  function end(e){ if(!st0||e.pointerId!==st0.id) return; var was=st0; st0=null; if(preview){ var d=preview.d; doMove(d,0); } else { var dx=e.clientX-was.x, dy=e.clientY-was.y; if(Math.hypot(dx,dy)<16&&isHumanTurn()) setMsg("雪玉から、ころがしたい方へ指をすべらせてね"); else if(isHumanTurn()) nextTurn(); } }
+  cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",function(e){
+    if(!st0||e.pointerId!==st0.id)return;
+    st0=null;setPrev(null);setMsg("動かすのをやめました。もう一度、方向を選んでね。");
+  });
+  document.addEventListener("keydown",function(e){
+    if($("s-game").hidden||!$("helpModal").hidden||$("sheet").classList.contains("show")||st0||!isHumanTurn()||SC.anim||e.altKey||e.metaKey||e.ctrlKey)return;
+    var sd=["ArrowUp","ArrowRight","ArrowDown","ArrowLeft"].indexOf(e.key);
+    if(sd>=0){
+      e.preventDefault();if(e.repeat)return;
+      var btn=$("pad").querySelector('[data-d="'+sd+'"]');
+      if(btn.disabled){setPrev(null);setMsg("そっちには進めない");return}
+      btn.click();
+    }else if(e.key==="Escape"&&preview){setPrev(null);setMsg("方向を選びなおせます");}
+  });
   document.querySelectorAll("#pad button").forEach(function(b){ b.addEventListener("click",function(){ if(!isHumanTurn()||SC.anim) return; var sd=+b.getAttribute("data-d"), d=B.rot?(sd+2)%4:sd;
     if(preview&&preview.d===d){ doMove(d,0); return; } setPrev(d); if(preview) setMsg("もう一度おすと、ころがる（+"+preview.gain+"）"); }); });
 })();

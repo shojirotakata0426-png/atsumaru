@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>まちがい工房 ｜ ちがいを仕込んで友だちに出題する、まちがいさがし</title>
-<meta name="description" content="絵のなかの「もの」をタップして、色・向き・大きさ・位置などのちがいを3〜7こ仕込み、リンクで友だちに出題できるまちがいさがし。6つの冬の場面、毎日かわる「きょうのまちがい」、練習帳30問。長おしで虫めがね。無料・登録不要。">
+<title>まちがい工房｜作って出題できる無料の間違い探し</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="冬の絵を見比べて、違うところをタップ。細かいところは長押しで拡大できます。毎日のお題と練習帳30問のほか、自分で3〜7個の違いを作って友だちに出題できます。登録不要。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#efe3cf">
 <link rel="canonical" href="https://machigai.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="まちがい工房">
-<meta property="og:title" content="まちがい工房 ｜ ちがいを仕込んで、友だちに出題">
-<meta property="og:description" content="絵のなかにちがいを仕込んで、リンクで友だちへ。何秒でぜんぶ見つけられる？ 毎日の「きょうのまちがい」と練習帳30問も。">
+<meta property="og:title" content="まちがい工房｜作って出題できる無料の間違い探し">
+<meta property="og:description" content="冬の絵を見比べて、違うところをタップ。細かいところは長押しで拡大できます。毎日のお題と練習帳30問のほか、自分で3〜7個の違いを作って友だちに出題できます。登録不要。">
 <meta property="og:image" content="https://machigai.pages.dev/og.png">
 <meta property="og:url" content="https://machigai.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="まちがい工房 ｜ ちがいを仕込んで、友だちに出題">
-<meta name="twitter:description" content="絵にちがいを仕込んで、リンクで友だちへ。何秒でぜんぶ見つけられる？">
+<meta name="twitter:title" content="まちがい工房｜作って出題できる無料の間違い探し">
+<meta name="twitter:description" content="冬の絵を見比べて、違うところをタップ。細かいところは長押しで拡大できます。毎日のお題と練習帳30問のほか、自分で3〜7個の違いを作って友だちに出題できます。登録不要。">
 <meta name="twitter:image" content="https://machigai.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,6 +229,8 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
 .hero-art[aria-pressed=true]{border-color:#ffe7a3}
 .hero-art:focus-visible{outline:3px solid #b2432f}
 
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.atm span{line-height:1.55;text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -253,7 +256,7 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
     <div class="step"><i>2</i><div><b>ものをタップして、ちがいを仕込む。</b>消す・色・べつのもの・向き・大きさ・位置・細かいところ。ドラッグで動かせます。工房が「見つけにくさ」を★で教えてくれます。</div></div>
     <div class="step"><i>3</i><div><b>リンクで出題。</b>友だちは上下の絵をくらべて、ちがうところをタップ。長おしで虫めがね。結果を送りかえしてもらえば、何秒かかったか分かります。</div></div>
   </div></div></div>
-  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm0" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>出題した友だちと、今度はオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 
@@ -311,7 +314,7 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
     <div class="pic" id="pA"><canvas class="base"></canvas><canvas class="ov"></canvas><span class="lbl">もとの絵</span></div>
     <div class="pic" id="pB"><canvas class="base"></canvas><canvas class="ov"></canvas><span class="lbl">ちがう絵</span></div>
   </div>
-  <div class="pmid"><span id="plTip">ちがうところをタップ。長おしで虫めがね</span><button id="plGive" hidden>ギブアップ</button></div>
+  <div class="pmid"><span id="plTip" role="status">ちがうところをタップ。長おしで虫めがね</span><button id="plGive" hidden>ギブアップ</button></div>
 </section>
 
 <!-- ===== 結果 ===== -->
@@ -329,7 +332,7 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
   </div>
   <div class="sec" id="cmpSec" hidden><h3>友だちとくらべると</h3><div class="card"><div id="cmpBox"></div><div class="say" id="cmpSay"></div></div></div>
   <div class="sec" id="nextSec"></div>
-  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。登録なしですぐ遊べる</span></div><em>›</em></a>
+  <a class="atm" id="atm1" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>出題した友だちと、今度はオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb">
     <a class="btn sm b-am" id="amP" href="#" target="_blank" rel="noopener">広場に投稿</a>
     <a class="btn sm b-amf" id="amF" href="#" target="_blank" rel="noopener">フレンドに送る</a>
@@ -369,14 +372,14 @@ body{background-color:#f7ebd1;background-image:repeating-linear-gradient(0deg,#8
     <div class="dlist" id="vwList" hidden></div>
   </div>
   <div style="margin-top:16px;display:grid;gap:12px" id="vwBtns"></div>
-  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集</span></div><em>›</em></a>
+  <a class="atm" id="atm2" href="#"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg><div><b>アツマルで遊ぶ</b><span>出題した友だちと、今度はオンラインでミニゲーム。無料・登録不要。</span></div><em>›</em></a>
   <div class="ftbox"></div>
 </section>
 </div>
 
 <div class="loupe" id="loupe"><canvas id="loupeCv" width="272" height="272"></canvas></div>
 <div class="stamp" id="stamp">ぜんぶ見つけた！</div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
@@ -1163,7 +1166,8 @@ $("snImg").addEventListener("click",function(){ var nm=nmGet($("nm2")); makeImg(
 var PL=null, plRaf=0;
 function startPlay(P,opt){ opt=opt||{}; var inf=pInfo(P), objsB=applyAll(inf.base,P.diffs,P.si);
   PL={P:P,inf:inf,A:inf.base,B:objsB,regs:P.diffs.map(function(d){ return diffRegion(inf.base,d,P.si); }),found:P.diffs.map(function(){ return -1; }),order:[],m:0,h:0,g:false,marks:[],t0:0,acc:0,run:false,cool:0,opt:opt,hintsLeft:P.diffs.length>=5?3:2};
-  $("plPics").classList.remove("proof");
+  $("plPics").classList.remove("proof");$("plPics").style.maxWidth="";
+  $("plTip").textContent="あと"+P.diffs.length+"か所。長押しで拡大";
   show("play"); $("plTtl").textContent=pTitle(P); $("plFound").innerHTML=P.diffs.map(function(){ return "<i></i>"; }).join(""); $("plGive").hidden=true; plHintBtn();
   ["pA","pB"].forEach(function(id,k){ var pic=$(id), cv=pic.querySelector(".base"), ov=pic.querySelector(".ov"); paint(cv,P.si,k?PL.B:PL.A); ov.width=cv.width; ov.height=cv.height; });
   /* 画面の高さに合わせて絵の大きさを決める */
@@ -1171,7 +1175,8 @@ function startPlay(P,opt){ opt=opt||{}; var inf=pInfo(P), objsB=applyAll(inf.bas
   var rd=document.createElement("div"); rd.className="ready"; rd.textContent="よーい…"; $("pB").appendChild(rd); var rd2=rd.cloneNode(true); rd2.textContent=""; $("pA").appendChild(rd2);
   var start=PL;
   setTimeout(function(){ rd.textContent="スタート！"; },RM?100:650); setTimeout(function(){ rd.remove(); rd2.remove(); if(PL!==start||CUR!=="play")return;PL.t0=performance.now(); PL.run=true; plLoop(); },RM?300:1150); }
-function fitPics(){ var avail=window.innerHeight-170, w=Math.min($("plPics").clientWidth, Math.max(240,(avail/2-6)/.75)); $("plPics").style.maxWidth=Math.round(w)+"px"; $("plPics").style.margin="0 auto"; }
+function fitPics(){ $("plPics").style.maxWidth=""; var avail=window.innerHeight-170, w=Math.min($("plPics").clientWidth, Math.max(240,(avail/2-6)/.75)); $("plPics").style.maxWidth=Math.round(w)+"px"; $("plPics").style.margin="0 auto"; }
+window.addEventListener("resize",function(){if(CUR==="play"&&PL)fitPics()});
 function plElapsed(){ return PL.acc+(PL.run?performance.now()-PL.t0:0); }
 function plHintBtn(){ $("plHint").textContent="ヒント（あと"+PL.hintsLeft+"）"; $("plHint").disabled=PL.hintsLeft<=0; }
 function plLoop(){ cancelAnimationFrame(plRaf); plRaf=requestAnimationFrame(function fr(now){ plRaf=0; if(CUR!=="play"||!PL) return; var ms=plElapsed(); $("plTime").innerHTML=(ms/1000).toFixed(1)+"<small>秒</small>"; if(ms>45000&&!PL.g) $("plGive").hidden=false;
@@ -1179,9 +1184,16 @@ function plLoop(){ cancelAnimationFrame(plRaf); plRaf=requestAnimationFrame(func
   plRaf=requestAnimationFrame(fr); }); }
 document.addEventListener("visibilitychange",function(){ if(!PL||CUR!=="play") return; if(document.hidden&&PL.run){ PL.acc+=performance.now()-PL.t0; PL.run=false; } else if(!document.hidden&&!PL.run&&PL.t0&&PL.order.length<PL.P.diffs.length&&!PL.done){ PL.t0=performance.now(); PL.run=true; } });
 function plTap(u,v){ if(!PL||!PL.run||PL.done) return; var now=performance.now(); if(now<PL.cool) return;
-  var best=-1, bd=1e9; PL.regs.forEach(function(r,i){ if(PL.found[i]>=0) return; var cx=(r[0]+r[2])/2, cy=(r[1]+r[3])/2, hw=Math.max(34,(r[2]-r[0])/2+14), hh=Math.max(34,(r[3]-r[1])/2+14); if(Math.abs(u-cx)<=hw&&Math.abs(v-cy)<=hh){ var dd=Math.hypot(u-cx,v-cy); if(dd<bd){ bd=dd; best=i; } } });
+  var best=-1, bd=1e9, repeat=false; PL.regs.forEach(function(r,i){
+    if(PL.found[i]>=0){
+      if(u>=r[0]-12&&u<=r[2]+12&&v>=r[1]-12&&v<=r[3]+12)repeat=true;
+      return
+    } var cx=(r[0]+r[2])/2, cy=(r[1]+r[3])/2, hw=Math.max(34,(r[2]-r[0])/2+14), hh=Math.max(34,(r[3]-r[1])/2+14); if(Math.abs(u-cx)<=hw&&Math.abs(v-cy)<=hh){ var dd=Math.hypot(u-cx,v-cy); if(dd<bd){ bd=dd; best=i; } } });
   if(best>=0){ var t=Math.round(plElapsed()/100); PL.found[best]=t; PL.order.push(best); PL.marks.push({r:PL.regs[best],t0:now,kind:"found",num:PL.order.length}); var dots=$("plFound").children; dots[PL.order.length-1].classList.add("on"); if(navigator.vibrate) try{ navigator.vibrate(18); }catch(e){}
-    if(PL.order.length===PL.P.diffs.length) plFinish(false); return; }
+    var remaining=PL.P.diffs.length-PL.order.length;
+    $("plTip").textContent=remaining?"あと"+remaining+"か所。長押しで拡大":"ぜんぶ見つけた！";
+    if(!remaining) plFinish(false); return; }
+  if(repeat){toast("ここは発見ずみ。ほかの場所を探そう");return}
   PL.m++; PL.cool=now+550; PL.marks.push({cx:u,cy:v,t0:now,kind:"miss"}); $("plPics").classList.remove("shake"); void $("plPics").offsetWidth; $("plPics").classList.add("shake"); if(navigator.vibrate) try{ navigator.vibrate([10,40,10]); }catch(e){} }
 function plFinish(gave){ PL.done=true; PL.acc=plElapsed(); PL.run=false; PL.g=gave;
   if(gave) PL.regs.forEach(function(r,i){ if(PL.found[i]<0) PL.marks.push({r:r,t0:performance.now(),kind:"reveal",num:"?"}); });

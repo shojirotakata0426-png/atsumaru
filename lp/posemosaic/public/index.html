@@ -6,10 +6,11 @@
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://posemosaic.pages.dev/">
-<title>ポーズモザイク — みんなのポーズで、1まいの絵に。</title>
-<meta name="description" content="ハートや星の線をマスに分けて、ひとり1マスずつポーズして撮影。全部そろうと、みんなで1まいの絵が完成。リンクを配れば、それぞれのスマホから参加できる無料のあそび。タイマー撮影つき。">
-<meta property="og:title" content="ポーズモザイク">
-<meta property="og:description" content="みんなのポーズで、1まいの絵に。線にそってポーズして、全員そろうと完成！">
+<title>みんなの写真でモザイクアートを作る｜ポーズモザイク</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ガイドに合わせてひとり1マスずつポーズを撮影。友だちと部屋のコードを共有して、ハートや星などの絵を完成させるカメラ遊びです。">
+<meta property="og:title" content="みんなの写真でモザイクアートを作る｜ポーズモザイク">
+<meta property="og:description" content="ガイドに合わせてひとり1マスずつポーズを撮影。友だちと部屋のコードを共有して、ハートや星などの絵を完成させるカメラ遊びです。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://posemosaic.pages.dev/og.png"><meta property="og:url" content="https://posemosaic.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -314,6 +315,12 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
 .hero h1{margin-top:12px}
 
 </style>
+<style>
+:where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
+input.inp,textarea.inp{font-size:max(16px,1em)}
+#cameraHelp:not([hidden]){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:safe center;gap:12px;background:#17121e;color:white;overflow:auto;text-align:center;padding:24px;line-height:1.65}
+.s-dock button:disabled{opacity:.5}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -334,7 +341,7 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
     <div class="how"><div><b>1</b><span>絵とマスを<br>えらぶ</span></div><div><b>2</b><span>リンクを<br>みんなに配る</span></div><div><b>3</b><span>線にそって<br>ポーズで撮影</span></div></div>
 
     <div class="sec">へやコードで参加</div>
-    <div class="card join"><input class="inp" id="joinCode" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off"><button class="btn" id="goJoin">入る</button></div>
+    <div class="card join"><input class="inp" id="joinCode" aria-label="5文字の部屋コード" maxlength="5" placeholder="ABCDE" autocapitalize="characters" autocomplete="off"><button class="btn" id="goJoin">入る</button></div>
 
     <div id="recentBox"></div>
 
@@ -357,7 +364,7 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
     <label class="lbl">へやの名前（なくてもOK）</label>
     <input class="inp" id="mTitle" maxlength="30" placeholder="例：3年2組モザイク">
     <label class="lbl">あなたのニックネーム</label>
-    <input class="inp" id="mName" maxlength="12" placeholder="マスに表示されます">
+    <input class="inp" id="mName" aria-label="ニックネーム" maxlength="10" placeholder="マスに表示されます">
     <p class="note">へやと写真に保存期限はありません。<br>リンクやコードは参加する人だけに教えてね。</p>
     <div class="sticky"><button class="btn" id="doMake">へやをつくる</button><button class="btn sub sm" id="mBack" style="margin-top:10px">もどる</button></div>
   </section>
@@ -390,6 +397,7 @@ body{background:linear-gradient(#2852550a 1px,transparent 1px),linear-gradient(9
     <canvas id="gcv"></canvas>
     <div class="s-top"><button class="s-x" id="sClose" aria-label="やめる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="s-tip" id="sTip">わくの中で、うすい線にそってポーズ！</div><div class="s-map"><canvas id="smap" width="120" height="120"></canvas></div></div>
     <div id="scount"></div>
+    <div id="cameraHelp" hidden><p id="cameraMessage" role="status"></p><button class="btn" id="cameraRetry">もう一度カメラを開く</button><button class="btn sub" id="cameraBack">撮影をやめる</button></div>
     <div id="sflash"></div>
     <div class="s-prev" id="sPrev"><p class="pt">このポーズでいい？</p><img id="sImg" alt="撮影した写真"><p class="pt" style="padding:6px 12px 0;font-size:12px;line-height:1.5">写真は自動で消えません。<br>へやのリンクやコードを知っている人が見られます。</p><div class="pb"><button class="btn sub" id="sRe">とりなおす</button><button class="btn" id="sUse">これにする</button></div></div>
   </div>
@@ -499,7 +507,7 @@ function openLegal(k){if(k==='terms')lgSheet('利用規約',lgDoc(LG_TERMS()));e
 function openContact(kind,body){const{ov,close}=lgSheet('お問い合わせ','<p class="lg-n">不具合、削除の依頼、通報などはこちらから。内容は運営者だけが読みます。</p><label class="lbl">種類</label><select class="inp" id="ctK"><option>削除の依頼・通報</option><option>不具合の報告</option><option>ご意見・ご要望</option><option>その他</option></select><label class="lbl">内容</label><textarea class="inp" id="ctB" maxlength="1000" placeholder="削除してほしい場合は、ページのURLや内容をできるだけ具体的に書いてください"></textarea><label class="lbl">返信先（任意：メールアドレスなど）</label><input class="inp" id="ctR" maxlength="100" placeholder="返信が必要な場合だけ"><div style="margin-top:16px"><button class="btn" id="ctS">送信する</button></div>'+(CONTACT_EMAIL?'<p class="lg-n" style="margin-top:14px">メールでも受け付けています：<a href="mailto:'+esc(CONTACT_EMAIL)+'">'+esc(CONTACT_EMAIL)+'</a></p>':''));
   if(kind)ov.querySelector('#ctK').value=kind;if(body)ov.querySelector('#ctB').value=body;
   ov.querySelector('#ctS').onclick=async()=>{const b=ov.querySelector('#ctB').value.trim();if(b.length<5){toast('内容を書いてね');return}const btn=ov.querySelector('#ctS');btn.disabled=true;btn.textContent='送信中…';
-    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.href,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
+    try{await ensureAuth();const{data,error}=await sb.rpc('sx_contact',{p_site:siteKey(),p_kind:ov.querySelector('#ctK').value,p_body:b+'\n\n[ページ] '+location.origin+location.pathname,p_reply:ov.querySelector('#ctR').value.trim()});if(error)throw error;if(data==='slow'){toast('ちょっと時間をおいてね');btn.disabled=false;btn.textContent='送信する';return}close();toast('送信しました。ありがとう！')}catch(e){console.error(e);toast(friendlyErr(e));btn.disabled=false;btn.textContent='送信する'}}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lg]');if(b){e.preventDefault();hap();openLegal(b.dataset.lg)}});
 /* ---- チュートリアル（steps: [{ic,t,d}]） ---- */
 function tutorial(steps,key,force){if(!steps||!steps.length)return;const k='tut_'+(key||siteKey());if(!force&&ls.get(k,0))return;ls.set(k,1);let i=0;
@@ -522,7 +530,7 @@ function shareSheet(o){if(window.SVK_CAP){window.SVK_CAP.o=o;return}const{title,
     else if(k==='copy'){try{await navigator.clipboard.writeText(url);toast('リンクをコピーしたよ')}catch(e){toast(url)}}
     else if(k==='more'){try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(full);toast('コピーしたよ')}catch(e){}}
     else if(k==='img'){toast('画像をつくっています…');try{const blob=await image();await shareBlob(blob,full)}catch(e){console.error(e);toast('画像をつくれませんでした')}}})}
-function openURL(u){const w=window.open(u,'_blank','noopener');if(!w)location.href=u}
+function openURL(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()}
 async function shareBlob(blob,text,name){return imgSheet(blob,name,text)}
 /* 画像の保存シート：ダウンロード／共有／長押し */
 function imgSheet(blob,name,text){name=name||((window.SITE&&SITE.key)||'image')+'-'+new Date().toISOString().slice(0,10)+'.png';
@@ -594,7 +602,7 @@ IC.hub='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h1
 function hubPostSheet(h){if(!h)return;const ov=document.createElement('div');ov.className='sh-ov';
   ov.innerHTML='<div class="sh-box"><div class="sh-grip"></div><p class="sh-t">🌏 みんなのひろばに投稿</p><p class="sh-s">知らない人にも見つけてもらえて、もっと遊んでもらえるよ</p>'+
     '<label class="lbl">タイトル</label><input class="inp" id="hbT" maxlength="40" value="'+esc(h.title||'')+'">'+
-    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="16" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
+    '<label class="lbl">ニックネーム</label><input class="inp" id="hbN" maxlength="10" value="'+esc(h.nick||ls.get('hub_nick',''))+'">'+
     '<label class="lbl">ひとこと（なくてもOK）</label><input class="inp" id="hbM" maxlength="60" placeholder="例：全問正解できたらすごい！">'+
     '<p class="hb-warn">⚠️ 本名・学校名・住所・連絡先は書かないでね。ひろばはだれでも見られます。<br>あとから「ひろば → じぶんの投稿」で消せます。</p>'+
     '<button class="btn" id="hbGo">投稿する</button><button class="btn sub" id="hbX" style="margin-top:8px">やめる</button></div>';
@@ -703,8 +711,8 @@ function pmMarkCanvas(m,N,mode){const W=N*GPX;const c=document.createElement('ca
   $('heroStamp').innerHTML='<svg viewBox="0 0 120 120"><defs><filter id="rfS"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><g filter="url(#rfS)" fill="none" stroke="#ff4f9a"><circle cx="60" cy="60" r="52" stroke-width="6"/><circle cx="60" cy="60" r="44" stroke-width="2"/></g><text x="60" y="71" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="32" fill="#ff4f9a" filter="url(#rfS)">完成</text></svg>';
 })();
 $('gal').innerHTML=PM_MARKS.map(m=>'<div title="'+m.label+'">'+pmMarkSVG(m,'#261f3d',7)+'</div>').join('');
-$('atmHome').innerHTML=atsumaruCard('posemosaic_home');$('ftHome').innerHTML=footer();
-$('atmDone').innerHTML=atsumaruCard('posemosaic_done','完成したら、みんなでアツマルで遊ぼう');
+$('atmHome').innerHTML=atsumaruCard('posemosaic_home','写真がそろったら、次は絵で伝えよう','ポーズを合わせた仲間と、アツマルでお絵かき当てっこ。絵を見てお題を当てよう。');$('ftHome').innerHTML=footer();
+$('atmDone').innerHTML=atsumaruCard('posemosaic_done','写真がそろったら、次は絵で伝えよう','ポーズを合わせた仲間と、アツマルでお絵かき当てっこ。絵を見てお題を当てよう。');
 
 /* ---------- 共通の状態 ---------- */
 const PM_TOK=(()=>{let t=ls.get('pogo_tok','');if(!t||t.length<16){const a=new Uint8Array(12);crypto.getRandomValues(a);t=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');ls.set('pogo_tok',t)}return t})();
@@ -721,8 +729,9 @@ async function renderRecent(){const r=ls.get('pogo_recent',[]);const box=$('rece
   for(const x of r){try{const{data}=await sb.rpc('pogo_status',{p_code:x.c});const em=box.querySelector('[data-p="'+x.c+'"]');if(!em)continue;
     if(data&&data.ok){em.textContent=data.filled>=data.total?'完成':data.filled+'/'+data.total;em.classList.toggle('ok',data.filled>=data.total)}else em.textContent='おわり'}catch(e){}}}
 $('goMake').onclick=()=>{hap();make()};
-$('goJoin').onclick=()=>{const c=$('joinCode').value.trim().toUpperCase();if(c.length<5){toast('5文字のコードを入れてね');return}hap();enterRoom(c)};
-$('joinCode').onkeydown=e=>{if(e.key==='Enter')$('goJoin').click()};
+$('goJoin').onclick=()=>{const c=$('joinCode').value.trim().toUpperCase();if(!/^[0-9A-Z]{5}$/.test(c)){toast('英数字5文字のコードを入れてね');$('joinCode').focus();return}hap();enterRoom(c)};
+$('joinCode').oninput=e=>{if(!e.isComposing)e.target.value=e.target.value.normalize('NFKC').toUpperCase()};
+$('joinCode').onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')$('goJoin').click()};
 
 /* ---------- つくる ---------- */
 let MK={m:'heart',n:3};
@@ -841,7 +850,7 @@ let SH={stream:null,face:'user',mir:true,idx:0,data:null,timer:ls.get('pogo_time
 function timerUI(){const b=$('sTimer');b.classList.toggle('on',SH.timer>0);b.querySelector('.tv').textContent=SH.timer?SH.timer+'秒':'OFF'}
 async function openShoot(i){SH.idx=i;SH.data=null;$('shoot').hidden=false;$('sPrev').classList.remove('on');timerUI();drawMap();
   $('sTip').textContent=(i+1)+'ばんのマス｜わくの中で、うすい線にそってポーズ！';
-  requestAnimationFrame(drawGuide);try{await startCam(SH.face)}catch(e){toast('カメラが使えないよ（設定でカメラを許可してね）')}}
+  requestAnimationFrame(drawGuide);await startCam(SH.face)}
 function drawMap(){const c=$('smap'),g=c.getContext('2d'),N=ROOM.cols,W=c.width,s=W/(N*GPX);g.fillStyle='#f3ecfb';g.fillRect(0,0,W,W);
   for(let i=0;i<N*N;i++){const p=PICS[i];if(p&&p.el){const x=(i%N)*GPX*s,y=Math.floor(i/N)*GPX*s;g.drawImage(p.el,x,y,GPX*s,GPX*s)}}
   g.drawImage(ROOM.gR,0,0,W,W);const x=(SH.idx%N)*GPX*s,y=Math.floor(SH.idx/N)*GPX*s;g.strokeStyle='#ff4f9a';g.lineWidth=4;g.strokeRect(x+2,y+2,GPX*s-4,GPX*s-4)}
@@ -853,13 +862,33 @@ function drawGuide(){const st=$('stage'),W=st.clientWidth,H=st.clientHeight,S=Ma
   g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;const L=Math.min(40,S*.12);           // 角のかぎ
   [[ox,oy,1,1],[ox+S,oy,-1,1],[ox,oy+S,1,-1],[ox+S,oy+S,-1,-1]].forEach(([x,y,a,b])=>{g.beginPath();g.moveTo(x,y+b*L);g.lineTo(x,y);g.lineTo(x+a*L,y);g.stroke()});
   SH.box={S,W,H}}
-addEventListener('resize',()=>{if(!$('shoot').hidden)drawGuide()});
-async function startCam(f){if(SH.stream)SH.stream.getTracks().forEach(t=>t.stop());
-  SH.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1920},height:{ideal:1920}},audio:false});
-  SH.face=f;SH.mir=(f==='user');svid.srcObject=SH.stream;svid.classList.toggle('mir',SH.mir);await svid.play()}
-function closeShoot(){cancelCd();if(SH.stream)SH.stream.getTracks().forEach(t=>t.stop());SH.stream=null;$('shoot').hidden=true}
-$('sClose').onclick=()=>{hap();closeShoot()};
-$('sFlip').onclick=()=>{hap();startCam(SH.face==='user'?'environment':'user').catch(()=>toast('切りかえられないよ'))};
+addEventListener('resize',()=>{if($('shoot')?.hidden===false)drawGuide()});
+let cameraId=0;
+function stopCamera(){
+  if(SH.stream)SH.stream.getTracks().forEach(t=>t.stop());
+  SH.stream=null;svid.srcObject=null;
+}
+function cameraControls(enabled){['sFlip','sTimer','sShot'].forEach(id=>$(id).disabled=!enabled)}
+async function startCam(f){
+  const attempt=++cameraId;
+  cancelCd();stopCamera();cameraControls(false);$('cameraHelp').hidden=true;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1920},height:{ideal:1920}},audio:false});
+    if(attempt!==cameraId){stream.getTracks().forEach(t=>t.stop());return}
+    SH.stream=stream;SH.face=f;SH.mir=(f==='user');svid.srcObject=stream;svid.classList.toggle('mir',SH.mir);
+    await svid.play();if(attempt===cameraId)cameraControls(true);
+  }catch(e){
+    if(attempt!==cameraId)return;
+    stopCamera();
+    $('cameraMessage').textContent=e.name==='NotAllowedError'?'ブラウザの設定でカメラを許可してから、もう一度開いてね。':'カメラを開けませんでした。ほかのカメラアプリを閉じるか、SafariやChromeで試してね。';
+    $('cameraHelp').hidden=false;
+  }
+}
+function closeShoot(){cameraId++;cancelCd();stopCamera();$('shoot').hidden=true;SH.data=null;$('sImg').removeAttribute('src')}
+$('sClose').onclick=$('cameraBack').onclick=()=>{hap();closeShoot()};
+$('cameraRetry').onclick=()=>startCam(SH.face);
+$('sFlip').onclick=()=>{hap();startCam(SH.face==='user'?'environment':'user')};
+addEventListener('pagehide',()=>{if($('shoot')?.hidden===false)closeShoot()});
 $('sTimer').onclick=()=>{hap();SH.timer=PM_TIMERS[(PM_TIMERS.indexOf(SH.timer)+1)%PM_TIMERS.length];ls.set('pogo_timer',SH.timer);timerUI();toast(SH.timer?SH.timer+'秒タイマーにしたよ':'タイマーOFF')};
 function beep(f,d){try{if(!SH.ac)SH.ac=new (window.AudioContext||window.webkitAudioContext)();const a=SH.ac,o=a.createOscillator(),v=a.createGain();o.frequency.value=f;v.gain.setValueAtTime(.0001,a.currentTime);v.gain.exponentialRampToValueAtTime(.18,a.currentTime+.01);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}catch(e){}}
 $('sShot').onclick=()=>{if(SH.cd){cancelCd();toast('タイマーをとめたよ');return}if(!svid.videoWidth){toast('カメラの準備中…');return}
@@ -867,24 +896,24 @@ $('sShot').onclick=()=>{if(SH.cd){cancelCd();toast('タイマーをとめたよ'
 function countdown(n){$('sShot').classList.add('run');let k=n;const tick=()=>{$('scount').innerHTML='<span>'+k+'</span>';beep(k<=3?880:660,.09);hap(12)};tick();
   SH.cd=setInterval(()=>{k--;if(k<=0){cancelCd();capture()}else tick()},1000)}
 function cancelCd(){if(SH.cd){clearInterval(SH.cd);SH.cd=null}$('scount').innerHTML='';$('sShot').classList.remove('run')}
-function capture(){const OUT=560,w=document.createElement('canvas');w.width=w.height=OUT;const g=w.getContext('2d');
+function capture(){if(!svid.videoWidth||svid.readyState<2){toast('カメラの準備中です');return}cameraControls(false);const OUT=560,w=document.createElement('canvas');w.width=w.height=OUT;const g=w.getContext('2d');
   const vw=svid.videoWidth,vh=svid.videoHeight,st=$('stage'),W=st.clientWidth,H=st.clientHeight,S=Math.min(W,H)*.94;
   const scl=Math.max(W/vw,H/vh),side=S/scl,sx=(vw-side)/2,sy=(vh-side)/2;   // 画面(cover)のわくと同じ範囲
   g.save();if(SH.mir){g.translate(OUT,0);g.scale(-1,1)}g.drawImage(svid,sx,sy,side,side,0,0,OUT,OUT);g.restore();
   SH.data=w.toDataURL('image/jpeg',.8);$('sImg').src=SH.data;$('sPrev').classList.add('on');
   const f=$('sflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');beep(1320,.06);hap(20)}
-$('sRe').onclick=()=>{hap();$('sPrev').classList.remove('on')};
-$('sUse').onclick=async()=>{if(!SH.data)return;const b=$('sUse');b.disabled=true;b.textContent='送っています…';
+$('sRe').onclick=()=>{hap();cameraControls(true);$('sPrev').classList.remove('on')};
+$('sUse').onclick=async()=>{if(!SH.data)return;const b=$('sUse');$('sRe').disabled=true;b.disabled=true;b.textContent='送っています…';
   try{const{data,error}=await sb.rpc('pogo_set_tile',{p_code:ROOM.code,p_idx:SH.idx,p_img:SH.data,p_name:ls.get('pogo_name','')||null,p_tok:PM_TOK});if(error)throw error;
     if(!data||!data.ok){toast((data&&data.msg)||'送れませんでした');return}
     addMine(SH.idx);closeShoot();toast('マスがうまったよ！');
     const r=await sb.rpc('pogo_status',{p_code:ROOM.code});if(r.data&&r.data.ok)await sync(r.data)}
-  catch(e){console.error(e);toast(friendlyErr(e))}finally{b.disabled=false;b.textContent='これにする'}};
+  catch(e){console.error(e);toast(friendlyErr(e))}finally{$('sRe').disabled=false;b.disabled=false;b.textContent='これにする'}};
 
 /* ---------- 起動 ---------- */
 (function boot(){const r=(qp('r')||(location.hash||'').replace('#','')).trim().toUpperCase();
   if(!r&&showPrint())return;
-  if(!sb){document.body.innerHTML='<div class="err-box">読みこみに失敗しました。再読みこみしてね</div>';return}
+  if(!sb){document.body.innerHTML='<main class="err-box" role="alert"><p>通信を確認して、もう一度読み込んでね。</p><button class="btn" style="min-height:46px" onclick="location.reload()">再読み込み</button></main>';return}
   if(/^[0-9A-Z]{5}$/.test(r))enterRoom(r);else{home()}})();
 </script>
 </body>

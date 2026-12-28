@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ツナガル ｜ 好きなことで、つながる場所</title>
-<meta name="description" content="ツナガルは、アツマルのアカウントで使えるSNS。写真や診断の結果を投稿して、いいね・コメント・フォロー・メッセージでつながろう。">
+<title>ツナガル｜アツマルの友だちと写真や診断結果を楽しむSNS</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="アツマルのアカウントで使えるSNS。写真や診断結果を投稿したり、きょうのお題に答えたり、好きなことをタグで探してスタンプやコメントを送れます。">
 <meta name="theme-color" content="#f4efe4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://tsunagaru-578.pages.dev/">
-<meta property="og:title" content="ツナガル ｜ 好きなことで、つながる場所">
-<meta property="og:description" content="写真や診断の結果を投稿して、いいね・コメント・フォロー・メッセージでつながろう。アツマルのアカウントで使えます。">
+<meta property="og:title" content="ツナガル｜アツマルの友だちと写真や診断結果を楽しむSNS">
+<meta property="og:description" content="アツマルのアカウントで使えるSNS。写真や診断結果を投稿したり、きょうのお題に答えたり、好きなことをタグで探してスタンプやコメントを送れます。">
 <meta property="og:image" content="https://tsunagaru-578.pages.dev/og.png">
 <meta property="og:url" content="https://tsunagaru-578.pages.dev/">
 <meta property="og:type" content="website">
@@ -644,6 +645,11 @@ a{color:inherit}
 .rv-end{text-align:center}.rv-end .btn{display:inline-flex;margin:0 auto}.rv-end p{font-family:var(--min);font-size:15px;margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.rv-c{opacity:1;transform:none;transition:none}.rv-cover .y span,.rv-tags a{opacity:1;transform:none;animation:none}.rv-cover .ln{width:64%;transition:none}}
 </style>
+<style>
+:where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
+input.inp,textarea.inp{font-size:max(16px,1em)}
+.sbox #sQ{font-size:16px}.sbox #sQ:focus{outline:2px solid #9d332a;outline-offset:2px}#sr[aria-busy="true"]{opacity:.72}.more{min-height:44px}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -659,7 +665,7 @@ a{color:inherit}
 <script>
 var SB_URL="https://xzofibxlfescszjhrjyd.supabase.co", SB_KEY="sb_publishable_cYyr1WV1gKj2rJiH7pp_5A_0Azg4lpl";
 var ATSUMARU="https://atsumaru-7sn.pages.dev/", SELF="https://tsunagaru-578.pages.dev/";
-var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:"tg_auth",persistSession:true,autoRefreshToken:true}});
+var sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:"tg_auth",persistSession:true,autoRefreshToken:true}})}catch{}
 var ME=null, AUTH=null, APP=document.getElementById("app");
 function logoSvg(bg,w){w=w||3.4;return '<svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="9.5" fill="none" stroke="#b8402e" stroke-width="'+w+'"/><circle cx="25" cy="20" r="9.5" fill="none" stroke="#2c4a6b" stroke-width="'+w+'"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="'+bg+'" stroke-width="'+(w+2.6)+'"/><path d="M16.65 10.64A9.5 9.5 0 0 1 22.78 14.55" fill="none" stroke="#b8402e" stroke-width="'+w+'"/></svg>'}
 var LOGO=logoSvg("#f4efe4");
@@ -723,7 +729,7 @@ document.querySelectorAll(".nav [data-go]").forEach(function(b){b.onclick=functi
   if(k==="new"){if(!needLogin())compose();return}
   if((k==="notifs"||k==="dm")&&needLogin())return;
   var h="#/"+(k==="home"?"":k);if(location.hash===h||(k==="home"&&(location.hash===""||location.hash==="#/"))){scrollTo({top:0,behavior:"smooth"});route();}else location.hash=h}});
-function route(){clearInterval(POLL);POLL=null;var npl=document.querySelector(".newpill");if(npl)npl.remove();var h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);var k=h[0]||"home";CUR=k;scrollTo(0,0);
+function route(){clearInterval(POLL);POLL=null;var npl=document.querySelector(".newpill");if(npl)npl.remove();var h=location.hash.replace(/^#\/?/,"").split("/").map(function(v){try{return decodeURIComponent(v)}catch(e){return ""}});var k=h[0]||"home";CUR=k;scrollTo(0,0);
   var cb=document.querySelector(".cbar");if(cb)cb.remove();var tn=document.getElementById("thNew");if(tn)tn.remove();
   if(k==="home")return vHome();if(k==="search")return vSearch(h[1]||"");if(k==="notifs")return vNotifs();if(k==="dm")return h[1]?vThread(h[1]):vDms();
   if(k==="p")return vPost(+h[1]);if(k==="u")return vProfile(h[1]);if(k==="f")return vFollows(h[1],h[2]);if(k==="me"){return ME?vProfile(ME.id):(needLogin(),vHome())}
@@ -735,7 +741,7 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hgoal"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>みんなで同じお題に答えよう。人数が少ないからこそ、全員の答えが読めるよ</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hgoal"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>自分の答えを書いても、みんなの答えを先に見てもいいよ。</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   goalCard();
@@ -745,7 +751,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
   loadFeed($("feed"),{mode:HMODE});
   POLL=setInterval(newCheck,30000);
   loadMoments();
-  rpc("sync_today").then(function(t){var box=$("hsync");if(!box||!t||!t.prompt)return;box.innerHTML='<a class="hsync" href="https://atsumaru-7sn.pages.dev/?from=tsunagaru_home" target="_blank" rel="noopener"><span class="k">アツマル<br>アワセロ！</span><span class="t"><small>みんなと答えが合うかな？</small><b>'+esc(t.prompt)+'</b></span><span class="g">答える</span></a>'}).catch(function(){});
+  rpc("sync_today").then(function(t){var box=$("hsync");if(!box||!t||!t.prompt)return;box.innerHTML='<a class="hsync" href="https://atsumaru-7sn.pages.dev/?from=tsunagaru_home" target="_blank" rel="noopener"><span class="k">アツマル<br>アワセロ！</span><span class="t"><small>アツマルで同じお題に挑戦</small><b>'+esc(t.prompt)+'</b></span><span class="g">答える</span></a>'}).catch(function(){});
   rpc("tg_meet_list").then(function(L){var box=$("hmeet");if(!box)return;box.innerHTML='<div class="sec">これからの集合</div>'+(L.length?'<div class="mlist" id="mlist"></div>':'')+'<button class="mnew" id="mNew"><b>集合をかける</b><span>「21時からハヤオセやろう」みたいに、時間を決めてみんなを集めよう</span></button>';
     var ml=$("mlist");L.forEach(function(p){var c=document.createElement("div");c.className="mcard";c.innerHTML='<div class="ph"><a href="#/u/'+esc(p.user.id)+'">'+avatar(p.user,30)+'</a><a class="nm" href="#/p/'+p.id+'" style="text-decoration:none"><b>'+esc(p.user.name)+'</b><small>'+esc(p.body||"")+'</small></a></div>'+meetHtml(p.meet);ml.appendChild(c);bindMeet(p,c)});$("mNew").onclick=meetCompose}).catch(function(){});
   try{var S=await rpc("tg_suggest");var st=S.stats||{};
@@ -756,7 +762,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
       $("hsug").querySelectorAll("[data-f]").forEach(function(b){b.onclick=async function(){hap();b.disabled=true;try{await rpc("tg_follow",{p_uid:b.dataset.f,p_on:true});b.textContent="フォロー中";b.className="btn sub"}catch(e){err(e);b.disabled=false}}})}
   }catch(e){}
 }
-function welcome(){return '<div class="welcome"><div class="hero"><img src="img/hero.webp" alt=""></div><h2>ツナガル</h2><p class="tl">好きなことで、つながる場所。</p><div class="feat"><div><b>投稿</b>写真4枚まで。診断の結果も</div><div><b>きょうのお題</b>毎日ひとつ、みんなで答える</div><div><b>いいね・スタンプ</b>むすびの8種類のスタンプで気持ちを伝える</div><div><b>メッセージ</b>1対1で、ゆっくり話せる</div></div><button class="btn acc" onclick="login()">アツマルのアカウントではじめる</button><p class="note">アツマルと同じアカウントです。<a href="#/rules">ルール</a>を守って使ってね。</p></div>'}
+function welcome(){return '<div class="welcome"><div class="hero"><img src="img/hero.webp" alt=""></div><h2>ツナガル</h2><p class="tl">好きなことを投稿して、友だちと話そう。</p><div class="feat"><div><b>投稿</b>写真4枚まで。診断の結果も</div><div><b>きょうのお題</b>毎日ひとつ、みんなで答える</div><div><b>いいね・スタンプ</b>むすびの8種類のスタンプで気持ちを伝える</div><div><b>メッセージ</b>1対1で、ゆっくり話せる</div></div><button class="btn acc" onclick="login()">アツマルのアカウントではじめる</button><p class="note">アツマルと同じアカウントです。<a href="#/rules">ルール</a>を守って使ってね。</p></div>'}
 /* v281：タグをフォロー（このスマホに保存。ホームの「タグ」で、フォローしたタグの投稿だけをまとめて見る） */
 function tagKey(){return "tg_tags_"+(ME&&ME.id||"")}
 function tagList(){try{var a=JSON.parse(localStorage.getItem(tagKey())||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x}).slice(0,10):[]}catch(e){return[]}}
@@ -766,7 +772,7 @@ function tagToggle(t){var L=tagList(),i=L.indexOf(t);if(i>=0)L.splice(i,1);else{
 async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h"><small>フォロー中のタグ</small><div>'+L.map(function(t,i){return '<a href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+'</a>'}).join("")+'</div></div><div id="tgfl">'+skel(2)+'</div>';
   var R=await Promise.all(L.map(function(t){return rpc("tg_search",{p_q:t}).then(function(r){var re=new RegExp("(^|\\s)#"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=\\s|$|#)");return (r.posts||[]).filter(function(p){return re.test(String(p.body||""))})}).catch(function(){return[]})}));
   var seen={},all=[];R.forEach(function(a){a.forEach(function(p){if(!seen[p.id]){seen[p.id]=1;all.push(p)}})});all.sort(function(a,b){return b.id-a.id});
-  var fl=$("tgfl");if(!fl)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
+  var fl=box.querySelector("#tgfl");if(!fl||!box.isConnected)return;fl.innerHTML="";if(!all.length){fl.innerHTML='<div class="empty"><img class="eimg" src="img/empty1.webp" alt="">フォローしたタグの投稿は、まだありません。<br>タグのページから、いちばん乗りで投稿してみよう</div>';return}
   all.slice(0,40).forEach(function(p){fl.appendChild(postEl(p))})}
 /* v307：ことば札の書き出し（年末年始はお正月のことば）と、年をまたぐところの区切り */
 /* 12/28〜1/7：ことしのめあて（ことば札で書いて #ことしのめあて に並べる） */
@@ -791,15 +797,24 @@ function seenMark(box,m,list){var k=seenKey(m),last=0;try{last=+localStorage.get
       if(at){var d=document.createElement("div");d.className="seenln";d.innerHTML='<span>ここから下は、前に見た投稿</span><small>新しく '+newer+' 件</small>';at.parentNode.insertBefore(d,at)}}}
   if(top>last){try{localStorage.setItem(k,String(top))}catch(e){}}}
 async function loadFeed(box,o,append){
+  var attempt=box.feedId=(box.feedId||0)+1;
   if(o.mode==="tags"){try{await loadTagFeed(box)}catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>'}return}
   try{var list=await rpc("tg_feed",{p_mode:o.mode,p_user:o.user||null,p_before:o.before||null,p_lim:20});
+    if(box.feedId!==attempt||!box.isConnected)return;
     if(!append)box.innerHTML="";var mb=box.querySelector(".more");if(mb)mb.remove();
     if(!list.length&&!append){box.innerHTML=emptyFeed(o.mode);return}
     list.forEach(function(p){var el=postEl(p);var y=jstYear(p.at);if(y)el.dataset.y=y;box.appendChild(el)});
     try{yearMark(box)}catch(e){}
     if(!append&&!o.user&&(o.mode==="new"||o.mode==="follow"))seenMark(box,o.mode,list);
-    if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
-  }catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>';err(e)}}
+    if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.disabled=true;b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
+  }catch(e){
+    if(box.feedId!==attempt||!box.isConnected)return;
+    if(!append)box.innerHTML='<div class="empty">投稿を読みこめませんでした</div>';
+    var retry=box.querySelector(".more")||document.createElement("button");
+    retry.className="more";retry.disabled=false;retry.textContent=append?"続きをもう一度読みこむ":"もう一度読みこむ";
+    retry.onclick=function(){retry.disabled=true;retry.textContent="読みこみ中…";loadFeed(box,o,append)};
+    box.appendChild(retry);
+  }}
 /* ホームを下へ引っぱって新しくする：2つの点が糸でつながると読みこみ（v259） */
 (function(){var el=null,sy=0,dy=0,on=false,busy=false,TH=72,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function mk(){if(el)return el;el=document.createElement("div");el.className="ptr";el.innerHTML='<svg viewBox="0 0 24 24"><path class="th" d="M5 15 C9 4 15 4 19 15" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="k1" cx="5" cy="15" r="2.6"/><circle class="k2" cx="19" cy="15" r="2.6"/></svg>';document.body.appendChild(el);return el}
@@ -1196,8 +1211,10 @@ var HK=[],HKBG=["#2f3a56","#b8402e","#2c4a6b","#4f7a5a","#6b4c7a","#a8834a","#1d
 var HKFD={washi:"#fbf6e9",ai:"#2c4a6c",shu:"#fbf8f3",yuki:"#e6eef4",yoru:"#232838",matcha:"#dde2c7"};
 function hkFd(bg){bg=String(bg||"").toLowerCase();for(var k in HKFD)if(HKFD[k]===bg)return k;return ""}
 async function loadMoments(){var box=$("hmom");if(!box)return;
-  try{HK=await rpc("tg_moments_get")}catch(e){HK=[];if(!ME)return}
-  if(!$("hmom"))return;
+  var list;
+  try{list=await rpc("tg_moments_get")}catch(e){list=[];if(!ME)return}
+  if(!box.isConnected)return;
+  HK=Array.isArray(list)?list:[];
   var mine=ME&&HK.find(function(g){return g.user&&g.user.id===ME.id});
   var h='';
   if(ME)h+='<button class="k add" data-hk="new"><span class="f"><b>＋</b>ひとこま</span><span class="nm">つくる</span></button>';
@@ -1311,8 +1328,13 @@ function shHtml(){var L=shList();if(!L.length)return "";return '<div class="sec"
 function shBind(inp,run){var box=$("shL");if(!box)return;box.querySelectorAll("a[data-q]").forEach(function(a){a.onclick=function(e){e.preventDefault();inp.value=a.dataset.q;hap();run()}});box.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var L=shList(),w=L[+b.dataset.d];shSave(L.filter(function(x){return x!==w}));var sp=b.parentNode;sp.classList.add("out");hap();setTimeout(function(){sp.remove();if(!shList().length){var c=$("shC");if(c)c.parentNode.remove();box.remove()}},200)}});var c=$("shC");if(c)c.onclick=function(){shSave([]);c.parentNode.remove();box.remove();hap()}}
 /* ---------- さがす ---------- */
 var WALLV={};
-async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
-  var inp=$("sQ"),t;var run=async function(){var v=inp.value.trim().replace(/^[#@]/,"");try{var r=await rpc("tg_search",{p_q:v});var box=$("sr");box.innerHTML="";
+async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" aria-label="投稿やユーザーを検索" enterkeyhint="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
+  var inp=$("sQ"),t,seq=0,box=$("sr");
+  var run=async function(){
+    if(!inp.isConnected)return;
+    var n=++seq, v=inp.value.trim().replace(/^[#@]/,"");
+    box.setAttribute("aria-busy","true");
+    try{var r=await rpc("tg_search",{p_q:v});if(n!==seq||!inp.isConnected)return;box.innerHTML="";
       if(!v){var FT=ME?tagList():[];box.innerHTML=shHtml()+(FT.length?'<div class="sec">フォロー中のタグ</div><div class="ptags">'+FT.map(function(t,i){return '<a class="fw" href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+'</a>'}).join("")+'</div>':'')+'<div id="sTags"></div><div class="sec">最近よく投稿している人</div>'+(r.users.length?r.users.map(userRow).join(""):'<div class="empty" style="padding:24px">まだいません</div>')+'<div class="sec">みんなの投稿</div><div id="sf"></div>';loadFeed($("sf"),{mode:"new"});popTags();shBind(inp,run);return}
       var isTag=/^#/.test(inp.value.trim())&&!/\s/.test(v);
       box.innerHTML=(isTag?'<div class="taghd"><small>タグ</small><b>#'+esc(v)+'</b><p>'+(r.posts.length?(r.posts.length>=20?"20件以上":r.posts.length+"件")+'の投稿があります':'まだこのタグの投稿はありません。いちばん乗りしてみよう')+'</p><div class="taghd-b"><button class="btn" id="tgW">このタグで投稿する</button>'+(ME?'<button class="btn sub tgfw'+(tagHas(v)?' on':'')+'" id="tgF">'+(tagHas(v)?'フォロー中':'フォローする')+'</button>':'')+'</div></div>':'')+(r.users.length&&!isTag?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
@@ -1327,8 +1349,14 @@ async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="s
             var rest=r.posts.filter(function(p){return !isFuda(p)});if(rest.length){var hd=document.createElement("div");hd.className="sec";hd.textContent="札ではない投稿";sp.appendChild(hd);rest.forEach(function(p){sp.appendChild(postEl(p))})}}
           else r.posts.forEach(function(p){sp.appendChild(postEl(p))})};
         document.querySelectorAll(".wsw button").forEach(function(b){b.onclick=function(){var on=b.dataset.w==="1";if(on===wallOn)return;wallOn=on;WALLV[v]=on;hap(6);paint()}});paint()}
-      else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}catch(e){err(e)}};
-  var st;inp.oninput=function(){clearTimeout(t);clearTimeout(st);t=setTimeout(run,350);var v0=inp.value.trim();if(v0)st=setTimeout(function(){if(inp.value.trim()===v0)shAdd(v0)},1600)};inp.onkeydown=function(e){if(e.key==="Enter"){var v0=inp.value.trim();if(v0)shAdd(v0);inp.blur()}};if(q)shAdd("#"+q);run()}
+      else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}
+    catch(e){
+      if(n!==seq||!inp.isConnected)return;
+      box.innerHTML='<div class="empty">検索できませんでした。通信を確認してね。<button class="more">もう一度さがす</button></div>';
+      box.querySelector("button").onclick=run;
+    }finally{if(n===seq)box.removeAttribute("aria-busy")}
+  };
+  var st;inp.oninput=function(e){seq++;clearTimeout(t);clearTimeout(st);if(e&&e.isComposing)return;t=setTimeout(run,350);var v0=inp.value.trim();if(v0)st=setTimeout(function(){if(inp.value.trim()===v0)shAdd(v0)},1600)};inp.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing){clearTimeout(t);clearTimeout(st);run();var v0=inp.value.trim();if(v0)shAdd(v0);inp.blur()}};if(q)shAdd("#"+q);run()}
 /* よく使われているタグ（最近の投稿から数える） */
 async function popTags(){try{var L=await rpc("tg_feed",{p_mode:"new",p_user:null,p_before:null,p_lim:40});var C={};L.forEach(function(p){var seen={};String(p.body||"").replace(/(^|\s)#([^\s#<]{1,30})/g,function(m,a,t){if(!seen[t]){seen[t]=1;C[t]=(C[t]||0)+1}return m})});
   var T=Object.keys(C).sort(function(a,b){return C[b]-C[a]}).slice(0,10);var box=$("sTags");if(!box||!T.length)return;
@@ -1386,7 +1414,10 @@ function vRules(){setNav("");APP.innerHTML=topbar("ルールと安全のため�
 function sheet(html,fn){var ov=document.createElement("div");ov.className="ov";ov.innerHTML='<div class="sheet"><div class="grip"></div>'+html+'</div>';document.body.appendChild(ov);requestAnimationFrame(function(){ov.classList.add("on")});
   var close=function(){ov.classList.remove("on");setTimeout(function(){ov.remove()},300)};ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest("[data-x]"))close()});if(fn)fn(ov,close);return close}
 function confirmSheet(msg,ok,fn){sheet('<p style="margin:6px 0 14px;font-weight:700">'+esc(msg)+'</p><button class="btn" style="width:100%;background:#d33a2c" id="cfOk">'+esc(ok)+'</button><button class="btn sub" style="width:100%;margin-top:8px" data-x>やめる</button>',function(ov,close){ov.querySelector("#cfOk").onclick=function(){close();fn()}})}
-boot();
+if(sb)boot();else{
+ document.body.innerHTML='<main style="padding:15vh 24px;text-align:center"><h1>ツナガル</h1><p>通信を確認して、もう一度読み込んでください。</p><button class="btn" style="min-height:46px" id="reconnect">再読み込み</button></main>';
+ document.getElementById("reconnect").onclick=()=>location.reload();
+}
 </script>
 </body>
 </html>

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>こたつホッケー ｜ みかんを湯のみで打ち合う、ふたり対戦（オンラインも）</title>
-<meta name="description" content="こたつの天板がホッケー台。みかんを湯のみで打ち合う冬のホッケー。1台のスマホで向かい合う2人対戦、はなれた友だちとのオンライン対戦、つよさを調整できるCPU対戦。おもちアイテムやこたつねこも。">
+<title>こたつホッケー｜スマホ1台・オンラインで遊べる2人対戦</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="湯のみを指で動かして、みかんを相手のゴールへ。1台で向かい合う対戦、離れた友だちとのオンライン対戦、4段階のCPU戦を無料で。">
 <meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
 <meta name="theme-color" content="#5c1621">
 <link rel="canonical" href="https://mikanhockey.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="こたつホッケー">
-<meta property="og:title" content="こたつホッケー ｜ みかんを湯のみで打ち合う、ふたり対戦">
-<meta property="og:description" content="天板がホッケー台。みかんを湯のみで打ち合う。1台で向かい合っても、オンラインでも、つよさを調整できるCPUとも。">
+<meta property="og:title" content="こたつホッケー｜スマホ1台・オンラインで遊べる2人対戦">
+<meta property="og:description" content="湯のみを指で動かして、みかんを相手のゴールへ。1台で向かい合う対戦、離れた友だちとのオンライン対戦、4段階のCPU戦を無料で。">
 <meta property="og:image" content="https://mikanhockey.pages.dev/og.png">
 <meta property="og:url" content="https://mikanhockey.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="こたつホッケー ｜ みかんを湯のみで打ち合う">
-<meta name="twitter:description" content="1台のスマホを机に置いて向かい合う、冬のふたり対戦。CPUも3段階。">
+<meta name="twitter:title" content="こたつホッケー｜スマホ1台・オンラインで遊べる2人対戦">
+<meta name="twitter:description" content="湯のみを指で動かして、みかんを相手のゴールへ。1台で向かい合う対戦、離れた友だちとのオンライン対戦、4段階のCPU戦を無料で。">
 <meta name="twitter:image" content="https://mikanhockey.pages.dev/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -339,7 +340,7 @@ body.playing .app{display:none}
     <label class="sw"><input type="checkbox" id="catSw"><span class="tr"></span><b>こたつねこ</b><small>ときどき、ねこがまん中を横切ります。みかんがはね返る</small></label>
     </div>
     <button class="btn btn-mikan" id="start" type="button">はじめる</button>
-    <p class="note" id="startNote">とちゅうで左の一時停止ボタンから休めます。</p>
+    <p class="note" id="startNote" aria-live="polite">とちゅうで左の一時停止ボタンから休めます。</p>
   </div>
 
   <div class="panel how">
@@ -373,7 +374,7 @@ body.playing .app{display:none}
     <small>ATSUMARU</small>
     <h3>はなれていても、アツマルで集まろう</h3>
     <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。こたつにいない友だちとも、早押しクイズやお絵かき当てっこで遊べます。</p>
-    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey">アツマルで遊ぶ</a>
+    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey_home">アツマルで早押しクイズを遊ぶ</a>
   </div>
 </section>
 
@@ -394,6 +395,7 @@ body.playing .app{display:none}
   <div id="asobiPoints" aria-live="polite"></div>
   <div id="cmp"></div>
   <div class="rbtns">
+    <button type="button" class="btn btn-ghost" id="adjustCPU" hidden></button>
     <button class="btn btn-mikan" id="again" type="button" style="font-size:17px">もう一回</button>
     <button class="btn btn-lt" id="toMenu" type="button" style="margin-top:14px">メニューへ</button>
   </div>
@@ -443,13 +445,13 @@ body.playing .app{display:none}
     <small>ATSUMARU</small>
     <h3>つぎは、オンラインで対戦</h3>
     <p>アツマルは、友だちとオンラインで遊べるミニゲーム集。はなれた友だちとも、早押しクイズやお絵かき当てっこで遊べます。</p>
-    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey">アツマルで遊ぶ</a>
+    <a class="btn" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey_result">アツマルで早押しクイズを遊ぶ</a>
   </div>
 </section>
 
 <footer>
   <nav>
-    <a class="go" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
+    <a class="go" href="https://atsumaru-7sn.pages.dev/?from=mikanhockey_footer">アツマルで遊ぶ（友だちとオンラインのミニゲーム集）</a>
     <a href="https://matome-2f7.pages.dev/">ほかのあそびサイト</a>
   </nav>
   <p>こたつホッケー ／ 1台のスマホでも、オンラインでも遊べる冬の対戦ゲームです。<br>試合の履歴はこの端末に保存します。CPU戦では、あそびばポイントの判定に試合設定と勝利時の記録を送ります。名前は送りません。オンライン対戦では、あなたが入れた名前と湯のみ・みかんの動きが対戦相手に送られます（保存はしません）。</p>
@@ -1174,6 +1176,7 @@ function applyCfgUI(){
   $("mochiSw").checked=CFG.mochi;$("catSw").checked=CFG.cat;
   $("start").hidden=$("startNote").hidden=CFG.mode==="online";
   $("start").textContent=CFG.mode==="cpu"?(LN(CFG)+"CPUと対戦する"):"ふたりで対戦する";
+  $("startNote").textContent=CFG.pts+"点先取。"+(CFG.mode==="2p"?"スマホを机に置き、上下から1人ずつ湯のみを動かそう。":"下の湯のみを指で動かして、みかんを上のゴールへ。")+"左の一時停止で休めます。";
   if(CFG.mode==="online")NET.ui();
 }
 document.querySelector(".modes").addEventListener("click",function(e){var b=e.target.closest(".mode");if(!b)return;CFG.mode=b.getAttribute("data-m");saveCfg();applyCfgUI();});
@@ -1562,6 +1565,12 @@ function openResult(rec,mine){
   RES=rec;RESMINE=mine;
   var cpu=rec.m==="cpu",w0=rec.a>rec.b;
   var onl=rec.m==="online";
+  var adj=$("adjustCPU"),next=rec.lv+(w0?1:-1);
+  adj.hidden=!(mine&&cpu&&rec.lv>=0&&next>=0&&next<4);
+  if(!adj.hidden){
+    adj.textContent="CPUを「"+LVN[next]+"」に変えて遊ぶ";
+    adj.onclick=function(){CFG.mode="cpu";CFG.lv=next;CFG.cpu=CORE.PRESET[next].slice();saveCfg();applyCfgUI();show("top");$("setup").scrollIntoView();};
+  }
   $("rMode").textContent=(cpu?"CPU（"+LN(rec)+"）と対戦":(onl?"オンラインで対戦":"ふたりで対戦"))+"　"+rec.pts+"点先取";
   var h=$("rHead");h.textContent=(cpu||onl)?(w0?"かち！":"まけ…"):(nameOf(rec,w0?0:1)+" の勝ち！");h.classList.toggle("win",(cpu||onl)?w0:true);
   $("again").textContent=onl?(NET.alive()?"同じ相手ともう一回":"もう一度へやを作る"):"もう一回";
