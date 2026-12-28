@@ -99,6 +99,19 @@ a{color:inherit}
 .pg .tx.fdg{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--min);padding:10px}
 #cpFd.on{background:var(--ink);color:#fbf8f2}
 @media (prefers-reduced-motion:reduce){.post.fresh .fuda{animation:none}.fd-pv .fuda{transition:none}}
+.wsw{float:right;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:-3px}.wsw button{border:0;background:none;color:inherit;font:inherit;font-size:11.5px;padding:3px 10px;opacity:.6}.wsw button.on{background:var(--ink,#2a2622);color:var(--bg,#f6f1e7);opacity:1}
+.fwall{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:14px 14px 6px;position:relative}
+.fwall .fw-i::before{content:"";position:absolute;left:-7px;right:-7px;top:0;height:1px;background:rgba(120,90,60,.4);transform:rotate(calc(var(--r,0deg) * -1))}
+.fw-i{position:relative;display:block;text-decoration:none;color:inherit;padding-top:12px;transform-origin:50% 0;transform:rotate(var(--r,0deg));animation:fwIn .55s var(--d,0s) cubic-bezier(.2,.8,.25,1.1) both}
+.fw-i .fw-s{position:absolute;left:50%;top:0;width:1px;height:14px;background:rgba(120,90,60,.55)}
+.fw-i .fw-s::after{content:"";position:absolute;left:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:#b8452f;opacity:.85}
+.fw-i .fuda{margin:0;min-height:112px;padding:18px 12px;font-size:14px;line-height:1.7;box-shadow:0 10px 18px -14px rgba(0,0,0,.55)}
+.fw-i .fuda.lg{font-size:12.5px}.fw-i{cursor:pointer}
+.fw-i small{display:block;text-align:center;margin-top:5px;font-size:11px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fw-i:active{transform:rotate(var(--r,0deg)) scale(.97)}
+@keyframes fwIn{0%{opacity:0;transform:translateY(-14px) rotate(calc(var(--r,0deg) * -3))}70%{opacity:1;transform:translateY(1px) rotate(calc(var(--r,0deg) * 1.4))}100%{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.fi-er{padding:28px 10px;text-align:center}.fi-er p{margin:0 0 10px;opacity:.7}
+@media (prefers-reduced-motion:reduce){.fw-i{animation:none}}
 /* v308：ことば札を画像にする */
 .fdimg{text-align:center}.fdimg h3{font-family:var(--min);margin:2px 0 4px;font-size:17px}
 .fdimg .note{margin:0 0 10px}
@@ -749,7 +762,7 @@ async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h
 /* v307：ことば札の書き出し（年末年始はお正月のことば）と、年をまたぐところの区切り */
 /* 12/28〜1/7：ことしのめあて（ことば札で書いて #ことしのめあて に並べる） */
 function goalCard(){var box=$("hgoal");if(!box)return;var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate();if(!((m===12&&dd>=28)||(m===1&&dd<=7)))return;var ny=m===1,head=ny?"ことしは、":"2027年は、";
-  box.innerHTML='<div class="hgoal"><div class="gk"><b>2027</b><i></i><small>めあて</small></div><div class="t"><b>'+(ny?"ことしのめあて":"2027年のめあて")+'</b><small>ことば札に書いて、みんなのめあてと並べよう（1/7まで）</small></div><div class="r"><button class="btn sm" id="hgW">書く</button><button class="btn sub sm" id="hgV">みんなの</button></div></div>';
+  box.innerHTML='<div class="hgoal"><div class="gk"><b>2027</b><i></i><small>めあて</small></div><div class="t"><b>'+(ny?"ことしのめあて":"2027年のめあて")+'</b><small>ことば札に書いて、みんなのめあてと並べよう（1/7まで）。名前・学校・住所は書かないでね</small></div><div class="r"><button class="btn sm" id="hgW">書く</button><button class="btn sub sm" id="hgV">みんなの</button></div></div>';
   $("hgW").onclick=function(){if(needLogin())return;hap(6);compose(null,head+"\n#ことしのめあて");setTimeout(function(){var b=document.getElementById("cpFd"),ta=document.getElementById("cpT");if(b&&!b.classList.contains("on"))b.click();if(ta){try{ta.focus();ta.setSelectionRange(head.length,head.length)}catch(e){}}},420)};
   $("hgV").onclick=function(){location.hash="#/search/"+encodeURIComponent("ことしのめあて")}}
 function fdHints(){var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate(),ny=(m===12&&dd>=26)||(m===1&&dd<=7);
@@ -853,12 +866,13 @@ function fudaDraw(kind,body,name,at){var W=1080,H=1350,c=document.createElement(
 function fudaImage(p){var kind=p.card&&p.card.s,withName=false,url=null,blob=null;
   sheet('<div class="fdimg"><h3>札を画像にする</h3><p class="note">スマホに保存したり、送ったりできます</p><div class="fi-w" id="fiW"><img id="fiI" alt="ことば札の画像"></div><div class="fi-o">'+(p.user&&p.user.name?'<button type="button" id="fiN" aria-pressed="false">名前を入れる</button>':'')+'</div><div class="fi-b"><button class="btn sub" id="fiS">画像を保存</button>'+(navigator.canShare?'<button class="btn" id="fiH">送る</button>':'')+'</div></div>',function(ov,close){
     var W=ov.querySelector("#fiW"),im=ov.querySelector("#fiI");
-    var draw=function(){W.classList.remove("on");var c=fudaDraw(kind,p.body,withName?(p.user&&p.user.name):"",p.at);c.toBlob(function(b){blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);im.onload=function(){requestAnimationFrame(function(){W.classList.add("on")})};im.src=url},"image/png")};
+    var draw=function(){W.classList.remove("on");var c;try{c=fudaDraw(kind,p.body,withName?(p.user&&p.user.name):"",p.at)}catch(e){c=null}if(!c||!c.toBlob){fiFail();return}c.toBlob(function(b){if(!b){fiFail();return}blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);im.onload=function(){requestAnimationFrame(function(){W.classList.add("on")})};im.src=url},"image/png")};
+    var fiFail=function(){blob=null;W.classList.add("on");W.innerHTML='<div class="fi-er"><p>画像を作れませんでした</p><button type="button" class="btn sub sm" id="fiR">もう一度つくる</button></div>';var rb=W.querySelector("#fiR");if(rb)rb.onclick=function(){W.innerHTML='<img id="fiI" alt="ことば札の画像">';im=W.querySelector("#fiI");hap(6);draw()}};
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw,draw);
     var nb=ov.querySelector("#fiN");if(nb)nb.onclick=function(){withName=!withName;nb.setAttribute("aria-pressed",withName);hap(6);draw()};
     var fname="tsunagaru-fuda.png";
-    ov.querySelector("#fiS").onclick=function(){if(!url)return;var a=document.createElement("a");a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();hap(8);toast("画像を保存しました（保存できないときは、画像を長おししてね）")};
-    var sh=ov.querySelector("#fiH");if(sh)sh.onclick=async function(){if(!blob)return;try{var file=new File([blob],fname,{type:"image/png"});if(navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"ことば札"});else toast("この端末では送れないので、保存してね")}catch(e){}};
+    ov.querySelector("#fiS").onclick=function(){if(!url||!blob){toast("画像を作りなおしています。少し待ってね");draw();return}var a=document.createElement("a");a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();hap(8);toast("画像を保存しました（保存できないときは、画像を長おししてね）")};
+    var sh=ov.querySelector("#fiH");if(sh)sh.onclick=async function(){if(!blob){toast("画像を作りなおしています。少し待ってね");draw();return}try{var file=new File([blob],fname,{type:"image/png"});if(navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"ことば札"});else toast("この端末では送れないので、保存してね")}catch(e){if(e&&e.name==="AbortError")return;toast("送れなかったよ。もう一度押すか、「画像を保存」を使ってね")}};
   })}
 function postEl(p,detail){var d=document.createElement("article");d.className="post";d.dataset.id=p.id;var u=p.user||{};
   var imgs=(p.images||[]).map(pub);
@@ -1265,6 +1279,7 @@ function shAdd(q){q=String(q||"").trim().slice(0,30);if(!q)return;var L=shList()
 function shHtml(){var L=shList();if(!L.length)return "";return '<div class="sec">最近さがしたことば<button class="shclr" id="shC">すべて消す</button></div><div class="shist" id="shL">'+L.map(function(w,i){return '<span style="animation-delay:'+Math.min(i*.04,.3).toFixed(2)+'s"><a href="#/s/'+encodeURIComponent(w)+'" data-q="'+esc(w)+'">'+esc(w)+'</a><button data-d="'+i+'" aria-label="消す">×</button></span>'}).join("")+"</div>"}
 function shBind(inp,run){var box=$("shL");if(!box)return;box.querySelectorAll("a[data-q]").forEach(function(a){a.onclick=function(e){e.preventDefault();inp.value=a.dataset.q;hap();run()}});box.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var L=shList(),w=L[+b.dataset.d];shSave(L.filter(function(x){return x!==w}));var sp=b.parentNode;sp.classList.add("out");hap();setTimeout(function(){sp.remove();if(!shList().length){var c=$("shC");if(c)c.parentNode.remove();box.remove()}},200)}});var c=$("shC");if(c)c.onclick=function(){shSave([]);c.parentNode.remove();box.remove();hap()}}
 /* ---------- さがす ---------- */
+var WALLV={};
 async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="sbox"><input id="sQ" type="search" placeholder="名前・ID・#タグ・ことばでさがす" value="'+esc(q?"#"+q:"")+'"></div><div id="sr"><div class="spin"></div></div>';
   var inp=$("sQ"),t;var run=async function(){var v=inp.value.trim().replace(/^[#@]/,"");try{var r=await rpc("tg_search",{p_q:v});var box=$("sr");box.innerHTML="";
       if(!v){var FT=ME?tagList():[];box.innerHTML=shHtml()+(FT.length?'<div class="sec">フォロー中のタグ</div><div class="ptags">'+FT.map(function(t,i){return '<a class="fw" href="#/search/'+encodeURIComponent(t)+'" style="animation-delay:'+(i*.04).toFixed(2)+'s">#'+esc(t)+'</a>'}).join("")+'</div>':'')+'<div id="sTags"></div><div class="sec">最近よく投稿している人</div>'+(r.users.length?r.users.map(userRow).join(""):'<div class="empty" style="padding:24px">まだいません</div>')+'<div class="sec">みんなの投稿</div><div id="sf"></div>';loadFeed($("sf"),{mode:"new"});popTags();shBind(inp,run);return}
@@ -1272,7 +1287,16 @@ async function vSearch(q){setNav("search");APP.innerHTML=topbar()+'<div class="s
       box.innerHTML=(isTag?'<div class="taghd"><small>タグ</small><b>#'+esc(v)+'</b><p>'+(r.posts.length?(r.posts.length>=20?"20件以上":r.posts.length+"件")+'の投稿があります':'まだこのタグの投稿はありません。いちばん乗りしてみよう')+'</p><div class="taghd-b"><button class="btn" id="tgW">このタグで投稿する</button>'+(ME?'<button class="btn sub tgfw'+(tagHas(v)?' on':'')+'" id="tgF">'+(tagHas(v)?'フォロー中':'フォローする')+'</button>':'')+'</div></div>':'')+(r.users.length&&!isTag?'<div class="sec">ユーザー</div>'+r.users.map(userRow).join(""):'')+'<div class="sec">投稿</div><div id="sp"></div>';var sp=$("sp");
       var tw=$("tgW");if(tw)tw.onclick=function(){if(needLogin())return;compose(null,"#"+v+"\n\n")};
       var tf=$("tgF");if(tf)tf.onclick=function(){var on=tagToggle(v);if(on===null)return;hap(on?10:6);tf.classList.toggle("on",on);tf.classList.remove("pop");void tf.offsetWidth;tf.classList.add("pop");tf.textContent=on?"フォロー中":"フォローする";toast(on?"#"+v+" をフォローしました。ホームの「タグ」で見られます":"フォローをやめました")};
-      if(!r.posts.length)sp.innerHTML='<div class="empty" style="padding:24px">見つかりませんでした</div>';else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}catch(e){err(e)}};
+      var fz=isTag?r.posts.filter(isFuda):[];
+      if(!r.posts.length)sp.innerHTML='<div class="empty" style="padding:24px">見つかりませんでした</div>';
+      else if(fz.length>=2){var wallOn=WALLV.hasOwnProperty(v)?WALLV[v]:(v==="ことしのめあて"||fz.length*2>=r.posts.length);
+        var sec=sp.previousElementSibling;if(sec&&sec.classList.contains("sec"))sec.innerHTML='投稿<span class="wsw" role="group" aria-label="見え方"><button type="button" data-w="1">札でならべる</button><button type="button" data-w="0">ふつう</button></span>';
+        var paint=function(){sp.innerHTML="";document.querySelectorAll(".wsw button").forEach(function(b){b.classList.toggle("on",(b.dataset.w==="1")===wallOn)});
+          if(wallOn){var w=document.createElement("div");w.className="fwall";w.innerHTML=fz.map(function(p,i){var u=p.user||{};return '<div class="fw-i" role="link" tabindex="0" data-h="#/p/'+esc(p.id)+'" style="--d:'+Math.min(i*.05,.6).toFixed(2)+'s;--r:'+(((i*37)%7)-3)*.6+'deg"><i class="fw-s" aria-hidden="true"></i>'+fudaHtml(p.card.s,p.body)+'<small>'+esc(u.name||"")+'</small></div>'}).join("");sp.appendChild(w);w.querySelectorAll(".fw-i").forEach(function(el){var go=function(ev){if(ev&&ev.target.closest&&ev.target.closest("a"))return;hap(6);location.hash=el.dataset.h};el.onclick=go;el.onkeydown=function(ev){if(ev.key==="Enter")go(ev)}});
+            var rest=r.posts.filter(function(p){return !isFuda(p)});if(rest.length){var hd=document.createElement("div");hd.className="sec";hd.textContent="札ではない投稿";sp.appendChild(hd);rest.forEach(function(p){sp.appendChild(postEl(p))})}}
+          else r.posts.forEach(function(p){sp.appendChild(postEl(p))})};
+        document.querySelectorAll(".wsw button").forEach(function(b){b.onclick=function(){var on=b.dataset.w==="1";if(on===wallOn)return;wallOn=on;WALLV[v]=on;hap(6);paint()}});paint()}
+      else r.posts.forEach(function(p){sp.appendChild(postEl(p))})}catch(e){err(e)}};
   var st;inp.oninput=function(){clearTimeout(t);clearTimeout(st);t=setTimeout(run,350);var v0=inp.value.trim();if(v0)st=setTimeout(function(){if(inp.value.trim()===v0)shAdd(v0)},1600)};inp.onkeydown=function(e){if(e.key==="Enter"){var v0=inp.value.trim();if(v0)shAdd(v0);inp.blur()}};if(q)shAdd("#"+q);run()}
 /* よく使われているタグ（最近の投稿から数える） */
 async function popTags(){try{var L=await rpc("tg_feed",{p_mode:"new",p_user:null,p_before:null,p_lim:40});var C={};L.forEach(function(p){var seen={};String(p.body||"").replace(/(^|\s)#([^\s#<]{1,30})/g,function(m,a,t){if(!seen[t]){seen[t]=1;C[t]=(C[t]||0)+1}return m})});

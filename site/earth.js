@@ -2343,8 +2343,8 @@ function selectProv(id,tab,quiet){EA.sel=id;EA.army=null;EA.target=null;EA.dirty
   h+=armiesHere(id,pi,true);
   panel('prov:'+id,h);bindProv(id)}
 /* v309：首都の不在保護を見えるように */
-function capGuardH(g){const hr=g.hours|0,left=hr>48?'あと約'+Math.round(hr/24)+'日':'あと約'+Math.max(1,hr)+'時間';
-  const [cls,t,s]=g.online?['open','この国の首都','持ち主が遊んでいる間は、攻めて占領できます。']:g.open?['open','首都を占領できます','7日間地球戦争を遊んでいない国です。攻めて首都を占領できます。']:['wait','首都は不在保護中（'+left+'）','持ち主が7日間地球戦争を遊ばないと、首都も占領できるようになります。'];
+function capGuardH(g){const hr=g.hours|0,mn=g.mins|0,left=hr>48?'あと約'+Math.round(hr/24)+'日':(mn>0&&mn<60)?'あと約'+mn+'分':'あと約'+Math.max(1,hr)+'時間';
+  const [cls,t,s]=g.online?['open','この国の首都','持ち主が遊んでいる間は、攻めて占領できます。']:g.open?['open','首都を占領できます','7日間地球戦争を遊んでいない国です。攻めて首都を占領できます。']:['wait','首都は不在保護中（'+left+'）','持ち主が7日間地球戦争を遊ばないと、首都も占領できるようになります。持ち主がもどってくると、時間はまたのびます。'];
   return '<div class="ea-capg '+cls+'"><span class="ea-ui">'+ico(cls==='open'?'sword':'clock',15)+'</span><div><b>'+t+'</b><small>'+s+'</small></div></div>'}
 function armiesHere(id,pi,mini){const L=(EA.world&&EA.world.armies||[]).filter(a=>a.prov===id);if(!L.length&&!EA.world?.sight?.includes(id))return '<p class="ea-note">視界外で他国の軍は未確認です。通常は隣の州まで、航空団を含む偵察部隊は2州先まで見えます。</p>';
   if(!L.length)return mini?'':'<p style="font-size:12.5px;opacity:.7">この州に軍はいません。「生産」で作りましょう。</p>';
