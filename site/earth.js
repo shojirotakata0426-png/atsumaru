@@ -634,6 +634,10 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 .ea-cap i{font-style:normal;font-size:17px;line-height:1}.ea-cap b{font-size:8.5px;line-height:1.1;margin-top:2px;white-space:nowrap;max-width:40px;overflow:hidden}.ea-cap em{position:absolute;top:1px;right:3px;font-style:normal;font-size:7.5px;font-weight:900;color:var(--rc)}
 .ea-cap.big{width:96px;height:116px;border-radius:18px}.ea-cap.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.ea-cap.im s{position:absolute;left:2px;bottom:1px;text-decoration:none;font-size:11px;filter:drop-shadow(0 1px 1px #000)}.ea-cap.im em{z-index:1;background:rgba(0,0,0,.55);border-radius:4px;padding:0 3px}.ea-cap.big.im s{font-size:20px;left:5px;bottom:3px}.ea-cap.big i{font-size:42px}.ea-cap.big b{font-size:14px;max-width:90px}.ea-cap.big em{font-size:12px;top:4px;right:7px}
 .ea-capg{background:linear-gradient(150deg,rgba(255,207,74,.14),rgba(123,77,255,.12));border:1px solid rgba(255,207,74,.25);border-radius:16px;padding:12px;margin-bottom:6px}.ea-capg-h b{font-size:15px;display:block}.ea-capg-h small{font-size:11px;opacity:.75}.ea-capg p{font-size:11px;opacity:.78;margin:6px 0 0;line-height:1.6}
+.ea-capmax{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;font-style:normal;font-size:10px;font-weight:800;color:#2a1d00;background:#ffcf4a;vertical-align:2px;animation:capIn .4s cubic-bezier(.2,1.2,.4,1) both}
+.ea-capnote{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.6;background:rgba(255,207,74,.1);border:1px solid rgba(255,207,74,.3);color:#ffe7a6}
+@keyframes capIn{from{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.ea-capmax{animation:none}}
 .ea-capgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .ea-capc{--rc:#9ab;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);color:inherit;font-family:inherit}.ea-capc.none{opacity:.38;filter:grayscale(.8)}.ea-capc .nm{font-size:10.5px;font-weight:800;text-align:center;line-height:1.25}.ea-capc .sub{font-size:9.5px;color:#ffcf4a;min-height:12px}
 .ea-gacha{position:relative;width:min(92vw,420px);padding:18px 14px 14px;border-radius:22px;background:radial-gradient(circle at 50% 0,#2a2f6a,#0b1028 70%);border:1px solid rgba(255,255,255,.14);text-align:center;overflow:hidden}
@@ -2302,7 +2306,7 @@ async function fetchPI(id){
   const token=Symbol(),scope=generation,owner=ownerOf(id);
   provinceRequest.set(id,token);
   const r=await rpc('geo_pinfo',{p_id:id},true);
-  if(r&&r.ok!==false&&String(owner).startsWith('u:')&&owner!==myKey()&&(EA.wid||1)===1){try{r.cg=await rpc('geo_cap_guard',{p_id:id},true)}catch(e){}}
+  if(r&&r.ok!==false&&String(owner).startsWith('u:')&&owner!==myKey()&&!isPlayerWorld()){try{r.cg=await rpc('geo_cap_guard',{p_id:id},true)}catch(e){}}
   if(provinceRequest.get(id)!==token)return;
   provinceRequest.delete(id);
   if(!r||r.ok===false||scope!==generation||owner!==ownerOf(id))return;
@@ -4445,7 +4449,7 @@ function resDetail(k,prov){if(!alive())return;const N=EA.me.n,st=EA.me.st||{};co
       '<div class="ea-resp-n"><div><small>'+(mine?'いま':'自分の州なら')+'</small><b>1日 +'+d.now.toFixed(1)+'</b></div><div><small>'+FACN[d.fac]+'Lv'+(d.lv+1)+'にすると</small><b>1日 +'+d.next.toFixed(1)+'</b></div></div>'+
       (mine?'<div class="ea-row"><button class="ea-b ok" data-rdo="build|'+prov+'|'+d.fac+'">'+FACN[d.fac]+'を'+(d.lv?'強化':'建てる')+'</button></div>':ok==='x'&&!EA.mil.get(prov)?'<div class="ea-row"><button class="ea-b ok" data-rdo="claim|'+prov+'">この州を開拓する</button></div>':'<small style="opacity:.75">いまは '+esc2(keyName(ok))+' の土地です</small>')+'</div>'}
   const m=$('eaModal');m.innerHTML='<div class="ea-mc"><div class="ea-ev-b"><h4><i class="ea-resdot" style="background:'+RESC[k]+'"></i>'+RESN[k]+'</h4>'+
-    '<div class="ea-grid"><div><small>持っている</small><b>'+have.toFixed(1)+'</b></div><div><small>1日にとれる</small><b>+'+pr.toFixed(1)+'</b></div><div><small>1日に使う</small><b>−'+nd.toFixed(1)+'</b></div></div>'+(nd>pr?'<p style="margin:8px 0 0;font-size:12.5px;color:#ffb3a8">⚠ 使う量のほうが多いです。'+(have>0?'このままだと約'+(have/(nd-pr)<1?Math.max(1,Math.round(have/(nd-pr)*24))+'時間':(have/(nd-pr)).toFixed(1)+'日')+'でなくなります':'いま足りていません')+'</p>':'')+ph+
+    '<div class="ea-grid"><div><small>持っている</small><b>'+have.toFixed(1)+(have>=4999.5?'<em class="ea-capmax">上限</em>':'')+'</b></div><div><small>1日にとれる</small><b>+'+pr.toFixed(1)+'</b></div><div><small>1日に使う</small><b>−'+nd.toFixed(1)+'</b></div></div>'+(nd>pr?'<p style="margin:8px 0 0;font-size:12.5px;color:#ffb3a8">⚠ 使う量のほうが多いです。'+(have>0?'このままだと約'+(have/(nd-pr)<1?Math.max(1,Math.round(have/(nd-pr)*24))+'時間':(have/(nd-pr)).toFixed(1)+'日')+'でなくなります':'いま足りていません')+'</p>':'')+(have>=4999.5?'<p class="ea-capnote">'+ico('lock',13)+'倉庫がいっぱいです（どの資源も5000まで）。これ以上はたまらないので、市場で売ったり、工事や生産に使ったりすると、また増えていきます。</p>':'')+ph+
     (EA.canFreight?'<div class="ea-row"><button class="ea-b" data-rdo="freight|'+k+'">'+ico('send',16)+'入植先へ送る</button></div>':'')+
     '<div class="ea-sec">何に使う？</div><ul class="ea-resl">'+RESUSE[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'</ul>'+
     '<div class="ea-sec">どうやって手に入れる？</div><ul class="ea-resl">'+RESGET[k].map(x=>'<li>'+esc2(x)+'</li>').join('')+'<li>市場で買う</li><li>戦闘に勝ったときの戦利品</li><li>同盟国から贈ってもらう</li></ul>'+
@@ -4611,7 +4615,7 @@ function nationReport(hours=24){
     (battles.length?action('battle','sword','交戦中',battles.length+'か所',true):'')+
     alerts.map(([key,name,desc])=>action(key,key==='land'?'coin':key,name,desc,true)).join('')+
     '<div class="ea-br-stocks"><div><span>資源</span><span>現在</span><span>１日の収支</span><span>'+hours+'時間後</span></div>'+
-    rows.map(r=>'<button data-brief="'+r.k+'"><span style="color:'+RESC[r.k]+'">'+ico(r.k,14)+RESN[r.k]+'</span><span>'+display(r.value)+'</span><span>'+(r.net>0?'＋':'')+display(r.net)+'</span><b class="'+(r.limit<=hours?'loss':'')+'">'+display(r.estimate)+'</b></button>').join('')+
+    rows.map(r=>'<button data-brief="'+r.k+'"><span style="color:'+RESC[r.k]+'">'+ico(r.k,14)+RESN[r.k]+'</span><span>'+display(r.value)+(r.value>=4999.5?'<em class="ea-capmax">上限</em>':'')+'</span><span>'+(r.net>0?'＋':'')+display(r.net)+'</span><b class="'+(r.limit<=hours?'loss':'')+'">'+display(r.estimate)+'</b></button>').join('')+
     '</div><p>いまの収支が続いた場合の目安です。資源をタップすると、増やす方法を確認できます。</p>'+
     action('mkt','shop','市場','資源を売買')+action('find','pin','州を探す','地名・国名から')+
     action('army','sword','軍の配備',myArm().length+'軍')+action('tech','tech','研究',n.research?'研究中':maxFac('lab')?'次の研究を選ぶ':'研究所を建てる')+
