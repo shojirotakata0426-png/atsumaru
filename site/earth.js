@@ -689,7 +689,7 @@ function build(){if($('eaUI'))return;css();
     const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-polish'?'9':file==='earth-atlas'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
- const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=10';document.head.appendChild(preload);
+ const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=11';document.head.appendChild(preload);
  const u=document.createElement('div');u.id='eaUI';u.innerHTML=
  '<canvas id="eaMap"></canvas><div id="eaGlobeHit"></div>'+
  '<div id="eaTop"><button class="ea-b" id="eaBack" aria-label="もどる">'+ico('back')+'</button><button class="ea-nat" id="eaNat" style="color:inherit;font-family:inherit;text-align:left"></button><button class="ea-pw" id="eaPw" type="button"><small>総合戦力</small><b>0</b></button></div>'+
@@ -4790,7 +4790,7 @@ window.earthEnter=async function(){
     failure='追加機能を読み込めませんでした';
     loadUI('世界を確認しています…',.4);
     if(!frontier){
-      const {createFrontier}=await readWithin(import(extraAttempt?'./earth-frontier.js?v=10&retry='+extraAttempt:'./earth-frontier.js?v=10'));
+      const {createFrontier}=await readWithin(import(extraAttempt?'./earth-frontier.js?v=11&retry='+extraAttempt:'./earth-frontier.js?v=11'));
       if(!current())return;
       frontier=createFrontier({EA,provinces:P,$,ico,esc:esc2,alive,sb,toast,H,SFX,panel,closePanel,confirmEa,openLand,openArmy,openWorld,startFound,switchWorld,wName,isPlayerWorld,navOn,setMode,earthInvite,flagBitmap,resBar,refreshAll,selectProv,pName,fm,rpc,myArm,myLands,findPath,sendArmyList});
     }

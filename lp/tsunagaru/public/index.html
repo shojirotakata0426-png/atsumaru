@@ -311,6 +311,15 @@ a{color:inherit}
 .hgoal .t{flex:1;min-width:0}.hgoal .t b{display:block;font-size:14px}.hgoal .t small{display:block;font-size:11px;opacity:.65;line-height:1.45;margin-top:2px}
 .hgoal .r{display:flex;flex-direction:column;gap:6px}
 @keyframes hgLine{from{transform:scaleX(0)}to{transform:none}}
+.hny{position:relative;display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(196,61,45,.26);background:linear-gradient(100deg,rgba(196,61,45,.07),rgba(196,61,45,0) 70%);animation:up .45s .08s ease both;overflow:hidden}
+.hny .yk{flex:none;position:relative;display:flex;gap:1px;padding:6px 7px 8px;border-radius:10px;background:#c43d2d;color:#fbf6ec;font:800 15px/1 "Shippori Mincho B1",serif}
+.hny .yk span{display:inline-block;animation:nyUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--i)*.07s)}
+.hny .yk i{position:absolute;left:8px;right:8px;bottom:4px;height:1px;background:rgba(251,246,236,.7);transform-origin:center;animation:nyRule .7s .45s ease-out both}
+.hny .t{flex:1;min-width:0}.hny .t b{display:block;font-size:14.5px}.hny .t small{display:block;font-size:11.5px;opacity:.75;line-height:1.5}
+.hny .t em{font-style:normal;font-weight:800;color:#c43d2d;font-variant-numeric:tabular-nums}
+.hny.aft{border-color:rgba(196,61,45,.4)}
+@keyframes nyUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes nyRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.hny,.hny .yk span,.hny .yk i{animation:none!important}}
 .hjy{position:relative;display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(43,62,105,.28);background:linear-gradient(100deg,rgba(43,62,105,.08),rgba(43,62,105,0) 70%);animation:up .45s .04s ease both;overflow:hidden}
 .hjy .bl{flex:none;width:44px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hjy .bl svg{width:100%;height:100%;overflow:visible}.hjy .bl g{transform-origin:22px 6px;transform-box:view-box}
@@ -771,10 +780,10 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hjoya"></div><div id="hgoal"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>自分の答えを書いても、みんなの答えを先に見てもいいよ。</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hjoya"></div><div id="hny"></div><div id="hgoal"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>自分の答えを書いても、みんなの答えを先に見てもいいよ。</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
-  goalCard();joyaCard();
+  goalCard();joyaCard();nyCard();
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";if(HMODE==="tags"&&!(ME&&tagList().length))HMODE="new";
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE)});
@@ -811,6 +820,23 @@ function goalCard(){var box=$("hgoal");if(!box)return;var d=new Date(Date.now()+
   $("hgW").onclick=function(){if(needLogin())return;hap(6);compose(null,head+"\n#ことしのめあて");setTimeout(function(){var b=document.getElementById("cpFd"),ta=document.getElementById("cpT");if(b&&!b.classList.contains("on"))b.click();if(ta){try{ta.focus();ta.setSelectionRange(head.length,head.length)}catch(e){}}},420)};
   $("hgV").onclick=function(){location.hash="#/search/"+encodeURIComponent("ことしのめあて")}}
 /* 12/30〜1/1 6:00：除夜の鐘（アツマルと同じ回数。みんなが本当についた数。ひとり108回まで） */
+/* v317：年越しの札（12/31〜1/3）。年明けまでの時間と、年明けに予約された投稿の数 → 年が明けたら、2027年の投稿の数（名前は出さない） */
+var NY={t:0,st:null,mode:""};
+function nyCard(){var box=$("hny");if(!box)return;var now=Date.now(),NYT=Date.parse("2027-01-01T00:00:00+09:00");if(now<Date.parse("2026-12-31T00:00:00+09:00")||now>=Date.parse("2027-01-04T00:00:00+09:00"))return;
+  clearInterval(NY.t);var after=now>=NYT;NY.mode=after?"a":"b";
+  box.innerHTML='<div class="hny'+(after?' aft':'')+'"><div class="yk" aria-hidden="true">'+"2027".split("").map(function(ch,i){return '<span style="--i:'+i+'">'+ch+'</span>'}).join("")+'<i></i></div><div class="t"><b>'+(after?'2027年のツナガル':'年明けまで <em id="hnyC">–</em>')+'</b><small id="hnyS">'+(after?'読みこみ中…':'年明けに予約された投稿を数えています')+'</small></div><button class="btn sm" id="hnyG">'+(after?'投稿する':'予約する')+'</button></div>';
+  $("hnyG").onclick=function(){if(needLogin())return;hap(6);if(Date.now()>=NYT){compose(null,"あけましておめでとう\n");return}
+    compose(null,"あけましておめでとう\n");setTimeout(function(){var sb2=document.getElementById("cpS");if(sb2)sb2.click();setTimeout(function(){var o=document.querySelector('[data-so="0"]');if(o)o.click()},140)},420)};
+  var tick=function(){var bx=$("hny");if(!bx||!bx.isConnected){clearInterval(NY.t);return}var t=Date.now();
+    if(t>=NYT&&NY.mode==="b"){nyCard();return}
+    if(t<NYT){var ms=NYT-t,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),c=$("hnyC");if(c)c.textContent=h>0?h+"時間"+m+"分":(m>0?m+"分":"まもなく")}};
+  tick();NY.t=setInterval(tick,15e3);nyLoad()}
+async function nyLoad(){try{NY.st=await rpc("tg_newyear")}catch(e){return}var s=$("hnyS");if(!s||!NY.st)return;var J=NY.st;
+  if(NY.mode==="b"){s.textContent=(J.wait|0)>0?"年明けの0時台に のる予約が "+(J.wait|0)+"件。あなたも「あけましておめでとう」を予約できます":"「あけましておめでとう」を、1/1 0:00 にのるように予約できます";return}
+  if(!(J.posts|0)){s.textContent="2027年の投稿はまだありません。いちばん乗りで書いてみよう";return}
+  var f=J.first?new Date(Date.parse(J.first)+9*36e5):null,ft=f&&f.getUTCDate()===1?"いちばん最初の投稿は 1/1 "+f.getUTCHours()+"時"+String(f.getUTCMinutes()).padStart(2,"0")+"分":"";
+  s.innerHTML='ことしの投稿 <em id="hnyN">0</em>件 ・ '+(J.authors|0)+'人'+(ft?' ・ '+ft:'');var n=$("hnyN"),to=J.posts|0;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){n.textContent=to;return}var t0=performance.now();(function f2(t){var k=Math.min(1,(t-t0)/650);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1&&n.isConnected)requestAnimationFrame(f2)})(t0)}
 var JY={st:null,busy:0,last:0};
 function joyaCard(){var box=$("hjoya");if(!box)return;var t=Date.now(),S=Date.parse("2026-12-31T00:00:00+09:00"),E=Date.parse("2027-01-01T06:00:00+09:00");if(t<Date.parse("2026-12-30T00:00:00+09:00")||t>=E)return;
   var pre=t<S;box.innerHTML='<div class="hjy" id="hjyC"><div class="bl" id="hjyB" role="button" aria-label="鐘をつく"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rp" cx="22" cy="30" r="12" fill="none" stroke="#2b3e69" stroke-width="1.2"/><g><path d="M22 2v5" stroke="#2b3e69" stroke-width="1.6"/><path d="M15 8h14c2 0 3 2 3 4v18c0 3 2 4 4 6H8c2-2 4-3 4-6V12c0-2 1-4 3-4z" fill="#2b3e69"/><path d="M10 36h24" stroke="#c43d2d" stroke-width="1.8" stroke-linecap="round"/><path d="M14 20h16" stroke="#f4efe4" stroke-width=".9" opacity=".6"/><circle cx="27" cy="28" r="2" fill="#f4efe4" opacity=".75"/></g></svg></div><div class="t"><b>除夜の鐘</b><small id="hjyS">'+(pre?"12月31日の0時から。アツマルのみんなと、108回めざして鐘をつこう":"よみこみ中…")+'</small></div>'+(pre?'':'<button class="btn sm" id="hjyG">つく</button>')+'</div>';

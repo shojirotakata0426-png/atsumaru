@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v316',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v317',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3596,7 +3596,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=316';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=317';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -8721,6 +8721,8 @@ function renderToday(){
     if(d>='2026-12-26'&&d<='2026-12-31'&&ms>0){const dd=Math.ceil((Date.parse('2027-01-01')-Date.parse(d))/864e5),hh=Math.ceil(ms/36e5);
       items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年まで',b:d==='2026-12-31'?(hh<=1?'もうすぐ年が明けます。あと'+Math.max(1,Math.ceil(ms/6e4))+'分':'大みそか。あと'+hh+'時間'):'あと'+dd+'日。ことしの遊びおさめはなにで？',g:'冬休み',go:()=>openWinter()})}
     else if(d>='2027-01-01'&&d<='2027-01-03')items.push({k:'ny',ic:'<img src="img/hourglass.webp" alt="" width="34" height="36">',s:'2027年',b:'あけましておめでとう。ことしもアツマルでいっしょに遊ぼう',g:'初日の出',go:()=>{if(window.amNewYear)window.amNewYear();else openWinter()}})}
+  /* v317：アツマル年代記（12/31〜1/15） */
+  {const d=jstDay();if(d>='2026-12-31'&&d<='2027-01-15'&&window.amChron)items.push({k:'chr',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M10 8h22a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4z" fill="#1c2a4f" stroke="#e8c882" stroke-width="2"/><path d="M14 36h22" stroke="#e8c882" stroke-width="2"/><path d="M18 16h12M18 22h9" stroke="#f2dca6" stroke-width="2" stroke-linecap="round"/></svg>',s:'アツマル年代記',b:'11月からのアップデートと、伝説の馬・大きな会社・大国の記録',g:'読む',go:()=>window.amChron()})}
   /* v315：除夜の鐘（12/30は予告・12/31 0:00〜1/1 6:00） */
   if(window.amJoyaOn&&window.amJoyaOn()){const J=window._jySt,pre=Date.now()<Date.parse('2026-12-31T00:00:00+09:00');
     items.unshift({k:'jy',ic:'<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M18 10h12c2 0 3 2 3 4v20c0 3 2 4 4 6H11c2-2 4-3 4-6V14c0-2 1-4 3-4z" fill="#6d5a3e"/><path d="M13 40h22" stroke="#b8925e" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="31" r="2.6" fill="#e9c27a"/><path d="M24 4v6" stroke="#b8925e" stroke-width="2"/></svg>',s:pre?'除夜の鐘（12/31 0時から）':'除夜の鐘'+(J?' ・ みんなで'+(J.total|0).toLocaleString('ja-JP')+'回':''),b:pre?'あしたは大みそか。みんなで108回、鐘をつこう':(J&&J.at108?'108回をこえました。まだつけます':'みんなで108回めざして、いっしょに鐘をつこう'),g:pre?'見る':'つく',go:()=>window.amJoya()})}
@@ -11961,7 +11963,7 @@ function yrOpen(){if(!me)return;hap(12);try{sfx.open()}catch(e){}const D=yrData(
   go(0)}
 async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(true);const nb=myBadges.size;
   $('meBody').innerHTML='<div class="stg"><div class="me-card"><i class="idc-holo"></i><div class="me-av">'+avH(me.avatar,'xl')+'</div><div class="me-info"><div class="me-nm">'+esc(me.name)+'</div><div class="me-ttl">'+ttlB(me.id)+'</div><div class="me-hd mono">@'+esc(me.handle||'IDを決めよう')+'</div><div class="me-bio">'+(me.bio?esc(me.bio):'ひとことを書いてみよう')+'</div></div><button class="icb2" id="meEdit" aria-label="編集">'+ICON.pencil+'</button></div>'+
-    (yrOn()?'<button class="yr-card" id="meYr"><span class="yr-n">'+yrYear()+'</span><span><b>ことしのアツマルをふりかえる</b><small>勝った回数・記録・フレンドをカードで</small></span><em>›</em></button>':'')+'<div class="me-stats"><div>'+ICON.globe+'<b id="msSync">–</b><span>アワセロ！</span></div><div>'+ICON.baby+'<b>'+ipFmt(ip.hair)+'</b><span>イッポの髪</span></div><div>'+ICON.users+'<b>'+FR.filter(f=>f.status==='accepted').length+'</b><span>フレンド</span></div></div>'+
+    '<button class="yr-card chr-card" id="meChr" type="button"><span class="yr-n">記</span><span><b>アツマル年代記</b><small>アップデートの歩みと、伝説の馬・大きな会社・大国</small></span><em>›</em></button>'+(yrOn()?'<button class="yr-card" id="meYr"><span class="yr-n">'+yrYear()+'</span><span><b>ことしのアツマルをふりかえる</b><small>勝った回数・記録・フレンドをカードで</small></span><em>›</em></button>':'')+'<div class="me-stats"><div>'+ICON.globe+'<b id="msSync">–</b><span>アワセロ！</span></div><div>'+ICON.baby+'<b>'+ipFmt(ip.hair)+'</b><span>イッポの髪</span></div><div>'+ICON.users+'<b>'+FR.filter(f=>f.status==='accepted').length+'</b><span>フレンド</span></div></div>'+
     '<div class="sec-t">'+icI('gear','s')+' せってい</div><div class="list">'+
       '<button class="row" id="rowEdit"><span class="ri">'+ICON.pencil+'プロフィールを編集<small class="rs">名前・アイコン・ひとこと・ID</small></span><em>›</em></button>'+
       (tipURL()?'<button class="row" onclick="tipOpen()"><span class="ri">💖 アツマルを応援する<small class="rs">気に入ったら、開発を応援してもらえるとうれしいです</small></span><em>›</em></button>':'')+
@@ -11988,7 +11990,7 @@ async function renderMePage(){if(!me)return;const ip=ipLoadLocal();checkBadges(t
       '<button class="row" id="rowInvite"><span class="ri">'+ICON.heart+'友だちを招待する</span><em class="ri-gift">Gと称号がもらえる ›</em></button>'+
       '<button class="row" id="rowAdmin" style="display:none"><span class="ri" style="color:var(--cyan)">'+ICON.trophy+'運営パネル（ご意見を読む）</span><em>›</em></button>'+
       '<a class="row" href="terms.html" target="_blank" rel="noopener"><span class="ri">'+ICON.info+'利用規約</span><em>›</em></a><a class="row" href="privacy.html" target="_blank" rel="noopener"><span class="ri">'+ICON.info+'プライバシーポリシー</span><em>›</em></a>'+'<div class="row"><span class="ri">'+ICON.info+'バージョン</span><em>'+UPD.v+'</em></div><button class="row" id="rowDel"><span class="ri" style="color:#ff7a7a">🗑️ アカウントを削除<small class="rs">データがすべて消えて、もとに戻せません</small></span><em>›</em></button></div><div class="note" style="margin:18px 0 8px">みんなが集まる星系、アツマル。</div></div>';
-  $('meEdit').onclick=()=>showOnb(true);{const y=$('meYr');if(y)y.onclick=yrOpen}
+  $('meEdit').onclick=()=>showOnb(true);{const y=$('meYr');if(y)y.onclick=yrOpen}{const c=$('meChr');if(c)c.onclick=()=>{hap(8);window.amChron&&window.amChron()}}
   $('swSound').onclick=e=>{settings.sound=!settings.sound;saveSettings();e.currentTarget.classList.toggle('on',settings.sound);sfx.tap()};
   $('swVib').onclick=e=>{settings.vib=!settings.vib;saveSettings();e.currentTarget.classList.toggle('on',settings.vib);hap(20)};
   [['swMotion','motion'],['swInvite','invite'],['swQchat','qchat'],['swChatBadge','chatBadge']].forEach(([id,k])=>{if($(id))$(id).onclick=e=>{settings[k]=settings[k]===false;saveSettings();e.currentTarget.classList.toggle('on',settings[k]!==false);sfx.tap();if(k==='motion')applyMotion();if(k==='chatBadge'&&settings[k]===false){const b=$('chatBadge');if(b)b.style.display='none'}}});{const rv=$('rgVol');if(rv){rv.oninput=()=>{settings.vol=rv.value/100};rv.onchange=()=>{saveSettings();blip(880,.08,.06)}}}
@@ -14990,6 +14992,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+{date:'12/31',items:[['','アツマル年代記','マイページとホームの「きょうのこと」から読めます。11月からのアップデートの歩み（新しいこと・直した不具合・できごと）と、記録の殿堂（シーズンの資産家・伝説の馬・大きな会社・地球戦争の大国）がのっています。殿堂はサーバーにある本物の記録だけです（要望箱から）。'],['','月の領土戦：船の到着待ちが分かるように','宇宙の作戦は1つの国で1回に1つずつです。ほかの作戦の船が飛んでいるときは、出撃ボタンに「あと何分で着くか」が出て、そのしくみの説明も出ます。'],['','ツナガル：年越しの札','12/31〜1/3、ホームに年越しの札。年が明けるまでの時間と、年明けに予約された投稿の数が出て、そのまま「あけましておめでとう」を1/1 0:00に予約できます。年が明けたら、2027年の投稿の数が出ます（名前は出ません）。']]},
  {date:'12/30 お昼',items:[['','地球戦争：7日遊んでいない国の首都が占領できなかった不具合を直しました','「首都を占領できます」と出ているのに、攻めると「保護中」になって占領できないことがありました。攻城の守りのしくみが、7日間のきまりを見ていなかったためです。いまは表示どおり、7日間遊んでいない国の首都は占領できます（運営への相談から）。'],['','地球戦争：資源の倉庫が「いま／5000」で見える','資源の画面に、いまの量と上限（5000）、倉庫のたまり具合の線が出ます。4000をこえると黄色、いっぱいになるとだいだい色になります。元首報酬は、GDPではなくその日の税収で決まることも書きました。'],['','除夜の鐘：1回でもちゃんと数に入ります','鐘をつくと「あなたの鐘も、みんなの数に入っています」の印が出ます。108回つかなくても大丈夫です。'],['','ツナガル：時間をきめて投稿（予約）','投稿画面の「時間をきめる」で、年が明けた瞬間（1/1 0:00）などに投稿をのせられます。文とことば札だけ・7日先まで・5件まで。設定の「予約した投稿」で取り消せます。'],['','問題とお題をふやしました','ハヤオセ！10問・ワードウルフ3組・お絵かき8こ・アワセロ！2つ。']]},
  {date:'12/30',items:[['','除夜の鐘','12月31日の0時から1月1日の朝6時まで、みんなで除夜の鐘をつけます。ホームの「きょうのこと」か、広場の年の区切りの札から。鐘をタップするとゴーンと鳴って、みんなでついた回数と、ついた人の数が出ます（ひとり108回まで。回数はみんなが本当についた数です。お金やGはもらえません）。'],['','地球戦争：サーバー2〜4でも首都の不在保護が見えるように','ほかのプレイヤーの首都をタップしたときの「不在保護中（あと◯時間）」「首都を占領できます」が、サーバー1でしか出ていませんでした。サーバー2〜4でも出るように直しました（要望箱から）。'],['','地球戦争：倉庫がいっぱいのときに「上限」','資源はどれも5000までしかたまりません。5000に届いたら、資源の画面と「国の状況」に「上限」と出て、使い方の案内が出ます（要望箱から）。']]},
  {date:'12/29 お昼',items:[['','寒中のパズル「てぶくろあわせ」','「四季のあそび」に新しいパズル。手袋を2つタップして組にします。組になるのは、右手と左手で、色と模様が同じで、模様の場所が鏡にうつしたように左右反対のものだけ。模様が同じ側にある手袋や、高さがちがう手袋は組になりません。組になった手袋は、上のものほしに干されます。まちがえると+2秒。1/9〜1/11の寒中の日に2組以上そろえると、このスマホに「寒中のしるし」が残ります（お金やGはもらえません）。'],['','競馬：出走予約・騎手・アイテム・移籍をひらいたままに','マイ厩舎の「出走予約・騎手・アイテム・移籍」が、はじめからひらいた形で出るようになりました。とじると、次からもとじたままになります（このスマホに記憶）。要望箱の声から。'],['','ツナガル：通知をまとめて、しぼりこめるように','同じ投稿へのいいねは「◯◯さんとほか2人」のように1つにまとまります。通知の上の札で「いいね」「コメント」「フォロー」「呼ばれた」だけを見られます。'],['','ちいさな追加','ハヤオセ！に10問、ワードウルフに3組、お絵かきのお題に8つ、アワセロ！のお題に2つ（フミさんの分）。']]},
@@ -15012,7 +15015,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'316',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'317',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15667,7 +15670,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=309">
-<script src="ui-earth.js?v=316" defer></script>
+<script src="ui-earth.js?v=317" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -16045,6 +16048,153 @@ body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-sea
     if(window._jySt){st=window._jySt;draw()}load();pollT=setInterval(()=>{if(!document.hidden&&document.getElementById('jyOv'))load()},7000)};
   window.amJoyaOn=()=>{const t=Date.now();return t>=SHOW&&t<E};
   setTimeout(()=>{if(window.amJoyaOn()&&typeof sb!=='undefined')sb.rpc('jy_state').then(({data})=>{if(data){window._jySt=data;try{renderToday()}catch(e){}}}).catch(()=>{})},3500);
+})();
+</script>
+<script>
+/* v317：アツマル年代記（要望箱 #91）。アップデートの歩みは運営が書いた記録、殿堂はサーバーにある本物の記録だけ */
+(function(){
+  const still=()=>{try{return (typeof settings!=='undefined'&&(settings.motion===false||settings.quality==='low'))||document.body.classList.contains('lowfx')||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+  const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const money=v=>{v=+v||0;const a=Math.abs(v);if(a>=1e12)return (Math.round(v/1e10)/100).toLocaleString('ja-JP')+'兆円';if(a>=1e8)return (Math.round(v/1e6)/100).toLocaleString('ja-JP')+'億円';if(a>=1e4)return Math.round(v/1e4).toLocaleString('ja-JP')+'万円';return Math.round(v).toLocaleString('ja-JP')+'円'};
+  const md=t=>{const d=new Date(new Date(t).getTime()+9*36e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()};
+  const IND={food:'食品',it:'IT',ent:'エンタメ',space:'宇宙',pharma:'くすり',game:'ゲーム',build:'建設'};
+  /* 歩み：[日付, 種類(new/fix/ev), 見出し, ひとこと] 。git の記録と開発日誌から */
+  const LOG=[
+    ['11月',[
+      ['11/28','new','いまのアツマルの記録がはじまる','v175。この日から、アップデートが自動で公開されるようになりました'],
+      ['11/28','new','地球戦争に古代兵器','世界のどこかに強いボスが出るようになりました（v178）'],
+      ['11/29','new','首都の不在保護','しばらく遊べない人の首都が守られるしくみ（v186）'],
+      ['11/30','new','「あそぶ」がカードの画面に','きょうのお題や遊べる世界が、ひと目で分かる形に（v201）']]],
+    ['12月',[
+      ['12/4','ev','お休みのあと、アツマル再始動','v211。少しのあいだ休止して準備を進め、この日にもどってきました。困ったことは要望箱へ'],
+      ['12/5','ev','11月のシーズンのしめくくり','ビジネスの星で、はじめてのシーズンの記録が残りました'],
+      ['12/5','new','SNS「ツナガル」が公開','アツマルと同じアカウントで、だれとでも話せる場所'],
+      ['12/5','new','合言葉と相談箱','別の端末でも同じアカウントにもどれる合言葉（v217）と、運営への相談（v216）'],
+      ['12/6','new','地球戦争にサーバー2・「自動」・領土スキン','新しい人が入りやすいように2つめの地球が開き、軍団が自動で動くように（v227〜v232）'],
+      ['12/7','new','ツナガルに「ひとこま」','24時間で消える、ひとことや写真の投稿（v244）'],
+      ['12/8','new','鉱山121か所と、核兵器','要望箱の声で鉱山がふえ（v248）、同じ日に核兵器が入りました（v252〜）'],
+      ['12/12','ev','冬の星空フェス','12/12〜12/17。星のかけらを集めて称号に'],
+      ['12/14','new','迎撃ミサイルとオークションの自動入札','核への守りができました（v260）'],
+      ['12/15','new','範囲をなぞって軍をえらぶ','地図を指で囲んで、軍をまとめて動かせるように（v266）'],
+      ['12/16','fix','オークションの自動入札の欄が出ていなかった','要望箱の「うまく動いてない気がする」で見つかりました（v268）'],
+      ['12/18','new','星間開拓と新しい領土戦','月やほかの星へ出られるように（v271）'],
+      ['12/20','ev','冬休みイベントがはじまる','12/20〜1/7。毎日のボーナスと、12/25・1/1の特別な日'],
+      ['12/20','new','四季のあそび「シキあつめ！」','要望箱の「四季のゲーム」から（v276）'],
+      ['12/21','new','しくみQ&Aと3Dの競馬場','分からないことをことばで探せるように（v279・v280）'],
+      ['12/22','new','競馬が2分おきに・冬のパズル「おせちづめ！」','1日のレースが40から744に（v280〜）、四季のパズルの第1作（v290）'],
+      ['12/22','fix','連合軍の画面が開けなかった','33か国が抜けることも入り直すこともできない状態でした（v290）'],
+      ['12/23','fix','核で首都が消えたままになっていた','のこった州に首都がうつるように（v291）'],
+      ['12/24','new','地球戦争にサーバー4','4つめの地球が開きました'],
+      ['12/25','new','銀河オークション第2弾・ことば札','売り切れで止まっていたオークションが再開（v303）、ツナガルに文字だけの札（v304）'],
+      ['12/26','new','フレンドに年賀状','1/1 0時にとどくはがき（v306）'],
+      ['12/27','fix','サーバー4で「自動」が動いていなかった','相談箱のひとことで見つかりました'],
+      ['12/28','new','社長をゆずる','要望箱から、4回目でやっと入りました（v310）'],
+      ['12/29','new','年の区切りの札・ツナガルの「ひろめる」','広場の上に2027年までの札（v313）'],
+      ['12/30','fix','占領できるのに占領できなかった首都','表示と実際がそろいました（v316）'],
+      ['12/31','ev','除夜の鐘','12/31 0時〜1/1 6時、みんなでついた本物の回数を数えます（v315〜）'],
+      ['12/31','new','アツマル年代記','この本です。要望箱の声から生まれました（v317）']]]];
+  const css=document.createElement('style');css.textContent=`
+#chOv{position:fixed;inset:0;z-index:9690;overflow-y:auto;overscroll-behavior:contain;background:#0f1424;color:#efe6d2;font-family:"Zen Kaku Gothic New",sans-serif;opacity:0;transition:opacity .3s ease;-webkit-overflow-scrolling:touch}
+#chOv.on{opacity:1}#chOv.out{opacity:0}
+#chOv .ch-in{max-width:460px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+#chOv .ch-top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2;padding:6px 0;background:linear-gradient(#0f1424 70%,rgba(15,20,36,0))}
+#chOv .ch-x{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#efe6d2;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+#chOv .ch-tabs{display:flex;gap:6px}
+#chOv .ch-tab{background:none;border:1px solid rgba(232,200,130,.25);color:#cdbf9f;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+#chOv .ch-tab[aria-selected=true]{background:#e8c882;color:#1a1d2b;border-color:#e8c882}
+#chOv .ch-cover{position:relative;margin:10px 0 18px;padding:26px 20px 20px;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#1c2a4f,#151f3a);border:1px solid rgba(232,200,130,.28);box-shadow:inset 10px 0 0 rgba(0,0,0,.18)}
+#chOv .ch-cover::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:rgba(232,200,130,.35)}
+#chOv .ch-cover small{display:block;color:#b8a988;font-size:12px;letter-spacing:.2em}
+#chOv .ch-cover h2{margin:6px 0 4px;font:800 30px/1.2 'Shippori Mincho B1',serif;letter-spacing:.08em;color:#f2dca6}
+#chOv .ch-cover h2 span{display:inline-block}
+#chOv .ch-cover p{margin:0;color:#cdbf9f;font-size:13px}
+#chOv .ch-rule{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,#e8c882,transparent);transform-origin:center}
+#chOv .ch-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#chOv .ch-stats div{text-align:center;padding:8px 2px;border-radius:10px;background:rgba(255,255,255,.04)}
+#chOv .ch-stats b{display:block;font:800 19px/1.2 'Shippori Mincho B1',serif;color:#f2dca6;font-variant-numeric:tabular-nums}
+#chOv .ch-stats small{font-size:11px;color:#b8a988}
+#chOv h3{margin:22px 0 10px;font:800 17px/1.3 'Shippori Mincho B1',serif;color:#f2dca6;display:flex;align-items:center;gap:8px}
+#chOv h3 i{font-style:normal;font-size:11px;font-family:"Zen Kaku Gothic New",sans-serif;color:#1a1d2b;background:#e8c882;border-radius:4px;padding:2px 6px}
+#chOv .ch-mo{position:relative;margin:0 0 6px;padding-left:22px}
+#chOv .ch-mo::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:rgba(232,200,130,.28);transform-origin:top}
+#chOv .ch-mo h4{margin:14px 0 6px -22px;font:800 14px/1 'Shippori Mincho B1',serif;color:#e8c882;letter-spacing:.1em}
+#chOv .ch-ev{position:relative;padding:8px 0 10px}
+#chOv .ch-ev::before{content:"";position:absolute;left:-20px;top:13px;width:8px;height:8px;border-radius:50%;background:#0f1424;border:2px solid #8fa3c8}
+#chOv .ch-ev.fix::before{border-color:#e7896b}#chOv .ch-ev.ev::before{border-color:#e8c882;background:#e8c882}
+#chOv .ch-ev .d{font-size:11.5px;color:#9fb0cf;font-variant-numeric:tabular-nums}
+#chOv .ch-ev .k{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid currentColor;color:#8fa3c8}
+#chOv .ch-ev.fix .k{color:#e7896b}#chOv .ch-ev.ev .k{color:#e8c882}
+#chOv .ch-ev b{display:block;font-size:14.5px;margin-top:2px}
+#chOv .ch-ev p{margin:2px 0 0;font-size:12.5px;color:#c4b9a0;line-height:1.55}
+#chOv .ch-filt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
+#chOv .ch-filt button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#cdbf9f;border-radius:999px;padding:5px 11px;font-size:12px}
+#chOv .ch-filt button[aria-pressed=true]{border-color:#e8c882;color:#f2dca6;background:rgba(232,200,130,.12)}
+#chOv .ch-list{display:flex;flex-direction:column;gap:8px}
+#chOv .ch-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+#chOv .ch-row .n{flex:none;width:26px;text-align:center;font:800 18px/1 'Shippori Mincho B1',serif;color:#b8a988}
+#chOv .ch-row:nth-child(1) .n{color:#f2c463}#chOv .ch-row:nth-child(2) .n{color:#d5dbe6}#chOv .ch-row:nth-child(3) .n{color:#d49a6a}
+#chOv .ch-row .m{flex:1;min-width:0}
+#chOv .ch-row .m b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chOv .ch-row .m small{display:block;font-size:11.5px;color:#b8a988;margin-top:2px}
+#chOv .ch-row .v{flex:none;text-align:right;font-size:13px;font-weight:700;color:#f2dca6;font-variant-numeric:tabular-nums}
+#chOv .ch-row .v small{display:block;font-size:10.5px;font-weight:400;color:#9fb0cf}
+#chOv .ch-tag{display:inline-block;margin-left:4px;font-size:10px;padding:0 5px;border-radius:3px;background:rgba(255,255,255,.1);color:#cdbf9f;vertical-align:1px}
+#chOv .ch-sv{margin:12px 0 6px;font-size:12.5px;color:#9fb0cf;font-weight:700}
+#chOv .ch-note{margin:18px 0 0;font-size:11.5px;color:#9b917c;line-height:1.6}
+#chOv .ch-empty{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;color:#b8a988}
+#chOv .ch-wait{height:52px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:8px}
+body:not(.no-motion) #chOv:not(.still) .ch-wait{animation:chWait 1.4s ease-in-out infinite}
+@keyframes chWait{50%{opacity:.45}}
+#chOv:not(.still) .ch-cover h2 span{opacity:0;transform:translateY(12px);animation:chUp .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.08s + var(--i)*.07s)}
+#chOv:not(.still) .ch-rule{transform:scaleX(0);animation:chRule .7s .45s ease-out forwards}
+#chOv:not(.still) .rv{opacity:0;transform:translateY(10px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*.04s)}
+#chOv:not(.still) .rv.in{opacity:1;transform:none}
+#chOv:not(.still) .ch-mo.grow::before{transform:scaleY(0);animation:chLine .9s ease-out forwards}
+#chOv:not(.still) .ch-pane{animation:chFade .32s ease}
+@keyframes chUp{to{opacity:1;transform:none}}@keyframes chRule{to{transform:scaleX(1)}}@keyframes chLine{to{transform:scaleY(1)}}@keyframes chFade{from{opacity:0;transform:translateY(6px)}}
+.chr-card .yr-n{font-size:26px}
+`;document.head.appendChild(css);
+  let D=null,tab='log',flt='all',io=null;
+  function count(el,to){if(!el)return;to=+to||0;if(still()||to<=0){el.textContent=to.toLocaleString('ja-JP');return}const t0=performance.now(),dur=700;
+    const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString('ja-JP');if(k<1&&document.getElementById('chOv'))requestAnimationFrame(f)};requestAnimationFrame(f)}
+  function reveal(root){const els=root.querySelectorAll('.rv');if(still()||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+    if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{root:document.getElementById('chOv'),rootMargin:'0px 0px -20px 0px'});
+    let i=0;els.forEach(e=>{e.style.setProperty('--i',Math.min(8,i++%9));io.observe(e)})}
+  function paneLog(){const f=flt;let h='<h3>アップデートの歩み</h3><div class="ch-filt" role="group" aria-label="しぼりこみ">'+[['all','ぜんぶ'],['new','新しいこと'],['fix','直した不具合'],['ev','できごと']].map(([k,t])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(f===k)+'">'+t+'</button>').join('')+'</div>';
+    for(const [mo,list] of LOG){const L=list.filter(x=>f==='all'||x[1]===f);if(!L.length)continue;
+      h+='<div class="ch-mo grow"><h4>2026年 '+mo+'</h4>'+L.map(x=>'<div class="ch-ev rv '+x[1]+'"><span class="d">'+x[0]+'</span><span class="k">'+({new:'新しい',fix:'直した',ev:'できごと'})[x[1]]+'</span><b>'+E(x[2])+'</b><p>'+E(x[3])+'</p></div>').join('')+'</div>'}
+    return h+'<p class="ch-note">運営チームが開発の記録から書いた年表です。小さな直しや問題の追加は、ベルの「アップデート」で読めます。</p>'}
+  function rows(arr,fn){return arr&&arr.length?'<div class="ch-list">'+arr.map((x,i)=>'<div class="ch-row rv">'+fn(x,i)+'</div>').join('')+'</div>':'<div class="ch-empty">まだ記録がありません</div>'}
+  function paneHall(){if(!D)return '<h3>記録の殿堂</h3>'+'<div class="ch-wait"></div>'.repeat(4);
+    let h='<h3>シーズンの資産家<i>ビジネスの星</i></h3>';
+    h+=(D.seasons||[]).length?(D.seasons||[]).slice().reverse().map(s=>{const y=String(s.id).slice(0,4),m=+String(s.id).slice(4);return '<div class="ch-sv">'+y+'年'+m+'月のシーズン（'+md(s.at)+' にしめくくり）</div>'+rows(s.top||[],(x)=>'<span class="n">'+(x.rank|0)+'</span><span class="m"><b>'+E(x.name||'だれか')+'</b></span><span class="v">'+money(x.net)+'<small>総資産</small></span>')}).join(''):'<div class="ch-empty">まだ記録がありません</div>';
+    h+='<h3>伝説の馬<i>競馬</i></h3>'+rows(D.horses,(x,i)=>'<span class="n">'+(i+1)+'</span><span class="m"><b>'+E(x.name)+(x.ret?'<span class="ch-tag">引退</span>':'')+'</b><small>馬主 '+E(x.owner)+' ・ '+(x.league==='central'?'中央':'地方')+' ・ '+(x.races|0)+'戦'+(x.wins|0)+'勝</small></span><span class="v">'+money(x.earnings)+'<small>賞金</small></span>');
+    h+='<h3>大きな会社<i>ビジネスの星</i></h3>'+rows(D.companies,(x,i)=>'<span class="n">'+(i+1)+'</span><span class="m"><b>'+E(x.name)+'</b><small>'+(IND[x.industry]||'会社')+' ・ レベル'+(x.level|0)+' ・ '+md(x.created_at)+' 創業</small></span><span class="v">'+money(x.rev)+'<small>これまでの売上</small></span>');
+    h+='<h3>地球戦争の大国<i>いちばん広かったとき</i></h3>';
+    const S=D.servers||[];for(const sv of [1,2,3,4]){const L=(D.nations||[]).filter(x=>x.sv===sv),si=S.find(x=>x.sv===sv);if(!L.length&&!si)continue;
+      h+='<div class="ch-sv">サーバー'+sv+(si?'　これまで'+(si.n|0)+'か国・いま'+(si.alive|0)+'か国':'')+'</div>'+rows(L,(x,i)=>'<span class="n">'+(i+1)+'</span><span class="m"><b>'+E(x.name)+(x.alive?'':'<span class="ch-tag">ほろびた</span>')+'</b><small>'+(x.leader?'元首 '+E(x.leader)+' ・ ':'')+md(x.founded)+' 建国</small></span><span class="v">'+(x.peak|0).toLocaleString('ja-JP')+'<small>州</small></span>')}
+    h+='<p class="ch-note">名前はみんなが決めたニックネームと名前です。CPUの国は入っていません。馬は賞金、会社はこれまでの売上、国はいちばん多く州を持ったときの数でならべています。記録は開いたときのものです。</p>';
+    return h}
+  function draw(){const ov=document.getElementById('chOv');if(!ov)return;const p=ov.querySelector('.ch-pane');p.innerHTML=tab==='log'?paneLog():paneHall();
+    ov.querySelectorAll('.ch-tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===tab)));
+    p.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;try{hap(6)}catch(e){}draw()});
+    if(!still()){p.style.animation='none';void p.offsetWidth;p.style.animation=''}reveal(p)}
+  function stats(){const ov=document.getElementById('chOv');if(!ov||!D)return;const n=(D.servers||[]).reduce((a,x)=>a+(x.n|0),0);
+    count(ov.querySelector('[data-c=nat]'),n);count(ov.querySelector('[data-c=ppl]'),D.people);count(ov.querySelector('[data-c=jy]'),D.joya&&D.joya.total)}
+  async function load(){try{const {data,error}=await sb.rpc('am_chronicle');if(error||!data)throw error||new Error('empty');D=data;stats();if(tab==='hall')draw()}catch(e){const p=document.querySelector('#chOv .ch-pane');if(p&&tab==='hall')p.innerHTML='<h3>記録の殿堂</h3><div class="ch-empty">記録を読みこめませんでした。少し待ってから、もう一度開いてね。</div>'}}
+  function close(){const ov=document.getElementById('chOv');if(!ov)return;if(io)io.disconnect();ov.classList.add('out');setTimeout(()=>ov.remove(),still()?0:320)}
+  window.amChron=function(start){if(document.getElementById('chOv'))return;tab=start==='hall'?'hall':'log';flt='all';
+    const ov=document.createElement('div');ov.id='chOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','アツマル年代記');if(still())ov.classList.add('still');
+    const ver=(typeof UPD!=='undefined'&&UPD.v)||'317',T='アツマル年代記';
+    ov.innerHTML='<div class="ch-in"><div class="ch-top"><div class="ch-tabs" role="tablist"><button class="ch-tab" role="tab" data-t="log" type="button">歩み</button><button class="ch-tab" role="tab" data-t="hall" type="button">殿堂</button></div><button class="ch-x" type="button">とじる</button></div>'+
+      '<div class="ch-cover"><small>ATSUMARU CHRONICLE</small><h2>'+[...T].map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('')+'</h2><p>2026年11月から、アツマルで起きたこと</p><i class="ch-rule"></i>'+
+      '<div class="ch-stats"><div><b>v175→v'+E(ver)+'</b><small>アップデート</small></div><div><b data-c="nat">–</b><small>地球戦争の国</small></div><div><b data-c="jy">–</b><small>除夜の鐘（回）</small></div></div></div>'+
+      '<div class="ch-pane"></div><p class="ch-note" style="text-align:center">アカウント <b data-c="ppl">–</b>　みんなでつくってきた記録です</p></div>';
+    document.body.appendChild(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')));
+    ov.querySelector('.ch-x').onclick=close;ov.querySelectorAll('.ch-tab').forEach(b=>b.onclick=()=>{if(tab===b.dataset.t)return;tab=b.dataset.t;try{hap(6)}catch(e){}draw();const c=ov.querySelector('.ch-cover');ov.scrollTo({top:Math.max(0,c.offsetTop+c.offsetHeight-60),behavior:still()?'auto':'smooth'})});
+    ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+    draw();if(typeof sb!=='undefined')load();try{sfx.open()}catch(e){}};
+  window.amChronOn=()=>true;
 })();
 </script>
 </body>

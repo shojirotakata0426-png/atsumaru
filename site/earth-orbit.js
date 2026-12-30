@@ -238,8 +238,8 @@ export function createOrbit(ctx){
      if(march)h+=big('march','この州に移動する');
      else{
        const rest=from.id===-1?'':'出撃後の守備は '+(from.troops-units)+'兵。';
-       const status=transit(s)?'ほかの作戦を実行中':s.d.stock<4?'物資があと '+(4-s.d.stock)+' 必要':units+'兵で出撃　'+duration('attack');
-       h+=note('予想ダメージ '+hit+'　'+(hit>=c.hp?'今の防衛力なら占領できます。':'残り耐久は '+(c.hp-hit)+'。')+rest)+big('attack',status,4,off);
+       const tr=transit(s),status=tr?'船の到着待ち　あと '+remain(tr.arrival):s.d.stock<4?'物資があと '+(4-s.d.stock)+' 必要':units+'兵で出撃　'+duration('attack');
+       h+=note('予想ダメージ '+hit+'　'+(hit>=c.hp?'今の防衛力なら占領できます。':'残り耐久は '+(c.hp-hit)+'。')+rest)+(tr?note('宇宙の作戦は、1つの国で1回に1つずつです（出撃・ミサイル・輸送・探査）。いまの船が着いたら、ほかの州の部隊も出撃できます。自分の州どうしの移動は、待たずにできます。'):'')+big('attack',status,4,off);
      }
    }else h+=note(march&&c.troops===99?'この州の駐留は上限の99兵です。':'隣接する自国の州に兵が必要です。兵舎で訓練してから出撃しましょう。');
    if(!march&&c.nation)h+=btn('missile','弾道ミサイル'+cost(6),'ob-sub',!!transit(s)||s.d.stock<6);
