@@ -1,6 +1,6 @@
 import {createBranches} from './earth-branches.js?v=7';
 import {createSiege} from './earth-siege.js?v=6';
-import {createOrbit} from './earth-orbit.js?v=9';
+import {createOrbit} from './earth-orbit.js?v=10';
 import {createSummit} from './earth-summit.js?v=3';
 /* 地球戦争 | 世界の選択、各世界の文明と惑星開拓。地球戦争を開いたときだけ読み込む。 */
 const eras=['地上開発','国際協力','軌道開発','火星移住','恒星間航行','星間戦争'];
