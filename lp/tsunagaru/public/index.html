@@ -318,6 +318,25 @@ a{color:inherit}
 .hkz .t{flex:1;min-width:0}.hkz .t b{display:block;font-size:14px}.hkz .t small{display:block;font-size:11px;opacity:.65;line-height:1.45;margin-top:2px}
 .hkz .r{display:flex;flex-direction:column;gap:6px}
 @keyframes kzInk{to{clip-path:inset(0 0 0 0)}}
+/* おみくじ（1/1〜1/7） */
+.omk h3{margin:0 0 2px}.omk-l{margin:0 0 10px;font-size:12px;color:var(--sub);line-height:1.5}
+.omk-st{position:relative;margin:0 auto 10px;width:min(100%,calc(46vh*.75));aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#f8f3e7;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 18px rgba(60,40,20,.12)}
+.omk-st canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scaleY(.04);transform-origin:50% 12%}
+.omk-st.res canvas{opacity:1;transform:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.omk-bx{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:3/5;margin:-34% 0 0 -19%;transform-origin:50% 90%}
+.omk-bx i{position:absolute;inset:0;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#8e2c18,#b8402e 45%,#9a3320);box-shadow:inset 0 0 0 3px rgba(255,236,200,.25),0 10px 18px -10px rgba(60,20,10,.6)}
+.omk-bx b{position:absolute;left:50%;top:22%;transform:translateX(-50%);writing-mode:vertical-rl;font:800 clamp(18px,5.2vw,26px)/1.1 var(--min);color:#f8ecd2;letter-spacing:.12em}
+.omk-bx u{position:absolute;left:50%;top:-2px;width:8%;height:22%;margin-left:-4%;border-radius:2px;background:#e9d9b4;transform:translateY(100%);opacity:0}
+.omk-st.shake .omk-bx{animation:omkSh .7s cubic-bezier(.4,0,.3,1) both}
+.omk-st.stick .omk-bx u{animation:omkStk .45s cubic-bezier(.2,.8,.2,1) both}
+.omk-st.res .omk-bx{opacity:0;transform:translateY(-12px) scale(.94);transition:opacity .25s,transform .3s}
+.omk-tip{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:12.5px;color:#7d6b52;font-weight:700}
+.omk-st.res .omk-tip{opacity:0}
+@keyframes omkSh{0%,100%{transform:rotate(0)}18%{transform:rotate(-9deg)}38%{transform:rotate(8deg)}58%{transform:rotate(-6deg)}78%{transform:rotate(4deg)}}
+@keyframes omkStk{from{transform:translateY(100%);opacity:0}to{transform:translateY(-70%);opacity:1}}
+.hkz .r .omk-b{border-color:rgba(169,54,31,.4);color:#a9361f}
+@media (prefers-reduced-motion:reduce){.omk-st.shake .omk-bx,.omk-st.stick .omk-bx u{animation:none}.omk-st canvas,.omk-st.res canvas{transition:none;transform:none}}
+
 @keyframes kzStamp{0%{transform:scale(1.8) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
 .kz h3{margin:0 0 2px}.kz-l{margin:0 0 8px;font-size:12px;color:var(--sub);line-height:1.5}
 .kz-st{position:relative;margin:0 auto 10px;width:min(100%,calc(46vh*.75));aspect-ratio:3/4;border-radius:6px;overflow:hidden;touch-action:none;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 18px rgba(60,40,20,.12);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
@@ -813,7 +832,7 @@ async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
   goalCard();joyaCard();nyCard();kzCard();
-  document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML='<div class="spin"></div>';loadFeed($("feed"),{mode:HMODE})}});
+  document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML=skel(3);loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";if(HMODE==="tags"&&!(ME&&tagList().length))HMODE="new";
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE)});
   loadFeed($("feed"),{mode:HMODE});
@@ -845,9 +864,9 @@ async function loadTagFeed(box){var L=tagList();box.innerHTML='<div class="tgf-h
 /* v307：ことば札の書き出し（年末年始はお正月のことば）と、年をまたぐところの区切り */
 /* 1/1〜1/11：書き初め（指で書いて #書き初め に並べる） */
 function kzCard(){var box=$("hkz");if(!box)return;var d=new Date(Date.now()+9*36e5);if(!(d.getUTCFullYear()===2027&&d.getUTCMonth()===0&&d.getUTCDate()<=11))return;
-  box.innerHTML='<div class="hkz"><div class="kk" aria-hidden="true"><i></i><b>書</b></div><div class="t"><b>書き初め</b><small>指で筆の字を書いて、写真にしてのせよう（1/11まで）。本名や学校の名前は書かないでね</small></div><div class="r"><button class="btn sm" id="hkW">書く</button><button class="btn sub sm" id="hkV">みんなの</button></div></div>';
+  box.innerHTML='<div class="hkz"><div class="kk" aria-hidden="true"><i></i><b>書</b></div><div class="t"><b>書き初め</b><small>指で筆の字を書いて、写真にしてのせよう（1/11まで）。本名や学校の名前は書かないでね</small></div><div class="r"><button class="btn sm" id="hkW">書く</button>'+(omkOn()?'<button class="btn sub sm omk-b" id="hkO">おみくじ</button>':'<button class="btn sub sm" id="hkV">みんなの</button>')+'</div></div>';
   $("hkW").onclick=function(){if(needLogin())return;hap(6);compose(null,"");setTimeout(function(){var b=document.getElementById("cpK");if(b)b.click()},380)};
-  $("hkV").onclick=function(){location.hash="#/search/"+encodeURIComponent("書き初め")}}
+  var hv=$("hkV");if(hv)hv.onclick=function(){location.hash="#/search/"+encodeURIComponent("書き初め")};var ho=$("hkO");if(ho)ho.onclick=function(){if(needLogin())return;hap(6);compose(null,"");setTimeout(function(){var b=document.getElementById("cpO");if(b)b.click()},380)}}
 /* 12/28〜1/7：ことしのめあて（ことば札で書いて #ことしのめあて に並べる） */
 function goalCard(){var box=$("hgoal");if(!box)return;var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate();if(!((m===12&&dd>=28)||(m===1&&dd<=7)))return;var ny=m===1,head=ny?"ことしは、":"2027年は、";
   box.innerHTML='<div class="hgoal"><div class="gk"><b>2027</b><i></i><small>めあて</small></div><div class="t"><b>'+(ny?"ことしのめあて":"2027年のめあて")+'</b><small>ことば札に書いて、みんなのめあてと並べよう（1/7まで）。名前・学校・住所は書かないでね</small></div><div class="r"><button class="btn sm" id="hgW">書く</button><button class="btn sub sm" id="hgV">みんなの</button></div></div>';
@@ -1172,7 +1191,7 @@ function lightbox(src,list,at){list=(list&&list.length)?list:[src];var i=Math.ma
     lastTap=n;d._t=setTimeout(function(){if(lastTap===n&&!zoom)close()},300)});
   addEventListener("resize",function rs(){if(!d.isConnected){removeEventListener("resize",rs);return}place(false)})}
 /* ---------- 投稿の詳細 ---------- */
-async function vPost(id){setNav("");APP.innerHTML=topbar("投稿",1)+'<div id="pd"><div class="spin"></div></div><div class="cmts" id="cms"></div>';
+async function vPost(id){setNav("");APP.innerHTML=topbar("投稿",1)+'<div id="pd">'+skel(1)+'</div><div class="cmts" id="cms"></div>';
   try{var p=await rpc("tg_post_get",{p_id:id});if(!p){$("pd").innerHTML='<div class="empty">この投稿は見つかりませんでした</div>';return}
     $("pd").innerHTML="";$("pd").appendChild(postEl(p,true));loadCmts(p)}catch(e){err(e)}
   var bar=document.createElement("div");bar.className="cbar";bar.innerHTML='<div class="in">'+(ME?avatar(ME,32):'')+'<textarea id="cIn" rows="1" maxlength="300" placeholder="'+(ME?"コメントを書く…":"ログインするとコメントできます")+'"></textarea><button class="send" id="cGo" disabled>送信</button></div>';document.body.appendChild(bar);
@@ -1198,7 +1217,7 @@ function renderCmts(list,pid,p,fresh){var box=$("cms");if(!box)return;if(p)CPOST
 /* ---------- 投稿する ---------- */
 var PICS=[];
 function compose(card,preset){if(needLogin())return;PICS=[];
-  sheet('<div class="cp"><div style="display:flex;align-items:center;gap:10px">'+avatar(ME,36)+'<b style="flex:1">'+esc(ME.name)+'</b><button class="btn sm" id="cpGo" disabled>投稿</button></div><textarea id="cpT" maxlength="500" placeholder="'+(isQuote(card)?"この投稿について、ひとこと":"いまどうしてる？ #タグ や @ID もつけられるよ")+'"></textarea>'+(card&&card.u?cardHtml(card):'')+'<div class="pics" id="cpP"></div><div class="pq" id="cpPQ" hidden></div><div id="cpFP" hidden></div><div class="sch" id="cpSP" hidden></div><div class="bar"><label class="ib" title="写真">'+I.img+'<input type="file" id="cpF" accept="image/*" multiple hidden></label><button class="btn sub sm" id="cpM" type="button">集合をかける</button>'+(card&&card.u?'':'<button class="btn sub sm" id="cpK" type="button">書き初め</button><button class="btn sub sm" id="cpFd" type="button">ことば札</button><button class="btn sub sm" id="cpQ" type="button">アンケート</button><button class="btn sub sm" id="cpD" type="button">下書き帳</button><button class="btn sub sm" id="cpS" type="button">時間をきめる</button>')+'<span class="cnt" id="cpC">写真4枚まで</span><span style="flex:1"></span><span class="cnt" id="cpN">0/500</span></div><p class="note">本名・学校名・住所・連絡先や、顔がはっきり分かる友だちの写真は載せないでね。<a href="#/rules" data-x>ルール</a></p></div>',function(ov,close){
+  sheet('<div class="cp"><div style="display:flex;align-items:center;gap:10px">'+avatar(ME,36)+'<b style="flex:1">'+esc(ME.name)+'</b><button class="btn sm" id="cpGo" disabled>投稿</button></div><textarea id="cpT" maxlength="500" placeholder="'+(isQuote(card)?"この投稿について、ひとこと":"いまどうしてる？ #タグ や @ID もつけられるよ")+'"></textarea>'+(card&&card.u?cardHtml(card):'')+'<div class="pics" id="cpP"></div><div class="pq" id="cpPQ" hidden></div><div id="cpFP" hidden></div><div class="sch" id="cpSP" hidden></div><div class="bar"><label class="ib" title="写真">'+I.img+'<input type="file" id="cpF" accept="image/*" multiple hidden></label><button class="btn sub sm" id="cpM" type="button">集合をかける</button>'+(card&&card.u?'':'<button class="btn sub sm" id="cpK" type="button">書き初め</button>'+(omkOn()?'<button class="btn sub sm" id="cpO" type="button">おみくじ</button>':'')+'<button class="btn sub sm" id="cpFd" type="button">ことば札</button><button class="btn sub sm" id="cpQ" type="button">アンケート</button><button class="btn sub sm" id="cpD" type="button">下書き帳</button><button class="btn sub sm" id="cpS" type="button">時間をきめる</button>')+'<span class="cnt" id="cpC">写真4枚まで</span><span style="flex:1"></span><span class="cnt" id="cpN">0/500</span></div><p class="note">本名・学校名・住所・連絡先や、顔がはっきり分かる友だちの写真は載せないでね。<a href="#/rules" data-x>ルール</a></p></div>',function(ov,close){
     var ta=ov.querySelector("#cpT"),go=ov.querySelector("#cpGo"),f=ov.querySelector("#cpF");ov.querySelector("#cpM").onclick=function(){close();setTimeout(meetCompose,320)};
     var POLL=null,pq=ov.querySelector("#cpPQ"),ph0=ta.placeholder,FD=null,fp=ov.querySelector("#cpFP");
     var upd=function(){ov.querySelector("#cpN").textContent=ta.value.length+(POLL?"/300":FD?"/80":"/500");if(FD){var pvp=fp.querySelector(".fuda p");if(pvp){pvp.textContent=ta.value.trim()||"ここに書いた言葉が札になります";pvp.parentNode.classList.toggle("lg",ta.value.length>44)}}go.disabled=FD?!(ta.value.trim()&&ta.value.length<=80):POLL?!(ta.value.trim()&&POLL.o.filter(function(x){return x.trim()}).length>=2):!(ta.value.trim()||PICS.length||(card&&card.u))};
@@ -1216,6 +1235,8 @@ function compose(card,preset){if(needLogin())return;PICS=[];
       fp.querySelectorAll("[data-fs]").forEach(function(b){b.onclick=function(){hap(6);FD=b.dataset.fs;fp.querySelectorAll("[data-fs]").forEach(function(y){y.setAttribute("aria-pressed",y===b)});var pv=fp.querySelector(".fd-pv");pv.classList.add("sw");setTimeout(function(){pv.innerHTML=fudaHtml(FD,"x");upd();requestAnimationFrame(function(){pv.classList.remove("sw")})},matchMedia("(prefers-reduced-motion: reduce)").matches?0:120)}});upd()};
     var ckz=ov.querySelector("#cpK");if(ckz)ckz.onclick=function(){if(FD){toast("ことば札と書き初めは、いっしょに使えません");return}if(POLL){toast("アンケートには写真はつけられません");return}if(SCH){toast("予約する投稿には写真はつけられません");return}if(PICS.length>=4){toast("写真は4枚までです");return}hap(6);
       kakizome(function(b){PICS.push(b);drawPics(ov);var v=ta.value;if(v.indexOf("#書き初め")<0){ta.value=v.trim()?v.replace(/\s+$/,"")+"\n#書き初め":"#書き初め";if(useDraft){try{localStorage.setItem(DK,ta.value)}catch(e){}}}upd();toast("書き初めをのせました")})};
+    var com=ov.querySelector("#cpO");if(com)com.onclick=function(){if(FD){toast("ことば札とおみくじは、いっしょに使えません");return}if(POLL){toast("アンケートには写真はつけられません");return}if(SCH){toast("予約する投稿には写真はつけられません");return}if(PICS.length>=4){toast("写真は4枚までです");return}hap(6);
+      omikuji(function(b,o){PICS.push(b);drawPics(ov);var v=ta.value;if(v.indexOf("#おみくじ")<0){ta.value=v.trim()?v.replace(/\s+$/,"")+"\n#おみくじ":"ことしのおみくじは「"+o.f+"」でした\n#おみくじ";if(useDraft){try{localStorage.setItem(DK,ta.value)}catch(e){}}}upd();toast("おみくじをのせました")})};
     var cfd=ov.querySelector("#cpFd");if(cfd)cfd.onclick=function(){if(PICS.length){toast("ことば札には写真はつけられません");return}if(POLL){POLL=null;drawPQ()}hap(6);FD=FD?null:"washi";drawFD();ta.focus()};
     var cq=ov.querySelector("#cpQ");if(cq)cq.onclick=function(){if(PICS.length){toast("アンケートには写真はつけられません");return}if(SCH){toast("アンケートは予約できません");return}hap(6);if(!POLL){POLL={o:["",""],h:24};drawPQ();var f0=pq.querySelector(".pq-o");if(f0)setTimeout(function(){(ta.value.trim()?f0:ta).focus()},60)}};
     try{localStorage.removeItem("tg_draft")}catch(e){}var DK="tg_draft:"+ME.id,useDraft=!preset&&!(card&&card.u);if(useDraft){try{var dr=localStorage.getItem(DK);if(dr){ta.value=dr;var nt=document.createElement("div");nt.className="draft-n";nt.innerHTML='<span>下書きをもどしました</span><button type="button">消す</button>';ta.after(nt);nt.querySelector("button").onclick=function(){ta.value="";try{localStorage.removeItem(DK)}catch(e){}nt.remove();upd();ta.focus()}}}catch(e){}}
@@ -1380,6 +1401,37 @@ function kakizome(done){var W=1080,H=1440,S=[],cur=null,ink=0,wi=1,seal=false,da
       var tryQ=function(q){out.toBlob(function(x){if(!x)return fin(null);if(x.size>560000&&q>.5)return tryQ(q-.12);fin(x)},"image/webp",q)};
       out.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.88);else out.toBlob(fin,"image/jpeg",.86)},"image/webp",.88)},30)};
     mark()})}
+/* おみくじ（v319・1/1〜1/7）：1日1回、その人とその日で決まる札を、写真として投稿する（サーバーはさわらない） */
+function omkOn(){var d=new Date(Date.now()+9*36e5);return d.getUTCFullYear()===2027&&d.getUTCMonth()===0&&d.getUTCDate()<=7}
+var OMK=[["大吉",16,["思いきって始めたことが、大きく育つ年です","まわりの人といっしょに、いちばん高いところまで行けそう"]],["中吉",22,["こつこつ続けたことが、春ごろに形になります","迷ったら、まず一歩。あとから道が見えてきます"]],["小吉",22,["小さなうれしいことが、毎日のように見つかります","いつもの道に、新しい発見がかくれています"]],["吉",24,["自分のペースを守ると、気持ちよくすごせます","ていねいにやったことほど、あとで役に立ちます"]],["末吉",16,["ゆっくりでも、だんだん良くなっていく年です","あせらずに待つと、ちょうどいい時がきます"]]];
+var OMK_R=[["学び",["得意なことを一つ決めると、ほかも伸びる","朝のうちにやると、はかどる","人に教えると、自分がいちばん覚える","まちがえた問題に、宝がある"]],["あそび",["はじめてのゲームに当たりあり","負けたあとの一回が、いちばん楽しい","友だちのおすすめを試すと吉","短い時間で切り上げると、次がもっと楽しい"]],["ともだち",["自分からあいさつすると、話がはずむ","ありがとうを一回多く","久しぶりの人に連絡すると吉","聞き役にまわると、仲よくなれる"]],["まちびと",["思ったより早く来る","春の風といっしょに来る","すぐそばにいる","待たずに会いに行くとよい"]]];
+var OMK_C=["朱色","藍色","若草色","山吹色","桜色","空色","白","金茶"],OMK_I=["えんぴつ","手ぶくろ","しおり","ノート","あたたかいお茶","くつ下","はがき","消しゴム","マフラー","カレンダー"];
+function omkHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)||1}
+function omkDay(){var j=new Date(Date.now()+9*36e5);return j.getUTCFullYear()+"-"+(j.getUTCMonth()+1)+"-"+j.getUTCDate()}
+function omkPick(){var r=kzRnd(omkHash((ME&&ME.id||"guest")+"|"+omkDay())),x=r()*100,i=0,a=0;for(;i<OMK.length;i++){a+=OMK[i][1];if(x<a)break}var f=OMK[Math.min(i,OMK.length-1)];
+  return {f:f[0],m:f[2][Math.floor(r()*f[2].length)],rows:OMK_R.map(function(q){return [q[0],q[1][Math.floor(r()*q[1].length)]]}),c:OMK_C[Math.floor(r()*OMK_C.length)],it:OMK_I[Math.floor(r()*OMK_I.length)]}}
+function omkWrap(g,t,max){var L=[],cur="";t.split("").forEach(function(c){if(g.measureText(cur+c).width>max&&cur){L.push(cur);cur=c}else cur+=c});if(cur)L.push(cur);return L}
+function omkDraw(g,W,H,o){var MIN=getComputedStyle(document.documentElement).getPropertyValue("--min"),k=W/1080;kzPaper(g,W,H);
+  g.save();g.strokeStyle="#a9361f";g.lineWidth=6*k;g.strokeRect(46*k,46*k,W-92*k,H-92*k);g.lineWidth=2*k;g.strokeRect(62*k,62*k,W-124*k,H-124*k);g.restore();
+  g.textAlign="center";g.textBaseline="middle";g.fillStyle="#1a1613";g.globalAlpha=.8;g.font="700 "+Math.round(40*k)+"px "+MIN;g.fillText("二〇二七年　おみくじ",W/2,150*k);g.globalAlpha=1;
+  g.fillStyle="#a9361f";g.font="800 "+Math.round((o.f.length>1?250:300)*k)+"px "+MIN;g.fillText(o.f,W/2,365*k);
+  g.fillStyle="#a9361f";g.globalAlpha=.5;g.fillRect(W/2-150*k,520*k,300*k,3*k);g.globalAlpha=1;
+  g.fillStyle="#1a1613";g.font="700 "+Math.round(50*k)+"px "+MIN;var ml=omkWrap(g,o.m,W-260*k);ml.forEach(function(l,i){g.fillText(l,W/2,(600+i*70)*k)});
+  var y=(600+ml.length*70+60)*k;g.textAlign="left";
+  o.rows.forEach(function(r){g.fillStyle="#a9361f";g.fillRect(120*k,y-30*k,176*k,60*k);g.fillStyle="#f8f3e7";g.font="800 "+Math.round((r[0].length>3?28:32)*k)+"px "+MIN;g.textAlign="center";g.fillText(r[0],208*k,y+2*k);
+    g.textAlign="left";g.fillStyle="#1a1613";g.font="600 "+Math.round(38*k)+"px "+MIN;var L=omkWrap(g,r[1],W-460*k);L.forEach(function(l,i){g.fillText(l,324*k,y+i*48*k)});y+=Math.max(1,L.length)*48*k+44*k});
+  g.textAlign="center";g.fillStyle="#1a1613";g.globalAlpha=.85;g.font="600 "+Math.round(34*k)+"px "+MIN;g.fillText("ラッキーカラー　"+o.c+"　／　おまもり　"+o.it,W/2,Math.min(H-150*k,y+40*k));g.globalAlpha=1;
+  g.globalAlpha=.55;g.font="500 "+Math.round(26*k)+"px "+MIN;g.fillText("ツナガル",W/2,H-100*k);g.globalAlpha=1}
+function omikuji(done){var W=1080,H=1440,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,o=omkPick(),KEY="tg_omk_"+omkDay(),seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
+  sheet('<div class="omk"><h3>おみくじ</h3><p class="omk-l">1日1回。その日のあなたの札は、何回ひいても同じです（1/7まで）。</p><div class="omk-st" id="omS"><canvas id="omC" width="'+W+'" height="'+H+'"></canvas><div class="omk-bx" aria-hidden="true"><u></u><i></i><b>みくじ</b></div><span class="omk-tip">'+(seen?"きょうの札をもう一度見る":"「ひく」をおしてね")+'</span></div>'+
+    '<div class="pe-b"><button class="btn sub" data-x>とじる</button><button class="btn" id="omGo">ひく</button></div><p class="note" style="margin:8px 0 0">お金や点数は動きません。お正月のお楽しみです。</p></div>',function(ov,close){
+    var st=ov.querySelector("#omS"),cv=ov.querySelector("#omC"),go=ov.querySelector("#omGo"),stage=0;omkDraw(cv.getContext("2d"),W,H,o);
+    var show=function(){stage=2;st.classList.add("res");go.textContent="この札をのせる";go.disabled=false;try{localStorage.setItem(KEY,"1")}catch(e){}};
+    go.onclick=function(){if(stage===0){stage=1;go.disabled=true;hap(8);if(RM){show();return}st.classList.add("shake");setTimeout(function(){st.classList.add("stick");hap(5)},650);setTimeout(function(){hap([8,40,12]);show()},1150);return}
+      if(stage!==2)return;if(needLogin())return;go.disabled=true;go.textContent="仕上げ中…";
+      var fin=function(b){if(!b){toast("うまく仕上げられませんでした");go.disabled=false;go.textContent="この札をのせる";return}b._ed=true;b._kz=1;close();done(b,o)};
+      var tryQ=function(q){cv.toBlob(function(x){if(!x)return fin(null);if(x.size>560000&&q>.5)return tryQ(q-.12);fin(x)},"image/webp",q)};
+      cv.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.88);else cv.toBlob(fin,"image/jpeg",.86)},"image/webp",.88)}})}
 function shrink(file){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var M=1280,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);
   var tryQ=function(q){c.toBlob(function(b){if(!b)return rej();if(b.size>560000&&q>.5)return tryQ(q-.12);res(b)},"image/webp",q)};
   c.toBlob(function(t){if(t&&t.type==="image/webp")tryQ(.84);else c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.82)},"image/webp",.84)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
