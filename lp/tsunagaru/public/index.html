@@ -616,6 +616,14 @@ a{color:inherit}
 .hk .k.add .f{background:var(--card);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--sub);font-weight:700}
 .hk .k.add .f b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
 @keyframes hkIn{from{opacity:0;transform:translateX(14px)}}
+.pf-geo{display:block;margin:12px auto 0;max-width:340px;padding:10px 14px 11px;border:1px solid var(--line);border-left:3px solid #2d4f7c;border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;text-align:left;animation:pfgeoIn .4s cubic-bezier(.2,.7,.2,1) .18s backwards}
+.pf-geo .k{display:block;font:700 10.5px/1.4 var(--min);letter-spacing:.08em;color:#2d4f7c;opacity:.85}
+.pf-geo b{font:700 15px/1.4 var(--min)}.pf-geo small{margin-left:8px;font-size:11px;opacity:.7}
+.pf-geo .gr{display:flex;gap:6px;margin-top:7px}.pf-geo .gr i{flex:1;font-style:normal;font:700 13px/1.3 var(--min);padding:5px 6px;border-radius:5px;background:rgba(45,79,124,.07);text-align:center}
+.pf-geo .gr em{display:block;font-style:normal;font-size:10px;font-weight:400;opacity:.7}.pf-geo .gr s{display:block;text-decoration:none;font-size:10px;font-weight:400;opacity:.7}
+.pf-geo:active{transform:scale(.985)}
+@keyframes pfgeoIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf-geo{animation:none}}
 .pf-hk{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;border:1px solid var(--line);border-radius:7px;background:var(--card);font:700 12px/1.2 var(--min);color:var(--ink);animation:pfhkIn .34s cubic-bezier(.2,.7,.2,1) .12s both;transition:transform .16s}
 .pf-hk:active{transform:scale(.95)}
 .pf-hk i{width:7px;height:7px;border-radius:2px;background:var(--sub)}
@@ -1513,6 +1521,12 @@ async function vProfile(id){setNav(ME&&id===ME.id?"":"");APP.innerHTML=topbar(""
       '<div class="nums cu"><button><b data-cu="'+(u.posts|0)+'">'+u.posts+'</b>投稿</button><button onclick="location.hash=\'#/f/'+u.id+'/followers\'"><b data-cu="'+(u.followers|0)+'">'+u.followers+'</b>フォロワー</button><button onclick="location.hash=\'#/f/'+u.id+'/following\'"><b data-cu="'+(u.following|0)+'">'+u.following+'</b>フォロー中</button></div><div class="btns">'+btns+'</div></div>'+
       (u.pin&&!u.blocked?'<div class="pin-w"><div class="pin-k"><i></i>固定された投稿</div><div id="pfPin"></div></div>':'')+'<div class="vtab"><button class="on" data-v="grid">グリッド</button><button data-v="photo">写真</button><button data-v="list">リスト</button>'+(u.is_me?'<button data-v="liked">いいね</button>':'')+'</div><div id="pfp"></div>';
     if(!u.blocked&&!u.blocked_me)(async function(){try{var L=await rpc("tg_moments_get");var hd=document.querySelector("#pfw .pf .hd");if(!hd||!L)return;var gi=L.findIndex(function(g){return g.user&&g.user.id===u.id&&g.items&&g.items.length});if(gi<0)return;var g=L[gi],b=document.createElement("button");b.className="pf-hk"+(g.unseen?" new":"");b.innerHTML='<i></i>ひとこま<b>'+g.items.length+'</b>';hd.insertAdjacentElement("afterend",b);b.onclick=function(){hap();HK=L;momentView(gi,0);b.classList.remove("new")}}catch(e){}})();
+    if(!u.blocked&&!u.blocked_me)(async function(){try{var A=await rpc("geo_rank_all");if(!A||!A.list||!A.list.length)return;var key="u:"+u.id,L=A.list,mine=L.filter(function(r){return r.k===key});if(!mine.length)return;
+      var rk=function(r,f){var v=+r[f]||0;return 1+L.filter(function(x){return (+x[f]||0)>v}).length};mine.sort(function(a,b){return (+b.area||0)-(+a.area||0)});var r=mine[0];
+      var km=function(v){v=+v||0;return v>=1e8?(v/1e8).toFixed(1)+"億km²":v>=1e4?Math.round(v/1e4).toLocaleString()+"万km²":Math.round(v).toLocaleString()+"km²"};
+      var box=$("pfw")&&$("pfw").querySelector(".pf .btns");if(!box)return;var a=document.createElement("a");a.className="pf-geo";a.href=ATSUMARU+"?from=tsunagaru_profile";a.target="_blank";a.rel="noopener";
+      a.innerHTML='<span class="k">地球戦争の国</span><b>'+esc(r.name)+'</b><small>サーバー'+(+r.w||1)+(mine.length>1?' ほか'+(mine.length-1)+'か国':'')+'</small><span class="gr"><i><em>面積</em>'+rk(r,"area")+'位<s>'+km(r.area)+'</s></i><i><em>GDP</em>'+rk(r,"gdp")+'位</i><i><em>全サーバー</em>'+L.length+'か国</i></span>';
+      box.insertAdjacentElement("beforebegin",a)}catch(e){}})();
     if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("#pfw [data-cu]").forEach(function(b,k){var v=+b.dataset.cu;if(v<2)return;var t0=performance.now()+120+k*60,D=Math.min(800,300+v*8);b.textContent="0";(function st(t){var x=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-x,3);b.textContent=String(Math.round(v*e));if(x<1)requestAnimationFrame(st)})(performance.now())});
     if(u.is_me)PINID=u.pin?u.pin.id:null;if(u.pin&&!u.blocked&&$("pfPin"))$("pfPin").appendChild(postEl(u.pin));
     var f=$("pfF");if(f)f.onclick=async function(){if(needLogin())return;hap();f.disabled=true;try{var r=await rpc("tg_follow",{p_uid:u.id,p_on:!u.i_follow});vProfile(id)}catch(e){err(e);f.disabled=false}};

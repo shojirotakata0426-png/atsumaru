@@ -3598,6 +3598,32 @@ async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab
     panel('world:rank',h+'<p role="status">順位を確認しています…</p>',true);
     frontier?.bindLinks();bindTabs(t=>openWorld(t));
     const version=panelVersion;
+    const RM=EA.rankMode||'pw';
+    h+='<div class="ea-rkm" role="group" aria-label="ランキングの種類">'+[['pw','このサーバー'],['area','全サーバー 面積'],['gdp','全サーバー GDP']].map(([k,t])=>'<button class="ea-b'+(RM===k?' on':'')+'" data-rkm="'+k+'" aria-pressed="'+(RM===k)+'">'+t+'</button>').join('')+'</div>';
+    if(RM!=='pw'){
+      let A=null;try{const r=await readWithin(sb.rpc('geo_rank_all'));if(!r.error&&r.data&&r.data.ok)A=r.data}catch(e){}
+      if(!EA.on||myGeneration!==generation||panelVersion!==version||EA.worldTab!==tab)return;
+      if(!A||!Array.isArray(A.list))h+='<p role="status">順位を取得できませんでした。</p><button class="ea-b" id="eaRankRetry">もう一度試す</button>';
+      else{
+        const L=A.list.slice().sort((a,b)=>(+b[RM]||0)-(+a[RM]||0));const mk=myKey();
+        const mine=L.findIndex(r=>r.k===mk&&r.w===(EA.wid||1));
+        const sv=w=>{const n=wName(w);return n.replace(/^サーバー/,'S')};
+        const val=r=>RM==='area'?(+r.area||0).toLocaleString()+'<small>km²</small>':fm(r.gdp);
+        h+='<p class="ea-note" style="margin:4px 0 6px">サーバー1〜'+Math.max(...L.map(r=>r.w),1)+'のプレイヤーの国 '+L.length+'か国を、'+(RM==='area'?'面積':'GDP')+'でならべています（CPUの都市国家はふくみません）。'+tz(A.at)+' 時点・3分ごとに更新</p>';
+        if(mine>=0)h+='<button class="ea-b" style="width:100%;min-height:44px;margin:6px 0" id="eaRankMine">自国 全サーバーで '+(mine+1)+'位　'+ico('pin',15)+'</button>';
+        if(L.length>4)h+=listFindH('国名・プレイヤー名で検索');
+        h+='<div class="ea-list ea-rka">'+L.map((r,i)=>{const here=r.w===(EA.wid||1);const me2=r.k===mk&&here;
+          return '<button class="ea-li" style="--i:'+Math.min(i,14)+'" '+(here?'data-rkk':'data-rko')+'="'+esc2(r.k)+'"'+(me2?' aria-current="true"':'')+'><b class="ea-rkn'+(i<3?' t'+i:'')+'">'+(i+1)+'</b>'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.name)+'</b><small><span class="ea-rsv">'+esc2(sv(r.w))+'</span>'+esc2(r.leader||'')+' ・ '+(+r.prov||0).toLocaleString()+'州</small></div><b class="ea-rkv">'+val(r)+'</b></button>'}).join('')+'</div><p class="ea-note">ほかのサーバーの国は、見るだけです（地図は今のサーバーの国だけ移動します）。</p>'
+      }
+      panel('world:'+tab,h+feedback,true);
+      bindRankMode();
+      if($('eaRankRetry'))$('eaRankRetry').onclick=()=>openWorld('rank');
+      if($('eaRankMine'))$('eaRankMine').onclick=()=>{const input=$('eaListFind');if(input){input.value='';input.oninput()}const m=$('eaPanel').querySelector('[aria-current]');m?.focus({preventScroll:true});m?.scrollIntoView({block:'center'})};
+      bindListFind('[data-rkk],[data-rko]');
+      $('eaPanel').querySelectorAll('[data-rko]').forEach(b=>b.onclick=()=>{H(4);advSay('この国は '+b.querySelector('.ea-rsv').textContent.replace(/^S/,'サーバー')+' の国です。いまのサーバーからは見るだけです')});
+      frontier?.bindLinks();$('eaFeedback').onclick=()=>openFeedback('earth');bindTabs(t=>openWorld(t));
+      return
+    }
     const R=await rpc('geo_rank',{},true);
     if(!EA.on||myGeneration!==generation||panelVersion!==version||EA.worldTab!==tab)return;
     if(!Array.isArray(R))h+='<p role="status">順位を取得できませんでした。</p><button class="ea-b" id="eaRankRetry">もう一度試す</button>';
@@ -3617,6 +3643,7 @@ async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab
   else if(tab==='war')h+=warsTabH();
   else h+=guideH();
   panel('world:'+tab,h+feedback,true);
+  if(tab==='rank')bindRankMode();
   if($('eaRankRetry'))$('eaRankRetry').onclick=()=>openWorld('rank');
   if($('eaRankMine'))$('eaRankMine').onclick=()=>{
     const input=$('eaListFind');if(input){input.value='';input.oninput()}
@@ -3628,6 +3655,7 @@ async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab
   pn.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>showEvent(EA.me.events[+b.dataset.ev]));
   pn.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>{H(6);const g=b.dataset.gd;closePanel();if(g==='map'){setMode('map');advSay('地図を長押ししたまま指を動かしてみよう。離すとその州を開きます')}
     else if(g==='chat')openChat();else if(g==='alli')openAlli();else if(g==='cmd')openCmd();else if(g==='ev')openEvents();else if(g==='cmdr')openArmy('cmdr');else if(g==='dip')openDip();else if(g==='tech')openLand('tech');else if(g==='biz')openLand('biz');else if(g==='army')openArmy('list');else guide(g)})}
+function bindRankMode(){$('eaPanel').querySelectorAll('[data-rkm]').forEach(b=>b.onclick=()=>{if(EA.rankMode===b.dataset.rkm)return;H(5);EA.rankMode=b.dataset.rkm;openWorld('rank')})}
 function guideH(){const G=[
   ['map','地図を拡大して見る','長押ししたまま指を動かすと、州名と視界を拡大して確認できます。指を離すとその州を開きます。','map'],
   ['flag','領土を広げる','ベージュの土地はとなりから「開拓」。赤いドクロは武装勢力：軍で倒すと土地と戦利品。CPUの都市国家は宣戦して占領。','s:claim'],
@@ -4462,7 +4490,7 @@ function resDetail(k,prov,whUp){if(!alive())return;const N=EA.me.n,st=EA.me.st||
   m.querySelectorAll('[data-rdo]').forEach(b=>b.onclick=async()=>{const [a,x,y]=b.dataset.rdo.split('|');closeModal();
     if(a==='freight'&&EA.canFreight)return EA.openOrbit?.(3,'freight',EA.mode,x);
     if(a==='find')return resFind(x);if(a==='mkt')return openLand('mkt');
-    if(a==='wh'){const lv=whLv(),c=WH_COST[lv];if(!c)return;if(!await confirmEa('倉庫を広げる','お金 '+fm(c[0])+' と 鉄鉱石 '+c[1]+' を使って、どの資源も '+(resCap()+2500)+' までためられるようにします','広げる'))return;const r=await rpc('geo_wh_build',{});if(r&&r.ok){SFX('open');H(12);advSay('倉庫を広げました。どの資源も'+r.cap+'までためられます');await refreshMe();resDetail(x,null,true)}return}
+    if(a==='wh'){const lv=whLv(),c=WH_COST[lv];if(!c)return;const mo=+(EA.me.n.money)||0,ir=+((EA.me.n.res||{}).iron)||0;if(mo<c[0]||ir<c[1]){advSay('倉庫を広げるには、お金 '+fm(c[0])+'（いま '+fm(mo)+'）と 鉄鉱石 '+c[1]+'（いま '+Math.floor(ir)+'）が必要です','warn');return}if(!await confirmEa('倉庫を広げる','ためられる量：'+resCap()+' → '+(resCap()+2500)+'（どの資源も）。使うもの：お金 '+fm(c[0])+'（のこり '+fm(mo-c[0])+'）、鉄鉱石 '+c[1]+'（のこり '+Math.floor(ir-c[1])+'）。すぐに広がります。国をつくりなおすと、倉庫も最初の5000にもどります。','広げる'))return;const r=await rpc('geo_wh_build',{});if(r&&r.ok){SFX('open');H(12);advSay('倉庫を広げました。どの資源も'+r.cap+'までためられます');await refreshMe();resDetail(x,null,true)}return}
     if(a==='claim'){const r=await rpc('geo_claim',{p_prov:+x});if(r&&r.ok){SFX('open');advSay(P[+x].name+'に開拓団を送りました');refreshAll()}return}
     if(a==='build'){const r=await rpc('geo_build',{p_prov:+x,p_kind:y});if(r&&r.ok){SFX('open');advSay(P[+x].name+'で'+FACN[y]+'の工事を始めました');refreshMe()}}})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-resi]');if(b){e.stopPropagation();H(5);const [k,p]=b.dataset.resi.split('|');resDetail(k,p===''?null:+p)}},true);
