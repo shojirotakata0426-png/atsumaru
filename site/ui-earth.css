@@ -411,9 +411,9 @@
 @keyframes eaCapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#eaUI .ea-capg{animation:none}}
 /* v320: 全サーバーのランキング（要望箱 #92） */
-#eaUI .ea-rkm{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 4px;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
+#eaUI .ea-rkm{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:8px 0 4px;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
 #eaUI .ea-rkm .ea-b{margin:0;border:0;border-radius:0;min-height:40px;font-size:12.5px;padding:6px 4px;background:transparent;color:#a9bfd3;transition:background .2s,color .2s}
-#eaUI .ea-rkm .ea-b+.ea-b{border-left:1px solid rgba(255,255,255,.1)}
+#eaUI .ea-rkm .ea-b:nth-child(2n){border-left:1px solid rgba(255,255,255,.1)}#eaUI .ea-rkm .ea-b:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
 #eaUI .ea-rkm .ea-b.on{background:#18405f;color:#eaf6ff;font-weight:700}
 #eaUI .ea-rkn{min-width:24px;text-align:center;color:#9fb4c8}
 #eaUI .ea-rkn.t0{color:#ffcf4a}#eaUI .ea-rkn.t1{color:#d8e0f0}#eaUI .ea-rkn.t2{color:#e0a070}
@@ -423,5 +423,8 @@
 #eaUI .ea-rka .ea-li[aria-current]{border-color:#71d5fc;background:#143958}
 #eaUI .ea-rka .ea-li{animation:eaRkIn .34s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*.03s)}
 @keyframes eaRkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-body.lowfx #eaUI .ea-rka .ea-li{animation:none}
-@media (prefers-reduced-motion:reduce){#eaUI .ea-rka .ea-li{animation:none}#eaUI .ea-rkm .ea-b{transition:none}}
+#eaUI .ea-rka .ea-li{position:relative;overflow:hidden}
+#eaUI .ea-rkbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,rgba(255,211,138,.55),rgba(255,211,138,.15));transform:scaleX(var(--w,0));transform-origin:0 50%;pointer-events:none;animation:eaRkBar .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.12s + var(--i,0)*.03s)}
+@keyframes eaRkBar{from{transform:scaleX(0)}}
+body.lowfx #eaUI .ea-rka .ea-li{animation:none}#eaUI .ea-rkbar{animation:none}
+@media (prefers-reduced-motion:reduce){#eaUI .ea-rka .ea-li,#eaUI .ea-rkbar{animation:none}#eaUI .ea-rkm .ea-b{transition:none}}

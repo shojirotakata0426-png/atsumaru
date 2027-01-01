@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v320',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v321',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3596,7 +3596,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=320';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=321';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -14994,6 +14994,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+{date:'1/2',items:[['','地球戦争：ハワイと南太平洋の島へ行けるように（要望箱から）','ハワイ・キリバス・フランス領ポリネシア・フィジー・トンガ・サモアなどの島々が、ほかの陸地と海路でつながっていなかったため、軍を送れませんでした。ハワイ↔カリフォルニア、フィジー↔バヌアツ、クック諸島↔ニュージーランド、キリバス↔ナウルの海路をつなぎました。サーバー1〜4で同じです。'],['','全サーバーのランキングに「軍事力」（要望箱から）','世界 → ランキングに「全サーバー 軍事力」を足しました。サーバー1〜4のプレイヤーの国を、軍の強さの合計でくらべられます。それぞれの行に、1位とくらべた長さの線も出るようにしました。'],['','ツナガルに「初夢の日」（1/4まで）','ツナガルのホームに、見た初夢をことば札に書いてのせる札ができました。「富士」「鷹」「なす」「ほかの夢」から書き出しをえらべて、#はつゆめ がつきます。']]},
 {date:'1/1 お昼',items:[['','地球戦争に「全サーバーのランキング」（要望箱から）','世界 → ランキングに「このサーバー」「全サーバー 面積」「全サーバー GDP」の切りかえができました。サーバー1〜4のプレイヤーの国を、サーバーに関係なく面積やGDPでくらべられます（CPUの都市国家はふくみません・3分ごとに更新）。自分の国が全サーバーで何位かも出ます。'],['','倉庫を広げる前に、のこりが分かるように','「倉庫を広げる」の確認で、ためられる量がいくつからいくつになるか、お金と鉄鉱石がいくら残るかを出すようにしました。足りないときは、先に教えます。'],['','ツナガルのプロフィールに「地球戦争の国」','アツマルのアカウントでつないでいる人は、プロフィールに地球戦争の国の名前と、全サーバーでの面積・GDPの順位が出ます。'],['','問題とお題の追加','クイズ10問、ワードウルフ3組、お絵かき7こ、アワセロ！のお題2つを足しました（フミさんの問題です）。']]},
 {date:'1/1',items:[['','地球戦争に「倉庫」（要望箱から）','資源の画面（食料・鉄鉱石などをタップ）に「倉庫を広げる」ができました。お金と鉄鉱石を使って、どの資源も5000 → 7500 → 10000 → 12500 → 15000 まで、4回広げられます。すぐに広がり、もとからある資源はへりません。国をつくりなおすと倉庫も最初にもどります。サーバー1〜4で使えます。'],['','ツナガルに「おみくじ」（1/7まで）','ツナガルの投稿画面とホームの書き初めの札から、おみくじがひけます。1日1回、その日のあなたの札は何回ひいても同じです。札は写真としてのせられて、#おみくじ がつきます。お金や点数は動きません。'],['','月の領土戦：いま枠を使っている作戦','船の到着待ちのとき、どの作戦（出撃・輸送など）が、どこからどこへ飛んでいて、あと何分で着くかが出撃ボタンの上に出ます（ケンさんの見直しから）。'],['','ツナガル：読みこみ中の表示','タブを切りかえたときや投稿を開いたとき、くるくる回る印のかわりに、投稿の形のうすい下書きが出るようにしました。'],['','対戦の参加額：上限なし','ビジネスの星の対戦ロビー（ポーカー・ダイスなど）で、1億円までだった参加額の上限をなくしました。1万円から、手持ちのお金の分まで自由に決められます。ボタンも10兆まで足しました。負けると参加額は戻らないので、額をよく確かめてから参加してください。'],['','あけましておめでとうございます','12月のビジネスの星のシーズンは、1/1 0時ちょうどに締めくくりました。ことしもアツマルをよろしくお願いします。']]},
 {date:'12/31 お昼',items:[['','ツナガルに「書き初め」','ツナガルの投稿画面の「書き初め」で、指で筆の字を書けます。ゆっくり書くと太く、さっと書くとかすれます。墨・朱・藍の3色、筆の太さ3つ、日付と名前の判（ニックネームの先頭2文字・はじめは入れません）をえらんで、写真としてのせられます。1/1〜1/11は、ホームの「きょうのこと」からも開けます。'],['','アツマル年代記：いつの記録か分かるように','殿堂のいちばん上に「何時の記録か」と、シーズンの資産家は締めくくりの記録・ほかは今もふくめた記録であることを出しました。1/1 0時すぎの締めくくり中は、そのことも出ます。'],['','フミさんの問題','ハヤオセ！10問、ワードウルフ3組、お絵かき8こ、アワセロ！のお題2つを足しました。']]},
@@ -15020,7 +15021,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'320',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'321',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15674,8 +15675,8 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <link rel="stylesheet" href="ui-games.css?v=301">
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
-<link rel="stylesheet" href="ui-earth.css?v=320">
-<script src="ui-earth.js?v=319" defer></script>
+<link rel="stylesheet" href="ui-earth.css?v=321">
+<script src="ui-earth.js?v=321" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">
@@ -16102,7 +16103,8 @@ body.lowfx .ng-ban,body.lowfx .ng-it,body.lowfx .ng-open .ngc,body.lowfx .ng-sea
     ['2027年1月',[
       ['1/1','ev','12月シーズンの締めくくり','1/1 0時ちょうどに、ビジネスの星の12月シーズンを締めくくりました'],
       ['1/1','new','地球戦争に倉庫・ツナガルにおみくじ','資源の上限を最大15000まで広げられるように（要望箱 #87）、1/7までのおみくじ（v319）'],
-      ['1/1','new','全サーバーのランキング','サーバー1〜4の国を面積・GDPでくらべられるように（要望箱 #92・v320）']]]];
+      ['1/1','new','全サーバーのランキング','サーバー1〜4の国を面積・GDPでくらべられるように（要望箱 #92・v320）'],
+      ['1/2','fix','ハワイと南太平洋の島へ行けるように','島々を海路でつないだ・全サーバーのランキングに軍事力（要望箱 #93・#95・v321）']]]];
   const css=document.createElement('style');css.textContent=`
 #chOv{position:fixed;inset:0;z-index:9690;overflow-y:auto;overscroll-behavior:contain;background:#0f1424;color:#efe6d2;font-family:"Zen Kaku Gothic New",sans-serif;opacity:0;transition:opacity .3s ease;-webkit-overflow-scrolling:touch}
 #chOv.on{opacity:1}#chOv.out{opacity:0}

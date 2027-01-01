@@ -77,7 +77,7 @@ const unmerc=(x,y)=>[x/S*360-180,(2*Math.atan(Math.exp((1-2*y/S)*Math.PI))-Math.
 function decodeTopo(t){const T=t.transform;return t.arcs.map(a=>{let x=0,y=0;return a.map(p=>{x+=p[0];y+=p[1];return [x*T.scale[0]+T.translate[0],y*T.scale[1]+T.translate[1]]})})}
 function ringOf(arcs,ids){const out=[];ids.forEach(i=>{const a=i<0?arcs[~i].slice().reverse():arcs[i];a.forEach((p,k)=>{if(k||!out.length)out.push(p)})});return out}
 function geomRings(arcs,g){if(!g||!g.arcs)return[];if(g.type==='Polygon')return g.arcs.map(r=>ringOf(arcs,r));if(g.type==='MultiPolygon')return [].concat(...g.arcs.map(poly=>poly.map(r=>ringOf(arcs,r))));if(g.type==='LineString')return [ringOf(arcs,g.arcs)];if(g.type==='MultiLineString')return g.arcs.map(r=>ringOf(arcs,r));return[]}
-async function loadWorld(){if(EA.loaded)return;const W=await readWithin(fetch('geo/world.json?v=142').then(r=>r.json()),20000);
+async function loadWorld(){if(EA.loaded)return;const W=await readWithin(fetch('geo/world.json?v=143').then(r=>r.json()),20000);
   if(EA.loaded)return;
   if(!W?.topo?.objects?.p?.geometries?.length||W.P?.length!==W.topo.objects.p.geometries.length)throw Error('map');
   P.length=0;DECO={d:[],r:[],l:[]};CTRY={};C=W.C;CITIES=W.cities;CAP=W.cap||{};
@@ -3599,7 +3599,7 @@ async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab
     frontier?.bindLinks();bindTabs(t=>openWorld(t));
     const version=panelVersion;
     const RM=EA.rankMode||'pw';
-    h+='<div class="ea-rkm" role="group" aria-label="ランキングの種類">'+[['pw','このサーバー'],['area','全サーバー 面積'],['gdp','全サーバー GDP']].map(([k,t])=>'<button class="ea-b'+(RM===k?' on':'')+'" data-rkm="'+k+'" aria-pressed="'+(RM===k)+'">'+t+'</button>').join('')+'</div>';
+    h+='<div class="ea-rkm" role="group" aria-label="ランキングの種類">'+[['pw','このサーバー'],['area','全サーバー 面積'],['gdp','全サーバー GDP'],['mil','全サーバー 軍事力']].map(([k,t])=>'<button class="ea-b'+(RM===k?' on':'')+'" data-rkm="'+k+'" aria-pressed="'+(RM===k)+'">'+t+'</button>').join('')+'</div>';
     if(RM!=='pw'){
       let A=null;try{const r=await readWithin(sb.rpc('geo_rank_all'));if(!r.error&&r.data&&r.data.ok)A=r.data}catch(e){}
       if(!EA.on||myGeneration!==generation||panelVersion!==version||EA.worldTab!==tab)return;
@@ -3608,12 +3608,12 @@ async function openWorld(tab,quiet){tab=tab||EA.worldTab||'news';EA.worldTab=tab
         const L=A.list.slice().sort((a,b)=>(+b[RM]||0)-(+a[RM]||0));const mk=myKey();
         const mine=L.findIndex(r=>r.k===mk&&r.w===(EA.wid||1));
         const sv=w=>{const n=wName(w);return n.replace(/^サーバー/,'S')};
-        const val=r=>RM==='area'?(+r.area||0).toLocaleString()+'<small>km²</small>':fm(r.gdp);
-        h+='<p class="ea-note" style="margin:4px 0 6px">サーバー1〜'+Math.max(...L.map(r=>r.w),1)+'のプレイヤーの国 '+L.length+'か国を、'+(RM==='area'?'面積':'GDP')+'でならべています（CPUの都市国家はふくみません）。'+tz(A.at)+' 時点・3分ごとに更新</p>';
+        const val=r=>RM==='area'?(+r.area||0).toLocaleString()+'<small>km²</small>':RM==='mil'?(+r.mil||0).toLocaleString():fm(r.gdp);
+        h+='<p class="ea-note" style="margin:4px 0 6px">サーバー1〜'+Math.max(...L.map(r=>r.w),1)+'のプレイヤーの国 '+L.length+'か国を、'+(RM==='area'?'面積':RM==='mil'?'軍事力（軍の強さの合計）':'GDP')+'でならべています（CPUの都市国家はふくみません）。'+tz(A.at)+' 時点・3分ごとに更新</p>';
         if(mine>=0)h+='<button class="ea-b" style="width:100%;min-height:44px;margin:6px 0" id="eaRankMine">自国 全サーバーで '+(mine+1)+'位　'+ico('pin',15)+'</button>';
         if(L.length>4)h+=listFindH('国名・プレイヤー名で検索');
-        h+='<div class="ea-list ea-rka">'+L.map((r,i)=>{const here=r.w===(EA.wid||1);const me2=r.k===mk&&here;
-          return '<button class="ea-li" style="--i:'+Math.min(i,14)+'" '+(here?'data-rkk':'data-rko')+'="'+esc2(r.k)+'"'+(me2?' aria-current="true"':'')+'><b class="ea-rkn'+(i<3?' t'+i:'')+'">'+(i+1)+'</b>'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.name)+'</b><small><span class="ea-rsv">'+esc2(sv(r.w))+'</span>'+esc2(r.leader||'')+' ・ '+(+r.prov||0).toLocaleString()+'州</small></div><b class="ea-rkv">'+val(r)+'</b></button>'}).join('')+'</div><p class="ea-note">ほかのサーバーの国は、見るだけです（地図は今のサーバーの国だけ移動します）。</p>'
+        const top=Math.max(1,+(L[0]||{})[RM]||0);h+='<div class="ea-list ea-rka">'+L.map((r,i)=>{const here=r.w===(EA.wid||1);const me2=r.k===mk&&here;const bw=Math.max(.01,Math.min(1,(+r[RM]||0)/top)).toFixed(3);
+          return '<button class="ea-li" style="--i:'+Math.min(i,14)+'" '+(here?'data-rkk':'data-rko')+'="'+esc2(r.k)+'"'+(me2?' aria-current="true"':'')+'><b class="ea-rkn'+(i<3?' t'+i:'')+'">'+(i+1)+'</b>'+flagImg(r.flag,26,17)+'<div class="t"><b>'+esc2(r.name)+'</b><small><span class="ea-rsv">'+esc2(sv(r.w))+'</span>'+esc2(r.leader||'')+' ・ '+(+r.prov||0).toLocaleString()+'州</small></div><b class="ea-rkv">'+val(r)+'</b><i class="ea-rkbar" style="--w:'+bw+'" aria-hidden="true"></i></button>'}).join('')+'</div><p class="ea-note">ほかのサーバーの国は、見るだけです（地図は今のサーバーの国だけ移動します）。</p>'
       }
       panel('world:'+tab,h+feedback,true);
       bindRankMode();

@@ -318,6 +318,16 @@ a{color:inherit}
 .hkz .t{flex:1;min-width:0}.hkz .t b{display:block;font-size:14px}.hkz .t small{display:block;font-size:11px;opacity:.65;line-height:1.45;margin-top:2px}
 .hkz .r{display:flex;flex-direction:column;gap:6px}
 @keyframes kzInk{to{clip-path:inset(0 0 0 0)}}
+/* 初夢の日（1/2〜1/4） */
+.hym{display:flex;align-items:center;gap:12px;margin:12px 12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(38,52,96,.2);background:linear-gradient(100deg,rgba(38,52,96,.07),rgba(38,52,96,0) 70%);animation:up .45s .16s ease both}
+.hym .yk{flex:none;position:relative;width:42px;height:52px;border-radius:4px;background:#1f2a4d;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hym .yk b{font:800 24px/1 var(--min);color:#f3ead2;opacity:0;transform:translateY(4px);animation:ymIn .6s .35s cubic-bezier(.2,.8,.2,1) forwards}
+.hym .yk i{position:absolute;left:7px;right:7px;bottom:7px;height:1px;background:#c9a452;transform:scaleX(0);transform-origin:0 50%;animation:ymLn .5s .8s ease forwards}
+.hym .t{flex:1;min-width:0}.hym .t b{display:block;font-size:14px}.hym .t small{display:block;font-size:11px;opacity:.65;line-height:1.45;margin-top:2px}
+.hym .yc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hym .yc .btn{animation:up .35s ease both;padding:5px 12px;min-height:34px}.hym .yc .yv{margin-left:auto}
+.hym .yc .btn:active{transform:scale(.96)}
+@keyframes ymIn{to{opacity:1;transform:none}}@keyframes ymLn{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hym,.hym .yc .btn{animation:none}.hym .yk b{animation:none;opacity:1;transform:none}.hym .yk i{animation:none;transform:none}}
 /* おみくじ（1/1〜1/7） */
 .omk h3{margin:0 0 2px}.omk-l{margin:0 0 10px;font-size:12px;color:var(--sub);line-height:1.5}
 .omk-st{position:relative;margin:0 auto 10px;width:min(100%,calc(46vh*.75));aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#f8f3e7;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 18px rgba(60,40,20,.12)}
@@ -836,10 +846,10 @@ var ODAI=["冬休みにやりたいこと", "最近いちばん笑ったこと",
 function todayOdai(){var d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return ODAI[n%ODAI.length]}
 function odaiTag(q){return q.replace(/[\s、。！？・]/g,"")}
 async function vHome(){setNav("home");var q=todayOdai(),d=new Date();
-  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hjoya"></div><div id="hny"></div><div id="hgoal"></div><div id="hkz"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>自分の答えを書いても、みんなの答えを先に見てもいいよ。</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
+  APP.innerHTML=topbar()+(ME?'':welcome())+rvBanner()+'<div id="hlive"></div><div id="hmom"></div><div id="hsync"></div><div id="hjoya"></div><div id="hny"></div><div id="hgoal"></div><div id="hkz"></div><div id="hym"></div><div id="hmeet"></div><div class="odai"><small><i>題</i>きょうのお題 ・ '+(d.getMonth()+1)+'月'+d.getDate()+'日</small><b>'+esc(q)+'</b><p>自分の答えを書いても、みんなの答えを先に見てもいいよ。</p><div class="r"><button class="btn" id="odA">答える</button><button class="btn sub" id="odV">みんなの答え</button></div></div><div id="hsug"></div><div class="tabs" id="htabs"><button data-m="new">みんな</button><button data-m="hot">人気</button><button data-m="follow">フォロー中</button>'+(ME&&tagList().length?'<button data-m="tags">タグ</button>':'')+'</div><div id="feed">'+skel(3)+'</div>';
   $("odA").onclick=function(){if(needLogin())return;compose(null,"【お題】"+q+"\n\n\n#"+odaiTag(q))};
   $("odV").onclick=function(){location.hash="#/search/"+encodeURIComponent(odaiTag(q))};
-  goalCard();joyaCard();nyCard();kzCard();
+  goalCard();joyaCard();nyCard();kzCard();ymCard();
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE);b.onclick=function(){if(b.dataset.m==="follow"&&needLogin())return;HMODE=b.dataset.m;localStorage.setItem("tg_hm2",HMODE);document.querySelectorAll("#htabs button").forEach(function(x){x.classList.toggle("on",x===b)});$("feed").innerHTML=skel(3);loadFeed($("feed"),{mode:HMODE})}});
   if(HMODE==="follow"&&!ME)HMODE="new";if(HMODE==="tags"&&!(ME&&tagList().length))HMODE="new";
   document.querySelectorAll("#htabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===HMODE)});
@@ -875,6 +885,12 @@ function kzCard(){var box=$("hkz");if(!box)return;var d=new Date(Date.now()+9*36
   box.innerHTML='<div class="hkz"><div class="kk" aria-hidden="true"><i></i><b>書</b></div><div class="t"><b>書き初め</b><small>指で筆の字を書いて、写真にしてのせよう（1/11まで）。本名や学校の名前は書かないでね</small></div><div class="r"><button class="btn sm" id="hkW">書く</button>'+(omkOn()?'<button class="btn sub sm omk-b" id="hkO">おみくじ</button>':'<button class="btn sub sm" id="hkV">みんなの</button>')+'</div></div>';
   $("hkW").onclick=function(){if(needLogin())return;hap(6);compose(null,"");setTimeout(function(){var b=document.getElementById("cpK");if(b)b.click()},380)};
   var hv=$("hkV");if(hv)hv.onclick=function(){location.hash="#/search/"+encodeURIComponent("書き初め")};var ho=$("hkO");if(ho)ho.onclick=function(){if(needLogin())return;hap(6);compose(null,"");setTimeout(function(){var b=document.getElementById("cpO");if(b)b.click()},380)}}
+/* v321：初夢の日（1/2〜1/4）。見た夢をことば札に書いて #はつゆめ に並べる（サーバーはさわらない） */
+function ymCard(){var box=$("hym");if(!box)return;var d=new Date(Date.now()+9*36e5);if(!(d.getUTCFullYear()===2027&&d.getUTCMonth()===0&&d.getUTCDate()>=2&&d.getUTCDate()<=4))return;
+  var Y=[["富士","初夢に、富士山が出てきた。"],["鷹","初夢に、鷹が出てきた。"],["なす","初夢に、なすが出てきた。"],["ほかの夢","ことしの初夢は、"]];
+  box.innerHTML='<div class="hym"><div class="yk" aria-hidden="true"><i></i><b>夢</b></div><div class="t"><b>初夢の日</b><small>見た夢を、ことば札にのこそう（1/4まで）。一富士・二鷹・三茄子は出てきた？</small><div class="yc">'+Y.map(function(y,i){return '<button class="btn sub sm" data-ym="'+i+'" style="animation-delay:'+(.25+i*.06).toFixed(2)+'s">'+y[0]+'</button>'}).join("")+'<button class="btn sm yv" id="hymV" style="animation-delay:.5s">みんなの夢</button></div></div></div>';
+  box.querySelectorAll("[data-ym]").forEach(function(b){b.onclick=function(){if(needLogin())return;hap(6);var y=Y[+b.dataset.ym],head=y[1];compose(null,head+"\n#はつゆめ");setTimeout(function(){var f=document.getElementById("cpFd"),ta=document.getElementById("cpT");if(f&&!f.classList.contains("on"))f.click();if(ta){try{ta.focus();ta.setSelectionRange(head.length,head.length)}catch(e){}}},420)}});
+  $("hymV").onclick=function(){location.hash="#/search/"+encodeURIComponent("はつゆめ")}}
 /* 12/28〜1/7：ことしのめあて（ことば札で書いて #ことしのめあて に並べる） */
 function goalCard(){var box=$("hgoal");if(!box)return;var d=new Date(Date.now()+9*36e5),m=d.getUTCMonth()+1,dd=d.getUTCDate();if(!((m===12&&dd>=28)||(m===1&&dd<=7)))return;var ny=m===1,head=ny?"ことしは、":"2027年は、";
   box.innerHTML='<div class="hgoal"><div class="gk"><b>2027</b><i></i><small>めあて</small></div><div class="t"><b>'+(ny?"ことしのめあて":"2027年のめあて")+'</b><small>ことば札に書いて、みんなのめあてと並べよう（1/7まで）。名前・学校・住所は書かないでね</small></div><div class="r"><button class="btn sm" id="hgW">書く</button><button class="btn sub sm" id="hgV">みんなの</button></div></div>';
