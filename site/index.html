@@ -19,7 +19,7 @@ if(window.earlyUser){
  }catch{location.replace('/early')}
 }
 </script>
-<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v322',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
+<script>window.sentryOnLoad=function(){Sentry.init({release:'atsumaru@v323',environment:location.hostname==='atsumaru-7sn.pages.dev'?'production':'preview',sendDefaultPii:false,sampleRate:1,tracesSampleRate:0,
  ignoreErrors:['Script error.','ResizeObserver loop','Non-Error promise rejection captured','AbortError','Load failed','Failed to fetch','NetworkError'],
  maxBreadcrumbs:0,
  beforeSend:function(e){
@@ -3596,7 +3596,7 @@ const earthMk=new THREE.Group();(function(){const a=SA-Math.PI*.18,r=41;earthMk.
   const mo=new THREE.Mesh(new THREE.SphereGeometry(.32,24,24),new THREE.MeshStandardMaterial({color:0xcfd3dc,roughness:1}));const piv=new THREE.Group();piv.rotation.x=.3;piv.add(mo);earthMk.add(piv);earthMk.userData.moon=piv;atlasSkin(mo,'moon');mo.position.set(3,0,0)})();
 var earthLabel=document.createElement('div');earthLabel.className='lbl earth';earthLabel.innerHTML='<b><i class="lb-new">NEW</i>地球 ― 国づくり</b><span>自分の国をつくって世界一へ</span>';
 earthLabel.onclick=()=>goEarth();
-function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=322';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
+function goEarth(){hap(15);sfx.open();if(window.earthEnter){warpTo('earth');return}if(document.getElementById('eaBootScript'))return;const sc=document.createElement('script');sc.id='eaBootScript';sc.src='earth.js?v=323';sc.onload=()=>{sc.remove();if(window.earthEnter)warpTo('earth');else toast('地球戦争を読み込めませんでした')};sc.onerror=()=>{sc.remove();toast('読みこめなかった。電波のいいところでもう一度')};document.head.appendChild(sc)}
 function goBiz(){hap(15);sfx.open();try{BZR.n=0;BZR.t=9}catch(e){}warpTo('biz')}
 addEventListener('resize',()=>{try{BZR.n=0;BZR.t=9}catch(e){}});
 
@@ -15070,6 +15070,7 @@ const AMT={};function amTrack(n){if(!sb||AMT[n])return;AMT[n]=1;try{sb.rpc('am_t
 setTimeout(()=>amTrack('open'),3000);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10),k='am_dau';if(localStorage.getItem(k)!==d){localStorage.setItem(k,d);amTrack(isStandalone()||navigator.standalone?'dau_app':'dau_web')}}catch(e){}},3500);
 /* ===== v12：アップデートのお知らせ（バージョンごとに1回） ===== */
 const UPD_REL=[
+{date:'1/3',items:[['','地球戦争：兵器工房に「大砲」（要望箱から）','兵器工房で、戦車・航空機・戦艦にくわえて「大砲」を設計できるようになりました。本体（強襲型・装甲型・高速型）・動力コア・制御装置をえらんで12ptを振り分けると、砲兵旅団の攻撃・守り・行軍の速さに反映されます。製造費は300、本体のパーツは300〜700です。いまの絵は部隊の絵をもとにした仮のもので、新しい絵がとどいたら差しかえます。'],['','できた兵器を「ツナガルに見せる」','製造が終わった画面と保管庫に「ツナガルに見せる」ができました。兵器の名前・本体・性能・特殊能力が、ツナガルの結果カードとして投稿画面に入ります（国の名前は入りません）。'],['','兵器工房の切りかえに動き','戦車・大砲・航空機・戦艦を切りかえると、機体が横からすっと入ってきます（動きをへらす設定では止まります）。']]},
 {date:'1/2 お昼',items:[['','小寒のパズル「さむさ観測所」','「四季のあそび」に新しいパズル。「山の町は港の町より3度寒い」のような手がかりを読んで、町ごとの寒暖計を指で上下に動かし（△▽でも）、気温を合わせます。手がかりをぜんぶ満たすと観測完了。3つの観測があり、あとになるほど町がふえます。1/5〜1/6の小寒の日に2つ以上そろえると、このスマホに「小寒のしるし」が残ります（お金やGはもらえません）。'],['','ツナガル：書き初めの字が消えにくく','書き初めを書いたあと、投稿がうまくいかなかったときや、投稿画面をとじてしまったときも、次にひらくと前に書いた字がのこっています（このスマホでアプリをひらいているあいだ）。投稿できたら消えます。'],['','ツナガル：地球戦争の国を「自分だけ」にできる','プロフィールの「地球戦争の国」の下のボタンで、ほかの人に見せるか、自分だけにするかを選べます。'],['','ツナガル：初夢の札に「覚えていない」','夢を覚えていない人も、「見てみたい夢」として書けるようにしました。えらんだだけでは投稿されません。'],['','ちいさな追加','ハヤオセ！に10問、ワードウルフに3組、お絵かきのお題に8つ、アワセロ！のお題に2つ（フミさんの分）。誘導サイト「なぎの港」の結果を、広場やフレンドでカードとして表示。']]},
 {date:'1/2',items:[['','地球戦争：ハワイと南太平洋の島へ行けるように（要望箱から）','ハワイ・キリバス・フランス領ポリネシア・フィジー・トンガ・サモアなどの島々が、ほかの陸地と海路でつながっていなかったため、軍を送れませんでした。ハワイ↔カリフォルニア、フィジー↔バヌアツ、クック諸島↔ニュージーランド、キリバス↔ナウルの海路をつなぎました。サーバー1〜4で同じです。'],['','全サーバーのランキングに「軍事力」（要望箱から）','世界 → ランキングに「全サーバー 軍事力」を足しました。サーバー1〜4のプレイヤーの国を、軍の強さの合計でくらべられます。それぞれの行に、1位とくらべた長さの線も出るようにしました。'],['','ツナガルに「初夢の日」（1/4まで）','ツナガルのホームに、見た初夢をことば札に書いてのせる札ができました。「富士」「鷹」「なす」「ほかの夢」から書き出しをえらべて、#はつゆめ がつきます。']]},
 {date:'1/1 お昼',items:[['','地球戦争に「全サーバーのランキング」（要望箱から）','世界 → ランキングに「このサーバー」「全サーバー 面積」「全サーバー GDP」の切りかえができました。サーバー1〜4のプレイヤーの国を、サーバーに関係なく面積やGDPでくらべられます（CPUの都市国家はふくみません・3分ごとに更新）。自分の国が全サーバーで何位かも出ます。'],['','倉庫を広げる前に、のこりが分かるように','「倉庫を広げる」の確認で、ためられる量がいくつからいくつになるか、お金と鉄鉱石がいくら残るかを出すようにしました。足りないときは、先に教えます。'],['','ツナガルのプロフィールに「地球戦争の国」','アツマルのアカウントでつないでいる人は、プロフィールに地球戦争の国の名前と、全サーバーでの面積・GDPの順位が出ます。'],['','問題とお題の追加','クイズ10問、ワードウルフ3組、お絵かき7こ、アワセロ！のお題2つを足しました（フミさんの問題です）。']]},
@@ -15098,7 +15099,7 @@ const UPD_REL=[
  {date:'12/22 お昼',items:[['','冬だけのパズル「おせちづめ！」','「四季のあそび」に新しいゲーム。お重のマスに、たて・よこで同じものが1つずつになるようにおせちを詰めます。3×3から始まって、だんだん大きいお重に。お金やGはもらえませんが、ランキングに残ります'],['','地球戦争：連合軍の画面が開けなかったのを直しました','連合軍に入っている国で、本部・加盟国の画面が読みこめず、抜けたり入り直したりできない状態でした（要望箱から）'],['','ツナガルに「下書き帳」','投稿の画面の「下書き帳」に、書きかけの文を10件まで取っておけます（このスマホだけ）'],['','問題がふえました','ハヤオセ！10問・ミヤブレ！3組・アテロ！8こ・アワセロ！2つ']]},
  {date:'12/22',items:[['','競馬の毛色が6つふえました','馬を買うときと馬装の画面で、栃栗毛・青鹿毛・河原毛・薄墨毛・佐目毛・粕毛がえらべます（要望箱から）。'],['','地球戦争：土地のないCPUの国を整理','核などで土地がすべてなくなったCPUの国が「生きている」まま残り、宣戦しても戦う相手がいない状態になっていました。そうした国は自動でなくなるようにしました（要望箱のバグ報告から）。'],['','ツナガル：ここまで読んだ','ホームで、前に見た投稿のところに区切りが出ます。']]},
  {date:'起動と通信',items:[['','ログインを確認してから入室','通信が不安定なときは、自動でもう一度つなぎます。'],['','プレイ中の更新で中断しません','新しい版は次に開いたときに使えます。すぐに更新するにはマイページの「最新版に更新」から。']]}];
-const UPD={v:'322',date:UPD_REL[0].date,items:UPD_REL[0].items};
+const UPD={v:'323',date:UPD_REL[0].date,items:UPD_REL[0].items};
 AtsumaruRuntime.watchVersion(UPD.v,toast);
 function updSeen(){try{return localStorage.getItem('am_upd')===UPD.v}catch(e){return true}}
 function openUpdates(){document.getElementById('bellBtn').classList.remove('fresh');hap();openSheet('upd',{icon:'star',title:'アップデートのお知らせ',sub:'最新：'+UPD.date,color:'rgba(255,207,90,.15)'});try{localStorage.setItem('am_upd',UPD.v)}catch(e){}
@@ -15756,7 +15757,7 @@ body.lowfx .sf-card::before,body.no-motion .sf-card::before{animation:none}
 <script src="ui-games.js?v=301" defer></script>
 <link rel="stylesheet" href="ui-biz.css?v=301">
 <link rel="stylesheet" href="ui-earth.css?v=322">
-<script src="ui-earth.js?v=322" defer></script>
+<script src="ui-earth.js?v=323" defer></script>
 <div id="rsOv" aria-live="polite" hidden>
 <div class="rs-in">
 <img class="rs-ic" src="lp/icon.webp" alt="">

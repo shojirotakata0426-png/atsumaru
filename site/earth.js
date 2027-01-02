@@ -686,7 +686,7 @@ function css(){if($('eaCss'))return;const s=document.createElement('style');s.id
 /* ---------- 画面の骨組み ---------- */
 function build(){if($('eaUI'))return;css();
  for(const file of ['earth-atlas','earth-frontier','earth-summit','earth-comms','earth-polish','earth-orbit','earth-siege','earth-branches','earth-forge']){
-    const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-polish'?'9':file==='earth-atlas'?'8':file==='earth-orbit'?'8':'7');document.head.appendChild(link)
+    const link=document.createElement('link');link.rel='stylesheet';link.href=file+'.css?v='+(file==='earth-polish'?'9':file==='earth-atlas'?'8':file==='earth-orbit'?'8':file==='earth-forge'?'8':'7');document.head.appendChild(link)
  }
  // 地図の取得中に拡張画面も先読みする。
  const preload=document.createElement('link');preload.rel='modulepreload';preload.href='earth-frontier.js?v=12';document.head.appendChild(preload);
@@ -2261,13 +2261,13 @@ function weaponSprite(k){
   im.onerror=()=>weaponSprites.delete(key);im.src=weaponSrc(d);return null;
 }
 function forgeEntry(){
-  const d=fittedWeapon('arm')||fittedWeapon('air')||fittedWeapon('nav');
+  const d=fittedWeapon('arm')||fittedWeapon('art')||fittedWeapon('air')||fittedWeapon('nav');
   return '<button id="fgEntry" type="button"><span><b>兵器工房</b><small>'+(d?'配備中　'+esc2(d.name):'パーツを組んで専用機を作る')+'</small></span>'+weaponImg(d||{k:'arm',h:0},'')+ico('back',18)+'</button>';
 }
 async function visitForge(tab){
   const s=generation,was=EA.panelKey;
   try{
-    const {openForge}=await import('./earth-forge.js?v=2');
+    const {openForge}=await import('./earth-forge.js?v=3');
     if(s!==generation||was!==EA.panelKey||!EA.on||!alive())return;
     openForge({EA,$,esc:esc2,panel,back:()=>openArmy(tab),refreshMe,hud,sb,H,SFX,paint:weaponPaint});
   }catch(e){console.warn('兵器工房',e);toast('工房を開けませんでした。通信を確認してね')}
@@ -2275,7 +2275,7 @@ async function visitForge(tab){
 function weaponForecast(a,p){
   if(!EA.me?.n?.tech?._forge||a.k!==myKey())return '';
   const bonuses=[];
-  for(const k of ['arm','air','nav']){
+  for(const k of ['arm','art','air','nav']){
     if(!a.units[k]||k==='nav'&&!p.coast)continue;
     const d=fittedWeapon(k);
     if(d&&d.boost[0]&&weaponFactor(k,0,p.terr,p.coast)>weaponFactor(k,0))

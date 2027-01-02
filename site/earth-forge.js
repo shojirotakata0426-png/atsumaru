@@ -1,5 +1,5 @@
 // 地球戦争・兵器工房。ここでの計算は試着用。保存、費用、配備時の性能はサーバーで確定する。
-const kinds={arm:['戦車','機甲師団',400,400,'暁'],air:['航空機','航空団',900,600,'飛燕'],nav:['戦艦','艦隊',1100,800,'潮騒']};
+const kinds={arm:['戦車','機甲師団',400,400,'暁'],art:['大砲','砲兵旅団',300,300,'轟'],air:['航空機','航空団',900,600,'飛燕'],nav:['戦艦','艦隊',1100,800,'潮騒']};
 const frame=['強襲型','装甲型','高速型'],core=['熔火','氷晶','雷光','恒星'],chip=['照準器','重装盾','推進器','レーダー'];
 const colors=['#ffa169','#8cceff','#c4a2ff','#ffd070'];
 const zone=['平野・砂漠・草原','山岳・高原・ツンドラ・氷原','森林・熱帯雨林・湿地','海沿い'];
@@ -26,6 +26,7 @@ const paths={
  shield:'M12 2L4 5v6q0 7 8 11 8-4 8-11V5zM12 6v11',fast:'M4 5l6 7-6 7m9-14 6 7-6 7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',
  fusion:'M2 12l10-10 10 10-10 10zM8 12l4-4 4 4-4 4z',tip:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 11v5m0-9v.5',
  arm:'M2 14h16l3 3-3 3H5l-3-3zM6 14l2-6h8l3 6M10 10H1M7 17h.1m4 0h.1m4 0h.1',
+ art:'M3 20a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M8 17l13-9M7 14l4-3 3 4M10 18h11',
  air:'M12 2l2 3v5l8 5v2l-8-2v4l2 2h-8l2-2v-4l-8 2v-2l8-5V5z',nav:'M2 13l10-3 10 3-4 6H6zM6 11V7h12v4M10 7V3h4v4M12 11v7',
 };
 const icon=(k,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
@@ -34,6 +35,10 @@ const cash=n=>n>=100?Number((n/100).toFixed(2)).toLocaleString('ja-JP',{maximumF
 const empty=()=>({rev:0,designs:[],owned:[],active:{}});
 const blank=k=>({k,h:0,c:k==='nav'?3:0,m:k==='air'?2:0,paint:0,p:[4,3,2],name:kinds[k][4]});
 const spec=d=>({k:d.k,h:d.h,c:d.c,m:d.m,paint:d.paint,p:d.p.slice(),name:d.name.trim()});
+// v323：できた兵器をツナガルに見せる（ツナガルの結果カードのしくみを使う。国名や数の多い情報は入れない）
+const tgLink=x=>{const st=x.stats||stat(x);const r=frame[x.h]+'の'+kinds[x.k][0]+'　火力+'+st[0]+'% 防御+'+st[1]+'% 機動+'+st[2]+'%　特殊能力「'+skills[x.c][x.m]+'」';
+ return 'https://tsunagaru-578.pages.dev/?share=1&t='+encodeURIComponent('兵器工房「'+x.name+'」')+'&r='+encodeURIComponent(r.slice(0,88))+'&u='+encodeURIComponent('https://atsumaru-7sn.pages.dev/?from=tsunagaru_forge')+'&c='+encodeURIComponent(colors[x.c]);};
+const tgBtn=(x,cls='')=>`<a class="fg-tg ${cls}" href="${tgLink(x)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="15" cy="20" r="9.5"/><circle cx="25" cy="20" r="9.5"/></svg>ツナガルに見せる</a>`;
 const paintNames=['標準','紅蓮','蒼天','翡翠','紫苑','モノクロ'];
 const paintColors=['#f3e1bd','#ff6568','#70b5ff','#69f3c7','#c795ff','#a9b7c4'];
 
@@ -58,7 +63,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
    return `<div class="fg-stage" style="--flare:${colors[x.c]}">
     <div class="fg-floor"></div><div class="fg-model">${vehicle(x)}</div>
     ${ready?`<b class="fg-sign">${esc(x.name)}</b>`:btn('rename',esc(x.name)+icon('edit',15),'fg-sign',false,'兵器名を変更　'+esc(x.name))+btn('paint',icon('palette',19)+'塗装','fg-coat')}
-    <span class="fg-code">${({arm:'MBT',air:'FTR',nav:'BB'})[x.k]} – 0${x.h+1}</span>
+    <span class="fg-code">${({arm:'MBT',art:'HOW',air:'FTR',nav:'BB'})[x.k]} – 0${x.h+1}</span>
    </div>`;
  }
  const ability=(x,small=false,detail=false)=>`<div class="fg-skill" style="--flare:${colors[x.c]}">
@@ -109,7 +114,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
        <span><small>${kinds[x.k][0]} ・ ${frame[x.h]}</small><b>${esc(x.name)}</b></span>${on?'<em>配備中</em>':''}</div>
        <div class="fg-numbers">${labels.map((l,i)=>`<span>${l} <b>+${x.stats[i]}%</b></span>`).join('')}</div>
        ${ability(x,true)}
-       <div class="fg-row">${btn('copy:'+x.id,'改造して新造')+btn(on?'release:'+x.id:'scrap:'+x.id,on?'配備解除':'廃棄',on?'':'fg-red')+(on?'':btn('equip:'+x.id,'配備する','fg-lit'))}</div>
+       <div class="fg-row">${btn('copy:'+x.id,'改造して新造')+btn(on?'release:'+x.id:'scrap:'+x.id,on?'配備解除':'廃棄',on?'':'fg-red')+(on?'':btn('equip:'+x.id,'配備する','fg-lit'))}</div>${tgBtn(x)}
       </article>`;
    }).join('')}</div>`;
  }
@@ -142,7 +147,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
      ${ability(d,false,true)}
      <div class="fg-compare"><b>発動時の合計</b>${labels.map((l,i)=>`<span>${l}<b>+${stat(d)[i]+skill(d)[i]}%</b></span>`).join('')}</div>
      ${compare(d,true)}
-     <p>${current()?'「'+esc(current().name)+'」も同じ地形で比較。':''}${active(d)?'覚醒中。':req(d.m)+'で「'+effect(skillPower[1][d.m])+'」に強化。'}${d.k==='nav'?'艦隊の攻撃は海沿いのみ。':''} 機動は移動先の地形で判定します。</p>`+btn('apply','この組み合わせで設計','fg-go'));
+     <p>${current()?'「'+esc(current().name)+'」も同じ地形で比較。':''}${active(d)?'覚醒中。':req(d.m)+'で「'+effect(skillPower[1][d.m])+'」に強化。'}${d.k==='nav'?'艦隊の攻撃は海沿いのみ。':d.k==='art'?'砲兵は山岳で攻撃が少し下がります。':''} 機動は移動先の地形で判定します。</p>`+btn('apply','この組み合わせで設計','fg-go'));
    if(overlay==='purchase'){
      const id=ids(d)[slot];
      return sheet('パーツの購入',`<div class="fg-summary">${image(id)}<span><small>${modes[slot]}</small><b>${names(d)[slot]}</b></span></div><p>購入後もほかの設計に使えます。兵器の製造費は別です。</p>`+btn('buy',cash(price(id))+'で購入する','fg-go',pending));
@@ -159,7 +164,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
    }
    if(overlay==='complete'){
      const x=get(done);
-     return sheet('製造完了・配備中',`<div class="fg-finish">${stage(x,true)}</div>${ability(x,true)}<p>${kinds[x.k][1]}に「${esc(x.name)}」を配備しました。${equipCount(x.k)?'同じ兵種に自動で反映されます。':'軍事の「生産」で対象部隊を作ると性能が反映されます。'}</p>`+btn('store','保管庫を見る','fg-go'));
+     return sheet('製造完了・配備中',`<div class="fg-finish">${stage(x,true)}</div>${ability(x,true)}<p>${kinds[x.k][1]}に「${esc(x.name)}」を配備しました。${equipCount(x.k)?'同じ兵種に自動で反映されます。':'軍事の「生産」で対象部隊を作ると性能が反映されます。'}</p>`+btn('store','保管庫を見る','fg-go')+tgBtn(x,'wide'));
    }
    if(['equip','scrap','release'].includes(overlay)){
     const x=get(done),old=get(st.active[x.k]);
@@ -245,7 +250,7 @@ export function openForge({EA,$,esc,panel,back,refreshMe,hud,sb,H,SFX,paint,init
      }
    }
    if(!overlay&&cmd==='dismiss')r.onNationUpdate();
-   if(cmd==='type'){d=drafts[v];return draw(true)}
+   if(cmd==='type'){const from=d.k;d=drafts[v];draw(true);const m=r.querySelector('.fg-model');if(m&&from!==v)m.classList.add('fg-swap');return}
    if(cmd==='slot'){slot=i;overlay='choose'}
    if(cmd==='try')d[slots[slot]]=i;
    if(cmd==='m'||cmd==='c')d[cmd]=i;

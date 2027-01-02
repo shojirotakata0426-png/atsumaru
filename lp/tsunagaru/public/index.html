@@ -751,6 +751,14 @@ a{color:inherit}
 .rv-note{color:var(--sub);font-size:12.5px;margin:10px 0 0;line-height:1.7}
 .rv-end{text-align:center}.rv-end .btn{display:inline-flex;margin:0 auto}.rv-end p{font-family:var(--min);font-size:15px;margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.rv-c{opacity:1;transform:none;transition:none}.rv-cover .y span,.rv-tags a{opacity:1;transform:none;animation:none}.rv-cover .ln{width:64%;transition:none}}
+.qc{margin:12px 14px 4px;padding:14px 14px 12px;border:1px solid #1d1a1722;border-left:3px solid #b8402e;border-radius:10px;background:#fffdf8;animation:qcIn .42s cubic-bezier(.22,.85,.35,1) both}
+.qc-k{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:#8a7f72;display:flex;align-items:center;gap:6px}.qc-k i{width:6px;height:6px;border-radius:50%;background:#b8402e;opacity:.7}
+.qc b{display:block;font-size:15px;line-height:1.5}.qc-r{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.qc-r button,.qc-r a{flex:1 1 auto;min-height:38px;padding:0 12px;border-radius:8px;font-size:13px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s ease}
+.qc-r button{background:#1d1a17;color:#fffdf8;border:0}.qc-r a{border:1px solid #1d1a1733;color:#1d1a17;background:transparent}
+.qc-r button:active,.qc-r a:active{transform:scale(.97)}.qc small{display:block;font-size:11.5px;line-height:1.6;color:#8a7f72}
+@keyframes qcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qc{animation:none}}
 </style>
 <style>
 :where(button,a,input,textarea,select):focus-visible{outline:3px solid var(--ink,#25434a);outline-offset:3px}
@@ -943,6 +951,10 @@ function seenMark(box,m,list){var k=seenKey(m),last=0;try{last=+localStorage.get
     if(i>0&&newer>0){var at=box.querySelector('.post[data-id="'+list[i].id+'"]');
       if(at){var d=document.createElement("div");d.className="seenln";d.innerHTML='<span>ここから下は、前に見た投稿</span><small>新しく '+newer+' 件</small>';at.parentNode.insertBefore(d,at)}}}
   if(top>last){try{localStorage.setItem(k,String(top))}catch(e){}}}
+/* v323：ひろばが静かなとき（いちばん新しい投稿が3日以上前）だけ、アツマルの遊びから結果をのせる道を出す。人がいるように見せかけない */
+function quietCard(box,list){var t=list[0]&&Date.parse(list[0].at);if(t&&Date.now()-t<3*864e5)return;var AM="https://atsumaru-7sn.pages.dev/?from=tsunagaru_quiet";
+  var d=document.createElement("div");d.className="qc";d.innerHTML='<p class="qc-k"><i></i>しずかな日のひろば</p><b>さいごの投稿から'+(t?Math.floor((Date.now()-t)/864e5)+'日':'しばらく')+'。最初のひとことを、あなたから。</b><div class="qc-r"><button type="button" data-q="c">ひとこと書く</button><a href="'+AM+'" target="_blank" rel="noopener">アツマルで遊んで結果をのせる</a></div><small>アワセロ！の結果や、地球戦争の兵器工房でつくった兵器は、アツマルの画面の「ツナガルに見せる」からのせられます。</small>';
+  d.querySelector('[data-q="c"]').onclick=function(){if(needLogin())return;hap(6);compose()};box.insertBefore(d,box.firstChild)}
 async function loadFeed(box,o,append){
   var attempt=box.feedId=(box.feedId||0)+1;
   if(o.mode==="tags"){try{await loadTagFeed(box)}catch(e){box.innerHTML='<div class="empty">読みこめませんでした</div>'}return}
@@ -952,6 +964,7 @@ async function loadFeed(box,o,append){
     if(!list.length&&!append){box.innerHTML=emptyFeed(o.mode);return}
     list.forEach(function(p){var el=postEl(p);var y=jstYear(p.at);if(y)el.dataset.y=y;box.appendChild(el)});
     try{yearMark(box)}catch(e){}
+    if(!append&&!o.user&&o.mode==="new")try{quietCard(box,list)}catch(e){}
     if(!append&&!o.user&&(o.mode==="new"||o.mode==="follow"))seenMark(box,o.mode,list);
     if(list.length>=20&&o.mode!=="hot"){var b=document.createElement("button");b.className="more";b.textContent="もっと見る";b.onclick=function(){b.disabled=true;b.textContent="読みこみ中…";loadFeed(box,{mode:o.mode,user:o.user,before:list[list.length-1].id},true)};box.appendChild(b)}
   }catch(e){
