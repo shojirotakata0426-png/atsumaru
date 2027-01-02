@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>なぎの港｜ふたりで波をうち消すパズル</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="左右の岸から波をおこして、波と波を重ねる。舟のところは打ち消して「なぎ」に、鈴のところは大きくゆらして鳴らす。ひとりでも、同じスマホでふたり交代でも遊べる波のパズル。港めぐり30面と、毎日かわる「きょうの港」。登録不要。">
+<meta name="google-site-verification" content="QoCgC9coCkqX-S8moVcl96DZ_qdhOS0vyYv8Cstz7Qs" />
+<meta name="theme-color" content="#0f3e4a">
+<link rel="canonical" href="https://naginominato.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="なぎの港">
+<meta property="og:title" content="なぎの港｜ふたりで波をうち消すパズル">
+<meta property="og:description" content="左右の岸から波をおこして、舟のところは打ち消して「なぎ」に、鈴のところは大きくゆらす。ふたり交代でも遊べる波のパズル。港めぐり30面と毎日の1問。">
+<meta property="og:image" content="https://naginominato.pages.dev/og.png">
+<meta property="og:url" content="https://naginominato.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="なぎの港｜ふたりで波をうち消すパズル">
+<meta name="twitter:description" content="左右の岸から波をおこして、舟のところは打ち消して「なぎ」に、鈴のところは大きくゆらす。ふたり交代でも遊べる波のパズル。港めぐり30面と毎日の1問。">
+<meta name="twitter:image" content="https://naginominato.pages.dev/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0f3e4a;--sea2:#0a2c35;--foam:#e9f3ef;--sand:#f1e7d2;--sand2:#e6d7b8;--card:#fffdf7;--ink:#17323a;--sub:#5d6f73;--line:rgba(23,50,58,.14);--ai:#2e5fa8;--ai2:#1d417a;--shu:#dd6634;--shu2:#a8441c;--kin:#e2b441;--kin2:#a9821f;--moss:#2f8a64}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--sand);color:var(--ink);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;min-height:100vh;-webkit-text-size-adjust:100%;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 240px),repeating-linear-gradient(0deg,rgba(23,50,58,.025) 0 2px,transparent 2px 7px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+input{font:inherit}
+canvas{display:block}
+.wrap{max-width:460px;margin:0 auto;padding:0 12px calc(30px + env(safe-area-inset-bottom))}
+.op{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 0 6px}
+.bar .ttl{flex:1;text-align:center;font-family:"Kaisei Opti",serif;font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.scr{animation:fi .3s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{padding:16px 0 4px;text-align:center}
+.hero .hb{margin:0 auto 12px;max-width:250px}
+.hero h1{margin:6px 0 0;font-family:"Kaisei Opti",serif;font-weight:700;font-size:42px;letter-spacing:.1em;color:var(--sea)}
+.hero h1 small{display:block;font-size:12.5px;letter-spacing:.18em;color:var(--sub);margin-bottom:2px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800}
+.hero p{margin:8px 0 0;font-size:14px;line-height:1.85;color:#34494f}
+.cd{display:inline-block;margin-top:10px;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.cd b{color:var(--shu)}
+.menu{display:grid;gap:10px;margin:16px 0 6px}
+.mb{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:left;box-shadow:0 3px 0 rgba(23,50,58,.1);transition:transform .15s}
+.mb:active{transform:translateY(2px)}
+.mb .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#e3efec;flex:none}
+.mb .ic svg{width:40px;height:40px}
+.mb b{display:block;font-size:16.5px;font-weight:800}
+.mb span{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:1px}
+.mb em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ai);font-weight:800;white-space:nowrap}
+.mb.main{background:linear-gradient(135deg,#145262,#0a2c35);color:#fff;border-color:transparent;box-shadow:0 4px 0 #061b21}
+.mb.main span{color:rgba(255,255,255,.8)}.mb.main em{color:#f3d27a}.mb.main .ic{background:rgba(255,255,255,.1)}
+.how{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px dashed rgba(23,50,58,.24);font-size:13px;line-height:1.85}
+.how b{color:var(--sea)}
+.how .k{display:inline-block;min-width:1.5em;text-align:center;color:#fff;background:var(--sea);border-radius:6px;font-size:11.5px;margin-right:4px}
+/* harbor */
+.hbr{position:relative;border-radius:18px;padding:7px;background:linear-gradient(160deg,#6d4a2b,#4b311b);box-shadow:0 5px 0 #2f1d0e,0 10px 22px rgba(15,40,50,.25)}
+.hbr canvas{width:100%;border-radius:12px;touch-action:none}
+#pBox{margin:0 auto;max-width:min(100%,calc((100vh - 380px)*.87));min-width:250px}
+.info{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:2px 0 8px;flex-wrap:wrap}
+.chip{padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip b{font-size:14px}
+.chip.mv b{color:var(--shu)}
+.seg{display:flex;background:#e3d6b9;border-radius:12px;padding:3px;margin:0 0 8px}
+.seg button{flex:1;min-height:34px;border-radius:10px;font-weight:800;font-size:14px;color:#5b5140}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.turn{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:800;text-align:center;color:#fff;transition:background .25s}
+.turn.t0{background:var(--ai)}.turn.t1{background:var(--shu)}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pan{border-radius:16px;background:var(--card);border:2px solid var(--line);padding:8px 8px 9px;transition:opacity .25s,border-color .25s}
+.pan h4{margin:0 0 4px;font-size:13px;display:flex;align-items:center;gap:6px}
+.pan h4 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.pan.p0 h4 i{background:var(--ai)}.pan.p1 h4 i{background:var(--shu)}
+.pan.p0.act{border-color:var(--ai)}.pan.p1.act{border-color:var(--shu)}
+.pan.off{opacity:.42}.pan.off .dial,.pan.off .hts,.pan.off .pass{pointer-events:none}
+.dialw{display:flex;align-items:center;gap:6px}
+.dial{width:68px;height:68px;flex:none;touch-action:none}
+.dl{font-size:11px;color:var(--sub);line-height:1.5}
+.dl b{display:block;font-size:15px;color:var(--ink)}
+.hts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.hts button{min-height:36px;border-radius:10px;background:#f1ebdd;border:1.5px solid transparent;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hts svg{width:26px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.p0 .hts button.on{background:var(--ai);color:#fff}.p1 .hts button.on{background:var(--shu);color:#fff}
+.hts button.hint,.dial.hint{outline:2.5px dashed var(--kin);outline-offset:2px}
+.pass{width:100%;min-height:34px;margin-top:6px;border-radius:10px;border:1.5px dashed var(--line);font-size:12.5px;font-weight:800;color:var(--sub)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.tools button{min-height:44px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px}
+.tools button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hint-t{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#34494f;text-align:center}
+.hint-t b{color:var(--shu)}
+.legend{display:flex;gap:12px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:6px}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;font-family:"Kaisei Opti",serif;font-size:64px;color:#fff;text-shadow:0 2px 14px rgba(0,30,40,.55);letter-spacing:.15em;white-space:nowrap}
+.stamp.on{animation:stp 1.1s ease forwards}
+@keyframes stp{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}60%{transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:15px;font-weight:800;font-size:16px;text-decoration:none;text-align:center;padding:8px 12px;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.sm{min-height:44px;font-size:14px;border-radius:13px}
+.btn.pri{background:var(--sea);color:#fff;box-shadow:0 4px 0 var(--sea2)}
+.btn.red{background:var(--shu);color:#fff;box-shadow:0 4px 0 var(--shu2)}
+.btn.kin{background:var(--kin);color:#2a1e05;box-shadow:0 4px 0 var(--kin2)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.b-x{background:#111;color:#fff}.b-line{background:#06c755;color:#fff}
+.b-am{background:#e0503a;color:#fff}.b-amf{background:#2f5fb0;color:#fff}.b-tg{background:#232a3a;color:#fff}
+/* stages */
+.ch{margin:12px 0 0;padding:12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.ch h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.ch h3 small{font-size:12px;color:var(--sub);font-weight:800}
+.ch p{margin:0 0 8px;font-size:12px;color:var(--sub);line-height:1.6}
+.ch .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sg{aspect-ratio:1;border-radius:12px;background:#f1ebdd;border:1.5px solid var(--line);font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.sg small{font-size:10px;color:var(--kin2);letter-spacing:1px;margin-top:2px}
+.sg.done{background:#fff;border-color:var(--sea)}
+.sg:disabled{opacity:.35}
+/* result */
+.res{margin-top:8px;padding:18px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);text-align:center}
+.res h3{margin:0;font-size:14px;color:var(--sub)}
+.res .big{font-family:"Kaisei Opti",serif;font-size:52px;margin:2px 0 0;color:var(--sea);line-height:1.2}
+.res .big small{font-size:20px;color:var(--sub)}
+.res .stars{font-size:30px;letter-spacing:6px;color:var(--kin);margin-top:2px}
+.res .meta{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.7}
+.res .mini{margin:12px auto 0;max-width:260px}
+.sec{margin-top:14px;padding:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:15px}
+.shb{display:grid;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiny{font-size:11.5px;color:var(--sub);line-height:1.6;margin:8px 0 0}
+.nm{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;background:#fff;margin-bottom:8px}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f4eee2;text-align:left;font-size:13px}
+.li span{font-size:11.5px;color:var(--sub)}
+.li em{margin-left:auto;font-style:normal;font-weight:800;color:var(--sea);white-space:nowrap}
+.empty{font-size:12.5px;color:var(--sub);padding:6px 2px}
+.cmpT{width:100%;border-collapse:collapse;font-size:14px}
+.cmpT th,.cmpT td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+.cmpT th{font-size:12px;color:var(--sub)}
+.verd{margin-top:10px;font-weight:800;font-size:17px;text-align:center;color:var(--shu)}
+.vsb{margin:14px 0 0;padding:14px;border-radius:18px;background:#e4f1ee;border:1.5px solid #9cc8bf;font-size:14px;line-height:1.75;text-align:center}
+.vsb b{color:var(--shu);font-size:17px}
+.vsb .btn{margin-top:10px}
+.cover{margin-top:10px;padding:16px;border-radius:16px;background:#e4f1ee;text-align:center;font-size:13.5px;line-height:1.7}
+.atm{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#e0503a,#c23a26);color:#fff;text-decoration:none;box-shadow:0 4px 0 #8c2414}
+.atm svg{width:44px;height:44px;flex:none}
+.atm b{display:block;font-size:17px;font-weight:800}
+.atm span{display:block;font-size:12px;opacity:.92;line-height:1.5;margin-top:2px}
+.atm em{margin-left:auto;font-style:normal;font-size:24px;font-weight:800}
+.ft{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.ft-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ft-links a{display:block;padding:11px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;font-weight:800;font-size:14px}
+.ft-links span{display:block;font-weight:500;font-size:11px;color:var(--sub);margin-top:2px}
+.ft p{font-size:11.5px;color:var(--sub);line-height:1.8;text-align:center;margin:14px 0 4px}
+.ft nav{text-align:center;font-size:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#17323a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.scr,.stamp.on{animation:none}.stamp.on{opacity:1;transform:translate(-50%,-50%)}.mb,.btn,.turn,.pan{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-home">
+ <div class="hero">
+  <div class="hbr hb"><canvas id="hcv" aria-label="ふたつの波が重なって、しまもようができている港の絵"></canvas></div>
+  <h1><small>ふたりで波をうち消すパズル</small>なぎの港</h1>
+  <p>左右の岸から、波をおこす。<br>重なった波は、大きくなったり、消えたりする。<br>舟のまわりだけ、しずかな「なぎ」にしよう。</p>
+  <div class="cd" id="cdBox"></div>
+ </div>
+ <div id="vsBox"></div>
+ <div class="menu">
+  <button class="mb main" id="mDaily"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#f3d27a" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="none" stroke="#9fd6cf" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#f3d27a"/></svg></div><div><b>きょうの港</b><span>毎日かわる1問。みんな同じ港で、手数をくらべよう</span></div><em id="dEm"></em></button>
+  <button class="mb" id="mStages"><div class="ic"><svg viewBox="0 0 40 40"><path d="M7 25c4-4 7-4 11 0s7 4 11 0 5-3 6-3" fill="none" stroke="#2e5fa8" stroke-width="2.4" stroke-linecap="round"/><path d="M7 17c4-4 7-4 11 0s7 4 11 0 5-3 6-3" fill="none" stroke="#dd6634" stroke-width="2.4" stroke-linecap="round"/><path d="M12 31h16l-2 3H14z" fill="#6d4a2b"/></svg></div><div><b>港めぐり</b><span>6つの港、30面。石垣ではね返る波や、大しけも</span></div><em id="sEm"></em></button>
+ </div>
+ <div class="how"><b>あそびかた</b><br>
+  <span class="k">1</span>左の岸は<b style="color:var(--ai)">藍</b>、右の岸は<b style="color:var(--shu)">朱</b>の「波おこし」。<br>　岸にそって動かす・タイミング・高さを変えられる<br>
+  <span class="k">2</span>波と波は、山と山が重なると大きく、山と谷が重なると消える<br>
+  <span class="k">3</span><b>舟</b>のところは波を消して「なぎ」に。<b>鈴</b>のところは大きくゆらして鳴らす<br>
+  <span class="k">4</span>1回変えると1手。少ない手でぜんぶそろえよう<br>
+  <span class="k">5</span>ふたりなら、同じスマホで<b>交代で1手ずつ</b>。相談はOK</div>
+ <div class="sec"><h3>これまでの結果</h3><div class="list histL"></div></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-stages" hidden>
+ <div class="bar"><button class="ib bk" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">港めぐり</div><span style="width:40px"></span></div>
+ <div id="chBox"></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-play" hidden>
+ <div class="bar"><button class="ib bk" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="pTtl"></div><button class="ib" id="sndB" aria-label="音"></button></div>
+ <div class="seg" id="modeSeg"><button data-m="1">ひとりで</button><button data-m="2">ふたりで（交代）</button></div>
+ <div class="info"><span class="chip mv">手数 <b id="pMv">0</b></span><span class="chip" id="pPar"></span><span class="chip" id="pTm">0:00</span><span class="chip" id="pOk"></span></div>
+ <div class="hbr" id="pBox"><canvas id="pcv" aria-label="港。左右の岸の波おこしを上下にドラッグして動かせる"></canvas><div class="stamp" id="stamp">なぎ</div></div>
+ <div class="legend"><span><i style="background:#f6d36b"></i>舟：ゆれを小さく</span><span><i style="background:#e7694a"></i>鈴：大きくゆらす</span></div>
+ <div class="turn t0" id="turnB" hidden></div>
+ <div class="pans" id="pans"></div>
+ <div class="tools"><button id="tMap"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>ゆれの地図</button><button id="tHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>ヒント</button><button id="tReset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>最初から</button></div>
+ <p class="hint-t" id="hintT">岸の<b>波おこし</b>を上下にドラッグ。指をはなすと1手です</p>
+</section>
+
+<section id="s-res" hidden>
+ <div class="bar"><button class="ib bk" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="rTtl">なぎになった</div><span style="width:40px"></span></div>
+ <div id="resBox"></div>
+ <div class="ftbox"></div>
+</section>
+
+<section id="s-view" hidden>
+ <div class="bar"><button class="ib bk" aria-label="もどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl" id="vTtl">友だちの港</div><span style="width:40px"></span></div>
+ <div id="viewBox"></div>
+ <div class="ftbox"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+"use strict";
+// ===== ENGINE =====
+var WW=100,WH=115,NS=10,NPH=8,AMP=[0,.6,.9,1.2],CT=.13,RT=.95,REFL=.85;
+function slotY(i){return 12+i*10.1}
+function srcC(S,side,c,x,y){var sx=side?WW:0,sy=slotY(c.p),k=2*Math.PI/S.lam,a=AMP[c.h],ph=c.f*2*Math.PI/NPH,re=0,im=0;
+ var pts=S.wall?[[sy,1],[-sy,REFL]]:[[sy,1]];
+ for(var i=0;i<pts.length;i++){var dx=x-sx,dy=y-pts[i][0],r=Math.sqrt(dx*dx+dy*dy),g=a*pts[i][1]/Math.sqrt(1+r/S.lam),q=k*r+ph;re+=g*Math.cos(q);im+=g*Math.sin(q)}
+ return[re,im]}
+function ampAt(S,L,R,x,y){var a=srcC(S,0,L,x,y),b=srcC(S,1,R,x,y);return Math.hypot(a[0]+b[0],a[1]+b[1])}
+function okB(b,v){return b.t==="c"?v<=CT:v>=RT}
+var CFG=[];for(var _p=0;_p<NS;_p++)for(var _f=0;_f<NPH;_f++)for(var _h=1;_h<=3;_h++)CFG.push({p:_p,f:_f,h:_h});
+var START={p:5,f:0,h:2};
+function dif(a,b){return(a.p!==b.p)+(a.f!==b.f)+(a.h!==b.h)}
+function solutions(S){var nb=S.b.length,LV=CFG.map(function(c){return S.b.map(function(b){return srcC(S,0,c,b.x,b.y)})}),RV=CFG.map(function(c){return S.b.map(function(b){return srcC(S,1,c,b.x,b.y)})}),out=[];
+ for(var i=0;i<CFG.length;i++)for(var j=0;j<CFG.length;j++){var ok=true;for(var q=0;q<nb;q++){var v=Math.hypot(LV[i][q][0]+RV[j][q][0],LV[i][q][1]+RV[j][q][1]);if(!okB(S.b[q],v)){ok=false;break}}if(ok)out.push([CFG[i],CFG[j]])}
+ return out}
+var DATA={"st":["228,0,1,1,2048|c55,76","234,0,2,2,1504|c78,68","223,0,2,2,160|c71,82|c49,40","232,0,2,2,160|c66,63|c45,89","231,0,3,3,72|c28,86|c59,77","203,0,2,2,6056|r59,91","210,0,2,2,2240|r41,87|r59,104","220,0,2,2,1672|r43,95|r71,12","207,0,3,3,1032|r31,92|r50,92","204,0,3,3,464|r74,95|r40,90|r67,16","215,0,2,3,280|c48,29|r65,101","219,0,2,2,208|c61,33|r22,92","198,0,4,4,24|c57,45|r61,61|c22,15","180,0,4,4,24|c29,54|r31,14|r32,36","181,0,4,4,88|c64,96|r62,47|r20,23","217,0,3,3,168|c79,61|r70,45","217,0,3,3,96|c76,92|r60,87","209,0,3,3,128|c23,58|r42,74","207,0,4,4,8|c65,42|r24,72|c41,44","197,0,4,4,8|c43,73|r63,96|c20,27","174,1,2,2,184|c78,51|r80,79","206,1,3,3,184|c36,34|r69,42","182,1,3,3,96|c35,65|r75,34|r53,85","171,1,3,3,24|c21,57|r52,26|c38,18","200,1,4,4,32|c72,101|r48,18|r32,104","160,1,4,4,72|c47,84|r63,50|r29,71","169,1,3,3,16|c32,32|r54,38|c24,16","155,0,5,5,8|c64,96|r35,94|c42,50|r75,49","157,1,4,4,8|c57,36|r55,75|r32,41|r22,16","148,0,5,5,8|c78,56|r66,68|r53,44|r23,26"],"d":["182,1,4,4,56|c48,49|r25,18|r62,13","166,0,5,5,40|c49,26|r48,46|r66,82","165,0,4,4,16|c55,31|r27,47|c36,79|c28,96","202,0,3,3,304|c59,33|r21,39","201,0,4,4,32|c76,66|r53,49|c59,16","202,1,3,3,168|c46,97|r32,86","217,0,2,2,128|c21,54|r61,97","177,1,3,3,8|c47,101|r26,10|c49,58","167,0,5,5,8|c25,83|r28,101|c47,105","145,1,4,4,16|c66,33|r49,21|r45,83|r38,41","220,0,3,3,248|c27,104|r47,30","186,0,3,3,64|c41,23|r63,61|r76,12","192,1,3,3,176|c46,49|r27,37","207,0,3,3,48|c23,54|r48,51","171,1,3,3,40|c40,101|r74,61|r25,58","145,1,3,3,8|c58,101|r77,99|c73,35","146,1,4,4,8|c37,71|r33,11|c60,58|r72,94","183,0,3,4,112|c20,46|r37,25","188,0,5,5,8|c49,35|r27,95|c72,95","205,1,3,3,288|c30,49|r46,93","206,0,3,3,104|c75,56|r54,26","187,1,4,4,16|c77,99|r25,27|c46,29","163,1,3,3,16|c75,16|r38,65|r36,90","150,1,4,4,16|c59,29|r73,10|r48,56|r29,93","210,0,2,2,208|c36,89|r51,56","184,0,3,3,48|c34,80|r57,60|r73,80","183,1,3,3,216|c34,59|r29,75","182,0,3,3,72|c23,60|r77,24","183,1,4,4,80|c68,53|r54,31|r55,66","155,1,4,4,40|c46,60|r24,21|r23,104","166,0,4,4,8|c49,26|r28,68|r42,82|r49,43","213,0,2,2,280|c43,92|r31,69","211,0,4,4,104|c42,63|r78,42|r22,44","203,1,3,3,104|c76,13|r51,44","205,0,2,2,176|c78,56|r51,53","191,1,3,3,88|c38,31|r32,95|r47,67","155,1,3,3,72|c62,28|r38,72|r72,74","154,0,5,5,16|c49,71|r34,97|r60,94|r72,45","184,0,3,3,208|c58,35|r66,70","216,0,4,4,8|c66,70|r45,101|c48,84","207,1,3,3,168|c72,32|r45,81","212,0,2,2,184|c76,54|r36,56","177,1,3,3,56|c41,41|r66,32|r47,67","169,1,4,4,8|c35,57|r53,53|c52,28","159,1,4,4,8|c76,76|r40,13|r59,31|r25,41","219,0,2,2,256|c41,19|r45,92","194,0,5,5,8|c56,60|r36,46|c28,71","208,1,3,3,112|c68,25|r56,59","209,0,2,2,128|c77,62|r70,86","183,1,3,3,32|c45,83|r58,51|c27,15","152,0,3,4,48|c38,101|r60,14|r57,32","152,1,5,5,8|c39,22|r37,39|r21,28|r45,102","181,0,3,3,152|c80,32|r54,45","188,0,4,4,80|c79,24|r61,77|r44,40","203,1,3,3,168|c52,105|r53,69","188,0,5,5,8|c55,94|r72,39|c39,37","187,1,3,3,208|c61,25|r39,96|r24,60","141,1,4,4,56|c68,90|r58,53|r48,22","145,0,4,4,8|c65,45|r34,59|r43,99|r61,67","191,0,2,2,328|c48,52|r21,74","184,0,4,4,40|c32,71|r63,99|r61,58","207,1,3,3,160|c63,68|r77,27","190,0,3,3,40|c21,67|r43,91","181,1,4,4,8|c58,102|r24,55|c72,72","141,1,3,3,16|c67,58|r72,79|c34,52","154,1,4,4,16|c76,24|r63,46|c37,55|r32,81","185,0,2,2,112|c73,33|r58,92","217,0,4,4,136|c50,94|r27,71|r69,52","191,1,3,3,120|c72,80|r45,37","181,0,3,3,64|c21,61|r39,56","177,1,5,5,16|c71,64|r36,37|c49,102","148,0,4,4,32|c66,68|r35,32|r72,15","142,0,5,5,8|c24,21|r64,58|c25,56|r57,15","213,0,3,3,136|c73,74|r54,57","184,0,4,4,56|c45,35|r32,55|r57,76","196,1,3,3,264|c71,43|r66,85","205,0,3,3,72|c31,33|r23,19","173,1,3,3,104|c72,92|r35,47|r57,52","170,0,3,3,56|c63,47|r35,104|r68,83","157,0,4,4,24|c40,37|r26,75|r52,23|r34,92","218,0,2,2,200|c38,37|r60,91","206,0,3,3,64|c73,53|r43,46|r54,67","186,1,3,3,216|c53,63|r59,38","185,0,3,3,88|c56,43|r40,66|r66,11","173,1,3,3,48|c48,25|r47,64|r30,66","164,0,4,4,56|c33,19|r59,74|r74,103","161,0,4,4,16|c37,67|r67,61|r41,13|r40,86","207,0,3,3,96|c56,77|r52,12","206,0,4,4,32|c63,98|r43,86|r34,101","178,1,3,3,56|c65,29|r71,91","210,0,3,3,160|c79,74|r62,71","189,1,3,3,16|c49,24|r27,25|c46,77","144,1,4,4,8|c23,37|r54,16|r47,81","155,0,5,5,8|c73,75|r69,96|r58,18|r53,62","194,0,2,2,144|c72,36|r70,96","210,0,5,5,8|c69,18|r67,80|c43,98","181,1,3,3,200|c39,64|r30,42","184,0,3,3,136|c30,60|r54,61","206,1,3,3,80|c68,93|r23,61|r49,65","170,1,3,3,24|c31,30|r33,58|r71,26","166,0,5,5,8|c22,66|r42,49|r33,92|r67,57","199,0,2,2,136|c69,69|r55,21","191,0,4,4,16|c68,100|r70,36|c22,46","209,1,3,3,176|c72,77|r73,34","218,0,2,2,160|c79,60|r27,26","172,1,3,3,88|c57,88|r61,68|r52,11","161,0,4,4,48|c56,78|r33,34|r29,72","167,0,5,5,8|c40,17|r42,91|c28,80|r29,61","193,0,3,3,136|c75,53|r57,17","181,0,3,3,8|c50,12|r38,67|c28,17","209,1,3,3,352|c69,16|r71,60","183,0,3,4,80|c26,77|r53,94","187,1,3,3,48|c52,82|r64,98|r30,99","141,0,4,4,32|c54,50|r31,43|r72,104","141,0,5,5,8|c20,17|r57,84|r77,47|r39,42","199,0,3,3,144|c50,49|r51,77","202,0,3,3,80|c71,64|r79,42|r52,69","200,1,3,3,280|c50,15|r73,49","186,0,2,2,160|c21,48|r62,37","208,1,3,3,32|c47,43|r27,87|c47,88","161,1,4,4,64|c46,63|r65,44|r60,103","155,1,4,4,8|c62,104|r33,79|r23,55|c68,37","190,0,3,4,184|c49,44|r47,89","212,0,3,3,80|c75,76|r42,83|r55,46","180,1,3,3,248|c42,95|r63,79","190,0,3,3,88|c80,51|r68,79","198,1,3,3,112|c62,91|r30,51|r74,38","154,1,5,5,16|c72,55|r21,77|r50,72","165,1,5,5,8|c54,104|r32,17|r27,66|r71,69","202,0,3,3,224|c47,101|r59,21","183,0,3,3,56|c23,25|r64,83|r29,83","188,1,3,3,168|c33,65|r28,37","202,0,2,2,128|c27,44|r53,39","178,1,4,4,72|c65,74|r62,29|r62,94","144,1,5,5,16|c76,65|r22,87|r39,13","154,0,5,5,8|c31,29|r62,29|r30,73|c75,96","199,0,3,3,200|c62,38|r44,86","209,0,5,5,8|c45,102|r30,64|c59,57","205,1,3,3,104|c73,33|r56,21","185,0,3,3,112|c23,56|r74,81","206,1,3,4,96|c29,40|r53,48|r74,16","161,1,3,3,32|c23,84|r36,49|c55,90","141,0,5,5,8|c59,17|r66,58|r35,34|r78,47","182,0,3,3,152|c54,92|r44,30","218,0,3,3,80|c76,41|r63,26|r71,82","205,1,3,3,176|c77,95|r32,103","203,0,3,3,160|c22,73|r39,66","190,1,3,3,104|c58,105|r34,87|r47,20","150,0,4,4,16|c53,82|r31,31|c75,98","161,0,4,4,24|c54,60|r39,52|r20,43|r51,25","213,0,2,2,184|c64,91|r50,78","201,0,3,3,16|c25,18|r56,79|r47,56","208,1,3,3,120|c75,66|r50,47","192,0,3,3,64|c21,49|r42,41","195,1,3,3,24|c58,20|r34,27|r29,97","145,1,4,4,80|c49,13|r38,90|r62,51","143,0,4,4,16|c32,94|r26,10|c56,22|r73,76","199,0,2,3,104|c79,82|r66,95","190,0,3,3,56|c37,96|r55,67|r40,51","185,1,3,3,144|c77,39|r39,53","219,0,3,3,112|c78,60|r51,15","178,1,3,3,48|c37,53|r69,36|r55,77","166,1,3,3,24|c30,63|r71,89|r54,92","153,1,4,4,8|c68,32|r78,59|c38,89|r30,12","185,0,2,2,120|c77,69|r54,85","194,0,4,4,64|c42,50|r65,35|r73,52","201,1,3,3,208|c57,54|r64,19","201,0,3,4,72|c67,11|r39,21|r72,96","195,1,3,3,40|c46,48|r53,91|r37,70","155,1,3,3,16|c58,20|r24,21|r79,51","166,1,4,4,16|c38,58|r64,51|r23,23|r59,70","212,0,2,2,248|c22,101|r58,32","211,0,3,3,24|c55,86|r30,75|c66,59","172,1,3,3,120|c73,41|r34,75","199,0,3,3,80|c23,54|r72,33","189,1,3,3,136|c46,53|r40,21|r69,42","160,1,4,4,8|c21,101|r27,38|c46,92","150,1,5,5,8|c40,98|r80,25|c47,20|r25,67","200,0,2,2,160|c31,62|r79,84","180,0,3,3,16|c77,41|r50,75|r55,91","181,1,3,3,136|c64,29|r52,17","211,0,4,4,32|c76,18|r57,27","178,1,3,3,144|c39,64|r21,26|r61,68","158,0,4,4,56|c48,75|r58,35|r40,48","168,1,4,4,24|c32,89|r46,28|r33,53|r52,96","206,0,2,2,200|c76,38|r44,67","185,0,3,3,16|c80,103|r35,72|c66,46","170,1,3,3,168|c37,25|r34,87","191,0,3,3,88|c77,79|r48,74","171,1,4,4,88|c57,47|r47,86|r26,26","159,0,5,5,56|c69,35|r64,104|r68,68","157,0,4,4,8|c62,66|r49,101|r21,93|r35,77","215,0,3,3,96|c25,57|r55,86","211,0,3,4,8|c65,96|r26,94|c25,56","207,1,3,3,120|c22,34|r27,95","182,0,3,3,128|c77,62|r61,58","188,1,3,3,8|c58,26|r56,84|c59,55","147,0,5,5,24|c59,29|r66,10|r73,61","145,0,5,5,8|c57,11|r34,71|c60,95|r67,28","205,0,3,3,80|c35,32|r51,10","189,0,5,5,8|c55,59|r64,87|c26,104","205,1,3,3,376|c72,30|r76,54","185,0,2,4,56|c27,61|r70,12","186,1,4,4,24|c73,77|r25,94|r41,99","143,1,4,4,8|c34,97|r29,38|c68,13","169,0,4,4,8|c55,14|r20,66|r79,27|r30,101","217,0,2,2,200|c65,104|r58,53","205,0,3,3,136|c53,42|r23,90|r75,55","201,1,3,3,240|c75,86|r27,37","180,0,4,4,96|c20,55|r62,85","205,1,3,3,8|c39,37|r47,64|c68,51","144,0,4,4,24|c45,13|r57,73|r73,15","154,1,5,5,8|c21,63|r78,48|r68,88|c62,39","218,0,3,3,176|c74,71|r52,68","198,0,3,3,64|c25,35|r70,86|r73,67","177,1,3,3,224|c24,53|r32,88","184,0,3,3,80|c75,64|r62,93","171,1,4,4,72|c74,94|r63,28|r47,56","161,1,3,3,48|c54,38|r48,56|r26,82","146,1,4,4,32|c23,85|r50,44|r67,16|r34,33","200,0,3,3,248|c37,43|r40,89","216,0,5,5,16|c36,43|r21,89|c50,85","198,1,3,3,168|c21,23|r53,93","186,0,3,3,64|c20,104|r38,95","195,1,3,3,72|c79,93|r51,31|r27,17","160,1,3,3,40|c77,25|r39,30|r49,49","170,1,4,4,8|c40,19|r64,78|r36,78|r54,95","197,0,3,3,128|c23,75|r28,17","209,0,4,4,72|c45,90|r77,61|r38,56","194,1,3,3,168|c68,61|r28,95","204,0,2,2,88|c21,92|r40,88","209,1,3,4,56|c31,21|r58,30|r78,43","144,1,5,5,8|c57,94|r35,14|r36,59","153,0,4,4,8|c59,53|r32,57|c47,76|r69,14","186,0,3,4,64|c26,94|r48,22","186,0,4,4,72|c67,40|r57,59|r30,38","192,1,4,4,96|c25,21|r47,33","195,0,2,2,176|c20,58|r67,59","171,1,3,3,16|c55,98|r38,15|r76,83","142,1,5,5,8|c56,101|r58,53|c22,87","169,0,5,5,16|c52,98|r57,72|r35,93|r44,30","204,0,3,3,248|c46,40|r42,91","194,0,3,3,48|c32,23|r64,45|r33,96","189,1,3,3,176|c26,93|r31,38","198,0,3,3,64|c78,104|r61,103","188,1,3,3,120|c66,66|r68,102|r51,91","147,0,3,4,40|c38,38|r76,75|c45,63","170,0,4,4,8|c35,58|r62,27|r45,72|r50,94","212,0,2,2,272|c59,17|r78,37","213,0,3,4,8|c21,82|r41,73|c24,24","200,1,3,3,208|c68,22|r49,103","193,0,2,2,56|c23,54|r76,100","178,1,4,4,32|c26,42|r50,15|r39,102","148,1,3,4,16|c23,84|r74,18|r67,72","141,1,5,5,8|c74,54|r43,87|r24,105|r66,102","205,0,3,3,240|c37,28|r45,83","184,0,3,4,40|c31,46|r61,83|r67,14","196,1,3,3,248|c79,45|r33,103","194,0,2,3,64|c76,48|r58,18","184,1,5,5,8|c68,26|r63,10|c56,67","158,0,4,4,24|c67,81|r51,43|r76,13","156,0,5,5,8|c37,58|r22,33|r30,17|c42,89","181,0,3,3,160|c30,67|r52,26","197,0,3,3,112|c53,22|r66,62|r55,98","178,1,3,3,280|c78,82|r29,33","214,0,2,4,120|c23,53|r30,21","181,1,4,4,16|c41,30|r72,97|c24,61","154,0,4,4,24|c63,85|r50,39|r26,100","141,0,4,4,8|c79,100|r53,66|r37,26|r31,57","194,0,3,3,192|c39,97|r45,80","182,0,4,4,16|c24,23|r29,98|c53,25","205,1,3,3,152|c42,49|r46,90","219,0,3,3,136|c70,74|r55,69","197,1,5,5,16|c70,13|r28,71|r55,67","168,0,4,4,8|c52,44|r23,53|c60,95","154,1,4,4,16|c41,69|r53,45|r29,83|r21,32","202,0,3,3,248|c39,52|r74,95","216,0,4,4,40|c37,56|r54,38|r50,103","198,1,3,3,288|c21,12|r25,50","185,0,3,4,56|c23,56|r52,16","182,1,4,4,88|c55,22|r43,43|r58,103","162,0,4,4,8|c71,79|r38,28|r62,98","168,0,5,5,16|c40,58|r31,20|r47,15|r73,59","205,0,3,3,256|c54,25|r72,86","182,0,3,3,40|c75,21|r31,24|r49,55","179,1,3,3,72|c40,63|r80,68","205,0,4,4,24|c36,18|r28,61|c71,14","208,1,3,3,240|c67,16|r46,35|r38,65","149,1,4,4,56|c48,88|r38,51|r63,56","168,1,4,4,8|c36,36|r73,47|c60,79|r31,54","183,0,2,2,176|c46,96|r61,88","191,0,3,4,8|c44,84|r74,30|c29,43","183,1,3,3,144|c58,51|r29,90","199,0,2,2,104|c80,59|r29,19","175,1,3,3,24|c74,65|r32,65|c50,30","168,1,4,4,24|c73,49|r43,12|r20,22","156,0,5,5,8|c44,46|r57,63|r73,56|c65,89","200,0,3,3,240|c77,12|r34,77","216,0,4,4,40|c24,39|r66,13|r72,44","203,1,3,3,160|c52,13|r65,42","184,0,3,3,64|c79,68|r72,95","182,1,3,3,64|c71,28|r47,33|r35,75","157,1,3,3,80|c78,40|r37,81|r53,23","151,0,5,5,8|c58,98|r63,74|c57,22|c52,38","197,0,3,3,264|c31,92|r66,85","182,0,4,4,16|c63,81|r34,63|c48,26","175,1,3,3,72|c56,13|r41,25","212,0,3,3,8|c78,39|r36,97|c44,43","173,1,4,4,8|c73,23|r53,91|c71,56","144,0,4,4,16|c28,28|r56,19|r25,85","153,1,4,4,16|c22,102|r52,61|r41,13|r51,91","194,0,2,2,184|c72,96|r67,31","184,0,3,3,24|c59,99|r61,62|c72,74","199,1,3,3,272|c35,96|r68,91","208,0,3,4,88|c21,57|r63,71","195,1,3,3,96|c27,35|r79,43|r42,77","162,0,4,4,64|c54,98|r39,14|r25,55","152,0,4,4,16|c30,17|r40,46|r65,27|r21,100","211,0,2,2,272|c40,23|r23,90","186,0,4,4,8|c60,19|r68,95|c37,61","187,1,3,3,192|c62,15|r42,16","207,0,2,3,184|c77,49|r37,49","180,1,3,3,88|c78,86|r21,89|r50,13","144,1,4,4,144|c49,12|r63,75|r54,92","168,0,5,5,8|c52,43|r33,36|c34,83|r68,62","192,0,4,4,168|c59,47|r52,102","210,0,4,4,8|c65,92|r50,81|c73,25","202,1,3,3,144|c48,84|r25,17","189,0,3,3,120|c26,63|r71,65","176,1,4,4,8|c69,50|r40,24|c26,58","146,1,3,3,104|c49,90|r75,17|r47,27","155,0,5,5,8|c33,12|r64,87|r45,90|r20,97","181,0,2,3,104|c23,62|r58,64","203,0,3,4,136|c40,84|r41,47|r22,58","187,1,3,3,120|c47,64|r36,19","218,0,3,3,48|c25,99|r41,99","175,1,3,3,16|c71,64|r34,20|c61,94","157,1,4,4,8|c24,63|r43,22|r46,67","166,0,4,4,24|c42,92|r49,50|r49,72|r78,32","188,0,3,4,168|c22,37|r49,79","192,0,5,5,8|c37,92|r48,48|c63,92","189,1,3,3,296|c48,76|r32,54","201,0,3,3,184|c79,63|r24,82","190,1,4,4,40|c31,66|r46,28|r66,14","143,1,3,3,56|c46,62|r65,97|r72,56","169,0,5,5,8|c35,86|r33,68|r60,75|r31,19","215,0,3,3,336|c58,48|r51,21","212,0,3,3,16|c73,23|r26,37|c40,49","209,1,3,3,280|c62,79|r78,98","197,0,3,3,160|c20,65|r63,53","197,1,3,3,40|c28,30|r71,41|c45,48","145,1,5,5,8|c76,32|r73,62|r32,91","169,0,4,4,32|c39,12|r51,59|r33,78|r79,91","184,0,3,3,248|c31,20|r56,59","194,0,5,5,16|c50,47|r43,26|c34,58","186,1,3,3,216|c33,96|r37,53","213,0,2,2,144|c22,86|r39,82","208,1,5,5,8|c55,73|r21,52|c29,96","160,1,3,3,16|c57,68|r75,78|c26,81","144,0,5,5,8|c46,63|r47,39|r31,52|c38,21","189,0,3,3,168|c22,43|r45,77","207,0,3,3,64|c31,94|r43,39|r25,58","182,1,3,3,344|c70,43|r52,22","183,0,3,3,64|c76,47|r66,23","175,1,3,3,80|c35,98|r64,43|r54,104","162,0,3,3,24|c32,25|r68,33|r64,74","163,0,5,5,8|c58,63|r51,97|r45,25|r76,36","206,0,3,3,136|c73,40|r46,14","208,0,5,5,32|c52,28|r23,79|c39,38","192,1,3,3,192|c30,75|r70,70","190,0,3,3,80|c21,92|r37,92","180,1,3,3,48|c77,85|r68,68|c25,84","167,1,3,3,40|c59,39|r28,58|r58,19","162,1,4,4,16|c78,96|r59,34|c62,16|r32,76","199,0,3,3,168|c31,48|r70,102","214,0,3,3,64|c57,86|r62,10|r39,57","176,1,3,3,64|c49,63|r67,100","185,0,4,4,80|c58,42|r77,48|r73,93","192,1,3,3,64|c74,11|r66,70|r69,43","158,1,4,4,40|c31,21|r26,101|r77,87","159,0,5,5,8|c61,96|r62,41|c57,57|r23,53","180,0,3,3,136|c50,57|r69,11","201,0,3,3,96|c29,42|r75,43|r43,100","192,1,3,3,128|c46,92|r46,72","182,0,3,3,120|c23,65|r41,82","200,1,3,3,32|c54,18|r47,48|c38,11","142,1,4,4,24|c31,32|r29,58|c63,87","144,1,4,4,8|c21,40|r37,65|r79,97|r74,61","208,0,3,3,240|c28,12|r62,93","198,0,4,4,8|c61,70|r25,28|c37,87","209,1,3,3,264|c57,28|r78,71","195,0,4,4,48|c48,76|r28,73|r60,97","177,1,3,3,112|c27,102|r38,81|r79,44","145,1,3,3,8|c52,77|r21,84|c23,32","168,0,5,5,8|c70,91|r57,70|r64,52|r43,46","188,0,2,3,152|c22,86|r23,65","208,0,4,4,56|c44,28|r45,47|r45,83","200,1,3,3,144|c44,26|r21,33","182,0,2,3,80|c22,89|r41,78","186,1,3,3,40|c26,30|r50,11|r72,74","166,1,3,3,192|c33,69|r76,20|r51,12","149,0,5,5,8|c64,55|r24,71|c46,78|r73,15","181,0,2,2,248|c67,64|r39,48","217,0,3,4,88|c23,99|r44,37|r20,65","174,1,3,3,408|c42,93|r50,72","183,0,2,2,168|c23,76|r39,73","202,1,3,3,56|c78,40|r39,86|r54,73","164,0,3,3,32|c26,28|r78,80|r66,67","142,1,5,5,8|c66,61|r25,50|c50,82|r45,28","188,0,3,3,80|c79,57|r74,38","182,0,4,4,32|c61,15|r63,104|r22,29","195,1,3,3,160|c70,52|r52,74","193,0,4,4,8|c26,54|r48,53","185,1,3,3,24|c30,86|r63,51|c32,14","162,0,4,4,16|c31,91|r60,91|c60,15","141,0,5,5,8|c31,79|r47,61|r64,64|r64,45","199,0,2,2,104|c39,65|r63,47","187,0,3,3,48|c74,85|r73,31|r36,29","203,1,3,3,168|c65,61|r44,31","185,0,3,3,184|c80,56|r30,47"]};
+var D0=Date.UTC(2027,0,1);
+function decS(s){var a=s.split("|"),h=a[0].split(",");return{lam:h[0]/10,wall:+h[1],par:+h[2],duo:+h[3],n:+h[4],b:a.slice(1).map(function(x){var p=x.slice(1).split(",");return{t:x[0],x:+p[0],y:+p[1]}})}}
+var CHAP=[["しずかな入り江","舟のまわりの波を消す。まずはひとつ"],["鈴の浮き","こんどは反対。鈴を大きくゆらして鳴らす"],["舟と鈴","消すところと、ゆらすところを同時に"],["高さをかえる","近い岸の波は強い。高さをそろえないと消えない"],["石垣の港","上の石垣で波がはね返る。見えない3つめの波"],["大しけ","波がこまかい。舟も鈴も多い"]];
+function qStage(q){var m=/^s(\d{1,2})$/.exec(q||"");if(m&&+m[1]<DATA.st.length)return decS(DATA.st[+m[1]]);m=/^d(\d{4})(\d{2})(\d{2})$/.exec(q||"");if(m){var i=Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-D0)/864e5);if(i<0)return null;return decS(DATA.d[i%DATA.d.length])}return null}
+// ===== END ENGINE =====
+var SITE="https://naginominato.pages.dev/",PROJECT="naginominato",SITE_NAME="なぎの港",ATSU="https://atsumaru-7sn.pages.dev/",TGR="https://tsunagaru-578.pages.dev/",MATOME="https://matome-2f7.pages.dev/";
+var HF="'Kaisei Opti','Hiragino Mincho ProN',serif",GF="'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif";
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,DPR=Math.min(2,window.devicePixelRatio||1);
+var PCOL=["#2e5fa8","#dd6634"],PNAME=["藍","朱"],HN=["小","中","大"];
+function $(i){return document.getElementById(i)}
+function atsuUrl(w){return ATSU+"?from="+PROJECT+"_"+w}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
+function copy(t){function ok(){toast("コピーしました")}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("コピーできませんでした")}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function cleanTxt(s,n){return String(s||"").replace(/[\r\n\t<>&"']/g," ").trim().slice(0,n)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function myName(){try{return cleanTxt(localStorage.getItem("lp_nm")||"",10)}catch(e){return""}}
+function setName(n){try{localStorage.setItem("lp_nm",n)}catch(e){}}
+function mkCv(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function jst(){return new Date(Date.now()+9*3600e3)}
+function todayStr(){var d=jst();return d.getUTCFullYear()+"."+(d.getUTCMonth()+1)+"."+d.getUTCDate()}
+function todayQ(){var d=jst();return"d"+d.getUTCFullYear()+("0"+(d.getUTCMonth()+1)).slice(-2)+("0"+d.getUTCDate()).slice(-2)}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function starTxt(n){return"★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function qLabel(q){var m=/^s(\d+)$/.exec(q);if(m){var i=+m[1];return CHAP[Math.floor(i/5)][0]+" "+(Math.floor(i/5)+1)+"-"+(i%5+1)}m=/^d\d{4}(\d{2})(\d{2})$/.exec(q);if(m)return(+m[1])+"月"+(+m[2])+"日の港";return"港"}
+function modeTxt(m){return m===2?"ふたりで":"ひとりで"}
+function parOf(S,m){return m===2?S.duo:S.par}
+function starsOf(mv,par,hints){var s=mv<=par?3:mv<=par+2?2:1;if(hints>=2)s=1;else if(hints===1)s=Math.min(s,2);return s}
+var ST={st:{},hist:[],snd:true,mode:1,clears:0};
+try{var sv=JSON.parse(localStorage.getItem("nagi_v1")||"null");if(sv&&typeof sv==="object"){ST.st=sv.st||{};ST.hist=Array.isArray(sv.hist)?sv.hist:[];ST.snd=sv.snd!==false;ST.mode=sv.mode===2?2:1;ST.clears=+sv.clears||0}}catch(e){}
+function save(){try{localStorage.setItem("nagi_v1",JSON.stringify(ST))}catch(e){}}
+
+// ----- 音 -----
+var AC=null;
+function snd(k){if(!ST.snd)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var t=AC.currentTime;
+ function tone(f0,f1,dur,type,vol,delay){var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t+delay);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+delay+dur);g.gain.setValueAtTime(0,t+delay);g.gain.linearRampToValueAtTime(vol,t+delay+.01);g.gain.exponentialRampToValueAtTime(.0008,t+delay+dur);o.connect(g);g.connect(AC.destination);o.start(t+delay);o.stop(t+delay+dur+.05)}
+ if(k==="tick")tone(1400,0,.03,"square",.025,0);
+ else if(k==="put"){tone(520,180,.22,"sine",.16,0);tone(900,400,.12,"sine",.05,.02)}
+ else if(k==="bell"){tone(1320,0,1.1,"triangle",.09,0);tone(1985,0,.8,"sine",.05,0)}
+ else if(k==="clear"){[523,659,784,1047].forEach(function(f,i){tone(f,0,1.2,"triangle",.07,i*.11)})}
+ else if(k==="pass")tone(300,260,.12,"sine",.06,0)}catch(e){}}
+function sndIcon(){$("sndB").innerHTML=ST.snd?'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
+$("sndB").onclick=function(){ST.snd=!ST.snd;save();sndIcon();if(ST.snd)snd("put")};
+function buzz(n){try{if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
+
+// ----- 波の描画 -----
+function mkField(gx,gy){return{gx:gx,gy:gy,F:[[new Float32Array(gx*gy),new Float32Array(gx*gy)],[new Float32Array(gx*gy),new Float32Array(gx*gy)]],A:new Float32Array(gx*gy),img:null,oc:null}}
+function fillSide(fd,S,side,c){var gx=fd.gx,gy=fd.gy,re=fd.F[side][0],im=fd.F[side][1],sx=WW/gx,sy=WH/gy;
+ for(var j=0;j<gy;j++){var y=(j+.5)*sy;for(var i=0;i<gx;i++){var v=srcC(S,side,c,(i+.5)*sx,y),o=j*gx+i;re[o]=v[0];im[o]=v[1]}}
+ var A=fd.A,L=fd.F[0],R=fd.F[1];for(var o=0;o<gx*gy;o++){var a=L[0][o]+R[0][o],b=L[1][o]+R[1][o];A[o]=Math.sqrt(a*a+b*b)}}
+var WC={d:[10,58,72],l:[132,206,204],f:[238,248,244]};
+function paintWater(fd,t,map){var gx=fd.gx,gy=fd.gy;if(!fd.oc){fd.oc=mkCv(gx,gy);fd.img=fd.oc.getContext("2d").createImageData(gx,gy)}
+ var d=fd.img.data,L=fd.F[0],R=fd.F[1],cs=Math.cos(t),sn=Math.sin(t),H=new Float32Array(gx*gy),o;
+ for(o=0;o<gx*gy;o++)H[o]=(L[0][o]+R[0][o])*cs+(L[1][o]+R[1][o])*sn;
+ for(var j=0;j<gy;j++)for(var i=0;i<gx;i++){o=j*gx+i;var r,g,b,p=o*4;
+  if(map){var a=Math.min(1,Math.sqrt(fd.A[o]/1.6)),ok=fd.A[o]<=CT;r=12+a*230;g=40+a*175;b=62+a*60;if(ok){r=r*.6+20;g=g*.6+70;b=b*.6+60}
+   var e=Math.abs(fd.A[o]-RT);if(e<.03){r=240;g=200;b=110}}
+  else{var h=H[o],up=H[o-(j>0?gx:0)],dn=H[o+(j<gy-1?gx:0)],lf=H[o-(i>0?1:0)],rt=H[o+(i<gx-1?1:0)],sl=(up-dn)*.6+(lf-rt)*.25,k=Math.max(0,Math.min(1,.46+h*.3+sl*.22));
+   r=WC.d[0]+(WC.l[0]-WC.d[0])*k;g=WC.d[1]+(WC.l[1]-WC.d[1])*k;b=WC.d[2]+(WC.l[2]-WC.d[2])*k;var fm=Math.max(0,h-1.15)*1.2;if(fm>0){fm=Math.min(.75,fm);r+=(WC.f[0]-r)*fm;g+=(WC.f[1]-g)*fm;b+=(WC.f[2]-b)*fm}}
+  d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}
+ fd.oc.getContext("2d").putImageData(fd.img,0,0);return H}
+function hAt(fd,H,x,y){var i=Math.max(0,Math.min(fd.gx-1,Math.floor(x/WW*fd.gx))),j=Math.max(0,Math.min(fd.gy-1,Math.floor(y/WH*fd.gy)));return H[j*fd.gx+i]}
+// 港ぜんぶを描く。o: {S,L,R,fd,t,map,act:[bool,bool],hint,glow,s,W,H}
+function drawHarbor(c,o){var s=o.s,S=o.S,fd=o.fd,H=paintWater(fd,o.t,o.map);c.save();c.imageSmoothingEnabled=true;c.drawImage(fd.oc,0,0,WW*s,WH*s);
+ // 上：石垣 or 沖
+ if(S.wall){c.fillStyle="#7d7a70";c.fillRect(0,0,WW*s,3.2*s);for(var k=0;k<14;k++){var sx=(k*7.4+(k%2?3:0))*s;c.fillStyle=k%3?"#948f82":"#a8a295";rr(c,sx,.3*s,6.8*s,2.6*s,.9*s);c.fill()}c.fillStyle="rgba(0,0,0,.25)";c.fillRect(0,3.2*s,WW*s,.5*s)}
+ else{var g=c.createLinearGradient(0,0,0,9*s);g.addColorStop(0,"rgba(4,24,32,.55)");g.addColorStop(1,"rgba(4,24,32,0)");c.fillStyle=g;c.fillRect(0,0,WW*s,9*s);c.fillStyle="rgba(255,255,255,.75)";c.font="700 "+(3.2*s)+"px "+HF;c.textAlign="center";c.textBaseline="top";c.fillText("沖",WW/2*s,1*s)}
+ // 下：浜
+ var by=WH-3.4;c.fillStyle="#e9d9b3";c.beginPath();c.moveTo(0,WH*s);c.lineTo(0,by*s);for(var x=0;x<=WW;x+=5)c.lineTo(x*s,(by+Math.sin(x*.35+o.t*.5)*.5)*s);c.lineTo(WW*s,WH*s);c.closePath();c.fill();c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=.5*s;c.stroke();
+ // 岸
+ for(var sd=0;sd<2;sd++){var wx=sd?WW-3:0;var wg=c.createLinearGradient(wx*s,0,(wx+3)*s,0);wg.addColorStop(0,sd?"#7a5432":"#5b3c22");wg.addColorStop(1,sd?"#5b3c22":"#7a5432");c.fillStyle=wg;c.fillRect(wx*s,0,3*s,WH*s);
+  c.fillStyle="rgba(255,255,255,.35)";for(var q=0;q<NS;q++){c.beginPath();c.arc((sd?WW-1.5:1.5)*s,slotY(q)*s,.45*s,0,7);c.fill()}}
+ // ヒントの位置
+ if(o.hint&&o.hint.k==="p"){var hy=slotY(o.hint.v),hx=o.hint.side?WW-4.5:4.5;c.save();c.setLineDash([1.2*s,1*s]);c.strokeStyle="#f3d27a";c.lineWidth=.7*s;rr(c,(hx-3.5)*s,(hy-4.5)*s,7*s,9*s,1.6*s);c.stroke();c.restore()}
+ // 波おこし
+ [o.L,o.R].forEach(function(cf,sd){var y=slotY(cf.p),x=sd?WW-6.2:0,act=!o.act||o.act[sd];c.save();c.globalAlpha=act?1:.5;
+  if(act&&o.act&&o.turnGlow===sd){c.fillStyle=sd?"rgba(221,102,52,.35)":"rgba(46,95,168,.35)";c.beginPath();c.arc((sd?WW-3:3)*s,y*s,8.5*s,0,7);c.fill()}
+  c.fillStyle="rgba(0,0,0,.3)";rr(c,(x+.4)*s,(y-4.6)*s,6.2*s,9.6*s,1.4*s);c.fill();c.fillStyle=PCOL[sd];rr(c,x*s,(y-5)*s,6.2*s,9.6*s,1.4*s);c.fill();
+  c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=.55*s;c.beginPath();for(var z=0;z<cf.h;z++){var yy=y-2.6+z*2.6;c.moveTo((x+1.2)*s,yy*s);c.quadraticCurveTo((x+2.3)*s,(yy-1.1)*s,(x+3.1)*s,yy*s);c.quadraticCurveTo((x+3.9)*s,(yy+1.1)*s,(x+5)*s,yy*s)}c.stroke();
+  // タイミングの印
+  var a=-Math.PI/2+cf.f*Math.PI/4,cx=(sd?x-2.2:x+8.4)*s,cy=y*s;c.fillStyle="rgba(255,255,255,.9)";c.beginPath();c.arc(cx,cy,1.9*s,0,7);c.fill();c.strokeStyle=PCOL[sd];c.lineWidth=.5*s;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*1.5*s,cy+Math.sin(a)*1.5*s);c.stroke();c.restore()});
+ // 舟と鈴
+ S.b.forEach(function(b,qi){var v=ampAt(S,o.L,o.R,b.x,b.y),ok=okB(b,v),h=hAt(fd,H,b.x,b.y),h2=hAt(fd,H,b.x+2,b.y),bob=RM?0:h*1.1,tilt=RM?0:(h2-h)*.35,x=b.x*s,y=(b.y-bob)*s;
+  // メーター
+  var R0=6.6*s,frac=Math.min(1,v/1.5),th=(b.t==="c"?CT:RT)/1.5;c.lineCap="round";c.lineWidth=1.1*s;c.strokeStyle="rgba(0,20,28,.35)";c.beginPath();c.arc(b.x*s,b.y*s,R0,0,7);c.stroke();
+  c.strokeStyle=ok?(b.t==="c"?"#8be3b0":"#f6c948"):"rgba(255,255,255,.88)";c.beginPath();c.arc(b.x*s,b.y*s,R0,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);c.stroke();
+  var ta=-Math.PI/2+th*Math.PI*2;c.strokeStyle=b.t==="c"?"#8be3b0":"#f6c948";c.lineWidth=.6*s;c.beginPath();c.moveTo(b.x*s+Math.cos(ta)*(R0-1.4*s),b.y*s+Math.sin(ta)*(R0-1.4*s));c.lineTo(b.x*s+Math.cos(ta)*(R0+1.4*s),b.y*s+Math.sin(ta)*(R0+1.4*s));c.stroke();c.lineCap="butt";
+  c.save();c.translate(x,y);c.rotate(tilt);
+  if(b.t==="c"){// 舟
+   if(ok){var gl=c.createRadialGradient(1.2*s,-3.6*s,0,1.2*s,-3.6*s,5*s);gl.addColorStop(0,"rgba(255,220,120,.7)");gl.addColorStop(1,"rgba(255,220,120,0)");c.fillStyle=gl;c.beginPath();c.arc(1.2*s,-3.6*s,5*s,0,7);c.fill()}
+   c.fillStyle="rgba(0,25,35,.3)";c.beginPath();c.ellipse(0,1.6*s,4.6*s,1.2*s,0,0,7);c.fill();
+   c.fillStyle="#6a4425";c.beginPath();c.moveTo(-4.4*s,-.4*s);c.lineTo(4.6*s,-.9*s);c.quadraticCurveTo(3.6*s,1.8*s,0,1.8*s);c.quadraticCurveTo(-3.2*s,1.8*s,-4.4*s,-.4*s);c.fill();
+   c.fillStyle="#9a6a3c";c.fillRect(-3.8*s,-1*s,8*s,.8*s);
+   c.strokeStyle="#3b2614";c.lineWidth=.4*s;c.beginPath();c.moveTo(1.2*s,-1*s);c.lineTo(1.2*s,-3*s);c.stroke();
+   c.fillStyle=ok?"#ffd36a":"#cfc7b6";rr(c,.2*s,-4.9*s,2*s,2.4*s,.8*s);c.fill();c.fillStyle="#3b2614";c.fillRect(.4*s,-5.1*s,1.6*s,.4*s)}
+  else{// 鈴の浮き
+   if(ok&&!RM){var pr=(o.t*1.3)%(Math.PI*2)/(Math.PI*2);c.strokeStyle="rgba(246,201,72,"+(.8*(1-pr))+")";c.lineWidth=.5*s;c.beginPath();c.arc(0,-2*s,(3+pr*4)*s,0,7);c.stroke()}
+   c.fillStyle="rgba(0,25,35,.3)";c.beginPath();c.ellipse(0,1.5*s,3.4*s,1*s,0,0,7);c.fill();
+   c.fillStyle="#f4efe6";c.beginPath();c.moveTo(-3*s,.8*s);c.lineTo(3*s,.8*s);c.lineTo(1.6*s,-2.4*s);c.lineTo(-1.6*s,-2.4*s);c.closePath();c.fill();
+   c.fillStyle="#d9503a";c.beginPath();c.moveTo(-2.4*s,-.6*s);c.lineTo(2.4*s,-.6*s);c.lineTo(1.9*s,-1.7*s);c.lineTo(-1.9*s,-1.7*s);c.closePath();c.fill();
+   var sw=ok&&!RM?Math.sin(o.t*3)*.35:0;c.save();c.translate(0,-2.6*s);c.rotate(sw);c.fillStyle=ok?"#f2c23c":"#b9a46a";c.beginPath();c.arc(0,-1.4*s,1.5*s,Math.PI,0);c.lineTo(1.7*s,0);c.lineTo(-1.7*s,0);c.closePath();c.fill();c.fillStyle="#5b4410";c.beginPath();c.arc(0,.3*s,.5*s,0,7);c.fill();c.restore()}
+  c.restore()});
+ if(o.glow){c.fillStyle="rgba(255,236,170,"+(o.glow*.22)+")";c.fillRect(0,0,WW*s,WH*s)}
+ c.restore();return H}
+
+// ----- 画面 -----
+var SCR=["s-home","s-stages","s-play","s-res","s-view"];
+function show(id){$("toast").classList.remove("on");SCR.forEach(function(s){var e=$(s);e.hidden=s!==id;if(s===id){e.classList.remove("scr");void e.offsetWidth;e.classList.add("scr")}});window.scrollTo(0,0);HERO.on=id==="s-home";if(HERO.on)heroGo();VW.on=id==="s-view"||id==="s-res"}
+function goHome(){renderHome();show("s-home")}
+document.querySelectorAll(".bk").forEach(function(b){b.onclick=function(){if(!$("s-play").hidden&&PG&&/^s/.test(PG.q))openStages();else goHome()}});
+
+// ----- 遊ぶ -----
+var PG=null,PF=null,PV={cv:null,raf:0,t0:performance.now()};
+function curCfg(sd){var c=sd?PG.R:PG.L;return PG.pv&&PG.pv.side===sd?PG.pv.c:c}
+function playQ(q,mode){var S=qStage(q);if(!S){toast("この港は見つかりませんでした");return}
+ PG={q:q,S:S,mode:mode||ST.mode,L:{p:START.p,f:START.f,h:START.h},R:{p:START.p,f:START.f,h:START.h},moves:0,turn:0,t0:Date.now(),hints:0,hint:null,map:false,done:false,pv:null,sols:null,log:[]};
+ $("pTtl").textContent=qLabel(q);show("s-play");buildPans();sizePlay();refreshField(2);renderPlay();startLoop()}
+function resetPG(){playQ(PG.q,PG.mode)}
+function sizePlay(){var cv=$("pcv"),w=cv.clientWidth||340;PV.s=w/WW*DPR;cv.width=Math.round(w*DPR);cv.height=Math.round(w*WH/WW*DPR);cv.style.height=(w*WH/WW)+"px";var g=Math.round(Math.min(140,Math.max(90,w/3)));if(!PF||PF.gx!==g)PF=mkField(g,Math.round(g*WH/WW))}
+function refreshField(which){if(which===0||which===2)fillSide(PF,PG.S,0,curCfg(0));if(which===1||which===2)fillSide(PF,PG.S,1,curCfg(1))}
+function canAct(sd){if(!PG||PG.done)return false;return PG.mode===1||PG.turn===sd}
+function startLoop(){if(PV.raf)return;var fr=function(now){PV.raf=0;if($("s-play").hidden)return;drawPlay(now);PV.raf=requestAnimationFrame(fr)};PV.raf=requestAnimationFrame(fr)}
+function drawPlay(now){var c=$("pcv").getContext("2d"),t=RM?1.1:(now-PV.t0)/1000*3.6;c.setTransform(1,0,0,1,0,0);
+ var glow=PG.doneAt?Math.max(0,1-(now-PG.doneAt)/1400):0;
+ drawHarbor(c,{S:PG.S,L:curCfg(0),R:curCfg(1),fd:PF,t:t,map:PG.map,act:[canAct(0),canAct(1)],turnGlow:PG.mode===2&&!PG.done?PG.turn:-1,hint:PG.hint,glow:glow,s:PV.s});
+ if(!PG.done&&(!drawPlay.l||now-drawPlay.l>500)){drawPlay.l=now;$("pTm").textContent=fmtT((Date.now()-PG.t0)/1000)}}
+function okCount(){var S=PG.S,n=0;S.b.forEach(function(b){if(okB(b,ampAt(S,curCfg(0),curCfg(1),b.x,b.y)))n++});return n}
+function renderPlay(){var S=PG.S;$("pMv").textContent=PG.moves;$("pPar").textContent="目安 "+parOf(S,PG.mode)+"手";$("pOk").textContent="そろった "+okCount()+"/"+S.b.length;
+ document.querySelectorAll("#modeSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.m===PG.mode)});
+ var tb=$("turnB");if(PG.mode===2&&!PG.done){tb.hidden=false;tb.className="turn t"+PG.turn;tb.textContent=PNAME[PG.turn]+"の番（"+(PG.turn?"右":"左")+"の岸）　1つ変えるか、パス"}else tb.hidden=true;
+ [0,1].forEach(function(sd){var p=$("pan"+sd);if(!p)return;p.classList.toggle("off",!canAct(sd));p.classList.toggle("act",PG.mode===2&&PG.turn===sd&&!PG.done);var cf=curCfg(sd);drawDial(sd,cf.f);
+  p.querySelectorAll(".hts button").forEach(function(b){b.classList.toggle("on",+b.dataset.h===cf.h);b.classList.toggle("hint",!!(PG.hint&&PG.hint.side===sd&&PG.hint.k==="h"&&PG.hint.v===+b.dataset.h))});
+  p.querySelector(".dial").classList.toggle("hint",!!(PG.hint&&PG.hint.side===sd&&PG.hint.k==="f"));
+  p.querySelector(".pass").hidden=PG.mode!==2;p.querySelector(".fv").textContent=cf.f+"/8"});
+ $("tMap").classList.toggle("on",PG.map)}
+function buildPans(){var h="";[0,1].forEach(function(sd){h+='<div class="pan p'+sd+'" id="pan'+sd+'"><h4><i></i>'+PNAME[sd]+'の波おこし</h4><div class="dialw"><svg class="dial" viewBox="0 0 100 100" id="dial'+sd+'" role="slider" aria-label="'+PNAME[sd]+'のタイミング"></svg><div class="dl">タイミング<b class="fv">0/8</b>まわして<br>ずらす</div></div><div class="hts">'+[1,2,3].map(function(k){return'<button data-h="'+k+'"><svg viewBox="0 0 26 12"><path d="M2 6q2.75 '+(-k*1.6)+' 5.5 0t5.5 0 5.5 0 5.5 0" transform="translate(0 0)"/></svg>'+HN[k-1]+'</button>'}).join("")+'</div><button class="pass">パス（1手）</button></div>'});
+ $("pans").innerHTML=h;
+ [0,1].forEach(function(sd){var p=$("pan"+sd);p.querySelectorAll(".hts button").forEach(function(b){b.onclick=function(){if(!canAct(sd))return;var c=sd?PG.R:PG.L,v=+b.dataset.h;if(c.h===v)return;commit(sd,{p:c.p,f:c.f,h:v},"h")}});
+  p.querySelector(".pass").onclick=function(){if(!canAct(sd)||PG.mode!==2)return;PG.moves++;PG.log.push(sd+"-");snd("pass");nextTurn();renderPlay()};bindDial(sd)})}
+function drawDial(sd,f){var e=$("dial"+sd),col=PCOL[sd],h='<circle cx="50" cy="50" r="40" fill="#f6f1e6" stroke="'+col+'" stroke-opacity=".3" stroke-width="3"/>';
+ for(var k=0;k<8;k++){var a=-Math.PI/2+k*Math.PI/4,x=50+Math.cos(a)*32,y=50+Math.sin(a)*32;h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(k===f?0:3)+'" fill="'+col+'" fill-opacity=".35"/>'}
+ if(PG&&PG.hint&&PG.hint.side===sd&&PG.hint.k==="f"){var ah=-Math.PI/2+PG.hint.v*Math.PI/4;h+='<circle cx="'+(50+Math.cos(ah)*32).toFixed(1)+'" cy="'+(50+Math.sin(ah)*32).toFixed(1)+'" r="8" fill="none" stroke="#e2b441" stroke-width="3" stroke-dasharray="3 3"/>'}
+ var a0=-Math.PI/2+f*Math.PI/4,kx=50+Math.cos(a0)*32,ky=50+Math.sin(a0)*32;
+ h+='<path d="M50 50L'+kx.toFixed(1)+' '+ky.toFixed(1)+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="'+col+'"/><circle cx="'+kx.toFixed(1)+'" cy="'+ky.toFixed(1)+'" r="9" fill="'+col+'"/><circle cx="'+kx.toFixed(1)+'" cy="'+ky.toFixed(1)+'" r="3.5" fill="#fff"/>';
+ e.innerHTML=h}
+function bindDial(sd){var e=$("dial"+sd),act=false;
+ function fAt(ev){var r=e.getBoundingClientRect(),a=Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2);return((Math.round((a+Math.PI/2)/(Math.PI/4))%8)+8)%8}
+ e.addEventListener("pointerdown",function(ev){if(!canAct(sd))return;act=true;try{e.setPointerCapture(ev.pointerId)}catch(x){}var c=sd?PG.R:PG.L;PG.pv={side:sd,c:{p:c.p,f:fAt(ev),h:c.h}};if(PG.pv.c.f!==c.f)snd("tick");refreshField(sd);renderPlay();ev.preventDefault()});
+ e.addEventListener("pointermove",function(ev){if(!act||!PG.pv)return;var f=fAt(ev);if(f!==PG.pv.c.f){PG.pv.c.f=f;snd("tick");buzz(4);refreshField(sd);renderPlay()}});
+ function up(){if(!act)return;act=false;var pv=PG.pv;PG.pv=null;if(!pv)return;var c=sd?PG.R:PG.L;if(pv.c.f!==c.f)commit(sd,pv.c,"f");else{refreshField(sd);renderPlay()}}
+ e.addEventListener("pointerup",up);e.addEventListener("pointercancel",up)}
+function bindHarbor(){var cv=$("pcv"),drag=null;
+ function pt(ev){var r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*WW,(ev.clientY-r.top)/r.width*WW]}
+ function slotAt(y){return Math.max(0,Math.min(NS-1,Math.round((y-12)/10.1)))}
+ cv.addEventListener("pointerdown",function(ev){if(!PG||PG.done)return;var p=pt(ev),sd=-1;
+  if(p[0]<22)sd=0;else if(p[0]>78)sd=1;else{var yl=slotY(PG.L.p),yr=slotY(PG.R.p);toast("左右の岸の近くを上下にドラッグすると、波おこしが動きます");return}
+  if(!canAct(sd)){toast("いまは"+PNAME[PG.turn]+"の番です");return}
+  drag={sd:sd,id:ev.pointerId};try{cv.setPointerCapture(ev.pointerId)}catch(x){}var c=sd?PG.R:PG.L;PG.pv={side:sd,c:{p:slotAt(p[1]),f:c.f,h:c.h}};if(PG.pv.c.p!==c.p)snd("tick");refreshField(sd);renderPlay();ev.preventDefault()});
+ cv.addEventListener("pointermove",function(ev){if(!drag||ev.pointerId!==drag.id||!PG.pv)return;var s=slotAt(pt(ev)[1]);if(s!==PG.pv.c.p){PG.pv.c.p=s;snd("tick");buzz(4);refreshField(drag.sd);renderPlay()}});
+ function up(ev){if(!drag||ev.pointerId!==drag.id)return;var sd=drag.sd;drag=null;var pv=PG.pv;PG.pv=null;if(!pv)return;var c=sd?PG.R:PG.L;if(pv.c.p!==c.p)commit(sd,pv.c,"p");else{refreshField(sd);renderPlay()}}
+ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up)}
+bindHarbor();
+function commit(sd,c,k){var S=PG.S,before=S.b.map(function(b){return okB(b,ampAt(S,PG.L,PG.R,b.x,b.y))});
+ if(sd)PG.R={p:c.p,f:c.f,h:c.h};else PG.L={p:c.p,f:c.f,h:c.h};PG.moves++;PG.log.push(sd+k);PG.pv=null;
+ if(PG.hint&&PG.hint.side===sd&&PG.hint.k===k&&c[k]===PG.hint.v)PG.hint=null;
+ refreshField(sd);snd("put");buzz(10);
+ var after=S.b.map(function(b){return okB(b,ampAt(S,PG.L,PG.R,b.x,b.y))}),newBell=false;after.forEach(function(a,i){if(a&&!before[i]&&S.b[i].t==="r")newBell=true});if(newBell)setTimeout(function(){snd("bell")},120);
+ if(after.every(Boolean)){PG.done=true;PG.doneAt=performance.now();PG.sec=Math.round((Date.now()-PG.t0)/1000);renderPlay();$("pTm").textContent=fmtT(PG.sec);setTimeout(function(){snd("clear")},newBell?380:150);buzz([20,40,20]);var st=$("stamp");st.classList.remove("on");void st.offsetWidth;st.classList.add("on");setTimeout(finish,RM?700:1600);return}
+ nextTurn();renderPlay()}
+function nextTurn(){if(PG.mode===2)PG.turn=1-PG.turn;PG.hint=PG.hint&&PG.mode===2&&PG.hint.side!==PG.turn?null:PG.hint}
+document.querySelectorAll("#modeSeg button").forEach(function(b){b.onclick=function(){var m=+b.dataset.m;if(m===PG.mode)return;if(PG.moves>0&&!confirm("遊び方を変えると、最初からになります。いい？"))return;ST.mode=m;save();playQ(PG.q,m);toast(m===2?"左が藍、右が朱。藍から交代で1手ずつ":"ひとりで、左右どちらも動かせます")}});
+$("tMap").onclick=function(){PG.map=!PG.map;renderPlay();if(PG.map)toast("明るいほど大きくゆれる。緑の帯がなぎ、金の線が鈴の鳴る強さ")};
+$("tReset").onclick=function(){if(PG.moves>0&&!confirm("最初からやりなおす？（手数と時間も0にもどります）"))return;resetPG()};
+$("tHint").onclick=function(){if(PG.done)return;if(!PG.sols)PG.sols=solutions(PG.S);var best=null,bd=99,sides=PG.mode===2?[PG.turn]:[0,1];
+ PG.sols.forEach(function(s){var d=dif(s[0],PG.L)+dif(s[1],PG.R);if(d<bd){bd=d;best=s}});if(!best){toast("ヒントが見つかりませんでした");return}
+ var pick=null;["p","f","h"].forEach(function(k){sides.forEach(function(sd){var cur=sd?PG.R:PG.L;if(!pick&&best[sd][k]!==cur[k])pick={side:sd,k:k,v:best[sd][k]}})});
+ if(!pick){var os=PG.mode===2?1-PG.turn:-1;toast(os>=0?"いまの"+PNAME[PG.turn]+"は、このままでOK。パスして"+PNAME[os]+"の番へ":"あと少し。もう一度ためしてみて");return}
+ PG.hints++;PG.hint=pick;var w={p:"岸の位置を、点線のところへ",f:"タイミングを、金の点線の目もりへ",h:"高さを「"+HN[pick.v-1]+"」に"}[pick.k];toast(PNAME[pick.side]+"："+w);$("hintT").innerHTML="ヒント "+PG.hints+"回（★がひとつ減ります）";renderPlay()};
+
+// ----- 結果 -----
+var VW={on:false,raf:0,list:[]},FRIEND=null;
+function encK(q,L,R,mv,mode){return q+"."+L.p+L.f+L.h+"."+R.p+R.f+R.h+"."+mv+"."+mode}
+function decK(s){var m=/^(s\d{1,2}|d\d{8})\.(\d)([0-7])([1-3])\.(\d)([0-7])([1-3])\.(\d{1,3})\.([12])$/.exec(s||"");if(!m||!qStage(m[1]))return null;return{q:m[1],L:{p:+m[2],f:+m[3],h:+m[4]},R:{p:+m[5],f:+m[6],h:+m[7]},mv:+m[8],mode:+m[9]}}
+function miniHarbor(el,S,L,R,lbl){var box=document.createElement("div");box.className="hbr mini";var cv=document.createElement("canvas");cv.setAttribute("aria-label",lbl||"なぎになった港");box.appendChild(cv);el.appendChild(box);
+ var w=el.clientWidth?Math.min(260,el.clientWidth-30):240,s=w/WW*DPR;cv.width=Math.round(w*DPR);cv.height=Math.round(w*WH/WW*DPR);cv.style.height=(w*WH/WW)+"px";var fd=mkField(90,Math.round(90*WH/WW));fillSide(fd,S,0,L);fillSide(fd,S,1,R);
+ VW.list.push({cv:cv,S:S,L:L,R:R,fd:fd,s:s});vwLoop()}
+function vwLoop(){if(VW.raf)return;var fr=function(now){VW.raf=0;VW.list=VW.list.filter(function(v){return v.cv.isConnected});if(!VW.list.length||!VW.on)return;VW.list.forEach(function(v){if(v.cv.offsetParent===null)return;var c=v.cv.getContext("2d");c.setTransform(1,0,0,1,0,0);drawHarbor(c,{S:v.S,L:v.L,R:v.R,fd:v.fd,t:RM?1.1:now/1000*3.6,s:v.s})});if(!RM)VW.raf=requestAnimationFrame(fr)};VW.raf=requestAnimationFrame(fr)}
+function finish(){var S=PG.S,par=parOf(S,PG.mode),st=starsOf(PG.moves,par,PG.hints),F={q:PG.q,L:PG.L,R:PG.R,mv:PG.moves,mode:PG.mode,sec:PG.sec,st:st,hints:PG.hints};
+ var old=ST.st[PG.q];if(!old||F.mv<old.mv||(F.mv===old.mv&&F.st>old.st))ST.st[PG.q]={mv:F.mv,st:st,mode:F.mode,sec:F.sec};ST.clears++;F.no=ST.clears;
+ addHist({t:qLabel(F.q),d:todayStr()+"　"+modeTxt(F.mode),s:F.mv+"手 "+starTxt(st),q:encK(F.q,F.L,F.R,F.mv,F.mode)});save();showRes(F)}
+function addHist(h){ST.hist=ST.hist.filter(function(x){return x.q!==h.q});ST.hist.unshift(h);ST.hist=ST.hist.slice(0,30);save()}
+function vsId(F){return F.q+"."+F.mv+"."+F.mode+"."+Math.min(5999,F.sec)}
+function verdict(me,fr){if(me.mv<fr.mv)return"あなたの勝ち。"+(fr.mv-me.mv)+"手少なく、なぎにできた";if(me.mv>fr.mv)return"友だちの勝ち。あと"+(me.mv-fr.mv)+"手へらせるはず";if(me.sec<fr.sec)return"同じ手数。時間の差で、あなたの勝ち";if(me.sec>fr.sec)return"同じ手数。時間の差で、友だちの勝ち";return"まったく同じ。息がぴったり"}
+function showRes(F){var S=qStage(F.q),par=parOf(S,F.mode),box=$("resBox");box.innerHTML="";$("rTtl").textContent=qLabel(F.q);show("s-res");
+ var nx=/^s(\d+)$/.exec(F.q),nextI=nx?+nx[1]+1:-1;
+ box.innerHTML='<div class="res"><h3>'+esc(qLabel(F.q))+'　'+modeTxt(F.mode)+'</h3><div class="big">'+F.mv+'<small>手で なぎ</small></div><div class="stars">'+starTxt(F.st)+'</div><div class="meta">目安 '+par+'手　・　'+fmtT(F.sec)+(F.hints?'　・　ヒント'+F.hints+'回':'')+'<br>舟 '+S.b.filter(function(b){return b.t==="c"}).length+'そう・鈴 '+S.b.filter(function(b){return b.t==="r"}).length+'こ</div><div id="resMini"></div></div>'+
+  '<div id="cmpBox"></div><div class="row2" style="margin-top:12px"><button class="btn sm ghost" id="rAgain">もう一度</button>'+(nextI>=0&&nextI<DATA.st.length?'<button class="btn sm pri" id="rNext">つぎの面へ</button>':'<button class="btn sm pri" id="rMenu">'+(nx?'港めぐりへ':'港めぐりで遊ぶ')+'</button>')+'</div><div id="shareBox"></div>';
+ miniHarbor($("resMini"),S,F.L,F.R);
+ $("rAgain").onclick=function(){playQ(F.q,F.mode)};if($("rNext"))$("rNext").onclick=function(){playQ("s"+nextI,F.mode)};if($("rMenu"))$("rMenu").onclick=openStages;
+ if(FRIEND&&FRIEND.q===F.q){$("cmpBox").innerHTML='<div class="sec"><h3>友だちとくらべると</h3><table class="cmpT"><tr><th></th><th>友だち</th><th>あなた</th></tr><tr><td>手数</td><td><b>'+FRIEND.mv+'</b></td><td><b>'+F.mv+'</b></td></tr><tr><td>遊び方</td><td>'+modeTxt(FRIEND.mode)+'</td><td>'+modeTxt(F.mode)+'</td></tr><tr><td>時間</td><td>'+fmtT(FRIEND.sec)+'</td><td>'+fmtT(F.sec)+'</td></tr></table><div class="verd">'+esc(verdict(F,FRIEND))+'</div></div>'}
+ var lbl=qLabel(F.q),daily=/^d/.test(F.q),one=lbl+"を"+modeTxt(F.mode)+" "+F.mv+"手でなぎにした（"+starTxt(F.st)+"・目安"+par+"手）";
+ shareBlock($("shareBox"),{h3:daily?"同じ港で、友だちと勝負":"友だちに挑戦させる",main:"友だちにもやってもらう",
+  text:"なぎの港「"+lbl+"」を"+modeTxt(F.mode)+" "+F.mv+"手でなぎにした。"+(F.mv<=par?"目安どおり。":"")+"何手でできる？",url:SITE+"?vs="+vsId(F),view:SITE+"?k="+encK(F.q,F.L,F.R,F.mv,F.mode),one:one,col:"#1f6f80",
+  note:daily?"リンクを開いた人は、同じ日の港に挑戦して、手数をくらべられます。見るだけのリンクは、答えの港がそのまま見えます。":"リンクを開いた人は、同じ面に挑戦して、手数をくらべられます。",
+  img:function(n){return imgRes(F,n)}})}
+
+// ----- シェア -----
+var ATM_SVG='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><circle cx="15" cy="20" r="4" fill="#e0503a"/><circle cx="29" cy="20" r="4" fill="#2f5fb0"/><circle cx="22" cy="29" r="4" fill="#f0b429"/></svg>';
+var SBN=0;
+function shareBlock(box,R){var p="sb"+(++SBN)+"_",nm=myName();
+ box.innerHTML='<a class="atm" href="'+atsuUrl("result")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>港のつぎは、友だちとオンラインで遊べるミニゲーム集。無料・登録不要。</span></div><em>›</em></a>'+
+ '<div class="sec"><h3>'+R.h3+'</h3><div class="shb"><button class="btn pri" id="'+p+'nat">'+R.main+'</button><div class="row2"><a class="btn sm b-x" id="'+p+'x" target="_blank" rel="noopener">Xでシェア</a><a class="btn sm b-line" id="'+p+'l" target="_blank" rel="noopener">LINEで送る</a></div><button class="btn sm ghost" id="'+p+'cp">リンクをコピー</button><button class="btn sm ghost" id="'+p+'vw">見るだけのリンクをコピー</button></div><p class="tiny">'+R.note+'</p></div>'+
+ '<div class="sec"><h3>アツマルのみんなに見せる</h3><div class="shb"><a class="btn sm b-am" id="'+p+'ap" target="_blank" rel="noopener">広場に投稿</a><a class="btn sm b-amf" id="'+p+'af" target="_blank" rel="noopener">フレンドに送る</a><a class="btn sm b-tg" id="'+p+'at" target="_blank" rel="noopener">ツナガル（SNS）に投稿する</a></div></div>'+
+ '<div class="sec"><h3>名前入りの画像</h3><input class="nm" id="'+p+'nm" maxlength="10" placeholder="なまえ（10文字まで・なくてもOK）" autocomplete="off" value="'+esc(nm)+'"><button class="btn sm kin" id="'+p+'img">名前入りの画像を作る</button><p class="tiny">名前はこの端末の中だけで使います（どこにも送りません）。</p></div>'+
+ '<div class="sec"><h3>これまでの結果</h3><div class="list histL"></div></div>';
+ $(p+"x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(R.text+" #なぎの港")+"&url="+encodeURIComponent(R.url);
+ $(p+"l").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(R.url)+"&text="+encodeURIComponent(R.text);
+ var qs="t="+encodeURIComponent(SITE_NAME)+"&r="+encodeURIComponent(cleanTxt(R.one,90))+"&u="+encodeURIComponent(R.url)+"&c="+encodeURIComponent(R.col);
+ $(p+"ap").href=ATSU+"?lpshare=1&"+qs;$(p+"af").href=ATSU+"?lpshare=1&"+qs+"&to=friends";$(p+"at").href=TGR+"?share=1&"+qs;
+ $(p+"nat").onclick=function(){if(navigator.share)navigator.share({title:SITE_NAME,text:R.text,url:R.url}).catch(function(){});else copy(R.text+" "+R.url)};
+ $(p+"cp").onclick=function(){copy(R.url)};$(p+"vw").onclick=function(){copy(R.view)};
+ $(p+"img").onclick=function(){var n=cleanTxt($(p+"nm").value,10);$(p+"nm").value=n;setName(n);var go=function(){var cv=R.img(n);cv.toBlob(function(b){if(!b)return;var f=new File([b],"naginominato.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:SITE_NAME,text:R.text}).catch(function(){dl(b)});else dl(b)},"image/png")};if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px 'Kaisei Opti'"),document.fonts.load("800 30px 'M PLUS Rounded 1c'")]).then(go,go);else go()};
+ renderHist()}
+function dl(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="naginominato.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("画像を保存しました")}
+function renderHist(){document.querySelectorAll(".histL").forEach(function(L){if(!ST.hist.length){L.innerHTML='<div class="empty">まだありません。港をなぎにすると、ここに残ります</div>';return}
+ L.innerHTML="";ST.hist.forEach(function(h){var b=document.createElement("button");b.className="li";b.innerHTML='<div><b>'+esc(h.t)+'</b><br><span>'+esc(h.d)+'</span></div><em>'+esc(h.s)+'</em>';b.onclick=function(){var k=decK(h.q);if(k)openView(k,true)};L.appendChild(b)})})}
+function fitText(c,t,x,y,mw,fs,ff,wt){var s=fs;c.font=(wt?wt+" ":"")+s+"px "+ff;while(c.measureText(t).width>mw&&s>18){s-=2;c.font=(wt?wt+" ":"")+s+"px "+ff}c.fillText(t,x,y)}
+function imgRes(F,n){var W=1080,H=1500,cv=mkCv(W,H),c=cv.getContext("2d"),S=qStage(F.q),par=parOf(S,F.mode);
+ c.fillStyle="#f1e7d2";c.fillRect(0,0,W,H);c.strokeStyle="rgba(23,50,58,.05)";c.lineWidth=2;for(var y=0;y<H;y+=14){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ c.strokeStyle="#0f3e4a";c.lineWidth=6;c.strokeRect(36,36,W-72,H-72);c.lineWidth=2;c.strokeRect(50,50,W-100,H-100);
+ c.fillStyle="#0f3e4a";c.textAlign="center";c.textBaseline="alphabetic";fitText(c,(n?n+"の ":"")+"なぎの港",W/2,160,900,76,HF,"700");
+ c.fillStyle="#5d6f73";c.font="800 34px "+GF;c.fillText(qLabel(F.q)+"　"+modeTxt(F.mode),W/2,222);
+ var hw=640,hh=hw*WH/WW,hx=(W-hw)/2-120,hy=270,s=hw/WW;c.fillStyle="#2f1d0e";rr(c,hx-14,hy-14+10,hw+28,hh+28,26);c.fill();c.fillStyle="#5b3c22";rr(c,hx-14,hy-14,hw+28,hh+28,26);c.fill();
+ c.save();c.translate(hx,hy);rr(c,0,0,hw,hh,14);c.clip();var fd=mkField(200,230);fillSide(fd,S,0,F.L);fillSide(fd,S,1,F.R);drawHarbor(c,{S:S,L:F.L,R:F.R,fd:fd,t:1.1,s:s});c.restore();
+ // 右の記録
+ var rx=hx+hw+40,cx=rx+(W-70-rx)/2;c.textAlign="center";c.fillStyle="#5d6f73";c.font="800 30px "+GF;c.fillText("手数",cx,hy+70);
+ c.fillStyle="#0f3e4a";c.font="700 150px "+HF;c.fillText(String(F.mv),cx,hy+215);c.font="800 30px "+GF;c.fillStyle="#5d6f73";c.fillText("手で なぎ",cx,hy+262);
+ c.fillStyle="#e2b441";c.font="800 44px "+GF;c.fillText(starTxt(F.st),cx,hy+340);
+ c.fillStyle="#17323a";c.font="800 28px "+GF;[["目安",par+"手"],["時間",fmtT(F.sec)],["舟",S.b.filter(function(b){return b.t==="c"}).length+"そう"],["鈴",S.b.filter(function(b){return b.t==="r"}).length+"こ"]].forEach(function(r,i){var yy=hy+420+i*66;c.fillStyle="rgba(23,50,58,.07)";rr(c,rx,yy-42,W-70-rx-10,54,14);c.fill();c.fillStyle="#5d6f73";c.textAlign="left";c.fillText(r[0],rx+18,yy-6);c.fillStyle="#17323a";c.textAlign="right";c.fillText(r[1],W-70-28,yy-6)});
+ if(F.hints){c.textAlign="center";c.fillStyle="#a8441c";c.font="800 24px "+GF;c.fillText("ヒント "+F.hints+"回",cx,hy+700)}
+ // 波おこしの設定
+ var by=hy+hh+70;c.textAlign="left";[F.L,F.R].forEach(function(cf,sd){var x=110+sd*450;c.fillStyle=PCOL[sd];rr(c,x,by,410,120,22);c.fill();c.fillStyle="#fff";c.font="800 30px "+GF;c.fillText(PNAME[sd]+"の波おこし",x+26,by+48);c.font="800 26px "+GF;fitText(c,"位置 "+(cf.p+1)+" ・ ずらし "+cf.f+"/8 ・ 高さ "+HN[cf.h-1],x+26,by+92,360,26,GF,"800")});
+ var ly=by+200;c.textAlign="center";c.fillStyle="#17323a";fitText(c,F.mv<=par?"目安どおりに、港がしずまった。":"港が、しずかになった。",W/2,ly,900,40,HF,"700");
+ c.fillStyle="#5d6f73";c.font="800 26px "+GF;c.textAlign="left";c.fillText("No."+(F.no||1),96,H-150);c.textAlign="right";c.fillText(todayStr(),W-96,H-150);
+ c.textAlign="center";c.fillStyle="#0f3e4a";c.font="800 30px "+GF;c.fillText("#なぎの港　naginominato.pages.dev",W/2,H-96);return cv}
+
+// ----- 見るだけ -----
+function openView(K,mine){var S=qStage(K.q),box=$("viewBox");$("vTtl").textContent=mine?"あなたの港":"友だちの港";box.innerHTML="";show("s-view");
+ box.innerHTML='<div class="res"><h3>'+esc(qLabel(K.q))+'　'+modeTxt(K.mode)+'</h3><div class="big">'+K.mv+'<small>手で なぎ</small></div><div class="meta">目安 '+parOf(S,K.mode)+'手</div><div id="vMini"></div></div><div class="row2" style="margin-top:12px"><button class="btn sm ghost" id="vHome">トップへ</button><button class="btn sm pri" id="vPlay">この港で遊ぶ</button></div>';
+ var show2=function(){$("vMini").innerHTML="";miniHarbor($("vMini"),S,K.L,K.R,"なぎになった港")};
+ if(mine)show2();else{$("vMini").innerHTML='<div class="cover">この港の<b>答え</b>（波おこしの置き方）が見えます。<br>先に自分で解く？<div class="row2" style="margin-top:10px"><button class="btn sm pri" id="vSolve">先に解く</button><button class="btn sm ghost" id="vSee">答えを見る</button></div></div>';$("vSolve").onclick=function(){FRIEND={q:K.q,mv:K.mv,mode:K.mode,sec:5999};playQ(K.q)};$("vSee").onclick=show2}
+ $("vHome").onclick=goHome;$("vPlay").onclick=function(){playQ(K.q)}}
+
+// ----- 港めぐり -----
+function clearedN(){return Object.keys(ST.st).filter(function(k){return/^s/.test(k)}).length}
+function totalStars(){var t=0;for(var k in ST.st)if(/^s/.test(k))t+=ST.st[k].st||0;return t}
+function openStages(){var h="",cl=clearedN();CHAP.forEach(function(c,ci){var tot=0,cells="";for(var j=0;j<5;j++){var i=ci*5+j,r=ST.st["s"+i],open=i<=cl+2||r||(FRIEND&&FRIEND.q==="s"+i);if(r)tot+=r.st;cells+='<button class="sg'+(r?" done":"")+'" data-i="'+i+'"'+(open?"":" disabled")+'>'+(j+1)+'<small>'+(r?starTxt(r.st):open?"":"—")+'</small></button>'}
+ h+='<div class="ch"><h3>'+(ci+1)+'. '+c[0]+'<small>★'+tot+'/15</small></h3><p>'+c[1]+'</p><div class="g">'+cells+'</div></div>'});
+ h+='<p class="tiny" style="text-align:center">★ ぜんぶで '+totalStars()+' / 90　・　クリアした面の2つ先まで開きます<br>★3：目安の手数以内　★2：目安＋2手以内（ヒントを使うと★がひとつ減ります）</p>';
+ $("chBox").innerHTML=h;$("chBox").querySelectorAll(".sg").forEach(function(b){b.onclick=function(){playQ("s"+b.dataset.i)}});show("s-stages")}
+$("mStages").onclick=openStages;
+$("mDaily").onclick=function(){playQ(todayQ())};
+
+// ----- ホーム -----
+var HERO={on:false,fd:null,raf:0,S:{lam:19,wall:0,b:[{t:"c",x:50,y:34},{t:"r",x:50,y:80}]},L:{p:5,f:0,h:2},R:{p:5,f:4,h:2}};
+function heroGo(){var cv=$("hcv"),w=cv.clientWidth||300;HERO.s=w/WW*DPR;cv.width=Math.round(w*DPR);cv.height=Math.round(w*WH/WW*DPR);cv.style.height=(w*WH/WW)+"px";
+ // 舟が消える場所・鈴が鳴る場所になる置き方をさがす
+ if(!HERO.fd){HERO.fd=mkField(90,Math.round(90*WH/WW));var sol=solutions(HERO.S),best=sol[0];sol.forEach(function(s){if(dif(s[0],START)+dif(s[1],START)<dif(best[0],START)+dif(best[1],START))best=s});if(best){HERO.L=best[0];HERO.R=best[1]}fillSide(HERO.fd,HERO.S,0,HERO.L);fillSide(HERO.fd,HERO.S,1,HERO.R)}
+ if(HERO.raf)return;var fr=function(now){HERO.raf=0;if(!HERO.on)return;var c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);drawHarbor(c,{S:HERO.S,L:HERO.L,R:HERO.R,fd:HERO.fd,t:RM?1.1:now/1000*3.6,s:HERO.s});if(!RM)HERO.raf=requestAnimationFrame(fr)};HERO.raf=requestAnimationFrame(fr)}
+function cdText(){var d=jst(),mo=d.getUTCMonth()+1,dd=d.getUTCDate();if(mo===1&&dd<7)return'あけましておめでとう。七草まで あと<b>'+(7-dd)+'</b>日';if(mo===1&&dd===7)return'きょうは<b>七草</b>。港もしずかに';return'港めぐり　★ <b>'+totalStars()+'</b> / 90'}
+function vsHome(){var b=$("vsBox");b.innerHTML="";if(!FRIEND)return;b.innerHTML='<div class="vsb">友だちは「'+esc(qLabel(FRIEND.q))+'」を<br>'+modeTxt(FRIEND.mode)+' <b>'+FRIEND.mv+'手</b> でなぎにした。<br>もっと少ない手で、勝てる？<button class="btn red" id="vsGo">同じ港に挑戦する</button></div>';$("vsGo").onclick=function(){playQ(FRIEND.q)}}
+function renderHome(){var r=ST.st[todayQ()];$("dEm").textContent=r?r.mv+"手 "+starTxt(r.st):"";$("sEm").textContent="★"+totalStars()+"/90";$("cdBox").innerHTML=cdText();vsHome();renderHist()}
+document.querySelectorAll(".ftbox").forEach(function(b){b.innerHTML='<div class="ft"><a class="atm" href="'+atsuUrl("footer")+'">'+ATM_SVG+'<div><b>アツマルで遊ぶ</b><span>友だちとオンラインで遊べるミニゲーム集。無料・登録不要。</span></div><em>›</em></a><div class="ft-links"><a href="'+MATOME+'">ほかのあそびサイト<span>アツマルの仲間のサイト一覧</span></a><a href="'+atsuUrl("footer2")+'">アツマル<span>登録なしですぐ遊べる</span></a></div><p>なぎの港 は アツマル の仲間のサイトです<br>無料・登録不要 ／ 運営：アツマル運営<br>記録は、この端末の中と、送るリンクの中だけに入っています（どこにも保存しません）。<br>波の動きは、遊びやすいように単純にした計算です。</p><nav><a href="'+atsuUrl("contact")+'">お問い合わせ（アツマルの要望箱へ）</a></nav></div>'});
+window.addEventListener("resize",function(){clearTimeout(window._rz);window._rz=setTimeout(function(){if(!$("s-play").hidden){sizePlay();refreshField(2)}if(HERO.on){var cv=$("hcv"),w=cv.clientWidth||300;HERO.s=w/WW*DPR;cv.width=Math.round(w*DPR);cv.height=Math.round(w*WH/WW*DPR);cv.style.height=(w*WH/WW)+"px"}},200)});
+sndIcon();
+(function(){var q=new URLSearchParams(location.search),v=q.get("vs"),k=decK(q.get("k"));
+ if(v){var m=/^(s\d{1,2}|d\d{8})\.(\d{1,3})\.([12])\.(\d{1,4})$/.exec(v);if(m&&qStage(m[1]))FRIEND={q:m[1],mv:+m[2],mode:+m[3],sec:+m[4]}}
+ renderHome();if(k){openView(k,false);return}show("s-home")})();
+</script>
+</body>
+</html>
